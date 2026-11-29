@@ -39,10 +39,14 @@ Two cells on the same block (one with each setting) answer both for those 20 gam
 
 ## How to run a cell
 
-1. **Claim a block** in [#179](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/179) ("B03, replicate 1, min_tokens 0"), so two people do not run the same
-   cell. Blocks B00–B10 have 4 games of each of the 5 task types. The later blocks are mostly two-object and
-   pick-and-place games.
-2. **Prepare, run, finish and check:**
+1. **Ask for a cell** in [#179](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/179):
+   your GPU, its memory and the model and precision you can run. The maintainer assigns you a block, a replicate
+   and a `min_tokens` setting at random and records the assignment there
+   ([the assignment rule](../research-map/VOLUNTEER_COMPUTE.md#what-a-cell-is)). Run only the cell assigned to you.
+   This way two people do not run the same cell, and every started run is visible. Blocks B00–B10 have 4 games of
+   each of the 5 task types. The later blocks are mostly two-object and pick-and-place games.
+2. **Prepare, run, finish and check.** The commands show the published example cell (B03, replicate 1,
+   `min_tokens` 0); use the values assigned to you:
 
    ```bash
    python tools/alfworld_ladder/placebo_check.py prepare --pool v4 --block B03 --replicate 1 --min-tokens 0
@@ -61,7 +65,9 @@ Two cells on the same block (one with each setting) answer both for those 20 gam
    format reminder, temperature, `max_tokens` or step limit. `summary` refuses an invalid cell; otherwise it
    prints placebo − none, memory − placebo, and empty and untagged answers per step for each arm.
 3. **Open a pull request** that adds the cell folder: `card.json`, `batch.jsonl` and `records.jsonl`. Submit
-   interrupted or surprising runs too, marked as such. Negative and "nothing happened" results count.
+   interrupted or surprising runs too, marked as such. Negative and "nothing happened" results count. A cell that
+   `finish` reports as `incomplete` is kept but not validated or pooled; running `run` again on the same folder
+   completes its missing jobs ([details](../research-map/VOLUNTEER_COMPUTE.md#what-you-submit)).
 
 ## How we check a cell
 

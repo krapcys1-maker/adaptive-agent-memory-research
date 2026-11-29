@@ -7,7 +7,8 @@ On one 12 GB GPU, a single arm of the ladder (60 tasks × 3 seeds) takes about 9
 **Status, 16 November 2026: one cell type works, the placebo check.**
 - `tools/alfworld_ladder/placebo_check.py` runs one block of 20 frozen games × the arms none, placebo and retrieved_task, and writes the submission layout below. Blocks are listed in `tools/alfworld_ladder/contrib/pools.json`.
 - Other cell types (ladder rungs 2–5, embeddings) still depend on #166, #167 and #176.
-- The cell board is #179. Claim a block there before running anything.
+- The cell board is #179. Before running anything, ask for a cell there and wait for its assignment (see
+  [assignment](#what-a-cell-is)). Run only the cell assigned to you.
 
 ## What a cell is
 
@@ -23,7 +24,14 @@ On a 12 GB GPU with Qwen3-4B FP8, two arms on 20 games take about 2 hours.
 - A cell may instead run every arm of its family on one block.
 - This is why the cell counts in DIRECTIONS section 4c are larger than one run per arm.
 
-**Assignment is random.** The maintainer assigns blocks, replicates and arm pairs to volunteers at random, and every block runs on at least two machines. A volunteer does not choose which block to run.
+**Assignment is random.** This is the one rule for claiming a cell.
+- **A claim is a request.** A volunteer claims a cell by commenting on #179 with their GPU, its memory and the
+  model and precision they can run. The volunteer does not name the block.
+- **The maintainer assigns the cell at random:** its block, replicate and arm pair (for the placebo check, the
+  block, replicate and `min_tokens` setting), and records the assignment on #179. Every block runs on at least two
+  machines.
+- **Run only the cell assigned to you.** A volunteer does not choose which block to run. Random assignment keeps
+  the choice of games from depending on who runs them.
 
 **Both arms run at the same time on one server.** For example, 10 + 10 environments, or interleaved. The two arms then share the same machine state, load and library versions.
 
@@ -166,7 +174,15 @@ Submit a pull request to `data/contrib/<cell-id>/`. For the placebo check, `plac
 - the prompt hash and the number of prompt tokens;
 - unparsed responses.
 
-**3. Every started run**, including crashed or interrupted ones, marked as such. A cell is claimed on #179 before it is run, so unreported runs are visible.
+**3. Every started run**, including crashed or interrupted ones, marked as such. Every cell is assigned on #179 before
+it is run, so a run that is never reported is visible.
+
+**An incomplete cell is reported and kept, not pooled.** A cell with jobs that have no record, for example after an
+interrupted run, gets the status `incomplete` from `finish`. It is submitted like any other cell and stays on the
+record. It fails the completeness check of [validation](#how-results-are-checked) step 1, so it is not validated and
+enters neither the primary nor the sensitivity analysis. To complete it, run `run` again on the same cell folder: it
+starts only the jobs that have no record (see [an interrupted run](#the-reference-configuration)). Once `finish`
+reports the cell complete, it is checked like any other cell, under the same cell id.
 
 **Licence.**
 - Contributed data is published under the repository's data licence (CC BY 4.0).
