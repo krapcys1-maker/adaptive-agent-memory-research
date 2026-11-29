@@ -56,9 +56,12 @@ A contributions section lists each person's roles.
 - You choose the name you are credited under, including a pseudonym.
 - Credit is never removed afterwards.
 
-## 5. Below the authorship bar
+## 5. Contributor records and report acknowledgements
 
-Smaller contributions are thanked by name in [CONTRIBUTORS.md](CONTRIBUTORS.md) and in the report's acknowledgements:
+[CONTRIBUTORS.md](CONTRIBUTORS.md) records contributions from everyone other than the maintainer, across all roles
+and regardless of their authorship status. Section 1 determines co-authorship for each report.
+
+The report's acknowledgements thank people for contributions that fall below its authorship threshold, such as:
 
 - a typo fix;
 - a comment that changed a design;
