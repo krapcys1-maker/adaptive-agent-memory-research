@@ -1,21 +1,39 @@
 # Contributors
 
-People who contributed to this project, grouped by their roles in the [CRediT](https://credit.niso.org/) taxonomy.
-How credit and co-authorship are decided is in [AUTHORSHIP.md](AUTHORSHIP.md). This page records contributions;
-co-authorship of a report is decided by those rules at the report's cut-off, announced in
+This record covers everyone who has contributed to the project other than the maintainer, grouped by their roles
+in the [CRediT](https://credit.niso.org/) taxonomy. [AUTHORSHIP.md](AUTHORSHIP.md) defines report co-authorship
+separately, with each report's cut-off announced in
 [#84](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/84).
 
-Entries are added by the maintainer when a contribution is merged or validated. If you are missing, or want to be
-credited under another name, open an issue.
+Entries link to public records of the work, such as a merged pull request, a validation record, or a contributed
+result documented in an issue. Submitted experimental work is identified by its current status. If you are missing
+or want to be credited under another name, open an issue.
 
 ## Investigation
 
 | Contributor | Contribution |
 |---|---|
 | [@2018cx](https://github.com/2018cx) | Placebo-check cell `placebo-v4-B03-r1-mt0-fr0`, run on an A100 and merged in [#243](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/243). It passed the lab's code checks and the CPU replay of all 60 action sequences. It is a sensitivity cell: its vLLM version (0.20.0) differs from the reference, and its game text (`put … in/on …`) matches the older game archive. Its TextWorld version (1.6.2) also differs; that is recorded but does not decide the class. Its lab spot-check passed on 2026-11-24 ([report](data/contrib/placebo-v4-B03-r1-mt0-fr0/spotcheck/README.md)). |
+| [@Paramesh-Aennam](https://github.com/Paramesh-Aennam) | Measured GPU latency and peak allocated memory for four embedding models on an RTX 3060 ([#173](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/173#issuecomment-6919233112), [#208](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/208)). Submitted an incomplete B01 placebo-check run with 46 of 60 episodes finished ([#268](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/268), open). |
 
 ## Formal analysis
 
 | Contributor | Contribution |
 |---|---|
 | [@2018cx](https://github.com/2018cx) | Analyses of the V5B result: per-task outcomes ([#239](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/239)), action-format counter coverage ([#240](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/240)), scoring after mixed retry exhaustion ([#241](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/241)) and placebo versus no-memory outcomes by task ([#242](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/242)). |
+
+## Software
+
+| Contributor | Contribution |
+|---|---|
+| [@dchaudhari7177](https://github.com/dchaudhari7177) | Added the cross-platform `tasks.py` entry point for local verification gates ([#44](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/44)). |
+
+## Writing – review & editing
+
+| Contributor | Contribution |
+|---|---|
+| [@dchaudhari7177](https://github.com/dchaudhari7177) | Audited the MemEval repository and corrected its research catalog classification ([#45](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/45)). |
+| [@doge-th](https://github.com/doge-th) | Contributed full-read notes on Agent Workflow Memory ([#219](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/219)) and ExpHarness ([#223](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/223)), and updated onboarding and test counts ([#220](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/220)). |
+| [@henderson-01](https://github.com/henderson-01) | Added the code of conduct and linked it from the contribution guide ([#32](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/32)). |
+| [@jay23606](https://github.com/jay23606) | Added and tested the first-contribution walkthrough ([#131](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/131)). |
+| [@Mr-Neutr0n](https://github.com/Mr-Neutr0n) | Checked LifeSim design digest citations, resolving two discrepancies and reviewing four additional references ([#129](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/129), [#130](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/130)). |
