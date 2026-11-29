@@ -27,7 +27,7 @@ once (empty answers). The runner now sets vLLM `min_tokens = 8` for every arm. `
 decoding condition on train games (not the V3 games). `--format-reminder 0` (the default) keeps the V3/V4 prompts.
 
 ```
-python placebo_check.py prepare --pool v4 --block B03 --replicate 1   # claim the block on #179 first
+python placebo_check.py prepare --pool v4 --block B03 --replicate 1   # use the cell assigned to you on #179
 python placebo_check.py run data/contrib/placebo-v4-B03-r1-mt8-fr0       # archive check, then 60 episodes, about 1.5 h on 12 GB
 python placebo_check.py finish data/contrib/placebo-v4-B03-r1-mt8-fr0    # card: GPU, driver, vLLM version, checks
 python placebo_check.py summary data/contrib/placebo-v4-B03-r1-mt8-fr0

@@ -23,4 +23,4 @@ Per the rule above, a volunteer cell enters the validated table only after its l
 
 No merged cell is waiting for its spot-check at present.
 
-Your cell goes here. Claim a block in [#179](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/179).
+Your cell goes here. Ask for a cell in [#179](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/179); the maintainer assigns its block at random.
