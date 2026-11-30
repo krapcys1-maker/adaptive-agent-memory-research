@@ -4,11 +4,10 @@ Source revision: `b02b69752bd1dd9e1eae83507e0be04d6f550360`. Prepared with OpenA
 
 ## Reproduce
 
-From the repository root with Node.js 18+:
+From the repository root with Node.js 18+. Use a byte-preserving checkout (`git clone -c core.autocrlf=false ...`); the input blob gate intentionally rejects line-ending transformations. On Windows the project also recommends `core.longpaths=true`. The `--verify` option compares the newly computed JSON against the committed reference without shell redirection or platform-specific diff commands:
 
 ```sh
-node data/contrib/Yusyer174-side-runs-2026-11-recheck/recheck.mjs > recheck-observed.json
-diff -u data/contrib/Yusyer174-side-runs-2026-11-recheck/output.json recheck-observed.json
+node data/contrib/Yusyer174-side-runs-2026-11-recheck/recheck.mjs --verify
 ```
 
 The script verifies the Git blob hashes of the 14 input tables and fails on duplicate unit/arm/seed keys, invalid binary outcomes or unmatched two-seed sets. It uses complete pairs and removes the documented length-rule exclusions by unit for Q2/Q3. The sensitivity rows remove all 20 qualification-pilot units. Exact McNemar uses the two-sided binomial tail on discordant pairs, Holm adjusts the two primaries, and Newcombe method 10 combines Wilson bounds with continuity-corrected correlation. The t intervals use fixed 97.5% Student-t quantiles for df 299, 150 and 148 (SciPy quantiles, precomputed); each game, not seed, is the unit. Differences of differences use a normal interval with separate sample variances.
@@ -25,3 +24,9 @@ The script verifies the Git blob hashes of the 14 input tables and fails on dupl
 ## Additional checks
 
 The supplemental function recomputes all six seed-agreement correlations, V6 net gains by task type, NEMO-FLOOR and NEMO-1 solve counts by type, and DS-HARD-2 S6 cross-run rates. It also runs an explicitly seeded 20,000-replicate paired percentile bootstrap, stratified by game type for exploratory differences, and jointly resamples all arms for gain shares. Published endpoints are shown alongside the new estimates, not treated as exact matches: original random stream and implementation are not available. These are exploratory checks, not new confirmatory claims. Zero denominators are counted and omitted from the ratio bootstrap. Any flagged disagreement appears in `supplement.mismatches`.
+
+## Integrity checks and rounding notes (30 November 2026)
+
+All 14 connector-fetched table texts at the pinned source revision were encoded as UTF-8 and independently hashed using the Git blob framing (SHA-1 implementation checked against the standard `abc` test vector). All 14 hashes matched both the connector's blob IDs and the script's pinned IDs. Separately, SciPy's Student-t quantiles at df 299, 150 and 148 were checked against the three constants and matched. This verifies the inputs used for the numerical calculations, not a full Node checkout execution. The new `--verify` wrapper is not yet exercised against the full repository. Project CI remains unverified.
+
+The two machine-flagged discrepancies are at V6/D8 addendum lines 219–220: the exact two-sided McNemar p is 0.05946337525 (reported 0.060), and the paired placebo-minus-none difference is −4/151 = −0.02649006623 (reported −0.027). At the printed three decimals these round to 0.059 and −0.026 respectively. Neither alters the substantive reading. Bootstrap endpoints are new seeded estimates; differences are retained in the JSON rather than counted as exact reproductions. No new research claim or change to frozen inputs is proposed.

@@ -147,4 +147,18 @@ function supplement(raw){
 }
 const result = audit(raw);
 result.supplement = supplement(raw);
-process.stdout.write(JSON.stringify(result,(_k,v)=>typeof v==="number"?Number(v.toPrecision(10)):v,2)+"\n");
+const serialized = JSON.stringify(result,(_k,v)=>typeof v==="number"?Number(v.toPrecision(10)):v,2)+"\n";
+if (process.argv.slice(2).length === 1 && process.argv[2] === "--verify") {
+  const expected = readFileSync(new URL("./output.json", import.meta.url), "utf8").replace(/\r\n/g, "\n");
+  if (serialized !== expected) {
+    console.error("Reference output differs; run without --verify to inspect the actual JSON.");
+    process.exitCode = 1;
+  } else {
+    console.log("Verified: pinned input blobs and reference JSON match.");
+  }
+} else if (process.argv.length === 2) {
+  process.stdout.write(serialized);
+} else {
+  console.error("Usage: node recheck.mjs [--verify]");
+  process.exitCode = 2;
+}
