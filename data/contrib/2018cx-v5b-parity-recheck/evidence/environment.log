@@ -1,0 +1,25 @@
++ bash -c git\ rev-parse\ HEAD\;\ git\ rev-parse\ --is-shallow-repository\;\ git\ status\ --porcelain\;\ cat\ /etc/os-release\;\ uname\ -smr\;\ python\ --version\;\ python\ -m\ pytest\ --version\;\ python\ -c\ \"import\ sys\;\ assert\ sys._aamr_audit_guard\;\ print\(\\\"Python\ network\ and\ sealed-path\ guard\ active\\\"\)\"\;\ python\ -m\ pip\ freeze
+b3f5be713c02ed77ede3f5c4febaf8d29771e313
+false
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+DEBIAN_VERSION_FULL=13.7
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+Linux 6.18.57 x86_64
+Python 3.12.14
+pytest 8.4.2
+Python network and sealed-path guard active
+[pip cache warning omitted]
+iniconfig==2.3.1
+packaging==26.4
+pluggy==1.7.0
+Pygments==2.21.0
+pytest==8.4.2
+
+exit=0

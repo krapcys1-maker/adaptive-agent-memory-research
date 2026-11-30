@@ -1,0 +1,13 @@
++ pytest tests/test_experience_memory.py tests/test_experience_memory_parity_cert.py
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-8.4.2, pluggy-1.7.0
+rootdir: checkout
+configfile: pytest.ini
+collected 40 items
+
+tests/test_experience_memory.py ..................................       [ 85%]
+tests/test_experience_memory_parity_cert.py ......                       [100%]
+
+============================== 40 passed in 1.66s ==============================
+
+exit=0

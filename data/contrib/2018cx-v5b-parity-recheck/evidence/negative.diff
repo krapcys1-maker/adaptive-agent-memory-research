@@ -1,0 +1,13 @@
+diff --git a/tools/experience_memory/experience_memory/retrieval.py b/tools/experience_memory/experience_memory/retrieval.py
+index e2e23af..e0225da 100644
+--- a/tools/experience_memory/experience_memory/retrieval.py
++++ b/tools/experience_memory/experience_memory/retrieval.py
+@@ -94,7 +94,7 @@ class GoalSimilarityRetriever:
+             raise TypeError("seed must be an int, not a bool")  # True would hash differently from 1
+         seed = operator.index(seed)  # an integer type (numpy too) becomes int; 0.0 or "0" raise TypeError
+         gw = content_words(goal)
+-        rng = random.Random(stable_hash(query_id, seed, "ret"))
++        rng = random.Random(stable_hash(query_id, seed, "ret-negctrl"))
+         scored = []
+         for index, item in enumerate(bank):
+             iw = content_words(item.goal)
