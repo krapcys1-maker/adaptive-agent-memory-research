@@ -751,3 +751,122 @@ def test_null_brier_with_unrelated_measurement_problem_text_fails(tmp_path: Path
     edit_object(package, fid, lambda p: p.update(measurement_problem=["b\u0142\u0119dy ramienia > 5%"]))
     assert_fails_on(run("--package", str(package)),
                     "%s (H2): brier = None (measurement_problem does not name the failing format criterion)" % fid)
+
+
+# --------------------------------------------------------------------------- lab rules added 2026-11-19 (deferred Brier)
+V6 = ROOT / "data" / "lab" / "autolab-alfworld-ladder-r4-v6"
+
+
+@pytest.fixture(scope="module")
+def verifier_module():
+    name = "verify_autolab_packages_under_test"
+    spec = importlib.util.spec_from_file_location(name, SCRIPT)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    spec.loader.exec_module(module)
+    yield module
+    sys.modules.pop(name, None)
+
+
+class _Checks:
+    def __init__(self) -> None:
+        self.rows: list = []
+
+    def check(self, name: str, ok: bool, detail: str = "") -> bool:
+        self.rows.append((name, bool(ok), detail))
+        return bool(ok)
+
+
+INVALID, DISPUTE = "audyt kodu nie da\u0142 valid", "sp\u00f3r Audytora"
+OPEN, PROBLEM = "wynik nierozstrzygni\u0119ty", "problem pomiaru"
+UNDERMINING, OTHER = "proces: truncated differs", "metryki: coverage note"
+
+
+@pytest.mark.parametrize(
+    "audit_valid, disputed, state, problems, expected",
+    [
+        (False, True, "inconclusive", [UNDERMINING], INVALID),  # the first matching reason wins
+        (True, True, "inconclusive", [UNDERMINING], DISPUTE),
+        (True, False, "inconclusive", [UNDERMINING], OPEN),
+        (True, False, "negative", [OTHER], PROBLEM),  # any problem defers a closing state
+        (True, False, "equivalent", [], None),
+        (True, False, "positive", [OTHER], None),  # only undermining problems defer a supporting state
+        (True, False, "practical", [OTHER, UNDERMINING], PROBLEM),
+        (True, False, "positive", [], None),
+    ],
+)
+def test_brier_deferral_rule(verifier_module, audit_valid, disputed, state, problems, expected) -> None:
+    assert UNDERMINING.startswith(verifier_module.SUPPORT_UNDERMINING)
+    assert not OTHER.startswith(verifier_module.SUPPORT_UNDERMINING)
+    assert verifier_module.brier_deferral(audit_valid, disputed, state, problems) == expected
+
+
+def test_audit_problems_survive_malformed_audits(verifier_module) -> None:
+    def code(per_arm):
+        return {"payload": {"checks": {"measurement_sensitivity": {"per_arm": per_arm}}}}
+
+    assert verifier_module.audit_problems(code({"a": {"problems": ["x", 3]}}), "a") == ["x"]
+    for broken in (None, {}, code(None), code({"a": None}), code({"a": {"problems": "text"}})):
+        assert verifier_module.audit_problems(broken, "a") == []
+
+
+@pytest.mark.parametrize(
+    "state, deferral, brier, reason, ok",
+    [
+        ("inconclusive", OPEN, None, OPEN, True),
+        ("inconclusive", OPEN, 0.0625, None, False),  # scored although the rule defers it
+        ("inconclusive", OPEN, None, PROBLEM, False),  # wrong reason
+        ("inconclusive", OPEN, None, None, False),  # null without a reason
+        ("negative", None, 0.0625, None, True),
+        ("positive", None, 0.5625, None, True),
+        ("positive", None, 0.0625, None, False),  # the outcome term counts
+        ("negative", None, None, OPEN, False),  # a decisive result must be scored
+        ("negative", None, True, None, False),
+        ("negative", None, 0.0625, PROBLEM, False),  # scored and deferred at once
+    ],
+)
+def test_scored_or_deferred_brier(verifier_module, state, deferral, brier, reason, ok) -> None:
+    checks = _Checks()
+    verifier = type("V", (), {"rep": checks})()
+    finding = {"brier": brier, "brier_basis": "result:x:arm", **({"brier_deferred": reason} if reason else {})}
+    value, excluded = verifier_module.Verifier.check_scored_brier(
+        verifier, "cycle 1 finding:x", "H1", finding, {"p_positive": 0.25}, state, deferral, "result:x:arm")
+    assert value == pytest.approx(0.5625 if state == "positive" else 0.0625)
+    assert all(row[1] for row in checks.rows) is ok, checks.rows
+    assert excluded is (ok and deferral is not None)
+
+
+DROP = object()
+
+
+@pytest.mark.parametrize(
+    "object_id, change, field",
+    [
+        ("finding:d6883ff01a9b6a61", {"brier": 0.49, "brier_deferred": DROP}, "(H3): brier deferred (problem pomiaru)"),
+        ("finding:d6883ff01a9b6a61", {"brier_deferred": OPEN}, "(H3): brier deferred (problem pomiaru)"),
+        ("finding:74f6b5bd1be13ffe", {"brier": None, "brier_deferred": PROBLEM}, "(H1): brier = None"),
+        ("finding:74f6b5bd1be13ffe", {"brier_basis": "result:other:arm"}, "(H1): brier_basis = result and arm"),
+        ("finding:74f6b5bd1be13ffe", {"brier_basis": DROP}, "(H1): brier, brier_basis and a numeric"),
+        ("finding:74f6b5bd1be13ffe", {"brier": DROP}, "(H1): brier, brier_basis and a numeric"),
+    ],
+)
+def test_published_v6_brier_alterations_fail(tmp_path: Path, object_id: str, change: dict, field: str) -> None:
+    package = copy_package(V6, tmp_path)
+
+    def apply(payload: dict) -> None:
+        for key, value in change.items():
+            if value is DROP:
+                payload.pop(key, None)
+            else:
+                payload[key] = value
+
+    edit_object(package, object_id, apply)
+    _rehash_package(package)
+    assert_fails_on(run("--package", str(package)), field)
+
+
+def test_decision_words_added_for_newer_lab_actions(verifier_module) -> None:
+    words = verifier_module.ACTION_EN
+    assert words["sensitivity_fail"] == "positive control of the instrument failed \u2014 halted before the measurement"
+    assert {"resume_program", "resume_accept_stop", "sensitivity_invalidated", "protocol_mismatch_hold",
+            "protocol_mismatch_revise", "protocol_mismatch_skip"} <= set(words)
