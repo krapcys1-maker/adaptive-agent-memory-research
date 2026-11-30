@@ -1156,5 +1156,318 @@
       "published": -0.027,
       "decimals": 3
     }
-  ]
+  ],
+  "supplement": {
+    "seed_agreement": [
+      {
+        "package": "v5",
+        "n": 201,
+        "control_phi": 0.512282102,
+        "retrieved_phi": 0.4603227118,
+        "difference_correlation": 0.3156384474
+      },
+      {
+        "package": "v6",
+        "n": 300,
+        "control_phi": 0.5854605451,
+        "retrieved_phi": 0.4676341696,
+        "difference_correlation": 0.2965874464
+      }
+    ],
+    "v6_net_by_type": [
+      {
+        "type": "pick_clean",
+        "n": 53,
+        "seed0": 12,
+        "seed1": 12
+      },
+      {
+        "type": "pick_cool",
+        "n": 49,
+        "seed0": 15,
+        "seed1": 24
+      },
+      {
+        "type": "pick_heat",
+        "n": 49,
+        "seed0": 10,
+        "seed1": 5
+      },
+      {
+        "type": "pick_and_place",
+        "n": 46,
+        "seed0": 0,
+        "seed1": 2
+      },
+      {
+        "type": "pick_two",
+        "n": 53,
+        "seed0": -5,
+        "seed1": 0
+      },
+      {
+        "type": "look_at",
+        "n": 50,
+        "seed0": 7,
+        "seed1": 4
+      }
+    ],
+    "arm_counts_by_type": [
+      {
+        "study": "nemo-floor",
+        "type": "pick_clean",
+        "n": 18,
+        "solved": {
+          "retrieved_task": 3
+        }
+      },
+      {
+        "study": "nemo-floor",
+        "type": "pick_cool",
+        "n": 14,
+        "solved": {
+          "retrieved_task": 0
+        }
+      },
+      {
+        "study": "nemo-floor",
+        "type": "pick_heat",
+        "n": 17,
+        "solved": {
+          "retrieved_task": 4
+        }
+      },
+      {
+        "study": "nemo-floor",
+        "type": "pick_and_place",
+        "n": 16,
+        "solved": {
+          "retrieved_task": 10
+        }
+      },
+      {
+        "study": "nemo-floor",
+        "type": "pick_two",
+        "n": 20,
+        "solved": {
+          "retrieved_task": 2
+        }
+      },
+      {
+        "study": "nemo-floor",
+        "type": "look_at",
+        "n": 15,
+        "solved": {
+          "retrieved_task": 3
+        }
+      },
+      {
+        "study": "nemo-1",
+        "type": "pick_clean",
+        "n": 34,
+        "solved": {
+          "none": 3,
+          "placebo": 1,
+          "retrieved_task": 5,
+          "mismatched_type": 7
+        }
+      },
+      {
+        "study": "nemo-1",
+        "type": "pick_cool",
+        "n": 34,
+        "solved": {
+          "none": 3,
+          "placebo": 2,
+          "retrieved_task": 10,
+          "mismatched_type": 6
+        }
+      },
+      {
+        "study": "nemo-1",
+        "type": "pick_heat",
+        "n": 32,
+        "solved": {
+          "none": 3,
+          "placebo": 3,
+          "retrieved_task": 12,
+          "mismatched_type": 7
+        }
+      },
+      {
+        "study": "nemo-1",
+        "type": "pick_and_place",
+        "n": 30,
+        "solved": {
+          "none": 18,
+          "placebo": 21,
+          "retrieved_task": 23,
+          "mismatched_type": 21
+        }
+      },
+      {
+        "study": "nemo-1",
+        "type": "pick_two",
+        "n": 38,
+        "solved": {
+          "none": 7,
+          "placebo": 8,
+          "retrieved_task": 7,
+          "mismatched_type": 5
+        }
+      },
+      {
+        "study": "nemo-1",
+        "type": "look_at",
+        "n": 32,
+        "solved": {
+          "none": 12,
+          "placebo": 8,
+          "retrieved_task": 12,
+          "mismatched_type": 7
+        }
+      }
+    ],
+    "cross_run": {
+      "n": 99,
+      "rates": {
+        "none": 0.7373737374,
+        "placebo": 0.7676767677,
+        "retrieved_task": 0.9797979798,
+        "mismatched_type": 0.8181818182
+      }
+    },
+    "bootstrap": {
+      "seed": "0x5a17c9e3",
+      "replicates": 20000,
+      "results": [
+        {
+          "study": "ds-hard-1",
+          "contrast": "retrieved_task - placebo",
+          "method": "stratified paired percentile bootstrap",
+          "n": [
+            95,
+            98
+          ],
+          "point": 0.2969924812,
+          "interval": [
+            0.18216971,
+            0.4118152524
+          ],
+          "published_interval": [
+            0.183,
+            0.402
+          ],
+          "replicates": 20000
+        },
+        {
+          "study": "nemo-1",
+          "contrast": "retrieved_task - placebo",
+          "method": "stratified paired percentile bootstrap",
+          "n": [
+            100,
+            100
+          ],
+          "point": 0.16,
+          "interval": [
+            0.01,
+            0.31
+          ],
+          "published_interval": [
+            0.01,
+            0.31
+          ],
+          "replicates": 20000
+        },
+        {
+          "study": "ds-hard-2",
+          "contrast": "retrieved_plan - placebo",
+          "method": "stratified paired percentile bootstrap",
+          "n": [
+            50,
+            50
+          ],
+          "point": 0.14,
+          "interval": [
+            -0.02,
+            0.28
+          ],
+          "published_interval": [
+            -0.02,
+            0.28
+          ],
+          "replicates": 20000
+        },
+        {
+          "study": "ds-hard-2",
+          "contrast": "retrieved_steps - placebo",
+          "method": "stratified paired percentile bootstrap",
+          "n": [
+            50,
+            50
+          ],
+          "point": 0.18,
+          "interval": [
+            0.02,
+            0.34
+          ],
+          "published_interval": [
+            0.02,
+            0.34
+          ],
+          "replicates": 20000
+        },
+        {
+          "study": "ds-hard-2",
+          "contrast": "retrieved_plan - retrieved_steps",
+          "method": "stratified paired percentile bootstrap",
+          "n": [
+            50,
+            50
+          ],
+          "point": -0.04,
+          "interval": [
+            -0.16,
+            0.06
+          ],
+          "published_interval": [
+            -0.16,
+            0.06
+          ],
+          "replicates": 20000
+        },
+        {
+          "study": "ds-hard-2",
+          "contrast": "plan share",
+          "method": "paired percentile bootstrap; discard zero denominator",
+          "replicates": 20000,
+          "zero_denominators": 0,
+          "interval": [
+            0.4,
+            0.9411764706
+          ],
+          "published_interval": [
+            0.42,
+            0.94
+          ]
+        },
+        {
+          "study": "ds-hard-2",
+          "contrast": "steps share",
+          "method": "paired percentile bootstrap; discard zero denominator",
+          "replicates": 20000,
+          "zero_denominators": 0,
+          "interval": [
+            0.5333333333,
+            0.9545454545
+          ],
+          "published_interval": [
+            0.54,
+            0.95
+          ]
+        }
+      ]
+    },
+    "mismatches": []
+  }
 }
