@@ -123,7 +123,16 @@ ACTION_EN = {
     "resume_after_infrastructure_failure": "measurement resumed after an infrastructure failure",
     "requeue_after_task_failures": "measurement resumed after tasks without a result",
     "instrument_hold": "instrument objections recorded", "post_hoc_annotation": "annotation added after the result",
-    "veto": "owner veto", "ideate": "new variants proposed", "no_rivals": "fewer than two rival hypotheses",
+    "veto": "owner veto", "resume_program": "owner resumed the program",
+    "resume_accept_stop": "owner accepted the director's stop request",
+    "ideate": "new variants proposed", "no_rivals": "fewer than two rival hypotheses",
+    "sensitivity_fail": "positive control of the instrument failed — halted before the measurement",
+    "sensitivity_invalidated": "positive-control certificate invalid (command files changed) — halted",
+    "protocol_mismatch_hold": "measurement blocked: designer stated change contradicts recorded protocol",
+    "protocol_mismatch_revise": "measurement blocked: designer stated change contradicts recorded protocol — "
+                                "automatic extra revision",
+    "protocol_mismatch_skip": "measurement skipped: designer stated change still contradicts recorded protocol — "
+                              "cycle closed without a decisive test",
 }
 CAVEAT_EN = {
     "run_despite_power_block": "Measured although the reviewers' only remaining objection was statistical power "
@@ -1319,6 +1328,28 @@ class Verifier:
                   False, "recomputed %.6f; %s" % (brier, "; ".join(parts) or "no failing format criterion"))
         return brier, False
 
+    def check_scored_brier(self, tag: str, label: str, p: Dict[str, Any], hp: Dict[str, Any], state: Any,
+                           deferral: Optional[str], basis: str) -> Tuple[float, bool]:
+        """Lab rule since 2026-11-19 (findings that carry ``brier_basis``): a forecast is scored only on a valid,
+        undisputed, decisive observation without a measurement problem; otherwise ``brier`` is null,
+        ``brier_deferred`` names the reason and the finding is excluded from ``brier_mean``.
+        Returns ``(recomputed_brier, excluded_from_mean)``."""
+        rep = self.rep
+        brier = (float(hp["p_positive"]) - (1.0 if state in SUPPORT else 0.0)) ** 2
+        rep.check("%s (%s): brier_basis = result and arm" % (tag, label), p.get("brier_basis") == basis, "recomputed %s" % basis)
+        got, why = p.get("brier"), p.get("brier_deferred")
+        if deferral is not None:
+            ok = got is None and why == deferral
+            rep.check("%s (%s): brier deferred (%s)" % (tag, label, deferral), ok,
+                      "excluded from brier_mean (would be %.6f if scored)" % brier if ok
+                      else "lab rule defers this forecast; finding has brier %r, brier_deferred %r" % (got, why))
+            return brier, ok
+        scored = isinstance(got, (int, float)) and not isinstance(got, bool)
+        rep.check("%s (%s): brier = %s ((p_positive %s - [state in practical/positive])^2)" % (tag, label, got, hp["p_positive"]),
+                  scored and agrees(brier, got, 6) and why is None,
+                  "recomputed %.6f%s" % (brier, "" if why is None else "; brier_deferred %r although nothing defers it" % why))
+        return brier, False
+
     # ---------------------------------------------------------------- findings and report
     def findings_checks(self) -> None:
         rep = self.rep
@@ -1384,7 +1415,19 @@ class Verifier:
             brier_recomputed: Optional[float] = None
             brier_excluded = False
             if "p_positive" in hp and "brier" in p:
-                brier_recomputed, brier_excluded = self.check_finding_brier(tag, label, p, hp, state, cycle, code, rec)
+                if "brier_basis" in p:
+                    found = list((((((code or {}).get("payload") or {}).get("checks") or {}).get("measurement_sensitivity") or {})
+                                  .get("per_arm") or {}).get(p.get("arm"), {}).get("problems") or [])
+                    if state in SUPPORT:
+                        found = [x for x in found if x.startswith(SUPPORT_UNDERMINING)]
+                    deferral = ("audyt kodu nie dał valid" if not audit_valid else
+                                "spór Audytora" if disputed else
+                                "wynik nierozstrzygnięty" if state not in SUPPORT and state not in CLOSE else
+                                "problem pomiaru" if found else None)
+                    brier_recomputed, brier_excluded = self.check_scored_brier(
+                        tag, label, p, hp, state, deferral, "%s:%s" % (res["id"], p.get("arm")))
+                else:
+                    brier_recomputed, brier_excluded = self.check_finding_brier(tag, label, p, hp, state, cycle, code, rec)
             if p.get("level") not in LEVEL_EN:
                 rep.nv("%s (%s): level = %s" % (tag, label, p.get("level")), "an evidence level the lab's exporter does not name")
             else:

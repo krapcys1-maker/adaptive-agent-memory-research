@@ -751,3 +751,80 @@ def test_null_brier_with_unrelated_measurement_problem_text_fails(tmp_path: Path
     edit_object(package, fid, lambda p: p.update(measurement_problem=["b\u0142\u0119dy ramienia > 5%"]))
     assert_fails_on(run("--package", str(package)),
                     "%s (H2): brier = None (measurement_problem does not name the failing format criterion)" % fid)
+
+
+# --------------------------------------------------------------------------- lab rules added 2026-11-19 (deferred Brier)
+V6 = ROOT / "data" / "lab" / "autolab-alfworld-ladder-r4-v6"
+
+
+def _verifier_module():
+    spec = importlib.util.spec_from_file_location("verify_autolab_packages_under_test", SCRIPT)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+class _Checks:
+    def __init__(self) -> None:
+        self.rows: list = []
+
+    def check(self, name: str, ok: bool, detail: str = "") -> bool:
+        self.rows.append((name, bool(ok), detail))
+        return bool(ok)
+
+
+@pytest.mark.parametrize(
+    "state, deferral, brier, reason, ok",
+    [
+        ("inconclusive", "wynik nierozstrzygni\u0119ty", None, "wynik nierozstrzygni\u0119ty", True),
+        ("inconclusive", "wynik nierozstrzygni\u0119ty", 0.0625, None, False),  # scored although the rule defers it
+        ("inconclusive", "wynik nierozstrzygni\u0119ty", None, "problem pomiaru", False),  # wrong reason
+        ("inconclusive", "wynik nierozstrzygni\u0119ty", None, None, False),  # null without a reason
+        ("negative", None, 0.0625, None, True),
+        ("negative", None, None, "wynik nierozstrzygni\u0119ty", False),  # a decisive result must be scored
+        ("negative", None, 0.5, None, False),  # wrong number
+        ("negative", None, 0.0625, "problem pomiaru", False),  # scored and deferred at once
+    ],
+)
+def test_deferred_brier_rule(state: str, deferral, brier, reason, ok: bool) -> None:
+    module = _verifier_module()
+    checks = _Checks()
+    verifier = type("V", (), {"rep": checks})()
+    finding = {"brier": brier, "brier_basis": "result:x:arm", **({"brier_deferred": reason} if reason else {})}
+    value, excluded = module.Verifier.check_scored_brier(
+        verifier, "cycle 1 finding:x", "H1", finding, {"p_positive": 0.25}, state, deferral, "result:x:arm")
+    assert value == pytest.approx(0.0625)
+    assert all(row[1] for row in checks.rows) is ok, checks.rows
+    assert excluded is (ok and deferral is not None)
+
+
+@pytest.mark.parametrize(
+    "object_id, change, field",
+    [
+        ("finding:d6883ff01a9b6a61", {"brier": 0.49, "brier_deferred": None}, "(H3): brier deferred (problem pomiaru)"),
+        ("finding:d6883ff01a9b6a61", {"brier_deferred": "wynik nierozstrzygni\u0119ty"}, "(H3): brier deferred (problem pomiaru)"),
+        ("finding:74f6b5bd1be13ffe", {"brier": None, "brier_deferred": "problem pomiaru"}, "(H1): brier = None"),
+        ("finding:74f6b5bd1be13ffe", {"brier_basis": "result:other:arm"}, "(H1): brier_basis = result and arm"),
+    ],
+)
+def test_published_v6_brier_alterations_fail(tmp_path: Path, object_id: str, change: dict, field: str) -> None:
+    package = copy_package(V6, tmp_path)
+
+    def apply(payload: dict) -> None:
+        for key, value in change.items():
+            if value is None and key == "brier_deferred":
+                payload.pop(key, None)
+            else:
+                payload[key] = value
+
+    edit_object(package, object_id, apply)
+    _rehash_package(package)
+    assert_fails_on(run("--package", str(package)), field)
+
+
+def test_decision_words_cover_every_action_of_the_lab_export() -> None:
+    words = _verifier_module().ACTION_EN
+    assert words["sensitivity_fail"] == "positive control of the instrument failed \u2014 halted before the measurement"
+    assert {"resume_program", "resume_accept_stop", "sensitivity_invalidated", "protocol_mismatch_hold",
+            "protocol_mismatch_revise", "protocol_mismatch_skip"} <= set(words)
