@@ -157,6 +157,28 @@ MINUS = "\u2212"
 NUMBER = r"[+\-\u2212]?\d+(?:\.\d+)?"
 
 
+def audit_problems(code: Optional[Dict[str, Any]], arm: Any) -> List[str]:
+    """The code audit's measurement problems of one arm; a missing or malformed node gives none."""
+    node: Any = code
+    for key in ("payload", "checks", "measurement_sensitivity", "per_arm", arm, "problems"):
+        node = node.get(key) if isinstance(node, dict) else None
+    return [x for x in node if isinstance(x, str)] if isinstance(node, list) else []
+
+
+def brier_deferral(audit_valid: bool, disputed: bool, state: Any, problems: List[str]) -> Optional[str]:
+    """Lab rule (program._s_conclude since 2026-11-19): why a forecast is not scored, None = it is scored. The first
+    matching reason wins; for a supporting state only the problems that undermine support defer it."""
+    if not audit_valid:
+        return "audyt kodu nie dał valid"
+    if disputed:
+        return "spór Audytora"
+    if state not in SUPPORT and state not in CLOSE:
+        return "wynik nierozstrzygnięty"
+    if any(state not in SUPPORT or x.startswith(SUPPORT_UNDERMINING) for x in problems):
+        return "problem pomiaru"
+    return None
+
+
 class InputError(Exception):
     """A required file is missing, outside the package, or cannot be parsed at all."""
 
@@ -1330,9 +1352,10 @@ class Verifier:
 
     def check_scored_brier(self, tag: str, label: str, p: Dict[str, Any], hp: Dict[str, Any], state: Any,
                            deferral: Optional[str], basis: str) -> Tuple[float, bool]:
-        """Lab rule since 2026-11-19 (findings that carry ``brier_basis``): a forecast is scored only on a valid,
-        undisputed, decisive observation without a measurement problem; otherwise ``brier`` is null,
-        ``brier_deferred`` names the reason and the finding is excluded from ``brier_mean``.
+        """Lab rule since 2026-11-19 (packages with ``brier_basis`` or a report ``brier`` summary): a forecast is
+        scored only on a valid, undisputed, decisive observation without a measurement problem; otherwise ``brier``
+        is null, ``brier_deferred`` names the reason (see ``brier_deferral``) and the finding is excluded from
+        ``brier_mean``. The finding's ``measurement_problem`` list is compared with the audit separately.
         Returns ``(recomputed_brier, excluded_from_mean)``."""
         rep = self.rep
         brier = (float(hp["p_positive"]) - (1.0 if state in SUPPORT else 0.0)) ** 2
@@ -1353,6 +1376,11 @@ class Verifier:
     # ---------------------------------------------------------------- findings and report
     def findings_checks(self) -> None:
         rep = self.rep
+        # the scoring regime is a property of the package, not of one finding: a finding cannot opt out of the newer
+        # rule by leaving its keys out
+        report = self.k.one("report")
+        deferring = (any("brier_basis" in f["payload"] for f in self.k.kind("finding"))
+                     or isinstance(((report or {}).get("payload") or {}).get("brier"), dict))
         for i, f in enumerate(self.k.kind("finding"), 1):
             p, cycle = f["payload"], f.get("cycle")
             tag = "cycle %s %s" % (cycle, f["id"])
@@ -1414,20 +1442,14 @@ class Verifier:
                 rep.check("%s (%s): negative_result = %s" % (tag, label, p["negative_result"]), p["negative_result"] == neg, "refuted or a closing state: %s" % neg)
             brier_recomputed: Optional[float] = None
             brier_excluded = False
-            if "p_positive" in hp and "brier" in p:
-                if "brier_basis" in p:
-                    found = list((((((code or {}).get("payload") or {}).get("checks") or {}).get("measurement_sensitivity") or {})
-                                  .get("per_arm") or {}).get(p.get("arm"), {}).get("problems") or [])
-                    if state in SUPPORT:
-                        found = [x for x in found if x.startswith(SUPPORT_UNDERMINING)]
-                    deferral = ("audyt kodu nie dał valid" if not audit_valid else
-                                "spór Audytora" if disputed else
-                                "wynik nierozstrzygnięty" if state not in SUPPORT and state not in CLOSE else
-                                "problem pomiaru" if found else None)
+            if "p_positive" in hp and deferring:
+                if rep.check("%s (%s): brier, brier_basis and a numeric hypothesis p_positive present" % (tag, label),
+                             "brier" in p and "brier_basis" in p and isinstance(hp["p_positive"], (int, float))):
+                    deferral = brier_deferral(audit_valid, disputed, state, audit_problems(code, p.get("arm")))
                     brier_recomputed, brier_excluded = self.check_scored_brier(
                         tag, label, p, hp, state, deferral, "%s:%s" % (res["id"], p.get("arm")))
-                else:
-                    brier_recomputed, brier_excluded = self.check_finding_brier(tag, label, p, hp, state, cycle, code, rec)
+            elif "p_positive" in hp and "brier" in p:
+                brier_recomputed, brier_excluded = self.check_finding_brier(tag, label, p, hp, state, cycle, code, rec)
             if p.get("level") not in LEVEL_EN:
                 rep.nv("%s (%s): level = %s" % (tag, label, p.get("level")), "an evidence level the lab's exporter does not name")
             else:
