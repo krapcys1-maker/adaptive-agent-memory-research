@@ -22,6 +22,12 @@ or want to be credited under another name, open an issue.
 |---|---|
 | [@2018cx](https://github.com/2018cx) | Analyses of the V5B result: per-task outcomes ([#239](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/239)), action-format counter coverage ([#240](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/240)), scoring after mixed retry exhaustion ([#241](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/241)) and placebo versus no-memory outcomes by task ([#242](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/242)). |
 
+## Validation
+
+| Contributor | Contribution |
+|---|---|
+| [@2018cx](https://github.com/2018cx) | Independent CPU re-check of the V5B retrieval and rendering parity certificate, including input SHA-256 verification and a negative control ([#277](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/277), [reproduction and logs](data/contrib/2018cx-v5b-parity-recheck/README.md)). |
+
 ## Software
 
 | Contributor | Contribution |

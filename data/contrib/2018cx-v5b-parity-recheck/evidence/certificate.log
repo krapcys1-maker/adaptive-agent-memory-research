@@ -1,0 +1,4 @@
++ python tools/experience_memory/parity/make_parity_cert.py check
+PASS: the certificate equals the one recomputed from the log
+
+exit=0

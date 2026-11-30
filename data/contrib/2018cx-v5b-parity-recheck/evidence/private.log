@@ -1,0 +1,26 @@
++ python tools/experience_memory/parity/check_v5b_parity.py private --v5b-dir tools/alfworld_ladder/v5b --seeds 0-9 --require
+{
+ "comparisons": 3500,
+ "queries": 350,
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "units_with_exclusions": 0,
+ "bank_items": 360,
+ "mode": "private",
+ "inputs_match_v5b_pins": true,
+ "instrument_equals_public_agent": false,
+ "mismatch_count": 0
+}
+PASS: 0 mismatches
+
+exit=0

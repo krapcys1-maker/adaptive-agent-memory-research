@@ -1,0 +1,20 @@
++ python tools/experience_memory/parity/check_v5b_parity.py public --seeds 0-4
+{
+ "comparisons": 300,
+ "queries": 60,
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "units_with_exclusions": 0,
+ "bank_items": 710,
+ "mode": "public",
+ "reference": "git c8d54df691e6",
+ "mismatch_count": 0
+}
+PASS: 0 mismatches
+
+exit=0
