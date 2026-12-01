@@ -12,7 +12,10 @@ Exploratory side studies outside the lab pipeline (DS-HARD-1, DS-HARD-2, NEMO-FL
 November 2026) are summarised in [side-studies-2026-11.md](side-studies-2026-11.md). The seed-1 re-runs are in the
 [V6 addendum](errata/2026-11-23-alfworld-ladder-r4-v6-seed1-and-d8-addendum.md) (with the D8 instruction arm on the V6
 games) and the [V5B addendum](errata/2026-11-23-alfworld-ladder-r4-v5b-seed1-addendum.md). The per-game outcomes of
-all these runs are in [`data/lab/side-runs-2026-11/`](../../data/lab/side-runs-2026-11/README.md).
+all these runs are in [`data/lab/side-runs-2026-11/`](../../data/lab/side-runs-2026-11/README.md). Two values of the V6
+addendum's D8 section were mis-rounded and are corrected; the
+[erratum](errata/2026-12-01-alfworld-ladder-r4-v6-d8-addendum-rounding.md) lists them and the rounding check of the other
+side-run documents (reported in PR #283).
 The intervals headed "95% interval" in the V5B and V6 results tables use the sequential cutoffs z = 2.7777 and
 z = 2.4166; the errata ([V5B](errata/2026-11-30-alfworld-ladder-r4-v5b-interval-cutoff.md),
 [V6](errata/2026-11-30-alfworld-ladder-r4-v6-interval-cutoff.md)) give the 1.96 intervals and a floor-plan-grouped

@@ -216,8 +216,12 @@ this addendum; they are not in the run's own result file.
   - The drop against `none` is therefore shared with a content-free block. It may also reflect a high draw of `none`:
     on V5B's 87 non-transform games, `none` moved from 0.667 at seed 0 to 0.598 at seed 1.
   - The result shows no harm specific to the sentence.
-- **Transform games against the filler** (descriptive, across runs): the sentence is +0.093 (31 / 17, p = 0.060),
-  interval [+0.003, +0.180]. Within V6, the filler is −0.027 against `none` on these games (13 / 17).
+- **Transform games against the filler** (descriptive, across runs): the sentence is +0.093 (31 / 17, p = 0.059),
+  interval [+0.003, +0.180]. Within V6, the filler is −0.026 against `none` on these games (13 / 17).
+  - Corrected on 2026-12-01: these two values were first printed as p = 0.060 and −0.027, rounding errors found by
+    @Yusyer174; see the [erratum](2026-12-01-alfworld-ladder-r4-v6-d8-addendum-rounding.md).
+  - The exact p (0.059) is above 0.05, while the interval, a different method, just excludes zero. The two methods
+    disagree at the margin. This comparison is descriptive, and nothing here rests on either side of 0.05.
 - **The first D8 pilot does not recur in size.**
   - The first pilot ran the same arm on the 114 transform games of V5B, on 2026-11-21, compared with V5B's published
     arms (across runs). It gave d8 − none +0.140 (25 / 9, p = 0.009, interval [+0.041, +0.235]) and retrieved − d8
