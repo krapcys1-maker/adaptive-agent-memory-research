@@ -17,6 +17,10 @@ The intervals headed "95% interval" in the V5B and V6 results tables use the seq
 z = 2.4166; the errata ([V5B](errata/2026-11-30-alfworld-ladder-r4-v5b-interval-cutoff.md),
 [V6](errata/2026-11-30-alfworld-ladder-r4-v6-interval-cutoff.md)) give the 1.96 intervals and a floor-plan-grouped
 sensitivity check (issue #231).
+In the ALFWORLD-LADDER-R4-V6-W2 registry, `sources_parity` 0.0316 and the "imbalanced" `matched_block_tokens` are
+artefacts of a per-step division of per-episode constants; the
+[erratum](errata/2026-12-01-alfworld-ladder-r4-v6-w2-process-balance.md) gives the per-episode values (the placebo
+block is length-matched) and the package's question in English.
 
 ## Mission
 
