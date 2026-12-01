@@ -87,8 +87,8 @@ apply, those rule.
 | You have | Do this |
 |---|---|
 | 5 minutes, no install | Open the [per-task table](data/lab/autolab-alfworld-ladder-r4-v3/per_unit.csv) of the published run next to its [README](data/lab/autolab-alfworld-ladder-r4-v3/README.md). `python scripts/verify_autolab_packages.py` recomputes the published numbers from the package alone ([what it checks](REPRODUCE.md#the-autolab-result-packages-recompute-the-published-numbers-from-the-package-alone)). If a number, a link or a claim does not hold up, open an issue — a reported problem in a published result is a real contribution. |
-| A laptop | Clone and run the full local check (below). If it fails on your machine, that is a defect worth reporting. |
-| An evening, no GPU | Pick an issue labelled [`good first issue`](https://github.com/krapcys1-maker/adaptive-agent-memory-research/labels/good%20first%20issue) or [`no-gpu-needed`](https://github.com/krapcys1-maker/adaptive-agent-memory-research/labels/no-gpu-needed): analysis, tests, docs, paper summaries. |
+| A laptop, or only a browser | Clone and run the full local check (below), or open a [CPU-only Codespace](https://codespaces.new/krapcys1-maker/adaptive-agent-memory-research?quickstart=1) with the development dependencies installed. If the check fails, that is a defect worth reporting. |
+| An evening, no GPU | Take one of the issues in [Where to help now](#where-to-help-now), or pick an issue labelled [`good first issue`](https://github.com/krapcys1-maker/adaptive-agent-memory-research/labels/good%20first%20issue) or [`no-gpu-needed`](https://github.com/krapcys1-maker/adaptive-agent-memory-research/labels/no-gpu-needed): analysis, tests, docs, paper summaries. |
 | A GPU with about 12 GB | Run a cell (about 2 hours) or the [placebo check](docs/challenges/placebo-check.md): see [VOLUNTEER_COMPUTE.md](docs/research-map/VOLUNTEER_COMPUTE.md), issues labelled [`gpu-volunteer`](https://github.com/krapcys1-maker/adaptive-agent-memory-research/labels/gpu-volunteer), and the [lend-a-GPU issue template](.github/ISSUE_TEMPLATE/07-lend-a-gpu.md). |
 
 ```bash
@@ -99,6 +99,18 @@ python tasks.py check                           # every CI gate, about 5-6 minut
 ```
 
 Details, faster targets and the pull-request flow: [CONTRIBUTING.md](CONTRIBUTING.md) and the [first-contribution walkthrough](docs/00-project/first-contribution-walkthrough.md). How credit works (including co-authorship) is written down in [AUTHORSHIP.md](AUTHORSHIP.md); to cite the project, use [CITATION.cff](CITATION.cff). Pull requests are reviewed by the maintainer, [@krapcys1-maker](https://github.com/krapcys1-maker).
+
+## Where to help now
+
+Small issues labelled `good first issue` that were open on 1 December 2026. Comment on an issue to claim it, so two people do not duplicate the work. If an issue no longer matches the repository, saying so on the issue helps too.
+
+| Issue | What it is | Needs |
+|---|---|---|
+| [#167](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/167) | Ladder: random-bank control arms (rungs 2 and 3) | small; no GPU |
+| [#176](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/176) | Ladder: freeze a stratified 60-task development list (task type × goal phrasing) | small; no GPU |
+| [#183](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/183) | Ladder D11: rule-based subgoal grouping of retrieved entries | small; no GPU |
+| [#113](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/113) | Fresh-clone onboarding test: follow the README from zero and log every friction point | small |
+| [#114](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/114) | Add an advisory Markdown link check to CI (frozen files excluded) | small |
 
 ## Status (16 November 2026)
 
