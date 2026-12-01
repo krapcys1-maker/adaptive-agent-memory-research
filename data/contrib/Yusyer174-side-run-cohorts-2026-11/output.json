@@ -1,0 +1,2000 @@
+{
+  "summary": {
+    "ds-pilot-normal": {
+      "units": 20,
+      "arms": {
+        "none": {
+          "recorded": 20,
+          "solved": 17
+        },
+        "retrieved_task": {
+          "recorded": 20,
+          "solved": 20
+        }
+      },
+      "complete": 20,
+      "by_type": {
+        "pick_and_place_simple": {
+          "units": 3,
+          "arms": {
+            "none": {
+              "recorded": 3,
+              "solved": 3
+            },
+            "retrieved_task": {
+              "recorded": 3,
+              "solved": 3
+            }
+          }
+        },
+        "pick_two_obj_and_place": {
+          "units": 1,
+          "arms": {
+            "none": {
+              "recorded": 1,
+              "solved": 1
+            },
+            "retrieved_task": {
+              "recorded": 1,
+              "solved": 1
+            }
+          }
+        },
+        "look_at_obj_in_light": {
+          "units": 6,
+          "arms": {
+            "none": {
+              "recorded": 6,
+              "solved": 5
+            },
+            "retrieved_task": {
+              "recorded": 6,
+              "solved": 6
+            }
+          }
+        },
+        "pick_clean_then_place_in_recep": {
+          "units": 4,
+          "arms": {
+            "none": {
+              "recorded": 4,
+              "solved": 4
+            },
+            "retrieved_task": {
+              "recorded": 4,
+              "solved": 4
+            }
+          }
+        },
+        "pick_cool_then_place_in_recep": {
+          "units": 3,
+          "arms": {
+            "none": {
+              "recorded": 3,
+              "solved": 2
+            },
+            "retrieved_task": {
+              "recorded": 3,
+              "solved": 3
+            }
+          }
+        },
+        "pick_heat_then_place_in_recep": {
+          "units": 3,
+          "arms": {
+            "none": {
+              "recorded": 3,
+              "solved": 2
+            },
+            "retrieved_task": {
+              "recorded": 3,
+              "solved": 3
+            }
+          }
+        }
+      }
+    },
+    "ds-pilot-hard": {
+      "units": 20,
+      "arms": {
+        "none": {
+          "recorded": 20,
+          "solved": 13
+        },
+        "retrieved_task": {
+          "recorded": 20,
+          "solved": 18
+        }
+      },
+      "complete": 20,
+      "by_type": {
+        "pick_and_place_simple": {
+          "units": 3,
+          "arms": {
+            "none": {
+              "recorded": 3,
+              "solved": 3
+            },
+            "retrieved_task": {
+              "recorded": 3,
+              "solved": 3
+            }
+          }
+        },
+        "pick_two_obj_and_place": {
+          "units": 1,
+          "arms": {
+            "none": {
+              "recorded": 1,
+              "solved": 1
+            },
+            "retrieved_task": {
+              "recorded": 1,
+              "solved": 0
+            }
+          }
+        },
+        "look_at_obj_in_light": {
+          "units": 6,
+          "arms": {
+            "none": {
+              "recorded": 6,
+              "solved": 4
+            },
+            "retrieved_task": {
+              "recorded": 6,
+              "solved": 6
+            }
+          }
+        },
+        "pick_clean_then_place_in_recep": {
+          "units": 4,
+          "arms": {
+            "none": {
+              "recorded": 4,
+              "solved": 3
+            },
+            "retrieved_task": {
+              "recorded": 4,
+              "solved": 4
+            }
+          }
+        },
+        "pick_cool_then_place_in_recep": {
+          "units": 3,
+          "arms": {
+            "none": {
+              "recorded": 3,
+              "solved": 2
+            },
+            "retrieved_task": {
+              "recorded": 3,
+              "solved": 2
+            }
+          }
+        },
+        "pick_heat_then_place_in_recep": {
+          "units": 3,
+          "arms": {
+            "none": {
+              "recorded": 3,
+              "solved": 0
+            },
+            "retrieved_task": {
+              "recorded": 3,
+              "solved": 3
+            }
+          }
+        }
+      }
+    },
+    "ds-hard-1": {
+      "units": 195,
+      "arms": {
+        "mismatched_type": {
+          "recorded": 193,
+          "solved": 156
+        },
+        "none": {
+          "recorded": 194,
+          "solved": 145
+        },
+        "placebo": {
+          "recorded": 193,
+          "solved": 145
+        },
+        "retrieved_task": {
+          "recorded": 195,
+          "solved": 189
+        }
+      },
+      "complete": 193,
+      "by_type": {
+        "pick_and_place_simple": {
+          "units": 29,
+          "arms": {
+            "mismatched_type": {
+              "recorded": 29,
+              "solved": 28
+            },
+            "none": {
+              "recorded": 29,
+              "solved": 27
+            },
+            "placebo": {
+              "recorded": 29,
+              "solved": 28
+            },
+            "retrieved_task": {
+              "recorded": 29,
+              "solved": 29
+            }
+          }
+        },
+        "pick_two_obj_and_place": {
+          "units": 38,
+          "arms": {
+            "mismatched_type": {
+              "recorded": 38,
+              "solved": 35
+            },
+            "none": {
+              "recorded": 38,
+              "solved": 35
+            },
+            "placebo": {
+              "recorded": 38,
+              "solved": 35
+            },
+            "retrieved_task": {
+              "recorded": 38,
+              "solved": 37
+            }
+          }
+        },
+        "look_at_obj_in_light": {
+          "units": 32,
+          "arms": {
+            "mismatched_type": {
+              "recorded": 31,
+              "solved": 27
+            },
+            "none": {
+              "recorded": 32,
+              "solved": 29
+            },
+            "placebo": {
+              "recorded": 31,
+              "solved": 26
+            },
+            "retrieved_task": {
+              "recorded": 32,
+              "solved": 31
+            }
+          }
+        },
+        "pick_clean_then_place_in_recep": {
+          "units": 32,
+          "arms": {
+            "mismatched_type": {
+              "recorded": 32,
+              "solved": 26
+            },
+            "none": {
+              "recorded": 32,
+              "solved": 26
+            },
+            "placebo": {
+              "recorded": 32,
+              "solved": 28
+            },
+            "retrieved_task": {
+              "recorded": 32,
+              "solved": 31
+            }
+          }
+        },
+        "pick_cool_then_place_in_recep": {
+          "units": 33,
+          "arms": {
+            "mismatched_type": {
+              "recorded": 32,
+              "solved": 28
+            },
+            "none": {
+              "recorded": 32,
+              "solved": 24
+            },
+            "placebo": {
+              "recorded": 32,
+              "solved": 25
+            },
+            "retrieved_task": {
+              "recorded": 33,
+              "solved": 32
+            }
+          }
+        },
+        "pick_heat_then_place_in_recep": {
+          "units": 31,
+          "arms": {
+            "mismatched_type": {
+              "recorded": 31,
+              "solved": 12
+            },
+            "none": {
+              "recorded": 31,
+              "solved": 4
+            },
+            "placebo": {
+              "recorded": 31,
+              "solved": 3
+            },
+            "retrieved_task": {
+              "recorded": 31,
+              "solved": 29
+            }
+          }
+        }
+      }
+    },
+    "ds-hard-2": {
+      "units": 100,
+      "arms": {
+        "placebo": {
+          "recorded": 100,
+          "solved": 76
+        },
+        "retrieved_plan": {
+          "recorded": 100,
+          "solved": 89
+        },
+        "retrieved_steps": {
+          "recorded": 100,
+          "solved": 91
+        },
+        "retrieved_task": {
+          "recorded": 100,
+          "solved": 95
+        }
+      },
+      "complete": 100,
+      "by_type": {
+        "pick_and_place_simple": {
+          "units": 16,
+          "arms": {
+            "placebo": {
+              "recorded": 16,
+              "solved": 16
+            },
+            "retrieved_plan": {
+              "recorded": 16,
+              "solved": 16
+            },
+            "retrieved_steps": {
+              "recorded": 16,
+              "solved": 16
+            },
+            "retrieved_task": {
+              "recorded": 16,
+              "solved": 16
+            }
+          }
+        },
+        "pick_two_obj_and_place": {
+          "units": 19,
+          "arms": {
+            "placebo": {
+              "recorded": 19,
+              "solved": 18
+            },
+            "retrieved_plan": {
+              "recorded": 19,
+              "solved": 18
+            },
+            "retrieved_steps": {
+              "recorded": 19,
+              "solved": 18
+            },
+            "retrieved_task": {
+              "recorded": 19,
+              "solved": 18
+            }
+          }
+        },
+        "look_at_obj_in_light": {
+          "units": 15,
+          "arms": {
+            "placebo": {
+              "recorded": 15,
+              "solved": 11
+            },
+            "retrieved_plan": {
+              "recorded": 15,
+              "solved": 14
+            },
+            "retrieved_steps": {
+              "recorded": 15,
+              "solved": 14
+            },
+            "retrieved_task": {
+              "recorded": 15,
+              "solved": 14
+            }
+          }
+        },
+        "pick_clean_then_place_in_recep": {
+          "units": 18,
+          "arms": {
+            "placebo": {
+              "recorded": 18,
+              "solved": 15
+            },
+            "retrieved_plan": {
+              "recorded": 18,
+              "solved": 16
+            },
+            "retrieved_steps": {
+              "recorded": 18,
+              "solved": 16
+            },
+            "retrieved_task": {
+              "recorded": 18,
+              "solved": 16
+            }
+          }
+        },
+        "pick_cool_then_place_in_recep": {
+          "units": 17,
+          "arms": {
+            "placebo": {
+              "recorded": 17,
+              "solved": 12
+            },
+            "retrieved_plan": {
+              "recorded": 17,
+              "solved": 15
+            },
+            "retrieved_steps": {
+              "recorded": 17,
+              "solved": 17
+            },
+            "retrieved_task": {
+              "recorded": 17,
+              "solved": 17
+            }
+          }
+        },
+        "pick_heat_then_place_in_recep": {
+          "units": 15,
+          "arms": {
+            "placebo": {
+              "recorded": 15,
+              "solved": 4
+            },
+            "retrieved_plan": {
+              "recorded": 15,
+              "solved": 10
+            },
+            "retrieved_steps": {
+              "recorded": 15,
+              "solved": 10
+            },
+            "retrieved_task": {
+              "recorded": 15,
+              "solved": 14
+            }
+          }
+        }
+      }
+    },
+    "nemo-pilot": {
+      "units": 19,
+      "arms": {
+        "mismatched_type": {
+          "recorded": 17,
+          "solved": 1
+        },
+        "none": {
+          "recorded": 14,
+          "solved": 0
+        },
+        "placebo": {
+          "recorded": 17,
+          "solved": 0
+        },
+        "retrieved_task": {
+          "recorded": 17,
+          "solved": 3
+        }
+      },
+      "complete": 13,
+      "by_type": {
+        "pick_and_place_simple": {
+          "units": 3,
+          "arms": {
+            "mismatched_type": {
+              "recorded": 3,
+              "solved": 1
+            },
+            "none": {
+              "recorded": 3,
+              "solved": 0
+            },
+            "placebo": {
+              "recorded": 3,
+              "solved": 0
+            },
+            "retrieved_task": {
+              "recorded": 3,
+              "solved": 3
+            }
+          }
+        },
+        "pick_two_obj_and_place": {
+          "units": 4,
+          "arms": {
+            "mismatched_type": {
+              "recorded": 4,
+              "solved": 0
+            },
+            "none": {
+              "recorded": 3,
+              "solved": 0
+            },
+            "placebo": {
+              "recorded": 3,
+              "solved": 0
+            },
+            "retrieved_task": {
+              "recorded": 3,
+              "solved": 0
+            }
+          }
+        },
+        "look_at_obj_in_light": {
+          "units": 3,
+          "arms": {
+            "mismatched_type": {
+              "recorded": 3,
+              "solved": 0
+            },
+            "none": {
+              "recorded": 3,
+              "solved": 0
+            },
+            "placebo": {
+              "recorded": 3,
+              "solved": 0
+            },
+            "retrieved_task": {
+              "recorded": 3,
+              "solved": 0
+            }
+          }
+        },
+        "pick_clean_then_place_in_recep": {
+          "units": 3,
+          "arms": {
+            "mismatched_type": {
+              "recorded": 2,
+              "solved": 0
+            },
+            "none": {
+              "recorded": 2,
+              "solved": 0
+            },
+            "placebo": {
+              "recorded": 3,
+              "solved": 0
+            },
+            "retrieved_task": {
+              "recorded": 2,
+              "solved": 0
+            }
+          }
+        },
+        "pick_cool_then_place_in_recep": {
+          "units": 4,
+          "arms": {
+            "mismatched_type": {
+              "recorded": 3,
+              "solved": 0
+            },
+            "none": {
+              "recorded": 1,
+              "solved": 0
+            },
+            "placebo": {
+              "recorded": 3,
+              "solved": 0
+            },
+            "retrieved_task": {
+              "recorded": 4,
+              "solved": 0
+            }
+          }
+        },
+        "pick_heat_then_place_in_recep": {
+          "units": 2,
+          "arms": {
+            "mismatched_type": {
+              "recorded": 2,
+              "solved": 0
+            },
+            "none": {
+              "recorded": 2,
+              "solved": 0
+            },
+            "placebo": {
+              "recorded": 2,
+              "solved": 0
+            },
+            "retrieved_task": {
+              "recorded": 2,
+              "solved": 0
+            }
+          }
+        }
+      }
+    },
+    "nemo-1-pilot-r3": {
+      "units": 20,
+      "arms": {
+        "mismatched_type": {
+          "recorded": 20,
+          "solved": 6
+        },
+        "none": {
+          "recorded": 20,
+          "solved": 4
+        },
+        "placebo": {
+          "recorded": 20,
+          "solved": 4
+        },
+        "retrieved_task": {
+          "recorded": 20,
+          "solved": 7
+        }
+      },
+      "complete": 20,
+      "by_type": {
+        "pick_and_place_simple": {
+          "units": 3,
+          "arms": {
+            "mismatched_type": {
+              "recorded": 3,
+              "solved": 3
+            },
+            "none": {
+              "recorded": 3,
+              "solved": 3
+            },
+            "placebo": {
+              "recorded": 3,
+              "solved": 2
+            },
+            "retrieved_task": {
+              "recorded": 3,
+              "solved": 3
+            }
+          }
+        },
+        "pick_two_obj_and_place": {
+          "units": 4,
+          "arms": {
+            "mismatched_type": {
+              "recorded": 4,
+              "solved": 1
+            },
+            "none": {
+              "recorded": 4,
+              "solved": 0
+            },
+            "placebo": {
+              "recorded": 4,
+              "solved": 0
+            },
+            "retrieved_task": {
+              "recorded": 4,
+              "solved": 1
+            }
+          }
+        },
+        "look_at_obj_in_light": {
+          "units": 3,
+          "arms": {
+            "mismatched_type": {
+              "recorded": 3,
+              "solved": 0
+            },
+            "none": {
+              "recorded": 3,
+              "solved": 0
+            },
+            "placebo": {
+              "recorded": 3,
+              "solved": 0
+            },
+            "retrieved_task": {
+              "recorded": 3,
+              "solved": 0
+            }
+          }
+        },
+        "pick_clean_then_place_in_recep": {
+          "units": 3,
+          "arms": {
+            "mismatched_type": {
+              "recorded": 3,
+              "solved": 1
+            },
+            "none": {
+              "recorded": 3,
+              "solved": 0
+            },
+            "placebo": {
+              "recorded": 3,
+              "solved": 1
+            },
+            "retrieved_task": {
+              "recorded": 3,
+              "solved": 0
+            }
+          }
+        },
+        "pick_cool_then_place_in_recep": {
+          "units": 4,
+          "arms": {
+            "mismatched_type": {
+              "recorded": 4,
+              "solved": 0
+            },
+            "none": {
+              "recorded": 4,
+              "solved": 0
+            },
+            "placebo": {
+              "recorded": 4,
+              "solved": 0
+            },
+            "retrieved_task": {
+              "recorded": 4,
+              "solved": 1
+            }
+          }
+        },
+        "pick_heat_then_place_in_recep": {
+          "units": 3,
+          "arms": {
+            "mismatched_type": {
+              "recorded": 3,
+              "solved": 1
+            },
+            "none": {
+              "recorded": 3,
+              "solved": 1
+            },
+            "placebo": {
+              "recorded": 3,
+              "solved": 1
+            },
+            "retrieved_task": {
+              "recorded": 3,
+              "solved": 2
+            }
+          }
+        }
+      }
+    },
+    "nemo-floor": {
+      "units": 100,
+      "arms": {
+        "none": {
+          "recorded": 100,
+          "solved": 1
+        },
+        "placebo": {
+          "recorded": 100,
+          "solved": 2
+        },
+        "retrieved_task": {
+          "recorded": 100,
+          "solved": 22
+        }
+      },
+      "complete": 100,
+      "by_type": {
+        "pick_and_place_simple": {
+          "units": 16,
+          "arms": {
+            "none": {
+              "recorded": 16,
+              "solved": 1
+            },
+            "placebo": {
+              "recorded": 16,
+              "solved": 1
+            },
+            "retrieved_task": {
+              "recorded": 16,
+              "solved": 10
+            }
+          }
+        },
+        "pick_two_obj_and_place": {
+          "units": 20,
+          "arms": {
+            "none": {
+              "recorded": 20,
+              "solved": 0
+            },
+            "placebo": {
+              "recorded": 20,
+              "solved": 0
+            },
+            "retrieved_task": {
+              "recorded": 20,
+              "solved": 2
+            }
+          }
+        },
+        "look_at_obj_in_light": {
+          "units": 15,
+          "arms": {
+            "none": {
+              "recorded": 15,
+              "solved": 0
+            },
+            "placebo": {
+              "recorded": 15,
+              "solved": 1
+            },
+            "retrieved_task": {
+              "recorded": 15,
+              "solved": 3
+            }
+          }
+        },
+        "pick_clean_then_place_in_recep": {
+          "units": 18,
+          "arms": {
+            "none": {
+              "recorded": 18,
+              "solved": 0
+            },
+            "placebo": {
+              "recorded": 18,
+              "solved": 0
+            },
+            "retrieved_task": {
+              "recorded": 18,
+              "solved": 3
+            }
+          }
+        },
+        "pick_cool_then_place_in_recep": {
+          "units": 14,
+          "arms": {
+            "none": {
+              "recorded": 14,
+              "solved": 0
+            },
+            "placebo": {
+              "recorded": 14,
+              "solved": 0
+            },
+            "retrieved_task": {
+              "recorded": 14,
+              "solved": 0
+            }
+          }
+        },
+        "pick_heat_then_place_in_recep": {
+          "units": 17,
+          "arms": {
+            "none": {
+              "recorded": 17,
+              "solved": 0
+            },
+            "placebo": {
+              "recorded": 17,
+              "solved": 0
+            },
+            "retrieved_task": {
+              "recorded": 17,
+              "solved": 4
+            }
+          }
+        }
+      }
+    },
+    "nemo-1": {
+      "units": 200,
+      "arms": {
+        "mismatched_type": {
+          "recorded": 200,
+          "solved": 53
+        },
+        "none": {
+          "recorded": 200,
+          "solved": 46
+        },
+        "placebo": {
+          "recorded": 200,
+          "solved": 43
+        },
+        "retrieved_task": {
+          "recorded": 200,
+          "solved": 69
+        }
+      },
+      "complete": 200,
+      "by_type": {
+        "pick_and_place_simple": {
+          "units": 30,
+          "arms": {
+            "mismatched_type": {
+              "recorded": 30,
+              "solved": 21
+            },
+            "none": {
+              "recorded": 30,
+              "solved": 18
+            },
+            "placebo": {
+              "recorded": 30,
+              "solved": 21
+            },
+            "retrieved_task": {
+              "recorded": 30,
+              "solved": 23
+            }
+          }
+        },
+        "pick_two_obj_and_place": {
+          "units": 38,
+          "arms": {
+            "mismatched_type": {
+              "recorded": 38,
+              "solved": 5
+            },
+            "none": {
+              "recorded": 38,
+              "solved": 7
+            },
+            "placebo": {
+              "recorded": 38,
+              "solved": 8
+            },
+            "retrieved_task": {
+              "recorded": 38,
+              "solved": 7
+            }
+          }
+        },
+        "look_at_obj_in_light": {
+          "units": 32,
+          "arms": {
+            "mismatched_type": {
+              "recorded": 32,
+              "solved": 7
+            },
+            "none": {
+              "recorded": 32,
+              "solved": 12
+            },
+            "placebo": {
+              "recorded": 32,
+              "solved": 8
+            },
+            "retrieved_task": {
+              "recorded": 32,
+              "solved": 12
+            }
+          }
+        },
+        "pick_clean_then_place_in_recep": {
+          "units": 34,
+          "arms": {
+            "mismatched_type": {
+              "recorded": 34,
+              "solved": 7
+            },
+            "none": {
+              "recorded": 34,
+              "solved": 3
+            },
+            "placebo": {
+              "recorded": 34,
+              "solved": 1
+            },
+            "retrieved_task": {
+              "recorded": 34,
+              "solved": 5
+            }
+          }
+        },
+        "pick_cool_then_place_in_recep": {
+          "units": 34,
+          "arms": {
+            "mismatched_type": {
+              "recorded": 34,
+              "solved": 6
+            },
+            "none": {
+              "recorded": 34,
+              "solved": 3
+            },
+            "placebo": {
+              "recorded": 34,
+              "solved": 2
+            },
+            "retrieved_task": {
+              "recorded": 34,
+              "solved": 10
+            }
+          }
+        },
+        "pick_heat_then_place_in_recep": {
+          "units": 32,
+          "arms": {
+            "mismatched_type": {
+              "recorded": 32,
+              "solved": 7
+            },
+            "none": {
+              "recorded": 32,
+              "solved": 3
+            },
+            "placebo": {
+              "recorded": 32,
+              "solved": 3
+            },
+            "retrieved_task": {
+              "recorded": 32,
+              "solved": 12
+            }
+          }
+        }
+      }
+    },
+    "v6": {
+      "units": 300,
+      "arms": {
+        "none": {
+          "recorded": 300,
+          "solved": 160
+        },
+        "placebo": {
+          "recorded": 300,
+          "solved": 143
+        },
+        "retrieved_plan": {
+          "recorded": 300,
+          "solved": 182
+        },
+        "retrieved_steps": {
+          "recorded": 300,
+          "solved": 184
+        },
+        "retrieved_task": {
+          "recorded": 300,
+          "solved": 182
+        }
+      },
+      "complete": 300,
+      "by_type": {
+        "pick_and_place_simple": {
+          "units": 46,
+          "arms": {
+            "none": {
+              "recorded": 46,
+              "solved": 41
+            },
+            "placebo": {
+              "recorded": 46,
+              "solved": 42
+            },
+            "retrieved_plan": {
+              "recorded": 46,
+              "solved": 40
+            },
+            "retrieved_steps": {
+              "recorded": 46,
+              "solved": 40
+            },
+            "retrieved_task": {
+              "recorded": 46,
+              "solved": 42
+            }
+          }
+        },
+        "pick_two_obj_and_place": {
+          "units": 53,
+          "arms": {
+            "none": {
+              "recorded": 53,
+              "solved": 29
+            },
+            "placebo": {
+              "recorded": 53,
+              "solved": 17
+            },
+            "retrieved_plan": {
+              "recorded": 53,
+              "solved": 22
+            },
+            "retrieved_steps": {
+              "recorded": 53,
+              "solved": 21
+            },
+            "retrieved_task": {
+              "recorded": 53,
+              "solved": 12
+            }
+          }
+        },
+        "look_at_obj_in_light": {
+          "units": 50,
+          "arms": {
+            "none": {
+              "recorded": 50,
+              "solved": 25
+            },
+            "placebo": {
+              "recorded": 50,
+              "solved": 23
+            },
+            "retrieved_plan": {
+              "recorded": 50,
+              "solved": 38
+            },
+            "retrieved_steps": {
+              "recorded": 50,
+              "solved": 25
+            },
+            "retrieved_task": {
+              "recorded": 50,
+              "solved": 30
+            }
+          }
+        },
+        "pick_clean_then_place_in_recep": {
+          "units": 53,
+          "arms": {
+            "none": {
+              "recorded": 53,
+              "solved": 16
+            },
+            "placebo": {
+              "recorded": 53,
+              "solved": 18
+            },
+            "retrieved_plan": {
+              "recorded": 53,
+              "solved": 22
+            },
+            "retrieved_steps": {
+              "recorded": 53,
+              "solved": 27
+            },
+            "retrieved_task": {
+              "recorded": 53,
+              "solved": 30
+            }
+          }
+        },
+        "pick_cool_then_place_in_recep": {
+          "units": 49,
+          "arms": {
+            "none": {
+              "recorded": 49,
+              "solved": 20
+            },
+            "placebo": {
+              "recorded": 49,
+              "solved": 17
+            },
+            "retrieved_plan": {
+              "recorded": 49,
+              "solved": 25
+            },
+            "retrieved_steps": {
+              "recorded": 49,
+              "solved": 38
+            },
+            "retrieved_task": {
+              "recorded": 49,
+              "solved": 32
+            }
+          }
+        },
+        "pick_heat_then_place_in_recep": {
+          "units": 49,
+          "arms": {
+            "none": {
+              "recorded": 49,
+              "solved": 29
+            },
+            "placebo": {
+              "recorded": 49,
+              "solved": 26
+            },
+            "retrieved_plan": {
+              "recorded": 49,
+              "solved": 35
+            },
+            "retrieved_steps": {
+              "recorded": 49,
+              "solved": 33
+            },
+            "retrieved_task": {
+              "recorded": 49,
+              "solved": 36
+            }
+          }
+        }
+      }
+    }
+  },
+  "overlaps": {
+    "ds-pilot-normal": {
+      "ds-pilot-normal": 20,
+      "ds-pilot-hard": 20,
+      "ds-hard-1": 0,
+      "ds-hard-2": 0,
+      "nemo-pilot": 0,
+      "nemo-1-pilot-r3": 0,
+      "nemo-floor": 0,
+      "nemo-1": 0,
+      "v6": 20
+    },
+    "ds-pilot-hard": {
+      "ds-pilot-normal": 20,
+      "ds-pilot-hard": 20,
+      "ds-hard-1": 0,
+      "ds-hard-2": 0,
+      "nemo-pilot": 0,
+      "nemo-1-pilot-r3": 0,
+      "nemo-floor": 0,
+      "nemo-1": 0,
+      "v6": 20
+    },
+    "ds-hard-1": {
+      "ds-pilot-normal": 0,
+      "ds-pilot-hard": 0,
+      "ds-hard-1": 195,
+      "ds-hard-2": 99,
+      "nemo-pilot": 19,
+      "nemo-1-pilot-r3": 20,
+      "nemo-floor": 100,
+      "nemo-1": 195,
+      "v6": 195
+    },
+    "ds-hard-2": {
+      "ds-pilot-normal": 0,
+      "ds-pilot-hard": 0,
+      "ds-hard-1": 99,
+      "ds-hard-2": 100,
+      "nemo-pilot": 10,
+      "nemo-1-pilot-r3": 10,
+      "nemo-floor": 49,
+      "nemo-1": 100,
+      "v6": 100
+    },
+    "nemo-pilot": {
+      "ds-pilot-normal": 0,
+      "ds-pilot-hard": 0,
+      "ds-hard-1": 19,
+      "ds-hard-2": 10,
+      "nemo-pilot": 19,
+      "nemo-1-pilot-r3": 19,
+      "nemo-floor": 0,
+      "nemo-1": 19,
+      "v6": 19
+    },
+    "nemo-1-pilot-r3": {
+      "ds-pilot-normal": 0,
+      "ds-pilot-hard": 0,
+      "ds-hard-1": 20,
+      "ds-hard-2": 10,
+      "nemo-pilot": 19,
+      "nemo-1-pilot-r3": 20,
+      "nemo-floor": 0,
+      "nemo-1": 20,
+      "v6": 20
+    },
+    "nemo-floor": {
+      "ds-pilot-normal": 0,
+      "ds-pilot-hard": 0,
+      "ds-hard-1": 100,
+      "ds-hard-2": 49,
+      "nemo-pilot": 0,
+      "nemo-1-pilot-r3": 0,
+      "nemo-floor": 100,
+      "nemo-1": 100,
+      "v6": 100
+    },
+    "nemo-1": {
+      "ds-pilot-normal": 0,
+      "ds-pilot-hard": 0,
+      "ds-hard-1": 195,
+      "ds-hard-2": 100,
+      "nemo-pilot": 19,
+      "nemo-1-pilot-r3": 20,
+      "nemo-floor": 100,
+      "nemo-1": 200,
+      "v6": 200
+    },
+    "v6": {
+      "ds-pilot-normal": 20,
+      "ds-pilot-hard": 20,
+      "ds-hard-1": 195,
+      "ds-hard-2": 100,
+      "nemo-pilot": 19,
+      "nemo-1-pilot-r3": 20,
+      "nemo-floor": 100,
+      "nemo-1": 200,
+      "v6": 300
+    }
+  },
+  "netByType": {
+    "ds-hard-1": {
+      "all": {
+        "n": 193,
+        "gains": 43,
+        "losses": 1,
+        "net": 42
+      },
+      "types": {
+        "pick_and_place_simple": {
+          "n": 29,
+          "gains": 1,
+          "losses": 0,
+          "net": 1
+        },
+        "pick_two_obj_and_place": {
+          "n": 38,
+          "gains": 2,
+          "losses": 0,
+          "net": 2
+        },
+        "look_at_obj_in_light": {
+          "n": 31,
+          "gains": 4,
+          "losses": 0,
+          "net": 4
+        },
+        "pick_clean_then_place_in_recep": {
+          "n": 32,
+          "gains": 4,
+          "losses": 1,
+          "net": 3
+        },
+        "pick_cool_then_place_in_recep": {
+          "n": 32,
+          "gains": 6,
+          "losses": 0,
+          "net": 6
+        },
+        "pick_heat_then_place_in_recep": {
+          "n": 31,
+          "gains": 26,
+          "losses": 0,
+          "net": 26
+        }
+      }
+    },
+    "v6": {
+      "all": {
+        "n": 300,
+        "gains": 72,
+        "losses": 33,
+        "net": 39
+      },
+      "types": {
+        "pick_and_place_simple": {
+          "n": 46,
+          "gains": 2,
+          "losses": 2,
+          "net": 0
+        },
+        "pick_two_obj_and_place": {
+          "n": 53,
+          "gains": 8,
+          "losses": 13,
+          "net": -5
+        },
+        "look_at_obj_in_light": {
+          "n": 50,
+          "gains": 12,
+          "losses": 5,
+          "net": 7
+        },
+        "pick_clean_then_place_in_recep": {
+          "n": 53,
+          "gains": 16,
+          "losses": 4,
+          "net": 12
+        },
+        "pick_cool_then_place_in_recep": {
+          "n": 49,
+          "gains": 20,
+          "losses": 5,
+          "net": 15
+        },
+        "pick_heat_then_place_in_recep": {
+          "n": 49,
+          "gains": 14,
+          "losses": 4,
+          "net": 10
+        }
+      }
+    },
+    "nemo-floor": {
+      "all": {
+        "n": 100,
+        "gains": 20,
+        "losses": 0,
+        "net": 20
+      },
+      "types": {
+        "pick_and_place_simple": {
+          "n": 16,
+          "gains": 9,
+          "losses": 0,
+          "net": 9
+        },
+        "pick_two_obj_and_place": {
+          "n": 20,
+          "gains": 2,
+          "losses": 0,
+          "net": 2
+        },
+        "look_at_obj_in_light": {
+          "n": 15,
+          "gains": 2,
+          "losses": 0,
+          "net": 2
+        },
+        "pick_clean_then_place_in_recep": {
+          "n": 18,
+          "gains": 3,
+          "losses": 0,
+          "net": 3
+        },
+        "pick_cool_then_place_in_recep": {
+          "n": 14,
+          "gains": 0,
+          "losses": 0,
+          "net": 0
+        },
+        "pick_heat_then_place_in_recep": {
+          "n": 17,
+          "gains": 4,
+          "losses": 0,
+          "net": 4
+        }
+      }
+    },
+    "nemo-1": {
+      "all": {
+        "n": 200,
+        "gains": 44,
+        "losses": 18,
+        "net": 26
+      },
+      "types": {
+        "pick_and_place_simple": {
+          "n": 30,
+          "gains": 6,
+          "losses": 4,
+          "net": 2
+        },
+        "pick_two_obj_and_place": {
+          "n": 38,
+          "gains": 5,
+          "losses": 6,
+          "net": -1
+        },
+        "look_at_obj_in_light": {
+          "n": 32,
+          "gains": 9,
+          "losses": 5,
+          "net": 4
+        },
+        "pick_clean_then_place_in_recep": {
+          "n": 34,
+          "gains": 5,
+          "losses": 1,
+          "net": 4
+        },
+        "pick_cool_then_place_in_recep": {
+          "n": 34,
+          "gains": 9,
+          "losses": 1,
+          "net": 8
+        },
+        "pick_heat_then_place_in_recep": {
+          "n": 32,
+          "gains": 10,
+          "losses": 1,
+          "net": 9
+        }
+      }
+    }
+  },
+  "cross_run": {
+    "retrieved_task": {
+      "n": 99,
+      "gains": 1,
+      "losses": 4,
+      "net": -3
+    },
+    "placebo": {
+      "n": 99,
+      "gains": 7,
+      "losses": 8,
+      "net": -1
+    }
+  },
+  "ds1_missing": {
+    "planned_proxy": "nemo-1 observed cohort (source note says identical planned jobs)",
+    "fully_unobserved": 5,
+    "absent_cells": 25,
+    "shared_memory_arm_cells": 581
+  },
+  "pilot_qwen": {
+    "units": 20,
+    "arms": {
+      "none": {
+        "recorded": 20,
+        "solved": 10
+      },
+      "placebo": {
+        "recorded": 20,
+        "solved": 10
+      },
+      "retrieved_plan": {
+        "recorded": 20,
+        "solved": 13
+      },
+      "retrieved_steps": {
+        "recorded": 20,
+        "solved": 13
+      },
+      "retrieved_task": {
+        "recorded": 20,
+        "solved": 11
+      }
+    }
+  },
+  "checks": [
+    {
+      "label": "DeepSeek pilot identity and observed exclusion",
+      "lines": "109,123",
+      "actual": [
+        20,
+        0
+      ],
+      "expected": [
+        20,
+        0
+      ],
+      "match": true
+    },
+    {
+      "label": "Qwen seed-0 pilot successes",
+      "lines": "115-116",
+      "actual": [
+        10,
+        11
+      ],
+      "expected": [
+        10,
+        11
+      ],
+      "match": true
+    },
+    {
+      "label": "Nemo r2 recorded units and arm counts",
+      "lines": "126-127",
+      "actual": [
+        19,
+        {
+          "recorded": 14,
+          "solved": 0
+        },
+        {
+          "recorded": 17,
+          "solved": 0
+        },
+        {
+          "recorded": 17,
+          "solved": 3
+        },
+        {
+          "recorded": 17,
+          "solved": 1
+        }
+      ],
+      "expected": [
+        19,
+        {
+          "recorded": 14,
+          "solved": 0
+        },
+        {
+          "recorded": 17,
+          "solved": 0
+        },
+        {
+          "recorded": 17,
+          "solved": 3
+        },
+        {
+          "recorded": 17,
+          "solved": 1
+        }
+      ],
+      "match": true
+    },
+    {
+      "label": "Nemo r2 observed subset of r3; r3 excluded from floor and included in main",
+      "lines": "132-135,293,365",
+      "actual": [
+        19,
+        0,
+        20
+      ],
+      "expected": [
+        19,
+        0,
+        20
+      ],
+      "match": true
+    },
+    {
+      "label": "DS1 recorded arms",
+      "lines": "159",
+      "actual": [
+        194,
+        193,
+        195,
+        193
+      ],
+      "expected": [
+        194,
+        193,
+        195,
+        193
+      ],
+      "match": true
+    },
+    {
+      "label": "DS1 heat marginal totals",
+      "lines": "203-204",
+      "actual": [
+        4,
+        3,
+        29
+      ],
+      "expected": [
+        4,
+        3,
+        29
+      ],
+      "match": true
+    },
+    {
+      "label": "DS2 shared games",
+      "lines": "225,229,280",
+      "actual": 99,
+      "expected": 99,
+      "match": true
+    },
+    {
+      "label": "DS2 heat marginal totals and clean placebo",
+      "lines": "276-278",
+      "actual": [
+        4,
+        10,
+        10,
+        14,
+        15
+      ],
+      "expected": [
+        4,
+        10,
+        10,
+        14,
+        15
+      ],
+      "match": true
+    },
+    {
+      "label": "DS2 cross-run shifts, task and placebo",
+      "lines": "280-281",
+      "actual": [
+        {
+          "n": 99,
+          "gains": 1,
+          "losses": 4,
+          "net": -3
+        },
+        {
+          "n": 99,
+          "gains": 7,
+          "losses": 8,
+          "net": -1
+        }
+      ],
+      "expected": [
+        {
+          "n": 99,
+          "gains": 1,
+          "losses": 4,
+          "net": -3
+        },
+        {
+          "n": 99,
+          "gains": 7,
+          "losses": 8,
+          "net": -1
+        }
+      ],
+      "match": true
+    },
+    {
+      "label": "NEMO-FLOOR subset of observed DS1 games",
+      "lines": "293",
+      "actual": 100,
+      "expected": 100,
+      "match": true
+    },
+    {
+      "label": "NEMO-FLOOR type totals",
+      "lines": "324-331",
+      "actual": [
+        [
+          16,
+          10
+        ],
+        [
+          20,
+          2
+        ],
+        [
+          15,
+          3
+        ],
+        [
+          18,
+          3
+        ],
+        [
+          14,
+          0
+        ],
+        [
+          17,
+          4
+        ]
+      ],
+      "expected": [
+        [
+          16,
+          10
+        ],
+        [
+          20,
+          2
+        ],
+        [
+          15,
+          3
+        ],
+        [
+          18,
+          3
+        ],
+        [
+          14,
+          0
+        ],
+        [
+          17,
+          4
+        ]
+      ],
+      "match": true
+    },
+    {
+      "label": "NEMO-FLOOR placebo success types",
+      "lines": "333",
+      "actual": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "label": "NEMO-1 shared memory-arm cells (not source identity)",
+      "lines": "362-363",
+      "actual": 581,
+      "expected": 581,
+      "match": true
+    },
+    {
+      "label": "NEMO-1 type table",
+      "lines": "439-446",
+      "actual": [
+        [
+          30,
+          18,
+          21,
+          23,
+          21
+        ],
+        [
+          38,
+          7,
+          8,
+          7,
+          5
+        ],
+        [
+          32,
+          12,
+          8,
+          12,
+          7
+        ],
+        [
+          34,
+          3,
+          1,
+          5,
+          7
+        ],
+        [
+          34,
+          3,
+          2,
+          10,
+          6
+        ],
+        [
+          32,
+          3,
+          3,
+          12,
+          7
+        ]
+      ],
+      "expected": [
+        [
+          30,
+          18,
+          21,
+          23,
+          21
+        ],
+        [
+          38,
+          7,
+          8,
+          7,
+          5
+        ],
+        [
+          32,
+          12,
+          8,
+          12,
+          7
+        ],
+        [
+          34,
+          3,
+          1,
+          5,
+          7
+        ],
+        [
+          34,
+          3,
+          2,
+          10,
+          6
+        ],
+        [
+          32,
+          3,
+          3,
+          12,
+          7
+        ]
+      ],
+      "match": true
+    },
+    {
+      "label": "Across-studies net gains (printed numeric cells only)",
+      "lines": "464-467",
+      "actual": [
+        [
+          42,
+          26,
+          9
+        ],
+        [
+          39,
+          10,
+          27
+        ],
+        [
+          20,
+          4,
+          9
+        ],
+        [
+          26,
+          9,
+          12,
+          2
+        ]
+      ],
+      "expected": [
+        [
+          42,
+          26,
+          9
+        ],
+        [
+          39,
+          10,
+          27
+        ],
+        [
+          20,
+          4,
+          9
+        ],
+        [
+          26,
+          9,
+          12,
+          2
+        ]
+      ],
+      "match": true
+    },
+    {
+      "label": "All observed units in V6; main Nemo contains DS1/DS2/floor observed cohorts",
+      "lines": "470-471",
+      "actual": [
+        [],
+        []
+      ],
+      "expected": [
+        [],
+        []
+      ],
+      "match": true
+    }
+  ]
+}
