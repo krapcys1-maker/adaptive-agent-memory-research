@@ -27,7 +27,7 @@ or want to be credited under another name, open an issue.
 | Contributor | Contribution |
 |---|---|
 | [@2018cx](https://github.com/2018cx) | Independent CPU re-check of the V5B retrieval and rendering parity certificate, including input SHA-256 verification and a negative control ([#277](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/277), [reproduction and logs](data/contrib/2018cx-v5b-parity-recheck/README.md)). |
-| [@Yusyer174](https://github.com/Yusyer174) | Partial outside recheck of the November 2026 side-run statistics from the public per-game tables, in separate code, towards [#261](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/261) ([#283](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/283), open). It found two rounding errors in the V6 addendum, corrected in an [erratum](docs/11-research-laboratory/errata/2026-12-01-alfworld-ladder-r4-v6-d8-addendum-rounding.md). |
+| [@Yusyer174](https://github.com/Yusyer174) | Partial outside recheck of the November 2026 side-run statistics from the public per-game tables, in separate code, towards [#261](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/261) ([#283](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/283), merged). It found two rounding errors in the V6 addendum, corrected in an [erratum](docs/11-research-laboratory/errata/2026-12-01-alfworld-ladder-r4-v6-d8-addendum-rounding.md). |
 
 ## Software
 
