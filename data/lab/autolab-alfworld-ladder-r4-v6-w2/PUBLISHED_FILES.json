@@ -1,0 +1,118 @@
+{
+ "task": "autolab ALFWORLD-LADDER-R4-V6-W2",
+ "published": [
+  {
+   "path": "README.md",
+   "target": "data/lab/autolab-alfworld-ladder-r4-v6-w2/README.md",
+   "sha256": "e2cbc3f0321beba511da1df32a92d944530b7194600e0c593be35d1cad025c6e",
+   "sha256_source": "e2cbc3f0321beba511da1df32a92d944530b7194600e0c593be35d1cad025c6e",
+   "bytes": 6323,
+   "edits": [
+    "none"
+   ]
+  },
+  {
+   "path": "knowledge.jsonl",
+   "target": "data/lab/autolab-alfworld-ladder-r4-v6-w2/knowledge.jsonl",
+   "sha256": "f70eabbbd7872f56c9b03064f2cc4323db9b1f27e0b3f2a93be77d45142c8e95",
+   "sha256_source": "f70eabbbd7872f56c9b03064f2cc4323db9b1f27e0b3f2a93be77d45142c8e95",
+   "bytes": 202547,
+   "edits": [
+    "none"
+   ]
+  },
+  {
+   "path": "PROVENANCE.json",
+   "target": "data/lab/autolab-alfworld-ladder-r4-v6-w2/PROVENANCE.json",
+   "sha256": "6dd97a8cb2d63fd462fe12af2dbdfd6e205c4b1e316eadbc2863ae6be3b1cf68",
+   "sha256_source": "6dd97a8cb2d63fd462fe12af2dbdfd6e205c4b1e316eadbc2863ae6be3b1cf68",
+   "bytes": 2694,
+   "edits": [
+    "none"
+   ]
+  },
+  {
+   "path": "verify_provenance.py",
+   "target": "data/lab/autolab-alfworld-ladder-r4-v6-w2/verify_provenance.py",
+   "sha256": "e5479cfbdc7bf8dc26894da0081a9f7b1887d256110e28eb746559ebcb847408",
+   "sha256_source": "e5479cfbdc7bf8dc26894da0081a9f7b1887d256110e28eb746559ebcb847408",
+   "bytes": 1500,
+   "edits": [
+    "none"
+   ]
+  },
+  {
+   "path": "per_unit.csv",
+   "target": "data/lab/autolab-alfworld-ladder-r4-v6-w2/per_unit.csv",
+   "sha256": "63fec6f8fe988125481e6e219caf441f634bd228d8550ef8930219b32d88f4ae",
+   "sha256_source": "63fec6f8fe988125481e6e219caf441f634bd228d8550ef8930219b32d88f4ae",
+   "bytes": 105097,
+   "edits": [
+    "none"
+   ]
+  },
+  {
+   "path": "sensitivity.json",
+   "target": "data/lab/autolab-alfworld-ladder-r4-v6-w2/sensitivity.json",
+   "sha256": "532046391ff0d38add745fda43186b3533ef2788682ed0248d117f2a75e19e56",
+   "sha256_source": "532046391ff0d38add745fda43186b3533ef2788682ed0248d117f2a75e19e56",
+   "bytes": 45999,
+   "edits": [
+    "none"
+   ]
+  },
+  {
+   "path": "NV_BASELINE.json",
+   "target": "data/lab/autolab-alfworld-ladder-r4-v6-w2/NV_BASELINE.json",
+   "sha256": "4c8dfcdd3b055a3c38ba1ea5a94ce102f4fa99d461f15259ad7b1e36bc23ec59",
+   "sha256_source": "4c8dfcdd3b055a3c38ba1ea5a94ce102f4fa99d461f15259ad7b1e36bc23ec59",
+   "bytes": 2392,
+   "edits": [
+    "none"
+   ]
+  }
+ ],
+ "private": [
+  {
+   "to": "private/autolab/ALFWORLD-LADDER-R4-V6-W2/final",
+   "files": 7,
+   "moved": false,
+   "what": "pakiet final (rejestr, pochodzenie)"
+  },
+  {
+   "to": "private/autolab/ALFWORLD-LADDER-R4-V6-W2/raw/c1",
+   "files": 5,
+   "moved": false,
+   "what": "surowe dane przebiegu c1"
+  },
+  {
+   "to": "private/autolab/ALFWORLD-LADDER-R4-V6-W2/control/c0-pc-r0",
+   "files": 5,
+   "moved": false,
+   "what": "surowe dane kontroli pozytywnej c0-pc-r0"
+  },
+  {
+   "to": "private/autolab/ALFWORLD-LADDER-R4-V6-W2/control/c0-pc-r1",
+   "files": 5,
+   "moved": false,
+   "what": "surowe dane kontroli pozytywnej c0-pc-r1"
+  },
+  {
+   "to": "private/autolab/ALFWORLD-LADDER-R4-V6-W2/control/c0-pc-r2-1",
+   "files": 6,
+   "moved": false,
+   "what": "surowe dane kontroli pozytywnej c0-pc-r2-1"
+  }
+ ],
+ "paths_are_relative": true,
+ "protected_check": {
+  "result": "withheld",
+  "withheld": [
+   "pakiet final (rejestr, pochodzenie)",
+   "surowe dane przebiegu c1",
+   "surowe dane kontroli pozytywnej c0-pc-r0",
+   "surowe dane kontroli pozytywnej c0-pc-r1",
+   "surowe dane kontroli pozytywnej c0-pc-r2-1"
+  ]
+ }
+}

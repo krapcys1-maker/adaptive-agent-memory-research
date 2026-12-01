@@ -1,0 +1,82 @@
+{
+ "program": "ALFWORLD-LADDER-R4-V6-W2",
+ "goal": "Czy ramię experience_memory, czyli pakiet z certyfikatu parytetu wywoływany przez API z tym samym bankiem i tą samą regułą dwóch przejść najbardziej podobnych celem, ma u Qwen3-4B w trybie normalnym ważny wynik experience_memory − placebo z dolną granicą 95% CI > 0 na 206 świeżych grach train z zarezerwowanej puli, rozłącznych po rodzinach z bankiem i z grami V4–V6?",
+ "domain": "command-run",
+ "objects": 40,
+ "knowledge_sha256": "f70eabbbd7872f56c9b03064f2cc4323db9b1f27e0b3f2a93be77d45142c8e95",
+ "integrity_problems": [],
+ "raw": [
+  {
+   "run": "run:4c5c1c7c04f21337",
+   "raw_sha256": "b27db72ba5242bb8e05f572169be22cdee14168062c6cbf398fc1749a3a4b88c",
+   "records": 618,
+   "file": "raw.jsonl",
+   "location": "private/autolab/ALFWORLD-LADDER-R4-V6-W2/raw/c1/raw.jsonl"
+  }
+ ],
+ "per_unit": {
+  "written": true,
+  "rows": 618,
+  "columns": [
+   "cycle",
+   "unit",
+   "arm",
+   "seed",
+   "solved",
+   "steps",
+   "empty_retries",
+   "invalid_no_action_tag",
+   "invalid_actions",
+   "memory_tokens",
+   "truncated",
+   "untagged_not_truncated",
+   "top1_similarity",
+   "memory_similarity",
+   "mismatched_length_diff",
+   "overlap_with_retrieved",
+   "tokens",
+   "block_length_diff",
+   "content_tokens",
+   "matched_block_tokens",
+   "min_tokens",
+   "package_excluded_items",
+   "prompt_parity_mismatch_steps",
+   "prompt_parity_steps",
+   "sources_parity",
+   "n_memory_sources",
+   "error"
+  ],
+  "protocol_counters": [],
+  "coverage": {
+   "solved": "618/618",
+   "steps": "618/618",
+   "empty_retries": "618/618",
+   "invalid_no_action_tag": "618/618",
+   "invalid_actions": "618/618",
+   "memory_tokens": "618/618",
+   "truncated": "618/618",
+   "untagged_not_truncated": "618/618",
+   "top1_similarity": "618/618",
+   "memory_similarity": "206/618",
+   "mismatched_length_diff": "0/618",
+   "overlap_with_retrieved": "0/618",
+   "tokens": "618/618",
+   "block_length_diff": "412/618",
+   "content_tokens": "412/618",
+   "matched_block_tokens": "412/618",
+   "min_tokens": "618/618",
+   "package_excluded_items": "206/618",
+   "prompt_parity_mismatch_steps": "618/618",
+   "prompt_parity_steps": "618/618",
+   "sources_parity": "206/618"
+  },
+  "empty_cell": "brak odczytu w rekordzie (nie zero)",
+  "check": {
+   "comparisons_checked": 1,
+   "mismatches": []
+  }
+ },
+ "generated_by": "kordynator autolab (eksport)",
+ "exported_at": "2026-11-30T16:01:17.425130+00:00",
+ "note": "Każdy obiekt ma sha256 z kanonicznego JSON (rodzaj, program, treść, rodzice); sprawdzenie: python verify_provenance.py knowledge.jsonl"
+}
