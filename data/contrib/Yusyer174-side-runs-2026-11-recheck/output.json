@@ -1,0 +1,1473 @@
+{
+  "scope": "partial public-table numerical recheck; bootstrap endpoints and private-log claims not audited",
+  "row_counts": {
+    "d8-v5b-pilot": 114,
+    "d8-v6": 300,
+    "ds-hard-1": 775,
+    "ds-hard-2": 400,
+    "ds-pilot-hard": 40,
+    "ds-pilot-normal": 40,
+    "nemo-1": 800,
+    "nemo-1-pilot-r3": 80,
+    "nemo-floor": 300,
+    "nemo-pilot": 65,
+    "v5": 804,
+    "v5b-seed1": 402,
+    "v6": 1500,
+    "v6-seed1": 600
+  },
+  "comparisons": [
+    {
+      "label": "DS1 Q1 L169",
+      "source_a": "ds-hard-1",
+      "arm_a": "retrieved_task",
+      "source_b": "ds-hard-1",
+      "arm_b": "placebo",
+      "group": "all",
+      "n": 193,
+      "gains": 43,
+      "losses": 1,
+      "rate_a": 0.9689119171,
+      "rate_b": 0.7512953368,
+      "difference": 0.2176165803,
+      "p_exact": 5.115907697e-12,
+      "newcombe10": [
+        0.1582972833,
+        0.281754964
+      ]
+    },
+    {
+      "label": "DS1 Q2 L170",
+      "source_a": "ds-hard-1",
+      "arm_a": "retrieved_task",
+      "source_b": "ds-hard-1",
+      "arm_b": "mismatched_type",
+      "group": "all",
+      "n": 189,
+      "gains": 32,
+      "losses": 2,
+      "rate_a": 0.9682539683,
+      "rate_b": 0.8095238095,
+      "difference": 0.1587301587,
+      "p_exact": 6.938353181e-8,
+      "newcombe10": [
+        0.1030810385,
+        0.2199202608
+      ]
+    },
+    {
+      "label": "DS1 Q3 L171",
+      "source_a": "ds-hard-1",
+      "arm_a": "mismatched_type",
+      "source_b": "ds-hard-1",
+      "arm_b": "none",
+      "group": "all",
+      "n": 189,
+      "gains": 21,
+      "losses": 9,
+      "rate_a": 0.8095238095,
+      "rate_b": 0.746031746,
+      "difference": 0.06349206349,
+      "p_exact": 0.04277394526,
+      "newcombe10": [
+        0.006236280681,
+        0.1212884732
+      ]
+    },
+    {
+      "label": "DS1 descriptive L174",
+      "source_a": "ds-hard-1",
+      "arm_a": "retrieved_task",
+      "source_b": "ds-hard-1",
+      "arm_b": "none",
+      "group": "all",
+      "n": 194,
+      "gains": 44,
+      "losses": 1,
+      "rate_a": 0.9690721649,
+      "rate_b": 0.7474226804,
+      "difference": 0.2216494845,
+      "p_exact": 2.614797268e-12,
+      "newcombe10": [
+        0.1620891792,
+        0.2858858834
+      ]
+    },
+    {
+      "label": "DS1 descriptive L175",
+      "source_a": "ds-hard-1",
+      "arm_a": "placebo",
+      "source_b": "ds-hard-1",
+      "arm_b": "none",
+      "group": "all",
+      "n": 193,
+      "gains": 13,
+      "losses": 12,
+      "rate_a": 0.7512953368,
+      "rate_b": 0.7461139896,
+      "difference": 0.00518134715,
+      "p_exact": 1,
+      "newcombe10": [
+        -0.04697868962,
+        0.05738096856
+      ]
+    },
+    {
+      "label": "DS2 P1 L243",
+      "source_a": "ds-hard-2",
+      "arm_a": "retrieved_plan",
+      "source_b": "ds-hard-2",
+      "arm_b": "placebo",
+      "group": "all",
+      "n": 100,
+      "gains": 15,
+      "losses": 2,
+      "rate_a": 0.89,
+      "rate_b": 0.76,
+      "difference": 0.13,
+      "p_exact": 0.002349853516,
+      "newcombe10": [
+        0.05079375141,
+        0.2132651862
+      ]
+    },
+    {
+      "label": "DS2 P2 L244",
+      "source_a": "ds-hard-2",
+      "arm_a": "retrieved_steps",
+      "source_b": "ds-hard-2",
+      "arm_b": "placebo",
+      "group": "all",
+      "n": 100,
+      "gains": 18,
+      "losses": 3,
+      "rate_a": 0.91,
+      "rate_b": 0.76,
+      "difference": 0.15,
+      "p_exact": 0.001489639282,
+      "newcombe10": [
+        0.06238157673,
+        0.2403654892
+      ]
+    },
+    {
+      "label": "DS2 S0 L245",
+      "source_a": "ds-hard-2",
+      "arm_a": "retrieved_task",
+      "source_b": "ds-hard-2",
+      "arm_b": "placebo",
+      "group": "all",
+      "n": 100,
+      "gains": 21,
+      "losses": 2,
+      "rate_a": 0.95,
+      "rate_b": 0.76,
+      "difference": 0.19,
+      "p_exact": 0.00006604194641,
+      "newcombe10": [
+        0.1011509872,
+        0.282733599
+      ]
+    },
+    {
+      "label": "DS2 S1 L246",
+      "source_a": "ds-hard-2",
+      "arm_a": "retrieved_plan",
+      "source_b": "ds-hard-2",
+      "arm_b": "retrieved_steps",
+      "group": "all",
+      "n": 100,
+      "gains": 3,
+      "losses": 5,
+      "rate_a": 0.89,
+      "rate_b": 0.91,
+      "difference": -0.02,
+      "p_exact": 0.7265625,
+      "newcombe10": [
+        -0.08601899487,
+        0.04339962429
+      ]
+    },
+    {
+      "label": "DS2 S3 L248",
+      "source_a": "ds-hard-2",
+      "arm_a": "retrieved_plan",
+      "source_b": "ds-hard-2",
+      "arm_b": "retrieved_task",
+      "group": "all",
+      "n": 100,
+      "gains": 1,
+      "losses": 7,
+      "rate_a": 0.89,
+      "rate_b": 0.95,
+      "difference": -0.06,
+      "p_exact": 0.0703125,
+      "newcombe10": [
+        -0.1289535053,
+        -0.0005871724677
+      ]
+    },
+    {
+      "label": "DS2 S3 L249",
+      "source_a": "ds-hard-2",
+      "arm_a": "retrieved_steps",
+      "source_b": "ds-hard-2",
+      "arm_b": "retrieved_task",
+      "group": "all",
+      "n": 100,
+      "gains": 0,
+      "losses": 4,
+      "rate_a": 0.91,
+      "rate_b": 0.95,
+      "difference": -0.04,
+      "p_exact": 0.125,
+      "newcombe10": [
+        -0.09797516153,
+        0.006997266433
+      ]
+    },
+    {
+      "label": "FLOOR L309",
+      "source_a": "nemo-floor",
+      "arm_a": "retrieved_task",
+      "source_b": "nemo-floor",
+      "arm_b": "placebo",
+      "group": "all",
+      "n": 100,
+      "gains": 20,
+      "losses": 0,
+      "rate_a": 0.22,
+      "rate_b": 0.02,
+      "difference": 0.2,
+      "p_exact": 0.000001907348633,
+      "newcombe10": [
+        0.121770308,
+        0.2891998599
+      ]
+    },
+    {
+      "label": "FLOOR L310",
+      "source_a": "nemo-floor",
+      "arm_a": "retrieved_task",
+      "source_b": "nemo-floor",
+      "arm_b": "none",
+      "group": "all",
+      "n": 100,
+      "gains": 21,
+      "losses": 0,
+      "rate_a": 0.22,
+      "rate_b": 0.01,
+      "difference": 0.21,
+      "p_exact": 9.536743164e-7,
+      "newcombe10": [
+        0.1296618913,
+        0.3005176887
+      ]
+    },
+    {
+      "label": "FLOOR L311",
+      "source_a": "nemo-floor",
+      "arm_a": "placebo",
+      "source_b": "nemo-floor",
+      "arm_b": "none",
+      "group": "all",
+      "n": 100,
+      "gains": 2,
+      "losses": 1,
+      "rate_a": 0.02,
+      "rate_b": 0.01,
+      "difference": 0.01,
+      "p_exact": 1,
+      "newcombe10": [
+        -0.03698653982,
+        0.06080135071
+      ]
+    },
+    {
+      "label": "NEMO1 Q1 L396",
+      "source_a": "nemo-1",
+      "arm_a": "retrieved_task",
+      "source_b": "nemo-1",
+      "arm_b": "placebo",
+      "group": "all",
+      "n": 200,
+      "gains": 44,
+      "losses": 18,
+      "rate_a": 0.345,
+      "rate_b": 0.215,
+      "difference": 0.13,
+      "p_exact": 0.001299002771,
+      "newcombe10": [
+        0.05367547691,
+        0.2045322075
+      ]
+    },
+    {
+      "label": "NEMO1 Q2 L397",
+      "source_a": "nemo-1",
+      "arm_a": "retrieved_task",
+      "source_b": "nemo-1",
+      "arm_b": "mismatched_type",
+      "group": "all",
+      "n": 196,
+      "gains": 37,
+      "losses": 21,
+      "rate_a": 0.3520408163,
+      "rate_b": 0.2704081633,
+      "difference": 0.08163265306,
+      "p_exact": 0.04794032407,
+      "newcombe10": [
+        0.005421739545,
+        0.1565769565
+      ]
+    },
+    {
+      "label": "NEMO1 Q3 L398",
+      "source_a": "nemo-1",
+      "arm_a": "mismatched_type",
+      "source_b": "nemo-1",
+      "arm_b": "none",
+      "group": "all",
+      "n": 196,
+      "gains": 26,
+      "losses": 18,
+      "rate_a": 0.2704081633,
+      "rate_b": 0.2295918367,
+      "difference": 0.04081632653,
+      "p_exact": 0.2912152365,
+      "newcombe10": [
+        -0.02618017502,
+        0.1075937485
+      ]
+    },
+    {
+      "label": "NEMO1 descriptive L401",
+      "source_a": "nemo-1",
+      "arm_a": "retrieved_task",
+      "source_b": "nemo-1",
+      "arm_b": "none",
+      "group": "all",
+      "n": 200,
+      "gains": 39,
+      "losses": 16,
+      "rate_a": 0.345,
+      "rate_b": 0.23,
+      "difference": 0.115,
+      "p_exact": 0.002667262383,
+      "newcombe10": [
+        0.04294841744,
+        0.1856851162
+      ]
+    },
+    {
+      "label": "NEMO1 sensitivity L402",
+      "source_a": "nemo-1",
+      "arm_a": "retrieved_task",
+      "source_b": "nemo-1",
+      "arm_b": "placebo",
+      "group": "all",
+      "n": 180,
+      "gains": 41,
+      "losses": 16,
+      "rate_a": 0.3555555556,
+      "rate_b": 0.2166666667,
+      "difference": 0.1388888889,
+      "p_exact": 0.001263559472,
+      "newcombe10": [
+        0.05768504092,
+        0.2178585279
+      ]
+    },
+    {
+      "label": "NEMO1 sensitivity L403",
+      "source_a": "nemo-1",
+      "arm_a": "retrieved_task",
+      "source_b": "nemo-1",
+      "arm_b": "mismatched_type",
+      "group": "all",
+      "n": 176,
+      "gains": 35,
+      "losses": 19,
+      "rate_a": 0.3636363636,
+      "rate_b": 0.2727272727,
+      "difference": 0.09090909091,
+      "p_exact": 0.0402235641,
+      "newcombe10": [
+        0.009078491694,
+        0.171072155
+      ]
+    },
+    {
+      "label": "v5 seed0 all",
+      "source_a": "v5",
+      "arm_a": "retrieved_task",
+      "source_b": "v5",
+      "arm_b": "none",
+      "group": "all",
+      "n": 201,
+      "gains": 48,
+      "losses": 26,
+      "rate_a": 0.6169154229,
+      "rate_b": 0.5074626866,
+      "difference": 0.1094527363,
+      "p_exact": 0.01407998143,
+      "newcombe10": [
+        0.02589540419,
+        0.1905757012
+      ]
+    },
+    {
+      "label": "v5 seed1 all",
+      "source_a": "v5b-seed1",
+      "arm_a": "retrieved_task",
+      "source_b": "v5b-seed1",
+      "arm_b": "none",
+      "group": "all",
+      "n": 201,
+      "gains": 55,
+      "losses": 20,
+      "rate_a": 0.6865671642,
+      "rate_b": 0.5124378109,
+      "difference": 0.1741293532,
+      "p_exact": 0.00006494900197,
+      "newcombe10": [
+        0.09140379994,
+        0.2531494803
+      ]
+    },
+    {
+      "label": "v5 seed0 transform",
+      "source_a": "v5",
+      "arm_a": "retrieved_task",
+      "source_b": "v5",
+      "arm_b": "none",
+      "group": "transform",
+      "n": 114,
+      "gains": 36,
+      "losses": 13,
+      "rate_a": 0.5877192982,
+      "rate_b": 0.3859649123,
+      "difference": 0.201754386,
+      "p_exact": 0.001402688504,
+      "newcombe10": [
+        0.08355043817,
+        0.3114925434
+      ]
+    },
+    {
+      "label": "v5 seed1 transform",
+      "source_a": "v5b-seed1",
+      "arm_a": "retrieved_task",
+      "source_b": "v5b-seed1",
+      "arm_b": "none",
+      "group": "transform",
+      "n": 114,
+      "gains": 36,
+      "losses": 12,
+      "rate_a": 0.6578947368,
+      "rate_b": 0.4473684211,
+      "difference": 0.2105263158,
+      "p_exact": 0.0007172696734,
+      "newcombe10": [
+        0.09397554928,
+        0.3184596496
+      ]
+    },
+    {
+      "label": "v5 seed0 other",
+      "source_a": "v5",
+      "arm_a": "retrieved_task",
+      "source_b": "v5",
+      "arm_b": "none",
+      "group": "other",
+      "n": 87,
+      "gains": 12,
+      "losses": 13,
+      "rate_a": 0.6551724138,
+      "rate_b": 0.6666666667,
+      "difference": -0.01149425287,
+      "p_exact": 1,
+      "newcombe10": [
+        -0.1244903862,
+        0.1019373154
+      ]
+    },
+    {
+      "label": "v5 seed1 other",
+      "source_a": "v5b-seed1",
+      "arm_a": "retrieved_task",
+      "source_b": "v5b-seed1",
+      "arm_b": "none",
+      "group": "other",
+      "n": 87,
+      "gains": 19,
+      "losses": 8,
+      "rate_a": 0.724137931,
+      "rate_b": 0.5977011494,
+      "difference": 0.1264367816,
+      "p_exact": 0.0522389859,
+      "newcombe10": [
+        0.009381903999,
+        0.2385592698
+      ]
+    },
+    {
+      "label": "v6 seed0 all",
+      "source_a": "v6",
+      "arm_a": "retrieved_task",
+      "source_b": "v6",
+      "arm_b": "placebo",
+      "group": "all",
+      "n": 300,
+      "gains": 72,
+      "losses": 33,
+      "rate_a": 0.6066666667,
+      "rate_b": 0.4766666667,
+      "difference": 0.13,
+      "p_exact": 0.0001783572223,
+      "newcombe10": [
+        0.06381349504,
+        0.1942829699
+      ]
+    },
+    {
+      "label": "v6 seed1 all",
+      "source_a": "v6-seed1",
+      "arm_a": "retrieved_task",
+      "source_b": "v6-seed1",
+      "arm_b": "placebo",
+      "group": "all",
+      "n": 300,
+      "gains": 78,
+      "losses": 31,
+      "rate_a": 0.6133333333,
+      "rate_b": 0.4566666667,
+      "difference": 0.1566666667,
+      "p_exact": 0.000007733924871,
+      "newcombe10": [
+        0.08971704479,
+        0.2212863628
+      ]
+    },
+    {
+      "label": "v6 seed0 transform",
+      "source_a": "v6",
+      "arm_a": "retrieved_task",
+      "source_b": "v6",
+      "arm_b": "placebo",
+      "group": "transform",
+      "n": 151,
+      "gains": 50,
+      "losses": 13,
+      "rate_a": 0.6490066225,
+      "rate_b": 0.4039735099,
+      "difference": 0.2450331126,
+      "p_exact": 0.000003015952085,
+      "newcombe10": [
+        0.1461763056,
+        0.3363516128
+      ]
+    },
+    {
+      "label": "v6 seed1 transform",
+      "source_a": "v6-seed1",
+      "arm_a": "retrieved_task",
+      "source_b": "v6-seed1",
+      "arm_b": "placebo",
+      "group": "transform",
+      "n": 151,
+      "gains": 53,
+      "losses": 12,
+      "rate_a": 0.642384106,
+      "rate_b": 0.3708609272,
+      "difference": 0.2715231788,
+      "p_exact": 2.786234342e-7,
+      "newcombe10": [
+        0.1722653299,
+        0.3623446929
+      ]
+    },
+    {
+      "label": "v6 seed0 other",
+      "source_a": "v6",
+      "arm_a": "retrieved_task",
+      "source_b": "v6",
+      "arm_b": "placebo",
+      "group": "other",
+      "n": 149,
+      "gains": 22,
+      "losses": 20,
+      "rate_a": 0.5637583893,
+      "rate_b": 0.5503355705,
+      "difference": 0.01342281879,
+      "p_exact": 0.8776143288,
+      "newcombe10": [
+        -0.07194216559,
+        0.098434532
+      ]
+    },
+    {
+      "label": "v6 seed1 other",
+      "source_a": "v6-seed1",
+      "arm_a": "retrieved_task",
+      "source_b": "v6-seed1",
+      "arm_b": "placebo",
+      "group": "other",
+      "n": 149,
+      "gains": 25,
+      "losses": 19,
+      "rate_a": 0.5838926174,
+      "rate_b": 0.5436241611,
+      "difference": 0.04026845638,
+      "p_exact": 0.4513808324,
+      "newcombe10": [
+        -0.047221807,
+        0.1266808016
+      ]
+    },
+    {
+      "label": "D8 V6 transform L194",
+      "source_a": "d8-v6",
+      "arm_a": "d8_instruction",
+      "source_b": "v6",
+      "arm_b": "none",
+      "group": "transform",
+      "n": 151,
+      "gains": 29,
+      "losses": 19,
+      "rate_a": 0.4966887417,
+      "rate_b": 0.4304635762,
+      "difference": 0.06622516556,
+      "p_exact": 0.1934126529,
+      "newcombe10": [
+        -0.02383856131,
+        0.1544414194
+      ]
+    },
+    {
+      "label": "D8 V6 transform L194b",
+      "source_a": "v6",
+      "arm_a": "retrieved_task",
+      "source_b": "d8-v6",
+      "arm_b": "d8_instruction",
+      "group": "transform",
+      "n": 151,
+      "gains": 40,
+      "losses": 17,
+      "rate_a": 0.6490066225,
+      "rate_b": 0.4966887417,
+      "difference": 0.1523178808,
+      "p_exact": 0.003201543767,
+      "newcombe10": [
+        0.05535820122,
+        0.2448034665
+      ]
+    },
+    {
+      "label": "D8 V6 other L195",
+      "source_a": "d8-v6",
+      "arm_a": "d8_instruction",
+      "source_b": "v6",
+      "arm_b": "none",
+      "group": "other",
+      "n": 149,
+      "gains": 13,
+      "losses": 29,
+      "rate_a": 0.5302013423,
+      "rate_b": 0.6375838926,
+      "difference": -0.1073825503,
+      "p_exact": 0.01952047278,
+      "newcombe10": [
+        -0.1896045581,
+        -0.0224698556
+      ]
+    },
+    {
+      "label": "D8 V6 other L195b",
+      "source_a": "v6",
+      "arm_a": "retrieved_task",
+      "source_b": "d8-v6",
+      "arm_b": "d8_instruction",
+      "group": "other",
+      "n": 149,
+      "gains": 20,
+      "losses": 15,
+      "rate_a": 0.5637583893,
+      "rate_b": 0.5302013423,
+      "difference": 0.03355704698,
+      "p_exact": 0.4995598332,
+      "newcombe10": [
+        -0.04462897667,
+        0.1109345434
+      ]
+    },
+    {
+      "label": "D8 V6 other L210",
+      "source_a": "v6",
+      "arm_a": "placebo",
+      "source_b": "v6",
+      "arm_b": "none",
+      "group": "other",
+      "n": 149,
+      "gains": 12,
+      "losses": 25,
+      "rate_a": 0.5503355705,
+      "rate_b": 0.6375838926,
+      "difference": -0.08724832215,
+      "p_exact": 0.04703102744,
+      "newcombe10": [
+        -0.1652580953,
+        -0.007242707594
+      ]
+    },
+    {
+      "label": "D8 V6 other L212",
+      "source_a": "d8-v6",
+      "arm_a": "d8_instruction",
+      "source_b": "v6",
+      "arm_b": "placebo",
+      "group": "other",
+      "n": 149,
+      "gains": 16,
+      "losses": 19,
+      "rate_a": 0.5302013423,
+      "rate_b": 0.5503355705,
+      "difference": -0.02013422819,
+      "p_exact": 0.7358788009,
+      "newcombe10": [
+        -0.09777773803,
+        0.05799804201
+      ]
+    },
+    {
+      "label": "D8 V6 transform L219",
+      "source_a": "d8-v6",
+      "arm_a": "d8_instruction",
+      "source_b": "v6",
+      "arm_b": "placebo",
+      "group": "transform",
+      "n": 151,
+      "gains": 31,
+      "losses": 17,
+      "rate_a": 0.4966887417,
+      "rate_b": 0.4039735099,
+      "difference": 0.09271523179,
+      "p_exact": 0.05946337525,
+      "newcombe10": [
+        0.00286494741,
+        0.1800105929
+      ]
+    },
+    {
+      "label": "D8 V6 transform L220",
+      "source_a": "v6",
+      "arm_a": "placebo",
+      "source_b": "v6",
+      "arm_b": "none",
+      "group": "transform",
+      "n": 151,
+      "gains": 13,
+      "losses": 17,
+      "rate_a": 0.4039735099,
+      "rate_b": 0.4304635762,
+      "difference": -0.02649006623,
+      "p_exact": 0.5846647117,
+      "newcombe10": [
+        -0.09758378519,
+        0.0451438066
+      ]
+    },
+    {
+      "label": "D8 V6 transform L202",
+      "source_a": "v6",
+      "arm_a": "retrieved_task",
+      "source_b": "v6",
+      "arm_b": "none",
+      "group": "transform",
+      "n": 151,
+      "gains": 44,
+      "losses": 11,
+      "rate_a": 0.6490066225,
+      "rate_b": 0.4304635762,
+      "difference": 0.2185430464,
+      "p_exact": 0.000008699371705,
+      "newcombe10": [
+        0.1258067019,
+        0.3050254128
+      ]
+    },
+    {
+      "label": "D8 V5B L223",
+      "source_a": "d8-v5b-pilot",
+      "arm_a": "d8_instruction",
+      "source_b": "v5",
+      "arm_b": "none",
+      "group": "transform",
+      "n": 114,
+      "gains": 25,
+      "losses": 9,
+      "rate_a": 0.5263157895,
+      "rate_b": 0.3859649123,
+      "difference": 0.1403508772,
+      "p_exact": 0.009041185491,
+      "newcombe10": [
+        0.0410573259,
+        0.2347647083
+      ]
+    },
+    {
+      "label": "D8 V5B L224",
+      "source_a": "v5",
+      "arm_a": "retrieved_task",
+      "source_b": "d8-v5b-pilot",
+      "arm_b": "d8_instruction",
+      "group": "transform",
+      "n": 114,
+      "gains": 24,
+      "losses": 17,
+      "rate_a": 0.5877192982,
+      "rate_b": 0.5263157895,
+      "difference": 0.06140350877,
+      "p_exact": 0.3488888794,
+      "newcombe10": [
+        -0.04888674726,
+        0.1693096746
+      ]
+    },
+    {
+      "label": "DeepSeek normal pilot L115",
+      "source_a": "ds-pilot-normal",
+      "arm_a": "retrieved_task",
+      "source_b": "ds-pilot-normal",
+      "arm_b": "none",
+      "group": "all",
+      "n": 20,
+      "gains": 3,
+      "losses": 0,
+      "rate_a": 1,
+      "rate_b": 0.85,
+      "difference": 0.15,
+      "p_exact": 0.25,
+      "newcombe10": [
+        -0.03839633313,
+        0.3604188647
+      ]
+    },
+    {
+      "label": "DeepSeek hard pilot L116",
+      "source_a": "ds-pilot-hard",
+      "arm_a": "retrieved_task",
+      "source_b": "ds-pilot-hard",
+      "arm_b": "none",
+      "group": "all",
+      "n": 20,
+      "gains": 6,
+      "losses": 1,
+      "rate_a": 0.9,
+      "rate_b": 0.65,
+      "difference": 0.25,
+      "p_exact": 0.125,
+      "newcombe10": [
+        -0.01250852703,
+        0.4788132638
+      ]
+    }
+  ],
+  "holm": [
+    {
+      "labels": [
+        "DS1 Q1 L169",
+        "DS1 Q2 L170"
+      ],
+      "p": [
+        1.023181539e-11,
+        6.938353181e-8
+      ]
+    },
+    {
+      "labels": [
+        "DS2 P1 L243",
+        "DS2 P2 L244"
+      ],
+      "p": [
+        0.002979278564,
+        0.002979278564
+      ]
+    },
+    {
+      "labels": [
+        "NEMO1 Q1 L396",
+        "NEMO1 Q2 L397"
+      ],
+      "p": [
+        0.002598005542,
+        0.04794032407
+      ]
+    }
+  ],
+  "t_intervals": [
+    {
+      "group": "all",
+      "n": 300,
+      "control": 0.4666666667,
+      "retrieved": 0.61,
+      "estimate_and_ci": [
+        0.1433333333,
+        0.09022143323,
+        0.1964452334
+      ]
+    },
+    {
+      "group": "transform",
+      "n": 151,
+      "control": 0.3874172185,
+      "retrieved": 0.6456953642,
+      "estimate_and_ci": [
+        0.2582781457,
+        0.1795838184,
+        0.336972473
+      ]
+    },
+    {
+      "group": "other",
+      "n": 149,
+      "control": 0.5469798658,
+      "retrieved": 0.5738255034,
+      "estimate_and_ci": [
+        0.02684563758,
+        -0.04021128284,
+        0.09390255801
+      ]
+    }
+  ],
+  "difference_of_differences": [
+    {
+      "package": "v5",
+      "seed": 0,
+      "estimate_and_ci": [
+        0.2132486388,
+        0.05182381391,
+        0.3746734638
+      ]
+    },
+    {
+      "package": "v5",
+      "seed": 1,
+      "estimate_and_ci": [
+        0.08408953418,
+        -0.07701759034,
+        0.2451966587
+      ]
+    },
+    {
+      "package": "v6",
+      "seed": 0,
+      "estimate_and_ci": [
+        0.2316102938,
+        0.1033179038,
+        0.3599026837
+      ]
+    },
+    {
+      "package": "v6",
+      "seed": 1,
+      "estimate_and_ci": [
+        0.2312547224,
+        0.1017993501,
+        0.3607100948
+      ]
+    },
+    {
+      "package": "v6",
+      "seed": "two-seed means",
+      "estimate_and_ci": [
+        0.2314325081,
+        0.1288816947,
+        0.3339833215
+      ]
+    }
+  ],
+  "pilot_counts": {
+    "nemo-pilot": {
+      "mismatched_type": {
+        "n": 17,
+        "solved": 1
+      },
+      "none": {
+        "n": 14,
+        "solved": 0
+      },
+      "placebo": {
+        "n": 17,
+        "solved": 0
+      },
+      "retrieved_task": {
+        "n": 17,
+        "solved": 3
+      }
+    },
+    "nemo-1-pilot-r3": {
+      "mismatched_type": {
+        "n": 20,
+        "solved": 6
+      },
+      "none": {
+        "n": 20,
+        "solved": 4
+      },
+      "placebo": {
+        "n": 20,
+        "solved": 4
+      },
+      "retrieved_task": {
+        "n": 20,
+        "solved": 7
+      }
+    },
+    "ds-pilot-normal": {
+      "none": {
+        "n": 20,
+        "solved": 17
+      },
+      "retrieved_task": {
+        "n": 20,
+        "solved": 20
+      }
+    },
+    "ds-pilot-hard": {
+      "none": {
+        "n": 20,
+        "solved": 13
+      },
+      "retrieved_task": {
+        "n": 20,
+        "solved": 18
+      }
+    },
+    "nemo-floor": {
+      "none": {
+        "n": 100,
+        "solved": 1
+      },
+      "placebo": {
+        "n": 100,
+        "solved": 2
+      },
+      "retrieved_task": {
+        "n": 100,
+        "solved": 22
+      }
+    },
+    "nemo-1": {
+      "mismatched_type": {
+        "n": 200,
+        "solved": 53
+      },
+      "none": {
+        "n": 200,
+        "solved": 46
+      },
+      "placebo": {
+        "n": 200,
+        "solved": 43
+      },
+      "retrieved_task": {
+        "n": 200,
+        "solved": 69
+      }
+    }
+  },
+  "descriptive": [
+    {
+      "label": "ds-hard-1 Q5",
+      "n": [
+        95,
+        98
+      ],
+      "effects": [
+        0.3684210526,
+        0.07142857143
+      ],
+      "difference": 0.2969924812
+    },
+    {
+      "label": "nemo-1 Q5",
+      "n": [
+        100,
+        100
+      ],
+      "effects": [
+        0.21,
+        0.05
+      ],
+      "difference": 0.16
+    },
+    {
+      "label": "DS2 S5 retrieved_plan - placebo",
+      "n": [
+        50,
+        50
+      ],
+      "effects": [
+        0.2,
+        0.06
+      ],
+      "difference": 0.14
+    },
+    {
+      "label": "DS2 S5 retrieved_steps - placebo",
+      "n": [
+        50,
+        50
+      ],
+      "effects": [
+        0.24,
+        0.06
+      ],
+      "difference": 0.18
+    },
+    {
+      "label": "DS2 S5 retrieved_plan - retrieved_steps",
+      "n": [
+        50,
+        50
+      ],
+      "effects": [
+        -0.04,
+        0
+      ],
+      "difference": -0.04
+    }
+  ],
+  "ds2_gain_shares": [
+    0.6842105263,
+    0.7894736842
+  ],
+  "mismatches": [
+    {
+      "label": "D8 V6 transform L219 p",
+      "actual": 0.05946337525,
+      "published": 0.06,
+      "decimals": 3
+    },
+    {
+      "label": "D8 V6 transform L220 difference",
+      "actual": -0.02649006623,
+      "published": -0.027,
+      "decimals": 3
+    }
+  ],
+  "supplement": {
+    "seed_agreement": [
+      {
+        "package": "v5",
+        "n": 201,
+        "control_phi": 0.512282102,
+        "retrieved_phi": 0.4603227118,
+        "difference_correlation": 0.3156384474
+      },
+      {
+        "package": "v6",
+        "n": 300,
+        "control_phi": 0.5854605451,
+        "retrieved_phi": 0.4676341696,
+        "difference_correlation": 0.2965874464
+      }
+    ],
+    "v6_net_by_type": [
+      {
+        "type": "pick_clean",
+        "n": 53,
+        "seed0": 12,
+        "seed1": 12
+      },
+      {
+        "type": "pick_cool",
+        "n": 49,
+        "seed0": 15,
+        "seed1": 24
+      },
+      {
+        "type": "pick_heat",
+        "n": 49,
+        "seed0": 10,
+        "seed1": 5
+      },
+      {
+        "type": "pick_and_place",
+        "n": 46,
+        "seed0": 0,
+        "seed1": 2
+      },
+      {
+        "type": "pick_two",
+        "n": 53,
+        "seed0": -5,
+        "seed1": 0
+      },
+      {
+        "type": "look_at",
+        "n": 50,
+        "seed0": 7,
+        "seed1": 4
+      }
+    ],
+    "arm_counts_by_type": [
+      {
+        "study": "nemo-floor",
+        "type": "pick_clean",
+        "n": 18,
+        "solved": {
+          "retrieved_task": 3
+        }
+      },
+      {
+        "study": "nemo-floor",
+        "type": "pick_cool",
+        "n": 14,
+        "solved": {
+          "retrieved_task": 0
+        }
+      },
+      {
+        "study": "nemo-floor",
+        "type": "pick_heat",
+        "n": 17,
+        "solved": {
+          "retrieved_task": 4
+        }
+      },
+      {
+        "study": "nemo-floor",
+        "type": "pick_and_place",
+        "n": 16,
+        "solved": {
+          "retrieved_task": 10
+        }
+      },
+      {
+        "study": "nemo-floor",
+        "type": "pick_two",
+        "n": 20,
+        "solved": {
+          "retrieved_task": 2
+        }
+      },
+      {
+        "study": "nemo-floor",
+        "type": "look_at",
+        "n": 15,
+        "solved": {
+          "retrieved_task": 3
+        }
+      },
+      {
+        "study": "nemo-1",
+        "type": "pick_clean",
+        "n": 34,
+        "solved": {
+          "none": 3,
+          "placebo": 1,
+          "retrieved_task": 5,
+          "mismatched_type": 7
+        }
+      },
+      {
+        "study": "nemo-1",
+        "type": "pick_cool",
+        "n": 34,
+        "solved": {
+          "none": 3,
+          "placebo": 2,
+          "retrieved_task": 10,
+          "mismatched_type": 6
+        }
+      },
+      {
+        "study": "nemo-1",
+        "type": "pick_heat",
+        "n": 32,
+        "solved": {
+          "none": 3,
+          "placebo": 3,
+          "retrieved_task": 12,
+          "mismatched_type": 7
+        }
+      },
+      {
+        "study": "nemo-1",
+        "type": "pick_and_place",
+        "n": 30,
+        "solved": {
+          "none": 18,
+          "placebo": 21,
+          "retrieved_task": 23,
+          "mismatched_type": 21
+        }
+      },
+      {
+        "study": "nemo-1",
+        "type": "pick_two",
+        "n": 38,
+        "solved": {
+          "none": 7,
+          "placebo": 8,
+          "retrieved_task": 7,
+          "mismatched_type": 5
+        }
+      },
+      {
+        "study": "nemo-1",
+        "type": "look_at",
+        "n": 32,
+        "solved": {
+          "none": 12,
+          "placebo": 8,
+          "retrieved_task": 12,
+          "mismatched_type": 7
+        }
+      }
+    ],
+    "cross_run": {
+      "n": 99,
+      "rates": {
+        "none": 0.7373737374,
+        "placebo": 0.7676767677,
+        "retrieved_task": 0.9797979798,
+        "mismatched_type": 0.8181818182
+      }
+    },
+    "bootstrap": {
+      "seed": "0x5a17c9e3",
+      "replicates": 20000,
+      "results": [
+        {
+          "study": "ds-hard-1",
+          "contrast": "retrieved_task - placebo",
+          "method": "stratified paired percentile bootstrap",
+          "n": [
+            95,
+            98
+          ],
+          "point": 0.2969924812,
+          "interval": [
+            0.18216971,
+            0.4118152524
+          ],
+          "published_interval": [
+            0.183,
+            0.402
+          ],
+          "replicates": 20000
+        },
+        {
+          "study": "nemo-1",
+          "contrast": "retrieved_task - placebo",
+          "method": "stratified paired percentile bootstrap",
+          "n": [
+            100,
+            100
+          ],
+          "point": 0.16,
+          "interval": [
+            0.01,
+            0.31
+          ],
+          "published_interval": [
+            0.01,
+            0.31
+          ],
+          "replicates": 20000
+        },
+        {
+          "study": "ds-hard-2",
+          "contrast": "retrieved_plan - placebo",
+          "method": "stratified paired percentile bootstrap",
+          "n": [
+            50,
+            50
+          ],
+          "point": 0.14,
+          "interval": [
+            -0.02,
+            0.28
+          ],
+          "published_interval": [
+            -0.02,
+            0.28
+          ],
+          "replicates": 20000
+        },
+        {
+          "study": "ds-hard-2",
+          "contrast": "retrieved_steps - placebo",
+          "method": "stratified paired percentile bootstrap",
+          "n": [
+            50,
+            50
+          ],
+          "point": 0.18,
+          "interval": [
+            0.02,
+            0.34
+          ],
+          "published_interval": [
+            0.02,
+            0.34
+          ],
+          "replicates": 20000
+        },
+        {
+          "study": "ds-hard-2",
+          "contrast": "retrieved_plan - retrieved_steps",
+          "method": "stratified paired percentile bootstrap",
+          "n": [
+            50,
+            50
+          ],
+          "point": -0.04,
+          "interval": [
+            -0.16,
+            0.06
+          ],
+          "published_interval": [
+            -0.16,
+            0.06
+          ],
+          "replicates": 20000
+        },
+        {
+          "study": "ds-hard-2",
+          "contrast": "plan share",
+          "method": "paired percentile bootstrap; discard zero denominator",
+          "replicates": 20000,
+          "zero_denominators": 0,
+          "interval": [
+            0.4,
+            0.9411764706
+          ],
+          "published_interval": [
+            0.42,
+            0.94
+          ]
+        },
+        {
+          "study": "ds-hard-2",
+          "contrast": "steps share",
+          "method": "paired percentile bootstrap; discard zero denominator",
+          "replicates": 20000,
+          "zero_denominators": 0,
+          "interval": [
+            0.5333333333,
+            0.9545454545
+          ],
+          "published_interval": [
+            0.54,
+            0.95
+          ]
+        }
+      ]
+    },
+    "mismatches": []
+  }
+}
