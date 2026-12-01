@@ -13,6 +13,8 @@ memory text or logs. Those stay private.
 
 What the runs are, how to read them, and their limits:
 - [V6 addendum](../../../docs/11-research-laboratory/errata/2026-11-23-alfworld-ladder-r4-v6-seed1-and-d8-addendum.md)
+  (two rounding errors corrected on 2026-12-01; see the
+  [erratum](../../../docs/11-research-laboratory/errata/2026-12-01-alfworld-ladder-r4-v6-d8-addendum-rounding.md))
 - [V5B addendum](../../../docs/11-research-laboratory/errata/2026-11-23-alfworld-ladder-r4-v5b-seed1-addendum.md)
 - [side-studies note](../../../docs/11-research-laboratory/side-studies-2026-11.md)
 
