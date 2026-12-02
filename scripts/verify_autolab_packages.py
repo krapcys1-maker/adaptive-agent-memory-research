@@ -89,6 +89,17 @@ PER_STEP_COUNTERS = frozenset({
     "invalid_no_action_tag",
     "truncated",
     "untagged_not_truncated",
+    # export.PER_STEP_COUNTERS since 2026-12-01 (action-tag variant detector, action_tag.ResponseLog): one counter per
+    # variant of the action tag in a step without a valid action, and the invalid responses not kept in the record
+    "tag_variant_canonical",
+    "tag_variant_spanish",
+    "tag_variant_case",
+    "tag_variant_lookalike",
+    "tag_variant_prefixed",
+    "tag_variant_half",
+    "tag_variant_other_tag",
+    "tag_variant_none",
+    "invalid_responses_dropped",
 })
 SETTING_METRICS = frozenset({
     "max_steps",
@@ -115,7 +126,14 @@ PER_UNIT_ID_COLUMNS = {"cycle", "unit", "arm", "seed", "solved", "n_memory_sourc
 SUPPORT = {"practical", "positive"}
 CLOSE = {"equivalent", "negative"}
 SUPPORT_UNDERMINING = ("b\u0142\u0119dy ramienia", "proces:", "kontrakt ramienia", "placebo niedopasowane", "przeciek niesprawdzalny")
-LEVEL_EN = {"rozwojowy": "developmental", "zreplikowany": "replicated", "historyczny": "historical"}
+LEVEL_EN = {"rozwojowy": "developmental", "zreplikowany": "replicated", "historyczny": "historical",
+            "opisowy": "descriptive (instrument check)"}
+# instrument check (lab step 0, 2026-12-01; program.py, instrument_check.py): a frozen protocol with tier
+# "instrument_check" and a copy of the "instrument_check" block. Its primary measure is the pre-registered counters;
+# the success contrast at the registered n is only descriptive, so its findings have level "opisowy", leave the arm's
+# status unchanged and defer every forecast with this reason
+INSTRUMENT_CHECK = "instrument_check"
+INSTRUMENT_CHECK_DEFERRAL = "kontrola instrumentu: skuteczność opisowo"
 ACTION_EN = {
     "stop_program": "program finished", "continue": "next cycle", "rules": "rules applied to the results",
     "halt": "halted", "run_despite_power_block": "measured despite a power-only objection",
@@ -165,9 +183,19 @@ def audit_problems(code: Optional[Dict[str, Any]], arm: Any) -> List[str]:
     return [x for x in node if isinstance(x, str)] if isinstance(node, list) else []
 
 
-def brier_deferral(audit_valid: bool, disputed: bool, state: Any, problems: List[str]) -> Optional[str]:
+def is_instrument_check(protocol: Any) -> bool:
+    """instrument_check.is_protocol: the frozen protocol of an instrument check (tier and a copy of the block)."""
+    return isinstance(protocol, dict) and protocol.get("tier") == INSTRUMENT_CHECK and isinstance(protocol.get(INSTRUMENT_CHECK), dict)
+
+
+def brier_deferral(audit_valid: bool, disputed: bool, state: Any, problems: List[str],
+                   descriptive: bool = False) -> Optional[str]:
     """Lab rule (program._s_conclude since 2026-11-19): why a forecast is not scored, None = it is scored. The first
-    matching reason wins; for a supporting state only the problems that undermine support defer it."""
+    matching reason wins; for a supporting state only the problems that undermine support defer it. ``descriptive``:
+    a finding of an instrument check (level "opisowy", checked against the protocol by the caller), deferred first
+    (since 2026-12-01)."""
+    if descriptive:
+        return INSTRUMENT_CHECK_DEFERRAL
     if not audit_valid:
         return "audyt kodu nie dał valid"
     if disputed:
@@ -1442,15 +1470,24 @@ class Verifier:
                 rep.check("%s (%s): negative_result = %s" % (tag, label, p["negative_result"]), p["negative_result"] == neg, "refuted or a closing state: %s" % neg)
             brier_recomputed: Optional[float] = None
             brier_excluded = False
+            instrument = is_instrument_check(self.protocol_of(self.run_of(f)))
+            descriptive = instrument and p.get("level") == "opisowy"
             if "p_positive" in hp and deferring:
                 if rep.check("%s (%s): brier, brier_basis and a numeric hypothesis p_positive present" % (tag, label),
                              "brier" in p and "brier_basis" in p and isinstance(hp["p_positive"], (int, float))):
-                    deferral = brier_deferral(audit_valid, disputed, state, audit_problems(code, p.get("arm")))
+                    deferral = brier_deferral(audit_valid, disputed, state, audit_problems(code, p.get("arm")), descriptive)
                     brier_recomputed, brier_excluded = self.check_scored_brier(
                         tag, label, p, hp, state, deferral, "%s:%s" % (res["id"], p.get("arm")))
             elif "p_positive" in hp and "brier" in p:
                 brier_recomputed, brier_excluded = self.check_finding_brier(tag, label, p, hp, state, cycle, code, rec)
-            if p.get("level") not in LEVEL_EN:
+            if instrument or p.get("level") == "opisowy":
+                # the level defers the forecast and keeps the arm's status, so it is checked, not listed as N/V: "opisowy"
+                # only on an instrument-check protocol, which gives no evidence level (lab: "historyczny" for a
+                # historical domain wins, otherwise "opisowy")
+                rep.check("%s (%s): level %s, protocol of the run is an instrument check (%s)" % (tag, label, p.get("level"), instrument),
+                          instrument and p.get("level") in ("opisowy", "historyczny"),
+                          "lab rule: level opisowy (or historyczny) iff the protocol has tier %s and the %s block" % (INSTRUMENT_CHECK, INSTRUMENT_CHECK))
+            elif p.get("level") not in LEVEL_EN:
                 rep.nv("%s (%s): level = %s" % (tag, label, p.get("level")), "an evidence level the lab's exporter does not name")
             else:
                 rep.nv("%s (%s): level %s" % (tag, label, p.get("level")), "developmental / replicated depends on earlier findings of the program and sealed "
@@ -1464,7 +1501,8 @@ class Verifier:
                 rep.check("%s (%s): measurement_problem = the code audit's problems%s" % (tag, label, " that undermine support" if state in SUPPORT else ""),
                           problems == source, "audit %d, finding %d" % (len(source), len(problems)))
             self.findings.append({"obj": f, "index": i, "label": label, "c": c, "verdict_ok": p.get("verdict") == want,
-                                  "brier_recomputed": brier_recomputed, "brier_excluded": brier_excluded})
+                                  "brier_recomputed": brier_recomputed, "brier_excluded": brier_excluded,
+                                  "descriptive": descriptive})
 
     def report_checks(self) -> None:
         rep = self.rep
@@ -1513,13 +1551,17 @@ class Verifier:
         rep.check("report.decisions = every decision made before the report", sorted(p.get("decisions") or []) ==
                   sorted(d["id"] for d in self.k.kind("decision") if d["id"] not in later), "decisions after the report: %s" % later)
         for arm, body in (p.get("arms") or {}).items():
-            fs = [f["obj"] for f in self.findings if f["obj"]["payload"].get("arm") == arm]
+            entries = [f for f in self.findings if f["obj"]["payload"].get("arm") == arm]
+            fs = [f["obj"] for f in entries]
             last = fs[-1]["payload"] if fs else {}
-            mp = bool(last.get("measurement_problem")) and last.get("verdict") != "invalid"
+            # lab _rules: a descriptive finding of an instrument check (level "opisowy" on an instrument-check protocol)
+            # leaves the arm's status as it was
+            descriptive = bool(entries and entries[-1].get("descriptive"))
+            mp = bool(last.get("measurement_problem")) and last.get("verdict") != "invalid" and not descriptive
             rep.check("report.arms[%s].findings are findings of the arm" % arm, set(body.get("findings") or []) <= {f["id"] for f in fs})
             if mp or body.get("status") == "measurement_problem":
                 rep.check("report.arms[%s].status = %s" % (arm, body.get("status")), (body.get("status") == "measurement_problem") == mp,
-                          "lab rule: measurement_problem iff the arm's last finding has measurement problems and is not invalid (%s)" % mp)
+                          "lab rule: measurement_problem iff the arm's last finding has measurement problems and is neither invalid nor descriptive (%s)" % mp)
             else:
                 rep.nv("report.arms[%s].status = %s" % (arm, body.get("status")), "without a measurement problem the status follows decision rules "
                        "over the program history (replication, retries, disputes, vetoes)")

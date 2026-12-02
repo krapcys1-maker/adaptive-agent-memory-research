@@ -870,3 +870,107 @@ def test_decision_words_added_for_newer_lab_actions(verifier_module) -> None:
     assert words["sensitivity_fail"] == "positive control of the instrument failed \u2014 halted before the measurement"
     assert {"resume_program", "resume_accept_stop", "sensitivity_invalidated", "protocol_mismatch_hold",
             "protocol_mismatch_revise", "protocol_mismatch_skip"} <= set(words)
+
+
+# --------------------------------------------------------------------------- instrument check (lab step 0, 2026-12-01)
+IC_DEFERRAL = "kontrola instrumentu: skuteczność opisowo"
+V6_FINDINGS = ("finding:74f6b5bd1be13ffe", "finding:a0e419ca1cccd13d", "finding:d6883ff01a9b6a61")
+V6_REPORT = "report:432ad4829d472608"
+V6_MP_STATUS = "- retrieved_plan: measurement_problem — measurement problem, so neither established nor closed"
+
+
+def test_instrument_check_defers_every_forecast_first(verifier_module) -> None:
+    # the instrument-check reason wins over every other reason (program._s_conclude, 2026-12-01)
+    assert verifier_module.brier_deferral(False, True, "positive", [UNDERMINING], True) == IC_DEFERRAL
+    assert verifier_module.brier_deferral(True, False, "negative", [], True) == IC_DEFERRAL
+    assert verifier_module.brier_deferral(True, False, "negative", [], False) is None
+    assert verifier_module.is_instrument_check({"tier": "instrument_check", "instrument_check": {"registered_n": 36}})
+    for proto in (None, {}, {"tier": "instrument_check"}, {"tier": "instrument_check", "instrument_check": 36},
+                  {"instrument_check": {"registered_n": 36}}):
+        assert not verifier_module.is_instrument_check(proto)
+
+
+def test_action_tag_counters_are_per_step_counters(verifier_module) -> None:
+    # export.PER_STEP_COUNTERS since 2026-12-01: they belong in the per-step table, not in the per-episode table
+    variants = ("canonical", "spanish", "case", "lookalike", "prefixed", "half", "other_tag", "none")
+    assert {"tag_variant_" + v for v in variants} | {"invalid_responses_dropped"} <= verifier_module.PER_STEP_COUNTERS
+    assert verifier_module.LEVEL_EN["opisowy"] == "descriptive (instrument check)"
+
+
+def _v6_as_instrument_check(tmp_path: Path, protocol: bool = True,
+                            name: str = "autolab-synthetic-instrument-check") -> tuple[Path, dict[str, str]]:
+    """V6 reshaped as an instrument-check export: the run's protocol frozen with the instrument_check block, every
+    finding descriptive with its forecast deferred, no Brier mean, and the arm with a measurement problem left open
+    (lab _rules: a descriptive finding does not change the arm's status). ``protocol=False`` keeps the ordinary
+    protocol, so the findings claim the descriptive level without an instrument check. Returns the package and the map
+    of the V6 ids to the rehashed ones."""
+    package = tmp_path / name
+    shutil.copytree(V6, package)
+    objs = [json.loads(line) for line in (package / "knowledge.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+    kinds = {o["id"]: o["kind"] for o in objs}
+    protocols = {p for o in objs if o["kind"] == "run" for p in o["parents"] if kinds.get(p) == "protocol"}
+    assert protocols
+    if protocol:
+        for pid in protocols:
+            edit_object(package, pid, lambda p: p.update(tier="instrument_check", instrument_check={"registered_n": 300}))
+    for fid in V6_FINDINGS:
+        edit_object(package, fid, lambda p: p.update(level="opisowy", brier=None, brier_deferred=IC_DEFERRAL))
+
+    def report(p: dict) -> None:
+        p.update(brier_mean=None, measurement_problems={})
+        p["arms"]["retrieved_plan"]["status"] = "open"
+        for item in p["findings"]:
+            item["level"] = "opisowy"
+
+    edit_object(package, V6_REPORT, report)
+    readme = package / "README.md"
+    text = readme.read_text(encoding="utf-8")
+    assert text.count("| developmental |") == 3 and V6_MP_STATUS in text
+    readme.write_bytes(text.replace("| developmental |", "| descriptive (instrument check) |")
+                       .replace(V6_MP_STATUS, "- retrieved_plan: open").encode("utf-8"))
+    return package, _rehash_package(package)
+
+
+def test_instrument_check_package_passes(tmp_path: Path) -> None:
+    package, _ = _v6_as_instrument_check(tmp_path)
+    w = run("--package", str(package), "--write-package-baseline")
+    assert w.returncode == 0, "\n".join(lines(w.stdout, "FAIL  "))[-3000:] + w.stderr
+    _pin_in_manifest(package, "NV_BASELINE.json")
+    result = run("--package", str(package))
+    assert result.returncode == 0, result.stdout[-3000:] + result.stderr
+    out = result.stdout
+    assert out.count("brier deferred (%s)" % IC_DEFERRAL) == 3
+    assert out.count("level opisowy, protocol of the run is an instrument check (True)") == 3
+    assert "PASS  report: brier_mean = None  | all 3 finding Brier scores unscored (expected None)" in out
+    assert "N/V   report.arms[retrieved_plan].status = open" in out
+
+
+def test_descriptive_level_without_an_instrument_check_protocol_fails(tmp_path: Path) -> None:
+    # the descriptive level defers the forecast and keeps the arm open: an ordinary protocol may not claim it
+    package, _ = _v6_as_instrument_check(tmp_path, protocol=False)
+    assert_fails_on(run("--package", str(package)), "(H1): level opisowy, protocol of the run is an instrument check (False)",
+                    "(H1): brier = None", "(H3): brier deferred (problem pomiaru)", "report.arms[retrieved_plan].status = open")
+
+
+@pytest.mark.parametrize(
+    "finding, change, field",
+    [
+        (0, {"brier": 0.16, "brier_deferred": DROP}, "(H1): brier deferred (%s)" % IC_DEFERRAL),  # scored anyway
+        (0, {"brier_deferred": OPEN}, "(H1): brier deferred (%s)" % IC_DEFERRAL),  # another reason
+        (2, {"level": "rozwojowy"}, "(H3): level rozwojowy, protocol of the run is an instrument check (True)"),
+    ],
+)
+def test_instrument_check_alterations_fail(tmp_path: Path, finding: int, change: dict, field: str) -> None:
+    package, ids = _v6_as_instrument_check(tmp_path)
+    fid = ids[V6_FINDINGS[finding]]
+
+    def apply(payload: dict) -> None:
+        for key, value in change.items():
+            if value is DROP:
+                payload.pop(key, None)
+            else:
+                payload[key] = value
+
+    edit_object(package, fid, apply)
+    _rehash_package(package)
+    assert_fails_on(run("--package", str(package)), field)
