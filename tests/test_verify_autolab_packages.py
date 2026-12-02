@@ -894,6 +894,7 @@ def test_instrument_check_defers_every_forecast_first(verifier_module) -> None:
     # a stub block cannot claim the instrument-check rules (review of B183, M5): the fields the analysis reads are required
     stubs = [{}, {"registered_n": 36}] + [{k: v for k, v in block.items() if k != drop}
                                           for drop in ("registered_n", "counters", "contrasts", "rules", "decisions")]
+    stubs += [{**block, "n_boot": 0}, {**block, "n_boot": 10 ** 9}, {**block, "seed": "7"}]   # the lab refuses these
     for proto in (None, {}, {"tier": "instrument_check"}, {"tier": "instrument_check", "instrument_check": 36},
                   {"instrument_check": block}, *({"tier": "instrument_check", "instrument_check": b} for b in stubs)):
         assert not verifier_module.is_instrument_check(proto)
@@ -978,7 +979,7 @@ def test_instrument_check_package_passes(tmp_path: Path) -> None:
     assert ": instrument_check  | not verifiable" not in out
     assert out.count(": instrument_check.contrasts[") == 4 and out.count(": instrument_check.rates_per_step[") == 5
     assert "instrument_check.decision = 'format_excess', decision_text, trace" in out
-    assert "PASS  report.instrument_check[cycle 1]: binding decision format_excess = the recomputed decision, code audit valid" in out
+    assert "PASS  report.instrument_check[cycle 1]: status 'complete', decision 'format_excess', audit 'valid' = the lab's rule" in out
     assert "PASS  README section 'Instrument check (cycle 1, primary measure)' = result.instrument_check and the report entry" in out
 
 
@@ -1050,10 +1051,12 @@ def test_changed_instrument_check_readme_fails(tmp_path: Path) -> None:
 @pytest.mark.parametrize(
     "entry, field",
     [
-        ({"decision": "neutral"}, "report.instrument_check[cycle 1]: binding decision neutral"),
-        ({"audit": "invalid"}, "report.instrument_check[cycle 1]: binding decision format_excess"),
-        ({"status": "invalid", "audit": "invalid", "decision": None, "decision_text": "", "decision_raw": "neutral"},
-         "report.instrument_check[cycle 1]: voided decision"),
+        ({"decision": "neutral"}, "report.instrument_check[cycle 1]: status 'complete', decision 'neutral', audit 'valid'"),
+        ({"audit": "invalid"}, "report.instrument_check[cycle 1]: status 'complete', decision 'format_excess', audit 'invalid'"),
+        ({"audit": None}, "report.instrument_check[cycle 1]: status 'complete', decision 'format_excess', audit None"),
+        # voided although the code audit is valid, nothing is disputed or vetoed and the lab's recomputation agreed
+        ({"status": "invalid", "audit": "invalid", "decision": None, "decision_text": "", "decision_raw": "format_excess"},
+         "report.instrument_check[cycle 1]: status 'invalid', decision None, audit 'invalid'"),
         ({"result": None}, "report.instrument_check: one entry per instrument-check result"),
     ],
 )
@@ -1065,18 +1068,18 @@ def test_changed_instrument_check_report_entry_fails(tmp_path: Path, entry: dict
 
 
 def test_voided_instrument_check_decision_and_a_readme_without_the_section_pass(tmp_path: Path) -> None:
-    # program._instrument_check_audit: an audit that is not valid voids the decision and keeps it as decision_raw; a
-    # README exported before the section existed is noted, not failed (the numbers are still recomputed)
+    # program._instrument_check_audit: the lab's own recomputation differed, so the audit is invalid and voids the
+    # decision, kept as decision_raw; a README exported before the section existed is noted, not failed
     package, ids = _v6_as_instrument_check(tmp_path, section=False)
     edit_object(package, ids.get(V6_REPORT, V6_REPORT), lambda p: p["instrument_check"][0].update(
-        status="invalid", audit="invalid", decision=None, decision_text="", decision_raw="format_excess"))
+        status="invalid", audit="invalid", decision=None, decision_text="", decision_raw="format_excess", recompute_mismatch=True))
     _rehash_package(package)
     w = run("--package", str(package), "--write-package-baseline")
     assert w.returncode == 0, "\n".join(lines(w.stdout, "FAIL  "))[-3000:] + w.stderr
     _pin_in_manifest(package, "NV_BASELINE.json")
     result = run("--package", str(package))
     assert result.returncode == 0, result.stdout[-3000:] + result.stderr
-    assert "PASS  report.instrument_check[cycle 1]: voided decision (status invalid)" in result.stdout
+    assert "PASS  report.instrument_check[cycle 1]: status 'invalid', decision None, audit 'invalid' = the lab's rule" in result.stdout
     assert "NOTE  README: no section 'Instrument check (cycle 1, primary measure)'" in result.stdout
 
 

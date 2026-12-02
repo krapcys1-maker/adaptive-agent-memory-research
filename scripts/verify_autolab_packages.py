@@ -200,7 +200,10 @@ def is_instrument_check(protocol: Any) -> bool:
             and all(isinstance(c, list) and len(c) == 2 and all(isinstance(x, str) for x in c) for c in b["contrasts"])
             and isinstance(b.get("rules"), list) and bool(b["rules"])
             and all(isinstance(r, dict) and isinstance(r.get("when"), list) for r in b["rules"])
-            and isinstance(b.get("decisions"), dict))
+            and isinstance(b.get("decisions"), dict)
+            # instrument_check.problems: n_boot 1000..50000 and an integer seed (else the lab refuses the block)
+            and ("n_boot" not in b or (isinstance(b["n_boot"], int) and not isinstance(b["n_boot"], bool) and 1000 <= b["n_boot"] <= 50000))
+            and ("seed" not in b or (isinstance(b["seed"], int) and not isinstance(b["seed"], bool))))
 
 
 def _ic_finite(v: Any) -> bool:
@@ -1800,10 +1803,9 @@ class Verifier:
                 rep.nv("report: %s = %s" % (key, shown), "model-role activity and lab code provenance are not part of the published tables")
 
     def report_instrument_check(self, p: Dict[str, Any]) -> None:
-        """program state instrument_check (copied into the report): one entry per instrument-check result. A binding
-        decision is the recomputed one and needs a valid code audit of its cycle; a voided one (audit invalid or
-        disputed, owner veto) has no decision and keeps the recomputed decision as decision_raw
-        (program._instrument_check_audit, _void_instrument_decision)."""
+        """program state instrument_check (copied into the report): one entry per instrument-check result, its audit
+        verdict, status and decision derived from the package as the lab derives them (program._instrument_check_audit,
+        _apply_veto): a binding decision is the recomputed one; a voided one has none and keeps it as decision_raw."""
         rep = self.rep
         entries = p.get(INSTRUMENT_CHECK)
         expected = {rec["result"]["id"]: rec for rec in self.cycles.values() if rec.get("ic") is not None}
@@ -1813,30 +1815,30 @@ class Verifier:
         ids = [e.get("result") for e in entries if isinstance(e, dict)]
         rep.check("report.instrument_check: one entry per instrument-check result", sorted(ids) == sorted(expected) and len(ids) == len(entries),
                   "entries %s, results %s" % (ids, sorted(expected)))
+        vetoed = [self.k.by_id.get(v) for v in p.get("vetoed_decisions") or []]
+        vetoed = [d for d in vetoed if d is not None and d["kind"] == "decision" and d["payload"].get("action") == "rules"]
         for e in entries:
             if not isinstance(e, dict) or e.get("result") not in expected:
                 continue
             rec = expected[e["result"]]
-            ic = rec["ic"]
-            code = next((a for a in self.k.kind("audit") if a.get("cycle") == rec["result"].get("cycle")
-                         and str(a["payload"].get("by", "")).startswith("code") and (a["payload"].get("checks") or {}).get("measurement_sensitivity")), None)
-            code_valid = bool(code) and code["payload"].get("verdict") == "valid"
-            field = "report.instrument_check[cycle %s]" % e.get("cycle")
-            if e.get("decision") is not None:
-                ok = (e.get("cycle") == rec["result"].get("cycle") and e.get("status") == ic["status"] and e["decision"] == ic["decision"]
-                      and e.get("decision_text") == ic["decision_text"] and e.get("audit", "valid") == "valid" and code_valid)
-                rep.check("%s: binding decision %s = the recomputed decision, code audit valid" % (field, e["decision"]), ok,
-                          "recomputed %r (%s), entry status %r, audit %r, code audit %s" % (ic["decision"], ic["status"], e.get("status"), e.get("audit"),
-                                                                                         code["payload"].get("verdict") if code else None))
-            elif ic["decision"] is not None:
-                ok = (e.get("cycle") == rec["result"].get("cycle") and e.get("decision_raw") == ic["decision"]
-                      and e.get("status") in ("invalid", "disputed", "vetoed") and not e.get("decision_text"))
-                rep.check("%s: voided decision (status %s), decision_raw = the recomputed decision %s" % (field, e.get("status"), ic["decision"]), ok,
-                          "entry decision_raw %r, status %r" % (e.get("decision_raw"), e.get("status")))
-            else:
-                ok = e.get("cycle") == rec["result"].get("cycle") and e.get("status") in (ic["status"], "invalid", "disputed", "vetoed") \
-                    and e.get("decision_raw") is None and not e.get("decision_text")
-                rep.check("%s: no decision, status %s (recomputed %s)" % (field, e.get("status"), ic["status"]), ok)
+            ic, cyc = rec["ic"], rec["result"].get("cycle")
+            audits = [a for a in self.k.kind("audit") if a.get("cycle") == cyc]
+            codes = [a for a in audits if str(a["payload"].get("by", "")).startswith("code") and (a["payload"].get("checks") or {}).get("measurement_sensitivity")]
+            roles = [a["payload"] for a in audits if not str(a["payload"].get("by", "")).startswith("code")]
+            code_valid = bool(codes) and codes[-1]["payload"].get("verdict") == "valid"      # the cycle's latest code audit
+            disputed = bool(roles) and roles[-1].get("verdict") == "dispute" and bool(roles[-1].get("claims"))
+            # _instrument_check_audit: invalid (code audit, or the lab's own recomputation differed), else disputed, else
+            # valid; a verdict other than valid voids a decision; an owner veto of the cycle's rules decision voids it too
+            audit = "invalid" if not code_valid or e.get("recompute_mismatch") else "disputed" if disputed else "valid"
+            veto = any(d.get("cycle") == cyc or e["result"] in (d["payload"].get("basis") or []) for d in vetoed)
+            voided = veto or (audit != "valid" and ic["decision"] is not None)
+            want = {"cycle": cyc, "audit": audit, "status": "vetoed" if veto else audit if voided else ic["status"],
+                    "decision": None if voided else ic["decision"], "decision_text": "" if voided else ic["decision_text"],
+                    "decision_raw": ic["decision"] if voided else None}
+            bad = ["%s %r (expected %r)" % (k, e.get(k), v) for k, v in want.items() if e.get(k) != v]
+            rep.check("report.instrument_check[cycle %s]: status %r, decision %r, audit %r = the lab's rule" % (e.get("cycle"), e.get("status"), e.get("decision"), e.get("audit")),
+                      not bad, "; ".join(bad) if bad else "recomputed decision %r, code audit valid %s, Auditor dispute %s, owner veto %s"
+                      % (ic["decision"], code_valid, disputed, veto))
 
     def noise_checks(self) -> None:
         rep = self.rep
