@@ -1,0 +1,172 @@
+{
+ "comment": "B186: instrument_check.result and export.instrument_check_section computed by the LAB'S code (aamr_coord.autolab) on the V6 package, so the verifier's mirror is tested against the lab, not against itself",
+ "block": {
+  "registered_n": 300,
+  "counters": [
+   "untagged_not_truncated",
+   "truncated"
+  ],
+  "contrasts": [
+   [
+    "placebo",
+    "none"
+   ],
+   [
+    "retrieved_plan",
+    "placebo"
+   ]
+  ],
+  "n_boot": 1000,
+  "seed": 7,
+  "rules": [
+   {
+    "decision": "format_excess",
+    "when": [
+     {
+      "contrast": "retrieved_plan − placebo",
+      "counter": "untagged_not_truncated",
+      "bound": "lo",
+      "op": ">",
+      "value": 0
+     }
+    ]
+   },
+   {
+    "decision": "neutral",
+    "when": []
+   }
+  ],
+  "decisions": {
+   "format_excess": "the plan arm adds untagged steps against the placebo",
+   "neutral": "no format excess shown"
+  }
+ },
+ "result": {
+  "contrasts": {
+   "placebo − none": {
+    "truncated": {
+     "diff": -0.0012109700267344259,
+     "hi": 0.006308853149607656,
+     "lo": -0.009331857769854145,
+     "pairs": 300
+    },
+    "untagged_not_truncated": {
+     "diff": 0.03976876814678263,
+     "hi": 0.047768923374207496,
+     "lo": 0.03167037438658189,
+     "pairs": 300
+    }
+   },
+   "retrieved_plan − placebo": {
+    "truncated": {
+     "diff": 0.004111584654828908,
+     "hi": 0.015391900145552452,
+     "lo": -0.007002916953454376,
+     "pairs": 300
+    },
+    "untagged_not_truncated": {
+     "diff": 0.04195132230848333,
+     "hi": 0.05219706792855627,
+     "lo": 0.03194724483863558,
+     "pairs": 300
+    }
+   }
+  },
+  "decision": "format_excess",
+  "decision_text": "the plan arm adds untagged steps against the placebo",
+  "duplicates": 0,
+  "expected_units": 300,
+  "n_boot": 1000,
+  "rates_per_step": {
+   "none": {
+    "steps": 10581,
+    "truncated": 0.04045,
+    "units": 300,
+    "untagged_not_truncated": 0.012853
+   },
+   "placebo": {
+    "steps": 10984,
+    "truncated": 0.039239,
+    "units": 300,
+    "untagged_not_truncated": 0.052622
+   },
+   "retrieved_plan": {
+    "steps": 9527,
+    "truncated": 0.04335,
+    "units": 300,
+    "untagged_not_truncated": 0.094573
+   },
+   "retrieved_steps": {
+    "steps": 8680,
+    "truncated": 0.074885,
+    "units": 300,
+    "untagged_not_truncated": 0.049309
+   },
+   "retrieved_task": {
+    "steps": 8559,
+    "truncated": 0.067414,
+    "units": 300,
+    "untagged_not_truncated": 0.050006
+   }
+  },
+  "record_seed": 0,
+  "registered_n": 300,
+  "seed": 7,
+  "status": "complete",
+  "trace": [
+   {
+    "checks": [
+     {
+      "bound": "lo",
+      "contrast": "retrieved_plan − placebo",
+      "counter": "untagged_not_truncated",
+      "met": true,
+      "observed": 0.03194724483863558,
+      "op": ">",
+      "value": 0
+     }
+    ],
+    "decision": "format_excess",
+    "met": true,
+    "rule": 0
+   }
+  ],
+  "units_per_arm": {
+   "none": 300,
+   "placebo": 300,
+   "retrieved_plan": 300,
+   "retrieved_steps": 300,
+   "retrieved_task": 300
+  },
+  "unread": []
+ },
+ "entry": {
+  "audit": "valid",
+  "cycle": 1,
+  "decision": "format_excess",
+  "decision_text": "the plan arm adds untagged steps against the placebo",
+  "result": "result:94ed097d4ff7b15e",
+  "status": "complete"
+ },
+ "readme_section": [
+  "## Instrument check (cycle 1, primary measure)",
+  "",
+  "Pre-registered counters per step (sum of the counter / sum of steps), contrasts a − b over the units with both arms, 95% percentile bootstrap over units (n_boot 1000, seed 7); the decision comes from the rule table frozen in the protocol (the first rule met wins).",
+  "",
+  "| contrast | counter | pairs | difference | 95% interval |",
+  "|---|---|---|---|---|",
+  "| placebo − none | `truncated` | 300 | -0.0012 | [-0.0093, +0.0063] |",
+  "| placebo − none | `untagged_not_truncated` | 300 | +0.0398 | [+0.0317, +0.0478] |",
+  "| retrieved_plan − placebo | `truncated` | 300 | +0.0041 | [-0.0070, +0.0154] |",
+  "| retrieved_plan − placebo | `untagged_not_truncated` | 300 | +0.0420 | [+0.0319, +0.0522] |",
+  "",
+  "Rules (in order):",
+  "",
+  "- rule 0 `format_excess`: retrieved_plan − placebo `untagged_not_truncated` lo +0.0319 > 0 — met",
+  "",
+  "**Decision: `format_excess`** — the plan arm adds untagged steps against the placebo",
+  "",
+  "Audit of this check: valid (a decision binds only after a valid code audit and an identical recomputation).",
+  ""
+ ]
+}

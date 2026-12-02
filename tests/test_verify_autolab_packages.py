@@ -15,6 +15,7 @@ contrast and a disputed verdict (autolab-synthetic-two-seeds). They are not resu
 
 from __future__ import annotations
 
+import copy
 import csv
 import importlib.util
 import io
@@ -870,3 +871,244 @@ def test_decision_words_added_for_newer_lab_actions(verifier_module) -> None:
     assert words["sensitivity_fail"] == "positive control of the instrument failed \u2014 halted before the measurement"
     assert {"resume_program", "resume_accept_stop", "sensitivity_invalidated", "protocol_mismatch_hold",
             "protocol_mismatch_revise", "protocol_mismatch_skip"} <= set(words)
+
+
+# --------------------------------------------------------------------------- instrument check (lab step 0, 2026-12-01)
+IC_DEFERRAL = "kontrola instrumentu: skuteczność opisowo"
+# B186: instrument_check.result and the README section computed by the LAB'S code (aamr_coord.autolab.instrument_check,
+# export.instrument_check_section) on V6 with this block, so the verifier's mirror is tested against the lab, not itself
+IC_FIXTURE = json.loads((ROOT / "tests" / "fixtures" / "instrument_check_v6.json").read_text(encoding="utf-8"))
+V6_RESULT = "result:94ed097d4ff7b15e"
+V6_FINDINGS = ("finding:74f6b5bd1be13ffe", "finding:a0e419ca1cccd13d", "finding:d6883ff01a9b6a61")
+V6_REPORT = "report:432ad4829d472608"
+V6_MP_STATUS = "- retrieved_plan: measurement_problem — measurement problem, so neither established nor closed"
+
+
+def test_instrument_check_defers_every_forecast_first(verifier_module) -> None:
+    # the instrument-check reason wins over every other reason (program._s_conclude, 2026-12-01)
+    assert verifier_module.brier_deferral(False, True, "positive", [UNDERMINING], True) == IC_DEFERRAL
+    assert verifier_module.brier_deferral(True, False, "negative", [], True) == IC_DEFERRAL
+    assert verifier_module.brier_deferral(True, False, "negative", [], False) is None
+    block = IC_FIXTURE["block"]
+    assert verifier_module.is_instrument_check({"tier": "instrument_check", "instrument_check": block})
+    # a stub block cannot claim the instrument-check rules (review of B183, M5): the fields the analysis reads are required
+    stubs = [{}, {"registered_n": 36}] + [{k: v for k, v in block.items() if k != drop}
+                                          for drop in ("registered_n", "counters", "contrasts", "rules", "decisions")]
+    stubs += [{**block, "n_boot": 0}, {**block, "n_boot": 10 ** 9}, {**block, "seed": "7"}]   # the lab refuses these
+    for proto in (None, {}, {"tier": "instrument_check"}, {"tier": "instrument_check", "instrument_check": 36},
+                  {"instrument_check": block}, *({"tier": "instrument_check", "instrument_check": b} for b in stubs)):
+        assert not verifier_module.is_instrument_check(proto)
+
+
+def test_action_tag_counters_are_per_step_counters(verifier_module) -> None:
+    # export.PER_STEP_COUNTERS since 2026-12-01: they belong in the per-step table, not in the per-episode table
+    variants = ("canonical", "spanish", "case", "lookalike", "prefixed", "half", "other_tag", "none")
+    assert {"tag_variant_" + v for v in variants} | {"invalid_responses_dropped"} <= verifier_module.PER_STEP_COUNTERS
+    assert verifier_module.LEVEL_EN["opisowy"] == "descriptive (instrument check)"
+
+
+def _v6_as_instrument_check(tmp_path: Path, protocol: bool = True, name: str = "autolab-synthetic-instrument-check",
+                            block: dict | None = None, section: bool = True) -> tuple[Path, dict[str, str]]:
+    """V6 reshaped as an instrument-check export: the run's protocol frozen with the instrument_check block, every
+    finding descriptive with its forecast deferred, no Brier mean, and the arm with a measurement problem left open
+    (lab _rules: a descriptive finding does not change the arm's status). ``protocol=False`` keeps the ordinary
+    protocol, so the findings claim the descriptive level without an instrument check. With the protocol, the program,
+    result, report and README carry the instrument check of IC_FIXTURE (computed by the lab's code); ``block`` replaces
+    the protocol's frozen block, ``section=False`` leaves the README without the instrument-check section (exports
+    before 2026-12-02). Returns the package and the map of the V6 ids to the rehashed ones."""
+    package = tmp_path / name
+    shutil.copytree(V6, package)
+    objs = [json.loads(line) for line in (package / "knowledge.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+    kinds = {o["id"]: o["kind"] for o in objs}
+    protocols = {p for o in objs if o["kind"] == "run" for p in o["parents"] if kinds.get(p) == "protocol"}
+    assert protocols
+    block = block if block is not None else IC_FIXTURE["block"]
+    if protocol:
+        for pid in protocols:
+            edit_object(package, pid, lambda p: p.update(tier="instrument_check", instrument_check=copy.deepcopy(block)))
+        program = next(o["id"] for o in objs if o["kind"] == "program")
+        edit_object(package, program, lambda p: p.update(instrument_check=copy.deepcopy(IC_FIXTURE["block"])))
+        edit_object(package, V6_RESULT, lambda p: p.update(instrument_check=copy.deepcopy(IC_FIXTURE["result"])))
+    for fid in V6_FINDINGS:
+        edit_object(package, fid, lambda p: p.update(level="opisowy", brier=None, brier_deferred=IC_DEFERRAL))
+
+    def report(p: dict) -> None:
+        p.update(brier_mean=None, measurement_problems={})
+        p["arms"]["retrieved_plan"]["status"] = "open"
+        for item in p["findings"]:
+            item["level"] = "opisowy"
+        if protocol:
+            p["instrument_check"] = [copy.deepcopy(IC_FIXTURE["entry"])]
+
+    edit_object(package, V6_REPORT, report)
+    readme = package / "README.md"
+    text = readme.read_text(encoding="utf-8")
+    assert text.count("| developmental |") == 3 and V6_MP_STATUS in text
+    text = text.replace("| developmental |", "| descriptive (instrument check) |").replace(V6_MP_STATUS, "- retrieved_plan: open")
+    if protocol and section:
+        # export.render_readme_en: the section follows the results, before the findings
+        assert text.count("## Findings (negative ones included)") == 1
+        text = text.replace("## Findings (negative ones included)", "\n".join(IC_FIXTURE["readme_section"]) + "\n## Findings (negative ones included)")
+    readme.write_bytes(text.encode("utf-8"))
+    mapping = _rehash_package(package)
+    new_result = mapping.get(V6_RESULT, V6_RESULT)
+    if new_result == V6_RESULT:
+        return package, mapping
+    # the result changed, so its id did: brier_basis ("<result id>:<arm>") is text, not an id the rehash maps
+    for fid in V6_FINDINGS:
+        edit_object(package, mapping.get(fid, fid), lambda p: p.update(brier_basis=p["brier_basis"].replace(V6_RESULT, new_result)))
+    second = _rehash_package(package)
+    final = {old: second.get(mid, mid) for old, mid in mapping.items()}
+    final.update({k: v for k, v in second.items() if k not in mapping.values()})
+    return package, final
+
+
+def test_instrument_check_package_passes(tmp_path: Path) -> None:
+    package, _ = _v6_as_instrument_check(tmp_path)
+    w = run("--package", str(package), "--write-package-baseline")
+    assert w.returncode == 0, "\n".join(lines(w.stdout, "FAIL  "))[-3000:] + w.stderr
+    _pin_in_manifest(package, "NV_BASELINE.json")
+    result = run("--package", str(package))
+    assert result.returncode == 0, result.stdout[-3000:] + result.stderr
+    out = result.stdout
+    assert out.count("brier deferred (%s)" % IC_DEFERRAL) == 3
+    assert out.count("level opisowy, protocol of the run is an instrument check (True)") == 3
+    assert "PASS  report: brier_mean = None  | all 3 finding Brier scores unscored (expected None)" in out
+    assert "N/V   report.arms[retrieved_plan].status = open" in out
+    # B186: the primary measure is recomputed, not N/V; the report entry and the README section are checked
+    assert ": instrument_check  | not verifiable" not in out
+    assert out.count(": instrument_check.contrasts[") == 4 and out.count(": instrument_check.rates_per_step[") == 5
+    assert "instrument_check.decision = 'format_excess', decision_text, trace" in out
+    assert "PASS  report.instrument_check[cycle 1]: status 'complete', decision 'format_excess', audit 'valid' = the lab's rule" in out
+    assert "PASS  README section 'Instrument check (cycle 1, primary measure)' = result.instrument_check and the report entry" in out
+
+
+def _at(d: dict, path: tuple):
+    for key in path[:-1]:
+        d = d[key]
+    return d, path[-1]
+
+
+@pytest.mark.parametrize(
+    "path, change, field",
+    [
+        (("contrasts", "retrieved_plan − placebo", "untagged_not_truncated", "hi"), lambda v: v + 1e-5,
+         "instrument_check.contrasts[retrieved_plan − placebo][untagged_not_truncated]"),
+        (("contrasts", "placebo − none", "truncated", "pairs"), lambda v: v - 1,
+         "instrument_check.contrasts[placebo − none][truncated]"),
+        (("rates_per_step", "placebo", "untagged_not_truncated"), lambda v: round(v + 2e-6, 6),
+         "instrument_check.rates_per_step[placebo]"),
+        (("decision",), lambda v: "neutral", "instrument_check.decision = 'format_excess'"),
+        (("trace", 0, "met"), lambda v: not v, "instrument_check.decision = 'format_excess'"),
+        (("n_boot",), lambda v: 2000, "instrument_check.n_boot, seed"),
+        (("status",), lambda v: "incomplete", "instrument_check.status, unread"),
+    ],
+)
+def test_changed_instrument_check_value_fails(tmp_path: Path, path: tuple, change, field: str) -> None:
+    # B186: every declared value of result.instrument_check is recomputed from per_unit.csv (was N/V)
+    package, ids = _v6_as_instrument_check(tmp_path)
+
+    def apply(p: dict) -> None:
+        node, key = _at(p["instrument_check"], path)
+        node[key] = change(node[key])
+
+    edit_object(package, ids[V6_RESULT], apply)
+    _rehash_package(package)
+    assert_fails_on(run("--package", str(package)), field)
+
+
+def test_instrument_check_block_must_be_the_registered_one(tmp_path: Path) -> None:
+    # a protocol frozen with another bootstrap than the program registered: the block differs and the declared
+    # intervals (from the registered n_boot) no longer reproduce with the protocol's
+    package, _ = _v6_as_instrument_check(tmp_path, block={**IC_FIXTURE["block"], "n_boot": 2000})
+    assert_fails_on(run("--package", str(package)), "instrument_check: the protocol's frozen block = the program's registered block",
+                    "instrument_check.n_boot, seed")
+
+
+def test_stub_instrument_check_block_is_not_an_instrument_check(tmp_path: Path) -> None:
+    # review of B183, M5: a stub block cannot claim the descriptive level or carry an instrument-check result
+    package, _ = _v6_as_instrument_check(tmp_path, block={"registered_n": 300})
+    assert_fails_on(run("--package", str(package)), "the result carries instrument_check iff the run's protocol is an instrument check",
+                    "(H1): level opisowy, protocol of the run is an instrument check (False)")
+
+
+def test_historical_level_on_an_instrument_check_fails(tmp_path: Path) -> None:
+    # review of B183, M2: an instrument check never runs on a historical domain (fixed units), so "historyczny" there
+    # is a relabel that would score the forecast; it fails instead of passing the level check
+    package, ids = _v6_as_instrument_check(tmp_path)
+    edit_object(package, ids[V6_FINDINGS[0]], lambda p: p.update(level="historyczny"))
+    _rehash_package(package)
+    assert_fails_on(run("--package", str(package)), "(H1): level historyczny, protocol of the run is an instrument check (True)")
+
+
+def test_changed_instrument_check_readme_fails(tmp_path: Path) -> None:
+    package, _ = _v6_as_instrument_check(tmp_path)
+    edit_text(package / "README.md", "**Decision: `format_excess`**", "**Decision: `neutral`**")
+    _rehash_package(package)
+    assert_fails_on(run("--package", str(package)), "README section 'Instrument check (cycle 1, primary measure)'")
+
+
+@pytest.mark.parametrize(
+    "entry, field",
+    [
+        ({"decision": "neutral"}, "report.instrument_check[cycle 1]: status 'complete', decision 'neutral', audit 'valid'"),
+        ({"audit": "invalid"}, "report.instrument_check[cycle 1]: status 'complete', decision 'format_excess', audit 'invalid'"),
+        ({"audit": None}, "report.instrument_check[cycle 1]: status 'complete', decision 'format_excess', audit None"),
+        # voided although the code audit is valid, nothing is disputed or vetoed and the lab's recomputation agreed
+        ({"status": "invalid", "audit": "invalid", "decision": None, "decision_text": "", "decision_raw": "format_excess"},
+         "report.instrument_check[cycle 1]: status 'invalid', decision None, audit 'invalid'"),
+        ({"result": None}, "report.instrument_check: one entry per instrument-check result"),
+    ],
+)
+def test_changed_instrument_check_report_entry_fails(tmp_path: Path, entry: dict, field: str) -> None:
+    package, ids = _v6_as_instrument_check(tmp_path, section=False)
+    edit_object(package, ids.get(V6_REPORT, V6_REPORT), lambda p: p["instrument_check"][0].update(entry))
+    _rehash_package(package)
+    assert_fails_on(run("--package", str(package)), field)
+
+
+def test_voided_instrument_check_decision_and_a_readme_without_the_section_pass(tmp_path: Path) -> None:
+    # program._instrument_check_audit: the lab's own recomputation differed, so the audit is invalid and voids the
+    # decision, kept as decision_raw; a README exported before the section existed is noted, not failed
+    package, ids = _v6_as_instrument_check(tmp_path, section=False)
+    edit_object(package, ids.get(V6_REPORT, V6_REPORT), lambda p: p["instrument_check"][0].update(
+        status="invalid", audit="invalid", decision=None, decision_text="", decision_raw="format_excess", recompute_mismatch=True))
+    _rehash_package(package)
+    w = run("--package", str(package), "--write-package-baseline")
+    assert w.returncode == 0, "\n".join(lines(w.stdout, "FAIL  "))[-3000:] + w.stderr
+    _pin_in_manifest(package, "NV_BASELINE.json")
+    result = run("--package", str(package))
+    assert result.returncode == 0, result.stdout[-3000:] + result.stderr
+    assert "PASS  report.instrument_check[cycle 1]: status 'invalid', decision None, audit 'invalid' = the lab's rule" in result.stdout
+    assert "NOTE  README: no section 'Instrument check (cycle 1, primary measure)'" in result.stdout
+
+
+def test_descriptive_level_without_an_instrument_check_protocol_fails(tmp_path: Path) -> None:
+    # the descriptive level defers the forecast and keeps the arm open: an ordinary protocol may not claim it
+    package, _ = _v6_as_instrument_check(tmp_path, protocol=False)
+    assert_fails_on(run("--package", str(package)), "(H1): level opisowy, protocol of the run is an instrument check (False)",
+                    "(H1): brier = None", "(H3): brier deferred (problem pomiaru)", "report.arms[retrieved_plan].status = open")
+
+
+@pytest.mark.parametrize(
+    "finding, change, field",
+    [
+        (0, {"brier": 0.16, "brier_deferred": DROP}, "(H1): brier deferred (%s)" % IC_DEFERRAL),  # scored anyway
+        (0, {"brier_deferred": OPEN}, "(H1): brier deferred (%s)" % IC_DEFERRAL),  # another reason
+        (2, {"level": "rozwojowy"}, "(H3): level rozwojowy, protocol of the run is an instrument check (True)"),
+    ],
+)
+def test_instrument_check_alterations_fail(tmp_path: Path, finding: int, change: dict, field: str) -> None:
+    package, ids = _v6_as_instrument_check(tmp_path)
+    fid = ids[V6_FINDINGS[finding]]
+
+    def apply(payload: dict) -> None:
+        for key, value in change.items():
+            if value is DROP:
+                payload.pop(key, None)
+            else:
+                payload[key] = value
+
+    edit_object(package, fid, apply)
+    _rehash_package(package)
+    assert_fails_on(run("--package", str(package)), field)
