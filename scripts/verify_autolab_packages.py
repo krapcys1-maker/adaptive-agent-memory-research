@@ -134,6 +134,10 @@ LEVEL_EN = {"rozwojowy": "developmental", "zreplikowany": "replicated", "history
 # status unchanged and defer every forecast with this reason
 INSTRUMENT_CHECK = "instrument_check"
 INSTRUMENT_CHECK_DEFERRAL = "kontrola instrumentu: skuteczność opisowo"
+# instrument_check.result: the primary measure of an instrument check (contrast names "a − b", bootstrap defaults, rule ops)
+IC_SEP = " − "
+IC_N_BOOT, IC_SEED = 10000, 20261201
+IC_OPS = {"<": lambda x, v: x < v, "<=": lambda x, v: x <= v, ">": lambda x, v: x > v, ">=": lambda x, v: x >= v}
 ACTION_EN = {
     "stop_program": "program finished", "continue": "next cycle", "rules": "rules applied to the results",
     "halt": "halted", "run_despite_power_block": "measured despite a power-only objection",
@@ -184,8 +188,162 @@ def audit_problems(code: Optional[Dict[str, Any]], arm: Any) -> List[str]:
 
 
 def is_instrument_check(protocol: Any) -> bool:
-    """instrument_check.is_protocol: the frozen protocol of an instrument check (tier and a copy of the block)."""
-    return isinstance(protocol, dict) and protocol.get("tier") == INSTRUMENT_CHECK and isinstance(protocol.get(INSTRUMENT_CHECK), dict)
+    """instrument_check.is_protocol: the frozen protocol of an instrument check (tier and a copy of the block). The
+    block must have the fields the lab's analysis reads (instrument_check.problems requires them before the protocol is
+    frozen), so a stub block cannot claim the instrument-check rules."""
+    if not (isinstance(protocol, dict) and protocol.get("tier") == INSTRUMENT_CHECK):
+        return False
+    b = protocol.get(INSTRUMENT_CHECK)
+    return (isinstance(b, dict) and isinstance(b.get("registered_n"), int) and not isinstance(b.get("registered_n"), bool)
+            and isinstance(b.get("counters"), list) and bool(b["counters"]) and all(isinstance(c, str) for c in b["counters"])
+            and isinstance(b.get("contrasts"), list) and bool(b["contrasts"])
+            and all(isinstance(c, list) and len(c) == 2 and all(isinstance(x, str) for x in c) for c in b["contrasts"])
+            and isinstance(b.get("rules"), list) and bool(b["rules"])
+            and all(isinstance(r, dict) and isinstance(r.get("when"), list) for r in b["rules"])
+            and isinstance(b.get("decisions"), dict))
+
+
+def _ic_finite(v: Any) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(float(v))
+
+
+def _ic_count(v: Any) -> Any:
+    """instrument_check._count: a finite number >= 0, else no reading."""
+    return v if _ic_finite(v) and v >= 0 else None
+
+
+def instrument_check_result(b: Dict[str, Any], rows: Dict[str, Dict[str, Dict[str, Any]]], units: List[str],
+                            record_seed: Any) -> Dict[str, Any]:
+    """instrument_check.result over per_unit.csv: ``rows`` = arm -> unit -> row of the first seed, the run's units,
+    without errors and with steps > 0 (the records the lab reads). Per-step rates per arm, contrasts a - b over the units
+    with both readings, the percentile bootstrap (n_boot and seed of the frozen block, one generator per contrast and
+    counter seeded "<seed>:<a − b>:<counter>"), the rule table read in order, status incomplete (no decision) when a rule
+    cell has fewer pairs than the expected units."""
+    reg = b.get("registered_n") if isinstance(b.get("registered_n"), int) and not isinstance(b.get("registered_n"), bool) else 0
+    expected = max(len(set(units)), reg) or None
+    by = {a: dict(ms) for a, ms in sorted(rows.items()) if ms}
+    counters = list(b["counters"])
+
+    def rate(ms: Dict[str, Dict[str, Any]], keys: List[str], k: str) -> Optional[float]:
+        st = sum(float(ms[u][STEPS]) for u in keys)
+        return sum(float(_ic_count(ms[u].get(k)) or 0) for u in keys) / st if st else None
+
+    rates = {a: {"units": len(ms), "steps": int(sum(float(m[STEPS]) for m in ms.values())),
+                 **{k: (round(rate(ms, [u for u in ms if _ic_count(ms[u].get(k)) is not None], k), 6)
+                        if any(_ic_count(m.get(k)) is not None for m in ms.values()) else None) for k in counters}}
+             for a, ms in by.items()}
+    n_boot = int(b.get("n_boot", IC_N_BOOT))
+    seed = int(b.get("seed", IC_SEED))
+    lo_i = int(0.025 * n_boot)
+    hi_i = n_boot - 1 - lo_i
+    contrasts: Dict[str, Any] = {}
+    for a, c in b["contrasts"]:
+        name = a + IC_SEP + c
+        out = {}
+        for k in counters:
+            ma, mc = by.get(a, {}), by.get(c, {})
+            paired = sorted(u for u in set(ma) & set(mc) if _ic_count(ma[u].get(k)) is not None and _ic_count(mc[u].get(k)) is not None)
+            if not paired:
+                out[k] = {"pairs": 0, "diff": None, "lo": None, "hi": None}
+                continue
+            data = [(float(ma[u][k]), float(ma[u][STEPS]), float(mc[u][k]), float(mc[u][STEPS])) for u in paired]
+            m = len(data)
+
+            def diff(idx: Any) -> float:
+                ka = sa = kc = sc = 0.0
+                for i in idx:
+                    x = data[i]
+                    ka += x[0]
+                    sa += x[1]
+                    kc += x[2]
+                    sc += x[3]
+                return ka / sa - kc / sc
+
+            rng = random.Random("%d:%s:%s" % (seed, name, k))
+            bs = sorted(diff([rng.randrange(m) for _ in range(m)]) for _ in range(n_boot))
+            out[k] = {"pairs": m, "diff": diff(range(m)), "lo": bs[lo_i], "hi": bs[hi_i]}
+        contrasts[name] = out
+    used = sorted({(w.get("contrast"), w.get("counter")) for r in b["rules"] for w in r["when"] if isinstance(w, dict)})
+    unread = [{"contrast": cn, "counter": k, "pairs": (contrasts.get(cn) or {}).get(k, {}).get("pairs", 0)} for cn, k in used
+              if (contrasts.get(cn) or {}).get(k, {}).get("diff") is None
+              or (expected is not None and (contrasts.get(cn) or {}).get(k, {}).get("pairs", 0) < expected)]
+    trace: List[Dict[str, Any]] = []
+    decision = None
+    if not unread:
+        for i, r in enumerate(b["rules"]):
+            checks = []
+            for w in r["when"]:
+                x = (contrasts.get(w.get("contrast")) or {}).get(w.get("counter"), {}).get(w.get("bound"))
+                op = IC_OPS.get(w.get("op"))
+                checks.append({**w, "observed": x, "met": x is not None and op is not None and _ic_finite(w.get("value"))
+                               and op(x, float(w["value"]))})
+            met = all(ch["met"] for ch in checks)
+            trace.append({"rule": i, "decision": r.get("decision"), "met": met, "checks": checks})
+            if met:
+                decision = r.get("decision")
+                break
+    return {"status": "incomplete" if unread else "complete", "unread": unread, "expected_units": expected, "registered_n": reg,
+            "rates_per_step": rates, "contrasts": contrasts, "decision": decision,
+            "decision_text": str((b.get("decisions") or {}).get(decision) or "") if decision else "", "trace": trace,
+            "n_boot": n_boot, "seed": seed, "record_seed": record_seed, "duplicates": 0,
+            "units_per_arm": {a: len(ms) for a, ms in by.items()}}
+
+
+def ic_mismatches(path: str, want: Any, got: Any) -> List[str]:
+    """Paths where the declared value differs from the recomputed one: numbers to 6 places (as the lab's other rates),
+    integers, booleans, text and None exactly, dicts by their keys, lists element by element."""
+    if isinstance(want, bool) or isinstance(got, bool) or want is None or got is None or isinstance(want, str):
+        return [] if (type(want) is type(got) and want == got) else ["%s: declared %r, recomputed %r" % (path, got, want)]
+    if isinstance(want, (int, float)):
+        if isinstance(want, int) and isinstance(got, int):
+            ok = want == got
+        else:
+            ok = isinstance(got, (int, float)) and agrees(float(want), float(got), 6)
+        return [] if ok else ["%s: declared %r, recomputed %r" % (path, got, want)]
+    if isinstance(want, dict):
+        if not isinstance(got, dict) or set(want) != set(got):
+            return ["%s: declared keys %s, recomputed %s" % (path, sorted(got) if isinstance(got, dict) else type(got).__name__, sorted(want))]
+        return [x for k in sorted(want) for x in ic_mismatches("%s.%s" % (path, k), want[k], got[k])]
+    if isinstance(want, list):
+        if not isinstance(got, list) or len(want) != len(got):
+            return ["%s: declared %d item(s), recomputed %d" % (path, len(got) if isinstance(got, list) else -1, len(want))]
+        return [x for i, (w, g) in enumerate(zip(want, got)) for x in ic_mismatches("%s[%d]" % (path, i), w, g)]
+    return [] if want == got else ["%s: declared %r, recomputed %r" % (path, got, want)]
+
+
+def _ic_num(x: Any) -> str:
+    return "%+.4f" % x if isinstance(x, (int, float)) and not isinstance(x, bool) else "n/a"
+
+
+def instrument_check_readme(cycle: Any, ic: Dict[str, Any], entry: Dict[str, Any]) -> List[str]:
+    """export.instrument_check_section: the README section of an instrument check (contrasts of the result, the rule
+    trace, and the decision that binds after the audit, from the report entry)."""
+    lines = ["## Instrument check (cycle %s, primary measure)" % cycle, "",
+             "Pre-registered counters per step (sum of the counter / sum of steps), contrasts a − b over the units with "
+             "both arms, 95%% percentile bootstrap over units (n_boot %s, seed %s); the decision comes from the rule table "
+             "frozen in the protocol (the first rule met wins)." % (ic.get("n_boot"), ic.get("seed")), "",
+             "| contrast | counter | pairs | difference | 95% interval |", "|---|---|---|---|---|"]
+    contrasts = ic.get("contrasts") or {}
+    for name in sorted(contrasts):
+        for k in sorted(contrasts[name] or {}):
+            c = contrasts[name][k] or {}
+            lines.append("| %s | `%s` | %s | %s | [%s, %s] |" % (name, k, c.get("pairs"), _ic_num(c.get("diff")), _ic_num(c.get("lo")), _ic_num(c.get("hi"))))
+    lines += ["", "Rules (in order):", ""]
+    for t in ic.get("trace") or []:
+        cond = "; ".join("%s `%s` %s %s %s %s" % (ch.get("contrast"), ch.get("counter"), ch.get("bound"), _ic_num(ch.get("observed")),
+                                                  ch.get("op"), ch.get("value")) for ch in t.get("checks") or []) or "default (no condition)"
+        lines.append("- rule %s `%s`: %s — %s" % (t.get("rule"), t.get("decision"), cond, "met" if t.get("met") else "not met"))
+    for u in ic.get("unread") or []:
+        lines.append("- not evaluated: %s `%s` has %s pair(s) of %s expected" % (u.get("contrast"), u.get("counter"), u.get("pairs"),
+                                                                                ic.get("expected_units")))
+    if entry.get("decision") is not None:
+        lines += ["", "**Decision: `%s`** — %s" % (entry["decision"], " ".join(str(entry.get("decision_text") or "").split()))]
+    else:
+        raw = "; the analysis gave `%s`, voided" % entry["decision_raw"] if entry.get("decision_raw") is not None else ""
+        lines += ["", "**Decision: none** — status `%s`%s." % (entry.get("status"), raw)]
+    lines += ["", "Audit of this check: %s (a decision binds only after a valid code audit and an identical recomputation)."
+              % (entry.get("audit") or "not yet audited"), ""]
+    return lines
 
 
 def brier_deferral(audit_valid: bool, disputed: bool, state: Any, problems: List[str],
@@ -900,9 +1058,69 @@ class Verifier:
             estimand = "wariant \u2212 %s (efekt tre\u015bci)" % placebo
             rep.check("%s: estimand" % tag, p.get("estimand") == estimand, "declared %r" % p.get("estimand"))
             rep.check("%s: raw_sha256 = run raw_sha256" % tag, p.get("raw_sha256") == run["payload"].get("raw_sha256"))
-            for key in sorted(set(p) - {"z", "z_sequential", "n_units", "family_size", "success_rate", "primary", "secondary", "estimand", "raw_sha256", "seed"}):
+            if INSTRUMENT_CHECK in p or is_instrument_check(proto):
+                rec["ic"] = self.instrument_check(tag, p, proto, cycle, seed0, units)
+            for key in sorted(set(p) - {"z", "z_sequential", "n_units", "family_size", "success_rate", "primary", "secondary", "estimand", "raw_sha256",
+                                        "seed", INSTRUMENT_CHECK}):
                 rep.nv("%s: %s" % (tag, key), "a field no lab rule mirrored here computes")
             self.cycles[cycle] = rec
+
+    def instrument_check(self, tag: str, p: Dict[str, Any], proto: Dict[str, Any], cycle: Any, seed0: Any,
+                         units: List[str]) -> Optional[Dict[str, Any]]:
+        """program._s_analyze on an instrument-check protocol: result.instrument_check = instrument_check.result(the
+        frozen block, the run's records of the first seed, the run's units). Recomputed from per_unit.csv with the
+        block's n_boot and seed and compared field by field; returns the recomputed object (None when not computable)."""
+        rep, t = self.rep, self.table
+        declared = p.get(INSTRUMENT_CHECK)
+        field = "%s: instrument_check" % tag
+        if not rep.check("%s: the result carries instrument_check iff the run's protocol is an instrument check" % tag,
+                         isinstance(declared, dict) and is_instrument_check(proto),
+                         "result block %s, protocol tier %r with a complete block %s" % (type(declared).__name__, proto.get("tier"), is_instrument_check(proto))):
+            return None
+        block = proto[INSTRUMENT_CHECK]
+        registered = self.program().get(INSTRUMENT_CHECK)
+        rep.check("%s: the protocol's frozen block = the program's registered block" % field, block == registered,
+                  "" if block == registered else "the program object has %s" % ("no block" if registered is None else "a different block"))
+        try:
+            seed = int(seed0)
+        except (TypeError, ValueError):
+            seed = seed0
+        allowed = {str(u) for u in units}
+        rows: Dict[str, Dict[str, Dict[str, Any]]] = {}
+        for (cyc, unit, arm, s), v in t.rows.items():
+            if cyc != cycle or s != seed or unit not in allowed or v.get("error"):
+                continue
+            if _ic_finite(v.get(STEPS)) and v[STEPS] > 0:
+                rows.setdefault(arm, {})[unit] = v
+        want = instrument_check_result(block, rows, list(units), seed)
+        boot = "n_boot %s, seed %s of the frozen block" % (want["n_boot"], want["seed"])
+        parts = [("rates_per_step[%s]" % a, ("rates_per_step", a)) for a in sorted(set(want["rates_per_step"]) | set(declared.get("rates_per_step") or {}))]
+        parts += [("contrasts[%s][%s] (pairs, diff, 95%% percentile bootstrap lo/hi; %s)" % (cn, k, boot), ("contrasts", cn, k))
+                  for cn in sorted(want["contrasts"]) for k in sorted(want["contrasts"][cn])]
+        for label, path in parts:
+            w: Any = want
+            d: Any = declared
+            for key in path:
+                w = w.get(key) if isinstance(w, dict) else None
+                d = d.get(key) if isinstance(d, dict) else None
+            bad = ic_mismatches(label, w, d)
+            rep.check("%s.%s" % (field, label), not bad, "; ".join(bad[:3]))
+        if isinstance(declared.get("contrasts"), dict):
+            extra = sorted(set(declared["contrasts"]) - set(want["contrasts"])) + sorted(
+                "%s/%s" % (cn, k) for cn, v in declared["contrasts"].items() if cn in want["contrasts"] and isinstance(v, dict)
+                for k in set(v) - set(want["contrasts"][cn]))
+            rep.check("%s.contrasts: only the block's contrasts and counters" % field, not extra and len(declared["contrasts"]) == len(want["contrasts"]),
+                      "not in the block: %s" % extra[:3] if extra else "")
+        else:
+            rep.check("%s.contrasts: only the block's contrasts and counters" % field, False, "no contrasts object")
+        for label, keys in (("status, unread, expected_units, registered_n (cells read by the rules)", ("status", "unread", "expected_units", "registered_n")),
+                            ("decision = %r, decision_text, trace (the frozen rule table, first rule met)" % want["decision"], ("decision", "decision_text", "trace")),
+                            ("n_boot, seed, record_seed, duplicates, units_per_arm", ("n_boot", "seed", "record_seed", "duplicates", "units_per_arm"))):
+            bad = [x for key in keys for x in ic_mismatches(key, want[key], declared.get(key))]
+            rep.check("%s.%s" % (field, label), not bad, "; ".join(bad[:3]))
+        extra = sorted(set(declared) - set(want))
+        rep.check("%s: no fields beyond instrument_check.result" % field, not extra, "extra %s" % extra[:5] if extra else "")
+        return want
 
     def result_z(self, tag: str, p: Dict[str, Any], run: Dict[str, Any], proto: Dict[str, Any], k: int) -> float:
         rep = self.rep
@@ -1481,12 +1699,14 @@ class Verifier:
             elif "p_positive" in hp and "brier" in p:
                 brier_recomputed, brier_excluded = self.check_finding_brier(tag, label, p, hp, state, cycle, code, rec)
             if instrument or p.get("level") == "opisowy":
-                # the level defers the forecast and keeps the arm's status, so it is checked, not listed as N/V: "opisowy"
-                # only on an instrument-check protocol, which gives no evidence level (lab: "historyczny" for a
-                # historical domain wins, otherwise "opisowy")
+                # the level defers the forecast and keeps the arm's status, so it is checked, not listed as N/V. Lab:
+                # "historyczny" for a historical domain wins over "opisowy", but a historical domain has fixed units and
+                # instrument_check.protocol_n refuses those (no measurement, no finding), so an instrument-check finding
+                # is always "opisowy"
                 rep.check("%s (%s): level %s, protocol of the run is an instrument check (%s)" % (tag, label, p.get("level"), instrument),
-                          instrument and p.get("level") in ("opisowy", "historyczny"),
-                          "lab rule: level opisowy (or historyczny) iff the protocol has tier %s and the %s block" % (INSTRUMENT_CHECK, INSTRUMENT_CHECK))
+                          instrument and p.get("level") == "opisowy",
+                          "lab rule: level opisowy only on a protocol with tier %s and a complete %s block, and such a protocol gives only "
+                          "opisowy (a historical domain cannot run an instrument check)" % (INSTRUMENT_CHECK, INSTRUMENT_CHECK))
             elif p.get("level") not in LEVEL_EN:
                 rep.nv("%s (%s): level = %s" % (tag, label, p.get("level")), "an evidence level the lab's exporter does not name")
             else:
@@ -1571,12 +1791,52 @@ class Verifier:
                 and (p.get("arms") or {})[a].get("status") == "measurement_problem"}
         if "measurement_problems" in p:
             rep.check("report.measurement_problems = the problems of the arms with that status", mps == want, "declared %d arm(s), expected %d" % (len(mps), len(want)))
+        self.report_instrument_check(p)
         for key in ("role_calls", "model_calls", "provenance", "role_notes", "role_blocks", "ideation", "new_variants"):
             if key in p:
                 value = p[key]
                 shown = value if isinstance(value, (int, float, str)) or value is None else (
                     "%d item(s), sha256 %s" % (len(value), hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()[:12]))
                 rep.nv("report: %s = %s" % (key, shown), "model-role activity and lab code provenance are not part of the published tables")
+
+    def report_instrument_check(self, p: Dict[str, Any]) -> None:
+        """program state instrument_check (copied into the report): one entry per instrument-check result. A binding
+        decision is the recomputed one and needs a valid code audit of its cycle; a voided one (audit invalid or
+        disputed, owner veto) has no decision and keeps the recomputed decision as decision_raw
+        (program._instrument_check_audit, _void_instrument_decision)."""
+        rep = self.rep
+        entries = p.get(INSTRUMENT_CHECK)
+        expected = {rec["result"]["id"]: rec for rec in self.cycles.values() if rec.get("ic") is not None}
+        if entries is None and not expected:
+            return
+        entries = entries if isinstance(entries, list) else []
+        ids = [e.get("result") for e in entries if isinstance(e, dict)]
+        rep.check("report.instrument_check: one entry per instrument-check result", sorted(ids) == sorted(expected) and len(ids) == len(entries),
+                  "entries %s, results %s" % (ids, sorted(expected)))
+        for e in entries:
+            if not isinstance(e, dict) or e.get("result") not in expected:
+                continue
+            rec = expected[e["result"]]
+            ic = rec["ic"]
+            code = next((a for a in self.k.kind("audit") if a.get("cycle") == rec["result"].get("cycle")
+                         and str(a["payload"].get("by", "")).startswith("code") and (a["payload"].get("checks") or {}).get("measurement_sensitivity")), None)
+            code_valid = bool(code) and code["payload"].get("verdict") == "valid"
+            field = "report.instrument_check[cycle %s]" % e.get("cycle")
+            if e.get("decision") is not None:
+                ok = (e.get("cycle") == rec["result"].get("cycle") and e.get("status") == ic["status"] and e["decision"] == ic["decision"]
+                      and e.get("decision_text") == ic["decision_text"] and e.get("audit", "valid") == "valid" and code_valid)
+                rep.check("%s: binding decision %s = the recomputed decision, code audit valid" % (field, e["decision"]), ok,
+                          "recomputed %r (%s), entry status %r, audit %r, code audit %s" % (ic["decision"], ic["status"], e.get("status"), e.get("audit"),
+                                                                                         code["payload"].get("verdict") if code else None))
+            elif ic["decision"] is not None:
+                ok = (e.get("cycle") == rec["result"].get("cycle") and e.get("decision_raw") == ic["decision"]
+                      and e.get("status") in ("invalid", "disputed", "vetoed") and not e.get("decision_text"))
+                rep.check("%s: voided decision (status %s), decision_raw = the recomputed decision %s" % (field, e.get("status"), ic["decision"]), ok,
+                          "entry decision_raw %r, status %r" % (e.get("decision_raw"), e.get("status")))
+            else:
+                ok = e.get("cycle") == rec["result"].get("cycle") and e.get("status") in (ic["status"], "invalid", "disputed", "vetoed") \
+                    and e.get("decision_raw") is None and not e.get("decision_text")
+                rep.check("%s: no decision, status %s (recomputed %s)" % (field, e.get("status"), ic["status"]), ok)
 
     def noise_checks(self) -> None:
         rep = self.rep
@@ -1724,6 +1984,31 @@ class Verifier:
                 continue
             handled.add(title)
             self.readme_results(res, title, sections[title])
+        for e in report.get(INSTRUMENT_CHECK) or []:
+            res = self.k.by_id.get(e.get("result")) if isinstance(e, dict) else None
+            ic = (res or {}).get("payload", {}).get(INSTRUMENT_CHECK)
+            if not isinstance(ic, dict):
+                continue                     # the report check above fails such an entry
+            want = instrument_check_readme(e.get("cycle"), ic, e)
+            title = want[0][3:]
+            if title not in sections:
+                rep.note("README: no section '%s' (exported before 2026-12-02); the instrument check is still recomputed in "
+                         "knowledge.jsonl" % title)
+                continue
+            handled.add(title)
+            hi, start, end = sections[title]
+            got = lines[hi:end]
+            while got and not got[-1].strip():
+                got = got[:-1]
+            body = want[:]
+            while body and not body[-1].strip():
+                body = body[:-1]
+            diff = next((i for i, (a, b) in enumerate(zip(body, got)) if a != b), None if len(body) == len(got) else min(len(body), len(got)))
+            if rep.check("README section '%s' = result.instrument_check and the report entry (%d lines)" % (title, len(body)), diff is None,
+                         "" if diff is None else "line %d: expected %r, found %r" % (diff + 1, short(body[diff], 90) if diff < len(body) else "",
+                                                                                     short(got[diff], 90) if diff < len(got) else "")):
+                for i in range(hi, hi + len(got)):
+                    self.use(i)
         title = next((s for s in sections if s == "Findings (negative ones included)"), None)
         if rep.check("README: section 'Findings (negative ones included)' present", title is not None):
             handled.add(title)
