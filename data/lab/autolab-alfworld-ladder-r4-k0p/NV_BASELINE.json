@@ -1,0 +1,30 @@
+{
+ "package": "autolab-alfworld-ladder-r4-k0p",
+ "fields": [
+  "PROVENANCE.json: generated_by 'kordynator autolab (eksport)', exported_at '2026-12-02T14:06:15.886392+00:00', note",
+  "PROVENANCE.json: raw_sha256 and location of each run [('e72b01f4d00b7c48', 'private/autolab/ALFWORLD-LADDER-R4-K0P/raw/c1/raw.jsonl')]",
+  "PUBLISHED_FILES.json: private area (2 item(s))",
+  "README Caveats: figures of 'Early check after the first chunk flagged: placebo_v2: untag...'",
+  "calibration:3d00c6ff1a92456c (ok False, power_at_sesoi 0.244, alpha_at_null 0.028, false_close_at_sesoi 0.002, close_power_at_zero 0.0265)",
+  "cycle 1 audit:26e128d390dc8f45: checks.fresh_units (ok = True)",
+  "cycle 1 audit:26e128d390dc8f45: checks.leakage (ok = True)",
+  "cycle 1 audit:26e128d390dc8f45: checks.raw_integrity (ok = True)",
+  "cycle 1 audit:26e128d390dc8f45: checks.recompute (ok = True)",
+  "cycle 1 audit:26e128d390dc8f45: checks.rule_null_calibration (ok = True, severity info)",
+  "cycle 1 run:16588132cec10dd3: units_sha256 e72b01f4d00b7c48, raw_sha256 e72b01f4d00b7c48, runner pins, lab_code",
+  "knowledge.jsonl: original hashes of the redacted objects",
+  "per_unit.csv column memory_similarity",
+  "per_unit.csv column mismatched_length_diff",
+  "per_unit.csv column n_memory_sources",
+  "per_unit.csv column overlap_with_retrieved",
+  "report.arms[placebo_v2].status = open",
+  "report: ideation = 0 item(s), sha256 4f53cda18c2b",
+  "report: model_calls = 8",
+  "report: new_variants = 0 item(s), sha256 4f53cda18c2b",
+  "report: provenance = 2 item(s), sha256 2ac938cb84e4",
+  "report: role_blocks = 5 item(s), sha256 646b5d699271",
+  "report: role_calls = 8",
+  "report: role_notes = 16 item(s), sha256 913971b7494d"
+ ],
+ "comment": "N/V (not verifiable from the package) fields of this package, written by scripts/verify_autolab_packages.py --write-package-baseline when every verifiable number matched. The verifier fails unless the package's N/V fields equal this list."
+}
