@@ -1,5 +1,7 @@
 """CPU-only checks for the per-unit comparison helper (#169)."""
 import csv
+import hashlib
+from collections import Counter
 import importlib.util
 import json
 import subprocess
@@ -86,10 +88,29 @@ class ComparisonTests(unittest.TestCase):
                 self.assertEqual(list(csv.DictReader(source))[0]["outcome"], "gain")
 
     def test_published_v6(self):
-        a = mod.read_arms(ROOT / "data/lab/autolab-alfworld-ladder-r4-v6/per_unit.csv",
-                          ["placebo", "retrieved_task"], 0, 1)
-        b = mod.read_arms(ROOT / "data/lab/side-runs-2026-11/v6-seed1.csv",
-                          ["placebo", "retrieved_task"], 1)
+        source = ROOT / "data/lab/autolab-alfworld-ladder-r4-v6/per_unit.csv"
+        repeat = ROOT / "data/lab/side-runs-2026-11/v6-seed1.csv"
+        # The repository's * -text attribute preserves Git blob bytes on checkout.
+        for path, digest, expected_counts in [
+            (source, "44d08d069f9d0fe687fedaaa032793700b805bd4",
+             {(arm, "0", "1"): 300 for arm in
+              ("none", "placebo", "retrieved_plan", "retrieved_steps", "retrieved_task")}),
+            (repeat, "1054a782c9048234ee9fe463fe293e9e37ddc84e",
+             {(arm, "1", ""): 300 for arm in ("placebo", "retrieved_task")}),
+        ]:
+            raw = path.read_bytes()
+            git_blob = b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw
+            self.assertEqual(hashlib.sha1(git_blob).hexdigest(), digest)
+            with path.open(encoding="utf-8-sig", newline="") as stream:
+                records = list(csv.DictReader(stream, strict=True))
+            self.assertEqual(len(records), sum(expected_counts.values()))
+            self.assertEqual(Counter((r["arm"], r["seed"], r.get("cycle", ""))
+                                     for r in records), expected_counts)
+            keys = {(r["unit"], r["arm"], r["seed"], r.get("cycle", "")) for r in records}
+            self.assertEqual(len(keys), len(records))
+
+        a = mod.read_arms(source, ["placebo", "retrieved_task"], 0, 1)
+        b = mod.read_arms(repeat, ["placebo", "retrieved_task"], 1)
         rows, s = mod.compare(a["placebo"], a["retrieved_task"], b["placebo"], b["retrieved_task"])
         self.assertEqual(len(rows), 300)
         self.assertEqual(s["counts"], dict(gain=72, loss=33, both_solved=110, both_unsolved=85))
