@@ -1,0 +1,8 @@
+{
+  "study_id": "ALFWORLD-MEMORY-GATE-B07-V1",
+  "sha256": {
+    "data/lab/alfworld-memory-gate-b07-v1/plan.json": "8d6a7e949599d4d6f3472daced92fa3729ad86313b881786c3ee0c0f414dae25",
+    "data/lab/alfworld-memory-gate-b07-v1/protocol.md": "1166b7e231c9c48a2fd5325e3dfe70fd78587b913a44358a4ad706ad09d81632",
+    "scripts/alfworld_memory_gate/b07_probe.py": "a576556e2b2a4f85e69aa75cef8f215add1252e4e2a9272f0bf53230349c5195"
+  }
+}
