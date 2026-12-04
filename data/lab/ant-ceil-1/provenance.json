@@ -1,0 +1,41 @@
+{
+  "prior_smoke": {
+    "study_id": "ANT-CEIL-1",
+    "ledger_sha256": "283ce5b39a59be8d0c3dd6c6b0d5a67fd0370254c0694b24b58e8d66ca6a88a9",
+    "gate_sha256": "503222888305912db5faf6d660357035e0df472e0d45f55ff18cb64894ccfc4b",
+    "decision": "NO-GO",
+    "scored": 0,
+    "booked_usd": 0.0007148
+  },
+  "action_only": {
+    "study_id": "ANT-CEIL-2",
+    "adapter_commit": "2f957e16e2e50b1c0305d51312cf2d4fa4a8e766",
+    "lab_preregistration": "external_run:0541cca3fd072ef9",
+    "lab_record": "external_run:3eed4e4a2261fcd3",
+    "published_csv_sha256": "95ddd3f2c2a4bae1ae4fb6c033006c53e637dade9e89c008b0b1a1cf7ff25663",
+    "protocol_sha256": "8fa6527c2d5ad41ae6d721766045c4576cbc8a1049e878a280c12e1bb0953cec",
+    "action_suffix_sha256": "eb67ac433aaf00208bd4f1116af5191fa0e3f0f4e5711997160aaaf5cc0b5f06",
+    "smoke_gate_sha256": "2484c84160bf416a9568a9c2fee0cf9d9e52ac8f3b54da39bf23d2af24758e7e",
+    "freeze_manifest_sha256": "214b61bc6e493415102ba33a46e7e497001cff2ea2604b22c6ca9201ceefc0fd",
+    "batch_sha256": "65be479499a2c15f5f60e2136b37aeb572833faa2979294085ae657d6925781a",
+    "raw_records_sha256": "8030a7985f8bd593d72b5072bace4557a592be67d43a59723cdf604f42f1258d",
+    "booked_api_usage": {
+      "smoke": {
+        "attempts": 39,
+        "http": {
+          "200": 39
+        },
+        "booked_usd": 0.0036537,
+        "sha256": "9a817ff00a4420bca0f88bbf29325fced2f09adaabd791f7b1578a9930cb78a7"
+      },
+      "main": {
+        "attempts": 1696,
+        "http": {
+          "200": 1696
+        },
+        "booked_usd": 0.305956,
+        "sha256": "234f90eed2c1c8e24aca86ecc339ba9cb0396d970e4a4384346f898b94be3d00"
+      }
+    }
+  }
+}
