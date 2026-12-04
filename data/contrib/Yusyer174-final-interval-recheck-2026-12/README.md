@@ -1,6 +1,6 @@
 # Supplemental final-interval recheck (#261)
 
-Status: draft, retrospective public-table verification, not a new experiment or a new discrepancy. Source revision `cf4cdedc22619a21919f741ee9bc0dedffe88659`.
+Status: retrospective verification of the published final tables. Source revision `cf4cdedc22619a21919f741ee9bc0dedffe88659`.
 
 ## Reproduction
 From a full AAMR checkout with Node.js 18+:
@@ -8,7 +8,7 @@ From a full AAMR checkout with Node.js 18+:
 ```sh
 node data/contrib/Yusyer174-final-interval-recheck-2026-12/recheck.mjs --verify
 ```
-The script reads four pinned Git blobs (two CSVs and two errata), verifies the byte-level Git hashes, rejects incomplete/duplicate arm cells and checks the recorded seed, cycle and binary outcomes. It computes the paired differences and standard errors (variance divided by n), intervals at the published final cutoffs and 1.96, and floor-plan clustered standard errors with the published G/(G−1) correction. Output includes each comparison's expected value, computed value, source line and precision, including any mismatch. The same calculation function that generated output.json ran on connector-fetched public file text with matching reported Git blob IDs. Full checkout execution of the Node wrapper and project CI are pending; no claim that the byte-hash gate has run on a full checkout.
+The script reads four pinned Git blobs (two CSVs and two errata), verifies the byte-level Git hashes, rejects incomplete/duplicate arm cells and checks the recorded seed, cycle and binary outcomes. It computes the paired differences and standard errors (variance divided by n), intervals at the published final cutoffs and 1.96, and floor-plan clustered standard errors with the published G/(G−1) correction. Output includes each comparison's expected value, computed value, source line and precision, including any mismatch. The same calculation function that generated output.json ran on connector-fetched public file text with matching reported Git blob IDs. The standalone verifier passed in a full checkout of the candidate head. The maintainer reran it separately and verified all four pinned Git blobs and all 180 scalar comparisons. The candidate also passed all 13 hosted CI jobs.
 
 ## Results
 
