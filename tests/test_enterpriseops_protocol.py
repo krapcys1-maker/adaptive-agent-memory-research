@@ -14,6 +14,7 @@ sys.path.insert(0, str(SCRIPTS))
 try:
     from adapter_v2 import ARGUMENTS, evaluate_v2, rewrap_messages, strip_sql_prefix, wire_tools
     from allocation_v2 import render_pair, workflow
+    from analyze import replay_clock
     from instrument import Task
 finally:
     sys.path.remove(str(SCRIPTS))
@@ -81,3 +82,10 @@ def test_note_only_retains_procedure_and_equalizes_step_and_character_counts():
     assert "case-specific" not in a and "2025-01-01" not in a
     assert len(a.splitlines()) == len(b.splitlines()) == 2
     assert len(a) == len(b)
+
+
+def test_replay_preserves_original_benchmark_time_window():
+    query = "SELECT datetime('now', '-60 seconds')"
+    anchored = replay_clock(query, "2026-12-04T14:42:17.166259+00:00")
+    assert anchored == "SELECT datetime('2026-12-04 14:42:17.166259', '-60 seconds')"
+    assert replay_clock("SELECT 'now'", "2026-12-04T14:42:17.166259+00:00") == "SELECT 'now'"

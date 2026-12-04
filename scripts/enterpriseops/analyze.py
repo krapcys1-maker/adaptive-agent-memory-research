@@ -3,9 +3,11 @@
 import argparse
 from collections import defaultdict
 from contextlib import closing
+from datetime import datetime, timezone
 import json
 from pathlib import Path
 import random
+import re
 import sqlite3
 
 from adapter_v2 import strip_sql_prefix
@@ -18,9 +20,20 @@ def optional_json(path):
     return json.loads(path.read_text(encoding="utf-8-sig")) if path.is_file() else None
 
 
+SQLITE_CLOCK = re.compile(r"(\bdatetime\s*\(\s*)'now'", re.IGNORECASE)
+
+
+def replay_clock(query, completed_at):
+    # Re-evaluate the benchmark's time window at the archived episode time.
+    clock = datetime.fromisoformat(completed_at).astimezone(timezone.utc)
+    literal = clock.strftime("%Y-%m-%d %H:%M:%S.%f")
+    return SQLITE_CLOCK.sub(lambda match: f"{match[1]}'{literal}'", query)
+
+
 def replay(task, expected, snapshot):
     if sha(snapshot.read_bytes()) != expected["snapshot_sha256"]:
         raise ValueError(f"{task.id}: snapshot SHA-256 does not match the episode")
+    clock_used = False
     with closing(sqlite3.connect(snapshot.resolve().as_uri() + "?mode=ro", uri=True)) as db:
         db.row_factory = sqlite3.Row
         scores = []
@@ -28,9 +41,12 @@ def replay(task, expected, snapshot):
             check = item["validation_config"]
             if not strip_sql_prefix(check["query"]).lower().startswith(("select", "with")):
                 raise ValueError(f"{task.id}: expected a read-only verifier query")
-            scores.append(verify_rows([dict(row) for row in db.execute(check["query"])], check))
+            query = replay_clock(check["query"], expected["completed_at"])
+            clock_used |= query != check["query"]
+            scores.append(verify_rows([dict(row) for row in db.execute(query)], check))
     if scores != [v["passed"] for v in expected["checks"]] or all(scores) != expected["solved"]:
         raise ValueError(f"{task.id}: replay outcome differs from the original verifier")
+    return clock_used
 
 
 def stage(path, corpus):
@@ -41,14 +57,14 @@ def stage(path, corpus):
     keys = {(row["task_id"], row["arm"]) for row in rows}
     if len(keys) != len(rows) or len(rows) != terminal["total"]:
         raise ValueError(f"{path.name}: incomplete or duplicate episode records")
-    replays = 0
+    replays = clock_replays = 0
     for row in rows:
         t = corpus.tasks[row["task_id"]]
         if row["seed_sha256"] != t.seed_sha256 or row["domain"] != t.domain:
             raise ValueError("An episode used a different seed or domain")
         if type(row["solved"]) is bool and row["error"] is None:
             snapshot = path / "snapshots" / f"{t.id}--{row['arm']}.sqlite3"
-            replay(t, row, snapshot)
+            clock_replays += int(replay(t, row, snapshot))
             replays += 1
     ledger = path / "ledger.jsonl"
     settled = []
@@ -63,7 +79,8 @@ def stage(path, corpus):
             raise ValueError("Ledger and terminal cost differ")
         unknown = sum(row["nano"] for row in settled if row["usage_unknown"]) / 1_000_000_000
     return {
-        **terminal, "replayed_snapshots": replays, "provider_attempts": len(settled),
+        **terminal, "replayed_snapshots": replays, "clock_bound_replays": clock_replays,
+        "provider_attempts": len(settled),
         "unknown_usage_reserve_usd": unknown, "episodes_sha256": sha((path / "episodes.jsonl").read_bytes()),
     }, rows
 

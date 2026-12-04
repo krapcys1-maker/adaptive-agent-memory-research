@@ -1,7 +1,7 @@
 # EnterpriseOps-Gym workflow memory
 
 The first procedure representation stopped at its coverage gate. The separately
-registered second representation is in measurement.
+registered second representation has completed.
 
 This study asks whether a relevant procedure from a successful run on a different
 database helps an agent complete a new request. The paired comparison includes
@@ -30,10 +30,26 @@ are descriptive.
 
 ## ENTOPS-MEM-2 paired trial
 
-The revised representation abstracts successful tool sequences into procedures.
-It retains the original held-apart candidate databases and quality and spend gates.
-Allocation before generation yielded 95 candidates from 13 seed snapshots across
-four domains. The lab registered this protocol separately.
+The primary confidence interval lay within the prespecified small-effect range.
+
+The trial attempted 285 episodes on 95 held-apart tasks across 13 starting databases. There were 94 complete paired triples. The CPU replay rechecked all 282 scored final SQLite databases. In 24 snapshots, time-window predicates use the archived episode timestamp.
+
+| Condition | Solved on complete triples | Missing among all attempts |
+|---|---:|---:|
+| No note | 39/94 | 1/95 |
+| Retrieved procedure | 42/94 | 1/95 |
+| Less similar procedure | 39/94 | 1/95 |
+
+| Paired comparison | Gains / losses | Difference | 95% database-cluster interval |
+|---|---:|---:|---:|
+| Retrieved vs less similar | 8 / 5 | +3.191 pp | [-1.562, +7.692] pp |
+| Retrieved vs none | 9 / 6 | +3.191 pp | [-2.632, +8.642] pp |
+| Less similar vs none | 7 / 7 | +0.000 pp | [-3.191, +2.913] pp |
+
+The noted arms differed by 0.00 percentage points in format-error rate. Their mean absolute first-input token difference was 3.97. Complete triples covered 13 starting databases.
+Recorded API usage was USD 9.008645 across both versions, of which USD 7.151296 was from the paired measurement. See the JSON report for recorded usage uncertainties.
+
+The notes were selected by request-text overlap from successful runs on different database snapshots. The interval clusters by starting database. These results describe the frozen public sample and the specific note-selection mechanism. Each paired task has one API sample per condition.
 
 - [First protocol](protocol.md)
 - [Second protocol](protocol-v2.md)

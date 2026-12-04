@@ -1,0 +1,194 @@
+{
+  "allocation": {
+    "advance": true,
+    "allocation_version": "procedure-word-overlap-v2",
+    "count": 95,
+    "distinct_seeds": 13,
+    "domains": {
+      "calendar": 19,
+      "drive": 25,
+      "email": 20,
+      "teams": 31
+    },
+    "donor_rows_sha256": "ff50bb41372d057bc898feefe0ef4c46785fad66737e34698c06ab099ff45365",
+    "plan_sha256": "9e8109ffefa3553d9728be5becbe7f4e14559e5c0a79db302589e06379b87ddd"
+  },
+  "arms": {
+    "mismatched": {
+      "attempted": 95,
+      "failed_tools": 37,
+      "format_errors": 0,
+      "missing": 1,
+      "solved_any_scored": 39,
+      "solved_complete": 39,
+      "steps": 909,
+      "truncated_observations": 3,
+      "turn_limits": 0
+    },
+    "none": {
+      "attempted": 95,
+      "failed_tools": 32,
+      "format_errors": 1,
+      "missing": 1,
+      "solved_any_scored": 39,
+      "solved_complete": 39,
+      "steps": 920,
+      "truncated_observations": 3,
+      "turn_limits": 0
+    },
+    "retrieved": {
+      "attempted": 95,
+      "failed_tools": 35,
+      "format_errors": 0,
+      "missing": 1,
+      "solved_any_scored": 42,
+      "solved_complete": 42,
+      "steps": 909,
+      "truncated_observations": 4,
+      "turn_limits": 0
+    }
+  },
+  "contrasts": {
+    "mismatched_minus_none": {
+      "cluster_ci_pp": [
+        -3.1914893617021276,
+        2.912621359223301
+      ],
+      "diff_pp": 0.0,
+      "gains": 7,
+      "losses": 7,
+      "n": 94
+    },
+    "retrieved_minus_mismatched": {
+      "cluster_ci_pp": [
+        -1.5625,
+        7.6923076923076925
+      ],
+      "diff_pp": 3.1914893617021276,
+      "gains": 8,
+      "losses": 5,
+      "n": 94
+    },
+    "retrieved_minus_none": {
+      "cluster_ci_pp": [
+        -2.6324561403508766,
+        8.641975308641975
+      ],
+      "diff_pp": 3.1914893617021276,
+      "gains": 9,
+      "losses": 6,
+      "n": 94
+    }
+  },
+  "decision": "small_effect",
+  "diagnostics": {
+    "complete_seed_clusters": 13,
+    "complete_share": 0.9894736842105263,
+    "format_gap_pp": 0.0,
+    "mean_absolute_first_input_token_gap": 3.9680851063829787
+  },
+  "phases": {
+    "haiku-donors": {
+      "backend": "haiku",
+      "billed_usd": 1.5189167,
+      "clock_bound_replays": 3,
+      "completed_at": "2026-12-04T14:25:26.440640+00:00",
+      "elapsed_s": 256.566,
+      "episodes_sha256": "ff50bb41372d057bc898feefe0ef4c46785fad66737e34698c06ab099ff45365",
+      "errors": 7,
+      "plan_sha256": "9e8109ffefa3553d9728be5becbe7f4e14559e5c0a79db302589e06379b87ddd",
+      "provider_attempts": 627,
+      "replayed_snapshots": 71,
+      "solved": 25,
+      "stage": "donor",
+      "total": 78,
+      "unknown_usage_reserve_usd": 0.0
+    },
+    "haiku-full": {
+      "backend": "haiku",
+      "billed_usd": 7.1512965,
+      "clock_bound_replays": 24,
+      "completed_at": "2026-12-04T14:47:33.230444+00:00",
+      "elapsed_s": 983.032,
+      "episodes_sha256": "64bd61a5165315f775e0978f4865f09c8e4c95c37153f0ef19e825615450b510",
+      "errors": 3,
+      "plan_sha256": "9e8109ffefa3553d9728be5becbe7f4e14559e5c0a79db302589e06379b87ddd",
+      "provider_attempts": 2759,
+      "replayed_snapshots": 282,
+      "solved": 120,
+      "stage": "full",
+      "total": 285,
+      "unknown_usage_reserve_usd": 0.0
+    },
+    "haiku-pilot": {
+      "backend": "haiku",
+      "billed_usd": 0.3384316,
+      "clock_bound_replays": 0,
+      "completed_at": "2026-12-04T14:21:08.505587+00:00",
+      "elapsed_s": 81.064,
+      "episodes_sha256": "8fd6a310daa233a7cf3991bb6014accd56d0304b7ea880c165f0febb7e376e10",
+      "errors": 0,
+      "plan_sha256": "9e8109ffefa3553d9728be5becbe7f4e14559e5c0a79db302589e06379b87ddd",
+      "provider_attempts": 104,
+      "replayed_snapshots": 12,
+      "solved": 4,
+      "stage": "pilot",
+      "total": 12,
+      "unknown_usage_reserve_usd": 0.0
+    },
+    "qwen-pilot": {
+      "backend": "qwen",
+      "billed_usd": 0,
+      "clock_bound_replays": 0,
+      "completed_at": "2026-12-04T14:23:36.610033+00:00",
+      "elapsed_s": 229.163,
+      "episodes_sha256": "cb5a03d4d2c47b8bb88c1126bd9f4e12096e1262b0f00fa1e050df20151c0b2a",
+      "errors": 7,
+      "plan_sha256": "9e8109ffefa3553d9728be5becbe7f4e14559e5c0a79db302589e06379b87ddd",
+      "provider_attempts": 0,
+      "replayed_snapshots": 5,
+      "solved": 1,
+      "stage": "pilot",
+      "total": 12,
+      "unknown_usage_reserve_usd": 0
+    }
+  },
+  "pilot_gate": {
+    "advance": true,
+    "backend": "haiku",
+    "billed_usd": 0.3384316,
+    "budget_projection_passed": true,
+    "completed_at": "2026-12-04T14:21:08.505587+00:00",
+    "elapsed_s": 81.064,
+    "errors": 0,
+    "pilot_rule": {
+      "episodes": 12,
+      "max_projected_usd": 20.0,
+      "max_solved": 10,
+      "min_solved": 2
+    },
+    "plan_sha256": "9e8109ffefa3553d9728be5becbe7f4e14559e5c0a79db302589e06379b87ddd",
+    "projected_full_usd": 14.1295193,
+    "solved": 4,
+    "stage": "pilot",
+    "total": 12
+  },
+  "study_id": "ENTOPS-MEM-2",
+  "chronology": {
+    "preregistered_at": "2026-12-04T14:30:04.238473+00:00",
+    "full_started_at": "2026-12-04T14:31:10.158537+00:00",
+    "lead_time_seconds": 65.920064,
+    "preregistration_id": "external_run:442b2442ec5e5fe3"
+  },
+  "local_gpu_context_probe": {
+    "http": 200,
+    "context": 32768,
+    "model": "qwen3.5:9b-q4_K_M",
+    "latency_s": 20.1,
+    "prompt_tokens": 22018,
+    "tool_calls": 1,
+    "vram_gib": 6.12,
+    "error": ""
+  },
+  "total_booked_usd": 9.0086448
+}
