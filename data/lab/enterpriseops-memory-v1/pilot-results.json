@@ -1,0 +1,91 @@
+{
+  "allocation": {
+    "advance": false,
+    "count": 45,
+    "distinct_seeds": 11,
+    "domains": [
+      "calendar",
+      "drive",
+      "email",
+      "teams"
+    ],
+    "donor_rows_sha256": "ff50bb41372d057bc898feefe0ef4c46785fad66737e34698c06ab099ff45365",
+    "plan_sha256": "9e8109ffefa3553d9728be5becbe7f4e14559e5c0a79db302589e06379b87ddd"
+  },
+  "decision": "coverage_gate_stopped",
+  "phases": {
+    "haiku-donors": {
+      "backend": "haiku",
+      "billed_usd": 1.5189167,
+      "completed_at": "2026-12-04T14:25:26.440640+00:00",
+      "elapsed_s": 256.566,
+      "episodes_sha256": "ff50bb41372d057bc898feefe0ef4c46785fad66737e34698c06ab099ff45365",
+      "errors": 7,
+      "plan_sha256": "9e8109ffefa3553d9728be5becbe7f4e14559e5c0a79db302589e06379b87ddd",
+      "provider_attempts": 627,
+      "replayed_snapshots": 71,
+      "solved": 25,
+      "stage": "donor",
+      "total": 78,
+      "unknown_usage_reserve_usd": 0.0
+    },
+    "haiku-full": null,
+    "haiku-pilot": {
+      "backend": "haiku",
+      "billed_usd": 0.3384316,
+      "completed_at": "2026-12-04T14:21:08.505587+00:00",
+      "elapsed_s": 81.064,
+      "episodes_sha256": "8fd6a310daa233a7cf3991bb6014accd56d0304b7ea880c165f0febb7e376e10",
+      "errors": 0,
+      "plan_sha256": "9e8109ffefa3553d9728be5becbe7f4e14559e5c0a79db302589e06379b87ddd",
+      "provider_attempts": 104,
+      "replayed_snapshots": 12,
+      "solved": 4,
+      "stage": "pilot",
+      "total": 12,
+      "unknown_usage_reserve_usd": 0.0
+    },
+    "qwen-pilot": {
+      "backend": "qwen",
+      "billed_usd": 0,
+      "completed_at": "2026-12-04T14:23:36.610033+00:00",
+      "elapsed_s": 229.163,
+      "episodes_sha256": "cb5a03d4d2c47b8bb88c1126bd9f4e12096e1262b0f00fa1e050df20151c0b2a",
+      "errors": 7,
+      "plan_sha256": "9e8109ffefa3553d9728be5becbe7f4e14559e5c0a79db302589e06379b87ddd",
+      "provider_attempts": 0,
+      "replayed_snapshots": 5,
+      "solved": 1,
+      "stage": "pilot",
+      "total": 12,
+      "unknown_usage_reserve_usd": 0
+    }
+  },
+  "pilot_gate": {
+    "advance": true,
+    "backend": "haiku",
+    "billed_usd": 0.3384316,
+    "budget_projection_passed": true,
+    "completed_at": "2026-12-04T14:21:08.505587+00:00",
+    "elapsed_s": 81.064,
+    "errors": 0,
+    "pilot_rule": {
+      "episodes": 12,
+      "max_projected_usd": 20.0,
+      "max_solved": 10,
+      "min_solved": 2
+    },
+    "plan_sha256": "9e8109ffefa3553d9728be5becbe7f4e14559e5c0a79db302589e06379b87ddd",
+    "projected_full_usd": 14.1295193,
+    "solved": 4,
+    "stage": "pilot",
+    "total": 12
+  },
+  "study_id": "ENTOPS-MEM-1",
+  "chronology": {
+    "registered_at": "2026-12-04T14:18:58.702096+00:00",
+    "pilot_started_at": "2026-12-04T14:19:47.437937+00:00",
+    "lead_time_seconds": 48.735841
+  },
+  "gpu_diagnostic": "Seven Ollama requests exceeded the configured 16,384-token input context."
+}
