@@ -1,0 +1,11 @@
+{
+  "study_id": "ALFWORLD-MEMORY-GATE-B07-V1",
+  "registered_utc": "2026-12-04T15:39:42.214793+00:00",
+  "parent_plan": "data/lab/alfworld-memory-gate-cpu-v1/plan.json",
+  "parent_plan_sha256": "ea7a26b176c26eb7e40e18aa08455de5de19bd295bb8641b2b2a78230cb0418c",
+  "source": "data/contrib/placebo-v4-B07-r1-mt8-fr0/per_unit.csv",
+  "source_sha256": "5858044f8faba6976f1c9bc8fbcb7b6c7d7aeb4b03f0bd16f46dd79888cbe19f",
+  "seed": "1",
+  "expected_pairs": 20,
+  "expected_family_disjoint_pairs": 19
+}
