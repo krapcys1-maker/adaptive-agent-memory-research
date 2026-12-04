@@ -1,0 +1,11 @@
+{
+  "study_id": "ENTOPS-MEM-1",
+  "issue": "https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/307",
+  "sha256": {
+    "scripts/enterpriseops/design.py": "4f1879547d0847118c26bb9ad0de1fd22298715f506e4c8386854f96c5015d2c",
+    "scripts/enterpriseops/instrument.py": "08401d045194b66d8d2fcfa51b7a14be2fdf344b2e249ea4b6b1f4b2705516e0",
+    "scripts/enterpriseops/runner.py": "88587127de6d1584e2230be2d22d0c0e3bbdfd50296f9de9657f117fac0882b2",
+    "data/lab/enterpriseops-memory-v1/plan.json": "9e8109ffefa3553d9728be5becbe7f4e14559e5c0a79db302589e06379b87ddd",
+    "data/lab/enterpriseops-memory-v1/protocol.md": "25ee6cc39b13c88a81af1191e0c4d374529424271a0f4307f4c14caeeda0ca33"
+  }
+}

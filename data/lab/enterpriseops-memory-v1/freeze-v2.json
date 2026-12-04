@@ -1,0 +1,27 @@
+{
+  "study_id": "ENTOPS-MEM-2",
+  "sha256": {
+    "data/lab/enterpriseops-memory-v1/plan.json": "9e8109ffefa3553d9728be5becbe7f4e14559e5c0a79db302589e06379b87ddd",
+    "data/lab/enterpriseops-memory-v1/freeze.json": "81791190ec473f3773db2b8cb88bf6fc8ddca8bf14b1518e2f934fd0560af3ca",
+    "data/lab/enterpriseops-memory-v1/protocol-v2.md": "abfd94fcb8fcf8149efd638ddc4f1c3f8d0b2b7ad585adb029c23969de614f6a",
+    "scripts/enterpriseops/adapter_v2.py": "ecd180bb29ff95350336cfc9fbebf115162fa0bddf42147991133729855562d4",
+    "scripts/enterpriseops/allocation_v2.py": "5db1f767ffe9ae36d4bb08cd4361c7c0b96b390cab889d16c1314af15a59c5f8"
+  },
+  "allocation_sha256": "e9e156adb6961e27eefc617f18d5f3d88e24a9729f52d7aa4976055af220d0b5",
+  "pilot_gate_sha256": "8deb19aa2e23dd0aeae59ed65ba94bc924b41348d8e9645d05b8df8c8dfe62e1",
+  "donor_episodes_sha256": "ff50bb41372d057bc898feefe0ef4c46785fad66737e34698c06ab099ff45365",
+  "targets": {
+    "advance": true,
+    "allocation_version": "procedure-word-overlap-v2",
+    "count": 95,
+    "distinct_seeds": 13,
+    "domains": {
+      "calendar": 19,
+      "drive": 25,
+      "email": 20,
+      "teams": 31
+    },
+    "donor_rows_sha256": "ff50bb41372d057bc898feefe0ef4c46785fad66737e34698c06ab099ff45365",
+    "plan_sha256": "9e8109ffefa3553d9728be5becbe7f4e14559e5c0a79db302589e06379b87ddd"
+  }
+}
