@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="213" viewBox="0 0 900 213" role="img" aria-labelledby="title description">
+  <title id="title">Three conditions on the same ALFWorld games</title>
+  <desc id="description">No memory supplies the baseline, a placebo adds token-matched filler, and experience memory adds retrieved walkthroughs. All three use the same games, model and evaluation rules.</desc>
+  <rect width="900" height="213" rx="18" fill="#101b2c"/>
+  <g font-family="Inter, Segoe UI, system-ui, sans-serif" text-anchor="middle">
+    <text x="450" y="46" font-size="24" font-weight="650" fill="#e2e8f0">Same games, model and evaluation rules</text>
+    <g>
+      <rect x="22" y="74" width="268" height="113" rx="12" fill="#19283c" stroke="#71839e" stroke-width="2"/>
+      <text x="156" y="120" font-size="30" font-weight="700" fill="#f1f5f9">No memory</text>
+      <text x="156" y="156" font-size="27" fill="#cbd5e1">Baseline</text>
+    </g>
+    <g>
+      <rect x="316" y="74" width="268" height="113" rx="12" fill="#2c271f" stroke="#d7a646" stroke-width="2"/>
+      <text x="450" y="120" font-size="30" font-weight="700" fill="#fff3d4">Placebo</text>
+      <text x="450" y="156" font-size="27" fill="#f3d9a1">Length-matched filler</text>
+    </g>
+    <g>
+      <rect x="610" y="74" width="268" height="113" rx="12" fill="#172d43" stroke="#70b7ff" stroke-width="2"/>
+      <text x="744" y="120" font-size="30" font-weight="700" fill="#ecf7ff">Memory</text>
+      <text x="744" y="156" font-size="27" fill="#bbddff">Past walkthroughs</text>
+    </g>
+  </g>
+</svg>

@@ -1,18 +1,60 @@
-# adaptive-agent-memory-research
+# Adaptive Agent Memory Research
 
-**Experience memory for LLM agents that act — built up from the simplest thing that works, one measured step at a time, with controls at every step.**
+**Do examples from past tasks help an AI agent solve new ones?**
 
-[![CI](https://github.com/krapcys1-maker/adaptive-agent-memory-research/actions/workflows/ci.yml/badge.svg)](https://github.com/krapcys1-maker/adaptive-agent-memory-research/actions/workflows/ci.yml)
-[![Code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue)](LICENSE)
-[![Docs and data: CC BY 4.0](https://img.shields.io/badge/docs%20%26%20data-CC%20BY%204.0-lightgrey)](LICENSES/CC-BY-4.0.txt)
-[![GPU cell: 12 GB, about 2 h](https://img.shields.io/badge/GPU%20cell-12%20GB%2C%20~2%20h-orange)](docs/research-map/VOLUNTEER_COMPUTE.md)
-[![Good first issues](https://img.shields.io/github/issues/krapcys1-maker/adaptive-agent-memory-research/good%20first%20issue?label=good%20first%20issues)](https://github.com/krapcys1-maker/adaptive-agent-memory-research/labels/good%20first%20issue)
+We test experience memory in [ALFWorld](https://github.com/alfworld/alfworld), where a language-model agent has to find, move, clean, heat or cool objects. On the same games we compare an agent with no added examples, one given filler matched to the length of the memory block, and one shown walkthroughs retrieved from earlier tasks. That lets us ask whether useful content helps beyond the extra text itself.
 
-An agent that does tasks (in a home simulator, a science lab simulator, later with real tools) should get better from its own experience without retraining the model. This project asks a narrow question first and earns every next step with a measurement:
+[Results](#what-we-have-learned) · [Method](#how-we-work-the-ladder) · [Open problems](#open-problems) · [Get involved](#where-to-help-now)
 
-> Does showing an agent the *right* pieces of its earlier successful runs, at the *right* moment, make it solve more tasks — and is it the match that helps, or just showing any example?
+![Three ALFWorld conditions on the same games: no memory, a token-matched placebo, and retrieved walkthroughs.](assets/promo/experiment-design.svg)
 
-For instrument studies such as K0P, use the preregistered instrument decision in the linked package. The solve-rate table records descriptive outcomes for that study.
+## What we have learned
+
+Early runs showed why the controls matter. In [V3](data/lab/autolab-alfworld-ladder-r4-v3/README.md), adding filler changed how often the model returned an empty answer. Later experiments tracked action-format failures alongside task success.
+
+| Study | Key result |
+| --- | --- |
+| [V5B](data/lab/autolab-alfworld-ladder-r4-v5b/README.md) · 201 games | Retrieved walkthroughs scored **+16.9 percentage points** against token-matched placebo. Walkthroughs from unrelated task types scored **+1.5 points** against placebo. That second contrast met the study's equivalence rule. |
+| [V6](data/lab/autolab-alfworld-ladder-r4-v6/README.md) · 300 games | Full walkthroughs scored **+13.0 points** and actions alone **+13.7 points** against placebo. Abstract plans also scored **+13.0 points**, with a flagged action-format imbalance. The study compared each form with placebo. |
+| [V6-W2](data/lab/autolab-alfworld-ladder-r4-v6-w2/README.md) · 206 games | The released memory package scored **+4.4 points** against placebo on fresh games (95% interval **−2.5 to +11.3 points**). The interval stayed inside the registered equivalence margin of 12 points in either direction. |
+| [K0P](data/lab/autolab-alfworld-ladder-r4-k0p/README.md#instrument-check-cycle-1-primary-measure) · 36 games | Natural-prose filler increased the rate of non-truncated answers without a valid action tag by **0.055 per step** versus the old filler. The preregistered instrument decision was **not better**. Solve rate was descriptive. |
+
+Each row covers its own games, model and settings. The V5B and V6 bounds use their sequential stopping cutoffs. The [full results](#current-findings) link each comparison to its uncertainty, caveats and errata.
+
+### What the project has built
+
+- **An experience-memory package** that retrieves and formats earlier walkthroughs. An external CPU check reproduced the V5B retrieval and rendering certificate, including a negative control. [Package and parity certificate](tools/experience_memory/README.md) · [External check](data/contrib/2018cx-v5b-parity-recheck/README.md)
+- **Recomputable result packages** with per-game tables, provenance, decisions and errata. The verifier runs on a CPU from the public files. [Reproduction guide](REPRODUCE.md) · [Research lab](docs/11-research-laboratory/README.md)
+- **A volunteer replication workflow** with frozen batches, CPU action replay and lab spot-checks. The first volunteer sensitivity cell is in the results table. [Volunteer protocol](docs/research-map/VOLUNTEER_COMPUTE.md) · [Volunteer results](docs/challenges/RESULTS.md)
+
+## How we work: the ladder
+
+The ladder starts without memory, then adds fixed examples, random examples, random examples from the same task type, retrieval by task and finally retrieval by the agent's current state. The published memory experiments focus on **task-based retrieval**. The other rungs tell us how much value comes from selecting information well. See the [roadmap](ROADMAP.md) and [research map](docs/research-map/README.md).
+
+We write decision rules before measuring, retain run fingerprints and keep ALFWorld's `valid_unseen` split for a final confirmation. Public packages carry the research question, per-game outputs, caveats and the decisions made from them. For what can be checked directly from those files, see [Reproduce the results](REPRODUCE.md#the-autolab-result-packages-recompute-the-published-numbers-from-the-package-alone).
+
+## Open problems
+
+| Question | Where to start |
+| --- | --- |
+| Why was the V6-W2 effect smaller on fresh games? | Check its paired outcomes, action-format counters and process-balance erratum. [W2 audit](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/289) |
+| Does retrieval beat a random walkthrough of the same kind of task? | Build the random-bank controls and keep format and token budget comparable. [Random-bank controls](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/167) |
+| Can the same V6 setup work with a model from a different family? | Keep games and instrument fixed, then check whether the positive control works on the second model. [Second-model check](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/255) |
+| Can the best method hold up on reserved tasks? | Simulate the decision rule and its power before the three-seed confirmation. [Confirmation design](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/276) |
+
+[Open-problem catalogue](docs/research-map/OPEN_PROBLEMS.md) · [Technical report scope and status](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/274)
+
+## Where to help now
+
+- **A few minutes:** read the [W2 per-game table](data/lab/autolab-alfworld-ladder-r4-v6-w2/per_unit.csv) and [its caveats](data/lab/autolab-alfworld-ladder-r4-v6-w2/README.md#caveats).
+- **Laptop or browser:** open the [CPU-only Codespace](https://codespaces.new/krapcys1-maker/adaptive-agent-memory-research?quickstart=1) or follow [Start here](START_HERE.md). Run `python scripts/verify_autolab_packages.py` to recheck the published results. For a first contribution, try [the stratified development split](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/176), [subgoal grouping](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/183) or the [fresh-clone walkthrough check](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/113).
+- **A GPU with about 12 GB:** request a [placebo-check batch](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/179). A batch covers 20 frozen games across three conditions and typically takes about two hours.
+
+[Contribution guide](CONTRIBUTING.md) · [Contributors](CONTRIBUTORS.md) · [Credit and authorship](AUTHORSHIP.md) · [How to cite](CITATION.cff)
+
+## Side studies (outside the lab pipeline)
+
+See the [exploratory ALFWorld studies](docs/11-research-laboratory/side-studies-2026-11.md) and their [evidence summary](docs/11-research-laboratory/evidence-summary-2026-11.md) for early tests across models, modes and seeds. The earlier preregistered [K1 study](data/lab/aamr-k1/README.md) used BFCL tool-use tasks. [Earlier research and negative results](docs/ARCHIVE_INDEX.md) remain available in the archive.
 
 <!-- aamr-findings:start (generated by the lab's code from the published packages in data/lab/autolab-*; manual edits here are replaced on the next update) -->
 ## Current findings
@@ -53,116 +95,6 @@ Related: [the preregistered placebo study K1](data/lab/aamr-k1/README.md); [the 
 
 <sub>Updated 2026-12-02 from `main` at 6943c29.</sub>
 <!-- aamr-findings:end -->
-
-## Side studies (outside the lab pipeline)
-
-These runs are **not lab programs**, and they carry no lab state or direction status: where the lab's results above
-apply, those rule.
-
-- **The ALFWorld rows** (all except K1) are exploratory side runs. They had no envelope, no instrument review, no
-  positive control and no lab code audit. They were run and analysed by Claude sessions.
-  - Each had a plan or rule written before its data. These plans are not published, and only file times show that they
-    came first.
-  - The verdict words (POSITIVE and so on) are the plans' own, not the lab's states.
-  - Their per-game outcomes are in [`data/lab/side-runs-2026-11/`](data/lab/side-runs-2026-11/README.md). They are graded
-    in [what we know so far](docs/11-research-laboratory/evidence-summary-2026-11.md).
-- **K1** is an earlier study on BFCL tasks, with a preregistered, frozen specification, and not an autolab program. Its
-  own record, with its specification and per-episode outcomes, is at the link. It is not graded in the evidence summary,
-  which covers ALFWorld only.
-
-| study | model, environment | main contrast and result (verdict words: the study plan's) | checked by |
-|---|---|---|---|
-| [DS-HARD-1](docs/11-research-laboratory/side-studies-2026-11.md#ds-hard-1-memory-on-a-stronger-api-model-hard-mode) | DeepSeek V4.1 Flash, ALFWorld V6 games (200 planned, 195 with records), HARD mode (no admissible-action list) | `retrieved_task` − `placebo` +0.218 [+0.158, +0.282] on 193 games, POSITIVE. Against walkthroughs of another task type: +0.159, also POSITIVE | lab science review by a GPT model (another family); it corrected the wording of the claim |
-| [DS-HARD-2](docs/11-research-laboratory/side-studies-2026-11.md#ds-hard-2-which-form-of-the-walkthroughs-carries-the-gain) | DeepSeek V4.1 Flash, 100 of those games, HARD mode | Over `placebo`: the walkthroughs' actions alone +0.150 [+0.062, +0.240]; a plan without numbers or room-specific locations +0.130 [+0.051, +0.213]. Both POSITIVE; plan − actions −0.020, inside ±0.10 | lab science review by a GPT model (another family) |
-| [DeepSeek pilots](docs/11-research-laboratory/side-studies-2026-11.md#the-pilots-that-chose-the-task-pilots-not-tests) | DeepSeek V4.1 Flash, 20 V6 games, normal and HARD mode | Feasibility only, not a memory test: `none` 17 / 20 and `retrieved_task` 20 / 20 in normal mode left almost no headroom, so HARD mode was chosen (13 / 20 and 18 / 20) | pilots; not reviewed |
-| [D8 on V6](docs/11-research-laboratory/errata/2026-11-23-alfworld-ladder-r4-v6-seed1-and-d8-addendum.md#2-the-d8-instruction-arm-on-the-v6-games) | Qwen3-4B, 300 V6 games, normal mode | On transform games, one sentence stating the clean / cool / heat convention: +0.066 [−0.024, +0.154] over `none`. The walkthroughs beat it by +0.152 [+0.055, +0.245]. Both are comparisons across runs | internal recomputation only (Claude) |
-| [V5B seed 1](docs/11-research-laboratory/errata/2026-11-23-alfworld-ladder-r4-v5b-seed1-addendum.md) | Qwen3-4B, 201 V5B games, normal mode | `retrieved_task` − `none` +0.174 (55 / 20) at seed 1, against +0.109 at seed 0. A consistency check on the same games, not a replication | internal recomputation only (Claude) |
-| [V6 seed 1](docs/11-research-laboratory/errata/2026-11-23-alfworld-ladder-r4-v6-seed1-and-d8-addendum.md#1-the-primary-contrast-at-a-second-seed) | Qwen3-4B, 300 V6 games, normal mode | `retrieved_task` − `placebo` +0.157 (78 / 31) at seed 1, against +0.130 at seed 0; two-seed estimate +0.143 [+0.090, +0.196]. Not a lab verdict | internal recomputation only (Claude) |
-| [NEMO-FLOOR](docs/11-research-laboratory/side-studies-2026-11.md#nemo-floor-can-walkthroughs-lift-a-weak-12b-model-off-the-hard-mode-floor) | Mistral Nemo 12B, 100 of the DS-HARD-1 games, HARD mode | `retrieved_task` − `placebo` +0.200 [+0.122, +0.289], 20 / 0, POSITIVE. A floor lift from 2 to 22 solved games of 100, not a general memory gain | science review by Fable (same model family as the authors) |
-| [NEMO-1](docs/11-research-laboratory/side-studies-2026-11.md#nemo-1-the-ds-hard-1-contrasts-on-mistral-nemo-12b-in-the-labs-normal-mode) | Mistral Nemo 12B, the 200 DS-HARD-1 games, normal mode | `retrieved_task` − `placebo` +0.130 [+0.054, +0.205] on 200 games, POSITIVE. Against walkthroughs of another task type: +0.082 [+0.005, +0.157] on 196 games, POSITIVE but borderline (Holm p = 0.048). The same contrasts as DS-HARD-1, but with another model and prompt mode, so not a replication | lab science review by Fable (same model family as the authors); it asked for two wording corrections, applied |
-| [K1](data/lab/aamr-k1/README.md) | Qwen2.5 14B, 148 BFCL multi-turn tasks | Memory − length-matched neutral prose (one of three registered contrasts; none detected an effect at the registered 10 pp level): +2.7 pp [−6.0; 11.4], not decided. A preregistered study with a frozen specification, not an autolab program | mechanical closure check passed; solve counts re-derived, contrasts not; no published scientific interpretation |
-
-## Help in five minutes
-
-| You have | Do this |
-|---|---|
-| 5 minutes, no install | Open the [per-task table for V6-W2](data/lab/autolab-alfworld-ladder-r4-v6-w2/per_unit.csv) next to its [README](data/lab/autolab-alfworld-ladder-r4-v6-w2/README.md). `python scripts/verify_autolab_packages.py` recomputes the published numbers from the package alone ([what it checks](REPRODUCE.md#the-autolab-result-packages-recompute-the-published-numbers-from-the-package-alone)). If a number, a link or a claim does not hold up, open an issue — a reported problem in a published result is a real contribution. |
-| A laptop, or only a browser | Clone and run the full local check (below), or open a [CPU-only Codespace](https://codespaces.new/krapcys1-maker/adaptive-agent-memory-research?quickstart=1) with the development dependencies installed. If the check fails, that is a defect worth reporting. |
-| An evening, no GPU | Take one of the issues in [Where to help now](#where-to-help-now), or pick an issue labelled [`good first issue`](https://github.com/krapcys1-maker/adaptive-agent-memory-research/labels/good%20first%20issue) or [`no-gpu-needed`](https://github.com/krapcys1-maker/adaptive-agent-memory-research/labels/no-gpu-needed): analysis, tests, docs, paper summaries. |
-| A GPU with about 12 GB | Run a cell (about 2 hours) or the [placebo check](docs/challenges/placebo-check.md): see [VOLUNTEER_COMPUTE.md](docs/research-map/VOLUNTEER_COMPUTE.md), issues labelled [`gpu-volunteer`](https://github.com/krapcys1-maker/adaptive-agent-memory-research/labels/gpu-volunteer), and the [lend-a-GPU issue template](.github/ISSUE_TEMPLATE/07-lend-a-gpu.md). |
-
-```bash
-git clone https://github.com/krapcys1-maker/adaptive-agent-memory-research
-cd adaptive-agent-memory-research
-python -m pip install -r requirements-dev.txt   # one-time, about 230 MB
-python tasks.py check                           # the local pull-request gates
-```
-
-Details, faster targets and the pull-request flow: [CONTRIBUTING.md](CONTRIBUTING.md) and the [first-contribution walkthrough](docs/00-project/first-contribution-walkthrough.md). How credit works (including co-authorship) is written down in [AUTHORSHIP.md](AUTHORSHIP.md); to cite the project, use [CITATION.cff](CITATION.cff). Pull requests are reviewed by the maintainer, [@krapcys1-maker](https://github.com/krapcys1-maker).
-
-## Where to help now
-
-Start with one of these open tasks. Comment on an issue to claim it, so two people do not duplicate the work. If an issue no longer matches the repository, saying so on the issue helps too.
-
-| Issue | What it is | Needs |
-|---|---|---|
-| [#167](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/167) | Ladder: random-bank control arms (rungs 2 and 3) | small; no GPU |
-| [#176](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/176) | Ladder: freeze a stratified 60-task development list (task type × goal phrasing) | small; no GPU |
-| [#183](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/183) | Ladder D11: rule-based subgoal grouping of retrieved entries | small; no GPU |
-| [#113](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/113) | Fresh-clone onboarding test: follow the README from zero and log every friction point | small |
-| [#114](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/114) | Add an advisory Markdown link check to CI (frozen files excluded) | small |
-
-## Project direction
-
-The repository changed course on 15 November 2026 after an external literature and code review. The experience-memory ladder below is the current research direction. Earlier research lines are kept, with their results and negative findings, in the [archive index](docs/ARCHIVE_INDEX.md). The previous README is preserved unchanged at [README at commit 34936e9](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/34936e9/README.md).
-
-## How we work: the ladder
-
-![The ladder: rungs 0 to 5 and beyond, each compared with the rung below, with no memory and with a random bank of the same amount of text](assets/promo/ladder.svg)
-
-Each rung adds **one** thing and is compared, on the same tasks, model and budget, with the rung below, with no memory, and with a *random-bank* control (same amount of retrieved text, chosen at random). After every rung we read every task that was gained or lost and write down **why**, before choosing the next rung.
-
-| Rung | Variant | What it tells us |
-|---|---|---|
-| 0 | no memory, 3 seeds | baseline and the noise floor (how many tasks flip by chance) |
-| 1 | fixed expert examples per task type | is a plain example enough? |
-| 2 | random entries from the bank, every step | does showing *anything* from the domain help? |
-| 3 | random entries of the same task type | is matching the task type enough? |
-| 4 | retrieval by task description, once at the start | match to the task |
-| 5 | retrieval by the current state, every step | match to the situation |
-| 6+ | one improvement per rung (better retrieval key, shorter entries, a show-or-nothing gate, a bank that grows online, success/failure pairs, …) | chosen from what the earlier rungs taught us |
-
-Rules that keep it honest: development on a frozen 60-task subset of ALFWorld `valid_seen`; **ALFWorld `valid_unseen` stays untouched until a single confirmation at the end**; decision rules written down before each run; raw runs frozen by SHA-256; no shortcut that could move the result (for example, no cutting the step limit). Details: [ROADMAP.md](ROADMAP.md).
-
-## Why this direction
-
-A review of recent work, read in full where it shaped a decision ([research map](docs/research-map/README.md)), points the same way from several sides:
-
-- **A bank of earlier successful runs, retrieved while the agent acts, is the best-supported simple mechanism** for agents that act. In AdaMEM (ICML 2026, 4B model, ALFWorld seen tasks), the full method reaches 54.0% against 45.2% without memory in the main table. In its ablation, retrieval of steps by the current state reaches 59.3%, synthesis on top 65.5%, and synthesis *without* memory 34.8%. Which retrieval key and unit work best is open: see [DIRECTIONS.md](docs/research-map/DIRECTIONS.md), Q2 and Q6. One study, one model — a reason to test, not a promise.
-- **Simple baselines are hard to beat.** Plain retrieval over raw history beats elaborate memory systems on conversation benchmarks, and turning on every component at once is consistently worse than the best subset.
-- **Memory can hurt.** Repeatedly rewriting memory with an LLM degrades it across seven frameworks; similar-but-wrong stored experiences lower precision; gains shrink with stronger models.
-- **Experience memory is barely deployed.** Products mostly store user facts or note files. There is room to find out, properly, what actually helps.
-
-## Benchmarks
-
-- **ALFWorld** (MIT; train 3,553 / valid_seen 140 / valid_unseen 134 games) — main development and confirmation set. Our local 4B model solved 12 and 14 of 20 feasibility tasks without memory, while AdaMEM reports 45.2% for the same model on all 140 seen tasks. Resolving that gap is direction D0/D2.
-- **ScienceWorld** (Apache-2.0; 30 task types, 7,200 variations) — second world, more units for small effects.
-- **A tool-use benchmark** — the real target; to be chosen.
-- **Our own overlays** on those tasks, for harms the benchmarks do not measure: a polluted bank, a stale entry, a cold start with an empty bank, a growing bank, a change of model.
-
-## Help wanted
-
-**Lend a GPU.**
-- The research is split into small *cells*: two arms on 20 frozen tasks with one seed, about 2 hours on a 12 GB GPU, run on your own machine. Many people each running a cell is what lets several directions be tested in parallel: several hundred GPU hours become days of calendar time instead of weeks.
-- How it works and what to submit: [docs/research-map/VOLUNTEER_COMPUTE.md](docs/research-map/VOLUNTEER_COMPUTE.md). Possible directions: [docs/research-map/DIRECTIONS.md](docs/research-map/DIRECTIONS.md).
-
-**Without a GPU.** You do not need a GPU for most of the rest: the milestone **Experience memory: ladder v1** in the issues holds CPU tasks (control arms, per-task gain/loss analysis and viewers, overlays, paper summaries, a ScienceWorld port). Read [CONTRIBUTING.md](CONTRIBUTING.md) and the broader guide [Join the research](docs/00-project/join-the-research.md).
-
-## What stays from before
-
-- **Method tools** we keep using: decision-rule simulation before a run (`scripts/rule_characteristics.py`), raw-run freezing and errata instead of edits, the experiment registry, the export tool with a protected-data check.
-- **The project-memory engine** (`tools/project_memory/`, an append-only log with an MCP server) still works and records this project's own decisions. Setup is in the [previous README](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/34936e9/README.md#give-claude-code-persistent-project-memory-in-two-minutes); orientation for working in this repository is in [START_HERE.md](START_HERE.md).
-- **All earlier research lines and their results, including the negative ones** — see the [archive index](docs/ARCHIVE_INDEX.md).
 
 ## License
 
