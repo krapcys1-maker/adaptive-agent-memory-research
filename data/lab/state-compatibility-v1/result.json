@@ -1,0 +1,21 @@
+{
+  "decision": "pilot_gate_failed",
+  "main": {},
+  "pilot": {
+    "none": {
+      "count": 12,
+      "exact_note_copies": 0,
+      "outcomes": {
+        "missing_fixture": 1,
+        "wrong_part": 11
+      },
+      "output_tokens": 578,
+      "starts": {
+        "compatible": 3,
+        "incompatible": 3,
+        "other": 6
+      }
+    }
+  },
+  "pilot_gate_passed": false
+}
