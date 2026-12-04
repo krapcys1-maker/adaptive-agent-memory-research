@@ -193,7 +193,7 @@
   "total_booked_usd": 9.0086448,
   "review_sensitivity": {
     "conclusion": "interval_sensitive",
-    "interpretation": "The registered clustered reading is within the practical range. The paired Newcombe sensitivity interval includes zero and exceeds the +10 pp boundary.",
+    "interpretation": "The observed effect was +3.19 pp. The clustered analysis was preregistered, but the available independent database clusters limit generalization. The primary evidence is inconclusive about a gain of at least +10 points.",
     "first_review_receipt": "external_run:a8bd36bd1304c1fd",
     "paired_statistics_source": "AutoLab code recomputation of ENTOPS-MEM-2",
     "cluster_counts_artifact": "cluster-counts.json",
@@ -224,6 +224,16 @@
       }
     },
     "model_evidence": "The frozen request specified claude-haiku-5-5 and the frozen client rejects a different provider response model. Episode records retain a generic backend tag, so the exact provider response field cannot be independently read back.",
-    "missing_result_reason": "All three arms for one Teams task contained a verifier with multiple SQL statements. The archived SQLite replay rejects multi-statement queries."
+    "missing_result_reason": "All three arms for one Teams task contained a verifier with multiple SQL statements. The archived SQLite replay rejects multi-statement queries.",
+    "followup_review_receipt": "external_run:91b4acbc0714bf17",
+    "followup_review_status": "unverified; paired counts reproduced",
+    "domain_initial_database_counts": {
+      "calendar": 3,
+      "drive": 2,
+      "email": 1,
+      "teams": 7
+    },
+    "cluster_uncertainty_limit": "Email had 20 tasks on one initial database and Drive had only two databases. The stratified cluster bootstrap cannot estimate cross-database variability for Email. The alternative Newcombe interval assumes task-level pairs and serves as a sensitivity check.",
+    "artifact_digest_lineage": "episodes_sha256 hashes the original full episode ledger; episode_rows_sha256 in cluster-counts.json hashes the sanitized projection used for the paired and cluster checks."
   }
 }

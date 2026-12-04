@@ -30,7 +30,7 @@ are descriptive.
 
 ## ENTOPS-MEM-2 paired trial
 
-The preregistered cluster interval lay within the practical range. The lab's paired sensitivity interval extended above the +10-point boundary. The conclusion about that boundary depends on the interval method.
+The primary estimate was +3.19 percentage points. The preregistered cluster interval lay inside the +/-10-point small-effect band, while the paired sensitivity interval extended above +10 points. Given the limited number of distinct databases within several domains, the trial is inconclusive about a gain of at least 10 points.
 
 Claude Haiku 5.5 attempted 285 episodes on 95 held-apart tasks across 13 starting databases. There were 94 complete paired triples. The CPU replay rechecked all 282 scored final SQLite databases. In 24 snapshots, time-window predicates use the archived episode timestamp.
 
@@ -55,14 +55,14 @@ Claude Haiku 5.5 attempted 285 episodes on 95 held-apart tasks across 13 startin
 
 SQLite rejected a multi-statement verifier for one Teams task in all three arms. Its outcomes remain missing. Full scoring and the analysis follow the frozen plan. On later archival replay, time-window predicates use the recorded episode timestamp.
 
-The independent reviewer requested evidence for the registered cluster interval. The aggregate domain and database counts are in [cluster-counts.json](cluster-counts.json). Exact enumeration with [cluster_check.py](../../../scripts/enterpriseops/cluster_check.py) gives [-1.493, +7.692] pp for the primary contrast, consistent with the preregistered Monte Carlo estimate. The lab's Newcombe method 10 interval is shown as a sensitivity analysis. The lab's default pair statistics and the registered clustered statistics have different sampling assumptions.
+The independent reviewer requested evidence for the registered cluster interval. The aggregate domain and database counts are in [cluster-counts.json](cluster-counts.json). Exact enumeration with [cluster_check.py](../../../scripts/enterpriseops/cluster_check.py) gives [-1.493, +7.692] pp for the primary contrast, consistent with the preregistered Monte Carlo estimate. The lab's Newcombe method 10 interval is shown as a sensitivity analysis. The lab's default pair statistics and the registered clustered statistics have different sampling assumptions. Review #617 highlighted that all 20 Email tasks share one initial database and Drive has two initial databases. Resampling within Email therefore contributes zero between-database variance. The exact enumeration validates the implementation of the registered method. The paired interval provides a sensitivity calculation under a task-level pairing assumption.
 
 The frozen client checks that each accepted provider response uses the exact requested Haiku model. The archives store the backend label and usage, so provider model identity cannot be read from archived response metadata.
 
 The noted arms differed by 0.00 percentage points in format-error rate. Their mean absolute first-input token difference was 3.97. Complete triples covered 13 starting databases.
 Recorded API usage was USD 9.008645 across both versions, of which USD 7.151296 was from the paired measurement. See the JSON report for recorded usage uncertainties.
 
-The notes were selected by request-text overlap from successful runs on different database snapshots. The interval clusters by starting database. These results describe the frozen public sample and the specific note-selection mechanism. Each paired task has one API sample per condition.
+The full episode ledger and the sanitized table for paired and cluster checks have separate SHA-256 digests. The notes were selected by request-text overlap from successful runs on different database snapshots. The interval clusters by starting database. These results describe the frozen public sample and the specific note-selection mechanism. Each paired task has one API sample per condition.
 
 - [First protocol](protocol.md)
 - [Second protocol](protocol-v2.md)
