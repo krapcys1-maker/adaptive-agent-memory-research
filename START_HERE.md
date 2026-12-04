@@ -14,10 +14,10 @@ The Codespace is CPU only. It installs `requirements-dev.txt` when it is created
 
 ### 1. Fifteen minutes on a CPU: check a published result
 
-The latest published lab program is [ALFWORLD-LADDER-R4-V6](data/lab/autolab-alfworld-ladder-r4-v6/README.md) (n = 300 units).
+Start with [ALFWORLD-LADDER-R4-V6-W2](data/lab/autolab-alfworld-ladder-r4-v6-w2/README.md), the acceptance run for the released memory package (206 games). For the latest lab result, see [Current findings](README.md#current-findings).
 
-1. Read its README, including the [caveats](data/lab/autolab-alfworld-ladder-r4-v6/README.md#caveats) and both errata: the [second-seed and D8 addendum](docs/11-research-laboratory/errata/2026-11-23-alfworld-ladder-r4-v6-seed1-and-d8-addendum.md) and the [interval cutoff erratum](docs/11-research-laboratory/errata/2026-11-30-alfworld-ladder-r4-v6-interval-cutoff.md).
-2. Open the [per-unit table](data/lab/autolab-alfworld-ladder-r4-v6/per_unit.csv) next to it.
+1. Read the W2 README, including the [caveats](data/lab/autolab-alfworld-ladder-r4-v6-w2/README.md#caveats) and the [process-balance erratum](docs/11-research-laboratory/errata/2026-12-01-alfworld-ladder-r4-v6-w2-process-balance.md).
+2. Open the [per-unit table](data/lab/autolab-alfworld-ladder-r4-v6-w2/per_unit.csv) next to it.
 3. Recompute the published numbers from the package alone ([what the check covers](REPRODUCE.md#the-autolab-result-packages-recompute-the-published-numbers-from-the-package-alone)):
 
 ```bash
@@ -33,7 +33,7 @@ python scripts/verify_autolab_packages.py
 
 - **Summarise a paper.** See how existing notes are written in [full-read notes](docs/07-literature/full-read-notes/README.md), use the [claim template](docs/07-literature/claims/TEMPLATE.md), and pick a candidate from the [reading queue](docs/07-literature/reading-queue.md) or from the open questions in [DIRECTIONS.md](docs/research-map/DIRECTIONS.md) and [OPEN_PROBLEMS.md](docs/research-map/OPEN_PROBLEMS.md).
 - **Code, tests, analysis.** Start with one of the issues in [Where to help now](#where-to-help-now), or pick an issue labelled [`good first issue`](https://github.com/krapcys1-maker/adaptive-agent-memory-research/labels/good%20first%20issue), [`no-gpu-needed`](https://github.com/krapcys1-maker/adaptive-agent-memory-research/labels/no-gpu-needed) or [`no-expertise-needed`](https://github.com/krapcys1-maker/adaptive-agent-memory-research/labels/no-expertise-needed). Work for the current ladder is labelled [`ladder-v1`](https://github.com/krapcys1-maker/adaptive-agent-memory-research/labels/ladder-v1). Comment on the issue to claim it, so two people do not duplicate the work.
-- **Before a pull request,** run `python tasks.py check` (every CI gate, about 5-6 minutes). Faster targets and the fork-and-PR flow are in [CONTRIBUTING.md](CONTRIBUTING.md) and the [first-contribution walkthrough](docs/00-project/first-contribution-walkthrough.md).
+- **Before a pull request,** run `python tasks.py check` (the local pull-request gates). Faster targets and the fork-and-PR flow are in [CONTRIBUTING.md](CONTRIBUTING.md) and the [first-contribution walkthrough](docs/00-project/first-contribution-walkthrough.md).
 
 For every important research claim:
 
@@ -52,9 +52,7 @@ For every important research claim:
 
 ## Where to help now
 
-Small issues labelled `good first issue` that were open on 1 December 2026. Comment on an issue to claim it. If an issue no longer matches the repository, saying so on the issue helps too.
-
-| Issue | What it is | Needs |
+See [Where to help now](README.md#where-to-help-now) for open CPU tasks and the [cell board](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/179) for GPU contributions.
 |---|---|---|
 | [#167](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/167) | Ladder: random-bank control arms (rungs 2 and 3) | small; no GPU |
 | [#176](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/176) | Ladder: freeze a stratified 60-task development list (task type × goal phrasing) | small; no GPU |
