@@ -1,0 +1,1804 @@
+{
+  "source_revision": "cf4cdedc22619a21919f741ee9bc0dedffe88659",
+  "scope": "final reported cutoffs and floor-plan sensitivity; not sequential stopping reconstruction",
+  "results": [
+    {
+      "version": "v5b",
+      "rows": 804,
+      "cutoff": 2.7777,
+      "groups": 77,
+      "contrasts": [
+        {
+          "name": "mismatched_type - placebo",
+          "n": 201,
+          "g": 19,
+          "l": 16,
+          "G": 77,
+          "d": 0.0149253731,
+          "se": 0.0294143995,
+          "clusterSE": 0.0287001525,
+          "seq": [
+            -0.0667790044,
+            0.0966297506
+          ],
+          "ordinary": [
+            -0.0427268499,
+            0.0725775962
+          ],
+          "group": [
+            -0.0647950404,
+            0.0946457867
+          ],
+          "group95": [
+            -0.0413269257,
+            0.071177672
+          ],
+          "excludesZero": false,
+          "clusterExcludesZero": false
+        },
+        {
+          "name": "retrieved_task - placebo",
+          "n": 201,
+          "g": 55,
+          "l": 21,
+          "G": 77,
+          "d": 0.1691542289,
+          "se": 0.0416987717,
+          "clusterSE": 0.042815698,
+          "seq": [
+            0.0533275507,
+            0.284980907
+          ],
+          "ordinary": [
+            0.0874246363,
+            0.2508838214
+          ],
+          "group": [
+            0.0502250646,
+            0.2880833931
+          ],
+          "group95": [
+            0.0852354608,
+            0.2530729969
+          ],
+          "excludesZero": true,
+          "clusterExcludesZero": true
+        },
+        {
+          "name": "mismatched_type - none",
+          "n": 201,
+          "g": 17,
+          "l": 26,
+          "G": 77,
+          "d": -0.0447761194,
+          "se": 0.0324708401,
+          "clusterSE": 0.0325470827,
+          "seq": [
+            -0.1349703721,
+            0.0454181333
+          ],
+          "ordinary": [
+            -0.1084189661,
+            0.0188667273
+          ],
+          "group": [
+            -0.1351821511,
+            0.0456299123
+          ],
+          "group95": [
+            -0.1085684015,
+            0.0190161627
+          ],
+          "excludesZero": false,
+          "clusterExcludesZero": false
+        },
+        {
+          "name": "placebo - none",
+          "n": 201,
+          "g": 19,
+          "l": 31,
+          "G": 77,
+          "d": -0.0597014925,
+          "se": 0.0349265007,
+          "clusterSE": 0.0362406408,
+          "seq": [
+            -0.1567168335,
+            0.0373138485
+          ],
+          "ordinary": [
+            -0.1281574339,
+            0.0087544488
+          ],
+          "group": [
+            -0.1603671205,
+            0.0409641354
+          ],
+          "group95": [
+            -0.1307331485,
+            0.0113301634
+          ],
+          "excludesZero": false,
+          "clusterExcludesZero": false
+        },
+        {
+          "name": "retrieved_task - none",
+          "n": 201,
+          "g": 48,
+          "l": 26,
+          "G": 77,
+          "d": 0.1094527363,
+          "se": 0.0420955619,
+          "clusterSE": 0.0435011282,
+          "seq": [
+            -0.0074761059,
+            0.2263815786
+          ],
+          "ordinary": [
+            0.026945435,
+            0.1919600376
+          ],
+          "group": [
+            -0.0113803475,
+            0.2302858201
+          ],
+          "group95": [
+            0.024190525,
+            0.1947149476
+          ],
+          "excludesZero": false,
+          "clusterExcludesZero": false
+        }
+      ],
+      "checks": [
+        {
+          "label": "mismatched_type - placebo n",
+          "line": 19,
+          "actual": 201,
+          "published": 201,
+          "decimals": 0,
+          "match": true
+        },
+        {
+          "label": "mismatched_type - placebo gains",
+          "line": 19,
+          "actual": 19,
+          "published": 19,
+          "decimals": 0,
+          "match": true
+        },
+        {
+          "label": "mismatched_type - placebo losses",
+          "line": 19,
+          "actual": 16,
+          "published": 16,
+          "decimals": 0,
+          "match": true
+        },
+        {
+          "label": "mismatched_type - placebo difference",
+          "line": 19,
+          "actual": 0.0149253731,
+          "published": 0.015,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "mismatched_type - placebo sequential 0",
+          "line": 19,
+          "actual": -0.0667790044,
+          "published": -0.067,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "mismatched_type - placebo ordinary 0",
+          "line": 19,
+          "actual": -0.0427268499,
+          "published": -0.043,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "mismatched_type - placebo sequential 1",
+          "line": 19,
+          "actual": 0.0966297506,
+          "published": 0.097,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "mismatched_type - placebo ordinary 1",
+          "line": 19,
+          "actual": 0.0725775962,
+          "published": 0.073,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "mismatched_type - placebo SE",
+          "line": 55,
+          "actual": 0.0294143995,
+          "published": 0.0294,
+          "decimals": 4,
+          "match": true
+        },
+        {
+          "label": "mismatched_type - placebo cluster SE",
+          "line": 55,
+          "actual": 0.0287001525,
+          "published": 0.0287,
+          "decimals": 4,
+          "match": true
+        },
+        {
+          "label": "mismatched_type - placebo ratio",
+          "line": 55,
+          "actual": 0.9757177763,
+          "published": 0.98,
+          "decimals": 2,
+          "match": true
+        },
+        {
+          "label": "mismatched_type - placebo grouped 0",
+          "line": 55,
+          "actual": -0.0647950404,
+          "published": -0.065,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "mismatched_type - placebo grouped ordinary 0",
+          "line": 55,
+          "actual": -0.0413269257,
+          "published": -0.041,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "mismatched_type - placebo grouped 1",
+          "line": 55,
+          "actual": 0.0946457867,
+          "published": 0.095,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "mismatched_type - placebo grouped ordinary 1",
+          "line": 55,
+          "actual": 0.071177672,
+          "published": 0.071,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - placebo n",
+          "line": 20,
+          "actual": 201,
+          "published": 201,
+          "decimals": 0,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - placebo gains",
+          "line": 20,
+          "actual": 55,
+          "published": 55,
+          "decimals": 0,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - placebo losses",
+          "line": 20,
+          "actual": 21,
+          "published": 21,
+          "decimals": 0,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - placebo difference",
+          "line": 20,
+          "actual": 0.1691542289,
+          "published": 0.169,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - placebo sequential 0",
+          "line": 20,
+          "actual": 0.0533275507,
+          "published": 0.053,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - placebo ordinary 0",
+          "line": 20,
+          "actual": 0.0874246363,
+          "published": 0.087,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - placebo sequential 1",
+          "line": 20,
+          "actual": 0.284980907,
+          "published": 0.285,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - placebo ordinary 1",
+          "line": 20,
+          "actual": 0.2508838214,
+          "published": 0.251,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - placebo SE",
+          "line": 56,
+          "actual": 0.0416987717,
+          "published": 0.0417,
+          "decimals": 4,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - placebo cluster SE",
+          "line": 56,
+          "actual": 0.042815698,
+          "published": 0.0428,
+          "decimals": 4,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - placebo ratio",
+          "line": 56,
+          "actual": 1.0267855923,
+          "published": 1.03,
+          "decimals": 2,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - placebo grouped 0",
+          "line": 56,
+          "actual": 0.0502250646,
+          "published": 0.05,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - placebo grouped ordinary 0",
+          "line": 56,
+          "actual": 0.0852354608,
+          "published": 0.085,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - placebo grouped 1",
+          "line": 56,
+          "actual": 0.2880833931,
+          "published": 0.288,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - placebo grouped ordinary 1",
+          "line": 56,
+          "actual": 0.2530729969,
+          "published": 0.253,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "mismatched_type - none n",
+          "line": 21,
+          "actual": 201,
+          "published": 201,
+          "decimals": 0,
+          "match": true
+        },
+        {
+          "label": "mismatched_type - none gains",
+          "line": 21,
+          "actual": 17,
+          "published": 17,
+          "decimals": 0,
+          "match": true
+        },
+        {
+          "label": "mismatched_type - none losses",
+          "line": 21,
+          "actual": 26,
+          "published": 26,
+          "decimals": 0,
+          "match": true
+        },
+        {
+          "label": "mismatched_type - none difference",
+          "line": 21,
+          "actual": -0.0447761194,
+          "published": -0.045,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "mismatched_type - none sequential 0",
+          "line": 21,
+          "actual": -0.1349703721,
+          "published": -0.135,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "mismatched_type - none ordinary 0",
+          "line": 21,
+          "actual": -0.1084189661,
+          "published": -0.108,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "mismatched_type - none sequential 1",
+          "line": 21,
+          "actual": 0.0454181333,
+          "published": 0.045,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "mismatched_type - none ordinary 1",
+          "line": 21,
+          "actual": 0.0188667273,
+          "published": 0.019,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "mismatched_type - none SE",
+          "line": 57,
+          "actual": 0.0324708401,
+          "published": 0.0325,
+          "decimals": 4,
+          "match": true
+        },
+        {
+          "label": "mismatched_type - none cluster SE",
+          "line": 57,
+          "actual": 0.0325470827,
+          "published": 0.0325,
+          "decimals": 4,
+          "match": true
+        },
+        {
+          "label": "mismatched_type - none ratio",
+          "line": 57,
+          "actual": 1.0023480323,
+          "published": 1,
+          "decimals": 2,
+          "match": true
+        },
+        {
+          "label": "mismatched_type - none grouped 0",
+          "line": 57,
+          "actual": -0.1351821511,
+          "published": -0.135,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "mismatched_type - none grouped ordinary 0",
+          "line": 57,
+          "actual": -0.1085684015,
+          "published": -0.109,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "mismatched_type - none grouped 1",
+          "line": 57,
+          "actual": 0.0456299123,
+          "published": 0.046,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "mismatched_type - none grouped ordinary 1",
+          "line": 57,
+          "actual": 0.0190161627,
+          "published": 0.019,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "placebo - none n",
+          "line": 22,
+          "actual": 201,
+          "published": 201,
+          "decimals": 0,
+          "match": true
+        },
+        {
+          "label": "placebo - none gains",
+          "line": 22,
+          "actual": 19,
+          "published": 19,
+          "decimals": 0,
+          "match": true
+        },
+        {
+          "label": "placebo - none losses",
+          "line": 22,
+          "actual": 31,
+          "published": 31,
+          "decimals": 0,
+          "match": true
+        },
+        {
+          "label": "placebo - none difference",
+          "line": 22,
+          "actual": -0.0597014925,
+          "published": -0.06,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "placebo - none sequential 0",
+          "line": 22,
+          "actual": -0.1567168335,
+          "published": -0.157,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "placebo - none ordinary 0",
+          "line": 22,
+          "actual": -0.1281574339,
+          "published": -0.128,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "placebo - none sequential 1",
+          "line": 22,
+          "actual": 0.0373138485,
+          "published": 0.037,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "placebo - none ordinary 1",
+          "line": 22,
+          "actual": 0.0087544488,
+          "published": 0.009,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "placebo - none SE",
+          "line": 58,
+          "actual": 0.0349265007,
+          "published": 0.0349,
+          "decimals": 4,
+          "match": true
+        },
+        {
+          "label": "placebo - none cluster SE",
+          "line": 58,
+          "actual": 0.0362406408,
+          "published": 0.0362,
+          "decimals": 4,
+          "match": true
+        },
+        {
+          "label": "placebo - none ratio",
+          "line": 58,
+          "actual": 1.0376258735,
+          "published": 1.04,
+          "decimals": 2,
+          "match": true
+        },
+        {
+          "label": "placebo - none grouped 0",
+          "line": 58,
+          "actual": -0.1603671205,
+          "published": -0.16,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "placebo - none grouped ordinary 0",
+          "line": 58,
+          "actual": -0.1307331485,
+          "published": -0.131,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "placebo - none grouped 1",
+          "line": 58,
+          "actual": 0.0409641354,
+          "published": 0.041,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "placebo - none grouped ordinary 1",
+          "line": 58,
+          "actual": 0.0113301634,
+          "published": 0.011,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - none n",
+          "line": 23,
+          "actual": 201,
+          "published": 201,
+          "decimals": 0,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - none gains",
+          "line": 23,
+          "actual": 48,
+          "published": 48,
+          "decimals": 0,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - none losses",
+          "line": 23,
+          "actual": 26,
+          "published": 26,
+          "decimals": 0,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - none difference",
+          "line": 23,
+          "actual": 0.1094527363,
+          "published": 0.109,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - none sequential 0",
+          "line": 23,
+          "actual": -0.0074761059,
+          "published": -0.007,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - none ordinary 0",
+          "line": 23,
+          "actual": 0.026945435,
+          "published": 0.027,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - none sequential 1",
+          "line": 23,
+          "actual": 0.2263815786,
+          "published": 0.226,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - none ordinary 1",
+          "line": 23,
+          "actual": 0.1919600376,
+          "published": 0.192,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - none SE",
+          "line": 59,
+          "actual": 0.0420955619,
+          "published": 0.0421,
+          "decimals": 4,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - none cluster SE",
+          "line": 59,
+          "actual": 0.0435011282,
+          "published": 0.0435,
+          "decimals": 4,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - none ratio",
+          "line": 59,
+          "actual": 1.0333898932,
+          "published": 1.03,
+          "decimals": 2,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - none grouped 0",
+          "line": 59,
+          "actual": -0.0113803475,
+          "published": -0.011,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - none grouped ordinary 0",
+          "line": 59,
+          "actual": 0.024190525,
+          "published": 0.024,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - none grouped 1",
+          "line": 59,
+          "actual": 0.2302858201,
+          "published": 0.23,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - none grouped ordinary 1",
+          "line": 59,
+          "actual": 0.1947149476,
+          "published": 0.195,
+          "decimals": 3,
+          "match": true
+        }
+      ],
+      "mismatches": []
+    },
+    {
+      "version": "v6",
+      "rows": 1500,
+      "cutoff": 2.4166,
+      "groups": 94,
+      "contrasts": [
+        {
+          "name": "retrieved_plan - placebo",
+          "n": 300,
+          "g": 60,
+          "l": 21,
+          "G": 94,
+          "d": 0.13,
+          "se": 0.0290459406,
+          "clusterSE": 0.0324434529,
+          "seq": [
+            0.0598075799,
+            0.2001924201
+          ],
+          "ordinary": [
+            0.0730699564,
+            0.1869300436
+          ],
+          "group": [
+            0.0515971518,
+            0.2084028482
+          ],
+          "group95": [
+            0.0664108324,
+            0.1935891676
+          ],
+          "excludesZero": true,
+          "clusterExcludesZero": true
+        },
+        {
+          "name": "retrieved_steps - placebo",
+          "n": 300,
+          "g": 75,
+          "l": 34,
+          "G": 94,
+          "d": 0.1366666667,
+          "se": 0.0338947172,
+          "clusterSE": 0.0326941799,
+          "seq": [
+            0.0547566932,
+            0.2185766402
+          ],
+          "ordinary": [
+            0.070233021,
+            0.2031003123
+          ],
+          "group": [
+            0.0576579114,
+            0.2156754219
+          ],
+          "group95": [
+            0.072586074,
+            0.2007472593
+          ],
+          "excludesZero": true,
+          "clusterExcludesZero": true
+        },
+        {
+          "name": "retrieved_task - placebo",
+          "n": 300,
+          "g": 72,
+          "l": 33,
+          "G": 94,
+          "d": 0.13,
+          "se": 0.0333216646,
+          "clusterSE": 0.0345457548,
+          "seq": [
+            0.0494748653,
+            0.2105251347
+          ],
+          "ordinary": [
+            0.0646895373,
+            0.1953104627
+          ],
+          "group": [
+            0.0465167289,
+            0.2134832711
+          ],
+          "group95": [
+            0.0622903206,
+            0.1977096794
+          ],
+          "excludesZero": true,
+          "clusterExcludesZero": true
+        },
+        {
+          "name": "placebo - none",
+          "n": 300,
+          "g": 25,
+          "l": 42,
+          "G": 94,
+          "d": -0.0566666667,
+          "se": 0.0270876492,
+          "clusterSE": 0.027795497,
+          "seq": [
+            -0.1221266798,
+            0.0087933465
+          ],
+          "ordinary": [
+            -0.1097584592,
+            -0.0035748742
+          ],
+          "group": [
+            -0.1238372648,
+            0.0105039315
+          ],
+          "group95": [
+            -0.1111458409,
+            -0.0021874925
+          ],
+          "excludesZero": false,
+          "clusterExcludesZero": false
+        },
+        {
+          "name": "retrieved_plan - none",
+          "n": 300,
+          "g": 51,
+          "l": 29,
+          "G": 94,
+          "d": 0.0733333333,
+          "se": 0.0295120816,
+          "clusterSE": 0.0370555699,
+          "seq": [
+            0.0020144368,
+            0.1446522298
+          ],
+          "ordinary": [
+            0.0154896533,
+            0.1311770134
+          ],
+          "group": [
+            -0.016215157,
+            0.1628818236
+          ],
+          "group95": [
+            0.0007044163,
+            0.1459622504
+          ],
+          "excludesZero": true,
+          "clusterExcludesZero": false
+        },
+        {
+          "name": "retrieved_steps - none",
+          "n": 300,
+          "g": 62,
+          "l": 38,
+          "G": 94,
+          "d": 0.08,
+          "se": 0.0330117824,
+          "clusterSE": 0.03683816,
+          "seq": [
+            0.0002237266,
+            0.1597762734
+          ],
+          "ordinary": [
+            0.0152969065,
+            0.1447030935
+          ],
+          "group": [
+            -0.0090230976,
+            0.1690230976
+          ],
+          "group95": [
+            0.0077972063,
+            0.1522027937
+          ],
+          "excludesZero": true,
+          "clusterExcludesZero": false
+        },
+        {
+          "name": "retrieved_task - none",
+          "n": 300,
+          "g": 64,
+          "l": 42,
+          "G": 94,
+          "d": 0.0733333333,
+          "se": 0.0340565978,
+          "clusterSE": 0.0368915469,
+          "seq": [
+            -0.0089678408,
+            0.1556345075
+          ],
+          "ordinary": [
+            0.0065824017,
+            0.140084265
+          ],
+          "group": [
+            -0.0158187789,
+            0.1624854455
+          ],
+          "group95": [
+            0.0010259014,
+            0.1456407652
+          ],
+          "excludesZero": false,
+          "clusterExcludesZero": false
+        }
+      ],
+      "checks": [
+        {
+          "label": "retrieved_plan - placebo n",
+          "line": 19,
+          "actual": 300,
+          "published": 300,
+          "decimals": 0,
+          "match": true
+        },
+        {
+          "label": "retrieved_plan - placebo gains",
+          "line": 19,
+          "actual": 60,
+          "published": 60,
+          "decimals": 0,
+          "match": true
+        },
+        {
+          "label": "retrieved_plan - placebo losses",
+          "line": 19,
+          "actual": 21,
+          "published": 21,
+          "decimals": 0,
+          "match": true
+        },
+        {
+          "label": "retrieved_plan - placebo difference",
+          "line": 19,
+          "actual": 0.13,
+          "published": 0.13,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_plan - placebo sequential 0",
+          "line": 19,
+          "actual": 0.0598075799,
+          "published": 0.06,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_plan - placebo ordinary 0",
+          "line": 19,
+          "actual": 0.0730699564,
+          "published": 0.073,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_plan - placebo sequential 1",
+          "line": 19,
+          "actual": 0.2001924201,
+          "published": 0.2,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_plan - placebo ordinary 1",
+          "line": 19,
+          "actual": 0.1869300436,
+          "published": 0.187,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_plan - placebo SE",
+          "line": 61,
+          "actual": 0.0290459406,
+          "published": 0.029,
+          "decimals": 4,
+          "match": true
+        },
+        {
+          "label": "retrieved_plan - placebo cluster SE",
+          "line": 61,
+          "actual": 0.0324434529,
+          "published": 0.0324,
+          "decimals": 4,
+          "match": true
+        },
+        {
+          "label": "retrieved_plan - placebo ratio",
+          "line": 61,
+          "actual": 1.1169702953,
+          "published": 1.12,
+          "decimals": 2,
+          "match": true
+        },
+        {
+          "label": "retrieved_plan - placebo grouped 0",
+          "line": 61,
+          "actual": 0.0515971518,
+          "published": 0.052,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_plan - placebo grouped ordinary 0",
+          "line": 61,
+          "actual": 0.0664108324,
+          "published": 0.066,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_plan - placebo grouped 1",
+          "line": 61,
+          "actual": 0.2084028482,
+          "published": 0.208,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_plan - placebo grouped ordinary 1",
+          "line": 61,
+          "actual": 0.1935891676,
+          "published": 0.194,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_steps - placebo n",
+          "line": 20,
+          "actual": 300,
+          "published": 300,
+          "decimals": 0,
+          "match": true
+        },
+        {
+          "label": "retrieved_steps - placebo gains",
+          "line": 20,
+          "actual": 75,
+          "published": 75,
+          "decimals": 0,
+          "match": true
+        },
+        {
+          "label": "retrieved_steps - placebo losses",
+          "line": 20,
+          "actual": 34,
+          "published": 34,
+          "decimals": 0,
+          "match": true
+        },
+        {
+          "label": "retrieved_steps - placebo difference",
+          "line": 20,
+          "actual": 0.1366666667,
+          "published": 0.137,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_steps - placebo sequential 0",
+          "line": 20,
+          "actual": 0.0547566932,
+          "published": 0.055,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_steps - placebo ordinary 0",
+          "line": 20,
+          "actual": 0.070233021,
+          "published": 0.07,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_steps - placebo sequential 1",
+          "line": 20,
+          "actual": 0.2185766402,
+          "published": 0.219,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_steps - placebo ordinary 1",
+          "line": 20,
+          "actual": 0.2031003123,
+          "published": 0.203,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_steps - placebo SE",
+          "line": 62,
+          "actual": 0.0338947172,
+          "published": 0.0339,
+          "decimals": 4,
+          "match": true
+        },
+        {
+          "label": "retrieved_steps - placebo cluster SE",
+          "line": 62,
+          "actual": 0.0326941799,
+          "published": 0.0327,
+          "decimals": 4,
+          "match": true
+        },
+        {
+          "label": "retrieved_steps - placebo ratio",
+          "line": 62,
+          "actual": 0.9645804026,
+          "published": 0.96,
+          "decimals": 2,
+          "match": true
+        },
+        {
+          "label": "retrieved_steps - placebo grouped 0",
+          "line": 62,
+          "actual": 0.0576579114,
+          "published": 0.058,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_steps - placebo grouped ordinary 0",
+          "line": 62,
+          "actual": 0.072586074,
+          "published": 0.073,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_steps - placebo grouped 1",
+          "line": 62,
+          "actual": 0.2156754219,
+          "published": 0.216,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_steps - placebo grouped ordinary 1",
+          "line": 62,
+          "actual": 0.2007472593,
+          "published": 0.201,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - placebo n",
+          "line": 21,
+          "actual": 300,
+          "published": 300,
+          "decimals": 0,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - placebo gains",
+          "line": 21,
+          "actual": 72,
+          "published": 72,
+          "decimals": 0,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - placebo losses",
+          "line": 21,
+          "actual": 33,
+          "published": 33,
+          "decimals": 0,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - placebo difference",
+          "line": 21,
+          "actual": 0.13,
+          "published": 0.13,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - placebo sequential 0",
+          "line": 21,
+          "actual": 0.0494748653,
+          "published": 0.049,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - placebo ordinary 0",
+          "line": 21,
+          "actual": 0.0646895373,
+          "published": 0.065,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - placebo sequential 1",
+          "line": 21,
+          "actual": 0.2105251347,
+          "published": 0.211,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - placebo ordinary 1",
+          "line": 21,
+          "actual": 0.1953104627,
+          "published": 0.195,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - placebo SE",
+          "line": 63,
+          "actual": 0.0333216646,
+          "published": 0.0333,
+          "decimals": 4,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - placebo cluster SE",
+          "line": 63,
+          "actual": 0.0345457548,
+          "published": 0.0345,
+          "decimals": 4,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - placebo ratio",
+          "line": 63,
+          "actual": 1.0367355654,
+          "published": 1.04,
+          "decimals": 2,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - placebo grouped 0",
+          "line": 63,
+          "actual": 0.0465167289,
+          "published": 0.047,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - placebo grouped ordinary 0",
+          "line": 63,
+          "actual": 0.0622903206,
+          "published": 0.062,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - placebo grouped 1",
+          "line": 63,
+          "actual": 0.2134832711,
+          "published": 0.213,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - placebo grouped ordinary 1",
+          "line": 63,
+          "actual": 0.1977096794,
+          "published": 0.198,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "placebo - none n",
+          "line": 22,
+          "actual": 300,
+          "published": 300,
+          "decimals": 0,
+          "match": true
+        },
+        {
+          "label": "placebo - none gains",
+          "line": 22,
+          "actual": 25,
+          "published": 25,
+          "decimals": 0,
+          "match": true
+        },
+        {
+          "label": "placebo - none losses",
+          "line": 22,
+          "actual": 42,
+          "published": 42,
+          "decimals": 0,
+          "match": true
+        },
+        {
+          "label": "placebo - none difference",
+          "line": 22,
+          "actual": -0.0566666667,
+          "published": -0.057,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "placebo - none sequential 0",
+          "line": 22,
+          "actual": -0.1221266798,
+          "published": -0.122,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "placebo - none ordinary 0",
+          "line": 22,
+          "actual": -0.1097584592,
+          "published": -0.11,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "placebo - none sequential 1",
+          "line": 22,
+          "actual": 0.0087933465,
+          "published": 0.009,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "placebo - none ordinary 1",
+          "line": 22,
+          "actual": -0.0035748742,
+          "published": -0.004,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "placebo - none SE",
+          "line": 64,
+          "actual": 0.0270876492,
+          "published": 0.0271,
+          "decimals": 4,
+          "match": true
+        },
+        {
+          "label": "placebo - none cluster SE",
+          "line": 64,
+          "actual": 0.027795497,
+          "published": 0.0278,
+          "decimals": 4,
+          "match": true
+        },
+        {
+          "label": "placebo - none ratio",
+          "line": 64,
+          "actual": 1.0261317552,
+          "published": 1.03,
+          "decimals": 2,
+          "match": true
+        },
+        {
+          "label": "placebo - none grouped 0",
+          "line": 64,
+          "actual": -0.1238372648,
+          "published": -0.124,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "placebo - none grouped ordinary 0",
+          "line": 64,
+          "actual": -0.1111458409,
+          "published": -0.111,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "placebo - none grouped 1",
+          "line": 64,
+          "actual": 0.0105039315,
+          "published": 0.011,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "placebo - none grouped ordinary 1",
+          "line": 64,
+          "actual": -0.0021874925,
+          "published": -0.002,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_plan - none n",
+          "line": 23,
+          "actual": 300,
+          "published": 300,
+          "decimals": 0,
+          "match": true
+        },
+        {
+          "label": "retrieved_plan - none gains",
+          "line": 23,
+          "actual": 51,
+          "published": 51,
+          "decimals": 0,
+          "match": true
+        },
+        {
+          "label": "retrieved_plan - none losses",
+          "line": 23,
+          "actual": 29,
+          "published": 29,
+          "decimals": 0,
+          "match": true
+        },
+        {
+          "label": "retrieved_plan - none difference",
+          "line": 23,
+          "actual": 0.0733333333,
+          "published": 0.073,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_plan - none sequential 0",
+          "line": 23,
+          "actual": 0.0020144368,
+          "published": 0.002,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_plan - none ordinary 0",
+          "line": 23,
+          "actual": 0.0154896533,
+          "published": 0.015,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_plan - none sequential 1",
+          "line": 23,
+          "actual": 0.1446522298,
+          "published": 0.145,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_plan - none ordinary 1",
+          "line": 23,
+          "actual": 0.1311770134,
+          "published": 0.131,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_plan - none SE",
+          "line": 65,
+          "actual": 0.0295120816,
+          "published": 0.0295,
+          "decimals": 4,
+          "match": true
+        },
+        {
+          "label": "retrieved_plan - none cluster SE",
+          "line": 65,
+          "actual": 0.0370555699,
+          "published": 0.0371,
+          "decimals": 4,
+          "match": true
+        },
+        {
+          "label": "retrieved_plan - none ratio",
+          "line": 65,
+          "actual": 1.2556067846,
+          "published": 1.26,
+          "decimals": 2,
+          "match": true
+        },
+        {
+          "label": "retrieved_plan - none grouped 0",
+          "line": 65,
+          "actual": -0.016215157,
+          "published": -0.016,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_plan - none grouped ordinary 0",
+          "line": 65,
+          "actual": 0.0007044163,
+          "published": 0.001,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_plan - none grouped 1",
+          "line": 65,
+          "actual": 0.1628818236,
+          "published": 0.163,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_plan - none grouped ordinary 1",
+          "line": 65,
+          "actual": 0.1459622504,
+          "published": 0.146,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_steps - none n",
+          "line": 24,
+          "actual": 300,
+          "published": 300,
+          "decimals": 0,
+          "match": true
+        },
+        {
+          "label": "retrieved_steps - none gains",
+          "line": 24,
+          "actual": 62,
+          "published": 62,
+          "decimals": 0,
+          "match": true
+        },
+        {
+          "label": "retrieved_steps - none losses",
+          "line": 24,
+          "actual": 38,
+          "published": 38,
+          "decimals": 0,
+          "match": true
+        },
+        {
+          "label": "retrieved_steps - none difference",
+          "line": 24,
+          "actual": 0.08,
+          "published": 0.08,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_steps - none sequential 0",
+          "line": 24,
+          "actual": 0.0002237266,
+          "published": 0,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_steps - none ordinary 0",
+          "line": 24,
+          "actual": 0.0152969065,
+          "published": 0.015,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_steps - none sequential 1",
+          "line": 24,
+          "actual": 0.1597762734,
+          "published": 0.16,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_steps - none ordinary 1",
+          "line": 24,
+          "actual": 0.1447030935,
+          "published": 0.145,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_steps - none SE",
+          "line": 66,
+          "actual": 0.0330117824,
+          "published": 0.033,
+          "decimals": 4,
+          "match": true
+        },
+        {
+          "label": "retrieved_steps - none cluster SE",
+          "line": 66,
+          "actual": 0.03683816,
+          "published": 0.0368,
+          "decimals": 4,
+          "match": true
+        },
+        {
+          "label": "retrieved_steps - none ratio",
+          "line": 66,
+          "actual": 1.115909453,
+          "published": 1.12,
+          "decimals": 2,
+          "match": true
+        },
+        {
+          "label": "retrieved_steps - none grouped 0",
+          "line": 66,
+          "actual": -0.0090230976,
+          "published": -0.009,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_steps - none grouped ordinary 0",
+          "line": 66,
+          "actual": 0.0077972063,
+          "published": 0.008,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_steps - none grouped 1",
+          "line": 66,
+          "actual": 0.1690230976,
+          "published": 0.169,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_steps - none grouped ordinary 1",
+          "line": 66,
+          "actual": 0.1522027937,
+          "published": 0.152,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - none n",
+          "line": 25,
+          "actual": 300,
+          "published": 300,
+          "decimals": 0,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - none gains",
+          "line": 25,
+          "actual": 64,
+          "published": 64,
+          "decimals": 0,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - none losses",
+          "line": 25,
+          "actual": 42,
+          "published": 42,
+          "decimals": 0,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - none difference",
+          "line": 25,
+          "actual": 0.0733333333,
+          "published": 0.073,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - none sequential 0",
+          "line": 25,
+          "actual": -0.0089678408,
+          "published": -0.009,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - none ordinary 0",
+          "line": 25,
+          "actual": 0.0065824017,
+          "published": 0.007,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - none sequential 1",
+          "line": 25,
+          "actual": 0.1556345075,
+          "published": 0.156,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - none ordinary 1",
+          "line": 25,
+          "actual": 0.140084265,
+          "published": 0.14,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - none SE",
+          "line": 67,
+          "actual": 0.0340565978,
+          "published": 0.0341,
+          "decimals": 4,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - none cluster SE",
+          "line": 67,
+          "actual": 0.0368915469,
+          "published": 0.0369,
+          "decimals": 4,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - none ratio",
+          "line": 67,
+          "actual": 1.0832422876,
+          "published": 1.08,
+          "decimals": 2,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - none grouped 0",
+          "line": 67,
+          "actual": -0.0158187789,
+          "published": -0.016,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - none grouped ordinary 0",
+          "line": 67,
+          "actual": 0.0010259014,
+          "published": 0.001,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - none grouped 1",
+          "line": 67,
+          "actual": 0.1624854455,
+          "published": 0.162,
+          "decimals": 3,
+          "match": true
+        },
+        {
+          "label": "retrieved_task - none grouped ordinary 1",
+          "line": 67,
+          "actual": 0.1456407652,
+          "published": 0.146,
+          "decimals": 3,
+          "match": true
+        }
+      ],
+      "mismatches": []
+    }
+  ]
+}
