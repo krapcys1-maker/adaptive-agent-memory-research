@@ -1,0 +1,125 @@
+{
+ "cell_id": "placebo-v4-B07-r1-mt8-fr0",
+ "pool": "v4",
+ "block": "B07",
+ "replicate": 1,
+ "games": [
+  "train/pick_and_place_simple-Vase-None-Safe-204/trial_T20190919_000130_908789",
+  "train/pick_clean_then_place_in_recep-Bowl-None-Microwave-23/trial_T20190908_101019_780853",
+  "train/pick_two_obj_and_place-ToiletPaper-None-Drawer-410/trial_T20190908_111502_284228",
+  "train/pick_cool_then_place_in_recep-Tomato-None-Microwave-2/trial_T20190908_005716_992292",
+  "train/pick_heat_then_place_in_recep-Plate-None-CounterTop-5/trial_T20190908_202750_896176",
+  "train/pick_and_place_simple-ToiletPaper-None-ToiletPaperHanger-410/trial_T20190907_021609_052545",
+  "train/pick_clean_then_place_in_recep-SoapBar-None-CounterTop-416/trial_T20190909_032422_085040",
+  "train/pick_two_obj_and_place-SprayBottle-None-CounterTop-410/trial_T20190908_161634_318819",
+  "train/pick_cool_then_place_in_recep-Potato-None-CounterTop-12/trial_T20190908_070345_680146",
+  "train/pick_heat_then_place_in_recep-Plate-None-CounterTop-1/trial_T20190909_115633_911483",
+  "train/pick_and_place_simple-Book-None-Desk-304/trial_T20190908_141258_600679",
+  "train/pick_clean_then_place_in_recep-Fork-None-SideTable-21/trial_T20190909_041423_781798",
+  "train/pick_two_obj_and_place-AlarmClock-None-Desk-307/trial_T20190907_013752_725369",
+  "train/pick_cool_then_place_in_recep-Mug-None-CoffeeMachine-26/trial_T20190908_063705_795670",
+  "train/pick_heat_then_place_in_recep-Cup-None-Cabinet-8/trial_T20190909_154239_647826",
+  "train/pick_and_place_simple-Candle-None-Drawer-411/trial_T20190909_093501_751637",
+  "train/pick_clean_then_place_in_recep-Pan-None-CounterTop-22/trial_T20190910_161323_966396",
+  "train/pick_two_obj_and_place-Bread-None-Fridge-7/trial_T20190907_101103_987850",
+  "train/pick_cool_then_place_in_recep-Mug-None-CoffeeMachine-23/trial_T20190908_035419_625837",
+  "train/pick_heat_then_place_in_recep-Egg-None-Fridge-20/trial_T20190907_224620_688915"
+ ],
+ "pool_games_sha256": "172a72a2e615e9c2aa5a2ab1b7d76fa324398f2a031b53b574c4a7c7321555e0",
+ "block_games_sha256": "d6b5ed11c73891c28b97382a4c5d35896feabed3635aa8e204ab3f19acc79fc8",
+ "pools_file_sha256": "b90b6a89c088c9fc85808bf466ca709000450d951957b21f95056b5e96afe30a",
+ "arms": [
+  "none",
+  "placebo",
+  "retrieved_task"
+ ],
+ "fixed": {
+  "model": "Qwen/Qwen3-4B-Instruct-2507-FP8",
+  "temperature": 0.7,
+  "max_tokens": 2048,
+  "min_tokens": 8,
+  "format_reminder": false,
+  "max_steps": 50,
+  "history_length": 50,
+  "k": 2,
+  "prompt": {
+   "prompt_sha256": "89210ff5cfbac7d261e1bebde9730a8e22261feec9ba9ed56d586ea2d5b66f4d",
+   "prompt_template_sha256": "e1d94a682d38c95d47e0341adb2c66048509dcfbfb1d5a7f07d4d2828b0424ff",
+   "agent_prompts_match_template": true,
+   "prompts_match_v3_v4": true
+  },
+  "sha256": {
+   "agent": "5e22b4e04b7cd864a720ae2f067b0d1c0ca2248b29ef824225375571ba0288d0",
+   "placebo": "ac91b81d689a4994bf60ea660b7294d5606792ca1e6e46274243d09e2720b834",
+   "bank": "73f0c63a718a1aa1c27141d70257d7ee75ca9a3d6f02fb42a950fb5272b54548",
+   "prompt_template": "e1d94a682d38c95d47e0341adb2c66048509dcfbfb1d5a7f07d4d2828b0424ff"
+  },
+  "harness_commit": "6943c29b59d99564af06e2647d004c46fabe4787"
+ },
+ "replication": "V3/V4 setup (model and prompts); min_tokens as chosen",
+ "agent_note": "agent.py is the current public runner, not the V4 agent pin (68f48c2f, unpublished). With format_reminder off its prompt text equals instrument/prompt_template.txt as pinned by V3 and V4 (prompts_match_v3_v4).",
+ "batch_sha256": "d6d2e6020c50c8c3720274bd3318d555d5408bbf9ffee57bf6762b58c29da398",
+ "archive": {
+  "profile": "reference",
+  "class": "primary",
+  "archive": "json_2.1.2_tw-pddl.zip",
+  "games_canonical_sha256": "643701c5bb9683c6b3ccc7007d52dc423ee6793eb5eed1d95fc0399276bc240e",
+  "digest_type": "SHA-256 of game.tw-pddl, per scheduled game, against the profile's pinned manifest",
+  "receipt_required": true,
+  "receipts": [
+   {
+    "run": 0,
+    "cell_id": "placebo-v4-B07-r1-mt8-fr0",
+    "batch_sha256": "d6d2e6020c50c8c3720274bd3318d555d5408bbf9ffee57bf6762b58c29da398",
+    "profile": "reference",
+    "games_canonical_sha256": "643701c5bb9683c6b3ccc7007d52dc423ee6793eb5eed1d95fc0399276bc240e",
+    "manifest_file_sha256": "a3982cb23e26182a4761f349cd1344919affabe8fad71cd5eeaf89970e084972",
+    "placebo_check_sha256": "f8c2bc44446b6c51e5d466a47ead21c6506e0a64c9e0d2bf0d3a576edb006d65",
+    "digest_type": "SHA-256 of game.tw-pddl, per scheduled game, against the profile's pinned manifest",
+    "games_checked": 20,
+    "checked_games_sha256": "f73e8a974f7ebbe04a0a5a24c816875f7c8ff5177ab3a30eda7f052e5e021314",
+    "data_root": {
+     "source": "ALFWORLD_DATA",
+     "folder": "json_2.1.1"
+    },
+    "checked_at": "2026-12-04T02:14:49+00:00",
+    "jobs_scheduled": 60,
+    "records_lines_before": 0,
+    "records_sha256_before": null,
+    "records_bytes_before": 0,
+    "records_lines_after": 60,
+    "records_sha256_after": "178bcebb6641def577018d1a2a5327f8765c28e3c7b344ab47579a75ae127f25",
+    "records_bytes_after": 119217,
+    "returncode": 0,
+    "ended_at": "2026-12-04T03:38:28+00:00",
+    "closed_as": "run"
+   }
+  ]
+ },
+ "machine": {
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "driver": "580.178.04",
+  "vllm_version": "0.33.0",
+  "served_models": [
+   "Qwen/Qwen3-4B-Instruct-2507-FP8"
+  ],
+  "quantisation_kernel": "(EngineCore pid=1600912) INFO 12-04 11:13:23 [__init__.py:778] Selected MarlinFP8ScaledMMLinearKernel for Fp8LinearMethod",
+  "os": "Linux-5.15.0-202-generic-x86_64-with-glibc2.35"
+ },
+ "started_at": "2026-12-04T02:14:49+00:00",
+ "finished_at": "2026-12-04T03:38:38+00:00",
+ "status": "complete",
+ "notes": "Cell B07 r1 mt8 assigned to @kangtegong on #179 (comment 7378838438); the draw random.Random(7348858627).choice over the 32 open r1 cells reproduces (B07, 8). Checkpoint Qwen/Qwen3-4B-Instruct-2507-FP8 at revision 8591804019c8b22094c3b5b4454e0edc05dffc98 (model.safetensors sha256 b6154d74332140fd6dfbfbe70bbb3650dd6955861132bd59dda6789e6322b485), served from a local snapshot; one RTX 3090 24 GB (CUDA_VISIBLE_DEVICES=0); vLLM 0.33.0 with the flags of tools/alfworld_ladder/vllm_serve.sh (VLLM_ATTENTION_BACKEND=FLASH_ATTN, VLLM_USE_FLASHINFER_SAMPLER=0, max-model-len 16384, gpu-memory-utilization 0.80, enforce-eager, seed 0, port 8001); ALFWorld 0.4.2, TextWorld 1.7.0, fast-downward-textworld 20.6.4, Python 3.12.11; reference archive json_2.1.2_tw-pddl.zip fetched from the ALFWorld 0.4.0 release URL that alfworld-download (ALFWorld 0.4.2) uses, zip sha256 eea90499df27b9cb3147d1d1927264146d38194b575e25f70a82875545742dcb, extracted into json_2.1.1/.",
+ "archive_evidence": "preflight: 1 receipt(s), profile reference (primary)",
+ "recovered_unverified_jobs": [],
+ "records": {
+  "expected": 60,
+  "present": 60,
+  "missing": 0,
+  "duplicates": 0,
+  "extra": 0,
+  "seed_mismatches": 0,
+  "setting_mismatches": 0
+ },
+ "invalid_reasons": []
+}
