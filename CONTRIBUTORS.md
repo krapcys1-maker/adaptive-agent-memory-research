@@ -34,6 +34,7 @@ or want to be credited under another name, open an issue.
 | Contributor | Contribution |
 |---|---|
 | [@dchaudhari7177](https://github.com/dchaudhari7177) | Added the cross-platform `tasks.py` entry point for local verification gates ([#44](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/44)). |
+| [@Mr-Neutr0n](https://github.com/Mr-Neutr0n) | Added the top-level scratch directory exclusion and its regression test to the project-memory index ([#91](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/91), merged through [#92](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/92)). |
 
 ## Writing – review & editing
 

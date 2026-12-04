@@ -562,6 +562,26 @@ def test_a_hold_goes_stale_and_needs_a_date(world):
     assert rows["T-fresh"]["export"].endswith("hold since 2026-11-12")
 
 
+def test_a_record_not_for_publication_is_held_without_alarm(world):
+    work, root = world["work"], world["root"]
+    spec = write_fake_coordinator(root)
+    nfp = "not for publication: nothing measured (B86)"
+    cfg = {"canonical_repo": str(work), "remote_main": "origin/main", "coordinator": spec, "roots": [],
+           "manifest_dir": str(root / "m"), "require_export_record": True,
+           "exports": {"FAKE-1": {"targets": ["data/lab/fake-1/README.md"], "not_for_publication": nfp,
+                                  "protected_check": {"checked_on": "2026-11-15", "result": "hold"}}}}
+    findings, rows = sync.run_local(cfg, time.time(), False)
+    states = {r["id"]: r for r in rows}
+    assert states["FAKE-1"]["state"].startswith("held")
+    assert "not for publication" in states["FAKE-1"]["export"]
+    assert [f for f in findings if f.where == "FAKE-1" and f.severity != sync.INFO] == []
+    # the same open check without the mark is still a warning, and the unpublished result still an alert
+    cfg["exports"]["FAKE-1"].pop("not_for_publication")
+    findings, _ = sync.run_local(cfg, time.time(), False)
+    assert ("EXPORT_PROTECTED_CHECK_OPEN", sync.WARN) in codes_of(findings, "FAKE-1")
+    assert any(f.where == "FAKE-1" and (f.code, f.severity) == ("FINISHED_NOT_PUBLISHED", sync.ALERT) for f in findings)
+
+
 def test_require_export_record_flags_finished_tasks_without_one_and_ignores_running_ones(world):
     work, root = world["work"], world["root"]
     tasks = [finished(root, "T-none-local", "data/lab/x/README.md"), finished(root, "T-none-main", "docs/x.md"),

@@ -534,6 +534,8 @@ def review_exports(tasks: list[dict[str, Any]], rows: list[dict[str, str]], expo
             findings.append(Finding(soft, "EXPORT_NO_PROTECTED_CHECK", name,
                                     "the export record has no protected-data check (checked_on, result, withheld)"))
             parts.append("check missing")
+        elif check.get("result") not in PROTECTED_RESULTS and record.get("not_for_publication"):
+            parts.append("not for publication")     # nothing will be exported, so an open check blocks nothing
         elif check.get("result") not in PROTECTED_RESULTS:
             findings.append(Finding(WARN, "EXPORT_PROTECTED_CHECK_OPEN", name,
                                     f"the protected-data check has result {check.get('result')!r}; it must be one of {PROTECTED_RESULTS}"))
@@ -830,8 +832,10 @@ def run_local(cfg: dict[str, Any], now: float, update_manifests: bool,
         if record:
             if record.get("targets") and not task.get("published_paths") and not task.get("published_path"):
                 task["published_paths"] = list(record["targets"])
-            if record.get("hold") and not task.get("owner_hold"):
-                task["owner_hold"] = record["hold"]
+            # a record marked not for publication (nothing measured; the coordinator's B86) is held on purpose
+            reason = record.get("hold") or record.get("not_for_publication")
+            if reason and not task.get("owner_hold"):
+                task["owner_hold"] = reason
     task_findings, rows = review_tasks(tasks, canonical, cfg.get("remote_main", "origin/main"), open_pr_heads)
     export_findings = review_exports(tasks, rows, exports, bool(cfg.get("require_export_record")),
                                      float(cfg.get("hold_max_days", 14)), now)

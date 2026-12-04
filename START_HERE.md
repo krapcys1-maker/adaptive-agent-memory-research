@@ -2,7 +2,11 @@
 
 This repository studies **experience memory for LLM agents that act**. The question: does showing an agent the *right* pieces of its earlier successful runs make it solve more tasks, and is it the match that helps, or just showing any text? Every step is compared on the same tasks with no memory and with a token-matched placebo block of the same length. The method is the [ladder in the README](README.md#how-we-work-the-ladder). The published numbers and their caveats are in [Current findings](README.md#current-findings).
 
-This page covers your first hour: three ways to start, how credit works, and where things are. The repository changed course on 15 November 2026. Material from the earlier research lines is kept in the [archive section](#archive-earlier-research-lines) at the end of this page and in the [archive index](docs/ARCHIVE_INDEX.md).
+This page covers your first hour: three ways to start, concrete issues to take now, how credit works, and where things are. The repository changed course on 15 November 2026. Material from the earlier research lines is kept in the [archive section](#archive-earlier-research-lines) at the end of this page and in the [archive index](docs/ARCHIVE_INDEX.md).
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/krapcys1-maker/adaptive-agent-memory-research?quickstart=1)
+
+The Codespace is CPU only. It installs `requirements-dev.txt` when it is created, so in it you can skip the clone and install steps of path 1 and run `python scripts/verify_autolab_packages.py` or `python tasks.py check` directly. GPU cells (path 3) need your own machine.
 
 ![Three ways to start: 15 minutes on a CPU to re-check a published result, an evening without a GPU to summarise a paper or take an issue, about 2 hours on a 12 GB GPU to run a cell or the placebo check](assets/promo/start-paths.svg)
 
@@ -10,10 +14,10 @@ This page covers your first hour: three ways to start, how credit works, and whe
 
 ### 1. Fifteen minutes on a CPU: check a published result
 
-The latest published lab program is [ALFWORLD-LADDER-R4-V6](data/lab/autolab-alfworld-ladder-r4-v6/README.md) (n = 300 units).
+Start with [ALFWORLD-LADDER-R4-V6-W2](data/lab/autolab-alfworld-ladder-r4-v6-w2/README.md), the acceptance run for the released memory package (206 games). For the latest lab result, see [Current findings](README.md#current-findings).
 
-1. Read its README, including the [caveats](data/lab/autolab-alfworld-ladder-r4-v6/README.md#caveats) and the [erratum](docs/11-research-laboratory/errata/2026-11-23-alfworld-ladder-r4-v6-seed1-and-d8-addendum.md).
-2. Open the [per-unit table](data/lab/autolab-alfworld-ladder-r4-v6/per_unit.csv) next to it.
+1. Read the W2 README, including the [caveats](data/lab/autolab-alfworld-ladder-r4-v6-w2/README.md#caveats) and the [process-balance erratum](docs/11-research-laboratory/errata/2026-12-01-alfworld-ladder-r4-v6-w2-process-balance.md).
+2. Open the [per-unit table](data/lab/autolab-alfworld-ladder-r4-v6-w2/per_unit.csv) next to it.
 3. Recompute the published numbers from the package alone ([what the check covers](REPRODUCE.md#the-autolab-result-packages-recompute-the-published-numbers-from-the-package-alone)):
 
 ```bash
@@ -28,8 +32,8 @@ python scripts/verify_autolab_packages.py
 ### 2. An evening without a GPU: read, summarise, analyse
 
 - **Summarise a paper.** See how existing notes are written in [full-read notes](docs/07-literature/full-read-notes/README.md), use the [claim template](docs/07-literature/claims/TEMPLATE.md), and pick a candidate from the [reading queue](docs/07-literature/reading-queue.md) or from the open questions in [DIRECTIONS.md](docs/research-map/DIRECTIONS.md) and [OPEN_PROBLEMS.md](docs/research-map/OPEN_PROBLEMS.md).
-- **Code, tests, analysis.** Pick an issue labelled [`good first issue`](https://github.com/krapcys1-maker/adaptive-agent-memory-research/labels/good%20first%20issue), [`no-gpu-needed`](https://github.com/krapcys1-maker/adaptive-agent-memory-research/labels/no-gpu-needed) or [`no-expertise-needed`](https://github.com/krapcys1-maker/adaptive-agent-memory-research/labels/no-expertise-needed). Work for the current ladder is labelled [`ladder-v1`](https://github.com/krapcys1-maker/adaptive-agent-memory-research/labels/ladder-v1). Comment on the issue to claim it, so two people do not duplicate the work.
-- **Before a pull request,** run `python tasks.py check` (every CI gate, about 5-6 minutes). Faster targets and the fork-and-PR flow are in [CONTRIBUTING.md](CONTRIBUTING.md) and the [first-contribution walkthrough](docs/00-project/first-contribution-walkthrough.md).
+- **Code, tests, analysis.** Start with one of the issues in [Where to help now](#where-to-help-now), or pick an issue labelled [`good first issue`](https://github.com/krapcys1-maker/adaptive-agent-memory-research/labels/good%20first%20issue), [`no-gpu-needed`](https://github.com/krapcys1-maker/adaptive-agent-memory-research/labels/no-gpu-needed) or [`no-expertise-needed`](https://github.com/krapcys1-maker/adaptive-agent-memory-research/labels/no-expertise-needed). Work for the current ladder is labelled [`ladder-v1`](https://github.com/krapcys1-maker/adaptive-agent-memory-research/labels/ladder-v1). Comment on the issue to claim it, so two people do not duplicate the work.
+- **Before a pull request,** run `python tasks.py check` (the local pull-request gates). Faster targets and the fork-and-PR flow are in [CONTRIBUTING.md](CONTRIBUTING.md) and the [first-contribution walkthrough](docs/00-project/first-contribution-walkthrough.md).
 
 For every important research claim:
 
@@ -45,6 +49,16 @@ For every important research claim:
 - **A cell** is two arms on a block of 20 frozen tasks, with one seed, run on your own machine and submitted as a small pull request (a configuration card plus per-episode results). The protocol, including which jobs are open right now, is in [VOLUNTEER_COMPUTE.md](docs/research-map/VOLUNTEER_COMPUTE.md).
 - **The placebo check** asks: does a meaningless block of the same length help *your* model too? What to run and what to submit: [placebo-check.md](docs/challenges/placebo-check.md). Accepted rows go into the [public results table](docs/challenges/RESULTS.md).
 - To offer compute, use the [lend-a-GPU issue template](.github/ISSUE_TEMPLATE/07-lend-a-gpu.md), or look at issues labelled [`gpu-volunteer`](https://github.com/krapcys1-maker/adaptive-agent-memory-research/labels/gpu-volunteer).
+
+## Where to help now
+
+See [Where to help now](README.md#where-to-help-now) for open CPU tasks and the [cell board](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/179) for GPU contributions.
+|---|---|---|
+| [#167](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/167) | Ladder: random-bank control arms (rungs 2 and 3) | small; no GPU |
+| [#176](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/176) | Ladder: freeze a stratified 60-task development list (task type × goal phrasing) | small; no GPU |
+| [#183](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/183) | Ladder D11: rule-based subgoal grouping of retrieved entries | small; no GPU |
+| [#113](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/113) | Fresh-clone onboarding test: follow the README from zero and log every friction point | small |
+| [#114](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/114) | Add an advisory Markdown link check to CI (frozen files excluded) | small |
 
 ## How credit works
 
