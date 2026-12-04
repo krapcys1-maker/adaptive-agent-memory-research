@@ -30,9 +30,9 @@ are descriptive.
 
 ## ENTOPS-MEM-2 paired trial
 
-The primary confidence interval lay within the prespecified small-effect range.
+The preregistered cluster interval lay within the practical range. The lab's paired sensitivity interval extended above the +10-point boundary. The conclusion about that boundary depends on the interval method.
 
-The trial attempted 285 episodes on 95 held-apart tasks across 13 starting databases. There were 94 complete paired triples. The CPU replay rechecked all 282 scored final SQLite databases. In 24 snapshots, time-window predicates use the archived episode timestamp.
+Claude Haiku 5.5 attempted 285 episodes on 95 held-apart tasks across 13 starting databases. There were 94 complete paired triples. The CPU replay rechecked all 282 scored final SQLite databases. In 24 snapshots, time-window predicates use the archived episode timestamp.
 
 | Condition | Solved on complete triples | Missing among all attempts |
 |---|---:|---:|
@@ -40,11 +40,24 @@ The trial attempted 285 episodes on 95 held-apart tasks across 13 starting datab
 | Retrieved procedure | 42/94 | 1/95 |
 | Less similar procedure | 39/94 | 1/95 |
 
-| Paired comparison | Gains / losses | Difference | 95% database-cluster interval |
+| Paired comparison | Gains / losses | Difference | Registered 95% clustered interval | Lab 95% paired interval |
+|---|---:|---:|---:|---:|
+| Retrieved vs less similar | 8 / 5 | +3.191 pp | [-1.562, +7.692] pp | [-4.492, +10.788] pp |
+| Retrieved vs none | 9 / 6 | +3.191 pp | [-2.632, +8.642] pp | [-5.024, +11.313] pp |
+| Less similar vs none | 7 / 7 | +0.000 pp | [-3.191, +2.913] pp | [-7.943, +7.943] pp |
+
+| Instrument diagnostic | No note | Retrieved | Less similar |
 |---|---:|---:|---:|
-| Retrieved vs less similar | 8 / 5 | +3.191 pp | [-1.562, +7.692] pp |
-| Retrieved vs none | 9 / 6 | +3.191 pp | [-2.632, +8.642] pp |
-| Less similar vs none | 7 / 7 | +0.000 pp | [-3.191, +2.913] pp |
+| Failed tool calls | 32 | 35 | 37 |
+| Format errors | 1 | 0 | 0 |
+| Truncated observations | 3 | 4 | 3 |
+| Turn-limit stops | 0 | 0 | 0 |
+
+SQLite rejected a multi-statement verifier for one Teams task in all three arms. Its outcomes remain missing. Full scoring and the analysis follow the frozen plan. On later archival replay, time-window predicates use the recorded episode timestamp.
+
+The independent reviewer requested evidence for the registered cluster interval. The aggregate domain and database counts are in [cluster-counts.json](cluster-counts.json). Exact enumeration with [cluster_check.py](../../../scripts/enterpriseops/cluster_check.py) gives [-1.493, +7.692] pp for the primary contrast, consistent with the preregistered Monte Carlo estimate. The lab's Newcombe method 10 interval is shown as a sensitivity analysis. The lab's default pair statistics and the registered clustered statistics have different sampling assumptions.
+
+The frozen client checks that each accepted provider response uses the exact requested Haiku model. The archives store the backend label and usage, so provider model identity cannot be read from archived response metadata.
 
 The noted arms differed by 0.00 percentage points in format-error rate. Their mean absolute first-input token difference was 3.97. Complete triples covered 13 starting databases.
 Recorded API usage was USD 9.008645 across both versions, of which USD 7.151296 was from the paired measurement. See the JSON report for recorded usage uncertainties.

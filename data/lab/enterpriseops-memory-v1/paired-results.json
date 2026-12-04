@@ -190,5 +190,40 @@
     "vram_gib": 6.12,
     "error": ""
   },
-  "total_booked_usd": 9.0086448
+  "total_booked_usd": 9.0086448,
+  "review_sensitivity": {
+    "conclusion": "interval_sensitive",
+    "interpretation": "The registered clustered reading is within the practical range. The paired Newcombe sensitivity interval includes zero and exceeds the +10 pp boundary.",
+    "first_review_receipt": "external_run:a8bd36bd1304c1fd",
+    "paired_statistics_source": "AutoLab code recomputation of ENTOPS-MEM-2",
+    "cluster_counts_artifact": "cluster-counts.json",
+    "contrasts": {
+      "retrieved_minus_mismatched": {
+        "paired_newcombe10_ci_pp": [
+          -4.492175,
+          10.788242
+        ],
+        "p_mcnemar": 0.5810546875,
+        "p_holm": 1.0
+      },
+      "retrieved_minus_none": {
+        "paired_newcombe10_ci_pp": [
+          -5.02446,
+          11.312833
+        ],
+        "p_mcnemar": 0.60723876953125,
+        "p_holm": 1.0
+      },
+      "mismatched_minus_none": {
+        "paired_newcombe10_ci_pp": [
+          -7.943479,
+          7.943479
+        ],
+        "p_mcnemar": 1.0,
+        "p_holm": 1.0
+      }
+    },
+    "model_evidence": "The frozen request specified claude-haiku-5-5 and the frozen client rejects a different provider response model. Episode records retain a generic backend tag, so the exact provider response field cannot be independently read back.",
+    "missing_result_reason": "All three arms for one Teams task contained a verifier with multiple SQL statements. The archived SQLite replay rejects multi-statement queries."
+  }
 }
