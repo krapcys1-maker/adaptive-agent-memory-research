@@ -1,0 +1,467 @@
+== autolab-alfworld-ladder-r4-v6-w2 ==
+PASS  per_unit.csv: cycle and seed are integers, solved is 0 or 1, unit and arm are named
+PASS  per_unit.csv: one row per (cycle, unit, arm, seed)  | 618 rows
+-- package files, manifest and provenance
+PASS  PUBLISHED_FILES.json: task = 'autolab ALFWORLD-LADDER-R4-V6-W2'  | manifest says 'autolab ALFWORLD-LADDER-R4-V6-W2'
+PASS  PUBLISHED_FILES.json: sha256 and size of README.md  | file e2cbc3f0321b / 6323 bytes, manifest e2cbc3f0321b / 6323 bytes
+PASS  PUBLISHED_FILES.json: sha256 and size of knowledge.jsonl  | file f70eabbbd787 / 202547 bytes, manifest f70eabbbd787 / 202547 bytes
+PASS  PUBLISHED_FILES.json: sha256 and size of PROVENANCE.json  | file 6dd97a8cb2d6 / 2694 bytes, manifest 6dd97a8cb2d6 / 2694 bytes
+PASS  PUBLISHED_FILES.json: sha256 and size of verify_provenance.py  | file e5479cfbdc7b / 1500 bytes, manifest e5479cfbdc7b / 1500 bytes
+PASS  PUBLISHED_FILES.json: sha256 and size of per_unit.csv  | file 63fec6f8fe98 / 105097 bytes, manifest 63fec6f8fe98 / 105097 bytes
+PASS  PUBLISHED_FILES.json: sha256 and size of sensitivity.json  | file 532046391ff0 / 45999 bytes, manifest 532046391ff0 / 45999 bytes
+PASS  PUBLISHED_FILES.json: sha256 and size of NV_BASELINE.json  | file 4c8dfcdd3b05 / 2392 bytes, manifest 4c8dfcdd3b05 / 2392 bytes
+N/V   PUBLISHED_FILES.json: private area (5 item(s))  | not verifiable from the package: the withheld files are private by design
+PASS  knowledge.jsonl: object hashes and parent order (as verify_provenance.py)  | 40 objects
+N/V   knowledge.jsonl: original hashes of the redacted objects  | not verifiable from the package: machine-local paths were replaced in 9 object(s); only the redacted copy's hash can be recomputed, the id is the hash of the private original
+PASS  PROVENANCE.json: knowledge_sha256  | knowledge.jsonl f70eabbbd787
+PASS  PROVENANCE.json: objects = 40  | knowledge.jsonl has 40
+PASS  PROVENANCE.json: program = program program  | PROVENANCE 'ALFWORLD-LADDER-R4-V6-W2'
+PASS  PROVENANCE.json: goal = program goal  | PROVENANCE 'Czy ramię experience_memory, czyli pakiet z certyfikatu pary...'
+PASS  PROVENANCE.json: domain = program domain  | PROVENANCE 'command-run'
+PASS  PROVENANCE.json: integrity_problems is empty  | declared []
+PASS  PROVENANCE.json: raw of run:4c5c1c7c04f21337 = run object (records 618, sha256)  | run object: 618 records, raw b27db72ba524
+PASS  PROVENANCE.json: every run object has a raw entry  | PROVENANCE ['run:4c5c1c7c04f21337'], runs ['run:4c5c1c7c04f21337']
+N/V   PROVENANCE.json: raw_sha256 and location of each run [('b27db72ba5242bb8', 'private/autolab/ALFWORLD-LADDER-R4-V6-W2/raw/c1/raw.jsonl')]  | not verifiable from the package: the raw episode logs are private
+N/V   PROVENANCE.json: generated_by 'kordynator autolab (eksport)', exported_at '2026-11-30T16:01:17.425130+00:00', note  | not verifiable from the package: export metadata, not a result
+-- per_unit.csv against the run objects
+PASS  cycle 1 run:4c5c1c7c04f21337: arms = protocol arms ['none', 'placebo', 'experience_memory']  | run ['none', 'placebo', 'experience_memory']
+PASS  cycle 1 run:4c5c1c7c04f21337: seeds = protocol seeds [0]  | run [0]
+PASS  cycle 1 run:4c5c1c7c04f21337: per_unit.csv arms = run arms  | table ['experience_memory', 'none', 'placebo']
+PASS  cycle 1 run:4c5c1c7c04f21337: per_unit.csv seeds = run seeds  | table [0]
+PASS  cycle 1 run:4c5c1c7c04f21337: every unit of the run has rows  | 206 units
+PASS  cycle 1 run:4c5c1c7c04f21337: no rows outside the run's units
+PASS  cycle 1 run:4c5c1c7c04f21337: complete unit x arm x seed grid (completeness)  | 206 units x 3 arms x 1 seed(s)
+PASS  cycle 1 run:4c5c1c7c04f21337: rows of the run's units = run.records 618  | 618 distinct rows, 618 lines
+PASS  cycle 1 run:4c5c1c7c04f21337: rows with error = run.measurement.errors_counted_as_unsolved 0  | table 0
+N/V   cycle 1 run:4c5c1c7c04f21337: units_sha256 b27db72ba5242bb8, raw_sha256 b27db72ba5242bb8, runner pins, lab_code  | not verifiable from the package: they hash or name private files and code
+N/V   per_unit.csv column mismatched_length_diff  | not verifiable from the package: no published number is computed from it by a lab rule this script mirrors (values: empty)
+N/V   per_unit.csv column overlap_with_retrieved  | not verifiable from the package: no published number is computed from it by a lab rule this script mirrors (values: empty)
+N/V   per_unit.csv column n_memory_sources  | not verifiable from the package: the number of memory items per episode; no published number is computed from it
+-- result objects (solved rates, contrasts, intervals, states)
+PASS  cycle 1 result:85325e2e0a288d8f: family_size = 1 (max(family_size, treatments))  | recomputed 1
+PASS  cycle 1 result:85325e2e0a288d8f: seed = 0 (first protocol seed)  | protocol seeds [0]
+PASS  cycle 1 result:85325e2e0a288d8f: n_units = 206  | run has 206 units
+PASS  cycle 1 result:85325e2e0a288d8f: z = 1.959964 (normal quantile 1 - 0.025/k, k = 1)  | recomputed 1.959964
+PASS  cycle 1 result:85325e2e0a288d8f: success_rate lists the protocol arms ['none', 'placebo', 'experience_memory']  | declared ['experience_memory', 'none', 'placebo']
+PASS  cycle 1 result:85325e2e0a288d8f: success_rate[none] = 0.57767  | recomputed 119 solved / 206 = 0.577670
+PASS  cycle 1 result:85325e2e0a288d8f: success_rate[placebo] = 0.514563  | recomputed 106 solved / 206 = 0.514563
+PASS  cycle 1 result:85325e2e0a288d8f: success_rate[experience_memory] = 0.558252  | recomputed 115 solved / 206 = 0.558252
+PASS  cycle 1 result:85325e2e0a288d8f: primary contrasts = ['experience_memory']  | declared ['experience_memory']
+PASS  cycle 1 result:85325e2e0a288d8f: primary.experience_memory (experience_memory - placebo) n = 206  | recomputed 206
+PASS  cycle 1 result:85325e2e0a288d8f: primary.experience_memory (experience_memory - placebo) gains = 31  | recomputed 31
+PASS  cycle 1 result:85325e2e0a288d8f: primary.experience_memory (experience_memory - placebo) losses = 22  | recomputed 22
+PASS  cycle 1 result:85325e2e0a288d8f: primary.experience_memory (experience_memory - placebo) diff = 0.043689  | recomputed 0.043689
+PASS  cycle 1 result:85325e2e0a288d8f: primary.experience_memory (experience_memory - placebo) discordance = 0.257282  | recomputed 0.257282
+PASS  cycle 1 result:85325e2e0a288d8f: primary.experience_memory (experience_memory - placebo) ci = [-0.025319, 0.112698] (paired Wald)  | recomputed [-0.025319, 0.112698]
+PASS  cycle 1 result:85325e2e0a288d8f: primary.experience_memory (experience_memory - placebo) state = equivalent  | lab rule (practical, positive, negative, equivalent, else inconclusive) gives equivalent at SESOI 0.12 for [-0.025319, 0.112698]
+PASS  cycle 1 result:85325e2e0a288d8f: secondary contrasts = ['experience_memory-none', 'placebo-none']  | declared ['experience_memory-none', 'placebo-none']
+PASS  cycle 1 result:85325e2e0a288d8f: secondary.experience_memory-none (experience_memory - none) n = 206  | recomputed 206
+PASS  cycle 1 result:85325e2e0a288d8f: secondary.experience_memory-none (experience_memory - none) gains = 28  | recomputed 28
+PASS  cycle 1 result:85325e2e0a288d8f: secondary.experience_memory-none (experience_memory - none) losses = 32  | recomputed 32
+PASS  cycle 1 result:85325e2e0a288d8f: secondary.experience_memory-none (experience_memory - none) diff = -0.019417  | recomputed -0.019417
+PASS  cycle 1 result:85325e2e0a288d8f: secondary.experience_memory-none (experience_memory - none) discordance = 0.291262  | recomputed 0.291262
+PASS  cycle 1 result:85325e2e0a288d8f: secondary.experience_memory-none (experience_memory - none) ci = [-0.093068, 0.054233] (paired Wald)  | recomputed [-0.093068, 0.054233]
+PASS  cycle 1 result:85325e2e0a288d8f: secondary.experience_memory-none (experience_memory - none) state = equivalent  | lab rule (practical, positive, negative, equivalent, else inconclusive) gives equivalent at SESOI 0.12 for [-0.093068, 0.054233]
+PASS  cycle 1 result:85325e2e0a288d8f: secondary.placebo-none (placebo - none) n = 206  | recomputed 206
+PASS  cycle 1 result:85325e2e0a288d8f: secondary.placebo-none (placebo - none) gains = 19  | recomputed 19
+PASS  cycle 1 result:85325e2e0a288d8f: secondary.placebo-none (placebo - none) losses = 32  | recomputed 32
+PASS  cycle 1 result:85325e2e0a288d8f: secondary.placebo-none (placebo - none) diff = -0.063107  | recomputed -0.063107
+PASS  cycle 1 result:85325e2e0a288d8f: secondary.placebo-none (placebo - none) discordance = 0.247573  | recomputed 0.247573
+PASS  cycle 1 result:85325e2e0a288d8f: secondary.placebo-none (placebo - none) ci = [-0.130504, 0.004291] (paired Wald)  | recomputed [-0.130504, 0.004291]
+PASS  cycle 1 result:85325e2e0a288d8f: secondary.placebo-none (placebo - none) state = inconclusive  | lab rule (practical, positive, negative, equivalent, else inconclusive) gives inconclusive at SESOI 0.12 for [-0.130504, 0.004291]
+PASS  cycle 1 result:85325e2e0a288d8f: estimand  | declared 'wariant − placebo (efekt treści)'
+PASS  cycle 1 result:85325e2e0a288d8f: raw_sha256 = run raw_sha256
+-- measurement sensitivity and process balance (lab rules)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): placebo_rate = 0.5146  | recomputed 0.5146
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): placebo_problem = False  | placebo rate outside (0.1, 0.9): False
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): tokens_reported = True  | memory_tokens cells: True
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): memory_delivery_checked = True
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): placebo_length_checked = True
+NOTE  cycle 1 audit:f6da43feb3ce7e99 (code): mean memory tokens per arm (episodes that report them): experience_memory 899.5, none 0.0, placebo 899.9
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): per_arm[experience_memory].error_rate = 0.0  | recomputed 0.0000
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.criteria = program format_criteria  | audit {'empty_retries': 0.03, 'untagged_not_truncated': 0.03}, program {'empty_retries': 0.03, 'untagged_not_truncated': 0.03}
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.behaviour_counters = ['invalid_no_action_tag']
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.format_rule = imbalance_only
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.rates[experience_memory][content_tokens] = 25.8734 (step-weighted)  | recomputed 25.8734
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.rates[experience_memory][empty_retries] = 0.0 (step-weighted)  | recomputed 0.0000
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.rates[experience_memory][invalid_actions] = 0.3585 (step-weighted)  | recomputed 0.3585
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.rates[experience_memory][invalid_no_action_tag] = 0.166 (step-weighted)  | recomputed 0.1660
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.rates[experience_memory][matched_block_tokens] = 28.3991 (step-weighted)  | recomputed 28.3991
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.rates[experience_memory][min_tokens] = 0.2526 (step-weighted)  | recomputed 0.2526
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.rates[experience_memory][package_excluded_items] = 0.0 (step-weighted)  | recomputed 0.0000
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.rates[experience_memory][prompt_parity_mismatch_steps] = 0.0 (step-weighted)  | recomputed 0.0000
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.rates[experience_memory][prompt_parity_steps] = 1.0 (step-weighted)  | recomputed 1.0000
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.rates[experience_memory][sources_parity] = 0.0316 (step-weighted)  | recomputed 0.0316
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.rates[experience_memory][truncated] = 0.1156 (step-weighted)  | recomputed 0.1156
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.rates[experience_memory][untagged_not_truncated] = 0.0523 (step-weighted)  | recomputed 0.0523
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.rates[none][content_tokens] = 0.0 (step-weighted)  | recomputed 0.0000
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.rates[none][empty_retries] = 0.0 (step-weighted)  | recomputed 0.0000
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.rates[none][invalid_actions] = 0.236 (step-weighted)  | recomputed 0.2360
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.rates[none][invalid_no_action_tag] = 0.1 (step-weighted)  | recomputed 0.1000
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.rates[none][matched_block_tokens] = 0.0 (step-weighted)  | recomputed 0.0000
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.rates[none][min_tokens] = 0.2309 (step-weighted)  | recomputed 0.2309
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.rates[none][package_excluded_items] = 0.0 (step-weighted)  | recomputed 0.0000
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.rates[none][prompt_parity_mismatch_steps] = 0.0 (step-weighted)  | recomputed 0.0000
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.rates[none][prompt_parity_steps] = 1.0 (step-weighted)  | recomputed 1.0000
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.rates[none][sources_parity] = 0.0 (step-weighted)  | recomputed 0.0000
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.rates[none][truncated] = 0.0897 (step-weighted)  | recomputed 0.0897
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.rates[none][untagged_not_truncated] = 0.0112 (step-weighted)  | recomputed 0.0112
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.rates[placebo][content_tokens] = 0.0 (step-weighted)  | recomputed 0.0000
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.rates[placebo][empty_retries] = 0.0 (step-weighted)  | recomputed 0.0000
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.rates[placebo][invalid_actions] = 0.2778 (step-weighted)  | recomputed 0.2778
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.rates[placebo][invalid_no_action_tag] = 0.1532 (step-weighted)  | recomputed 0.1532
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.rates[placebo][matched_block_tokens] = 25.6512 (step-weighted)  | recomputed 25.6512
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.rates[placebo][min_tokens] = 0.2281 (step-weighted)  | recomputed 0.2281
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.rates[placebo][package_excluded_items] = 0.0 (step-weighted)  | recomputed 0.0000
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.rates[placebo][prompt_parity_mismatch_steps] = 0.0 (step-weighted)  | recomputed 0.0000
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.rates[placebo][prompt_parity_steps] = 1.0 (step-weighted)  | recomputed 1.0000
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.rates[placebo][sources_parity] = 0.0 (step-weighted)  | recomputed 0.0000
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.rates[placebo][truncated] = 0.099 (step-weighted)  | recomputed 0.0990
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.rates[placebo][untagged_not_truncated] = 0.0558 (step-weighted)  | recomputed 0.0558
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.rates lists the arms with steps  | declared ['experience_memory', 'none', 'placebo'], recomputed ['experience_memory', 'none', 'placebo']
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.not_computable = []  | criteria not computable from per_unit.csv: []
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.metrics_coverage = 1.0  | rows with steps / rows of the first seed: 1.0
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm lists ['experience_memory']  | declared ['experience_memory']
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][content_tokens].diff = 25.8734 (variant - placebo, step-weighted)  | recomputed 25.8734
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][content_tokens].ci = [24.1683, 27.838]  | recomputed [24.1683, 27.8380] (lab default bootstrap: seed 20261116, 2000 replicates, units resampled with replacement; the package does not state them)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][content_tokens].tolerance = 0.03  | recomputed 0.03 (the criterion's tolerance, else the lab default 0.03)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][content_tokens].preregistered = False  | recomputed False (the counter is a format criterion of the program)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][content_tokens].format_counter = False  | recomputed False (criterion, or a name with a format marker ('empty', 'no_action_tag', 'untagged', 'unparsed', 'parse') and not a behaviour counter)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][content_tokens].imbalanced = True  | recomputed True (|diff| > tolerance and the interval excludes 0)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][content_tokens].state = imbalanced  | recomputed imbalanced (balanced: interval within +-tolerance; imbalanced: as above; else unresolved)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][empty_retries].diff = 0.0 (variant - placebo, step-weighted)  | recomputed 0.0000
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][empty_retries].ci = [0.0, 0.0]  | recomputed [0.0000, 0.0000] (lab default bootstrap: seed 20261116, 2000 replicates, units resampled with replacement; the package does not state them)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][empty_retries].tolerance = 0.03  | recomputed 0.03 (the criterion's tolerance, else the lab default 0.03)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][empty_retries].preregistered = True  | recomputed True (the counter is a format criterion of the program)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][empty_retries].format_counter = True  | recomputed True (criterion, or a name with a format marker ('empty', 'no_action_tag', 'untagged', 'unparsed', 'parse') and not a behaviour counter)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][empty_retries].imbalanced = False  | recomputed False (|diff| > tolerance and the interval excludes 0)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][empty_retries].state = balanced  | recomputed balanced (balanced: interval within +-tolerance; imbalanced: as above; else unresolved)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][empty_retries].rule = imbalance_only  | recomputed imbalance_only
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][invalid_actions].diff = 0.0806 (variant - placebo, step-weighted)  | recomputed 0.0806
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][invalid_actions].ci = [0.051, 0.1112]  | recomputed [0.0510, 0.1112] (lab default bootstrap: seed 20261116, 2000 replicates, units resampled with replacement; the package does not state them)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][invalid_actions].tolerance = 0.03  | recomputed 0.03 (the criterion's tolerance, else the lab default 0.03)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][invalid_actions].preregistered = False  | recomputed False (the counter is a format criterion of the program)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][invalid_actions].format_counter = False  | recomputed False (criterion, or a name with a format marker ('empty', 'no_action_tag', 'untagged', 'unparsed', 'parse') and not a behaviour counter)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][invalid_actions].imbalanced = True  | recomputed True (|diff| > tolerance and the interval excludes 0)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][invalid_actions].state = imbalanced  | recomputed imbalanced (balanced: interval within +-tolerance; imbalanced: as above; else unresolved)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][invalid_no_action_tag].diff = 0.0127 (variant - placebo, step-weighted)  | recomputed 0.0127
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][invalid_no_action_tag].ci = [-0.007, 0.032]  | recomputed [-0.0070, 0.0320] (lab default bootstrap: seed 20261116, 2000 replicates, units resampled with replacement; the package does not state them)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][invalid_no_action_tag].tolerance = 0.03  | recomputed 0.03 (the criterion's tolerance, else the lab default 0.03)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][invalid_no_action_tag].preregistered = False  | recomputed False (the counter is a format criterion of the program)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][invalid_no_action_tag].format_counter = False  | recomputed False (criterion, or a name with a format marker ('empty', 'no_action_tag', 'untagged', 'unparsed', 'parse') and not a behaviour counter)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][invalid_no_action_tag].imbalanced = False  | recomputed False (|diff| > tolerance and the interval excludes 0)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][invalid_no_action_tag].state = unresolved  | recomputed unresolved (balanced: interval within +-tolerance; imbalanced: as above; else unresolved)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][matched_block_tokens].diff = 2.7479 (variant - placebo, step-weighted)  | recomputed 2.7479
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][matched_block_tokens].ci = [1.2662, 4.4506]  | recomputed [1.2662, 4.4506] (lab default bootstrap: seed 20261116, 2000 replicates, units resampled with replacement; the package does not state them)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][matched_block_tokens].tolerance = 0.03  | recomputed 0.03 (the criterion's tolerance, else the lab default 0.03)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][matched_block_tokens].preregistered = False  | recomputed False (the counter is a format criterion of the program)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][matched_block_tokens].format_counter = False  | recomputed False (criterion, or a name with a format marker ('empty', 'no_action_tag', 'untagged', 'unparsed', 'parse') and not a behaviour counter)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][matched_block_tokens].imbalanced = True  | recomputed True (|diff| > tolerance and the interval excludes 0)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][matched_block_tokens].state = imbalanced  | recomputed imbalanced (balanced: interval within +-tolerance; imbalanced: as above; else unresolved)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][min_tokens].diff = 0.0244 (variant - placebo, step-weighted)  | recomputed 0.0244
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][min_tokens].ci = [0.0112, 0.0397]  | recomputed [0.0112, 0.0397] (lab default bootstrap: seed 20261116, 2000 replicates, units resampled with replacement; the package does not state them)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][min_tokens].tolerance = 0.03  | recomputed 0.03 (the criterion's tolerance, else the lab default 0.03)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][min_tokens].preregistered = False  | recomputed False (the counter is a format criterion of the program)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][min_tokens].format_counter = False  | recomputed False (criterion, or a name with a format marker ('empty', 'no_action_tag', 'untagged', 'unparsed', 'parse') and not a behaviour counter)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][min_tokens].imbalanced = False  | recomputed False (|diff| > tolerance and the interval excludes 0)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][min_tokens].state = unresolved  | recomputed unresolved (balanced: interval within +-tolerance; imbalanced: as above; else unresolved)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][package_excluded_items].diff = None (not computable)  | the counter has no value in per_unit.csv
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][package_excluded_items].tolerance = 0.03  | recomputed 0.03 (the criterion's tolerance, else the lab default 0.03)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][package_excluded_items].preregistered = False  | recomputed False (the counter is a format criterion of the program)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][package_excluded_items].format_counter = False  | recomputed False (criterion, or a name with a format marker ('empty', 'no_action_tag', 'untagged', 'unparsed', 'parse') and not a behaviour counter)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][package_excluded_items].imbalanced = False  | recomputed False (|diff| > tolerance and the interval excludes 0)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][package_excluded_items].state = not_computable  | recomputed not_computable (balanced: interval within +-tolerance; imbalanced: as above; else unresolved)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][package_excluded_items].coverage = {'complete_pairs': 0, 'pairs': 206, 'placebo': 0, 'variant': 206}  | recomputed {'variant': 206, 'placebo': 0, 'complete_pairs': 0, 'pairs': 206}
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][package_excluded_items].one_sided = variant  | recomputed variant
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][prompt_parity_mismatch_steps].diff = 0.0 (variant - placebo, step-weighted)  | recomputed 0.0000
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][prompt_parity_mismatch_steps].ci = [0.0, 0.0]  | recomputed [0.0000, 0.0000] (lab default bootstrap: seed 20261116, 2000 replicates, units resampled with replacement; the package does not state them)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][prompt_parity_mismatch_steps].tolerance = 0.03  | recomputed 0.03 (the criterion's tolerance, else the lab default 0.03)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][prompt_parity_mismatch_steps].preregistered = False  | recomputed False (the counter is a format criterion of the program)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][prompt_parity_mismatch_steps].format_counter = False  | recomputed False (criterion, or a name with a format marker ('empty', 'no_action_tag', 'untagged', 'unparsed', 'parse') and not a behaviour counter)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][prompt_parity_mismatch_steps].imbalanced = False  | recomputed False (|diff| > tolerance and the interval excludes 0)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][prompt_parity_mismatch_steps].state = balanced  | recomputed balanced (balanced: interval within +-tolerance; imbalanced: as above; else unresolved)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][prompt_parity_steps].diff = 0.0 (variant - placebo, step-weighted)  | recomputed 0.0000
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][prompt_parity_steps].ci = [0.0, 0.0]  | recomputed [0.0000, 0.0000] (lab default bootstrap: seed 20261116, 2000 replicates, units resampled with replacement; the package does not state them)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][prompt_parity_steps].tolerance = 0.03  | recomputed 0.03 (the criterion's tolerance, else the lab default 0.03)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][prompt_parity_steps].preregistered = False  | recomputed False (the counter is a format criterion of the program)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][prompt_parity_steps].format_counter = False  | recomputed False (criterion, or a name with a format marker ('empty', 'no_action_tag', 'untagged', 'unparsed', 'parse') and not a behaviour counter)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][prompt_parity_steps].imbalanced = False  | recomputed False (|diff| > tolerance and the interval excludes 0)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][prompt_parity_steps].state = balanced  | recomputed balanced (balanced: interval within +-tolerance; imbalanced: as above; else unresolved)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][sources_parity].diff = None (not computable)  | the counter has no value in per_unit.csv
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][sources_parity].tolerance = 0.03  | recomputed 0.03 (the criterion's tolerance, else the lab default 0.03)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][sources_parity].preregistered = False  | recomputed False (the counter is a format criterion of the program)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][sources_parity].format_counter = False  | recomputed False (criterion, or a name with a format marker ('empty', 'no_action_tag', 'untagged', 'unparsed', 'parse') and not a behaviour counter)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][sources_parity].imbalanced = False  | recomputed False (|diff| > tolerance and the interval excludes 0)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][sources_parity].state = not_computable  | recomputed not_computable (balanced: interval within +-tolerance; imbalanced: as above; else unresolved)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][sources_parity].coverage = {'complete_pairs': 0, 'pairs': 206, 'placebo': 0, 'variant': 206}  | recomputed {'variant': 206, 'placebo': 0, 'complete_pairs': 0, 'pairs': 206}
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][sources_parity].one_sided = variant  | recomputed variant
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][truncated].diff = 0.0166 (variant - placebo, step-weighted)  | recomputed 0.0166
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][truncated].ci = [-0.0041, 0.0375]  | recomputed [-0.0041, 0.0375] (lab default bootstrap: seed 20261116, 2000 replicates, units resampled with replacement; the package does not state them)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][truncated].tolerance = 0.03  | recomputed 0.03 (the criterion's tolerance, else the lab default 0.03)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][truncated].preregistered = False  | recomputed False (the counter is a format criterion of the program)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][truncated].format_counter = False  | recomputed False (criterion, or a name with a format marker ('empty', 'no_action_tag', 'untagged', 'unparsed', 'parse') and not a behaviour counter)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][truncated].imbalanced = False  | recomputed False (|diff| > tolerance and the interval excludes 0)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][truncated].state = unresolved  | recomputed unresolved (balanced: interval within +-tolerance; imbalanced: as above; else unresolved)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][untagged_not_truncated].diff = -0.0035 (variant - placebo, step-weighted)  | recomputed -0.0035
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][untagged_not_truncated].ci = [-0.0153, 0.0083]  | recomputed [-0.0153, 0.0083] (lab default bootstrap: seed 20261116, 2000 replicates, units resampled with replacement; the package does not state them)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][untagged_not_truncated].tolerance = 0.03  | recomputed 0.03 (the criterion's tolerance, else the lab default 0.03)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][untagged_not_truncated].preregistered = True  | recomputed True (the counter is a format criterion of the program)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][untagged_not_truncated].format_counter = True  | recomputed True (criterion, or a name with a format marker ('empty', 'no_action_tag', 'untagged', 'unparsed', 'parse') and not a behaviour counter)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][untagged_not_truncated].imbalanced = False  | recomputed False (|diff| > tolerance and the interval excludes 0)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][untagged_not_truncated].state = balanced  | recomputed balanced (balanced: interval within +-tolerance; imbalanced: as above; else unresolved)
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): process_balance.per_arm[experience_memory][untagged_not_truncated].rule = imbalance_only  | recomputed imbalance_only
+PASS  cycle 1 audit:f6da43feb3ce7e99 (code): per_arm[experience_memory].problems: recomputable problems none  | declared none
+-- findings
+PASS  cycle 1 finding:aa65f6eb338f2b78 (H1): n = 206  | recomputed 206
+PASS  cycle 1 finding:aa65f6eb338f2b78 (H1): diff = 0.043689  | recomputed 0.043689
+PASS  cycle 1 finding:aa65f6eb338f2b78 (H1): discordance = 0.257282  | recomputed 0.257282
+PASS  cycle 1 finding:aa65f6eb338f2b78 (H1): ci = [-0.025319, 0.112698]  | recomputed [-0.025319, 0.112698]
+PASS  cycle 1 finding:aa65f6eb338f2b78 (H1): k = 1  | family 1
+PASS  cycle 1 finding:aa65f6eb338f2b78 (H1): state = equivalent  | lab rule (practical, positive, negative, equivalent, else inconclusive) gives equivalent at SESOI 0.12 for [-0.025319, 0.112698]
+PASS  cycle 1 finding:aa65f6eb338f2b78 (H1): predicted = hypothesis.predicted positive
+PASS  cycle 1 finding:aa65f6eb338f2b78 (H1): hypothesis = hypothesis.statement
+PASS  cycle 1 finding:aa65f6eb338f2b78 (H1): verdict = refuted  | lab rule (program.hypothesis_verdict: code audit valid, role audit confirm, predicted positive, expected_state positive, state equivalent) -> refuted
+PASS  cycle 1 finding:aa65f6eb338f2b78 (H1): verdict_rule = expected_state=positive  | recomputed 'expected_state=positive'
+PASS  cycle 1 finding:aa65f6eb338f2b78 (H1): negative_result = True  | refuted or a closing state: True
+PASS  cycle 1 finding:aa65f6eb338f2b78 (H1): brier, brier_basis and a numeric hypothesis p_positive present
+PASS  cycle 1 finding:aa65f6eb338f2b78 (H1): brier_basis = result and arm  | recomputed result:85325e2e0a288d8f:experience_memory
+PASS  cycle 1 finding:aa65f6eb338f2b78 (H1): brier = 0.0625 ((p_positive 0.25 - [state in practical/positive])^2)  | recomputed 0.062500
+N/V   cycle 1 finding:aa65f6eb338f2b78 (H1): level rozwojowy  | not verifiable from the package: developmental / replicated depends on earlier findings of the program and sealed confirmations, a rule over the program history
+PASS  cycle 1 finding:aa65f6eb338f2b78 (H1): measurement_problem = the code audit's problems  | audit 0, finding 0
+PASS  cycle 1 finding:60740b2058b34ac3 (H2): n = 206  | recomputed 206
+PASS  cycle 1 finding:60740b2058b34ac3 (H2): diff = 0.043689  | recomputed 0.043689
+PASS  cycle 1 finding:60740b2058b34ac3 (H2): discordance = 0.257282  | recomputed 0.257282
+PASS  cycle 1 finding:60740b2058b34ac3 (H2): ci = [-0.025319, 0.112698]  | recomputed [-0.025319, 0.112698]
+PASS  cycle 1 finding:60740b2058b34ac3 (H2): k = 1  | family 1
+PASS  cycle 1 finding:60740b2058b34ac3 (H2): state = equivalent  | lab rule (practical, positive, negative, equivalent, else inconclusive) gives equivalent at SESOI 0.12 for [-0.025319, 0.112698]
+PASS  cycle 1 finding:60740b2058b34ac3 (H2): predicted = hypothesis.predicted null
+PASS  cycle 1 finding:60740b2058b34ac3 (H2): hypothesis = hypothesis.statement
+PASS  cycle 1 finding:60740b2058b34ac3 (H2): verdict = supported  | lab rule (program.hypothesis_verdict: code audit valid, role audit confirm, predicted null, expected_state equivalent, state equivalent) -> supported
+PASS  cycle 1 finding:60740b2058b34ac3 (H2): verdict_rule = expected_state=equivalent  | recomputed 'expected_state=equivalent'
+PASS  cycle 1 finding:60740b2058b34ac3 (H2): negative_result = True  | refuted or a closing state: True
+PASS  cycle 1 finding:60740b2058b34ac3 (H2): brier, brier_basis and a numeric hypothesis p_positive present
+PASS  cycle 1 finding:60740b2058b34ac3 (H2): brier_basis = result and arm  | recomputed result:85325e2e0a288d8f:experience_memory
+PASS  cycle 1 finding:60740b2058b34ac3 (H2): brier = 0.0625 ((p_positive 0.25 - [state in practical/positive])^2)  | recomputed 0.062500
+N/V   cycle 1 finding:60740b2058b34ac3 (H2): level rozwojowy  | not verifiable from the package: developmental / replicated depends on earlier findings of the program and sealed confirmations, a rule over the program history
+PASS  cycle 1 finding:60740b2058b34ac3 (H2): measurement_problem = the code audit's problems  | audit 0, finding 0
+PASS  cycle 1 finding:27fd29c163bc044a (H3): n = 206  | recomputed 206
+PASS  cycle 1 finding:27fd29c163bc044a (H3): diff = 0.043689  | recomputed 0.043689
+PASS  cycle 1 finding:27fd29c163bc044a (H3): discordance = 0.257282  | recomputed 0.257282
+PASS  cycle 1 finding:27fd29c163bc044a (H3): ci = [-0.025319, 0.112698]  | recomputed [-0.025319, 0.112698]
+PASS  cycle 1 finding:27fd29c163bc044a (H3): k = 1  | family 1
+PASS  cycle 1 finding:27fd29c163bc044a (H3): state = equivalent  | lab rule (practical, positive, negative, equivalent, else inconclusive) gives equivalent at SESOI 0.12 for [-0.025319, 0.112698]
+PASS  cycle 1 finding:27fd29c163bc044a (H3): predicted = hypothesis.predicted null
+PASS  cycle 1 finding:27fd29c163bc044a (H3): hypothesis = hypothesis.statement
+PASS  cycle 1 finding:27fd29c163bc044a (H3): verdict = supported  | lab rule (program.hypothesis_verdict: code audit valid, role audit confirm, predicted null, expected_state None, state equivalent) -> supported
+PASS  cycle 1 finding:27fd29c163bc044a (H3): verdict_rule = kierunek predicted  | recomputed 'kierunek predicted'
+PASS  cycle 1 finding:27fd29c163bc044a (H3): negative_result = True  | refuted or a closing state: True
+PASS  cycle 1 finding:27fd29c163bc044a (H3): brier, brier_basis and a numeric hypothesis p_positive present
+PASS  cycle 1 finding:27fd29c163bc044a (H3): brier_basis = result and arm  | recomputed result:85325e2e0a288d8f:experience_memory
+PASS  cycle 1 finding:27fd29c163bc044a (H3): brier = 0.0625 ((p_positive 0.25 - [state in practical/positive])^2)  | recomputed 0.062500
+N/V   cycle 1 finding:27fd29c163bc044a (H3): level rozwojowy  | not verifiable from the package: developmental / replicated depends on earlier findings of the program and sealed confirmations, a rule over the program history
+PASS  cycle 1 finding:27fd29c163bc044a (H3): measurement_problem = the code audit's problems  | audit 0, finding 0
+-- audits: noise, completeness
+PASS  cycle 1 audit:f6da43feb3ce7e99: noise_vs_calibration.observed_max = 0.257282  | largest primary discordance 0.257282
+PASS  cycle 1 audit:f6da43feb3ce7e99: noise_vs_calibration.observed_lower_bound = 0.197588  | largest Wald lower bound of the stored discordances at z 1.9600 (k = 1), n 206: 0.1975879
+PASS  cycle 1 audit:f6da43feb3ce7e99: noise_vs_calibration.assumed = 0.378109 (protocol discordance_assumed)
+PASS  cycle 1 audit:f6da43feb3ce7e99: noise_vs_calibration.significant_arms = []  | arms whose lower bound exceeds the assumed noise: []
+PASS  cycle 1 audit:f6da43feb3ce7e99: noise_vs_calibration.ok = True  | no lower bound above the assumed noise, so the rule cannot fire
+PASS  cycle 1 audit:f6da43feb3ce7e99: completeness records 618 of expected 618  | per_unit.csv: 618 rows, grid 618
+N/V   cycle 1 audit:f6da43feb3ce7e99: checks.fresh_units (ok = True)  | not verifiable from the package: needs the laboratory's ledger of used units
+N/V   cycle 1 audit:f6da43feb3ce7e99: checks.leakage (ok = True)  | not verifiable from the package: needs the private family file and the memory sources of each episode
+N/V   cycle 1 audit:f6da43feb3ce7e99: checks.raw_integrity (ok = True)  | not verifiable from the package: hashes the private raw log
+N/V   cycle 1 audit:f6da43feb3ce7e99: checks.recompute (ok = True)  | not verifiable from the package: the lab's own recomputation from the raw log; this script's recomputation from per_unit.csv is the public counterpart
+N/V   cycle 1 audit:f6da43feb3ce7e99: checks.rule_null_calibration (ok = True, severity info)  | not verifiable from the package: a simulation whose specification is not in the package
+PASS  cycle 1 audit:f6da43feb3ce7e99: verdict valid, blocking [], warnings [] follow the checks' ok and severity  | recomputed blocking [], warnings []
+N/V   calibration:24645f171a8db5bc (ok True, power_at_sesoi 0.8225, alpha_at_null 0.0255, false_close_at_sesoi 0.023, close_power_at_zero 0.625)  | not verifiable from the package: Monte Carlo calibration of the design before the run; its simulation specification is private
+-- report
+PASS  report: units_used = 206  | units the runs consumed (planned units of an early-stopped run): 206
+PASS  report: cycles = 1  | result cycles [1]
+PASS  report: program and goal
+PASS  report: brier_mean = 0.0625  | mean of 3 finding Brier scores 0.0625
+PASS  report.findings finding:aa65f6eb338f2b78 = the finding object
+PASS  report.findings finding:60740b2058b34ac3 = the finding object
+PASS  report.findings finding:27fd29c163bc044a = the finding object
+PASS  report.findings lists every finding
+PASS  report.decisions = every decision made before the report  | decisions after the report: []
+PASS  report.arms[experience_memory].findings are findings of the arm
+N/V   report.arms[experience_memory].status = closed  | not verifiable from the package: without a measurement problem the status follows decision rules over the program history (replication, retries, disputes, vetoes)
+PASS  report.measurement_problems = the problems of the arms with that status  | declared 0 arm(s), expected 0
+N/V   report: role_calls = 9  | not verifiable from the package: model-role activity and lab code provenance are not part of the published tables
+N/V   report: model_calls = 9  | not verifiable from the package: model-role activity and lab code provenance are not part of the published tables
+N/V   report: provenance = 2 item(s), sha256 be4eb0c37c79  | not verifiable from the package: model-role activity and lab code provenance are not part of the published tables
+N/V   report: role_notes = 16 item(s), sha256 caeeb6cc160f  | not verifiable from the package: model-role activity and lab code provenance are not part of the published tables
+N/V   report: role_blocks = 5 item(s), sha256 646b5d699271  | not verifiable from the package: model-role activity and lab code provenance are not part of the published tables
+N/V   report: ideation = 0 item(s), sha256 4f53cda18c2b  | not verifiable from the package: model-role activity and lab code provenance are not part of the published tables
+N/V   report: new_variants = 0 item(s), sha256 4f53cda18c2b  | not verifiable from the package: model-role activity and lab code provenance are not part of the published tables
+-- README, line by line
+PASS  README: status completed (the program has a stop_program decision)
+N/V   README: status note '— Started automatically from accepted lab work order WO-1bdd...'  | not verifiable from the package: free text of the envelope
+PASS  README: title '# Lab program ALFWORLD-LADDER-R4-V6-W2'
+N/V   README: note 'Envelope built by code and checked by autostart.check_change...'  | not verifiable from the package: a note of the envelope, free text
+N/V   README: note '2026-11-29 (koordynator): W2 = ponowny start W1 (W1 zakończo...'  | not verifiable from the package: a note of the envelope, free text
+PASS  README: question = program goal
+PASS  README: domain line
+PASS  README: cycles, role calls, units = report 1 / 9 / 206
+PASS  README: section 'Results (cycle 1, ...)' present
+PASS  README Results cycle 1: heading n = 206 units, 3 arms  | recomputed 206 units, 3 arms
+PASS  README Results cycle 1: solved table present
+PASS  README Results cycle 1: solved[experience_memory] = 0.56  | recomputed 0.5583
+PASS  README Results cycle 1: solved[none] = 0.58  | recomputed 0.5777
+PASS  README Results cycle 1: solved[placebo] = 0.51  | recomputed 0.5146
+PASS  README Results cycle 1: solved table lists the arms of the result in order  | README ['experience_memory', 'none', 'placebo']
+PASS  README Results cycle 1: comparison table present
+PASS  README Results cycle 1: experience_memory − placebo (primary) is a contrast of the result
+PASS  README Results cycle 1: experience_memory − placebo (primary) difference +0.044  | recomputed 0.0437
+PASS  README Results cycle 1: experience_memory − placebo (primary) interval [-0.025, +0.113]  | recomputed [-0.0253, 0.1127]
+PASS  README Results cycle 1: experience_memory − placebo (primary) gains / losses 31 / 22  | recomputed 31 / 22
+PASS  README Results cycle 1: experience_memory − placebo (primary) state = equivalent  | lab rule (practical, positive, negative, equivalent, else inconclusive) gives equivalent at SESOI 0.12 for [-0.025319, 0.112698]
+PASS  README Results cycle 1: experience_memory-none is a contrast of the result
+PASS  README Results cycle 1: experience_memory-none difference -0.019  | recomputed -0.0194
+PASS  README Results cycle 1: experience_memory-none interval [-0.093, +0.054]  | recomputed [-0.0931, 0.0542]
+PASS  README Results cycle 1: experience_memory-none gains / losses 28 / 32  | recomputed 28 / 32
+PASS  README Results cycle 1: experience_memory-none state = equivalent  | lab rule (practical, positive, negative, equivalent, else inconclusive) gives equivalent at SESOI 0.12 for [-0.093068, 0.054233]
+PASS  README Results cycle 1: placebo-none is a contrast of the result
+PASS  README Results cycle 1: placebo-none difference -0.063  | recomputed -0.0631
+PASS  README Results cycle 1: placebo-none interval [-0.131, +0.004]  | recomputed [-0.1305, 0.0043]
+PASS  README Results cycle 1: placebo-none gains / losses 19 / 32  | recomputed 19 / 32
+PASS  README Results cycle 1: placebo-none state = inconclusive  | lab rule (practical, positive, negative, equivalent, else inconclusive) gives inconclusive at SESOI 0.12 for [-0.130504, 0.004291]
+PASS  README Results cycle 1: comparison table lists every contrast of the result in order  | README ['experience_memory', 'experience_memory-none', 'placebo-none']
+PASS  README: section 'Findings (negative ones included)' present
+PASS  README Findings: table present
+PASS  README Findings: one row per finding object, in order  | README 3 rows, knowledge.jsonl 3 findings
+PASS  README Findings finding:aa65f6eb338f2b78: hypothesis H1 (predicted positive)  | exporter label: H1 (predicted positive)
+PASS  README Findings finding:aa65f6eb338f2b78: arm experience_memory, cycle 1
+PASS  README Findings finding:aa65f6eb338f2b78: state equivalent, verdict refuted  | finding: equivalent, refuted
+PASS  README Findings finding:aa65f6eb338f2b78: level developmental  | knowledge.jsonl rozwojowy
+PASS  README Findings finding:aa65f6eb338f2b78: difference +0.044  | recomputed 0.0437
+PASS  README Findings finding:aa65f6eb338f2b78: interval [-0.025, +0.113]  | recomputed [-0.0253, 0.1127]
+PASS  README Findings finding:60740b2058b34ac3: hypothesis H2 (predicted null)  | exporter label: H2 (predicted null)
+PASS  README Findings finding:60740b2058b34ac3: arm experience_memory, cycle 1
+PASS  README Findings finding:60740b2058b34ac3: state equivalent, verdict supported  | finding: equivalent, supported
+PASS  README Findings finding:60740b2058b34ac3: level developmental  | knowledge.jsonl rozwojowy
+PASS  README Findings finding:60740b2058b34ac3: difference +0.044  | recomputed 0.0437
+PASS  README Findings finding:60740b2058b34ac3: interval [-0.025, +0.113]  | recomputed [-0.0253, 0.1127]
+PASS  README Findings finding:27fd29c163bc044a: hypothesis H3 (predicted null)  | exporter label: H3 (predicted null)
+PASS  README Findings finding:27fd29c163bc044a: arm experience_memory, cycle 1
+PASS  README Findings finding:27fd29c163bc044a: state equivalent, verdict supported  | finding: equivalent, supported
+PASS  README Findings finding:27fd29c163bc044a: level developmental  | knowledge.jsonl rozwojowy
+PASS  README Findings finding:27fd29c163bc044a: difference +0.044  | recomputed 0.0437
+PASS  README Findings finding:27fd29c163bc044a: interval [-0.025, +0.113]  | recomputed [-0.0253, 0.1127]
+PASS  README Caveats: rule note 'Format criteria used the pre-registered rule `imba...'
+PASS  README Caveats: rule note 'Counters pre-registered as behaviour, not as forma...'
+PASS  README: section 'Measurement checks (per step, by arm)' present
+PASS  README Measurement checks: rates table present
+PASS  README Measurement checks: columns = the audit's counters ['empty_retries', 'invalid_actions', 'invalid_no_action_tag', 'truncated', 'untagged_not_truncated']  | README ['empty_retries', 'invalid_actions', 'invalid_no_action_tag', 'truncated', 'untagged_not_truncated']
+PASS  README Measurement checks: empty_retries per step [experience_memory] = 0.000 (step-weighted)  | recomputed 0.0000
+PASS  README Measurement checks: invalid_actions per step [experience_memory] = 0.358 (step-weighted)  | recomputed 0.3585
+PASS  README Measurement checks: invalid_no_action_tag per step [experience_memory] = 0.166 (step-weighted)  | recomputed 0.1660
+PASS  README Measurement checks: truncated per step [experience_memory] = 0.116 (step-weighted)  | recomputed 0.1156
+PASS  README Measurement checks: untagged_not_truncated per step [experience_memory] = 0.052 (step-weighted)  | recomputed 0.0523
+PASS  README Measurement checks: empty_retries per step [none] = 0.000 (step-weighted)  | recomputed 0.0000
+PASS  README Measurement checks: invalid_actions per step [none] = 0.236 (step-weighted)  | recomputed 0.2360
+PASS  README Measurement checks: invalid_no_action_tag per step [none] = 0.100 (step-weighted)  | recomputed 0.1000
+PASS  README Measurement checks: truncated per step [none] = 0.090 (step-weighted)  | recomputed 0.0897
+PASS  README Measurement checks: untagged_not_truncated per step [none] = 0.011 (step-weighted)  | recomputed 0.0112
+PASS  README Measurement checks: empty_retries per step [placebo] = 0.000 (step-weighted)  | recomputed 0.0000
+PASS  README Measurement checks: invalid_actions per step [placebo] = 0.278 (step-weighted)  | recomputed 0.2778
+PASS  README Measurement checks: invalid_no_action_tag per step [placebo] = 0.153 (step-weighted)  | recomputed 0.1532
+PASS  README Measurement checks: truncated per step [placebo] = 0.099 (step-weighted)  | recomputed 0.0990
+PASS  README Measurement checks: untagged_not_truncated per step [placebo] = 0.056 (step-weighted)  | recomputed 0.0558
+PASS  README Measurement checks: one row per arm of the audit, in order  | README ['experience_memory', 'none', 'placebo']
+PASS  README Process criteria experience_memory / empty_retries: kind criterion (imbalance_only), tolerance 0.03, state balanced  | audit: criterion (imbalance_only), 0.03, balanced
+PASS  README Process criteria experience_memory / empty_retries: difference +0.000, interval [+0.000, +0.000]  | recomputed 0.0000 [0.0000, 0.0000] (lab default bootstrap)
+PASS  README Process criteria experience_memory / empty_retries: state balanced = recomputed  | recomputed balanced
+PASS  README Process criteria experience_memory / invalid_no_action_tag: kind behaviour, tolerance 0.03, state unresolved  | audit: behaviour, 0.03, unresolved
+PASS  README Process criteria experience_memory / invalid_no_action_tag: difference +0.013, interval [-0.007, +0.032]  | recomputed 0.0127 [-0.0070, 0.0320] (lab default bootstrap)
+PASS  README Process criteria experience_memory / invalid_no_action_tag: state unresolved = recomputed  | recomputed unresolved
+PASS  README Process criteria experience_memory / untagged_not_truncated: kind criterion (imbalance_only), tolerance 0.03, state balanced  | audit: criterion (imbalance_only), 0.03, balanced
+PASS  README Process criteria experience_memory / untagged_not_truncated: difference -0.004, interval [-0.015, +0.008]  | recomputed -0.0035 [-0.0153, 0.0083] (lab default bootstrap)
+PASS  README Process criteria experience_memory / untagged_not_truncated: state balanced = recomputed  | recomputed balanced
+PASS  README Process criteria: one row per criterion and behaviour counter  | README 3 rows, expected 3
+PASS  README: code audit verdict = valid
+PASS  README Per-episode metrics: table present
+PASS  README Per-episode metrics: header starts with 'arm' and lists metrics  | header ['arm', 'block_length_diff', 'content_tokens', 'matched_block_tokens', 'memory_similarity', 'memory_tokens', 'package_excluded_items', 'prompt_parity_mismatch_steps', 'prompt_parity_steps', 'sources_parity', 'steps', 'tokens', 'top1_similarity']
+PASS  README Per-episode metrics: columns are unique and sorted  | README ['block_length_diff', 'content_tokens', 'matched_block_tokens', 'memory_similarity', 'memory_tokens', 'package_excluded_items', 'prompt_parity_mismatch_steps', 'prompt_parity_steps', 'sources_parity', 'steps', 'tokens', 'top1_similarity']
+PASS  README Per-episode metrics: contains no per-step event counters  | per-step counters []
+PASS  README Per-episode metrics: every column is in per_unit.csv  | missing from per_unit.csv: []
+PASS  README Per-episode metrics: covers non-per-step audit metric content_tokens  | present in audit.process_balance.rates but omitted from Per-episode metrics table
+PASS  README Per-episode metrics: covers non-per-step audit metric matched_block_tokens  | present in audit.process_balance.rates but omitted from Per-episode metrics table
+PASS  README Per-episode metrics: covers non-per-step audit metric package_excluded_items  | present in audit.process_balance.rates but omitted from Per-episode metrics table
+PASS  README Per-episode metrics: covers non-per-step audit metric prompt_parity_mismatch_steps  | present in audit.process_balance.rates but omitted from Per-episode metrics table
+PASS  README Per-episode metrics: covers non-per-step audit metric prompt_parity_steps  | present in audit.process_balance.rates but omitted from Per-episode metrics table
+PASS  README Per-episode metrics: covers non-per-step audit metric sources_parity  | present in audit.process_balance.rates but omitted from Per-episode metrics table
+PASS  README Per-episode metrics: covers per_unit.csv metric block_length_diff  | per_unit.csv has readings in block_length_diff but the Per-episode metrics table omits it
+PASS  README Per-episode metrics: covers per_unit.csv metric content_tokens  | per_unit.csv has readings in content_tokens but the Per-episode metrics table omits it
+PASS  README Per-episode metrics: covers per_unit.csv metric matched_block_tokens  | per_unit.csv has readings in matched_block_tokens but the Per-episode metrics table omits it
+PASS  README Per-episode metrics: covers per_unit.csv metric memory_similarity  | per_unit.csv has readings in memory_similarity but the Per-episode metrics table omits it
+PASS  README Per-episode metrics: covers per_unit.csv metric memory_tokens  | per_unit.csv has readings in memory_tokens but the Per-episode metrics table omits it
+PASS  README Per-episode metrics: covers per_unit.csv metric package_excluded_items  | per_unit.csv has readings in package_excluded_items but the Per-episode metrics table omits it
+PASS  README Per-episode metrics: covers per_unit.csv metric prompt_parity_mismatch_steps  | per_unit.csv has readings in prompt_parity_mismatch_steps but the Per-episode metrics table omits it
+PASS  README Per-episode metrics: covers per_unit.csv metric prompt_parity_steps  | per_unit.csv has readings in prompt_parity_steps but the Per-episode metrics table omits it
+PASS  README Per-episode metrics: covers per_unit.csv metric sources_parity  | per_unit.csv has readings in sources_parity but the Per-episode metrics table omits it
+PASS  README Per-episode metrics: covers per_unit.csv metric steps  | per_unit.csv has readings in steps but the Per-episode metrics table omits it
+PASS  README Per-episode metrics: covers per_unit.csv metric tokens  | per_unit.csv has readings in tokens but the Per-episode metrics table omits it
+PASS  README Per-episode metrics: covers per_unit.csv metric top1_similarity  | per_unit.csv has readings in top1_similarity but the Per-episode metrics table omits it
+PASS  README Per-episode metrics: block_length_diff [experience_memory] = 0.000 (mean of 206)  | recomputed 0.0000
+PASS  README Per-episode metrics: content_tokens [experience_memory] = 819.534 (mean of 206)  | recomputed 819.5340
+PASS  README Per-episode metrics: matched_block_tokens [experience_memory] = 899.534 (mean of 206)  | recomputed 899.5340
+PASS  README Per-episode metrics: memory_similarity [experience_memory] = 0.618 (mean of 206)  | recomputed 0.6185
+PASS  README Per-episode metrics: memory_tokens [experience_memory] = 899.534 (mean of 206)  | recomputed 899.5340
+PASS  README Per-episode metrics: package_excluded_items [experience_memory] = 0.000 (mean of 206)  | recomputed 0.0000
+PASS  README Per-episode metrics: prompt_parity_mismatch_steps [experience_memory] = 0.000 (mean of 206)  | recomputed 0.0000
+PASS  README Per-episode metrics: prompt_parity_steps [experience_memory] = 31.675 (mean of 206)  | recomputed 31.6748
+PASS  README Per-episode metrics: sources_parity [experience_memory] = 1.000 (mean of 206)  | recomputed 1.0000
+PASS  README Per-episode metrics: steps [experience_memory] = 31.675 (mean of 206)  | recomputed 31.6748
+PASS  README Per-episode metrics: tokens [experience_memory] = 90637.699 (mean of 206)  | recomputed 90637.6990
+PASS  README Per-episode metrics: top1_similarity [experience_memory] = 0.698 (mean of 206)  | recomputed 0.6977
+PASS  README Per-episode metrics: block_length_diff [none] = — (no readings)  | no numeric values in per_unit.csv for arm none; expected '—'
+PASS  README Per-episode metrics: content_tokens [none] = — (no readings)  | no numeric values in per_unit.csv for arm none; expected '—'
+PASS  README Per-episode metrics: matched_block_tokens [none] = — (no readings)  | no numeric values in per_unit.csv for arm none; expected '—'
+PASS  README Per-episode metrics: memory_similarity [none] = — (no readings)  | no numeric values in per_unit.csv for arm none; expected '—'
+PASS  README Per-episode metrics: memory_tokens [none] = 0.000 (mean of 206)  | recomputed 0.0000
+PASS  README Per-episode metrics: package_excluded_items [none] = — (no readings)  | no numeric values in per_unit.csv for arm none; expected '—'
+PASS  README Per-episode metrics: prompt_parity_mismatch_steps [none] = 0.000 (mean of 206)  | recomputed 0.0000
+PASS  README Per-episode metrics: prompt_parity_steps [none] = 34.646 (mean of 206)  | recomputed 34.6456
+PASS  README Per-episode metrics: sources_parity [none] = — (no readings)  | no numeric values in per_unit.csv for arm none; expected '—'
+PASS  README Per-episode metrics: steps [none] = 34.646 (mean of 206)  | recomputed 34.6456
+PASS  README Per-episode metrics: tokens [none] = 68639.490 (mean of 206)  | recomputed 68639.4903
+PASS  README Per-episode metrics: top1_similarity [none] = 0.698 (mean of 206)  | recomputed 0.6977
+PASS  README Per-episode metrics: block_length_diff [placebo] = 0.000 (mean of 206)  | recomputed 0.0004
+PASS  README Per-episode metrics: content_tokens [placebo] = 0.000 (mean of 206)  | recomputed 0.0000
+PASS  README Per-episode metrics: matched_block_tokens [placebo] = 899.534 (mean of 206)  | recomputed 899.5340
+PASS  README Per-episode metrics: memory_similarity [placebo] = — (no readings)  | no numeric values in per_unit.csv for arm placebo; expected '—'
+PASS  README Per-episode metrics: memory_tokens [placebo] = 899.869 (mean of 206)  | recomputed 899.8689
+PASS  README Per-episode metrics: package_excluded_items [placebo] = — (no readings)  | no numeric values in per_unit.csv for arm placebo; expected '—'
+PASS  README Per-episode metrics: prompt_parity_mismatch_steps [placebo] = 0.000 (mean of 206)  | recomputed 0.0000
+PASS  README Per-episode metrics: prompt_parity_steps [placebo] = 35.068 (mean of 206)  | recomputed 35.0680
+PASS  README Per-episode metrics: sources_parity [placebo] = — (no readings)  | no numeric values in per_unit.csv for arm placebo; expected '—'
+PASS  README Per-episode metrics: steps [placebo] = 35.068 (mean of 206)  | recomputed 35.0680
+PASS  README Per-episode metrics: tokens [placebo] = 100131.432 (mean of 206)  | recomputed 100131.4320
+PASS  README Per-episode metrics: top1_similarity [placebo] = 0.698 (mean of 206)  | recomputed 0.6977
+PASS  README Per-episode metrics: one row per arm, in order  | README ['experience_memory', 'none', 'placebo'], expected ['experience_memory', 'none', 'placebo']
+PASS  README: section 'Decisions' present
+PASS  README Decisions: decision:72a046a55a2a80c1 (sensitivity_fail)
+PASS  README Decisions: decision:9138dada1850812c (halt)
+PASS  README Decisions: decision:2e8b949624e3c55c (resume_after_transient_halt)
+PASS  README Decisions: decision:62fca4ffb46a5c91 (rules)
+PASS  README Decisions: decision:4830429d144ffedb (stop_program)
+PASS  README Decisions: one line per decision object  | README 5, knowledge.jsonl 5
+PASS  README: section 'Status of each direction' present
+PASS  README Status: experience_memory = closed
+PASS  README Status: one line per arm of the report  | README 1
+PASS  README: section 'Scope of the conclusions' present
+PASS  report.scope: data = run domain = program domain:experiment, units_tested = analysed units, runs = run objects, placebo, sesoi  | scope command-run:alfworld-ladder-r4-v6 / 206 / 1
+PASS  README Scope: the scope sentence = report.scope
+PASS  README: 16 reviewer and auditor notes = report.role_notes
+PASS  README: the per_unit.csv sentence
+PASS  README: closing line on who computed the numbers
+PASS  README: provenance line
+N/V   README text 'Instrument sensitivity: oracle − placebo = +0.367, n = 30 (passed) — a...'  | not verifiable from the package: free text no rule here checks
+-- N/V baseline
+(entry from the package's own NV_BASELINE.json)
+PASS  N/V baseline: the N/V fields equal the baseline entry (29)
+autolab-alfworld-ladder-r4-v6-w2: 422 passed, 0 FAILED, 29 not verifiable from the package, 0 warning(s)
+
+all 1 package(s) verified: every number recomputable from the package matches, and the 29 field(s) not verifiable from the package (listed as N/V) equal the baseline.
+EXIT=0
