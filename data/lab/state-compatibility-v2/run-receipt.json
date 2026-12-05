@@ -1,0 +1,69 @@
+{
+  "freeze": {
+    "design": {
+      "route_counts": [
+        3,
+        5,
+        7
+      ],
+      "verified_worlds": 84
+    },
+    "frozen_commit": "50d9e08ae380ce2fd3d54325199caa40ab227469",
+    "frozen_utc": "2026-12-04T16:12:56.221420+00:00",
+    "sha256": {
+      "data/lab/state-compatibility-v1/protocol.md": "15baf5642f9bcae1bdcc1a05b3095e4c877ced01f676d127e201859314e4d45c",
+      "data/lab/state-compatibility-v2/protocol.md": "58236bfd07afd82e18a59d40a65afe9c4ed4d761294f17cbe5e016a07ae6498f",
+      "scripts/state_compatibility/route_choice.py": "1cab4185d616136146ca578271d9bb9015e758aa0681df634bab57185fc9341e",
+      "scripts/state_compatibility/run.py": "569ce8d37086bab35798f2331c60defa95f7bd71564fc6c7f29937fcf963c975",
+      "scripts/state_compatibility/workshop.py": "cfdf049e2a38a745f0b62967b6aa22e3d720ba54cd8e123fcf90e6b97d515de3"
+    }
+  },
+  "measurements": {
+    "main-device": {
+      "models": [
+        {
+          "context_length": 4096,
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "name": "qwen3.5:9b-q4_K_M",
+          "size": 5606337412,
+          "size_vram": 5606337412
+        }
+      ]
+    },
+    "main-finish": {
+      "phase_finished_utc": "2026-12-04T16:17:24.766570+00:00"
+    },
+    "main-start": {
+      "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+      "model": "qwen3.5:9b-q4_K_M",
+      "ollama_version": "0.40.19",
+      "phase_started_utc": "2026-12-04T16:15:22.650996+00:00"
+    },
+    "pilot-device": {
+      "models": [
+        {
+          "context_length": 4096,
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "name": "qwen3.5:9b-q4_K_M",
+          "size": 5606337412,
+          "size_vram": 5606337412
+        }
+      ]
+    },
+    "pilot-finish": {
+      "phase_finished_utc": "2026-12-04T16:15:15.336759+00:00"
+    },
+    "pilot-start": {
+      "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+      "model": "qwen3.5:9b-q4_K_M",
+      "ollama_version": "0.40.19",
+      "phase_started_utc": "2026-12-04T16:15:05.056783+00:00"
+    }
+  },
+  "public_csv_sha256": "5376b4d706e3684be0a82973f5085a29a0db4d464e333daaf06aa50ee078b1be",
+  "raw_ledger_sha256": {
+    "main.jsonl": "467622e38273daca1312451006e5429785d605335ab9ba969b1b2788fe93e353",
+    "pilot.jsonl": "e39f6fedaa3b8d7f9d1607d73722e1a12d238a4b40609f3162218dcea956db93"
+  },
+  "requests_recorded": 228
+}

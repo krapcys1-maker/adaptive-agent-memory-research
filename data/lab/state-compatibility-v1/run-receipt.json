@@ -1,0 +1,48 @@
+{
+  "freeze": {
+    "design": {
+      "main_families": 36,
+      "pilot_families": 6,
+      "route_counts": [
+        3,
+        5,
+        7
+      ],
+      "verified_worlds": 84
+    },
+    "frozen_commit": "5fb842374ab0af2f98f0cef3ffeb5b6e764612c6",
+    "frozen_utc": "2026-12-04T16:08:59.059557+00:00",
+    "sha256": {
+      "data/lab/state-compatibility-v1/protocol.md": "15baf5642f9bcae1bdcc1a05b3095e4c877ced01f676d127e201859314e4d45c",
+      "scripts/state_compatibility/run.py": "569ce8d37086bab35798f2331c60defa95f7bd71564fc6c7f29937fcf963c975",
+      "scripts/state_compatibility/workshop.py": "cfdf049e2a38a745f0b62967b6aa22e3d720ba54cd8e123fcf90e6b97d515de3"
+    }
+  },
+  "measurements": {
+    "pilot-device": {
+      "models": [
+        {
+          "context_length": 4096,
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "name": "qwen3.5:9b-q4_K_M",
+          "size": 5606337412,
+          "size_vram": 5606337412
+        }
+      ]
+    },
+    "pilot-finish": {
+      "phase_finished_utc": "2026-12-04T16:09:38.802396+00:00"
+    },
+    "pilot-start": {
+      "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+      "model": "qwen3.5:9b-q4_K_M",
+      "ollama_version": "0.40.19",
+      "phase_started_utc": "2026-12-04T16:09:09.383822+00:00"
+    }
+  },
+  "public_csv_sha256": "211e3708efb6dd2b944c5840be7c737d29eabee3456d086fb5f5d36e4ab2e11a",
+  "raw_ledger_sha256": {
+    "pilot.jsonl": "0be26333e1a706d3e036c203bb84696f9e4adaea52aff419b9ef5869e28ac8e5"
+  },
+  "requests_recorded": 12
+}
