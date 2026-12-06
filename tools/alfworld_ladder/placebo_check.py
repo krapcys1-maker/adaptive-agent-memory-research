@@ -28,7 +28,7 @@ it, the prompt hash and the format reminder, and `run` passes them to the agent.
 
 The cell id is placebo-<pool>-<block>-r<replicate>-mt<min_tokens>-fr<format_reminder>. When the model or the prompt
 text differs from V3/V4, `-x<8 hex>` (a digest of model and prompt) is appended, so such a cell can never be
-mistaken for a replication. Claim the block on the cell board first.
+mistaken for a replication. Ask for a cell on the cell board (#179) first: the block is assigned to you at random.
 Never add valid_unseen games: prepare refuses any game outside the frozen pools.
 """
 from __future__ import annotations

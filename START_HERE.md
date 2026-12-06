@@ -46,13 +46,15 @@ For every important research claim:
 
 ### 3. About two hours on a 12 GB GPU: run a cell or the placebo check
 
-- **A cell** is two arms on a block of 20 frozen tasks, with one seed, run on your own machine and submitted as a small pull request (a configuration card plus per-episode results). The protocol, including which jobs are open right now, is in [VOLUNTEER_COMPUTE.md](docs/research-map/VOLUNTEER_COMPUTE.md).
+- **A cell** is the arms of one pre-registered comparison (three for the placebo check) on a block of 20 frozen tasks, with one seed, run on your own machine and submitted as a small pull request (a configuration card plus per-episode results). The protocol, including which jobs are open right now, is in [VOLUNTEER_COMPUTE.md](docs/research-map/VOLUNTEER_COMPUTE.md).
 - **The placebo check** asks: does a meaningless block of the same length help *your* model too? What to run and what to submit: [placebo-check.md](docs/challenges/placebo-check.md). Accepted rows go into the [public results table](docs/challenges/RESULTS.md).
 - To offer compute, use the [lend-a-GPU issue template](.github/ISSUE_TEMPLATE/07-lend-a-gpu.md), or look at issues labelled [`gpu-volunteer`](https://github.com/krapcys1-maker/adaptive-agent-memory-research/labels/gpu-volunteer).
 
 ## Where to help now
 
 See [Where to help now](README.md#where-to-help-now) for open CPU tasks and the [cell board](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/179) for GPU contributions.
+
+| Issue | Task | Size |
 |---|---|---|
 | [#167](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/167) | Ladder: random-bank control arms (rungs 2 and 3) | small; no GPU |
 | [#176](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/176) | Ladder: freeze a stratified 60-task development list (task type × goal phrasing) | small; no GPU |
@@ -62,7 +64,7 @@ See [Where to help now](README.md#where-to-help-now) for open CPU tasks and the 
 
 ## How credit works
 
-The exact rules are in [AUTHORSHIP.md](AUTHORSHIP.md). In short: validated cells, merged substantive pull requests, and written reviews or replications count toward co-authorship of the next report. Smaller contributions are thanked by name. To cite the project, use [CITATION.cff](CITATION.cff). Pull requests are reviewed by the maintainer, [@krapcys1-maker](https://github.com/krapcys1-maker). Everyone is expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+The exact rules are in [AUTHORSHIP.md](AUTHORSHIP.md). In short: any one of these, contributed before the report's cut-off (announced in [#84](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/84)), makes you a co-author of the next report: a validated cell included in its results, a merged substantive pull request it relies on, or a written review or independent replication of a result in it. Smaller contributions are thanked by name. To cite the project, use [CITATION.cff](CITATION.cff). Pull requests are reviewed by the maintainer, [@krapcys1-maker](https://github.com/krapcys1-maker). Everyone is expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Working in this repository
 

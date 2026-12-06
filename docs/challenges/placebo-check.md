@@ -1,4 +1,4 @@
-# Challenge: does a meaningless block help your model too?
+# Placebo check: does a meaningless block help your model too?
 
 **Our first controlled measurement on ALFWorld** (program V3: Qwen3-4B-Instruct-2507-FP8, 100 `valid_seen` games, 3 arms):
 
@@ -64,7 +64,8 @@ Two cells on the same block (one with each setting) answer both for those 20 gam
    outside the card's games and arms, appears twice, has another seed, or ran with another model, `min_tokens`,
    format reminder, temperature, `max_tokens` or step limit. `summary` refuses an invalid cell; otherwise it
    prints placebo − none, memory − placebo, and empty and untagged answers per step for each arm.
-3. **Open a pull request** that adds the cell folder: `card.json`, `batch.jsonl` and `records.jsonl`. Submit
+3. **Open a pull request** that adds the cell folder: `card.json`, `batch.jsonl`, `records.jsonl` and
+   `per_unit.csv`, plus `records.pre_receipt.jsonl` or `records.torn.jsonl` if `run` wrote them. Submit
    interrupted or surprising runs too, marked as such. Negative and "nothing happened" results count. A cell that
    `finish` reports as `incomplete` is kept but not validated or pooled; running `run` again on the same folder
    completes its missing jobs ([details](../research-map/VOLUNTEER_COMPUTE.md#what-you-submit)).
@@ -87,7 +88,9 @@ Two cells on the same block (one with each setting) answer both for those 20 gam
 
 ## Credit
 
-A validated cell that is included in the next report makes you a **co-author** of it, with the role *Investigation*.
+A validated cell that is included in the next report's results makes you a **co-author** of it, with the role
+*Investigation*, if you contributed it before the report's cut-off, announced in
+[#84](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/84).
 Your name is also listed in the results table and in the result's README. See [AUTHORSHIP.md](../../AUTHORSHIP.md).
 
 ## Rules that keep it honest
