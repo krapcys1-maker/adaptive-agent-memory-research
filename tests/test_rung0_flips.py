@@ -140,3 +140,37 @@ class Rung0FlipsTests(unittest.TestCase):
         self.assertEqual(rows["agreement"]["reference_support"], [1])
         self.assertEqual(rows["mixed"]["reference_support"], [0, 1])
         self.assertEqual(rows["missing"]["reference_support"], [])
+
+    def test_separate_comparison_baseline_is_counted_in_reference_support(self):
+        row = self.results()["mixed"]
+        self.assertEqual(row["reference_support"], [0, 1])
+        self.assertTrue(row["observed_disagreement"])
+        self.assertEqual(row["completed_repeats"], 3)
+        self.assertEqual(row["reference_observations"], 4)
+        self.assertFalse(row["baseline_run_in_reference_repeats"])
+
+    def test_baseline_outside_three_repeats_is_not_silently_ignored(self):
+        self.data["comparison"]["outcomes"]["agreement"] = [0, 1]
+        row = self.results()["agreement"]
+        self.assertEqual(row["reference_support"], [0, 1])
+        self.assertTrue(row["observed_disagreement"])
+        self.assertEqual(row["interpretation"],
+                         "compatible_with_observed_reference_variation")
+
+    def test_baseline_run_id_bound_to_repeat_rejects_mismatch(self):
+        self.data["comparison"]["baseline_run_id"] = "r0"
+        self.data["comparison"]["outcomes"]["agreement"] = [0, 1]
+        with self.assertRaisesRegex(ValueError, "baseline disagrees"):
+            classify(self.data)
+
+    def test_candidate_run_cannot_alias_reference_repeat(self):
+        self.data["comparison"]["candidate_run_id"] = "r0"
+        with self.assertRaisesRegex(ValueError, "Candidate run overlaps"):
+            classify(self.data)
+
+    def test_candidate_configuration_must_differ_from_baseline(self):
+        self.data["comparison"]["candidate_config_sha256"] = (
+            self.data["comparison"]["baseline_config_sha256"]
+        )
+        with self.assertRaisesRegex(ValueError, "Candidate configuration equals baseline"):
+            classify(self.data)

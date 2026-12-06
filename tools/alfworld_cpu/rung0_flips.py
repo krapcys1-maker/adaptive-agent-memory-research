@@ -64,6 +64,10 @@ def classify(data):
     require(comparison["cohort_id"] == cohort_id, "Comparison cohort differs")
     require(comparison["baseline_config_sha256"] == pin, "Comparison baseline configuration differs")
     digest(comparison["candidate_config_sha256"], "candidate configuration digest")
+    require(comparison["candidate_config_sha256"] != pin, "Candidate configuration equals baseline")
+    baseline_run_id = identifier(comparison["baseline_run_id"], "baseline run ID")
+    candidate_run_id = identifier(comparison["candidate_run_id"], "candidate run ID")
+    require(baseline_run_id != candidate_run_id, "Baseline and candidate run IDs must differ")
     observed = comparison["outcomes"]
     require(isinstance(observed, dict), "Expected comparison outcomes keyed by unit")
     for unit, pair in observed.items():
@@ -78,6 +82,8 @@ def classify(data):
     repeat_ids = [identifier(r["id"], "repeat ID") for r in repeats]
     block_ids = [identifier(r["execution_block"], "execution block") for r in repeats]
     unique(repeat_ids, "repeat ID")
+    require(candidate_run_id not in repeat_ids, "Candidate run overlaps reference repeat")
+    baseline_run_in_repeats = baseline_run_id in repeat_ids
     seeds = [r["seed"] for r in repeats]
     require(all(type(s) is int and s >= 0 for s in seeds), "Invalid seed")
     unique(seeds, "seed")
@@ -114,16 +120,26 @@ def classify(data):
     output = []
     for unit in sorted(units):
         valid = []
+        repeat_outcomes = {}
         for repeat in repeat_ids:
             series = attempts.get((unit, repeat), {})
             ordered = [series[i] for i in sorted(series)]
             require(sorted(series) == list(range(1, len(series) + 1)), "Noncontiguous retries")
             require(all(r["status"] == "infrastructure_error" for r in ordered[:-1]),
                     "Retries require a previous infrastructure error")
-            if ordered and ordered[-1]["status"] == "completed":
-                valid.append(ordered[-1]["solved"])
+            outcome = ordered[-1]["solved"] if ordered and ordered[-1]["status"] == "completed" else None
+            repeat_outcomes[repeat] = outcome
+            if outcome is not None:
+                valid.append(outcome)
 
-        base, candidate = observed.get(unit, (None, None))
+        pair = observed.get(unit)
+        base, candidate = pair if pair is not None else (None, None)
+        if pair is not None and baseline_run_in_repeats:
+            require(base == repeat_outcomes[baseline_run_id],
+                    f"{unit}: comparison baseline disagrees with identified repeat")
+        support_observations = list(valid)
+        if not baseline_run_in_repeats and base is not None:
+            support_observations.append(base)
         causes = []
         if base is None or candidate is None:
             direction = None
@@ -139,17 +155,21 @@ def classify(data):
             interpretation = "no_flip"
         elif causes:
             interpretation = "insufficient_evidence"
-        elif len(set(valid)) == 2:
+        elif len(set(support_observations)) == 2:
             interpretation = "compatible_with_observed_reference_variation"
         else:
             interpretation = "interpretation_unestablished"
         output.append(dict(unit=unit, baseline=base, candidate=candidate,
                            outcome=direction, completed_repeats=len(valid),
-                           reference_support=sorted(set(valid)),
-                           observed_disagreement=len(set(valid)) == 2 if len(valid) > 1 else None,
+                           baseline_run_in_reference_repeats=baseline_run_in_repeats,
+                           reference_observations=len(support_observations),
+                           reference_support=sorted(set(support_observations)),
+                           observed_disagreement=(len(set(support_observations)) == 2
+                                                 if len(support_observations) > 1 else None),
                            interpretation=interpretation, limitations=causes))
     return dict(schema=SCHEMA, cohort_id=cohort_id, configuration_sha256=pin,
                 candidate_config_sha256=comparison["candidate_config_sha256"],
+                baseline_run_id=baseline_run_id, candidate_run_id=candidate_run_id,
                 independent_design_documented=bool(design_ok), calibrated=False, rows=output)
 
 

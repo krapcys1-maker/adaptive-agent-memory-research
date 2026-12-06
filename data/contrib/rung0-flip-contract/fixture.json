@@ -187,6 +187,8 @@
         1,
         1
       ]
-    }
+    },
+    "baseline_run_id": "baseline-run-01",
+    "candidate_run_id": "candidate-run-01"
   }
 }

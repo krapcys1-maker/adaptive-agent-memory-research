@@ -17,7 +17,9 @@
       ],
       "observed_disagreement": false,
       "interpretation": "interpretation_unestablished",
-      "limitations": []
+      "limitations": [],
+      "baseline_run_in_reference_repeats": false,
+      "reference_observations": 4
     },
     {
       "unit": "comparison-missing",
@@ -33,7 +35,9 @@
       "interpretation": "insufficient_evidence",
       "limitations": [
         "comparison_missing"
-      ]
+      ],
+      "baseline_run_in_reference_repeats": false,
+      "reference_observations": 3
     },
     {
       "unit": "missing",
@@ -41,12 +45,16 @@
       "candidate": 1,
       "outcome": "gain",
       "completed_repeats": 0,
-      "reference_support": [],
+      "reference_support": [
+        0
+      ],
       "observed_disagreement": null,
       "interpretation": "insufficient_evidence",
       "limitations": [
         "reference_incomplete"
-      ]
+      ],
+      "baseline_run_in_reference_repeats": false,
+      "reference_observations": 1
     },
     {
       "unit": "mixed",
@@ -60,7 +68,9 @@
       ],
       "observed_disagreement": true,
       "interpretation": "compatible_with_observed_reference_variation",
-      "limitations": []
+      "limitations": [],
+      "baseline_run_in_reference_repeats": false,
+      "reference_observations": 4
     },
     {
       "unit": "retried",
@@ -74,7 +84,9 @@
       ],
       "observed_disagreement": true,
       "interpretation": "compatible_with_observed_reference_variation",
-      "limitations": []
+      "limitations": [],
+      "baseline_run_in_reference_repeats": false,
+      "reference_observations": 4
     },
     {
       "unit": "unchanged",
@@ -87,7 +99,11 @@
       ],
       "observed_disagreement": false,
       "interpretation": "no_flip",
-      "limitations": []
+      "limitations": [],
+      "baseline_run_in_reference_repeats": false,
+      "reference_observations": 4
     }
-  ]
+  ],
+  "baseline_run_id": "baseline-run-01",
+  "candidate_run_id": "candidate-run-01"
 }
