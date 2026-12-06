@@ -152,10 +152,11 @@ The same checks as for V5B (#229):
 - **Code checks.** The games are exactly the 360 or the designated 300, each × arm exactly once with seed 0; the
   settings and the files are as on this page; no memory comes from a test game's family.
 - **CPU replay.** The lab replays every action sequence and recomputes the retrieved entries.
-- **A spot-check re-run** of a random sample of your games in the `placebo` and `retrieved_task` arms on the lab's
-  hardware. The sample is drawn with a salt fixed when your submission arrives, and its size comes from the lab's
+- **A spot-check re-run** of a random sample of your games in the `placebo` and `retrieved_task` arms on a GPU by
+  the lab. The sample is drawn with a salt fixed when your submission arrives, and its size comes from the lab's
   power rule (SESOI 0.12). The submission counts as `verified` only if the sample could detect the SESOI; otherwise
-  its status is `verified_low_power`.
+  its status is `verified_low_power`. The lab runs no GPU measurements at present; volunteers run on their own
+  hardware, and a check that needs a GPU re-run by the lab waits until the lab can run it.
 
 No calibration list is published for V6. The V5B calibration in `../v5b/SETUP_SAME.md` checks the same server,
 archive and environment, and may be run first as a technical check of the setup.
