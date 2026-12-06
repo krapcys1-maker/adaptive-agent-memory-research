@@ -91,7 +91,7 @@ Solve rates were descriptive in K0P. In the previous acceptance run, the release
 
 Every number above is copied by code from the results table of the package README it links to. The primary comparisons are also cross-checked against the package's `knowledge.jsonl`, both files' SHA-256 against `PUBLISHED_FILES.json`, and the whole package against the digest the maintainer approved for publication. Each package lists its caveats and the scope of its conclusions; a result applies only to that program's tasks, model and scale. Recompute the numbers yourself with `python scripts/verify_autolab_packages.py`.
 
-Related: [the preregistered placebo study K1](data/lab/aamr-k1/README.md); [the placebo check you can run on your own model](docs/challenges/placebo-check.md); [the public results table of the challenges](docs/challenges/RESULTS.md).
+Related: [the preregistered placebo study K1](data/lab/aamr-k1/README.md); [the placebo check you can run on your own model](docs/challenges/placebo-check.md); [the public results table of the placebo check](docs/challenges/RESULTS.md).
 
 <sub>Updated 2026-12-02 from `main` at 6943c29.</sub>
 <!-- aamr-findings:end -->
