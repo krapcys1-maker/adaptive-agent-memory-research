@@ -116,6 +116,8 @@ def test_facts_file_parses_and_every_entry_is_complete(facts):
         assert set(f) <= FACT_KEYS, (f.get("id"), set(f) - FACT_KEYS)
         assert isinstance(f["id"], str) and re.fullmatch(r"[a-z0-9_]+", f["id"])
         assert isinstance(f.get("statement"), str) and f["statement"].strip(), f["id"]
+        if "reference" in f:
+            assert isinstance(f["reference"], str) and "#" in f["reference"], f["id"]
         assert isinstance(f.get("sources"), list) and f["sources"], f"{f['id']}: a fact needs at least one source"
         for s in f["sources"]:
             assert isinstance(s, dict) and set(s) == SOURCE_KEYS, (f["id"], s)
@@ -154,7 +156,7 @@ def test_fact_references_point_to_an_existing_heading(facts):
         if "reference" not in f:
             continue
         path, _, anchor = f["reference"].partition("#")
-        text = (ROOT / path).read_text(encoding="utf-8")
+        text = _strip_fences((ROOT / path).read_text(encoding="utf-8").replace("\r\n", "\n"))
         anchors = {_slug(m.group(1)) for m in re.finditer(r"^#{1,6}[ \t]+(.+?)[ \t]*$", text, re.M)}
         assert anchor in anchors, (f["id"], f["reference"], sorted(anchors))
 
@@ -202,3 +204,23 @@ def test_matcher_joins_wrapped_lines_and_skips_quotes_and_code(rules):
     assert keys("```\nplacebo challenge\n```\nok") == set()
     assert keys("```python\nx = 1\nthe placebo challenge") == {"placebo_challenge"}    # unclosed fence
     assert keys("Ask for a placebo-check cell on #179; it is assigned to you at random.") == set()
+    assert find_forbidden("ok\nWhy the lab does not test it itself: None\n", rules) == [
+        (2, "python_none_value", ": None")]                                        # a line-based pattern
+
+
+def test_sentence_rules_respect_negation_assignment_and_file_names(rules):
+    keys = lambda t: {k for _, k, _ in find_forbidden(t, rules)}       # noqa: E731
+    use = {e["key"]: e["use_instead"] for e, _ in rules}
+    clean = [
+        use["cell_runner_missing"] + ". " + use["rung0_run_now"],
+        "The other open GPU jobs are building the bank (#181) and rung 0 on the 140 `valid_seen` games (#172), which "
+        "runs only on the block and replicate assigned to you on #172; run nothing for it before that assignment.",
+        "No volunteer can run rung 0 now without an assignment on #172.",
+        "The lab cannot run placebo_check.py to re-run games on its own GPU.",
+        "A check that needs a GPU re-run on the lab's GPU waits until the lab can run it.",
+    ]
+    for text in clean:
+        assert keys(text) == set(), text
+    assert keys("The lab re-runs placebo_check.py on its own GPU.") == {"lab_gpu_rerun"}
+    assert keys("You can run rung 0 now.") == {"rung0_run_now"}
+    assert keys("Open GPU jobs include rung 0! Do not forget to open a PR.") == {"rung0_run_now"}
