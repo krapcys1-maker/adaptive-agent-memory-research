@@ -11,8 +11,11 @@ They come from our first measurements (V3, V4, V5B and V6; updated 22 November 2
 
 Pick one and say so in its issue, or open a new issue with the
 [mechanism proposal](../../.github/ISSUE_TEMPLATE/06-mechanism-proposal.md) template. You can use your own model, your own
-setup and your own idea. A refuted hypothesis is a result. A written review, a replication or a validated cell
-counts toward co-authorship of the next report ([AUTHORSHIP.md](../../AUTHORSHIP.md)).
+setup and your own idea. A refuted hypothesis is a result. Any one of these, contributed before the cut-off
+announced in #84, makes you a co-author of the next report: a validated cell included in its results, a merged
+substantive pull request it relies on, or a written review or independent replication of a result in it
+([AUTHORSHIP.md](../../AUTHORSHIP.md)). GPU cells of the placebo check (P2, P5) are still requested on
+[#179](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/179) and assigned there at random.
 
 **What we know so far.** On ALFWorld with Qwen3-4B:
 - In V3 (100 `valid_seen` games, six task types, `min_tokens` not set) a token-matched placebo block raised the
