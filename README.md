@@ -60,13 +60,15 @@ See the [exploratory ALFWorld studies](docs/11-research-laboratory/side-studies-
 ## Current findings
 
 The latest published lab result is **[ALFWORLD-LADDER-R4-K0P](data/lab/autolab-alfworld-ladder-r4-k0p/README.md)** (n = 36 units).
-K0P checked whether a natural-prose placebo improves action formatting on 36 fresh ALFWorld training games. The preregistered decision was **`not_better`**. Non-truncated answers without a valid action tag increased by 0.0551 per step versus the old placebo (95% bootstrap interval [0.0220, 0.0890]). See the [instrument check and decision rules](data/lab/autolab-alfworld-ladder-r4-k0p/README.md#instrument-check-cycle-1-primary-measure).
+Its question: Step 0 (instrument check): does a neutral natural-prose placebo (placebo_v2: six passages, no repeated line, token-matched) remove the format artefact of the old repeated filler for Qwen3-4B — fewer answers without a valid <action> tag per step than the old placebo and no more than the no-memory baseline within the lab's format tolerance — on 36 fresh train games (families outside the memory bank) stratified by task type? Parser: one tolerant tag rule for every arm (B127 option A), format counters strict. Solve rate is descriptive only.
 
-Solve rates were descriptive in K0P. In the previous acceptance run, the released memory package scored +0.044 against placebo on 206 fresh games (95% interval [−0.025, +0.113]). See [V6-W2](data/lab/autolab-alfworld-ladder-r4-v6-w2/README.md).
+| comparison (primary) | difference | 95% interval | gains / losses | state | direction status |
+|---|---|---|---|---|---|
+| [`placebo_v2` − `placebo`](data/lab/autolab-alfworld-ladder-r4-k0p/README.md) | +0.028 | [-0.116, +0.172] | 4 / 3 | inconclusive | open |
 
 ### Every published lab program
 
-| program | units | solve-rate comparison | difference | interval (not 95% where marked: [erratum](docs/11-research-laboratory/errata/2026-11-30-alfworld-ladder-r4-v6-interval-cutoff.md), [erratum](docs/11-research-laboratory/errata/2026-11-30-alfworld-ladder-r4-v5b-interval-cutoff.md)) | state | direction status | read before citing |
+| program | units | primary comparison | difference | interval (not 95% where marked: [erratum](docs/11-research-laboratory/errata/2026-11-30-alfworld-ladder-r4-v6-interval-cutoff.md), [erratum](docs/11-research-laboratory/errata/2026-11-30-alfworld-ladder-r4-v5b-interval-cutoff.md)) | state | direction status | read before citing |
 |---|---|---|---|---|---|---|---|
 | [ALFWORLD-LADDER-R4-K0P](data/lab/autolab-alfworld-ladder-r4-k0p/README.md) | 36 | `placebo_v2` − `placebo` | +0.028 | [-0.116, +0.172] | inconclusive | open | [caveats (5)](data/lab/autolab-alfworld-ladder-r4-k0p/README.md#caveats) |
 | [ALFWORLD-LADDER-R4-V6-W2](data/lab/autolab-alfworld-ladder-r4-v6-w2/README.md) | 206 | `experience_memory` − `placebo` | +0.044 | [-0.025, +0.113] | equivalent | closed | [caveats (2)](data/lab/autolab-alfworld-ladder-r4-v6-w2/README.md#caveats), [erratum](docs/11-research-laboratory/errata/2026-12-01-alfworld-ladder-r4-v6-w2-process-balance.md) |
@@ -91,9 +93,9 @@ Solve rates were descriptive in K0P. In the previous acceptance run, the release
 
 Every number above is copied by code from the results table of the package README it links to. The primary comparisons are also cross-checked against the package's `knowledge.jsonl`, both files' SHA-256 against `PUBLISHED_FILES.json`, and the whole package against the digest the maintainer approved for publication. Each package lists its caveats and the scope of its conclusions; a result applies only to that program's tasks, model and scale. Recompute the numbers yourself with `python scripts/verify_autolab_packages.py`.
 
-Related: [the preregistered placebo study K1](data/lab/aamr-k1/README.md); [the placebo check you can run on your own model](docs/challenges/placebo-check.md); [the public results table of the challenges](docs/challenges/RESULTS.md).
+Related: [the preregistered placebo study K1](data/lab/aamr-k1/README.md); [the placebo check you can run on your own model](docs/challenges/placebo-check.md); [the public results table of the placebo check](docs/challenges/RESULTS.md).
 
-<sub>Updated 2026-12-02 from `main` at 6943c29.</sub>
+<sub>Updated 2026-12-06 from `main` at 89b3913.</sub>
 <!-- aamr-findings:end -->
 
 ## License
