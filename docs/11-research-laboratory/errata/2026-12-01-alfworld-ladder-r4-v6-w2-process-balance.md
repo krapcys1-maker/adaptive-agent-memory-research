@@ -32,6 +32,21 @@ reads the +2.75 as the placebo block being "on average about 10% shorter" than t
 The same note says that `sources_parity` cannot be computed because only the memory arm records it. That part is
 right: the value 1 in every memory episode is a check of the memory arm, not an arm − placebo comparison.
 
+## Addendum 2026-12-06: a third value of the same kind (`min_tokens`)
+
+@kangtegong found a third value of the same kind in an independent re-check of the package
+([#289](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/289), merged in
+[#311](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/311),
+`data/contrib/kangtegong-w2-package-recheck-2026-12/`). We confirmed it by recomputation from `per_unit.csv`.
+
+| value in `knowledge.jsonl` | how it arises | what the per-episode data show (`per_unit.csv`) |
+|---|---|---|
+| `per_arm.experience_memory.min_tokens`: difference +0.0244 per step [0.0112, 0.0397], state `unresolved` | 8 × 206 / 6,525 − 8 × 206 / 7,224 = 0.2526 − 0.2281 | `min_tokens` = 8 in all 618 rows of all three arms. It is the decoding setting, the same in every episode |
+
+`min_tokens` is not a preregistered process criterion (`preregistered: false`), and the registry does not flag it as
+imbalanced. No verdict rests on it. The `unresolved` state is an artefact of the same per-step division and is not a
+sign of imbalance between the arms.
+
 ## The question of the package, in English
 
 The package README states the owner's question in Polish. In English it reads:

@@ -90,3 +90,22 @@ def test_package_results_quoted_unchanged():
     readme = (PKG / "README.md").read_text(encoding="utf-8")
     assert "| experience_memory − placebo (primary) | +0.044 | [-0.025, +0.113] | 31 / 22 | equivalent |" in readme
     assert "+0.044 [−0.025, +0.113], 31 / 22, state `equivalent`" in _page()
+
+
+def test_addendum_min_tokens_is_a_third_per_step_artefact():
+    pb = _registry()["audit:f6da43feb3ce7e99"]["payload"]["checks"]["measurement_sensitivity"]["process_balance"]
+    mt = pb["per_arm"]["experience_memory"]["min_tokens"]
+    assert (mt["diff"], mt["ci"], mt["state"], mt["imbalanced"], mt["preregistered"]) == (0.0244, [0.0112, 0.0397], "unresolved", False, False)
+    assert (pb["rates"]["experience_memory"]["min_tokens"], pb["rates"]["placebo"]["min_tokens"]) == (0.2526, 0.2281)
+    rows = _rows()
+    assert len(rows) == 618 and {r["min_tokens"] for r in rows.values()} == {"8"}
+    units = sorted({u for u, _ in rows})
+    steps_m = sum(int(rows[(u, "experience_memory")]["steps"]) for u in units)
+    steps_p = sum(int(rows[(u, "placebo")]["steps"]) for u in units)
+    assert (steps_m, steps_p) == (6525, 7224)
+    rate_m, rate_p = 8 * 206 / steps_m, 8 * 206 / steps_p
+    assert (round(rate_m, 4), round(rate_p, 4), round(rate_m - rate_p, 4)) == (0.2526, 0.2281, 0.0244)
+    text = _page()
+    for needle in ("Addendum 2026-12-06", "+0.0244 per step [0.0112, 0.0397]", "8 × 206 / 6,525 − 8 × 206 / 7,224 = 0.2526 − 0.2281",
+                   "all 618 rows", "`preregistered: false`"):
+        assert needle in text, needle
