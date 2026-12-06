@@ -1,0 +1,192 @@
+{
+  "schema": "aamr.rung0-flips.v1",
+  "cohort": {
+    "id": "synthetic-dev",
+    "split": "valid_seen",
+    "units": [
+      "agreement",
+      "mixed",
+      "missing",
+      "retried",
+      "unchanged",
+      "comparison-missing"
+    ]
+  },
+  "configuration": {
+    "model": "synthetic-model",
+    "revision": "synthetic-v1",
+    "runtime": "fixture-v1",
+    "seed_scope": "model_sampling",
+    "protocol_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "settings": {
+      "temperature": 0.7
+    }
+  },
+  "independence_documented": true,
+  "independence_ref": "Synthetic design declaration",
+  "repeats": [
+    {
+      "id": "r0",
+      "execution_block": "execution-block-0",
+      "seed": 0,
+      "cohort_id": "synthetic-dev",
+      "config_sha256": "ae9763758dc73fe0a790b6b8a7b7d30c7a3b56aa162ccc98f6ff7df0d2dabad1"
+    },
+    {
+      "id": "r1",
+      "execution_block": "execution-block-1",
+      "seed": 1,
+      "cohort_id": "synthetic-dev",
+      "config_sha256": "ae9763758dc73fe0a790b6b8a7b7d30c7a3b56aa162ccc98f6ff7df0d2dabad1"
+    },
+    {
+      "id": "r2",
+      "execution_block": "execution-block-2",
+      "seed": 2,
+      "cohort_id": "synthetic-dev",
+      "config_sha256": "ae9763758dc73fe0a790b6b8a7b7d30c7a3b56aa162ccc98f6ff7df0d2dabad1"
+    }
+  ],
+  "attempts": [
+    {
+      "unit": "agreement",
+      "repeat_id": "r0",
+      "attempt": 1,
+      "status": "completed",
+      "solved": 1
+    },
+    {
+      "unit": "agreement",
+      "repeat_id": "r1",
+      "attempt": 1,
+      "status": "completed",
+      "solved": 1
+    },
+    {
+      "unit": "agreement",
+      "repeat_id": "r2",
+      "attempt": 1,
+      "status": "completed",
+      "solved": 1
+    },
+    {
+      "unit": "mixed",
+      "repeat_id": "r0",
+      "attempt": 1,
+      "status": "completed",
+      "solved": 0
+    },
+    {
+      "unit": "mixed",
+      "repeat_id": "r1",
+      "attempt": 1,
+      "status": "completed",
+      "solved": 1
+    },
+    {
+      "unit": "mixed",
+      "repeat_id": "r2",
+      "attempt": 1,
+      "status": "completed",
+      "solved": 0
+    },
+    {
+      "unit": "retried",
+      "repeat_id": "r0",
+      "attempt": 1,
+      "status": "infrastructure_error",
+      "solved": null,
+      "reason": "Synthetic infrastructure interruption before a permitted retry"
+    },
+    {
+      "unit": "retried",
+      "repeat_id": "r0",
+      "attempt": 2,
+      "status": "completed",
+      "solved": 1
+    },
+    {
+      "unit": "retried",
+      "repeat_id": "r1",
+      "attempt": 1,
+      "status": "completed",
+      "solved": 0
+    },
+    {
+      "unit": "retried",
+      "repeat_id": "r2",
+      "attempt": 1,
+      "status": "completed",
+      "solved": 1
+    },
+    {
+      "unit": "unchanged",
+      "repeat_id": "r0",
+      "attempt": 1,
+      "status": "completed",
+      "solved": 1
+    },
+    {
+      "unit": "unchanged",
+      "repeat_id": "r1",
+      "attempt": 1,
+      "status": "completed",
+      "solved": 1
+    },
+    {
+      "unit": "unchanged",
+      "repeat_id": "r2",
+      "attempt": 1,
+      "status": "completed",
+      "solved": 1
+    },
+    {
+      "unit": "comparison-missing",
+      "repeat_id": "r0",
+      "attempt": 1,
+      "status": "completed",
+      "solved": 0
+    },
+    {
+      "unit": "comparison-missing",
+      "repeat_id": "r1",
+      "attempt": 1,
+      "status": "completed",
+      "solved": 1
+    },
+    {
+      "unit": "comparison-missing",
+      "repeat_id": "r2",
+      "attempt": 1,
+      "status": "completed",
+      "solved": 1
+    }
+  ],
+  "comparison": {
+    "cohort_id": "synthetic-dev",
+    "baseline_config_sha256": "ae9763758dc73fe0a790b6b8a7b7d30c7a3b56aa162ccc98f6ff7df0d2dabad1",
+    "candidate_config_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+    "outcomes": {
+      "agreement": [
+        1,
+        0
+      ],
+      "mixed": [
+        0,
+        1
+      ],
+      "missing": [
+        0,
+        1
+      ],
+      "retried": [
+        1,
+        0
+      ],
+      "unchanged": [
+        1,
+        1
+      ]
+    }
+  }
+}

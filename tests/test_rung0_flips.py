@@ -1,0 +1,142 @@
+"""CPU-only tests for the proposed Rung 0 input and interpretation contract."""
+
+import copy
+import json
+from pathlib import Path
+import random
+import unittest
+
+from tools.alfworld_cpu.rung0_flips import classify, unique_keys
+
+FIXTURES = Path(__file__).resolve().parents[1] / "data/contrib/rung0-flip-contract"
+
+
+class Rung0FlipsTests(unittest.TestCase):
+    def setUp(self):
+        self.data = json.loads((FIXTURES / "fixture.json").read_text())
+
+    def results(self):
+        return {r["unit"]: r for r in classify(self.data)["rows"]}
+
+    def test_reference_output_and_direction(self):
+        expected = json.loads((FIXTURES / "expected.json").read_text())
+        self.assertEqual(classify(self.data), expected)
+        rows = self.results()
+        self.assertEqual(rows["mixed"]["outcome"], "gain")
+        self.assertEqual(rows["retried"]["outcome"], "loss")
+        self.assertEqual(rows["unchanged"]["outcome"], "both_solved")
+        self.assertEqual(rows["unchanged"]["interpretation"], "no_flip")
+        self.assertFalse(expected["calibrated"])
+
+    def test_unanimous_does_not_exclude_noise(self):
+        row = self.results()["agreement"]
+        self.assertFalse(row["observed_disagreement"])
+        self.assertEqual(row["interpretation"], "interpretation_unestablished")
+
+    def test_only_complete_reference_supports_compatibility(self):
+        self.data["attempts"] = [r for r in self.data["attempts"]
+                                 if (r["unit"], r["repeat_id"]) != ("mixed", "r2")]
+        row = self.results()["mixed"]
+        self.assertTrue(row["observed_disagreement"])
+        self.assertEqual(row["completed_repeats"], 2)
+        self.assertEqual(row["interpretation"], "insufficient_evidence")
+
+    def test_absence_from_all_arms_is_preserved(self):
+        rows = self.results()
+        self.assertEqual(rows["missing"]["completed_repeats"], 0)
+        self.assertIsNone(rows["missing"]["observed_disagreement"])
+        self.assertIsNone(rows["comparison-missing"]["outcome"])
+        self.assertEqual(rows["comparison-missing"]["limitations"], ["comparison_missing"])
+
+    def test_retry_after_infrastructure_error_counts_once(self):
+        self.assertEqual(self.results()["retried"]["completed_repeats"], 3)
+        row = next(r for r in self.data["attempts"] if r["unit"] == "retried")
+        row.update(status="completed", solved=0)
+        with self.assertRaisesRegex(ValueError, "Retries require"):
+            classify(self.data)
+
+    def test_gap_in_retry_sequence_is_rejected(self):
+        row = next(r for r in self.data["attempts"] if r["attempt"] == 2)
+        row["attempt"] = 3
+        with self.assertRaisesRegex(ValueError, "Noncontiguous"):
+            classify(self.data)
+
+    def test_duplicate_attempt_is_rejected(self):
+        self.data["attempts"].append(copy.deepcopy(self.data["attempts"][0]))
+        with self.assertRaisesRegex(ValueError, "Duplicate attempt"):
+            classify(self.data)
+
+    def test_duplicate_and_unknown_unit_are_rejected(self):
+        self.data["cohort"]["units"].append("mixed")
+        with self.assertRaisesRegex(ValueError, "Duplicate unit"):
+            classify(self.data)
+        self.data["cohort"]["units"].pop()
+        self.data["attempts"][0]["unit"] = "alien"
+        with self.assertRaisesRegex(ValueError, "outside"):
+            classify(self.data)
+
+    def test_mismatched_cohort_and_config_rejected(self):
+        for target, key, new in (("comparison", "cohort_id", "another"),
+                                 ("comparison", "baseline_config_sha256", "9" * 64)):
+            data = copy.deepcopy(self.data)
+            data[target][key] = new
+            with self.assertRaisesRegex(ValueError, "differs"):
+                classify(data)
+        self.data["repeats"][0]["config_sha256"] = "8" * 64
+        with self.assertRaisesRegex(ValueError, "Repeat configuration"):
+            classify(self.data)
+
+    def test_documented_independence_is_required(self):
+        self.data["independence_documented"] = False
+        row = self.results()["mixed"]
+        self.assertTrue(row["observed_disagreement"])
+        self.assertEqual(row["limitations"], ["independence_unestablished"])
+        self.data["independence_documented"] = True
+        self.data["repeats"][1]["execution_block"] = self.data["repeats"][0]["execution_block"]
+        self.assertEqual(self.results()["mixed"]["interpretation"], "insufficient_evidence")
+
+    def test_record_order_does_not_change_results(self):
+        reference = classify(self.data)
+        rng = random.Random(12)
+        for records in (self.data["attempts"], self.data["repeats"], self.data["cohort"]["units"]):
+            rng.shuffle(records)
+        self.assertEqual(classify(self.data), reference)
+
+    def test_bool_is_not_an_outcome_and_duplicate_json_keys_fail(self):
+        self.data["comparison"]["outcomes"]["mixed"] = [0, True]
+        with self.assertRaisesRegex(ValueError, "Invalid comparison outcome"):
+            classify(self.data)
+        with self.assertRaisesRegex(ValueError, "Duplicate JSON key"):
+            json.loads('{"seed":5,"seed":6}', object_pairs_hook=unique_keys)
+
+    def test_collection_types_do_not_turn_corruption_into_missingness(self):
+        for path, invalid in (("units", {u: False for u in self.data["cohort"]["units"]}),
+                              ("attempts", {}), ("attempts", ""),
+                              ("repeats", {})):
+            with self.subTest(path=path, invalid=invalid):
+                data = copy.deepcopy(self.data)
+                if path == "units":
+                    data["cohort"][path] = invalid
+                else:
+                    data[path] = invalid
+                with self.assertRaisesRegex(ValueError, "Expected.*list"):
+                    classify(data)
+
+    def test_noncompleted_attempt_requires_an_auditable_reason(self):
+        row = next(r for r in self.data["attempts"]
+                   if r["status"] == "infrastructure_error")
+        row.pop("reason", None)
+        with self.assertRaisesRegex(ValueError, "Missing attempt reason"):
+            classify(self.data)
+        row["reason"] = "  "
+        with self.assertRaisesRegex(ValueError, "Missing attempt reason"):
+            classify(self.data)
+
+    def test_output_preserves_candidate_pin_and_reference_support(self):
+        output = classify(self.data)
+        self.assertEqual(output["candidate_config_sha256"],
+                         self.data["comparison"]["candidate_config_sha256"])
+        rows = {r["unit"]: r for r in output["rows"]}
+        self.assertEqual(rows["agreement"]["reference_support"], [1])
+        self.assertEqual(rows["mixed"]["reference_support"], [0, 1])
+        self.assertEqual(rows["missing"]["reference_support"], [])
