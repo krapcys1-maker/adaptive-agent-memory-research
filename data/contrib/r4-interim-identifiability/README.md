@@ -42,7 +42,18 @@ The previous exploratory witness checker passed on aggregate data; a separate CP
 | Joint nested allocations | Four constructive witnesses; deterministic subset search and separate aggregate checker | `test_r4_nested_witnesses.py` verifies the four source hashes, actual joint counts, recorded labels and nested allocations; compares with the committed expected output |
 | Full repository gates | No fresh full local `tasks.py check` is claimed for the integrated revision | [CI 47650830440](https://github.com/krapcys1-maker/adaptive-agent-memory-research/actions/runs/47650830440) at `07f12549e42f15009ceed7b9acd828740c027e8a`: 13/13 jobs passed; each of Python 3.11 and 3.12: 4,291 passed, 76 skipped, 22 subtests passed |
 
-The hosted suite verifies the contributor-supplied code and expected results, not an independent analysis by another researcher. The counts above refer to the tested code revision, before this documentation-only follow-up. Neither a full local rerun at the integrated head nor independent methodological approval is claimed.
+The hosted suite verifies the contributor-supplied code and expected results, not an independent analysis by another researcher. The counts above refer to the tested code revision, before this documentation-only follow-up. The subsequent documentation-only revision `a8ee2dc52dcb91d5712efafa27dddbf766f55366` also passed [CI 47657997304](https://github.com/krapcys1-maker/adaptive-agent-memory-research/actions/runs/47657997304), 13/13 jobs, with 4,291 passed, 76 skipped, 22 subtests passed on each of Python 3.11 and 3.12. Neither a full local rerun at the integrated head nor independent methodological approval is claimed.
+
+## Status of public-data reconstruction
+
+| Check | Status | Scope |
+| --- | --- | --- |
+| Four pinned source digests, complete joint counts and robust marginal enumeration | Reproduced | Contributor verifier and hosted tests; not an independent maintainer rerun. |
+| Final scalar comparisons covered by #283, #288 and #303 | Reproduced in part by earlier submissions | No claim that every side-run contrast has been checked. |
+| Interim nested allocations at n=103 | Witness only | Deterministic subset search, not a probability estimate; neither historical membership nor extrema. |
+| Unique historical interim contrast and stopping path | Not identifiable from public data under the checked constraints | Requires stage membership, ordering and complete decision inputs. |
+| Exact original bootstrap stream, side-run steps/format, actual shown sources and provenance | Not verifiable from the published tables alone | See the inventory below; a fresh bootstrap may be possible, not an exact reproduction of the original stream. |
+| Remaining arithmetic checks with adequate paired public rows | Open, publicly computable | Separate from missing-input limitations. |
 
 ## Remaining verification inventory for #261
 
