@@ -30,6 +30,15 @@ The cell id is placebo-<pool>-<block>-r<replicate>-mt<min_tokens>-fr<format_remi
 text differs from V3/V4, `-x<8 hex>` (a digest of model and prompt) is appended, so such a cell can never be
 mistaken for a replication. Claim the block on the cell board first.
 Never add valid_unseen games: prepare refuses any game outside the frozen pools.
+
+Rung 0 of issue #172 (opt-in, the defaults above are unchanged): `--pool valid_seen` takes one of the 7 frozen blocks
+of 20 public valid_seen games that build_data.py --valid-seen-pools wrote (their game.tw-pddl digests are the
+reference profile's supplementary manifest), and `--none-only` schedules the arm none alone:
+
+    python placebo_check.py prepare --pool valid_seen --block B00 --replicate 1 --none-only
+
+Such a cell id ends in `-none`; finish checks it like any other cell, and summary reports the none arm without
+paired comparisons.
 """
 from __future__ import annotations
 
@@ -52,6 +61,8 @@ REPO = os.path.dirname(os.path.dirname(HERE))
 CONTRIB_ROOT = os.environ.get("AAMR_CONTRIB_ROOT", os.path.join(REPO, "data", "contrib"))
 POOLS = os.path.join(HERE, "contrib", "pools.json")
 ARMS = ["none", "placebo", "retrieved_task"]
+# The split every game of a pool must come from; a pool not named here is a train pool.
+POOL_SPLITS = {"valid_seen": "valid_seen/"}
 PROMPT_TEMPLATE = os.path.join(HERE, "instrument", "prompt_template.txt")
 FIXED_FILES = {"agent": os.path.join(HERE, "agent.py"), "placebo": os.path.join(HERE, "instrument", "placebo.txt"),
                "bank": os.path.join(HERE, "data", "bank.jsonl"), "prompt_template": PROMPT_TEMPLATE}
@@ -71,7 +82,13 @@ REFERENCE_PROFILE = "reference"
 ARCHIVE_PROFILES = {
     "reference": {"class": "primary", "archive": "json_2.1.2_tw-pddl.zip",
                   "manifest": os.path.join(HERE, "contrib", "archive_manifest_reference.json"),
-                  "games_canonical_sha256": "643701c5bb9683c6b3ccc7007d52dc423ee6793eb5eed1d95fc0399276bc240e"},
+                  "games_canonical_sha256": "643701c5bb9683c6b3ccc7007d52dc423ee6793eb5eed1d95fc0399276bc240e",
+                  # Further games of the same archive, each file pinned by its own canonical digest. The valid_seen
+                  # one was written by build_data.py --valid-seen-pools from the copy whose train games match the
+                  # main manifest. A card's games_canonical_sha256 stays the main manifest's.
+                  "supplements": [
+                      {"manifest": os.path.join(HERE, "contrib", "archive_manifest_reference_valid_seen.json"),
+                       "games_canonical_sha256": "4e53017fa6b6f9de299a5bbfd185459783096231f93edd931115be3a1fd5fe72"}]},
     "older-json_2.1.1": {"class": "sensitivity", "archive": "json_2.1.1_tw-pddl.zip", "manifest": None,
                          "games_canonical_sha256": None},
 }
@@ -175,9 +192,12 @@ def cmd_prepare(a) -> None:
     if a.pool not in pools or a.block not in pools[a.pool]["blocks"]:
         sys.exit(f"unknown pool/block {a.pool}/{a.block}; see {POOLS}")
     games = pools[a.pool]["blocks"][a.block]
-    if any(not g.startswith("train/") for g in games):
-        sys.exit("refusing: a block game is outside train")
-    arms = ARMS + (["mismatched_type"] if a.with_mismatched else [])
+    split = POOL_SPLITS.get(a.pool, "train/")
+    if any("valid_unseen" in g or not g.startswith(split) for g in games):
+        sys.exit(f"refusing: a block game is outside {split.rstrip('/')}")
+    if a.none_only and a.with_mismatched:
+        sys.exit("refusing: --none-only and --with-mismatched exclude each other")
+    arms = ["none"] if a.none_only else ARMS + (["mismatched_type"] if a.with_mismatched else [])
     profile = ARCHIVE_PROFILES.get(a.archive_profile)
     if profile is None:
         sys.exit(f"unknown archive profile {a.archive_profile}; known: {sorted(ARCHIVE_PROFILES)}")
@@ -197,6 +217,8 @@ def cmd_prepare(a) -> None:
     cid = cell_id(a.pool, a.block, a.replicate, a.min_tokens, fr, cfg["model"], prompt)
     if a.with_mismatched:
         cid += "-mis"
+    if a.none_only:
+        cid += "-none"
     if a.archive_profile != REFERENCE_PROFILE:
         cid += "-a" + a.archive_profile  # a non-reference archive is never pooled with reference cells
     d = os.path.join(CONTRIB_ROOT, cid)
@@ -282,6 +304,21 @@ def load_manifest(profile_name: str) -> dict:
     if digest != profile["games_canonical_sha256"]:
         raise CellError(f"the {profile_name} archive manifest has canonical digest {digest}, not the pinned "
                         f"{profile['games_canonical_sha256']}; refusing to trust it")
+    games = dict(games)
+    for sup in profile.get("supplements") or []:
+        try:
+            with open(sup["manifest"], encoding="utf-8") as f:
+                extra = json.load(f)["games"]
+        except (OSError, ValueError, KeyError) as e:
+            raise CellError(f"cannot read the {profile_name} supplementary manifest {sup['manifest']}: {e}") from e
+        digest = canonical_sha256(extra)
+        if digest != sup["games_canonical_sha256"]:
+            raise CellError(f"the {profile_name} supplementary manifest {os.path.basename(sup['manifest'])} has "
+                            f"canonical digest {digest}, not the pinned {sup['games_canonical_sha256']}; "
+                            "refusing to trust it")
+        if any(games.get(g, d) != d for g, d in extra.items()):
+            raise CellError(f"the {profile_name} supplementary manifest disagrees with the main manifest")
+        games.update(extra)
     return games
 
 
@@ -809,6 +846,7 @@ def summarise(recs: list, card: dict) -> dict:
     pairs = [("placebo", "none"), ("retrieved_task", "placebo"), ("retrieved_task", "none")]
     if "mismatched_type" in arms:
         pairs += [("mismatched_type", "placebo"), ("retrieved_task", "mismatched_type")]
+    pairs = [(a, b) for a, b in pairs if a in arms and b in arms]  # a --none-only cell has no pair
     for a, b in pairs:
         g = sum(by[u][a]["solved"] and not by[u][b]["solved"] for u in full)
         l = sum(by[u][b]["solved"] and not by[u][a]["solved"] for u in full)
@@ -848,6 +886,8 @@ def main(argv=None) -> None:
                         "can be prepared (today: reference)")
     p.add_argument("--with-mismatched", action="store_true",
                    help="add the mismatched_type arm (walkthroughs of other task types, length-matched)")
+    p.add_argument("--none-only", action="store_true",
+                   help="schedule only the arm none (rung 0 of #172); the cell id gets the suffix -none")
     p.set_defaults(f=cmd_prepare)
     for name, f in (("run", cmd_run), ("finish", cmd_finish), ("summary", cmd_summary)):
         q = sub.add_parser(name)
