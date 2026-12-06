@@ -266,7 +266,7 @@ before any cell was pooled.
 - The bank is then frozen, hashed and published once.
 
 **Rung 0 on all 140 `valid_seen` games** (direction D2, issue #172) is single-arm too: seven blocks of 20 games, the no-memory arm only, 3 replicates per block, with all replicates of a block on one machine.
-- Its blocks are not in `tools/alfworld_ladder/contrib/pools.json`, which holds only `train` blocks. They are frozen and published on #172 before the first one is assigned.
+- Its seven frozen blocks (B00–B06) are the pool `valid_seen` in `tools/alfworld_ladder/contrib/pools.json` (see the status at the top of this page). Blocks and replicates are assigned on #172; run only the block and replicate assigned to you there.
 
 **Single-arm jobs are assigned like cells.** Ask on #179 or in the job's issue, with your GPU and what you can run. The maintainer assigns your block or game range at random and records it. Run only what is assigned to you.
 
