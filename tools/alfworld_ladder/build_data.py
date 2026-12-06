@@ -12,11 +12,23 @@ Outputs:
   (task type, objects, receptacle, scene), so two trials of the same task are one family.
 - data_manifest.json: counts and seeds.
 valid_unseen is never read.
+
+Frozen valid_seen blocks for volunteer cells (rung 0 of issue #172), a separate mode that replays nothing and needs
+only the game files (no alfworld import):
+    python3 build_data.py --data-root ~/test-a-feasibility/alfworld_data/json_2.1.1 \
+        --valid-seen-pools contrib/pools.json
+writes the pool "valid_seen" into that pools file (other pools are kept byte for byte) and the SHA-256 of every
+valid_seen game.tw-pddl into contrib/archive_manifest_reference_valid_seen.json next to it. The 140 games are dealt
+into 7 blocks of 20 by valid_seen_blocks(): per task type in TYPES order, the sorted ids shuffled with
+random.Random(VALID_SEEN_BLOCK_SEED), then game i goes to block i % 7, so every block has 2 or 3 games of each type.
+The pool records games_sha256 (sha256 of json.dumps(sorted(games)), the formula of a card's block_games_sha256) and
+blocks_sha256 (sha256 of the block dict, sorted keys, no whitespace), which binds the order and the assignment.
 """
 from __future__ import annotations
 
 import argparse
 import glob
+import hashlib
 import json
 import os
 import random
@@ -24,6 +36,15 @@ from multiprocessing import Pool
 
 TYPES = ["pick_and_place_simple", "look_at_obj_in_light", "pick_clean_then_place_in_recep",
          "pick_heat_then_place_in_recep", "pick_cool_then_place_in_recep", "pick_two_obj_and_place"]
+
+
+# Frozen valid_seen blocks (see the module docstring). Changing any of these changes every block: never do it for a
+# pool that cells have used; add a new pool instead.
+VALID_SEEN_POOL = "valid_seen"
+VALID_SEEN_BLOCK_SEED = 0
+VALID_SEEN_N_BLOCKS = 7
+VALID_SEEN_BLOCK_SIZE = 20
+VALID_SEEN_MANIFEST = "archive_manifest_reference_valid_seen.json"
 
 
 def task_id(split: str, game_dir: str, root: str) -> str:
@@ -63,15 +84,101 @@ def replay(args):
         env.close()
 
 
+def canonical_sha256(obj) -> str:
+    return hashlib.sha256(json.dumps(obj, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+def valid_seen_blocks(units: list, seed: int = VALID_SEEN_BLOCK_SEED, n_blocks: int = VALID_SEEN_N_BLOCKS,
+                      size: int = VALID_SEEN_BLOCK_SIZE) -> dict:
+    """Deal the valid_seen games into n_blocks frozen blocks of size games, type-stratified and deterministic.
+
+    The result depends only on the set of ids and the seed, not on the order they are given in. Raises ValueError
+    unless there are exactly n_blocks * size distinct valid_seen ids of the six known task types.
+    """
+    units = sorted(set(units))
+    if len(units) != n_blocks * size:
+        raise ValueError(f"expected {n_blocks * size} distinct valid_seen games, got {len(units)}")
+    if any(not u.startswith("valid_seen/") for u in units):
+        raise ValueError("a game is outside valid_seen (valid_unseen and train are never blocked here)")
+    if any(ttype_of(u) not in TYPES for u in units):
+        raise ValueError("a game has an unknown task type")
+    rng = random.Random(seed)
+    order = []
+    for ty in TYPES:
+        same = [u for u in units if ttype_of(u) == ty]
+        rng.shuffle(same)
+        order += same
+    blocks = {f"B{i:02d}": [] for i in range(n_blocks)}
+    for i, g in enumerate(order):
+        blocks[f"B{i % n_blocks:02d}"].append(g)
+    return blocks
+
+
+def valid_seen_pool(units: list, seed: int = VALID_SEEN_BLOCK_SEED) -> dict:
+    """The pools.json entry for the frozen valid_seen blocks."""
+    blocks = valid_seen_blocks(units, seed)
+    games = sorted(g for b in blocks.values() for g in b)
+    return {
+        "description": ("the 140 public ALFWorld valid_seen games in 7 frozen blocks of 20 (rung 0 of issue #172: "
+                        "the no-memory arm on a volunteer's machine, `placebo_check.py prepare --pool valid_seen "
+                        "--none-only`). Dealt by build_data.py valid_seen_blocks: per task type, sorted ids shuffled "
+                        f"with random.Random({seed}), game i to block i % 7. These are the lab's V1-V3 unit games, "
+                        "not held out from them. valid_unseen is never used"),
+        "split": "valid_seen", "type_balanced": True, "seed": seed,
+        "games_sha256": hashlib.sha256(json.dumps(games).encode()).hexdigest(),
+        "blocks_sha256": canonical_sha256(blocks),
+        "blocks": blocks,
+    }
+
+
+def write_valid_seen_pools(root: str, pools_path: str, seed: int = VALID_SEEN_BLOCK_SEED) -> dict:
+    """Write the valid_seen pool into pools_path and the game.tw-pddl manifest of its games next to it."""
+    units = sorted(task_id("valid_seen", os.path.dirname(g), root)
+                   for g in glob.glob(os.path.join(root, "valid_seen", "*", "*", "game.tw-pddl")))
+    entry = valid_seen_pool(units, seed)
+    digests = {}
+    for u in units:
+        with open(os.path.join(root, *u.split("/"), "game.tw-pddl"), "rb") as f:
+            digests[u] = hashlib.sha256(f.read()).hexdigest()
+    with open(pools_path, encoding="utf-8") as f:
+        pools = json.load(f)
+    pools[VALID_SEEN_POOL] = entry
+    with open(pools_path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(pools, indent=1))
+    manifest = {
+        "_comment": ("Trusted SHA-256 of game.tw-pddl for every game of the valid_seen pool in pools.json, written by "
+                     "build_data.py --valid-seen-pools from the lab's reference copy (the same json_2.1.2_tw-pddl.zip "
+                     "extraction whose train games match archive_manifest_reference.json). It supplements that "
+                     "manifest for the reference profile; placebo_check.py pins the canonical digest of `games` "
+                     "(sorted keys, no whitespace); never edit."),
+        "profile": "reference", "archive": "json_2.1.2_tw-pddl.zip", "file": "game.tw-pddl",
+        "games": digests, "games_canonical_sha256": canonical_sha256(digests),
+    }
+    with open(os.path.join(os.path.dirname(os.path.abspath(pools_path)), VALID_SEEN_MANIFEST), "w",
+              encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(manifest, indent=1, sort_keys=True))
+    return {"pool": VALID_SEEN_POOL, "games": len(units), "blocks": len(entry["blocks"]),
+            "games_sha256": entry["games_sha256"], "blocks_sha256": entry["blocks_sha256"],
+            "manifest_games_canonical_sha256": manifest["games_canonical_sha256"], "valid_unseen_read": False}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data-root", required=True)
-    ap.add_argument("--out", required=True)
+    ap.add_argument("--out", help="output folder of units, bank and families (required unless --valid-seen-pools)")
+    ap.add_argument("--valid-seen-pools", metavar="POOLS_JSON",
+                    help="only write the frozen valid_seen blocks into this pools file (and the game manifest "
+                         "next to it); no bank replay")
     ap.add_argument("--per-type", type=int, default=120)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--workers", type=int, default=6)
     a = ap.parse_args()
     root = os.path.expanduser(a.data_root)
+    if a.valid_seen_pools:
+        print(json.dumps(write_valid_seen_pools(root, a.valid_seen_pools)))
+        return
+    if not a.out:
+        ap.error("--out is required unless --valid-seen-pools is given")
 
     units = sorted(task_id("valid_seen", os.path.dirname(g), root)
                    for g in glob.glob(os.path.join(root, "valid_seen", "*", "*", "game.tw-pddl")))
