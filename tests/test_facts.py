@@ -218,9 +218,24 @@ def test_sentence_rules_respect_negation_assignment_and_file_names(rules):
         "No volunteer can run rung 0 now without an assignment on #172.",
         "The lab cannot run placebo_check.py to re-run games on its own GPU.",
         "A check that needs a GPU re-run on the lab's GPU waits until the lab can run it.",
+        "The open GPU jobs are building the bank (#181) and rung 0 (pool valid_seen in pools.json), which runs only "
+        "on the block and replicate assigned to you on #172.",
     ]
     for text in clean:
         assert keys(text) == set(), text
-    assert keys("The lab re-runs placebo_check.py on its own GPU.") == {"lab_gpu_rerun"}
-    assert keys("You can run rung 0 now.") == {"rung0_run_now"}
-    assert keys("Open GPU jobs include rung 0! Do not forget to open a PR.") == {"rung0_run_now"}
+    caught = [
+        ("lab_gpu_rerun", "The lab re-runs placebo_check.py on its own GPU."),
+        ("lab_gpu_rerun", "The lab re-runs the no-memory arm on its own GPU."),     # "no-memory" is not a negation
+        ("rung0_run_now", "You can run rung 0 now."),
+        ("rung0_run_now", "Open GPU jobs include rung 0! Do not forget to open a PR."),
+        ("rung0_run_now", "Rung 0 (the no-memory arm) can be run now."),
+        ("rung0_run_now", "Open GPU jobs include rung 0 (the no-memory arm)."),
+        ("rung0_run_now", "What can be run now:\n- rung 0 (the no-memory arm)"),
+        ("rung0_run_now", "Without an assignment, you can run rung 0 now."),
+        ("rung0_run_now", "Rung 0 (with placebo_check.py) can be run now."),
+        ("rung0_run_now", "You can run rung 0 with placebo_check.py now."),
+        ("rung0_run_now", "Open GPU jobs (see VOLUNTEER_COMPUTE.md) include rung 0."),
+        ("rung0_run_now", "Jobs that can be run now (see pools.json):\n- rung 0 (#172)"),
+    ]
+    for key, text in caught:
+        assert keys(text) == {key}, text
