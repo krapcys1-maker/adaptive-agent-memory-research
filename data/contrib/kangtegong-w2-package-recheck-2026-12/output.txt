@@ -1,0 +1,125 @@
+== independent re-check of autolab-alfworld-ladder-r4-v6-w2 ==
+units in the run: 206; seed 0; z = 1.959964; SESOI = 0.12; bootstrap seed 20261116, 2000 replicates, tolerance 0.03
+PASS   protocol: n_units = number of run units = 206
+PASS   per_unit.csv: 206 analysed rows in each of the three arms  | experience_memory 206 / none 206 / placebo 206
+
+-- 1. headline solved rates and paired contrasts (Wald, z = 1.96, SESOI 0.12)
+PASS   solved rate experience_memory = 0.56 (README)  | 115/206 = 0.558252
+PASS   solved rate none = 0.58 (README)  | 119/206 = 0.577670
+PASS   solved rate placebo = 0.51 (README)  | 106/206 = 0.514563
+PASS   contrast experience_memory - placebo  | diff +0.043689 [-0.025319, +0.112698], 31 gains / 22 losses of n 206, state equivalent
+PASS   contrast experience_memory - none  | diff -0.019417 [-0.093068, +0.054233], 28 gains / 32 losses of n 206, state equivalent
+PASS   contrast placebo - none  | diff -0.063107 [-0.130504, +0.004291], 19 gains / 32 losses of n 206, state inconclusive
+
+-- 2. measurement checks per step by arm (sum of counter / sum of steps)
+PASS   README rate experience_memory.empty_retries = 0.000  | recomputed 0.000000
+PASS   README rate experience_memory.invalid_actions = 0.358  | recomputed 0.358467
+PASS   README rate experience_memory.invalid_no_action_tag = 0.166  | recomputed 0.165977
+PASS   README rate experience_memory.truncated = 0.116  | recomputed 0.115556
+PASS   README rate experience_memory.untagged_not_truncated = 0.052  | recomputed 0.052261
+PASS   README rate none.empty_retries = 0.000  | recomputed 0.000000
+PASS   README rate none.invalid_actions = 0.236  | recomputed 0.235953
+PASS   README rate none.invalid_no_action_tag = 0.100  | recomputed 0.100042
+PASS   README rate none.truncated = 0.090  | recomputed 0.089674
+PASS   README rate none.untagged_not_truncated = 0.011  | recomputed 0.011209
+PASS   README rate placebo.empty_retries = 0.000  | recomputed 0.000000
+PASS   README rate placebo.invalid_actions = 0.278  | recomputed 0.277824
+PASS   README rate placebo.invalid_no_action_tag = 0.153  | recomputed 0.153239
+PASS   README rate placebo.truncated = 0.099  | recomputed 0.098976
+PASS   README rate placebo.untagged_not_truncated = 0.056  | recomputed 0.055786
+PASS   registry rates.experience_memory.content_tokens = 25.8734  | recomputed 25.873410
+PASS   registry rates.experience_memory.empty_retries = 0.0  | recomputed 0.000000
+PASS   registry rates.experience_memory.invalid_actions = 0.3585  | recomputed 0.358467
+PASS   registry rates.experience_memory.invalid_no_action_tag = 0.166  | recomputed 0.165977
+PASS   registry rates.experience_memory.matched_block_tokens = 28.3991  | recomputed 28.399080
+PASS   registry rates.experience_memory.min_tokens = 0.2526  | recomputed 0.252567
+PASS   registry rates.experience_memory.package_excluded_items = 0.0  | recomputed 0.000000
+PASS   registry rates.experience_memory.prompt_parity_mismatch_steps = 0.0  | recomputed 0.000000
+PASS   registry rates.experience_memory.prompt_parity_steps = 1.0  | recomputed 1.000000
+PASS   registry rates.experience_memory.sources_parity = 0.0316  | recomputed 0.031571
+PASS   registry rates.experience_memory.truncated = 0.1156  | recomputed 0.115556
+PASS   registry rates.experience_memory.untagged_not_truncated = 0.0523  | recomputed 0.052261
+PASS   registry rates.none.content_tokens = 0.0  | recomputed 0.000000
+PASS   registry rates.none.empty_retries = 0.0  | recomputed 0.000000
+PASS   registry rates.none.invalid_actions = 0.236  | recomputed 0.235953
+PASS   registry rates.none.invalid_no_action_tag = 0.1  | recomputed 0.100042
+PASS   registry rates.none.matched_block_tokens = 0.0  | recomputed 0.000000
+PASS   registry rates.none.min_tokens = 0.2309  | recomputed 0.230909
+PASS   registry rates.none.package_excluded_items = 0.0  | recomputed 0.000000
+PASS   registry rates.none.prompt_parity_mismatch_steps = 0.0  | recomputed 0.000000
+PASS   registry rates.none.prompt_parity_steps = 1.0  | recomputed 1.000000
+PASS   registry rates.none.sources_parity = 0.0  | recomputed 0.000000
+PASS   registry rates.none.truncated = 0.0897  | recomputed 0.089674
+PASS   registry rates.none.untagged_not_truncated = 0.0112  | recomputed 0.011209
+PASS   registry rates.placebo.content_tokens = 0.0  | recomputed 0.000000
+PASS   registry rates.placebo.empty_retries = 0.0  | recomputed 0.000000
+PASS   registry rates.placebo.invalid_actions = 0.2778  | recomputed 0.277824
+PASS   registry rates.placebo.invalid_no_action_tag = 0.1532  | recomputed 0.153239
+PASS   registry rates.placebo.matched_block_tokens = 25.6512  | recomputed 25.651163
+PASS   registry rates.placebo.min_tokens = 0.2281  | recomputed 0.228128
+PASS   registry rates.placebo.package_excluded_items = 0.0  | recomputed 0.000000
+PASS   registry rates.placebo.prompt_parity_mismatch_steps = 0.0  | recomputed 0.000000
+PASS   registry rates.placebo.prompt_parity_steps = 1.0  | recomputed 1.000000
+PASS   registry rates.placebo.sources_parity = 0.0  | recomputed 0.000000
+PASS   registry rates.placebo.truncated = 0.099  | recomputed 0.098976
+PASS   registry rates.placebo.untagged_not_truncated = 0.0558  | recomputed 0.055786
+
+-- 3. process balance (audit:f6da43feb3ce7e99): variant - placebo per step, seeded bootstrap interval
+PASS   process_balance content_tokens  | diff +25.873410 [+24.168298, +27.837980], imbalanced
+PASS   process_balance empty_retries  | diff +0.000000 [+0.000000, +0.000000], balanced, format counter under imbalance_only
+PASS   process_balance invalid_actions  | diff +0.080644 [+0.051007, +0.111209], imbalanced
+PASS   process_balance invalid_no_action_tag  | diff +0.012738 [-0.007009, +0.031988], unresolved
+PASS   process_balance matched_block_tokens  | diff +2.747918 [+1.266166, +4.450593], imbalanced
+PASS   process_balance min_tokens  | diff +0.024439 [+0.011221, +0.039723], unresolved
+PASS   process_balance package_excluded_items  | state not_computable (coverage {'variant': 206, 'placebo': 0, 'complete_pairs': 0, 'pairs': 206})
+PASS   process_balance prompt_parity_mismatch_steps  | diff +0.000000 [+0.000000, +0.000000], balanced
+PASS   process_balance prompt_parity_steps  | diff +0.000000 [+0.000000, +0.000000], balanced
+PASS   process_balance sources_parity  | state not_computable (coverage {'variant': 206, 'placebo': 0, 'complete_pairs': 0, 'pairs': 206})
+PASS   process_balance truncated  | diff +0.016580 [-0.004114, +0.037532], unresolved
+PASS   process_balance untagged_not_truncated  | diff -0.003526 [-0.015266, +0.008329], balanced, format counter under imbalance_only
+
+-- 4. per-episode means (README table, 3 decimals)
+PASS   per-episode mean experience_memory.content_tokens = 819.534 over 206 values  | recomputed 819.533981
+PASS   per-episode mean experience_memory.matched_block_tokens = 899.534 over 206 values  | recomputed 899.533981
+PASS   per-episode mean experience_memory.memory_similarity = 0.618 over 206 values  | recomputed 0.618496
+PASS   per-episode mean experience_memory.memory_tokens = 899.534 over 206 values  | recomputed 899.533981
+PASS   per-episode mean experience_memory.sources_parity = 1.000 over 206 values  | recomputed 1.000000
+PASS   per-episode mean experience_memory.steps = 31.675 over 206 values  | recomputed 31.674757
+PASS   per-episode mean experience_memory.tokens = 90637.699 over 206 values  | recomputed 90637.699029
+PASS   per-episode mean experience_memory.top1_similarity = 0.698 over 206 values  | recomputed 0.697719
+PASS   per-episode mean placebo.memory_tokens = 899.869 over 206 values  | recomputed 899.868932
+PASS   per-episode mean placebo.steps = 35.068 over 206 values  | recomputed 35.067961
+PASS   per-episode mean placebo.tokens = 100131.432 over 206 values  | recomputed 100131.432039
+PASS   per-episode mean none.steps = 34.646 over 206 values  | recomputed 34.645631
+PASS   per-episode mean none.tokens = 68639.490 over 206 values  | recomputed 68639.490291
+
+-- 5. erratum 2026-12-01: per-step registry values vs per-episode values
+total steps: experience_memory 6525, placebo 7224 (means 31.675 vs 35.068 per episode)
+PASS   sources_parity: registry rate 0.0316 = 206 episode values of 1.0 / 6525 steps  | 206/6525 = 0.031571; per episode the value is 1.0 in every episode
+PASS   matched_block_tokens: erratum numbers (28.3991 vs 25.6512 per step, +2.7479; per episode identical in both arms; placebo length-matched: per-game memory_tokens diff -4..+5, mean +0.335, max relative gap 0.8%)  | matched_block_tokens per-game diff all 0; memory_tokens placebo - em -4..+5, mean +0.334951, max relative gap 0.008000; max block_length_diff 0.0080
+
+scan of all 12 registry metrics: per-step rate difference vs per-episode difference
+metric                            em/step placebo/step  diff/step  state            diff/episode  kind
+content_tokens                    25.8734       0.0000   +25.8734  imbalanced            819.534  per-episode quantity
+empty_retries                      0.0000       0.0000    +0.0000  balanced                    0  step-event counter
+invalid_actions                    0.3585       0.2778    +0.0806  imbalanced             1.6117  step-event counter
+invalid_no_action_tag              0.1660       0.1532    +0.0127  unresolved            -0.1165  step-event counter
+matched_block_tokens              28.3991      25.6512    +2.7479  imbalanced                  0  per-episode quantity
+min_tokens                         0.2526       0.2281    +0.0244  unresolved                  0  per-episode quantity
+package_excluded_items             0.0000       0.0000       +nan  not_computable n/a (one-sided)  per-episode quantity
+prompt_parity_mismatch_steps       0.0000       0.0000    +0.0000  balanced                    0  step-event counter
+prompt_parity_steps                1.0000       1.0000    +0.0000  balanced              -3.3932  equals steps itself
+sources_parity                     0.0316       0.0000       +nan  not_computable n/a (one-sided)  per-episode quantity
+truncated                          0.1156       0.0990    +0.0166  unresolved             0.1893  step-event counter
+untagged_not_truncated             0.0523       0.0558    -0.0035  balanced               -0.301  step-event counter
+PASS   min_tokens is a third per-episode constant divided by steps (8 in every row of every arm; per-episode difference exactly 0; registry shows +0.0244 [0.0112, 0.0397] 'unresolved', not covered by the erratum)
+PASS   content_tokens also mixes units (episode-level 819.534 vs 0 divided by steps); its imbalance is real per episode, the per-step magnitude is not interpretable
+
+-- 6. instrument-sensitivity certificate: internal consistency of the aggregates
+PASS   oracle - placebo diff 0.366667 = (gains - losses)/n and README '+0.367, n = 30'  | (12 - 1)/30 = 0.366667
+PASS   solve rates 0.8333 / 0.4667 are whole counts that agree with gains - losses  | oracle 25/30, placebo 14/30, 25 - 14 = gains - losses = 11
+PASS   p_sign 0.00170898 = one-sided sign test P(X >= 12 | 13, 1/2)  | recomputed 0.00170898
+PASS   verdict pass: diff >= min_diff 0.24 at the first look (n_first 30)
+PASS   earlier certificate: verdict 'fail' is reason_code 'not_evaluated' (environment failure before the oracle rung), not a measurement failure
+
+== summary: 93 comparisons passed, 0 differ ==
