@@ -202,7 +202,7 @@ reports the cell complete, it is checked like any other cell, under the same cel
    - The cell passes the lab's code checks: completeness, settings, pinned files and family separation.
    - It also passes the CPU replay of all its action sequences, described above.
 2. **A small spot-check, for every cell that enters a report.**
-   - **What is re-run.** The lab re-runs 5 of the cell's 20 games on its own hardware, with all of the cell's arms,
+   - **What is re-run.** The lab re-runs 5 of the cell's 20 games on a GPU, with all of the cell's arms,
      its replicate seed and its settings. That is 15 episodes for a three-arm cell.
    - **Which games.** The 5 with the lowest `sha256(salt + cell id + game path)`, where the random salt is committed
      to this repository before the draw.
@@ -224,6 +224,8 @@ reports the cell complete, it is checked like any other cell, under the same cel
    in full on another GPU. The results are reported next to the cell.
 4. **A cell is *validated* when steps 1 and 2 pass.** Whether a cell is drawn for step 3 never decides its
    contributor's credit. The cell keeps its class, primary or sensitivity, whatever steps 2 and 3 show.
+
+**Steps 2 and 3 at present.** The lab runs no GPU measurements at present; volunteers run on their own hardware, and a check that needs a GPU re-run by the lab waits until the lab can run it. Until then a merged cell that passed step 1 is listed as awaiting its lab spot-check in the [results table](../challenges/RESULTS.md).
 
 **Outliers.** A cell is compared with other runs of the same block, never with other blocks. The threshold for "far from the others" is set in advance. Outlying cells are reported, not silently dropped.
 
