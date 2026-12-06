@@ -177,6 +177,13 @@ class Rung0FlipsTests(unittest.TestCase):
 
     def test_baseline_run_bound_to_repeat_is_not_double_counted(self):
         self.data["comparison"]["baseline_run_id"] = "r0"
+        # This baseline run is repeat r0 for every unit with a paired baseline.
+        # Record the previously absent r0 result for "missing" so its baseline
+        # value is consistent with the identified repeat rather than a separate run.
+        self.data["attempts"].append({
+            "unit": "missing", "repeat_id": "r0", "attempt": 1,
+            "status": "completed", "solved": 0
+        })
         row = self.results()["agreement"]
         self.assertTrue(row["baseline_run_in_reference_repeats"])
         self.assertEqual(row["reference_observations"], 3)
@@ -230,4 +237,4 @@ class Rung0FlipsTests(unittest.TestCase):
                 capture_output=True, text=True, encoding="utf-8", timeout=30
             )
         self.assertEqual(result.returncode, 2)
-        self.assertIn("Invalid schema", result.stderr)
+        self.assertIn("Unsupported input schema", result.stderr)
