@@ -13,7 +13,7 @@ FIXTURES = Path(__file__).resolve().parents[1] / "data/contrib/rung0-flip-contra
 
 class Rung0FlipsTests(unittest.TestCase):
     def setUp(self):
-        self.data = json.loads((FIXTURES / "fixture.json").read_text())
+        self.data = json.loads((FIXTURES / "fixture.json").read_text(encoding="utf-8"))
 
     def results(self):
         return {r["unit"]: r for r in classify(self.data)["rows"]}
@@ -181,3 +181,53 @@ class Rung0FlipsTests(unittest.TestCase):
         self.assertTrue(row["baseline_run_in_reference_repeats"])
         self.assertEqual(row["reference_observations"], 3)
         self.assertEqual(row["reference_support"], [1])
+
+    def test_both_unsolved_is_a_no_flip(self):
+        self.data["comparison"]["outcomes"]["unchanged"] = [0, 0]
+        row = self.results()["unchanged"]
+        self.assertEqual(row["outcome"], "both_unsolved")
+        self.assertEqual(row["interpretation"], "no_flip")
+
+    def test_missing_attempt_is_not_a_completed_observation(self):
+        self.data["attempts"].append({
+            "unit": "missing", "repeat_id": "r0", "attempt": 1,
+            "status": "missing", "solved": None, "reason": "Synthetic missing record"
+        })
+        row = self.results()["missing"]
+        self.assertEqual(row["completed_repeats"], 0)
+        self.assertEqual(row["reference_support"], [0])
+
+    def test_retry_after_missing_is_rejected(self):
+        self.data["attempts"].extend([
+            {"unit": "missing", "repeat_id": "r0", "attempt": 1,
+             "status": "missing", "solved": None, "reason": "Synthetic missing record"},
+            {"unit": "missing", "repeat_id": "r0", "attempt": 2,
+             "status": "completed", "solved": 0}
+        ])
+        with self.assertRaisesRegex(ValueError, "Retries require a previous infrastructure error"):
+            classify(self.data)
+
+    def test_blank_independence_reference_is_rejected(self):
+        self.data["independence_ref"] = "   "
+        with self.assertRaisesRegex(ValueError, "Invalid design reference"):
+            classify(self.data)
+
+    def test_duplicate_seeds_are_rejected(self):
+        self.data["repeats"][1]["seed"] = self.data["repeats"][0]["seed"]
+        with self.assertRaisesRegex(ValueError, "Duplicate seed"):
+            classify(self.data)
+
+    def test_cli_invalid_input_exits_two(self):
+        import subprocess
+        import sys
+        import tempfile
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "invalid.json"
+            path.write_text('{"schema":"not-a-schema"}', encoding="utf-8")
+            script = Path(__file__).resolve().parents[1] / "tools/alfworld_cpu/rung0_flips.py"
+            result = subprocess.run(
+                [sys.executable, str(script), str(path)],
+                capture_output=True, text=True, encoding="utf-8", timeout=30
+            )
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("Invalid schema", result.stderr)
