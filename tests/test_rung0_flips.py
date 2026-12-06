@@ -139,7 +139,7 @@ class Rung0FlipsTests(unittest.TestCase):
         rows = {r["unit"]: r for r in output["rows"]}
         self.assertEqual(rows["agreement"]["reference_support"], [1])
         self.assertEqual(rows["mixed"]["reference_support"], [0, 1])
-        self.assertEqual(rows["missing"]["reference_support"], [])
+        self.assertEqual(rows["missing"]["reference_support"], [0])
 
     def test_separate_comparison_baseline_is_counted_in_reference_support(self):
         row = self.results()["mixed"]
@@ -174,3 +174,10 @@ class Rung0FlipsTests(unittest.TestCase):
         )
         with self.assertRaisesRegex(ValueError, "Candidate configuration equals baseline"):
             classify(self.data)
+
+    def test_baseline_run_bound_to_repeat_is_not_double_counted(self):
+        self.data["comparison"]["baseline_run_id"] = "r0"
+        row = self.results()["agreement"]
+        self.assertTrue(row["baseline_run_in_reference_repeats"])
+        self.assertEqual(row["reference_observations"], 3)
+        self.assertEqual(row["reference_support"], [1])
