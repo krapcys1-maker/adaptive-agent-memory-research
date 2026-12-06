@@ -2,7 +2,7 @@
 
 Contributions are welcome at three depths, and only the last one needs a background in memory research.
 
-**How your work is credited:** validated cells, merged substantive pull requests and written reviews or replications make you a co-author of the next report. Smaller contributions are thanked by name. The exact rules are in [AUTHORSHIP.md](AUTHORSHIP.md).
+**How your work is credited:** any one of these, contributed before the report's cut-off (announced in [#84](../../issues/84)), makes you a co-author of the next report: a validated cell included in its results, a merged substantive pull request it relies on, or a written review or independent replication of a result in it. Smaller contributions are thanked by name. The exact rules are in [AUTHORSHIP.md](AUTHORSHIP.md).
 
 ## Quick start
 
@@ -13,9 +13,10 @@ python -m pip install -r requirements-dev.txt
 python tasks.py check
 ```
 
-`python tasks.py check` runs every gate CI runs, in the order CI runs them, and
-exits non-zero if any of them fails. It is the answer to *"did I break
-anything?"* and the one command a pull request must pass. It takes about five to six minutes (321 s measured once on one Windows machine, when the suite had 2,661 tests with 21 skipped; the suite has grown since, and the CI run shows the current count), almost all of it the test suite, once the one-time install (about 230 MB, mostly `transformers`, which is needed only to import one frozen audit script) is done. CI also runs the memory module's tests on Python 3.14 and a diff guard on `memory/events.jsonl`, which `check` does not. Use a full clone (no `--depth`), because one audit test reads an old commit with `git show`; on Windows, if git prints "Filename too long", run `git config --global core.longpaths true` first.
+`python tasks.py check` runs four of CI's jobs (Tests, Project-memory integrity, Repository claim audit and
+Autolab package verification), in the order CI runs them, and exits non-zero if any of them fails. It is the
+answer to *"did I break anything?"* and the one command to run before you open a pull request; the pull request
+must also pass CI. It takes about five to six minutes (321 s measured once on one Windows machine, when the suite had 2,661 tests with 21 skipped; the suite has grown since, and the CI run shows the current count), almost all of it the test suite, once the one-time install (about 230 MB, mostly `transformers`, which is needed only to import one frozen audit script) is done. CI also runs jobs that `check` does not: the memory module's tests on Python 3.14, the kernel mutation checks, the LifeSim suites on Windows and macOS, and a guard against rewrites of `memory/events.jsonl`. Use a full clone (no `--depth`), because one audit test reads an old commit with `git show`; on Windows, if git prints "Filename too long", run `git config --global core.longpaths true` first.
 
 The test suite should pass with no failures. A green run still reports some
 skipped tests. Most need optional local inputs that a fresh clone does not have
@@ -64,11 +65,11 @@ Two issue templates exist for contributions that are not code: a [reproduction r
 
 If you have a GPU with about 12 GB of memory, the most valuable thing you can give is compute.
 
-**What a cell is.** Experiments are split into cells: two arms on a block of 20 frozen tasks, with one seed, run on your machine and submitted as a small pull request (a configuration card plus per-episode results). That is about 2 hours on a 12 GB GPU.
+**What a cell is.** Experiments are split into cells: the arms of one pre-registered comparison (three for the placebo check) on a block of 20 frozen tasks, with one seed, run on your machine and submitted as a small pull request (a configuration card plus per-episode results). That is about 2 hours on a 12 GB GPU.
 
-**Why both arms run on your machine.** Your differences are paired, which removes differences in level between machines. It does not remove differences in effect, so the primary analysis uses cells on the reference configuration, and the maintainer assigns blocks at random.
+**Why all arms of a cell run on your machine.** Your differences are paired, which removes differences in level between machines. It does not remove differences in effect, so the primary analysis uses cells on the reference configuration, and the maintainer assigns blocks at random.
 
-**How to take part.** The protocol is in [docs/research-map/VOLUNTEER_COMPUTE.md](docs/research-map/VOLUNTEER_COMPUTE.md). Cells are requested on the cell board issue, and assigned there at random, under the milestone **Experience memory: ladder v1**. Until the cell runner exists, the jobs to run are single-arm: rung 0 on the 140 seen games (#172), with all replicates of a block on one machine, and building the bank from the agent's own `train` runs. Both are described in the protocol.
+**How to take part.** The protocol is in [docs/research-map/VOLUNTEER_COMPUTE.md](docs/research-map/VOLUNTEER_COMPUTE.md). Cells are requested on the cell board issue, and assigned there at random, under the milestone **Experience memory: ladder v1**. Besides placebo-check cells, the open GPU jobs are single-arm: rung 0 on the 140 `valid_seen` games (#172), as 20-game blocks with 3 replicates and all replicates of a block on one machine, and building the bank from the agent's own `train` runs (#181). Their blocks and game ranges are assigned the same way as cells. Both are described in the protocol.
 
 ## Three ways in
 
@@ -128,7 +129,7 @@ Use the weakest label the evidence supports.
 
 ## Making a change
 
-Work on a branch and open a pull request. CI runs the suite on Python 3.11 and 3.12, runs the memory module's tests on Python 3.14 (pytest only), verifies the memory log, runs the repository claim audit (it fails on a critical finding, that is a declared hash that no longer matches a frozen file), and rejects any pull request that deletes or rewrites a line of `memory/events.jsonl`.
+Work on a branch and open a pull request. CI runs the suite on Python 3.11 and 3.12, runs the memory module's tests on Python 3.14 (pytest only), runs the kernel mutation checks and the LifeSim suites on Windows and macOS, verifies the memory log, runs the repository claim audit (it fails on a critical finding, that is a declared hash that no longer matches a frozen file), recomputes the published autolab numbers, and rejects any pull request that deletes or rewrites a line of `memory/events.jsonl`.
 
 That last rule is not a formality. The canonical log is append-only: a conclusion is revised by appending a supersession that records the reason, never by editing history so it looks consistent in hindsight.
 
@@ -136,7 +137,7 @@ Keep a pull request to one topic. Describe what sources were added, what claims 
 
 ## Frozen files, thresholds and seeds
 
-A preregistered experiment here has a README (the question, the arms, the readings and the thresholds, written before any result) and a `config.json` with its parameters and the SHA-256 digests of the scripts and inputs it ran. The commit that fills those digests is the *freeze*, and after it the frozen files are not edited. If you find a bug in a frozen script or a mistake in a README, open an issue and say what you found; the fix goes in a new version, or in an amendment appended to the README with its reason (see the "Amendments" sections of the existing experiments), never in a silent edit. Shared helpers are frozen this way too, because every experiment pins the scripts it ran, so check before you edit: `python scripts/pinned_files.py PATH` lists the manifests that pin a file (`--check` exits 1 for a frozen one, for a pre-commit hook), and a frozen helper gets a new versioned successor instead of an edit. CI will tell you when a change touches a frozen file: the claim audit (`python scripts/audit_repository_claims.py`) and, for WMB-R1, a test that compares the declared digests with the files. If one of them fails because of your change, do not edit the declaration or the test to make it pass; say so in the pull request, and the maintainers record the change (as `data/lab/wmb-v0/slice0/SUPERSEDED.json` does for slice 0).
+A preregistered experiment here has a README (the question, the arms, the readings and the thresholds, written before any result) and a `config.json` with its parameters and the SHA-256 digests of the scripts and inputs it ran. The commit that fills those digests is the *freeze*, and after it the frozen files are not edited. If you find a bug in a frozen script or a mistake in a README, open an issue and say what you found; the fix goes in a new version, or in a dated amendment with its reason, never in a silent edit. The amendment is appended to the README (see the "Amendments" sections of the existing experiments), unless `python scripts/pinned_files.py` reports that README itself as frozen; then it goes in a new dated file next to the README, because appending would break the declared digest. Shared helpers are frozen this way too, because every experiment pins the scripts it ran, so check before you edit: `python scripts/pinned_files.py PATH` lists the manifests that pin a file (`--check` exits 1 for a frozen one, for a pre-commit hook), and a frozen helper gets a new versioned successor instead of an edit. CI will tell you when a change touches a frozen file: the claim audit (`python scripts/audit_repository_claims.py`) and, for WMB-R1, a test that compares the declared digests with the files. If one of them fails because of your change, do not edit the declaration or the test to make it pass; say so in the pull request, and the maintainers record the change (as `data/lab/wmb-v0/slice0/SUPERSEDED.json` does for slice 0).
 
 Thresholds, practical-significance margins and the rule that turns a number into a verdict are fixed before the first number and are not changed after seeing data, even when the data show they were badly chosen; the honest response is to report the reading as it came out, say the threshold was mistaken, and register a new version with new seeds. Seeds follow the same logic: development seeds are for debugging and may be reused, but confirmation seeds and sealed test epochs are looked at once, so do not run them (LifeSim's confirmation seeds are 5000 to 5099). A gate that fails on the real generator is reported as failed, never tuned away; a null, mixed or negative result is a complete answer. Anything that calls a hosted model API needs an issue and a decision first; no key appears in a script, a README or a log. Never commit texts from private sources (where an experiment used a live account's texts, only aggregates are published) and never paste absolute paths of your machine into a document; use paths relative to the repository.
 

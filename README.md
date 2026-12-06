@@ -37,7 +37,7 @@ We write decision rules before measuring, retain run fingerprints and keep ALFWo
 
 | Question | Where to start |
 | --- | --- |
-| Why was the V6-W2 effect smaller on fresh games? | Check its paired outcomes, action-format counters and process-balance erratum. [W2 audit](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/289) |
+| Why was the V6-W2 effect smaller on fresh games? | Check its paired outcomes, action-format counters and process-balance erratum. [W2 package](data/lab/autolab-alfworld-ladder-r4-v6-w2/README.md) · [completed recheck (#289)](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/289) |
 | Does retrieval beat a random walkthrough of the same kind of task? | Build the random-bank controls and keep format and token budget comparable. [Random-bank controls](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/167) |
 | Can the same V6 setup work with a model from a different family? | Keep games and instrument fixed, then check whether the positive control works on the second model. [Second-model check](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/255) |
 | Can the best method hold up on reserved tasks? | Simulate the decision rule and its power before the three-seed confirmation. [Confirmation design](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/276) |
@@ -48,7 +48,7 @@ We write decision rules before measuring, retain run fingerprints and keep ALFWo
 
 - **A few minutes:** read the [W2 per-game table](data/lab/autolab-alfworld-ladder-r4-v6-w2/per_unit.csv) and [its caveats](data/lab/autolab-alfworld-ladder-r4-v6-w2/README.md#caveats).
 - **Laptop or browser:** open the [CPU-only Codespace](https://codespaces.new/krapcys1-maker/adaptive-agent-memory-research?quickstart=1) or follow [Start here](START_HERE.md). Run `python scripts/verify_autolab_packages.py` to recheck the published results. For a first contribution, try [the stratified development split](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/176), [subgoal grouping](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/183) or the [fresh-clone walkthrough check](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/113).
-- **A GPU with about 12 GB:** request a [placebo-check batch](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/179). A batch covers 20 frozen games across three conditions and typically takes about two hours.
+- **A GPU with about 12 GB:** ask for a [placebo-check cell](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/179); it is assigned to you at random. A cell covers 20 frozen games across three conditions and typically takes about two hours.
 
 [Contribution guide](CONTRIBUTING.md) · [Contributors](CONTRIBUTORS.md) · [Credit and authorship](AUTHORSHIP.md) · [How to cite](CITATION.cff)
 

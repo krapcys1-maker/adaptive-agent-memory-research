@@ -2,11 +2,11 @@
 
 **The fastest way this project moves is many people each running a small piece.**
 
-On one 12 GB GPU, a single arm of the ladder (60 tasks × 3 seeds) takes about 9 hours. All the directions in [DIRECTIONS.md](DIRECTIONS.md) together take several hundred GPU hours. Split into small cells and spread across contributors, that becomes days of calendar time instead of weeks. Several directions can also run side by side.
+On one 12 GB GPU, a single arm of the ladder on the 60-task development list (#176) with 3 seeds takes about 9 hours; rung 0 on all 140 `valid_seen` games with 3 replicates (#172) takes about 21 hours. All the directions in [DIRECTIONS.md](DIRECTIONS.md) together take several hundred GPU hours. Split into small cells and spread across contributors, that becomes days of calendar time instead of weeks. Several directions can also run side by side.
 
-**Status, 16 November 2026: one cell type works, the placebo check.**
+**Status, 6 December 2026: one cell type works, the placebo check.**
 - `tools/alfworld_ladder/placebo_check.py` runs one block of 20 frozen games × the arms none, placebo and retrieved_task, and writes the submission layout below. Blocks are listed in `tools/alfworld_ladder/contrib/pools.json`.
-- Other cell types (ladder rungs 2–5, embeddings) still depend on #166, #167 and #176.
+- Other cell types (ladder rungs 2–5, embeddings) still depend on #167 and #176.
 - The cell board is #179. Before running anything, ask for a cell there and wait for its assignment (see
   [assignment](#what-a-cell-is)). Run only the cell assigned to you.
 
@@ -28,12 +28,13 @@ On a 12 GB GPU with Qwen3-4B FP8, two arms on 20 games take about 2 hours.
 - **A claim is a request.** A volunteer claims a cell by commenting on #179 with their GPU, its memory and the
   model and precision they can run. The volunteer does not name the block.
 - **The maintainer assigns the cell at random:** its block, replicate and arm pair (for the placebo check, the
-  block, replicate and `min_tokens` setting), and records the assignment on #179. Every block runs on at least two
-  machines.
+  block, replicate and `min_tokens` setting), and records the assignment on #179. The project's assistant (NIA)
+  may make the draw on the maintainer's behalf; it then names the seed, so anyone can repeat the draw. Every block
+  runs on at least two machines.
 - **Run only the cell assigned to you.** A volunteer does not choose which block to run. Random assignment keeps
   the choice of games from depending on who runs them.
 
-**Both arms run at the same time on one server.** For example, 10 + 10 environments, or interleaved. The two arms then share the same machine state, load and library versions.
+**All arms of a cell run at the same time on one server.** For example, 10 + 10 environments, or interleaved. The arms then share the same machine state, load and library versions.
 
 **What pairing does, and what it does not.**
 - Pairing within a machine removes differences in *level* between machines. One GPU's agent may simply solve more tasks than another's.
@@ -159,7 +160,7 @@ their values.
 
 ## What you submit
 
-Submit a pull request to `data/contrib/<cell-id>/`. For the placebo check, `placebo_check.py` writes this layout: `card.json` (the configuration card, with the block id and the sha256 of its frozen game list), `batch.jsonl` (the jobs), `records.jsonl` (one line per episode, with the full action sequence for replay) and `per_unit.csv` (the same per-episode counters as the lab's published tables). A card upgraded from before the archive check also has `records.pre_receipt.jsonl`, and a run interrupted mid-line may leave `records.torn.jsonl`. Include both if present: they are kept for the record and not counted. The cell id is `placebo-<pool>-<block>-r<replicate>-mt<min_tokens>`. It contains three things.
+Submit a pull request to `data/contrib/<cell-id>/`. For the placebo check, `placebo_check.py` writes this layout: `card.json` (the configuration card, with the block id and the sha256 of its frozen game list), `batch.jsonl` (the jobs), `records.jsonl` (one line per episode, with the full action sequence for replay) and `per_unit.csv` (the same per-episode counters as the lab's published tables). A card upgraded from before the archive check also has `records.pre_receipt.jsonl`, and a run interrupted mid-line may leave `records.torn.jsonl`. Include both if present: they are kept for the record and not counted. The cell id is `placebo-<pool>-<block>-r<replicate>-mt<min_tokens>-fr<format_reminder>`, with `-x<8 hex>` appended when the model or the prompt differs from V3/V4 (`prepare` sets it). It contains three things.
 
 **1. A configuration card:** one JSON file with the fixed values above plus:
 - the GPU model and driver;
@@ -261,17 +262,18 @@ before any cell was pooled.
 - AdaMEM's bank came from all 3,553 `train` games (1,596 successes). That is roughly 180 GPU hours at about 20 games per hour, so it is well suited to splitting across volunteers by game.
 - The bank is then frozen, hashed and published once.
 
-**Rung 0 on all 140 `valid_seen` games** (direction D2, issue #172) is single-arm too. Run all its replicates of a block on one machine.
+**Rung 0 on all 140 `valid_seen` games** (direction D2, issue #172) is single-arm too: seven blocks of 20 games, the no-memory arm only, 3 replicates per block, with all replicates of a block on one machine.
+- Its blocks are not in `tools/alfworld_ladder/contrib/pools.json`, which holds only `train` blocks. They are frozen and published on #172 before the first one is assigned.
+
+**Single-arm jobs are assigned like cells.** Ask on #179 or in the job's issue, with your GPU and what you can run. The maintainer assigns your block or game range at random and records it. Run only what is assigned to you.
 
 ## No GPU? There is still a lot to do
 
 Issues labelled [`no-gpu-needed`](https://github.com/krapcys1-maker/adaptive-agent-memory-research/labels/no-gpu-needed), all listed on #179:
-- #166 package skeleton;
 - #167 random-bank arms;
-- #168 expert bank from walkthroughs;
-- #169 gain/loss viewer;
-- #171 read one paper;
-- #173 embeddings;
+- #169 gain/loss table against the noise floor;
+- #170 polluted-bank overlay;
 - #176 frozen list;
 - #177 failure tags;
-- #178 translate a public bank.
+- #178 translate a public bank;
+- #183 subgoal grouping.

@@ -77,4 +77,5 @@ Every results release gets a DOI, and [CITATION.cff](CITATION.cff) lists its aut
 
 - A pull request is merged when it passes review and CI, not because it was submitted.
 - Authorship follows the rules above, not the amount of compute or the number of comments.
-- Questions about a specific case go in an issue. The maintainer answers them there, in public.
+- Questions about a specific case go in an issue. The maintainer, or the project's assistant (NIA) applying these rules,
+  answers them there, in public.
