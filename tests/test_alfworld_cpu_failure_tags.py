@@ -102,6 +102,15 @@ def test_two_object_bookkeeping_detects_one_distinct_object_placed():
     assert "two_object_bookkeeping" not in tag_failure(goal, both_placed)
 
 
+
+def test_plural_goal_objects_match_singular_action_names():
+    goal = "put two tomatoes on countertop"
+    one_placed = [
+        "take tomato 1 from fridge 1",
+        "move tomato 1 to countertop 1",
+    ]
+    assert tag_failure(goal, one_placed) == ["two_object_bookkeeping"]
+
 def test_loop_threshold_is_fixed_and_consecutive():
     goal = "put a mug on table"
     loop = ["go to cabinet 1"] * LOOP_THRESHOLD
