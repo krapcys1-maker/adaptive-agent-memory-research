@@ -115,24 +115,28 @@ def _has_desklamp_failure(goal: str, actions: list[str | None]) -> bool:
     if not found:
         return False
     target = _key(found.group(1))
-    take_indexes, look_indexes, lamp_indexes = [], [], []
-    for index, action in enumerate(actions):
-        if not action:
-            continue
-        match = TAKE.match(action)
-        if match and _key(match.group(1)) == target:
-            take_indexes.append(index)
-        match = LOOK_ACTION.match(action)
-        if match and _key(match.group(1)) == target:
-            look_indexes.append(index)
-        if USE_LAMP.match(action):
-            lamp_indexes.append(index)
+    look_indexes = [
+        index for index, action in enumerate(actions)
+        if action and (match := LOOK_ACTION.match(action)) and _key(match.group(1)) == target
+    ]
     if not look_indexes:
         return False
+
     for look_index in look_indexes:
-        held = any(i < look_index for i in take_indexes)
-        lamp_uses = sum(i < look_index for i in lamp_indexes)
-        if held and lamp_uses % 2 == 1:  # use toggles the lamp; odd means on
+        holding = False
+        lamp_on = False  # ALFWorld's desk lamp starts off; use toggles it.
+        for action in actions[:look_index]:
+            if not action:
+                continue
+            taken = TAKE.match(action)
+            placed = PLACEMENT.match(action)
+            if taken and _key(taken.group(1)) == target:
+                holding = True
+            elif placed and _key(placed.group(1)) == target:
+                holding = False
+            elif USE_LAMP.match(action):
+                lamp_on = not lamp_on
+        if holding and lamp_on:
             return False
     return True
 
