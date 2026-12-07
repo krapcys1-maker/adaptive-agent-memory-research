@@ -10,6 +10,8 @@ TOOLS = pathlib.Path(__file__).resolve().parents[1] / "tools" / "alfworld_ladder
 
 
 def load(name, file):
+    if str(TOOLS) not in sys.path:
+        sys.path.insert(0, str(TOOLS))
     spec = importlib.util.spec_from_file_location(name, TOOLS / file)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
@@ -87,10 +89,12 @@ def test_finish_and_summary(pc, tmp_path, monkeypatch):
     assert card["block"] == "B01" and len(card["block_games_sha256"]) == 64 and len(card["pools_file_sha256"]) == 64
     rows = (d / "per_unit.csv").read_text(encoding="utf-8").splitlines()
     assert rows[0] == ("unit,task,arm,seed,solved,steps,empty_retries,invalid_no_action_tag,invalid_actions,"
-                       "memory_tokens,truncated,untagged_not_truncated,top1_similarity,memory_similarity")
+                       "memory_tokens,truncated,untagged_not_truncated,top1_similarity,memory_similarity,"
+                       "random_bank_target_tokens,random_bank_memory_tokens,random_bank_token_diff,"
+                       "random_bank_length_diff,random_bank_candidates,random_bank_token_checks")
     assert len(rows) == 61
     by_arm = {r.split(",")[2]: r for r in rows[1:]}
-    assert by_arm["none"].endswith(",0.5,") and by_arm["retrieved_task"].endswith(",0.5,0.4")
+    assert by_arm["none"].endswith(",0.5,,,,,,") and by_arm["retrieved_task"].endswith(",0.5,0.4,,,,,,")
     s = pc.summarise(recs, card)
     assert s["games_with_all_arms"] == 20
     assert s["placebo-none"] == {"wins": 19, "losses": 0, "difference": 0.95}
@@ -104,6 +108,20 @@ def test_agent_min_tokens_switch(monkeypatch):
     assert agent.CFG["min_tokens"] == 0
     monkeypatch.delenv("LADDER_MIN_TOKENS")
     assert load("ladder_agent_mt8", "agent.py").CFG["min_tokens"] == 8
+
+
+
+def test_prepare_with_random_bank_arm(pc, tmp_path):
+    pc.main(["prepare", "--block", "B03", "--with-random-bank"])
+    d = tmp_path / "placebo-v4-B03-r1-mt8-fr0-rdb"
+    batch = [json.loads(line) for line in (d / "batch.jsonl").read_text().splitlines()]
+    card = json.loads((d / "card.json").read_text())
+    assert len(batch) == 80
+    assert {record["arm"] for record in batch} == {"none", "placebo", "retrieved_task", "random_bank"}
+    assert card["arms"][-1] == "random_bank"
+    assert card["fixed"]["sha256"]["random_bank"] == pc.sha_file(pc.FIXED_FILES["random_bank"])
+    with pytest.raises(SystemExit):
+        pc.main(["prepare", "--block", "B03", "--none-only", "--with-random-bank"])
 
 
 def test_prepare_with_mismatched_arm(pc, tmp_path):
