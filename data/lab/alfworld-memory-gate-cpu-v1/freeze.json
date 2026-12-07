@@ -1,0 +1,8 @@
+{
+  "study_id": "ALFWORLD-MEMORY-GATE-CPU-V1",
+  "sha256": {
+    "data/lab/alfworld-memory-gate-cpu-v1/plan.json": "ea7a26b176c26eb7e40e18aa08455de5de19bd295bb8641b2b2a78230cb0418c",
+    "data/lab/alfworld-memory-gate-cpu-v1/protocol.md": "488614d2854175181ff6c1dd0e4e197659fa6038e570138e885143c403e5e5c3",
+    "scripts/alfworld_memory_gate/replay.py": "8beaf5a4df71f8f13d6818805c984ba15d087bb17125b0f795e1050c9d5ebcee"
+  }
+}

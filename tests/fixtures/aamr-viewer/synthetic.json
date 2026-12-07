@@ -1,0 +1,10 @@
+[
+  {"steps": [
+    {"curr_action": "look", "shown_memory": []},
+    {"curr_action": "open cupboard", "shown_memory": ["Search cupboards", "Open before inspecting contents"]},
+    {"curr_action": "None"},
+    {"curr_action": "take mug", "curr_prompt": "A prompt is not explicit memory provenance."},
+    {"curr_action": "inventory", "shown_memory": null}
+  ]},
+  {"steps": [{"curr_action": "look", "shown_memory": ["A second synthetic episode"]}]}
+]

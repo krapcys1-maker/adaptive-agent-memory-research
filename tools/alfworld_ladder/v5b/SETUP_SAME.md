@@ -102,7 +102,9 @@ python tools/alfworld_ladder/v5b/src/agent.py --batch batch.jsonl --out records.
   - No memory comes from a test game's family.
 - **CPU replay.** The lab replays every action sequence and recomputes the retrieved entries.
 - **A spot-check re-run.** The lab re-runs a random sample of your games in the `placebo` and `retrieved_task` arms
-  on its own hardware, and compares the contrast with a sign test, in the direction your result claims.
+  on a GPU, and compares the contrast with a sign test, in the direction your result claims.
+  - **At present.** The lab runs no GPU measurements at present; volunteers run on their own hardware, and a check
+    that needs a GPU re-run by the lab waits until the lab can run it.
   - **The sample.** It is drawn with a salt the lab fixes when it receives your submission.
   - **Its size.** It is chosen by the lab's power rule (80% power to detect a contrast inflated by the SESOI, 0.12),
     within the lab's limits.

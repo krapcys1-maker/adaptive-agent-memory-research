@@ -1,0 +1,88 @@
+{
+  "v5b": {
+    "final_n": 201,
+    "final_paired_counts": {
+      "-1": 21,
+      "0": 125,
+      "1": 55
+    },
+    "looks": [
+      {
+        "decision": "decision:adbc92ccde39102d",
+        "n": 103,
+        "z_printed": 3.8992,
+        "label": "inconclusive",
+        "feasible_tables": 1232,
+        "robust_matching_tables": 722,
+        "witnesses": [
+          {
+            "gain": 3,
+            "loss": 20,
+            "ties": 80,
+            "difference_count": -17
+          },
+          {
+            "gain": 52,
+            "loss": 21,
+            "ties": 30,
+            "difference_count": 31
+          }
+        ]
+      }
+    ]
+  },
+  "v6": {
+    "final_n": 300,
+    "final_paired_counts": {
+      "-1": 33,
+      "0": 195,
+      "1": 72
+    },
+    "looks": [
+      {
+        "decision": "decision:4171c4f997e6331e",
+        "n": 103,
+        "z_printed": 4.1445,
+        "label": "inconclusive",
+        "feasible_tables": 2479,
+        "robust_matching_tables": 1469,
+        "witnesses": [
+          {
+            "gain": 8,
+            "loss": 32,
+            "ties": 63,
+            "difference_count": -24
+          },
+          {
+            "gain": 70,
+            "loss": 32,
+            "ties": 1,
+            "difference_count": 38
+          }
+        ]
+      },
+      {
+        "decision": "decision:4d44a4210db6bee5",
+        "n": 201,
+        "z_printed": 2.9524,
+        "label": "positive",
+        "feasible_tables": 2461,
+        "robust_matching_tables": 858,
+        "witnesses": [
+          {
+            "gain": 9,
+            "loss": 0,
+            "ties": 192,
+            "difference_count": 9
+          },
+          {
+            "gain": 72,
+            "loss": 22,
+            "ties": 107,
+            "difference_count": 50
+          }
+        ]
+      }
+    ]
+  }
+}

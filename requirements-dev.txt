@@ -20,3 +20,6 @@ markdown-it-py==4.0.0
 transformers==5.10.1
 numpy==2.4.2
 scipy==1.17.0
+# PyYAML parses docs/FACTS.yaml in tests/test_facts.py (transformers also installs it; pinned here
+# because the facts test needs it directly).
+PyYAML==6.0.3

@@ -1,0 +1,44 @@
+{
+  "study_id": "ALFWORLD-MEMORY-GATE-CPU-V1",
+  "registered_utc": "2026-12-04T15:36:16.931020+00:00",
+  "source_commit": "bfddbd0e023cad99acc77879049551f0cdf1f0e1",
+  "issue": 201,
+  "folds": 5,
+  "split_salt": "aamr-p1-v1-floor",
+  "tie_salt": "aamr-p1-v1-ties",
+  "ridge_alpha": 10,
+  "bootstrap_samples": 10000,
+  "bootstrap_seed": 20261204,
+  "memory_token_bin": 128,
+  "predictive_pilot": {
+    "min_pooled_gain_pp": 3,
+    "max_abs_token_budget_difference_pct": 3
+  },
+  "efficiency_pilot": {
+    "min_note_token_savings_pct": 40,
+    "max_loss_pp": 3
+  },
+  "sources": [
+    {
+      "study": "v5b",
+      "arm": "retrieved_task",
+      "pairs": 201,
+      "path": "data/lab/autolab-alfworld-ladder-r4-v5b/per_unit.csv",
+      "sha256": "a7466cfd73fcfe0e64c157678d09903d7600d4fda45cccec12e3a0eb21c78471"
+    },
+    {
+      "study": "v6",
+      "arm": "retrieved_task",
+      "pairs": 300,
+      "path": "data/lab/autolab-alfworld-ladder-r4-v6/per_unit.csv",
+      "sha256": "ddb5669bf7e824df85e080c8754c424f350a82e5bd1b06a4d7ae4f79cc41fb8f"
+    },
+    {
+      "study": "v6-w2",
+      "arm": "experience_memory",
+      "pairs": 206,
+      "path": "data/lab/autolab-alfworld-ladder-r4-v6-w2/per_unit.csv",
+      "sha256": "63fec6f8fe988125481e6e219caf441f634bd228d8550ef8930219b32d88f4ae"
+    }
+  ]
+}

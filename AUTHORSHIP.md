@@ -11,8 +11,12 @@ one of the following. The three paths are independent: any one of them is enough
 
 1. **A validated experiment cell** that is included in the reported results.
    - Validated means that the cell passed the lab's code checks and the CPU replay of all its action sequences, and
-     that its spot-check, a re-run of a small random sample of its games on our hardware, flagged no gross deviation.
+     that its spot-check, a re-run of a small random sample of its games by the lab, flagged no gross deviation.
    - Whether a cell is also drawn for the fuller replication of at least 10% of cells never decides credit.
+   - The lab runs no GPU measurements at present; volunteers run on their own hardware, and a check that needs a GPU
+     re-run by the lab waits until the lab can run it. Until then a merged cell is listed as awaiting its lab
+     spot-check in [the results table](docs/challenges/RESULTS.md); it counts through path 2 if the report relies on
+     its data.
    - See [the rule](docs/research-map/VOLUNTEER_COMPUTE.md#how-results-are-checked).
 2. **A merged, substantive pull request** that the report relies on: code, analysis, data or documentation.
    - A merged data pull request, such as a submitted cell, counts through this path if the report relies on its data,
@@ -77,4 +81,5 @@ Every results release gets a DOI, and [CITATION.cff](CITATION.cff) lists its aut
 
 - A pull request is merged when it passes review and CI, not because it was submitted.
 - Authorship follows the rules above, not the amount of compute or the number of comments.
-- Questions about a specific case go in an issue. The maintainer answers them there, in public.
+- Questions about a specific case go in an issue. The maintainer, or the project's assistant (NIA) applying these rules,
+  answers them there, in public.

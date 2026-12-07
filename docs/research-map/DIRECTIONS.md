@@ -91,7 +91,7 @@ These are cheap; several need no GPU.
 | Response format | the model often writes `<thinking>` instead of `<think>` and sometimes omits `<action>` | count unparsed steps per arm. A tolerant parser, if used, applies to all arms | no |
 | Rung 0 content | AdaMEM's no-memory prompt lists admissible actions and shows no examples, so rung 1 adds both examples and prompt length | write down what each rung's prompt contains, and its token count | no |
 | Retriever sanity | MiniLM truncates at 256 tokens. A retriever should at least return the right task type | offline: the share of retrieved entries of the right type; the effect of truncation | no |
-| Noise floor | flips are frequent | rung 0 with 3 seeds on the frozen list | yes |
+| Noise floor | flips are frequent | rung 0 with 3 replicates on all 140 `valid_seen` games (#172), which include the frozen list | yes |
 
 ## 4. Candidate directions
 
@@ -124,14 +124,14 @@ These are cheap; several need no GPU.
 ### D2. Failure census first
 
 - **Question:** Q5. How much of the failure mass is each failure type?
-- **Design:** rung 0 on the 140 `valid_seen` tasks, 1–3 seeds. Tag every failure by rules applied to the action log (#177):
+- **Design:** rung 0 on the 140 `valid_seen` tasks, 3 replicates (#172). Tag every failure by rules applied to the action log (#177):
   - format failure;
   - adjective-form goal with a skipped transform;
   - desklamp procedure;
   - search exhausted the step limit;
   - two-object bookkeeping;
   - loop.
-- **Cost:** about 7–21 GPU hours.
+- **Cost:** about 21 GPU hours.
 - **For:** turns 20-episode hypotheses into counts, sets predictions for D1, D3 and D4, and gives the noise floor as a by-product.
 - **Against:** no memory comparison yet. Tags need a hand check on a sample.
 - **Caution:** if slices for D6 are derived from this census, take them from tasks that are not later used to compare arms, or define them from the goal text alone, as `goal_phrasing.py` does.
@@ -274,7 +274,7 @@ AMA-Bench (questions about one long trajectory), MemEvoBench (memory safety) and
 
 ## 4c. Running directions in parallel with contributors
 
-The cost figures above assume one GPU. **With volunteers, cost turns into calendar time divided by the number of machines.** Every direction above splits into *cells*: two arms on a block of 20 frozen tasks, one seed, one machine, about 2 hours on a 12 GB GPU. The protocol is in [VOLUNTEER_COMPUTE.md](VOLUNTEER_COMPUTE.md).
+The cost figures above assume one GPU. **With volunteers, cost turns into calendar time divided by the number of machines.** Every direction above splits into *cells*: the arms of one comparison on a block of 20 frozen tasks, one seed, one machine, about 2 hours on a 12 GB GPU. The protocol is in [VOLUNTEER_COMPUTE.md](VOLUNTEER_COMPUTE.md).
 
 | Direction | Cells for the full design | Calendar time with 1 GPU | with 5 volunteers | with 10 |
 |---|---|---|---|---|
@@ -284,13 +284,13 @@ The cost figures above assume one GPU. **With volunteers, cost turns into calend
 | D4 unit of retrieval | about 27 | about 2–3 days | about half a day | a few hours |
 
 **How the parallel analysis stays sound:**
-- Each cell runs **both** of its arms on the same machine, so every machine contributes paired differences, and hardware becomes a block in the analysis rather than a confound.
+- Each cell runs **all** of its arms on the same machine, so every machine contributes paired differences, and hardware becomes a block in the analysis rather than a confound.
 - Directions need not wait for each other: D2 and D0 can run at once on different machines, and D4 can start as soon as a bank exists.
 - A share of cells is replicated on a second machine.
 
 **Cell counts are larger than one run per arm**, because each cell repeats its reference arm and every comparison a decision rule uses needs its own cells (VOLUNTEER_COMPUTE.md). That is why the D1 row exceeds the 2.5–3 days of section 4.
 
-**What volunteers without a GPU can do in parallel:** #166–#169, #171, #173 and #176–#178. All of these are CPU work: the frozen list, failure tags, banks, the viewer, paper summaries.
+**What volunteers without a GPU can do in parallel:** #167, #169, #170, #176–#178 and #183 (#166, #168, #171 and #173 are done). All of these are CPU work: the frozen list, failure tags, banks, the viewer, paper summaries.
 
 ## 5. What we would not do now, and why
 
@@ -358,7 +358,7 @@ In our 20 episodes, stopping after 8 identical actions in a row would have cut n
 | Reflexion (`noahshinn/reflexion`) | MIT | published per-trial logs | same-task retries, not a cross-task bank |
 | `tools/alfworld_cpu/` (this repository) | this repository's licence | phrasing counts, walkthrough replay, bank syntax check, power simulation | walkthroughs never search |
 
-**Our reading.** Building from scratch would repeat what AdaMEM already does, and would lose comparability with a published result on the same model. The missing thin layer matches open issues #166–#169, #173 and #176–#178:
+**Our reading.** Building from scratch would repeat what AdaMEM already does, and would lose comparability with a published result on the same model. The missing thin layer matches issues #166–#169, #173 and #176–#178 (#166, #168 and #173 are now closed):
 - rungs 1–3;
 - a CPU embedding client;
 - per-task tables;
