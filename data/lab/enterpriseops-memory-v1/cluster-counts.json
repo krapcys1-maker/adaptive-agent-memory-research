@@ -1,0 +1,249 @@
+{
+  "episode_rows_sha256": "464f0baa668157a2466143040a9b8cdd887891608cfaba37b4aef99ad9f3eeea",
+  "complete_tasks": 94,
+  "contrasts": {
+    "retrieved_minus_mismatched": {
+      "domain_seed_counts": {
+        "calendar": {
+          "c5ae95da333a43972713063a84e8fd397eb244838d7b7082a114a04a136eb09a": {
+            "n": 12,
+            "gains": 1,
+            "losses": 0
+          },
+          "c71a26ffc937041f6863c7840272e670dabe9fee58b6b151b7ba35ff62d94747": {
+            "n": 6,
+            "gains": 0,
+            "losses": 0
+          },
+          "d1b56a8895b3b2ef4d114f9e472d0aaf25119ad2abbc3f5365eca193dae003f7": {
+            "n": 1,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "drive": {
+          "416b2fb1c3061ef2529614adbd52d280e239d2478c4eea235887aae6b7ff82dd": {
+            "n": 6,
+            "gains": 0,
+            "losses": 0
+          },
+          "fc066c99874ee5317cb229db94c8c402a579a8034e4926229b84e98825f19a31": {
+            "n": 19,
+            "gains": 1,
+            "losses": 0
+          }
+        },
+        "email": {
+          "252f16728c0d92768f0d5cb255b7859ec8ed8582f03e45b960251fa6678f0aa9": {
+            "n": 20,
+            "gains": 4,
+            "losses": 4
+          }
+        },
+        "teams": {
+          "4392072237cc36dce51487343b7e6df2736e0a62dd514decc79d46f1be034b53": {
+            "n": 3,
+            "gains": 0,
+            "losses": 1
+          },
+          "7e373fbe7dae2a223c59de0d5790fbf608da5988cb30989067c6bc296e5e7442": {
+            "n": 1,
+            "gains": 0,
+            "losses": 0
+          },
+          "b33e92cad43861214d68ce64c91d4ade2a76dd6538efd133f02b983dcab518a1": {
+            "n": 8,
+            "gains": 0,
+            "losses": 0
+          },
+          "c40303f6c52afca3ead4053ea5ed4b07046e71c0c1a6f041cc7d8701f30638b4": {
+            "n": 4,
+            "gains": 0,
+            "losses": 0
+          },
+          "cee7bf1cf1ff4209f30283c02765e9e01b0261494a54abd4e8890b6a81ad4362": {
+            "n": 3,
+            "gains": 0,
+            "losses": 0
+          },
+          "d1d28e76a43416f2ff0055cdb1f4622ec513f15ca1c2c095c9e721043d4de1ce": {
+            "n": 3,
+            "gains": 0,
+            "losses": 0
+          },
+          "f5500459bd210ff6ff3d35a3a5050f77eff38e8e3b1b66a013a99e043b0c9982": {
+            "n": 8,
+            "gains": 2,
+            "losses": 0
+          }
+        }
+      },
+      "exact_cluster_ci_pp": [
+        -1.492537313432836,
+        7.6923076923076925
+      ]
+    },
+    "retrieved_minus_none": {
+      "domain_seed_counts": {
+        "calendar": {
+          "c5ae95da333a43972713063a84e8fd397eb244838d7b7082a114a04a136eb09a": {
+            "n": 12,
+            "gains": 2,
+            "losses": 2
+          },
+          "c71a26ffc937041f6863c7840272e670dabe9fee58b6b151b7ba35ff62d94747": {
+            "n": 6,
+            "gains": 0,
+            "losses": 0
+          },
+          "d1b56a8895b3b2ef4d114f9e472d0aaf25119ad2abbc3f5365eca193dae003f7": {
+            "n": 1,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "drive": {
+          "416b2fb1c3061ef2529614adbd52d280e239d2478c4eea235887aae6b7ff82dd": {
+            "n": 6,
+            "gains": 0,
+            "losses": 0
+          },
+          "fc066c99874ee5317cb229db94c8c402a579a8034e4926229b84e98825f19a31": {
+            "n": 19,
+            "gains": 2,
+            "losses": 0
+          }
+        },
+        "email": {
+          "252f16728c0d92768f0d5cb255b7859ec8ed8582f03e45b960251fa6678f0aa9": {
+            "n": 20,
+            "gains": 3,
+            "losses": 2
+          }
+        },
+        "teams": {
+          "4392072237cc36dce51487343b7e6df2736e0a62dd514decc79d46f1be034b53": {
+            "n": 3,
+            "gains": 0,
+            "losses": 1
+          },
+          "7e373fbe7dae2a223c59de0d5790fbf608da5988cb30989067c6bc296e5e7442": {
+            "n": 1,
+            "gains": 0,
+            "losses": 0
+          },
+          "b33e92cad43861214d68ce64c91d4ade2a76dd6538efd133f02b983dcab518a1": {
+            "n": 8,
+            "gains": 0,
+            "losses": 1
+          },
+          "c40303f6c52afca3ead4053ea5ed4b07046e71c0c1a6f041cc7d8701f30638b4": {
+            "n": 4,
+            "gains": 0,
+            "losses": 0
+          },
+          "cee7bf1cf1ff4209f30283c02765e9e01b0261494a54abd4e8890b6a81ad4362": {
+            "n": 3,
+            "gains": 0,
+            "losses": 0
+          },
+          "d1d28e76a43416f2ff0055cdb1f4622ec513f15ca1c2c095c9e721043d4de1ce": {
+            "n": 3,
+            "gains": 0,
+            "losses": 0
+          },
+          "f5500459bd210ff6ff3d35a3a5050f77eff38e8e3b1b66a013a99e043b0c9982": {
+            "n": 8,
+            "gains": 2,
+            "losses": 0
+          }
+        }
+      },
+      "exact_cluster_ci_pp": [
+        -2.6315789473684212,
+        8.571428571428571
+      ]
+    },
+    "mismatched_minus_none": {
+      "domain_seed_counts": {
+        "calendar": {
+          "c5ae95da333a43972713063a84e8fd397eb244838d7b7082a114a04a136eb09a": {
+            "n": 12,
+            "gains": 2,
+            "losses": 3
+          },
+          "c71a26ffc937041f6863c7840272e670dabe9fee58b6b151b7ba35ff62d94747": {
+            "n": 6,
+            "gains": 0,
+            "losses": 0
+          },
+          "d1b56a8895b3b2ef4d114f9e472d0aaf25119ad2abbc3f5365eca193dae003f7": {
+            "n": 1,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "drive": {
+          "416b2fb1c3061ef2529614adbd52d280e239d2478c4eea235887aae6b7ff82dd": {
+            "n": 6,
+            "gains": 0,
+            "losses": 0
+          },
+          "fc066c99874ee5317cb229db94c8c402a579a8034e4926229b84e98825f19a31": {
+            "n": 19,
+            "gains": 1,
+            "losses": 0
+          }
+        },
+        "email": {
+          "252f16728c0d92768f0d5cb255b7859ec8ed8582f03e45b960251fa6678f0aa9": {
+            "n": 20,
+            "gains": 3,
+            "losses": 2
+          }
+        },
+        "teams": {
+          "4392072237cc36dce51487343b7e6df2736e0a62dd514decc79d46f1be034b53": {
+            "n": 3,
+            "gains": 0,
+            "losses": 0
+          },
+          "7e373fbe7dae2a223c59de0d5790fbf608da5988cb30989067c6bc296e5e7442": {
+            "n": 1,
+            "gains": 0,
+            "losses": 0
+          },
+          "b33e92cad43861214d68ce64c91d4ade2a76dd6538efd133f02b983dcab518a1": {
+            "n": 8,
+            "gains": 0,
+            "losses": 1
+          },
+          "c40303f6c52afca3ead4053ea5ed4b07046e71c0c1a6f041cc7d8701f30638b4": {
+            "n": 4,
+            "gains": 0,
+            "losses": 0
+          },
+          "cee7bf1cf1ff4209f30283c02765e9e01b0261494a54abd4e8890b6a81ad4362": {
+            "n": 3,
+            "gains": 0,
+            "losses": 0
+          },
+          "d1d28e76a43416f2ff0055cdb1f4622ec513f15ca1c2c095c9e721043d4de1ce": {
+            "n": 3,
+            "gains": 0,
+            "losses": 0
+          },
+          "f5500459bd210ff6ff3d35a3a5050f77eff38e8e3b1b66a013a99e043b0c9982": {
+            "n": 8,
+            "gains": 1,
+            "losses": 1
+          }
+        }
+      },
+      "exact_cluster_ci_pp": [
+        -3.125,
+        2.8846153846153846
+      ]
+    }
+  }
+}
