@@ -2502,9 +2502,15 @@ class Verifier:
                        and scope.get("units_tested") == sum(len(c["units"]) for c in self.cycles.values())
                        and scope.get("runs") == len(runs) and scope.get("placebo") == self.placebo() and scope.get("sesoi") == self.program().get("sesoi"),
                        "scope %s / %s / %s" % (scope.get("data"), scope.get("units_tested"), scope.get("runs")))
-        text = ("The conclusions apply only to the task population `%s`, the arms %s against the placebo `%s`, the measurement conditions "
-                "of the envelope and the scale of %s units in %s run(s). Do not generalise to other tasks, models, prompts or scales."
-                % (scope.get("data"), scope.get("arms_tested"), scope.get("placebo"), scope.get("units_tested"), scope.get("runs")))
+        # the lab wrote the arms as a Python list (packages published until 2026-12-06) and writes them as a
+        # comma-separated list of code spans since then (coordinator B221); both render the same report.scope
+        arms = scope.get("arms_tested")
+        shown = ["%s" % (arms,)] + ([", ".join("`%s`" % a for a in arms)] if isinstance(arms, list) else [])
+        texts = [("The conclusions apply only to the task population `%s`, the arms %s against the placebo `%s`, the measurement "
+                  "conditions of the envelope and the scale of %s units in %s run(s). Do not generalise to other tasks, models, "
+                  "prompts or scales." % (scope.get("data"), a, scope.get("placebo"), scope.get("units_tested"), scope.get("runs")))
+                 for a in shown]
+        text = next((x for x in texts[1:] if self.find_line(x, rng[1], rng[2]) is not None), texts[0])
         self.expect_line("README Scope: the scope sentence = report.scope", text, rng[1], rng[2])
 
     # ---------------------------------------------------------------- run all
