@@ -48,7 +48,7 @@ def _action(value: Any) -> str | None:
     tagged = ACTION_TAG.search(raw)
     if tagged:
         raw = tagged.group(1).strip()
-    elif "<action" in raw.casefold() or "</action" in raw.casefold():
+    elif any(marker in raw.casefold() for marker in ("<action", "</action", "<think", "</think")):
         return None
     return " ".join(raw.casefold().split()) or None
 
