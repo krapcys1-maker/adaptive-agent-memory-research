@@ -1,12 +1,10 @@
 """CPU tests of the ALFWorld ladder arms: no GPU, no model, no ALFWorld install (token counts are faked)."""
 import importlib.util
 import pathlib
-import sys
 
 import pytest
 
 LADDER_DIR = pathlib.Path(__file__).resolve().parents[1] / "tools" / "alfworld_ladder"
-sys.path.insert(0, str(LADDER_DIR))
 SPEC = importlib.util.spec_from_file_location("ladder_agent", LADDER_DIR / "agent.py")
 agent = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(agent)
