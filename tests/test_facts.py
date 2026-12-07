@@ -215,12 +215,12 @@ def test_sentence_rules_respect_negation_assignment_and_file_names(rules):
     clean = [
         use["cell_runner_missing"] + ". " + use["rung0_run_now"],
         "The other open GPU jobs are building the bank (#181) and rung 0 on the 140 `valid_seen` games (#172), which "
-        "runs only on the block and replicate assigned to you on #172; run nothing for it before that assignment.",
+        "runs only on the block assigned to you on #172 (all 3 of its replicates on one machine); run nothing for it before that assignment.",
         "No volunteer can run rung 0 now without an assignment on #172.",
         "The lab cannot run placebo_check.py to re-run games on its own GPU.",
         "A check that needs a GPU re-run on the lab's GPU waits until the lab can run it.",
         "The open GPU jobs are building the bank (#181) and rung 0 (pool valid_seen in pools.json), which runs only "
-        "on the block and replicate assigned to you on #172.",
+        "on the block assigned to you on #172 (all 3 of its replicates on one machine).",
         "Open GPU jobs include rung 0 (e.g., the 140 valid_seen games), which is assigned on #172.",
         "The lab re-runs your games on its own GPU (e.g., volunteer cells) - this is paused.",
         "No volunteer (i.e., without an assignment on #172) can run rung 0 now.",
