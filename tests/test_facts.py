@@ -89,7 +89,8 @@ def find_forbidden(text: str, rules: list[tuple[dict, re.Pattern]]) -> list[tupl
         line_based = bool(e.get("line_based"))
         src = t if line_based else joined
         for m in rx.finditer(src):
-            start = m.start() if line_based else pos[m.start()]
+            s0 = m.start() + len(m.group(0)) - len(m.group(0).lstrip())     # the sentence starts after the space
+            start = s0 if line_based else pos[s0]
             out.add((t.count("\n", 0, start) + 1, e["key"], " ".join(m.group(0).split())))
     return sorted(out)
 
@@ -236,6 +237,19 @@ def test_sentence_rules_respect_negation_assignment_and_file_names(rules):
         ("rung0_run_now", "You can run rung 0 with placebo_check.py now."),
         ("rung0_run_now", "Open GPU jobs (see VOLUNTEER_COMPUTE.md) include rung 0."),
         ("rung0_run_now", "Jobs that can be run now (see pools.json):\n- rung 0 (#172)"),
+        # a closing mark after the full stop ends the sentence: a negation in the previous sentence does not hide the
+        # wording, and the check for "paused" / "assigned" does not run on into the next sentence
+        ("lab_gpu_rerun", "**The lab runs no GPU measurements at present.** The lab re-runs a random sample of your "
+                          "games on its own GPU."),
+        ("rung0_run_now", 'The contributor asked "can we not wait?" You can run rung 0 now.'),
+        ("lab_gpu_rerun", "**The lab re-runs your games on its own GPU.** Spot-checks are paused."),
+        ("lab_gpu_rerun", 'He wrote "the lab re-runs your games on its own GPU." Spot-checks are paused.'),
+        ("rung0_run_now", '"Open GPU jobs include rung 0." The blocks are assigned on #172.'),
+        ("lab_gpu_rerun", "The lab re-runs 0.5 of your games on its own GPU."),
+        ("rung0_run_now", "Well... you can run rung 0 now."),
     ]
+    assert keys("The lab cannot re-run 0.5 of your games on its own GPU.") == set()
+    assert find_forbidden("First line here.\nThe lab re-runs\n5 games on its own hardware.", rules)[0][:2] == (
+        2, "lab_gpu_rerun")
     for key, text in caught:
         assert keys(text) == {key}, text
