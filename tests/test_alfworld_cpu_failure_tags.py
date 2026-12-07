@@ -1,0 +1,127 @@
+"""Synthetic tests for the conservative rule-based ALFWorld failure tags."""
+import pathlib
+import sys
+
+import pytest
+
+CPU_TOOLS = pathlib.Path(__file__).resolve().parents[1] / "tools" / "alfworld_cpu"
+sys.path.insert(0, str(CPU_TOOLS))
+from failure_tags import LOOP_THRESHOLD, tag_failure
+
+
+def test_format_tag_for_missing_or_malformed_action_and_for_disallowed_action():
+    assert tag_failure("put an apple on table", ["None"]) == ["format"]
+    assert tag_failure("put an apple on table", ["<think>reasoning only</think>"]) == ["format"]
+    assert tag_failure(
+        "put an apple on table",
+        ["take apple 1 from table 1"],
+        observations=[{"admissible_actions": ["look", "go to table 1"]}],
+    ) == ["format"]
+
+
+def test_adjective_form_transform_skipped_before_placement():
+    goal = "put a cool egg in microwave"
+    actions = ["take egg 1 from table 1", "move egg 1 to microwave 1"]
+    assert tag_failure(goal, actions) == ["skipped_transform"]
+
+
+def test_transform_before_first_placement_is_not_tagged():
+    goal = "put a cool egg in microwave"
+    actions = [
+        "take egg 1 from table 1",
+        "cool egg 1 with fridge 1",
+        "move egg 1 to microwave 1",
+    ]
+    assert "skipped_transform" not in tag_failure(goal, actions)
+
+
+def test_later_transform_does_not_hide_an_earlier_untransformed_placement():
+    goal = "put a cool egg in microwave"
+    actions = [
+        "take egg 1 from table 1",
+        "move egg 1 to microwave 1",
+        "cool egg 1 with fridge 1",
+    ]
+    assert "skipped_transform" in tag_failure(goal, actions)
+
+
+def test_verb_form_transform_goal_is_recognised():
+    goal = "cool some egg and put it in microwave"
+    actions = ["take egg 1 from table 1", "move egg 1 to microwave 1"]
+    assert tag_failure(goal, actions) == ["skipped_transform"]
+
+
+def test_desklamp_requires_object_held_and_lamp_on_at_look():
+    goal = "look at cellphone under the desklamp"
+    missing_lamp = [
+        "take cellphone 1 from desk 1",
+        "look at cellphone 1",
+    ]
+    valid_sequence = [
+        "take cellphone 1 from desk 1",
+        "use desklamp 1",
+        "look at cellphone 1",
+    ]
+    lamp_before_take_is_still_valid_when_left_on = [
+        "use desklamp 1",
+        "take cellphone 1 from desk 1",
+        "look at cellphone 1",
+    ]
+    no_look_attempt = ["take cellphone 1 from desk 1"]
+
+    assert tag_failure(goal, missing_lamp) == ["desklamp_procedure"]
+    assert "desklamp_procedure" not in tag_failure(goal, valid_sequence)
+    assert "desklamp_procedure" not in tag_failure(goal, lamp_before_take_is_still_valid_when_left_on)
+    assert "desklamp_procedure" not in tag_failure(goal, no_look_attempt)
+
+
+def test_search_exhausted_uses_fixed_default_or_declared_step_limit():
+    goal = "put a cellphone on desk"
+    actions = ["go to cabinet 1", "open cabinet 1", "go to cabinet 2"]
+    assert tag_failure(goal, actions, observations={"step_limit": 3}) == ["search_exhausted"]
+    assert "search_exhausted" not in tag_failure(
+        goal,
+        actions + ["take cellphone 1 from cabinet 2"],
+        observations={"step_limit": 3},
+    )
+
+
+def test_two_object_bookkeeping_detects_one_distinct_object_placed():
+    goal = "put two pens in desk"
+    one_placed = [
+        "take pen 1 from drawer 1",
+        "move pen 1 to desk 1",
+    ]
+    both_placed = [
+        "take pen 1 from drawer 1",
+        "move pen 1 to desk 1",
+        "take pen 2 from drawer 1",
+        "move pen 2 to desk 1",
+    ]
+    assert tag_failure(goal, one_placed) == ["two_object_bookkeeping"]
+    assert "two_object_bookkeeping" not in tag_failure(goal, both_placed)
+
+
+def test_loop_threshold_is_fixed_and_consecutive():
+    goal = "put a mug on table"
+    loop = ["go to cabinet 1"] * LOOP_THRESHOLD
+    almost = ["go to cabinet 1"] * (LOOP_THRESHOLD - 1)
+    assert tag_failure(goal, loop) == ["loop"]
+    assert "loop" not in tag_failure(goal, almost)
+
+
+def test_correct_non_looping_episode_has_no_tags():
+    actions = [
+        "go to table 1",
+        "take apple 1 from table 1",
+        "go to countertop 1",
+        "move apple 1 to countertop 1",
+    ]
+    assert tag_failure("put an apple on countertop", actions) == []
+
+
+def test_invalid_arguments_fail_clearly():
+    with pytest.raises(TypeError):
+        tag_failure(None, [])
+    with pytest.raises(TypeError):
+        tag_failure("goal", "not a sequence")
