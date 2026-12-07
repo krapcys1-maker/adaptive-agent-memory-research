@@ -1,0 +1,71 @@
+{
+  "study_id": "ALFWORLD-MEMORY-GATE-B07-V1",
+  "excluded_overlapping_family": 1,
+  "eligible": 19,
+  "switchable_tasks": 5,
+  "results": {
+    "n": 19,
+    "floorplans": 17,
+    "solved_none": 12,
+    "solved_always": 14,
+    "random_expected_solved": 13.5,
+    "random_expected_note_tokens_per_game": 633.5263157894736,
+    "always_note_tokens_per_game": 846.8421052631579,
+    "policies": {
+      "exact": {
+        "shown": 14,
+        "solved": 14,
+        "note_tokens_per_game": 632.2631578947369,
+        "note_token_delta_vs_random_pct": -0.19938522887761323,
+        "note_token_savings_vs_always_pct": 25.33871970167806,
+        "pp_vs_random_expected": 2.631578947368421,
+        "ci95_pp_vs_random_expected": [
+          0.0,
+          8.333333333333334
+        ],
+        "pp_vs_always": 0.0,
+        "ci95_pp_vs_always": [
+          0.0,
+          0.0
+        ]
+      },
+      "mean_match": {
+        "shown": 14,
+        "solved": 14,
+        "note_tokens_per_game": 632.2631578947369,
+        "note_token_delta_vs_random_pct": -0.19938522887761323,
+        "note_token_savings_vs_always_pct": 25.33871970167806,
+        "pp_vs_random_expected": 2.631578947368421,
+        "ci95_pp_vs_random_expected": [
+          0.0,
+          8.333333333333334
+        ],
+        "pp_vs_always": 0.0,
+        "ci95_pp_vs_always": [
+          0.0,
+          0.0
+        ]
+      },
+      "ridge": {
+        "shown": 14,
+        "solved": 13,
+        "note_tokens_per_game": 634.6315789473684,
+        "note_token_delta_vs_random_pct": 0.17446207526792268,
+        "note_token_savings_vs_always_pct": 25.059042883778748,
+        "pp_vs_random_expected": -2.631578947368421,
+        "ci95_pp_vs_random_expected": [
+          -8.333333333333334,
+          0.0
+        ],
+        "pp_vs_always": -5.263157894736842,
+        "ci95_pp_vs_always": [
+          -16.666666666666668,
+          0.0
+        ]
+      }
+    }
+  },
+  "purpose": "small retrospective transfer check",
+  "model_calls": 0,
+  "paid_api_usd": 0
+}
