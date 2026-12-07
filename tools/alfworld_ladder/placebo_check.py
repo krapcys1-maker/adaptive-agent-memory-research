@@ -21,6 +21,9 @@ accepts only records written by such runs. A run interrupted before its receipt 
 by the next `run` or `finish` if the earlier records are unchanged and every new line is a complete record of the
 cell. A card prepared before the archive check is upgraded by `run` (see VOLUNTEER_COMPUTE.md).
 
+The optional `--with-random-bank` flag adds the whole-bank random control and gives the cell ID the `-rdb` suffix.
+It is separate from the default three-arm cell and is only run when the maintainer has approved that cell.
+
 `--min-tokens 0` re-creates the V3 decoding condition on train games (not the V3 games); run it as a second cell
 on the same block to compare. `--format-reminder 0` (the default) keeps the V3/V4 prompts; `1` adds the V5
 one-line format reminder to every arm and makes the cell a V5-prompt cell, not a V3/V4 replication.
@@ -812,6 +815,8 @@ COUNTERS = ["steps", "empty_retries", "invalid_no_action_tag", "invalid_actions"
             "truncated", "untagged_not_truncated"]  # the first five match the lab's per_unit.csv
 # Recorded by agent.py since 2026-11-17; written per episode (blank when not recorded), never summed.
 SIMILARITY = ["top1_similarity", "memory_similarity"]
+RANDOM_BANK_DIAGNOSTICS = ["random_bank_target_tokens", "random_bank_memory_tokens", "random_bank_token_diff",
+                            "random_bank_length_diff", "random_bank_candidates", "random_bank_token_checks"]
 
 
 def write_per_unit(recs: list, card: dict, path: str) -> None:
@@ -819,12 +824,13 @@ def write_per_unit(recs: list, card: dict, path: str) -> None:
     kept, _ = check_records(recs, card)
     with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["unit", "task", "arm", "seed", "solved"] + COUNTERS + SIMILARITY)
+        w.writerow(["unit", "task", "arm", "seed", "solved"] + COUNTERS + SIMILARITY + RANDOM_BANK_DIAGNOSTICS)
         for r in sorted(kept, key=lambda r: (r["unit"], r["arm"])):
             m = r.get("metrics") or {}
             w.writerow([r["unit"], r["unit"].split("~", 1)[-1], r["arm"], r.get("seed"), int(bool(r.get("solved")))]
                        + [m.get(c, 0) for c in COUNTERS]
-                       + ["" if m.get(c) is None else m.get(c) for c in SIMILARITY])
+                       + ["" if m.get(c) is None else m.get(c) for c in SIMILARITY]
+                       + [m.get(c, "") for c in RANDOM_BANK_DIAGNOSTICS])
 
 
 def summarise(recs: list, card: dict) -> dict:
