@@ -1,0 +1,97 @@
+{
+ "task": "autolab TEXTCRAFT-M5-EM7",
+ "published": [
+  {
+   "path": "README.md",
+   "target": "data/lab/autolab-textcraft-m5-em7/README.md",
+   "sha256": "4ddd9d0536fa2014c3c93a1c7d03d1b19b1c79028a72ab754976133957b141f6",
+   "sha256_source": "4ddd9d0536fa2014c3c93a1c7d03d1b19b1c79028a72ab754976133957b141f6",
+   "bytes": 14807,
+   "edits": [
+    "none"
+   ]
+  },
+  {
+   "path": "knowledge.jsonl",
+   "target": "data/lab/autolab-textcraft-m5-em7/knowledge.jsonl",
+   "sha256": "5b763f1ea027f7789d4db2453f882758153a512aacf7d09348eac206e49ffa21",
+   "sha256_source": "5b763f1ea027f7789d4db2453f882758153a512aacf7d09348eac206e49ffa21",
+   "bytes": 221891,
+   "edits": [
+    "none"
+   ]
+  },
+  {
+   "path": "PROVENANCE.json",
+   "target": "data/lab/autolab-textcraft-m5-em7/PROVENANCE.json",
+   "sha256": "f742e40d0d47f94bd74fbbefad3f651f4687865416c56cb59148c16e3ca70c77",
+   "sha256_source": "f742e40d0d47f94bd74fbbefad3f651f4687865416c56cb59148c16e3ca70c77",
+   "bytes": 3963,
+   "edits": [
+    "none"
+   ]
+  },
+  {
+   "path": "verify_provenance.py",
+   "target": "data/lab/autolab-textcraft-m5-em7/verify_provenance.py",
+   "sha256": "e5479cfbdc7bf8dc26894da0081a9f7b1887d256110e28eb746559ebcb847408",
+   "sha256_source": "e5479cfbdc7bf8dc26894da0081a9f7b1887d256110e28eb746559ebcb847408",
+   "bytes": 1500,
+   "edits": [
+    "none"
+   ]
+  },
+  {
+   "path": "registered_analysis.json",
+   "target": "data/lab/autolab-textcraft-m5-em7/registered_analysis.json",
+   "sha256": "daf687ce52608c47fe7404ea27ff488a20d12e79d11a86e2615c369a4338454d",
+   "sha256_source": "daf687ce52608c47fe7404ea27ff488a20d12e79d11a86e2615c369a4338454d",
+   "bytes": 16112,
+   "edits": [
+    "none"
+   ]
+  },
+  {
+   "path": "per_unit.csv",
+   "target": "data/lab/autolab-textcraft-m5-em7/per_unit.csv",
+   "sha256": "64604cf060fa95d0d4541d81d9601be285e6f9748250f8c581166eb30d159b9d",
+   "sha256_source": "64604cf060fa95d0d4541d81d9601be285e6f9748250f8c581166eb30d159b9d",
+   "bytes": 178323,
+   "edits": [
+    "none"
+   ]
+  },
+  {
+   "path": "NV_BASELINE.json",
+   "target": "data/lab/autolab-textcraft-m5-em7/NV_BASELINE.json",
+   "sha256": "af38dfeff5e81f9c9851f64649d3daa17b7d185f3bc0c2689a3073ab5e31bf85",
+   "sha256_source": "af38dfeff5e81f9c9851f64649d3daa17b7d185f3bc0c2689a3073ab5e31bf85",
+   "bytes": 6287,
+   "edits": [
+    "none"
+   ]
+  }
+ ],
+ "private": [
+  {
+   "to": "private/autolab/TEXTCRAFT-M5-EM7/final",
+   "files": 7,
+   "moved": false,
+   "what": "package final (registry, provenance)"
+  },
+  {
+   "to": "private/autolab/TEXTCRAFT-M5-EM7/raw/c1",
+   "files": 5,
+   "moved": false,
+   "what": "raw data of run c1"
+  }
+ ],
+ "paths_are_relative": true,
+ "protected_check": {
+  "result": "withheld",
+  "withheld": [
+   "package final (registry, provenance)",
+   "raw data of run c1"
+  ]
+ }
+}

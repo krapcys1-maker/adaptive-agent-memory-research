@@ -1,0 +1,672 @@
+{
+ "program": "TEXTCRAFT-M5-EM7",
+ "binding": true,
+ "verdict": "measurement_problem",
+ "analysis": {
+  "file": "textcraft_m5/analysis.py",
+  "function": "decide",
+  "sha256": "9897be514593013516073324740c45986fa4a155184949728493e16266680915"
+ },
+ "inputs": {
+  "raw": [
+   {
+    "file": "raw.jsonl",
+    "sha256": "f381aea9c35a709c619512b3fd925f40b33763ed11ae92c82687efe0fcf306b3"
+   }
+  ],
+  "records": 1200,
+  "units_file": "instrument/measured_units.json",
+  "units_sha256": "b8fa36c34a16e9e8efb77c65d33dbb30e657a2ef17b3c6ece9a89c852197712c",
+  "units": 300
+ },
+ "unit_id_adapter": {
+  "experiment": "textcraft-m5-em2",
+  "records": 1200,
+  "mapped": 1200,
+  "unmapped": 0,
+  "rule": "unit = lab_unit_id(experiment, task) of a planned task -> task; every other field unchanged",
+  "applied": "after data",
+  "effect": "substantively neutral"
+ },
+ "annotation": {
+  "written_at": "2026-12-03T14:28:40Z",
+  "measurement_finished_at": "2026-12-03T16:03:04Z",
+  "sha256": "6bbc9325e50410a147ee21d4ca866c9528942c05d6a54b70f15b9927aa190cd5",
+  "summary": "it fixed, during the measurement and before any result was seen, that (1) the H2/H3 verdicts are the refutation texts registered before the data (state by the lower bound of the interval), with the lab's executed rule shown next to them; (2) the program decision is `textcraft_m5/analysis.py` `decide`."
+ },
+ "result": {
+  "co_primary": {
+   "ci": [
+    0.12666666666666668,
+    0.23333333333333334
+   ],
+   "contrast": "experience_memory - none",
+   "diff": 0.18,
+   "losses": 11,
+   "n": 300,
+   "wins": 65
+  },
+  "co_primary_met": true,
+  "content": {
+   "ci": [
+    -0.01,
+    0.09333333333333334
+   ],
+   "contrast": "experience_memory - mismatched_target",
+   "diff": 0.04,
+   "losses": 25,
+   "n": 300,
+   "wins": 37
+  },
+  "content_met": false,
+  "counters": {
+   "experience_memory": {
+    "empty_retries": 0,
+    "episodes": 300,
+    "format_failures_per_step": 0.07492612916842549,
+    "invalid_no_action_tag": 341,
+    "no_think_answers": 4738,
+    "per_step": {
+     "empty_retries": 0.0,
+     "truncated": 0.07197129590544533,
+     "untagged_not_truncated": 0.0029548332629801602
+    },
+    "solve_rate": 0.81,
+    "solved": 243,
+    "steps": 4738,
+    "strict_rejected_steps": 2771,
+    "tag_variant_canonical": 2430,
+    "tag_variant_case": 0,
+    "tag_variant_half": 9,
+    "tag_variant_lookalike": 0,
+    "tag_variant_none": 325,
+    "tag_variant_other_tag": 2,
+    "tag_variant_prefixed": 0,
+    "tag_variant_spanish": 5,
+    "tolerant_recovered": 5,
+    "truncated": 341,
+    "untagged_not_truncated": 14
+   },
+   "mismatched_target": {
+    "empty_retries": 0,
+    "episodes": 300,
+    "format_failures_per_step": 0.1073244210129919,
+    "invalid_no_action_tag": 547,
+    "no_think_answers": 5311,
+    "per_step": {
+     "empty_retries": 0.0,
+     "truncated": 0.10657126718132179,
+     "untagged_not_truncated": 0.0007531538316701186
+    },
+    "solve_rate": 0.77,
+    "solved": 231,
+    "steps": 5311,
+    "strict_rejected_steps": 3346,
+    "tag_variant_canonical": 2799,
+    "tag_variant_case": 0,
+    "tag_variant_half": 8,
+    "tag_variant_lookalike": 0,
+    "tag_variant_none": 539,
+    "tag_variant_other_tag": 0,
+    "tag_variant_prefixed": 0,
+    "tag_variant_spanish": 0,
+    "tolerant_recovered": 0,
+    "truncated": 566,
+    "untagged_not_truncated": 4
+   },
+   "none": {
+    "empty_retries": 0,
+    "episodes": 300,
+    "format_failures_per_step": 0.06198862848426016,
+    "invalid_no_action_tag": 434,
+    "no_think_answers": 7211,
+    "per_step": {
+     "empty_retries": 0.0,
+     "truncated": 0.0615725974206074,
+     "untagged_not_truncated": 0.00041603106365275275
+    },
+    "solve_rate": 0.63,
+    "solved": 189,
+    "steps": 7211,
+    "strict_rejected_steps": 4650,
+    "tag_variant_canonical": 4216,
+    "tag_variant_case": 0,
+    "tag_variant_half": 12,
+    "tag_variant_lookalike": 0,
+    "tag_variant_none": 422,
+    "tag_variant_other_tag": 0,
+    "tag_variant_prefixed": 0,
+    "tag_variant_spanish": 0,
+    "tolerant_recovered": 0,
+    "truncated": 444,
+    "untagged_not_truncated": 3
+   },
+   "placebo": {
+    "empty_retries": 0,
+    "episodes": 300,
+    "format_failures_per_step": 0.07326957367482574,
+    "invalid_no_action_tag": 434,
+    "no_think_answers": 6169,
+    "per_step": {
+     "empty_retries": 0.0,
+     "truncated": 0.06338142324525856,
+     "untagged_not_truncated": 0.009888150429567191
+    },
+    "solve_rate": 0.71,
+    "solved": 213,
+    "steps": 6169,
+    "strict_rejected_steps": 3787,
+    "tag_variant_canonical": 3353,
+    "tag_variant_case": 0,
+    "tag_variant_half": 65,
+    "tag_variant_lookalike": 0,
+    "tag_variant_none": 369,
+    "tag_variant_other_tag": 0,
+    "tag_variant_prefixed": 0,
+    "tag_variant_spanish": 0,
+    "tolerant_recovered": 0,
+    "truncated": 391,
+    "untagged_not_truncated": 61
+   }
+  },
+  "descriptive": {
+   "mismatched_target - placebo": {
+    "ci": [
+     0.013333333333333334,
+     0.11
+    ],
+    "contrast": "mismatched_target - placebo",
+    "diff": 0.06,
+    "losses": 19,
+    "n": 300,
+    "wins": 37
+   },
+   "placebo - none": {
+    "ci": [
+     0.03,
+     0.13
+    ],
+    "contrast": "placebo - none",
+    "diff": 0.08,
+    "losses": 17,
+    "n": 300,
+    "wins": 41
+   },
+   "placebo_prior": "OLD filler, Qwen3-4B-Instruct-2507-FP8, ALFWorld: placebo - none V6 -0.057 [-0.122, +0.009] (n = 300), W2 -0.063 [-0.131, +0.004] (n = 206)"
+  },
+  "leakage_breakdown": {
+   "neither": {
+    "experience_memory - mismatched_target": {
+     "ci": [
+      -0.03409090909090909,
+      0.10227272727272728
+     ],
+     "contrast": "experience_memory - mismatched_target",
+     "diff": 0.03409090909090909,
+     "losses": 16,
+     "n": 176,
+     "wins": 22
+    },
+    "experience_memory - placebo": {
+     "ci": [
+      0.005681818181818182,
+      0.14204545454545456
+     ],
+     "contrast": "experience_memory - placebo",
+     "diff": 0.07386363636363637,
+     "losses": 12,
+     "n": 176,
+     "wins": 25
+    },
+    "n": 176
+   },
+   "target_in_shown_tree": {
+    "experience_memory - mismatched_target": {
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "contrast": "experience_memory - mismatched_target",
+     "diff": 0.0,
+     "losses": 0,
+     "n": 14,
+     "wins": 0
+    },
+    "experience_memory - placebo": {
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "contrast": "experience_memory - placebo",
+     "diff": 0.0,
+     "losses": 0,
+     "n": 14,
+     "wins": 0
+    },
+    "n": 14
+   },
+   "twin_recipe": {
+    "experience_memory - mismatched_target": {
+     "ci": [
+      -0.02654867256637168,
+      0.13274336283185842
+     ],
+     "contrast": "experience_memory - mismatched_target",
+     "diff": 0.05309734513274336,
+     "losses": 9,
+     "n": 113,
+     "wins": 15
+    },
+    "experience_memory - placebo": {
+     "ci": [
+      0.07079646017699115,
+      0.23893805309734514
+     ],
+     "contrast": "experience_memory - placebo",
+     "diff": 0.1504424778761062,
+     "losses": 4,
+     "n": 113,
+     "wins": 21
+    },
+    "n": 113
+   }
+  },
+  "n_problems": 0,
+  "n_units": 300,
+  "practical": false,
+  "primary": {
+   "ci": [
+    0.05,
+    0.15
+   ],
+   "contrast": "experience_memory - placebo",
+   "diff": 0.1,
+   "losses": 16,
+   "n": 300,
+   "wins": 46
+  },
+  "primary_met": true,
+  "problems": [],
+  "process": {
+   "experience_memory - mismatched_target": {
+    "ci": [
+     -0.05919914942834042,
+     -0.007782036087229555
+    ],
+    "contrast": "experience_memory - mismatched_target",
+    "diff": -0.03239829184456641,
+    "n": 300
+   },
+   "experience_memory - placebo": {
+    "ci": [
+     -0.013751772014992924,
+     0.018132819262751204
+    ],
+    "contrast": "experience_memory - placebo",
+    "diff": 0.0016565554935997484,
+    "n": 300
+   },
+   "met": false,
+   "parts": [
+    "untagged_not_truncated",
+    "truncated",
+    "empty_retries"
+   ],
+   "tolerance": 0.03
+  },
+  "registered": {
+   "arms": [
+    "none",
+    "placebo",
+    "experience_memory",
+    "mismatched_target"
+   ],
+   "boot_seed": 20261202,
+   "co_primary": {
+    "contrast": "experience_memory - none",
+    "margin": 0.05,
+    "rule": "lower 95% bound > -0.05",
+    "source": "B189"
+   },
+   "completeness": "exactly one valid record per planned (unit, arm, seed 0) of the measured units; no error, no extra record, every protocol counter present; else incomplete",
+   "content": {
+    "contrast": "experience_memory - mismatched_target",
+    "role": "required for the label positive_experience_memory; otherwise examples_help_content_unknown",
+    "rule": "lower 95% bound > 0"
+   },
+   "descriptive": [
+    "mismatched_target - placebo",
+    "placebo - none"
+   ],
+   "interval": "paired bootstrap over units, 95% percentile",
+   "leakage_breakdown": {
+    "flags": [
+     "target_in_shown_tree",
+     "twin_recipe"
+    ],
+    "of": [
+     "experience_memory - placebo",
+     "experience_memory - mismatched_target"
+    ],
+    "role": "descriptive, reported next to the primary"
+   },
+   "n_boot": 10000,
+   "placebo_prior": "OLD filler, Qwen3-4B-Instruct-2507-FP8, ALFWorld: placebo - none V6 -0.057 [-0.122, +0.009] (n = 300), W2 -0.063 [-0.131, +0.004] (n = 206)",
+   "primary": {
+    "contrast": "experience_memory - placebo",
+    "rule": "lower 95% bound > 0"
+   },
+   "process": {
+    "contrasts": [
+     "experience_memory - placebo",
+     "experience_memory - mismatched_target"
+    ],
+    "counter": "format failures per step = (untagged_not_truncated + truncated + empty_retries) / steps, pooled",
+    "fail": "measurement_problem",
+    "rule": "|point difference| <= 0.03 for each (two-sided); 95% intervals and components reported"
+   },
+   "program": "TEXTCRAFT-M5-EM7",
+   "sesoi": 0.12,
+   "unit_of_analysis": "unit (paired), seed 0",
+   "verdicts": [
+    "incomplete",
+    "measurement_problem",
+    "positive_experience_memory",
+    "examples_help_content_unknown",
+    "not_shown"
+   ]
+  },
+  "tag_variants": {
+   "arms": {
+    "experience_memory": {
+     "counts": {
+      "canonical": 2430,
+      "case": 0,
+      "half": 9,
+      "lookalike": 0,
+      "none": 325,
+      "other_tag": 2,
+      "prefixed": 0,
+      "spanish": 5
+     },
+     "counts_exact_steps": {
+      "canonical": 2430,
+      "case": 0,
+      "half": 9,
+      "lookalike": 0,
+      "none": 325,
+      "other_tag": 2,
+      "prefixed": 0,
+      "spanish": 5
+     },
+     "counts_samples": {
+      "canonical": 0,
+      "case": 0,
+      "half": 0,
+      "lookalike": 0,
+      "none": 0,
+      "other_tag": 0,
+      "prefixed": 0,
+      "spanish": 0
+     },
+     "episodes": 300,
+     "episodes_with": {
+      "case": 0,
+      "lookalike": 0,
+      "prefixed": 0,
+      "spanish": 1
+     },
+     "episodes_without_steps": 0,
+     "exact": true,
+     "lost_per_step": {
+      "case": 0.0,
+      "lookalike": 0.0,
+      "prefixed": 0.0,
+      "spanish": 0.0011
+     },
+     "lost_steps": {
+      "case": 0.0,
+      "lookalike": 0.0,
+      "prefixed": 0.0,
+      "spanish": 5.0
+     },
+     "solved_with": {
+      "case": 0,
+      "lookalike": 0,
+      "prefixed": 0,
+      "spanish": 0
+     },
+     "sources": {
+      "counters": 300
+     },
+     "steps": 4738,
+     "texts": 2771,
+     "untagged_steps": 341
+    },
+    "mismatched_target": {
+     "counts": {
+      "canonical": 2799,
+      "case": 0,
+      "half": 8,
+      "lookalike": 0,
+      "none": 539,
+      "other_tag": 0,
+      "prefixed": 0,
+      "spanish": 0
+     },
+     "counts_exact_steps": {
+      "canonical": 2799,
+      "case": 0,
+      "half": 8,
+      "lookalike": 0,
+      "none": 539,
+      "other_tag": 0,
+      "prefixed": 0,
+      "spanish": 0
+     },
+     "counts_samples": {
+      "canonical": 0,
+      "case": 0,
+      "half": 0,
+      "lookalike": 0,
+      "none": 0,
+      "other_tag": 0,
+      "prefixed": 0,
+      "spanish": 0
+     },
+     "episodes": 300,
+     "episodes_with": {
+      "case": 0,
+      "lookalike": 0,
+      "prefixed": 0,
+      "spanish": 0
+     },
+     "episodes_without_steps": 0,
+     "exact": true,
+     "lost_per_step": {
+      "case": 0.0,
+      "lookalike": 0.0,
+      "prefixed": 0.0,
+      "spanish": 0.0
+     },
+     "lost_steps": {
+      "case": 0.0,
+      "lookalike": 0.0,
+      "prefixed": 0.0,
+      "spanish": 0.0
+     },
+     "solved_with": {
+      "case": 0,
+      "lookalike": 0,
+      "prefixed": 0,
+      "spanish": 0
+     },
+     "sources": {
+      "counters": 300
+     },
+     "steps": 5311,
+     "texts": 3346,
+     "untagged_steps": 547
+    },
+    "none": {
+     "counts": {
+      "canonical": 4216,
+      "case": 0,
+      "half": 12,
+      "lookalike": 0,
+      "none": 422,
+      "other_tag": 0,
+      "prefixed": 0,
+      "spanish": 0
+     },
+     "counts_exact_steps": {
+      "canonical": 4216,
+      "case": 0,
+      "half": 12,
+      "lookalike": 0,
+      "none": 422,
+      "other_tag": 0,
+      "prefixed": 0,
+      "spanish": 0
+     },
+     "counts_samples": {
+      "canonical": 0,
+      "case": 0,
+      "half": 0,
+      "lookalike": 0,
+      "none": 0,
+      "other_tag": 0,
+      "prefixed": 0,
+      "spanish": 0
+     },
+     "episodes": 300,
+     "episodes_with": {
+      "case": 0,
+      "lookalike": 0,
+      "prefixed": 0,
+      "spanish": 0
+     },
+     "episodes_without_steps": 0,
+     "exact": true,
+     "lost_per_step": {
+      "case": 0.0,
+      "lookalike": 0.0,
+      "prefixed": 0.0,
+      "spanish": 0.0
+     },
+     "lost_steps": {
+      "case": 0.0,
+      "lookalike": 0.0,
+      "prefixed": 0.0,
+      "spanish": 0.0
+     },
+     "solved_with": {
+      "case": 0,
+      "lookalike": 0,
+      "prefixed": 0,
+      "spanish": 0
+     },
+     "sources": {
+      "counters": 300
+     },
+     "steps": 7211,
+     "texts": 4650,
+     "untagged_steps": 434
+    },
+    "placebo": {
+     "counts": {
+      "canonical": 3353,
+      "case": 0,
+      "half": 65,
+      "lookalike": 0,
+      "none": 369,
+      "other_tag": 0,
+      "prefixed": 0,
+      "spanish": 0
+     },
+     "counts_exact_steps": {
+      "canonical": 3353,
+      "case": 0,
+      "half": 65,
+      "lookalike": 0,
+      "none": 369,
+      "other_tag": 0,
+      "prefixed": 0,
+      "spanish": 0
+     },
+     "counts_samples": {
+      "canonical": 0,
+      "case": 0,
+      "half": 0,
+      "lookalike": 0,
+      "none": 0,
+      "other_tag": 0,
+      "prefixed": 0,
+      "spanish": 0
+     },
+     "episodes": 300,
+     "episodes_with": {
+      "case": 0,
+      "lookalike": 0,
+      "prefixed": 0,
+      "spanish": 0
+     },
+     "episodes_without_steps": 0,
+     "exact": true,
+     "lost_per_step": {
+      "case": 0.0,
+      "lookalike": 0.0,
+      "prefixed": 0.0,
+      "spanish": 0.0
+     },
+     "lost_steps": {
+      "case": 0.0,
+      "lookalike": 0.0,
+      "prefixed": 0.0,
+      "spanish": 0.0
+     },
+     "solved_with": {
+      "case": 0,
+      "lookalike": 0,
+      "prefixed": 0,
+      "spanish": 0
+     },
+     "sources": {
+      "counters": 300
+     },
+     "steps": 6169,
+     "texts": 3787,
+     "untagged_steps": 434
+    }
+   },
+   "findings": [],
+   "instrument_rules": [
+    "b127-1"
+   ],
+   "mixed_rules": false,
+   "rules": {
+    "VARIANT_ARM_GAP_MIN": 0.005,
+    "VARIANT_MIN_TEXTS": 5,
+    "VARIANT_STEP_SHARE_MIN": 0.005,
+    "recoverable": [
+     "spanish",
+     "case",
+     "lookalike",
+     "prefixed"
+    ],
+    "variants": [
+     "canonical",
+     "spanish",
+     "case",
+     "lookalike",
+     "prefixed",
+     "half",
+     "other_tag",
+     "none"
+    ],
+    "version": "b127-1"
+   }
+  },
+  "verdict": "measurement_problem"
+ }
+}
