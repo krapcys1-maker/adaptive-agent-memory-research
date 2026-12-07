@@ -1,0 +1,109 @@
+{
+  "schema": "aamr.rung0-flips.v1",
+  "cohort_id": "synthetic-dev",
+  "configuration_sha256": "ae9763758dc73fe0a790b6b8a7b7d30c7a3b56aa162ccc98f6ff7df0d2dabad1",
+  "candidate_config_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+  "independent_design_documented": true,
+  "calibrated": false,
+  "rows": [
+    {
+      "unit": "agreement",
+      "baseline": 1,
+      "candidate": 0,
+      "outcome": "loss",
+      "completed_repeats": 3,
+      "reference_support": [
+        1
+      ],
+      "observed_disagreement": false,
+      "interpretation": "interpretation_unestablished",
+      "limitations": [],
+      "baseline_run_in_reference_repeats": false,
+      "reference_observations": 4
+    },
+    {
+      "unit": "comparison-missing",
+      "baseline": null,
+      "candidate": null,
+      "outcome": null,
+      "completed_repeats": 3,
+      "reference_support": [
+        0,
+        1
+      ],
+      "observed_disagreement": true,
+      "interpretation": "insufficient_evidence",
+      "limitations": [
+        "comparison_missing"
+      ],
+      "baseline_run_in_reference_repeats": false,
+      "reference_observations": 3
+    },
+    {
+      "unit": "missing",
+      "baseline": 0,
+      "candidate": 1,
+      "outcome": "gain",
+      "completed_repeats": 0,
+      "reference_support": [
+        0
+      ],
+      "observed_disagreement": null,
+      "interpretation": "insufficient_evidence",
+      "limitations": [
+        "reference_incomplete"
+      ],
+      "baseline_run_in_reference_repeats": false,
+      "reference_observations": 1
+    },
+    {
+      "unit": "mixed",
+      "baseline": 0,
+      "candidate": 1,
+      "outcome": "gain",
+      "completed_repeats": 3,
+      "reference_support": [
+        0,
+        1
+      ],
+      "observed_disagreement": true,
+      "interpretation": "compatible_with_observed_reference_variation",
+      "limitations": [],
+      "baseline_run_in_reference_repeats": false,
+      "reference_observations": 4
+    },
+    {
+      "unit": "retried",
+      "baseline": 1,
+      "candidate": 0,
+      "outcome": "loss",
+      "completed_repeats": 3,
+      "reference_support": [
+        0,
+        1
+      ],
+      "observed_disagreement": true,
+      "interpretation": "compatible_with_observed_reference_variation",
+      "limitations": [],
+      "baseline_run_in_reference_repeats": false,
+      "reference_observations": 4
+    },
+    {
+      "unit": "unchanged",
+      "baseline": 1,
+      "candidate": 1,
+      "outcome": "both_solved",
+      "completed_repeats": 3,
+      "reference_support": [
+        1
+      ],
+      "observed_disagreement": false,
+      "interpretation": "no_flip",
+      "limitations": [],
+      "baseline_run_in_reference_repeats": false,
+      "reference_observations": 4
+    }
+  ],
+  "baseline_run_id": "baseline-run-01",
+  "candidate_run_id": "candidate-run-01"
+}

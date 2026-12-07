@@ -2,11 +2,12 @@
 
 **The fastest way this project moves is many people each running a small piece.**
 
-On one 12 GB GPU, a single arm of the ladder (60 tasks × 3 seeds) takes about 9 hours. All the directions in [DIRECTIONS.md](DIRECTIONS.md) together take several hundred GPU hours. Split into small cells and spread across contributors, that becomes days of calendar time instead of weeks. Several directions can also run side by side.
+On one 12 GB GPU, a single arm of the ladder on the 60-task development list (#176) with 3 seeds takes about 9 hours; rung 0 on all 140 `valid_seen` games with 3 replicates (#172) takes about 21 hours. All the directions in [DIRECTIONS.md](DIRECTIONS.md) together take several hundred GPU hours. Split into small cells and spread across contributors, that becomes days of calendar time instead of weeks. Several directions can also run side by side.
 
-**Status, 16 November 2026: one cell type works, the placebo check.**
+**Status, 6 December 2026: one cell type works, the placebo check.**
 - `tools/alfworld_ladder/placebo_check.py` runs one block of 20 frozen games × the arms none, placebo and retrieved_task, and writes the submission layout below. Blocks are listed in `tools/alfworld_ladder/contrib/pools.json`.
-- Other cell types (ladder rungs 2–5, embeddings) still depend on #166, #167 and #176.
+- **Rung 0 of #172 (added 6 December 2026).** The pool `valid_seen` in `pools.json` holds the 140 public ALFWorld `valid_seen` games in 7 frozen blocks of 20 (B00–B06), dealt by `build_data.py --valid-seen-pools` with a fixed seed; the pool records `blocks_sha256` `c5fc9558f81ef9758a592ee0d7823bea3238a05ab904c6067b5d39912cef865e`. `placebo_check.py prepare --pool valid_seen --block <block> --replicate <1-3> --none-only` schedules the no-memory arm `none` alone; the cell id ends in `-none` and `summary` reports that arm without paired comparisons. Without `--none-only` nothing changes. Run only the block and replicate assigned to you on #172. `valid_unseen` is never used.
+- Other cell types (ladder rungs 2–5, embeddings) still depend on #167 and #176.
 - The cell board is #179. Before running anything, ask for a cell there and wait for its assignment (see
   [assignment](#what-a-cell-is)). Run only the cell assigned to you.
 
@@ -28,12 +29,13 @@ On a 12 GB GPU with Qwen3-4B FP8, two arms on 20 games take about 2 hours.
 - **A claim is a request.** A volunteer claims a cell by commenting on #179 with their GPU, its memory and the
   model and precision they can run. The volunteer does not name the block.
 - **The maintainer assigns the cell at random:** its block, replicate and arm pair (for the placebo check, the
-  block, replicate and `min_tokens` setting), and records the assignment on #179. Every block runs on at least two
-  machines.
+  block, replicate and `min_tokens` setting), and records the assignment on #179. The project's assistant (NIA)
+  may make the draw on the maintainer's behalf; it then names the seed, so anyone can repeat the draw. Every block
+  runs on at least two machines.
 - **Run only the cell assigned to you.** A volunteer does not choose which block to run. Random assignment keeps
   the choice of games from depending on who runs them.
 
-**Both arms run at the same time on one server.** For example, 10 + 10 environments, or interleaved. The two arms then share the same machine state, load and library versions.
+**All arms of a cell run at the same time on one server.** For example, 10 + 10 environments, or interleaved. The arms then share the same machine state, load and library versions.
 
 **What pairing does, and what it does not.**
 - Pairing within a machine removes differences in *level* between machines. One GPU's agent may simply solve more tasks than another's.
@@ -92,7 +94,7 @@ and reported, but do not by themselves make a cell a sensitivity cell. Your card
     the SHA-256 of `game.tw-pddl` for every game in the cell's batch. That is the only file per game that the agent
     loads. It compares each digest with
     [`tools/alfworld_ladder/contrib/archive_manifest_reference.json`](../../tools/alfworld_ladder/contrib/archive_manifest_reference.json).
-    This manifest was hashed from the lab's reference copy and covers every game of every block in `pools.json`.
+    This manifest was hashed from the lab's reference copy and covers every game of the train pools in `pools.json`; the `valid_seen` pool is covered by [`archive_manifest_reference_valid_seen.json`](../../tools/alfworld_ladder/contrib/archive_manifest_reference_valid_seen.json), hashed from the same copy and pinned the same way.
     `placebo_check.py` pins the manifest's own digest. A missing game, a changed game or a game the manifest does not
     list stops the run, and no episode starts. The check covers the extracted per-game files. It is not a digest of
     the zip. `run` then passes the checked folder to the agent as `--data-root`.
@@ -159,7 +161,7 @@ their values.
 
 ## What you submit
 
-Submit a pull request to `data/contrib/<cell-id>/`. For the placebo check, `placebo_check.py` writes this layout: `card.json` (the configuration card, with the block id and the sha256 of its frozen game list), `batch.jsonl` (the jobs), `records.jsonl` (one line per episode, with the full action sequence for replay) and `per_unit.csv` (the same per-episode counters as the lab's published tables). A card upgraded from before the archive check also has `records.pre_receipt.jsonl`, and a run interrupted mid-line may leave `records.torn.jsonl`. Include both if present: they are kept for the record and not counted. The cell id is `placebo-<pool>-<block>-r<replicate>-mt<min_tokens>`. It contains three things.
+Submit a pull request to `data/contrib/<cell-id>/`. For the placebo check, `placebo_check.py` writes this layout: `card.json` (the configuration card, with the block id and the sha256 of its frozen game list), `batch.jsonl` (the jobs), `records.jsonl` (one line per episode, with the full action sequence for replay) and `per_unit.csv` (the same per-episode counters as the lab's published tables). A card upgraded from before the archive check also has `records.pre_receipt.jsonl`, and a run interrupted mid-line may leave `records.torn.jsonl`. Include both if present: they are kept for the record and not counted. The cell id is `placebo-<pool>-<block>-r<replicate>-mt<min_tokens>-fr<format_reminder>`, with `-x<8 hex>` appended when the model or the prompt differs from V3/V4 (`prepare` sets it). It contains three things.
 
 **1. A configuration card:** one JSON file with the fixed values above plus:
 - the GPU model and driver;
@@ -201,7 +203,7 @@ reports the cell complete, it is checked like any other cell, under the same cel
    - The cell passes the lab's code checks: completeness, settings, pinned files and family separation.
    - It also passes the CPU replay of all its action sequences, described above.
 2. **A small spot-check, for every cell that enters a report.**
-   - **What is re-run.** The lab re-runs 5 of the cell's 20 games on its own hardware, with all of the cell's arms,
+   - **What is re-run.** The lab re-runs 5 of the cell's 20 games on a GPU, with all of the cell's arms,
      its replicate seed and its settings. That is 15 episodes for a three-arm cell.
    - **Which games.** The 5 with the lowest `sha256(salt + cell id + game path)`, where the random salt is committed
      to this repository before the draw.
@@ -223,6 +225,8 @@ reports the cell complete, it is checked like any other cell, under the same cel
    in full on another GPU. The results are reported next to the cell.
 4. **A cell is *validated* when steps 1 and 2 pass.** Whether a cell is drawn for step 3 never decides its
    contributor's credit. The cell keeps its class, primary or sensitivity, whatever steps 2 and 3 show.
+
+**Steps 2 and 3 at present.** The lab runs no GPU measurements at present; volunteers run on their own hardware, and a check that needs a GPU re-run by the lab waits until the lab can run it. Until then a merged cell that passed step 1 is listed as awaiting its lab spot-check in the [results table](../challenges/RESULTS.md).
 
 **Outliers.** A cell is compared with other runs of the same block, never with other blocks. The threshold for "far from the others" is set in advance. Outlying cells are reported, not silently dropped.
 
@@ -261,17 +265,18 @@ before any cell was pooled.
 - AdaMEM's bank came from all 3,553 `train` games (1,596 successes). That is roughly 180 GPU hours at about 20 games per hour, so it is well suited to splitting across volunteers by game.
 - The bank is then frozen, hashed and published once.
 
-**Rung 0 on all 140 `valid_seen` games** (direction D2, issue #172) is single-arm too. Run all its replicates of a block on one machine.
+**Rung 0 on all 140 `valid_seen` games** (direction D2, issue #172) is single-arm too: seven blocks of 20 games, the no-memory arm only, 3 replicates per block, with all replicates of a block on one machine.
+- Its seven frozen blocks (B00–B06) are the pool `valid_seen` in `tools/alfworld_ladder/contrib/pools.json` (see the status at the top of this page). Blocks and replicates are assigned on #172; run only the block and replicate assigned to you there.
+
+**Single-arm jobs are assigned like cells.** Ask on #179 or in the job's issue, with your GPU and what you can run. The maintainer assigns your block or game range at random and records it. Run only what is assigned to you.
 
 ## No GPU? There is still a lot to do
 
 Issues labelled [`no-gpu-needed`](https://github.com/krapcys1-maker/adaptive-agent-memory-research/labels/no-gpu-needed), all listed on #179:
-- #166 package skeleton;
 - #167 random-bank arms;
-- #168 expert bank from walkthroughs;
-- #169 gain/loss viewer;
-- #171 read one paper;
-- #173 embeddings;
+- #169 gain/loss table against the noise floor;
+- #170 polluted-bank overlay;
 - #176 frozen list;
 - #177 failure tags;
-- #178 translate a public bank.
+- #178 translate a public bank;
+- #183 subgoal grouping.

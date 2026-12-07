@@ -1,0 +1,214 @@
+{
+  "v5b": {
+    "A": [
+      {
+        "n": 103,
+        "metrics": [
+          {
+            "arm": "retrieved_task",
+            "gain": 18,
+            "loss": 16,
+            "ties": 69,
+            "difference_count": 2,
+            "label": "inconclusive"
+          },
+          {
+            "arm": "mismatched_type",
+            "gain": 5,
+            "loss": 10,
+            "ties": 88,
+            "difference_count": -5,
+            "label": "inconclusive"
+          }
+        ]
+      },
+      {
+        "n": 201,
+        "metrics": [
+          {
+            "arm": "retrieved_task",
+            "gain": 55,
+            "loss": 21,
+            "ties": 125,
+            "difference_count": 34,
+            "label": "positive"
+          },
+          {
+            "arm": "mismatched_type",
+            "gain": 19,
+            "loss": 16,
+            "ties": 166,
+            "difference_count": 3,
+            "label": "equivalent"
+          }
+        ]
+      }
+    ],
+    "B": [
+      {
+        "n": 103,
+        "metrics": [
+          {
+            "arm": "retrieved_task",
+            "gain": 39,
+            "loss": 13,
+            "ties": 51,
+            "difference_count": 26,
+            "label": "inconclusive"
+          },
+          {
+            "arm": "mismatched_type",
+            "gain": 13,
+            "loss": 10,
+            "ties": 80,
+            "difference_count": 3,
+            "label": "inconclusive"
+          }
+        ]
+      },
+      {
+        "n": 201,
+        "metrics": [
+          {
+            "arm": "retrieved_task",
+            "gain": 55,
+            "loss": 21,
+            "ties": 125,
+            "difference_count": 34,
+            "label": "positive"
+          },
+          {
+            "arm": "mismatched_type",
+            "gain": 19,
+            "loss": 16,
+            "ties": 166,
+            "difference_count": 3,
+            "label": "equivalent"
+          }
+        ]
+      }
+    ]
+  },
+  "v6": {
+    "A": [
+      {
+        "n": 103,
+        "metrics": [
+          {
+            "arm": "retrieved_task",
+            "gain": 19,
+            "loss": 19,
+            "ties": 65,
+            "difference_count": 0,
+            "label": "inconclusive"
+          },
+          {
+            "arm": "retrieved_steps",
+            "gain": 19,
+            "loss": 19,
+            "ties": 65,
+            "difference_count": 0,
+            "label": "inconclusive"
+          },
+          {
+            "arm": "retrieved_plan",
+            "gain": 16,
+            "loss": 11,
+            "ties": 76,
+            "difference_count": 5,
+            "label": "inconclusive"
+          }
+        ]
+      },
+      {
+        "n": 201,
+        "metrics": [
+          {
+            "arm": "retrieved_task",
+            "gain": 49,
+            "loss": 23,
+            "ties": 129,
+            "difference_count": 26,
+            "label": "positive"
+          },
+          {
+            "arm": "retrieved_steps",
+            "gain": 49,
+            "loss": 25,
+            "ties": 127,
+            "difference_count": 24,
+            "label": "inconclusive"
+          },
+          {
+            "arm": "retrieved_plan",
+            "gain": 38,
+            "loss": 12,
+            "ties": 151,
+            "difference_count": 26,
+            "label": "positive"
+          }
+        ]
+      }
+    ],
+    "B": [
+      {
+        "n": 103,
+        "metrics": [
+          {
+            "arm": "retrieved_task",
+            "gain": 35,
+            "loss": 10,
+            "ties": 58,
+            "difference_count": 25,
+            "label": "inconclusive"
+          },
+          {
+            "arm": "retrieved_steps",
+            "gain": 29,
+            "loss": 9,
+            "ties": 65,
+            "difference_count": 20,
+            "label": "inconclusive"
+          },
+          {
+            "arm": "retrieved_plan",
+            "gain": 26,
+            "loss": 8,
+            "ties": 69,
+            "difference_count": 18,
+            "label": "inconclusive"
+          }
+        ]
+      },
+      {
+        "n": 201,
+        "metrics": [
+          {
+            "arm": "retrieved_task",
+            "gain": 48,
+            "loss": 20,
+            "ties": 133,
+            "difference_count": 28,
+            "label": "positive"
+          },
+          {
+            "arm": "retrieved_steps",
+            "gain": 46,
+            "loss": 23,
+            "ties": 132,
+            "difference_count": 23,
+            "label": "inconclusive"
+          },
+          {
+            "arm": "retrieved_plan",
+            "gain": 42,
+            "loss": 14,
+            "ties": 145,
+            "difference_count": 28,
+            "label": "positive"
+          }
+        ]
+      }
+    ]
+  }
+}

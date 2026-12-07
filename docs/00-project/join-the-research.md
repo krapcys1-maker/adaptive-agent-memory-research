@@ -76,7 +76,7 @@ As of 13 November 2026 neither of the two larger pull requests is open: #111 was
 
 ## Credit and conduct
 
-Contributors are credited in the commit and pull-request history. Authorship of any future write-up has not been decided; the maintainers will state their criteria before one is drafted, not after. Disclosing a conflict of interest or prior exposure is good practice here. Criticism of a claim, a method or a result is expected; criticism of a person is not ([code of conduct](../../CODE_OF_CONDUCT.md)). Repository content is in English; issues and discussions may use any language.
+Contributors are credited in the commit and pull-request history and in [CONTRIBUTORS.md](../../CONTRIBUTORS.md). Co-authorship of the next report follows the published criteria in [AUTHORSHIP.md](../../AUTHORSHIP.md). Disclosing a conflict of interest or prior exposure is good practice here. Criticism of a claim, a method or a result is expected; criticism of a person is not ([code of conduct](../../CODE_OF_CONDUCT.md)). Repository content is in English; issues and discussions may use any language.
 
 ## Rules that do not bend
 

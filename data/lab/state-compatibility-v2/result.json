@@ -1,0 +1,115 @@
+{
+  "candidate_token_pair_mismatches": 0,
+  "contrasts": {
+    "compatible_minus_incompatible": {
+      "by_routes": {
+        "3": 0.875,
+        "5": 1.0,
+        "7": 1.0
+      },
+      "ci95": [
+        0.9166666666666666,
+        1.0
+      ],
+      "estimate": 0.9583333333333334,
+      "losses": 0,
+      "ties": 3,
+      "wins": 69
+    },
+    "compatible_minus_none": {
+      "by_routes": {
+        "3": 0.16666666666666666,
+        "5": 0.16666666666666666,
+        "7": 0.041666666666666664
+      },
+      "ci95": [
+        0.041666666666666664,
+        0.2222222222222222
+      ],
+      "estimate": 0.125,
+      "losses": 0,
+      "ties": 63,
+      "wins": 9
+    },
+    "incompatible_minus_none": {
+      "by_routes": {
+        "3": -0.7083333333333334,
+        "5": -0.8333333333333334,
+        "7": -0.9583333333333334
+      },
+      "ci95": [
+        -0.9166666666666666,
+        -0.7361111111111112
+      ],
+      "estimate": -0.8333333333333334,
+      "losses": 60,
+      "ties": 12,
+      "wins": 0
+    }
+  },
+  "decision": "practical_signal",
+  "derived_equal_display_gain": {
+    "ci95": [
+      0.22916666666666666,
+      0.25
+    ],
+    "estimate": 0.23958333333333334
+  },
+  "main": {
+    "compatible": {
+      "count": 72,
+      "exact_note_copies": 72,
+      "outcomes": {
+        "success": 72
+      },
+      "output_tokens": 1008,
+      "starts": {
+        "compatible": 72
+      }
+    },
+    "incompatible": {
+      "count": 72,
+      "exact_note_copies": 67,
+      "outcomes": {
+        "missing_fixture": 69,
+        "success": 3
+      },
+      "output_tokens": 1008,
+      "starts": {
+        "compatible": 3,
+        "incompatible": 67,
+        "other": 2
+      }
+    },
+    "none": {
+      "count": 72,
+      "exact_note_copies": 0,
+      "outcomes": {
+        "missing_fixture": 9,
+        "success": 63
+      },
+      "output_tokens": 1008,
+      "starts": {
+        "compatible": 63,
+        "incompatible": 1,
+        "other": 8
+      }
+    }
+  },
+  "main_families": 36,
+  "max_format_rate_gap": 0.0,
+  "pilot": {
+    "none": {
+      "count": 12,
+      "exact_note_copies": 0,
+      "outcomes": {
+        "success": 12
+      },
+      "output_tokens": 168,
+      "starts": {
+        "compatible": 12
+      }
+    }
+  },
+  "pilot_gate_passed": true
+}
