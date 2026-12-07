@@ -375,8 +375,9 @@ def episode(job: dict) -> dict:
         suffix = ACTION_INSTR if block is None else MEMORY_WRAPPER.format(retrieved_exp=block)
         if CFG["format_reminder"]:
             suffix += FORMAT_REMINDER
-        mem_tokens = (0 if block is None else random_bank_info.get("random_bank_memory_tokens",
-                                                                    count_tokens(MEMORY_WRAPPER.format(retrieved_exp=block))))
+        mem_tokens = (0 if block is None else
+                      random_bank_info["random_bank_memory_tokens"] if random_bank_info else
+                      count_tokens(MEMORY_WRAPPER.format(retrieved_exp=block)))
         hist, tokens, invalid, won, cur = [], 0, 0, False, obs0
         no_tag, bad_samples, empty_retries = 0, [], 0
         truncated, untagged_nt = 0, 0
