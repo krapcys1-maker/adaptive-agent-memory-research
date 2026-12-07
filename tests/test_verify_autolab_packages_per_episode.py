@@ -727,3 +727,22 @@ def test_new_format_forces_pair_coverage_mode(tmp_path, monkeypatch):
     monkeypatch.setattr(V.Verifier, "balance", spy)
     V.verify_package(pkg)
     assert seen and all(seen), seen
+
+
+def test_scope_sentence_accepts_the_code_span_list_of_arms(tmp_path):
+    """Coordinator B221 (2026-12-06) writes the tested arms as `a`, `b` instead of a Python list; both forms
+    match report.scope, a changed arm list still fails."""
+    pkg = _build_package(tmp_path)
+    rd = (pkg / "README.md").read_text(encoding="utf-8")
+    old = f"the arms {list(TREATMENTS)} "
+    assert old in rd
+    new = "the arms " + ", ".join(f"`{a}`" for a in TREATMENTS) + " "
+    (pkg / "README.md").write_text(rd.replace(old, new, 1), encoding="utf-8")
+    _write_manifest(pkg, "V6-VERIFIER-TEST")
+    rep = V.verify_package(pkg)
+    assert not [f for f in rep.failures if "README Scope" in f], rep.failures
+    wrong = "the arms " + ", ".join(f"`{a}`" for a in list(TREATMENTS)[:-1]) + " "
+    (pkg / "README.md").write_text(rd.replace(old, wrong, 1), encoding="utf-8")
+    _write_manifest(pkg, "V6-VERIFIER-TEST")
+    rep = V.verify_package(pkg)
+    assert [f for f in rep.failures if "README Scope" in f], rep.failures
