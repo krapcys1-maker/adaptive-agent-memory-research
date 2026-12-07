@@ -1,11 +1,11 @@
 import importlib.util
 import itertools
 import pathlib
-import sys
 
 LADDER_DIR = pathlib.Path(__file__).resolve().parents[1] / "tools" / "alfworld_ladder"
-sys.path.insert(0, str(LADDER_DIR))
-import random_bank
+SPEC = importlib.util.spec_from_file_location("ladder_random_bank_tests", LADDER_DIR / "random_bank.py")
+random_bank = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(random_bank)
 
 
 def test_candidate_sets_are_seeded_unique_and_cover_whole_small_bank():
