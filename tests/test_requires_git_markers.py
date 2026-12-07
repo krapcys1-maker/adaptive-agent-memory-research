@@ -91,6 +91,7 @@ def test_markers_are_registered():
     assert "requires_git:" in text and "requires_git_history:" in text
 
 
+@pytest.mark.requires_git_history                  # scripts/pinned_files.py reads manifests' history with git
 def test_marks_by_node_id_name_existing_tests_in_frozen_files():
     """The node-id table may only stand in for a decorator where the file cannot be edited, and must not rot."""
     import ast
