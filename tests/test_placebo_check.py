@@ -89,12 +89,10 @@ def test_finish_and_summary(pc, tmp_path, monkeypatch):
     assert card["block"] == "B01" and len(card["block_games_sha256"]) == 64 and len(card["pools_file_sha256"]) == 64
     rows = (d / "per_unit.csv").read_text(encoding="utf-8").splitlines()
     assert rows[0] == ("unit,task,arm,seed,solved,steps,empty_retries,invalid_no_action_tag,invalid_actions,"
-                       "memory_tokens,truncated,untagged_not_truncated,top1_similarity,memory_similarity,"
-                       "random_bank_target_tokens,random_bank_memory_tokens,random_bank_token_diff,"
-                       "random_bank_length_diff,random_bank_candidates,random_bank_token_checks")
+                       "memory_tokens,truncated,untagged_not_truncated,top1_similarity,memory_similarity")
     assert len(rows) == 61
     by_arm = {r.split(",")[2]: r for r in rows[1:]}
-    assert by_arm["none"].endswith(",0.5,,,,,,") and by_arm["retrieved_task"].endswith(",0.5,0.4,,,,,,")
+    assert by_arm["none"].endswith(",0.5,") and by_arm["retrieved_task"].endswith(",0.5,0.4")
     s = pc.summarise(recs, card)
     assert s["games_with_all_arms"] == 20
     assert s["placebo-none"] == {"wins": 19, "losses": 0, "difference": 0.95}
@@ -122,6 +120,52 @@ def test_prepare_with_random_bank_arm(pc, tmp_path):
     assert card["fixed"]["sha256"]["random_bank"] == pc.sha_file(pc.FIXED_FILES["random_bank"])
     with pytest.raises(SystemExit):
         pc.main(["prepare", "--block", "B03", "--none-only", "--with-random-bank"])
+
+
+
+def test_random_bank_diagnostics_are_added_only_for_random_bank_cells(pc, tmp_path):
+    pc.main(["prepare", "--block", "B04", "--with-random-bank"])
+    d = tmp_path / "placebo-v4-B04-r1-mt8-fr0-rdb"
+    card = pc.load_card(str(d))
+    fixed = card["fixed"]
+    game = card["games"][0]
+    record = {
+        "unit": f"{card['cell_id']}~{game}",
+        "arm": "random_bank",
+        "seed": 1,
+        "solved": False,
+        "metrics": {
+            "steps": 4,
+            "empty_retries": 0,
+            "invalid_no_action_tag": 0,
+            "invalid_actions": 0,
+            "memory_tokens": 500,
+            "truncated": 0,
+            "untagged_not_truncated": 0,
+            "top1_similarity": 0.4,
+            "memory_similarity": 0.2,
+            "random_bank_target_tokens": 500,
+            "random_bank_memory_tokens": 501,
+            "random_bank_token_diff": 1,
+            "random_bank_length_diff": 0.002,
+            "random_bank_candidates": 400,
+            "random_bank_token_checks": 8,
+            "model": fixed["model"],
+            "min_tokens": fixed["min_tokens"],
+            "format_reminder": fixed["format_reminder"],
+            "temperature": fixed["temperature"],
+            "max_tokens": fixed["max_tokens"],
+            "max_steps": fixed["max_steps"],
+        },
+    }
+    out = d / "per_unit.csv"
+    pc.write_per_unit([record], card, str(out))
+    rows = out.read_text(encoding="utf-8").splitlines()
+    assert rows[0].endswith(
+        "random_bank_target_tokens,random_bank_memory_tokens,random_bank_token_diff,"
+        "random_bank_length_diff,random_bank_candidates,random_bank_token_checks"
+    )
+    assert rows[1].endswith(",500,501,1,0.002,400,8")
 
 
 def test_prepare_with_mismatched_arm(pc, tmp_path):
