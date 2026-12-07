@@ -1,4 +1,5 @@
-"""Placebo check: one volunteer cell = one frozen block of 20 games × the arms none, placebo, retrieved_task.
+"""Placebo check: one volunteer cell = one frozen block of 20 games × the arms none, placebo and retrieved_task,
+with optional whole-bank random and mismatched-type controls.
 
 Why: in the lab's V3 run (100 valid_seen games, min_tokens not set), a token-matched placebo block raised the solve
 rate by 13 points over no memory, and in the same run it almost removed empty answers (the model ending its answer
@@ -64,7 +65,8 @@ ARMS = ["none", "placebo", "retrieved_task"]
 # The split every game of a pool must come from; a pool not named here is a train pool.
 POOL_SPLITS = {"valid_seen": "valid_seen/"}
 PROMPT_TEMPLATE = os.path.join(HERE, "instrument", "prompt_template.txt")
-FIXED_FILES = {"agent": os.path.join(HERE, "agent.py"), "placebo": os.path.join(HERE, "instrument", "placebo.txt"),
+FIXED_FILES = {"agent": os.path.join(HERE, "agent.py"), "random_bank": os.path.join(HERE, "random_bank.py"),
+               "placebo": os.path.join(HERE, "instrument", "placebo.txt"),
                "bank": os.path.join(HERE, "data", "bank.jsonl"), "prompt_template": PROMPT_TEMPLATE}
 
 # The configuration the lab's V3 and V4 programs measured (their knowledge.jsonl pins).
@@ -195,9 +197,11 @@ def cmd_prepare(a) -> None:
     split = POOL_SPLITS.get(a.pool, "train/")
     if any("valid_unseen" in g or not g.startswith(split) for g in games):
         sys.exit(f"refusing: a block game is outside {split.rstrip('/')}")
-    if a.none_only and a.with_mismatched:
-        sys.exit("refusing: --none-only and --with-mismatched exclude each other")
-    arms = ["none"] if a.none_only else ARMS + (["mismatched_type"] if a.with_mismatched else [])
+    if a.none_only and (a.with_mismatched or a.with_random_bank):
+        sys.exit("refusing: --none-only excludes optional memory-control arms")
+    arms = (["none"] if a.none_only else ARMS
+            + (["random_bank"] if a.with_random_bank else [])
+            + (["mismatched_type"] if a.with_mismatched else []))
     profile = ARCHIVE_PROFILES.get(a.archive_profile)
     if profile is None:
         sys.exit(f"unknown archive profile {a.archive_profile}; known: {sorted(ARCHIVE_PROFILES)}")
@@ -217,6 +221,8 @@ def cmd_prepare(a) -> None:
     cid = cell_id(a.pool, a.block, a.replicate, a.min_tokens, fr, cfg["model"], prompt)
     if a.with_mismatched:
         cid += "-mis"
+    if a.with_random_bank:
+        cid += "-rdb"
     if a.none_only:
         cid += "-none"
     if a.archive_profile != REFERENCE_PROFILE:
@@ -846,6 +852,8 @@ def summarise(recs: list, card: dict) -> dict:
     pairs = [("placebo", "none"), ("retrieved_task", "placebo"), ("retrieved_task", "none")]
     if "mismatched_type" in arms:
         pairs += [("mismatched_type", "placebo"), ("retrieved_task", "mismatched_type")]
+    if "random_bank" in arms:
+        pairs += [("random_bank", "placebo"), ("random_bank", "none"), ("retrieved_task", "random_bank")]
     pairs = [(a, b) for a, b in pairs if a in arms and b in arms]  # a --none-only cell has no pair
     for a, b in pairs:
         g = sum(by[u][a]["solved"] and not by[u][b]["solved"] for u in full)
@@ -886,6 +894,8 @@ def main(argv=None) -> None:
                         "can be prepared (today: reference)")
     p.add_argument("--with-mismatched", action="store_true",
                    help="add the mismatched_type arm (walkthroughs of other task types, length-matched)")
+    p.add_argument("--with-random-bank", action="store_true",
+                   help="add the random_bank arm (seeded sample from the whole bank, length-matched to retrieved_task)")
     p.add_argument("--none-only", action="store_true",
                    help="schedule only the arm none (rung 0 of #172); the cell id gets the suffix -none")
     p.set_defaults(f=cmd_prepare)
