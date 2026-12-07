@@ -27,7 +27,7 @@ TAKE = re.compile(r"^take\s+([a-z][a-z0-9_-]*)\s+(\d+)\s+from\s+", re.I)
 GOAL_RECEPTACLE = re.compile(r"\b(?:in|on)\s+(?:the\s+)?([a-z][a-z0-9_-]*)\b", re.I)
 TWO_OBJECT_GOAL = re.compile(r"\b(?:put|place|find)\s+two\s+([a-z][a-z0-9_-]*)\b", re.I)
 LOOK_GOAL = re.compile(
-    r"\b(?:look\s+at|examine)\s+(?:a|an|some|the)?\s*([a-z][a-z0-9_-]*)\b"
+    r"\b(?:look\s+at|examine)\s+(?:(?:a|an|some|the)\s+)?([a-z][a-z0-9_-]*)\b"
     r".*\b(?:under|with)\b.*\b(?:desk\s*lamp|desklamp|lamp)\b",
     re.I,
 )
