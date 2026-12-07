@@ -221,6 +221,10 @@ def test_sentence_rules_respect_negation_assignment_and_file_names(rules):
         "A check that needs a GPU re-run on the lab's GPU waits until the lab can run it.",
         "The open GPU jobs are building the bank (#181) and rung 0 (pool valid_seen in pools.json), which runs only "
         "on the block and replicate assigned to you on #172.",
+        "Open GPU jobs include rung 0 (e.g., the 140 valid_seen games), which is assigned on #172.",
+        "The lab re-runs your games on its own GPU (e.g., volunteer cells) - this is paused.",
+        "No volunteer (i.e., without an assignment on #172) can run rung 0 now.",
+        "Nobody using ./placebo_check.py can run rung 0 now.",
     ]
     for text in clean:
         assert keys(text) == set(), text
@@ -247,6 +251,15 @@ def test_sentence_rules_respect_negation_assignment_and_file_names(rules):
         ("rung0_run_now", '"Open GPU jobs include rung 0." The blocks are assigned on #172.'),
         ("lab_gpu_rerun", "The lab re-runs 0.5 of your games on its own GPU."),
         ("rung0_run_now", "Well... you can run rung 0 now."),
+        # italics with underscores end the sentence the same way as "** "; "e.g.," and "./" stay inside it
+        ("lab_gpu_rerun", "_The lab runs no GPU measurements at present._ The lab re-runs a random sample of your "
+                          "games on its own GPU."),
+        ("rung0_run_now", "_Can we not wait?_ You can run rung 0 now."),
+        ("lab_gpu_rerun", "_The lab re-runs your games on its own GPU._ Spot-checks are paused."),
+        ("rung0_run_now", "_Open GPU jobs include rung 0._ The blocks are assigned on #172."),
+        ("rung0_run_now", "You can run rung 0 with ./placebo_check.py now."),
+        ("lab_gpu_rerun", "The lab re-runs (e.g., 10%) of your games on its own GPU."),
+        ("rung0_run_now", "Jobs that can be run now (e.g., tier 1):\n- rung 0 (#172)"),
     ]
     assert keys("The lab cannot re-run 0.5 of your games on its own GPU.") == set()
     assert find_forbidden("First line here.\nThe lab re-runs\n5 games on its own hardware.", rules)[0][:2] == (
