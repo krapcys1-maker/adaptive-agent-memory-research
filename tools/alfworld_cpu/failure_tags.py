@@ -36,6 +36,13 @@ GOAL_OBJECT = re.compile(
 
 def _key(word: str) -> str:
     word = word.casefold()
+    irregular = {"knives": "knife", "mice": "mouse", "geese": "goose", "teeth": "tooth", "feet": "foot"}
+    if word in irregular:
+        return irregular[word]
+    if len(word) > 4 and word.endswith("ies"):
+        return word[:-3] + "y"
+    if len(word) > 4 and word.endswith(("ches", "shes", "xes", "zes", "oes")):
+        return word[:-2]
     return word[:-1] if len(word) > 3 and word.endswith("s") and not word.endswith("ss") else word
 
 
