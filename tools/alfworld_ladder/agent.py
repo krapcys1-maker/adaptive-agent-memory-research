@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.util
 import json
 import os
 import random
@@ -26,8 +27,6 @@ import sys
 import time
 import urllib.request
 from multiprocessing import Pool
-
-from random_bank import closest_length_positions, seeded_candidate_indices
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # layout: <approach>/src/agent.py + <approach>/instrument + <approach>/data, or everything in one folder
@@ -219,6 +218,19 @@ def random_bank_items(task: str, seed: int, bank: list, target_block: str):
     """
     if not bank:
         raise ValueError("the random_bank arm requires a non-empty bank")
+
+    # Load this optional helper only when the experimental arm is selected. Loading
+    # agent.py by file path must keep the default and --none-only arms independent
+    # of the helper module and of the caller's current working directory.
+    spec = importlib.util.spec_from_file_location(
+        "ladder_random_bank", os.path.join(HERE, "random_bank.py")
+    )
+    if spec is None or spec.loader is None:
+        raise ImportError("could not load the ALFWorld random-bank helper")
+    random_bank = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(random_bank)
+    seeded_candidate_indices = random_bank.seeded_candidate_indices
+    closest_length_positions = random_bank.closest_length_positions
 
     candidates = seeded_candidate_indices(
         len(bank),
