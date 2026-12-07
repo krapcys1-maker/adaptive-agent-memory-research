@@ -97,7 +97,10 @@ def _has_skipped_transform(goal: str, actions: list[str | None]) -> bool:
         match = PLACEMENT.match(action)
         if match and _key(match.group(1)) == target:
             placed.append(index)
-    return bool(placed) and not any(t < p for t in transformed for p in placed)
+    if not placed:
+        return False
+    first_placement = min(placed)
+    return not any(index < first_placement for index in transformed)
 
 
 def _has_desklamp_failure(goal: str, actions: list[str | None]) -> bool:
@@ -117,6 +120,8 @@ def _has_desklamp_failure(goal: str, actions: list[str | None]) -> bool:
             look_indexes.append(index)
         if USE_LAMP.match(action):
             lamp_indexes.append(index)
+    if not look_indexes:
+        return False
     for look_index in look_indexes:
         held = any(i < look_index for i in take_indexes)
         lamp_uses = sum(i < look_index for i in lamp_indexes)
