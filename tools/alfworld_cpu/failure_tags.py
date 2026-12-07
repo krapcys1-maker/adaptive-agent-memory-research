@@ -19,15 +19,19 @@ TRANSFORM_GOAL = re.compile(
 )
 TRANSFORM_VERB_GOAL = re.compile(r"\b(clean|heat|cool)\s+(?:a|an|some|the)?\s*([a-z][a-z0-9_-]*)\b", re.I)
 TRANSFORM_ACTION = re.compile(r"^(clean|heat|cool)\s+([a-z][a-z0-9_-]*)\s+(?:\d+\s+)?with\s+", re.I)
-PLACEMENT = re.compile(r"^(?:move|put)\s+([a-z][a-z0-9_-]*)\s+(\d+)\s+(?:to|in/on)\s+", re.I)
-TAKE = re.compile(r"^take\s+([a-z][a-z0-9_-]*)\s+(\d+)\s+from\s+", re.I)
-TWO_OBJECT_GOAL = re.compile(r"\b(?:put|place|find)\s+two\s+([a-z][a-z0-9_-]*)\b", re.I)
-LOOK_GOAL = re.compile(
-    r"\blook\s+at\s+(?:a|an|some|the)?\s*([a-z][a-z0-9_-]*)\b.*\b(?:under|with)\b.*\b(?:desk\s*lamp|desklamp|lamp)\b",
+PLACEMENT = re.compile(
+    r"^(?:move|put)\s+([a-z][a-z0-9_-]*)\s+(\d+)\s+(?:to|in|on)\s+([a-z][a-z0-9_-]*)\s*\d*\b",
     re.I,
 )
-LOOK_ACTION = re.compile(r"^look\s+at\s+([a-z][a-z0-9_-]*)\b", re.I)
-USE_LAMP = re.compile(r"^use\s+(?:(?:desk\s*)?lamp|desklamp)\b", re.I)
+TAKE = re.compile(r"^take\s+([a-z][a-z0-9_-]*)\s+(\d+)\s+from\s+", re.I)
+GOAL_RECEPTACLE = re.compile(r"\b(?:in|on)\s+(?:the\s+)?([a-z][a-z0-9_-]*)\b", re.I)
+TWO_OBJECT_GOAL = re.compile(r"\b(?:put|place|find)\s+two\s+([a-z][a-z0-9_-]*)\b", re.I)
+LOOK_GOAL = re.compile(
+    r"\b(?:look\s+at|examine)\s+(?:a|an|some|the)?\s*([a-z][a-z0-9_-]*)\b"
+    r".*\b(?:under|with)\b.*\b(?:desk\s*lamp|desklamp|lamp)\b",
+    re.I,
+)
+USE_LAMP = re.compile(r"^use\s+(?:(?:desk\s*)?lamp|desklamp)\s+\d+\b", re.I)
 GOAL_OBJECT = re.compile(
     r"\b(?:put|place|find|examine|look\s+at)\s+(?:two|a|an|some|the)?\s*([a-z][a-z0-9_-]*)\b",
     re.I,
@@ -88,13 +92,20 @@ def _transform(goal: str) -> tuple[str, str] | None:
     return None
 
 
+def _goal_receptacle(goal: str) -> str | None:
+    """Return the final 'in/on' destination named by a placement goal, if present."""
+    matches = list(GOAL_RECEPTACLE.finditer(goal))
+    return _key(matches[-1].group(1)) if matches else None
+
+
 def _has_skipped_transform(goal: str, actions: list[str | None]) -> bool:
     requirement = _transform(goal)
-    if requirement is None:
+    receptacle = _goal_receptacle(goal)
+    if requirement is None or receptacle is None:
         return False
     verb, target = requirement
     transformed = []
-    placed = []
+    placed_in_goal = []
     for index, action in enumerate(actions):
         if not action:
             continue
@@ -102,43 +113,34 @@ def _has_skipped_transform(goal: str, actions: list[str | None]) -> bool:
         if match and match.group(1).casefold() == verb and _key(match.group(2)) == target:
             transformed.append(index)
         match = PLACEMENT.match(action)
-        if match and _key(match.group(1)) == target:
-            placed.append(index)
-    if not placed:
+        if match and _key(match.group(1)) == target and _key(match.group(3)) == receptacle:
+            placed_in_goal.append(index)
+    if not placed_in_goal:
         return False
-    first_placement = min(placed)
-    return not any(index < first_placement for index in transformed)
+    first_goal_placement = min(placed_in_goal)
+    return not any(index < first_goal_placement for index in transformed)
 
 
 def _has_desklamp_failure(goal: str, actions: list[str | None]) -> bool:
+    """A desk-lamp task needs the lamp used while the goal object is being held."""
     found = LOOK_GOAL.search(goal)
     if not found:
         return False
     target = _key(found.group(1))
-    look_indexes = [
-        index for index, action in enumerate(actions)
-        if action and (match := LOOK_ACTION.match(action)) and _key(match.group(1)) == target
-    ]
-    if not look_indexes:
-        return False
-
-    for look_index in look_indexes:
-        holding = False
-        lamp_on = False  # ALFWorld's desk lamp starts off; use toggles it.
-        for action in actions[:look_index]:
-            if not action:
-                continue
-            taken = TAKE.match(action)
-            placed = PLACEMENT.match(action)
-            if taken and _key(taken.group(1)) == target:
-                holding = True
-            elif placed and _key(placed.group(1)) == target:
-                holding = False
-            elif USE_LAMP.match(action):
-                lamp_on = not lamp_on
-        if holding and lamp_on:
-            return False
-    return True
+    holding = False
+    used_lamp_while_holding = False
+    for action in actions:
+        if not action:
+            continue
+        taken = TAKE.match(action)
+        placed = PLACEMENT.match(action)
+        if taken and _key(taken.group(1)) == target:
+            holding = True
+        elif placed and _key(placed.group(1)) == target:
+            holding = False
+        elif holding and USE_LAMP.match(action):
+            used_lamp_while_holding = True
+    return not used_lamp_while_holding
 
 
 def _target(goal: str) -> str | None:
@@ -165,13 +167,14 @@ def _search_exhausted(goal: str, actions: list[str | None], observations: Any) -
 
 def _two_object_failure(goal: str, actions: list[str | None]) -> bool:
     found = TWO_OBJECT_GOAL.search(goal)
-    if not found:
+    receptacle = _goal_receptacle(goal)
+    if not found or receptacle is None:
         return False
     target = _key(found.group(1))
     placed = set()
     for action in actions:
         match = PLACEMENT.match(action or "")
-        if match and _key(match.group(1)) == target:
+        if match and _key(match.group(1)) == target and _key(match.group(3)) == receptacle:
             placed.add((match.group(1).casefold(), match.group(2)))
     return len(placed) == 1
 
@@ -192,8 +195,10 @@ def tag_failure(goal: str, actions: Sequence[Any], observations: Any = None) -> 
 
     Actions can be parsed commands from the ladder record or raw model responses
     containing an action tag. Observations can be per-step mappings or a mapping
-    with global/per-step admissible_actions and an optional step_limit. When an
-    admissible list is absent, invalid-action status is unknown and is not guessed.
+    with global/per-step admissible_actions and an optional step_limit.
+    observations[i].admissible_actions is the admissible list shown before actions[i].
+    Tags are not mutually exclusive. When an admissible list is absent, invalid-action
+    status is unknown and is not guessed.
     """
     if not isinstance(goal, str):
         raise TypeError("goal must be a string")
