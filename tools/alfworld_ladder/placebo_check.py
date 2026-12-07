@@ -824,13 +824,14 @@ def write_per_unit(recs: list, card: dict, path: str) -> None:
     kept, _ = check_records(recs, card)
     with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["unit", "task", "arm", "seed", "solved"] + COUNTERS + SIMILARITY + RANDOM_BANK_DIAGNOSTICS)
+        diagnostics = RANDOM_BANK_DIAGNOSTICS if "random_bank" in card.get("arms", []) else []
+        w.writerow(["unit", "task", "arm", "seed", "solved"] + COUNTERS + SIMILARITY + diagnostics)
         for r in sorted(kept, key=lambda r: (r["unit"], r["arm"])):
             m = r.get("metrics") or {}
             w.writerow([r["unit"], r["unit"].split("~", 1)[-1], r["arm"], r.get("seed"), int(bool(r.get("solved")))]
                        + [m.get(c, 0) for c in COUNTERS]
                        + ["" if m.get(c) is None else m.get(c) for c in SIMILARITY]
-                       + [m.get(c, "") for c in RANDOM_BANK_DIAGNOSTICS])
+                       + [m.get(c, "") for c in diagnostics])
 
 
 def summarise(recs: list, card: dict) -> dict:
