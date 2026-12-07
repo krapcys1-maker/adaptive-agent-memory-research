@@ -1,0 +1,32 @@
+{
+  "n": 3,
+  "counts": {
+    "gain": 1,
+    "loss": 0,
+    "both_solved": 1,
+    "both_unsolved": 1
+  },
+  "net_difference": 0.3333333333333333,
+  "repeat_counts": {
+    "baseline_seed_flip": 1,
+    "candidate_seed_flip": 2,
+    "any_seed_flip": 3,
+    "gain_with_seed_flip": 1,
+    "loss_with_seed_flip": 0,
+    "gain_both_seeds": 0,
+    "loss_both_seeds": 0
+  },
+  "interpretation": "Descriptive paired outcomes. Observed seed disagreement is not a per-unit significance test or proof of a noise threshold.",
+  "cohort_verified": true,
+  "repeat_cycle_check": "matched",
+  "repeat_configuration_check": "matched",
+  "baseline": "placebo",
+  "candidate": "retrieved_task",
+  "seed": 10,
+  "cycle": 4,
+  "input_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+  "manifest_sha256": "ece476b5edbe5e72ca0d5cc98722dff83b640ade7b2566e95550634415d2c88e",
+  "repeat_seed": 20,
+  "repeat_cycle": 4,
+  "repeat_sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+}

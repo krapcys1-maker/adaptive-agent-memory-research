@@ -1,0 +1,4 @@
+unit,baseline,candidate,outcome
+game-01,1,0,loss
+game-02,1,1,both_solved
+game-03,0,1,gain
