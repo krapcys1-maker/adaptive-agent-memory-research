@@ -1,0 +1,21 @@
+{
+  "status": "declaration-drift-explained",
+  "manifest": "data/lab/wmb-r1-retrieval/config.json",
+  "path": "tests/test_wmb_retrieval_bench.py",
+  "declared_sha256": "695cc9d7be745ec9e13412687a007f1fb6d270abba58db336de826c9f8c97de5",
+  "declared_matched_at": [
+    "3e15aac39c426b8e2c67aeb49b82d98f6de287b5",
+    "f0d9b8875603daf84e2d36279274acb65702d716"
+  ],
+  "changed_in": "28d1004f475b5cb3b9bc031393fd14fe68f97d6d",
+  "current_sha256": "91e4d4e7d07052019bafee01840e9c597dcfc7b1a6207c1185386f4aaffc7bb5",
+  "reason": "A test-only fix, recorded by the maintainers as README Amendment 6 (2026-12-07). test_anl9_the_answerability_gate_and_p2_need_the_planned_number_of_questions cut questions.jsonl and answers.jsonl to their first eight lines independently, but record_results writes both files from a thread pool, so their orders can differ and the fixture then kept answers to questions it had dropped (answerable_share 0.875 instead of 1.0; issue #312). @Yusyer174 fixed the fixture in commit 28d1004 (PR #314): the answers are selected by the questions' k, and the final u3_report check uses the full records. The maintainers then let the digest test of this same file accept a changed frozen file only when this note proves the change, by the claim audit's own rules. No retrieval code, input, threshold, prompt, seed or result changed. config.json is not rewritten, because its own digest was taken before the first paid call (summary.json meta.config_sha256) and is checked by the frozen analysis.",
+  "consequence": "The declared bytes (sha256 695cc9d7...) are the test file at the freeze 3e15aac and unchanged up to f0d9b88; use git show at those commits. The contributor's candidate at 28d1004 hashes to 155c6441e5f857a99fcee36cc7ab6a0cf54f2c9b3063d44fd9abdbc0c3901927; current_sha256 is the file after the maintainers' change to the digest test in the same pull request. A further edit of the file voids this note. The published WMB-R1 numbers were computed before either change; the frozen analysis (retrieval_bench.frozen_verdict) now reports this file as differing from config.json, so a re-run of it uses the declared bytes.",
+  "references": [
+    "https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/312",
+    "https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/314"
+  ],
+  "credit": "@Yusyer174 (diagnosis and fixture fix)",
+  "recorded_at": "2026-12-07",
+  "recorded_by": "the maintainers, on PR #314; config.json preserved byte for byte"
+}

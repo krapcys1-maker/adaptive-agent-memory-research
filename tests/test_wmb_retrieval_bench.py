@@ -570,9 +570,17 @@ def local_imports(path: Path) -> set:
 
 
 def test_frozen_digests_once_filled_match_the_files_and_the_input_digests_are_the_ones_the_readme_states() -> None:
+    import audit_repository_claims as claims                                                   # the claim audit's own drift-note rules, not a copy of them
+    manifest = "data/lab/wmb-r1-retrieval/config.json"
+    note = claims.drift_annotation_for(ROOT / manifest)
+    document = claims.load_drift_annotation(note)[0] if note.is_file() else None
     for rel, digest in CFG["script_sha256"].items():
-        if digest is not None:                                                                  # filled at the freeze; null before it
-            assert contract.sha256_file(ROOT / rel) == digest, rel
+        if digest is None:                                                                      # filled at the freeze; null before it
+            continue
+        got = contract.sha256_file(ROOT / rel)
+        if got != digest:                                                                       # config.json is never rewritten after the freeze (README, Amendment 6): a later
+            entry = claims.matching_drift_declaration(document, manifest, rel, digest) if document else None   # change passes only with a drift note that re-derives from Git
+            assert entry is not None and claims.prove_drift(entry, rel, digest, got) == "", rel
     readme = (ROOT / "data" / "lab" / "wmb-r1-retrieval" / "README.md").read_text(encoding="utf-8")
     assert all(d in readme for d in CFG["inputs_sha256"].values()) and CFG["environment"]["minilm_weights_sha256"] in readme
 
