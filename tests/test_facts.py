@@ -181,6 +181,7 @@ def _checked_files() -> list[str]:
                   or (n.endswith(".md") and not n.startswith(EXCLUDED_PREFIXES)))
 
 
+@pytest.mark.requires_git_history
 def test_documents_and_issue_templates_contain_no_forbidden_wording(facts, rules):
     files = _checked_files()
     assert any(n.startswith(ISSUE_TEMPLATES) for n in files) and "README.md" in files and len(files) > 50

@@ -57,6 +57,7 @@ def test_runner_pins_and_command_are_the_parity_checks_own():
         "the parity script changed after the certified run: re-run make_parity_cert.py run and build on the lab machine")
 
 
+@pytest.mark.requires_git_history
 def test_component_pins_a_commit_version_and_unchanged_code():
     comp = CERT["component"]
     assert comp["name"] == mpc.NAME and re.fullmatch(r"[0-9a-f]{40}", comp["commit"])

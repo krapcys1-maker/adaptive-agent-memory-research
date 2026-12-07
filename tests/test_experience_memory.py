@@ -84,6 +84,7 @@ def pinned_reference():
     return parity.load_reference(parity.PUBLIC_AGENT, source)
 
 
+@pytest.mark.requires_git_history
 def test_pinned_instrument_is_found_in_working_copy_or_history(monkeypatch):
     source, origin = parity.pinned_public_source()
     assert source is not None and hashlib.sha256(source).hexdigest() == parity.V5B_PINS["src/agent.py"]

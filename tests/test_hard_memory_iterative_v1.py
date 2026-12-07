@@ -35,6 +35,7 @@ def completed(prepared,tmp_path,monkeypatch):
     return prepared,out,freeze
 
 
+@pytest.mark.requires_git_history
 def test_queries_trigger_real_search_and_all_rounds_are_reconstructed(completed):
     prepared,out,freeze=completed;result=I.score(prepared,out,freeze)
     assert result['complete'] and result['n']==2
@@ -58,6 +59,7 @@ def test_malformed_query_protocol_is_not_a_good_answer(text):
     assert I.parse({'text':text,'done_reason':'stop'})==(None,[])
 
 
+@pytest.mark.requires_git_history
 def test_generation_never_reads_gold(prepared,tmp_path,monkeypatch):
     original=Path.open
     def opened(path,*args,**kwargs):
@@ -67,6 +69,7 @@ def test_generation_never_reads_gold(prepared,tmp_path,monkeypatch):
     assert I.execute(prepared,tmp_path/'run',factory=Fake,require_clean=False)
 
 
+@pytest.mark.requires_git_history
 def test_scoring_rejects_trace_mutation_even_if_an_outer_hash_is_updated(completed):
     prepared,out,freeze=completed;p=out/'trace.jsonl';rows=I.H.records(p);rows[1]['shown_ids']=[]
     p.write_text(''.join(json.dumps(r)+'\n' for r in rows))
