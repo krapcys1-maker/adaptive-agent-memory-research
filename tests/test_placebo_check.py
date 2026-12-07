@@ -10,8 +10,6 @@ TOOLS = pathlib.Path(__file__).resolve().parents[1] / "tools" / "alfworld_ladder
 
 
 def load(name, file):
-    if str(TOOLS) not in sys.path:
-        sys.path.insert(0, str(TOOLS))
     spec = importlib.util.spec_from_file_location(name, TOOLS / file)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
