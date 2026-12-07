@@ -19,10 +19,31 @@ def test_format_tag_for_missing_or_malformed_action_and_for_disallowed_action():
     ) == ["format"]
 
 
-def test_adjective_form_transform_skipped_before_placement():
+def test_adjective_form_transform_skipped_before_goal_receptacle_placement():
     goal = "put a cool egg in microwave"
     actions = ["take egg 1 from table 1", "move egg 1 to microwave 1"]
     assert tag_failure(goal, actions) == ["skipped_transform"]
+
+
+def test_intermediate_appliance_placement_before_transform_is_not_skipped():
+    goal = "heat some tomato and put it in sidetable"
+    actions = [
+        "take tomato 1 from countertop 1",
+        "move tomato 1 to microwave 1",
+        "heat tomato 1 with microwave 1",
+        "move tomato 1 to sidetable 1",
+    ]
+    assert "skipped_transform" not in tag_failure(goal, actions)
+
+
+def test_wrong_receptacle_does_not_count_as_goal_placement():
+    goal = "put a cool egg in microwave"
+    actions = [
+        "take egg 1 from table 1",
+        "move egg 1 to sidetable 1",
+        "cool egg 1 with fridge 1",
+    ]
+    assert "skipped_transform" not in tag_failure(goal, actions)
 
 
 def test_transform_before_first_placement_is_not_tagged():
@@ -51,35 +72,35 @@ def test_verb_form_transform_goal_is_recognised():
     assert tag_failure(goal, actions) == ["skipped_transform"]
 
 
-def test_desklamp_requires_object_held_and_lamp_on_at_look():
-    goal = "look at cellphone under the desklamp"
+def test_desklamp_requires_use_while_holding_target_for_both_goal_templates():
+    look_goal = "look at alarmclock under the desklamp"
+    examine_goal = "examine the alarmclock with the desklamp"
+    valid_walkthrough = [
+        "take alarmclock 1 from desk 1",
+        "go to desk 1",
+        "use desklamp 1",
+    ]
     missing_lamp = [
-        "take cellphone 1 from desk 1",
-        "look at cellphone 1",
+        "take alarmclock 1 from desk 1",
+        "examine alarmclock 1",
     ]
-    valid_sequence = [
-        "take cellphone 1 from desk 1",
+    lamp_before_take_only = [
         "use desklamp 1",
-        "look at cellphone 1",
+        "take alarmclock 1 from desk 1",
+        "examine alarmclock 1",
     ]
-    lamp_before_take_is_still_valid_when_left_on = [
+    lamp_after_dropping_target = [
+        "take alarmclock 1 from desk 1",
+        "move alarmclock 1 to countertop 1",
         "use desklamp 1",
-        "take cellphone 1 from desk 1",
-        "look at cellphone 1",
-    ]
-    no_look_attempt = ["take cellphone 1 from desk 1"]
-    dropped_before_look = [
-        "take cellphone 1 from desk 1",
-        "use desklamp 1",
-        "move cellphone 1 to countertop 1",
-        "look at cellphone 1",
     ]
 
-    assert tag_failure(goal, missing_lamp) == ["desklamp_procedure"]
-    assert "desklamp_procedure" not in tag_failure(goal, valid_sequence)
-    assert "desklamp_procedure" not in tag_failure(goal, lamp_before_take_is_still_valid_when_left_on)
-    assert "desklamp_procedure" not in tag_failure(goal, no_look_attempt)
-    assert tag_failure(goal, dropped_before_look) == ["desklamp_procedure"]
+    assert "desklamp_procedure" not in tag_failure(look_goal, valid_walkthrough)
+    assert tag_failure(look_goal, missing_lamp) == ["desklamp_procedure"]
+    assert tag_failure(look_goal, lamp_before_take_only) == ["desklamp_procedure"]
+    assert tag_failure(examine_goal, missing_lamp) == ["desklamp_procedure"]
+    assert "desklamp_procedure" not in tag_failure(examine_goal, valid_walkthrough)
+    assert tag_failure(examine_goal, lamp_after_dropping_target) == ["desklamp_procedure"]
 
 
 def test_search_exhausted_uses_fixed_default_or_declared_step_limit():
@@ -93,7 +114,7 @@ def test_search_exhausted_uses_fixed_default_or_declared_step_limit():
     )
 
 
-def test_two_object_bookkeeping_detects_one_distinct_object_placed():
+def test_two_object_bookkeeping_counts_only_goal_receptacle():
     goal = "put two pens in desk"
     one_placed = [
         "take pen 1 from drawer 1",
@@ -105,8 +126,15 @@ def test_two_object_bookkeeping_detects_one_distinct_object_placed():
         "take pen 2 from drawer 1",
         "move pen 2 to desk 1",
     ]
+    one_in_wrong_place_and_one_in_goal = [
+        "take pen 1 from drawer 1",
+        "move pen 1 to countertop 1",
+        "take pen 2 from drawer 1",
+        "move pen 2 to desk 1",
+    ]
     assert tag_failure(goal, one_placed) == ["two_object_bookkeeping"]
     assert "two_object_bookkeeping" not in tag_failure(goal, both_placed)
+    assert tag_failure(goal, one_in_wrong_place_and_one_in_goal) == ["two_object_bookkeeping"]
 
 
 
