@@ -570,9 +570,17 @@ def local_imports(path: Path) -> set:
 
 
 def test_frozen_digests_once_filled_match_the_files_and_the_input_digests_are_the_ones_the_readme_states() -> None:
+    import audit_repository_claims as claims                                                   # the claim audit's own drift-note rules, not a copy of them
+    manifest = "data/lab/wmb-r1-retrieval/config.json"
+    note = claims.drift_annotation_for(ROOT / manifest)
+    document = claims.load_drift_annotation(note)[0] if note.is_file() else None
     for rel, digest in CFG["script_sha256"].items():
-        if digest is not None:                                                                  # filled at the freeze; null before it
-            assert contract.sha256_file(ROOT / rel) == digest, rel
+        if digest is None:                                                                      # filled at the freeze; null before it
+            continue
+        got = contract.sha256_file(ROOT / rel)
+        if got != digest:                                                                       # config.json is never rewritten after the freeze (README, Amendment 6): a later
+            entry = claims.matching_drift_declaration(document, manifest, rel, digest) if document else None   # change passes only with a drift note that re-derives from Git
+            assert entry is not None and claims.prove_drift(entry, rel, digest, got) == "", rel
     readme = (ROOT / "data" / "lab" / "wmb-r1-retrieval" / "README.md").read_text(encoding="utf-8")
     assert all(d in readme for d in CFG["inputs_sha256"].values()) and CFG["environment"]["minilm_weights_sha256"] in readme
 
@@ -2056,17 +2064,22 @@ def test_anl9_the_answerability_gate_and_p2_need_the_planned_number_of_questions
     b = Bench(tmp_path, template)
     assert b.judge() == 0 and b.questions() == 0
     assert (b.work / rb.QUESTIONS).read_text(encoding="utf-8").count("\n") == 9
-    for name in (rb.QUESTIONS, rb.ANSWERS):                                                            # a short set, every question answerable: the share is 100%
-        lines = (b.work / name).read_text(encoding="utf-8").splitlines()[:8]
-        (b.work / name).write_text("\n".join(lines) + "\n", encoding="utf-8")
+    questions, answers = b.records(rb.QUESTIONS), b.records(rb.ANSWERS)
+    short_questions = questions[:8]
+    selected = {q["k"] for q in short_questions}
+    # Concurrent workers may append questions and answers in different orders.
+    short_answers = [a for a in answers if a["k"] in selected]
+    assert len(selected) == len(short_answers) == 8
+    for name, rows in ((rb.QUESTIONS, short_questions), (rb.ANSWERS, short_answers)):
+        (b.work / name).write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
     capsys.readouterr()
     assert b.audit() == 0 and "not the planned 9 questions" in b.last_json(capsys)["note"] and not (b.work / rb.AUDIT).exists()
     assert b.run("analyse", embed=fake_embed) == 0
     u3 = json.loads((b.work / rb.RESULTS).read_text(encoding="utf-8"))["u3"]
     assert u3["answerable_share"] == 1.0 and u3["questions"] == 8 and u3["questions_expected"] == 9 and u3["questions_complete"] is False
     assert u3["answerability_gate_passes"] is False and u3["p2"]["issued"] is False and u3["p2"]["verdict"] is None
-    full = rb.u3_report(b.items(), np.load(b.work / rb.VECTORS)["notes"], b.records(rb.QUESTIONS) + [{"k": 0, "question": "Which one?", "failures": []}],
-                        b.records(rb.ANSWERS) + [{"k": 0, "answer": "YES"}], [], fake_embed, b.config(), 0.2, 0.5)
+    full = rb.u3_report(b.items(), np.load(b.work / rb.VECTORS)["notes"], questions,
+                        answers, [], fake_embed, b.config(), 0.2, 0.5)
     assert full["questions_complete"] is True and full["answerability_gate_passes"] is True
 
 
