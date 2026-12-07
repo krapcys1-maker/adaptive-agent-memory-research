@@ -1,11 +1,13 @@
 """CPU tests of the ALFWorld ladder arms: no GPU, no model, no ALFWorld install (token counts are faked)."""
 import importlib.util
 import pathlib
+import sys
 
 import pytest
 
-SPEC = importlib.util.spec_from_file_location(
-    "ladder_agent", pathlib.Path(__file__).resolve().parents[1] / "tools" / "alfworld_ladder" / "agent.py")
+LADDER_DIR = pathlib.Path(__file__).resolve().parents[1] / "tools" / "alfworld_ladder"
+sys.path.insert(0, str(LADDER_DIR))
+SPEC = importlib.util.spec_from_file_location("ladder_agent", LADDER_DIR / "agent.py")
 agent = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(agent)
 
@@ -33,6 +35,32 @@ TASK = "valid_seen/pick_heat_then_place_in_recep-Egg-None-Fridge-99/trial_9"
 def test_none_has_no_block(bank):
     assert agent.choose_memory(TASK, "heat some egg and put it in fridge", "none", 0, bank) == (None, [])
 
+
+
+def test_random_bank_draws_from_the_whole_bank_and_matches_retrieved_budget(bank):
+    # The query is a heat task, but the two-entry bank deliberately contains two different task types.
+    mixed_bank = [bank[0], bank[5]]
+    agent._ITEM_TOKENS.clear()
+    goal = "heat some egg and put it in fridge"
+    target, _ = agent.choose_memory(TASK, goal, "retrieved_task", 7, mixed_bank)
+    first = agent.choose_memory(TASK, goal, "random_bank", 7, mixed_bank)
+    info = dict(agent.RANDOM_BANK_INFO)
+    second = agent.choose_memory(TASK, goal, "random_bank", 7, mixed_bank)
+
+    assert first == second
+    assert len(first[1]) == agent.CFG["k"]
+    assert set(first[1]) == {item["task"] for item in mixed_bank}
+    assert any("pick_and_place_simple" in source for source in first[1])
+    target_tokens = agent.count_tokens(agent.MEMORY_WRAPPER.format(retrieved_exp=target))
+    random_tokens = agent.count_tokens(agent.MEMORY_WRAPPER.format(retrieved_exp=first[0]))
+    assert random_tokens == target_tokens
+    assert info["random_bank_candidates"] == 1
+    assert info["random_bank_token_diff"] == 0
+    assert info["random_bank_length_diff"] == 0.0
+
+
+def test_random_bank_is_part_of_the_batch_arm_catalogue():
+    assert "random_bank" in agent.ARMS
 
 def test_retrieved_task_returns_k_sources_and_is_deterministic(bank):
     a = agent.choose_memory(TASK, "heat some egg and put it in fridge", "retrieved_task", 0, bank)
