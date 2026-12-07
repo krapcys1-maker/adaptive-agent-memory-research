@@ -1,0 +1,204 @@
+"""Conservative, rule-based failure tags for ALFWorld action logs.
+
+These are observable patterns, not causal explanations. Admissibility is checked
+only when the corresponding observations include the admissible command list.
+"""
+from __future__ import annotations
+
+import re
+from collections.abc import Mapping, Sequence
+from typing import Any
+
+LOOP_THRESHOLD = 5
+DEFAULT_STEP_LIMIT = 50
+
+ACTION_TAG = re.compile(r"<action>\s*(.*?)\s*</action>", re.I | re.S)
+TRANSFORM_GOAL = re.compile(
+    r"\b(?:put|place)\s+(?:a|an|some|the)\s+(clean|hot|heated|warm|cool|cooled|cold)\s+([a-z][a-z0-9_-]*)\b",
+    re.I,
+)
+TRANSFORM_VERB_GOAL = re.compile(r"\b(clean|heat|cool)\s+(?:a|an|some|the)?\s*([a-z][a-z0-9_-]*)\b", re.I)
+TRANSFORM_ACTION = re.compile(r"^(clean|heat|cool)\s+([a-z][a-z0-9_-]*)\s+(?:\d+\s+)?with\s+", re.I)
+PLACEMENT = re.compile(r"^(?:move|put)\s+([a-z][a-z0-9_-]*)\s+(\d+)\s+(?:to|in/on)\s+", re.I)
+TAKE = re.compile(r"^take\s+([a-z][a-z0-9_-]*)\s+(\d+)\s+from\s+", re.I)
+TWO_OBJECT_GOAL = re.compile(r"\b(?:put|place|find)\s+two\s+([a-z][a-z0-9_-]*)\b", re.I)
+LOOK_GOAL = re.compile(
+    r"\blook\s+at\s+(?:a|an|some|the)?\s*([a-z][a-z0-9_-]*)\b.*\b(?:under|with)\b.*\b(?:desk\s*lamp|desklamp|lamp)\b",
+    re.I,
+)
+LOOK_ACTION = re.compile(r"^look\s+at\s+([a-z][a-z0-9_-]*)\b", re.I)
+USE_LAMP = re.compile(r"^use\s+(?:(?:desk\s*)?lamp|desklamp)\b", re.I)
+GOAL_OBJECT = re.compile(
+    r"\b(?:put|place|find|examine|look\s+at)\s+(?:two|a|an|some|the)?\s*([a-z][a-z0-9_-]*)\b",
+    re.I,
+)
+
+
+def _key(word: str) -> str:
+    word = word.casefold()
+    return word[:-1] if len(word) > 3 and word.endswith("s") and not word.endswith("ss") else word
+
+
+def _action(value: Any) -> str | None:
+    if not isinstance(value, str):
+        return None
+    raw = value.strip()
+    if not raw or raw.casefold() in {"none", "null", "<none>"}:
+        return None
+    tagged = ACTION_TAG.search(raw)
+    if tagged:
+        raw = tagged.group(1).strip()
+    elif "<action" in raw.casefold() or "</action" in raw.casefold():
+        return None
+    return " ".join(raw.casefold().split()) or None
+
+
+def _admissible(observations: Any, index: int) -> set[str] | None:
+    raw = None
+    if isinstance(observations, Mapping):
+        raw = observations.get("admissible_actions")
+        if isinstance(raw, Sequence) and not isinstance(raw, (str, bytes)):
+            if raw and isinstance(raw[0], Sequence) and not isinstance(raw[0], (str, bytes)):
+                raw = raw[index] if index < len(raw) else None
+    elif isinstance(observations, Sequence) and not isinstance(observations, (str, bytes)):
+        if index < len(observations) and isinstance(observations[index], Mapping):
+            raw = observations[index].get("admissible_actions")
+    if not isinstance(raw, Sequence) or isinstance(raw, (str, bytes)):
+        return None
+    return {" ".join(x.casefold().split()) for x in raw if isinstance(x, str) and x.strip()}
+
+
+def _transform(goal: str) -> tuple[str, str] | None:
+    found = TRANSFORM_GOAL.search(goal)
+    if found:
+        adjective, target = found.groups()
+        required = {"clean": "clean", "hot": "heat", "heated": "heat", "warm": "heat",
+                    "cool": "cool", "cooled": "cool", "cold": "cool"}[adjective.casefold()]
+        return required, _key(target)
+    found = TRANSFORM_VERB_GOAL.search(goal)
+    if found and " and put " in goal.casefold():
+        return found.group(1).casefold(), _key(found.group(2))
+    return None
+
+
+def _has_skipped_transform(goal: str, actions: list[str | None]) -> bool:
+    requirement = _transform(goal)
+    if requirement is None:
+        return False
+    verb, target = requirement
+    transformed = []
+    placed = []
+    for index, action in enumerate(actions):
+        if not action:
+            continue
+        match = TRANSFORM_ACTION.match(action)
+        if match and match.group(1).casefold() == verb and _key(match.group(2)) == target:
+            transformed.append(index)
+        match = PLACEMENT.match(action)
+        if match and _key(match.group(1)) == target:
+            placed.append(index)
+    return bool(placed) and not any(t < p for t in transformed for p in placed)
+
+
+def _has_desklamp_failure(goal: str, actions: list[str | None]) -> bool:
+    found = LOOK_GOAL.search(goal)
+    if not found:
+        return False
+    target = _key(found.group(1))
+    take_indexes, look_indexes, lamp_indexes = [], [], []
+    for index, action in enumerate(actions):
+        if not action:
+            continue
+        match = TAKE.match(action)
+        if match and _key(match.group(1)) == target:
+            take_indexes.append(index)
+        match = LOOK_ACTION.match(action)
+        if match and _key(match.group(1)) == target:
+            look_indexes.append(index)
+        if USE_LAMP.match(action):
+            lamp_indexes.append(index)
+    for look_index in look_indexes:
+        held = any(i < look_index for i in take_indexes)
+        lamp_uses = sum(i < look_index for i in lamp_indexes)
+        if held and lamp_uses % 2 == 1:  # use toggles the lamp; odd means on
+            return False
+    return True
+
+
+def _target(goal: str) -> str | None:
+    requirement = _transform(goal)
+    if requirement:
+        return requirement[1]
+    found = TWO_OBJECT_GOAL.search(goal) or GOAL_OBJECT.search(goal)
+    return _key(found.group(1)) if found else None
+
+
+def _search_exhausted(goal: str, actions: list[str | None], observations: Any) -> bool:
+    target = _target(goal)
+    if target is None:
+        return False
+    limit = DEFAULT_STEP_LIMIT
+    if isinstance(observations, Mapping):
+        value = observations.get("step_limit", observations.get("max_steps"))
+        if isinstance(value, int) and not isinstance(value, bool) and value > 0:
+            limit = value
+    if len(actions) < limit:
+        return False
+    return not any((m := TAKE.match(a or "")) and _key(m.group(1)) == target for a in actions)
+
+
+def _two_object_failure(goal: str, actions: list[str | None]) -> bool:
+    found = TWO_OBJECT_GOAL.search(goal)
+    if not found:
+        return False
+    target = _key(found.group(1))
+    placed = set()
+    for action in actions:
+        match = PLACEMENT.match(action or "")
+        if match and _key(match.group(1)) == target:
+            placed.add((match.group(1).casefold(), match.group(2)))
+    return len(placed) == 1
+
+
+def _loop(actions: list[str | None]) -> bool:
+    previous = None
+    run = 0
+    for action in actions:
+        run = run + 1 if action is not None and action == previous else (1 if action else 0)
+        if run >= LOOP_THRESHOLD:
+            return True
+        previous = action
+    return False
+
+
+def tag_failure(goal: str, actions: Sequence[Any], observations: Any = None) -> list[str]:
+    """Return observable failure tags in a stable order.
+
+    Actions can be parsed commands from the ladder record or raw model responses
+    containing an action tag. Observations can be per-step mappings or a mapping
+    with global/per-step admissible_actions and an optional step_limit. When an
+    admissible list is absent, invalid-action status is unknown and is not guessed.
+    """
+    if not isinstance(goal, str):
+        raise TypeError("goal must be a string")
+    if not isinstance(actions, Sequence) or isinstance(actions, (str, bytes)):
+        raise TypeError("actions must be a sequence")
+    parsed = [_action(value) for value in actions]
+    tags: list[str] = []
+
+    for index, action in enumerate(parsed):
+        allowed = _admissible(observations, index)
+        if action is None or (allowed is not None and action not in allowed):
+            tags.append("format")
+            break
+    if _has_skipped_transform(goal, parsed):
+        tags.append("skipped_transform")
+    if _has_desklamp_failure(goal, parsed):
+        tags.append("desklamp_procedure")
+    if _search_exhausted(goal, parsed, observations):
+        tags.append("search_exhausted")
+    if _two_object_failure(goal, parsed):
+        tags.append("two_object_bookkeeping")
+    if _loop(parsed):
+        tags.append("loop")
+    return tags
