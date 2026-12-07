@@ -12,6 +12,7 @@ job. The format is the batch contract of the autonomous lab (`solved`, `memory_s
 |---|---|
 | `none` | none. The prompt is AdaMEM's no-memory ALFWorld prompt (`yunx-z/AdaMEM`, Apache-2.0). |
 | `placebo` | AdaMEM's retrieval wrapper with neutral filler (`instrument/placebo.txt`), token-matched to the `retrieved_task` block of the same game and seed |
+| `random_bank` | optional rung-2 control (`--with-random-bank`): 2 walkthroughs sampled from the whole bank, then selected from a seeded shortlist by exact tokenizer length closest to `retrieved_task`; the signed token difference is recorded |
 | `random_same_type` | 2 random bank walkthroughs of the same task type (rung 3, the TRAD "Random" control) |
 | `retrieved_task` | the 2 bank walkthroughs whose goal is most similar to this game's goal (rung 4) |
 | `mismatched_type` | 2 bank walkthroughs of OTHER task types from the least goal-similar quarter, chosen so the block is about as long as the `retrieved_task` block: real walkthrough content, wrong task. Separates "any walkthrough" from "the right walkthrough". `placebo_check.py prepare --with-mismatched` adds it to a cell |
@@ -39,6 +40,26 @@ Then open a pull request with `data/contrib/<cell-id>/`.
 - Pool `fresh` holds 242 games that nobody has measured, but only three task types. Use it only if the cell board
   asks.
 - The bank is in `data/bank.jsonl`. Do not rebuild it: the card records its sha256.
+
+
+### Optional rung-2 whole-bank control
+
+The whole-bank random arm is opt-in and does not change the default three-arm cell. After the maintainer has
+approved a cell containing this arm, prepare it with:
+
+```sh
+python placebo_check.py prepare --pool v4 --block B03 --replicate 1 --with-random-bank
+```
+
+The arm creates 400 deterministic candidate samples from the **entire** bank, without a task-type or relevance
+filter. It ranks the rendered blocks by character length and checks the eight closest with the vLLM tokenizer,
+selecting the one whose full memory wrapper is nearest to the `retrieved_task` token count for that same task and
+seed. The exact signed token difference, candidate count and number of tokenizer checks are recorded in each
+episode. If no candidate is exactly matched, the real difference is still reported; it is not silently described
+as an exact match. The cell ID ends in `-rdb`, and the card pins `random_bank.py` alongside `agent.py`.
+
+This implements the CPU-side runner/control only. It is not a measured result, and a single volunteer block is
+not evidence that retrieval beats random memory.
 
 ## Run it
 
