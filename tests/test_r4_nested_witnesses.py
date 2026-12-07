@@ -3,10 +3,13 @@ import copy
 import json
 import unittest
 
+import pytest
+
 from tools.alfworld_cpu.r4_nested_witnesses import FIXTURE, audit, verify
 
 
 class NestedWitnessTests(unittest.TestCase):
+    @pytest.mark.requires_git_history
     def test_pinned_sources_and_witness_output(self):
         expected = json.loads(FIXTURE.with_name("nested-expected.json").read_text(encoding="utf-8"))
         self.assertEqual(audit(), expected)

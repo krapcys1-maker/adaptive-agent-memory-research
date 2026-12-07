@@ -3,6 +3,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,6 +18,7 @@ REPORT = (
 )
 
 
+@pytest.mark.requires_git_history
 def test_pack_reader_first_reader_branch_has_complete_evidence_chain():
     result = subprocess.run(
         [sys.executable, str(ROOT / "scripts" / "audit_pack_reader_completion.py")],

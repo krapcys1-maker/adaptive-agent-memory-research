@@ -144,6 +144,7 @@ def test_the_key_helper_is_retried_from_the_main_checkout_when_a_worktree_has_no
     assert calls == [original_root, tmp_path]
 
 
+@pytest.mark.requires_git_history
 def test_the_main_checkout_is_found_from_the_repository() -> None:
     assert (mp.main_checkout() / ".git").exists()
 

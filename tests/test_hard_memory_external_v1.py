@@ -42,6 +42,7 @@ def completed(prepared,tmp_path,monkeypatch):
     return prepared,out,freeze
 
 
+@pytest.mark.requires_git_history
 def test_full_fake_run_scores_unrepaired_answers_and_reconstructs_inputs(completed):
     prepared,out,freeze=completed;result=H.score(prepared,out,freeze)
     assert result['complete'] and result['generation_calls']==7
@@ -52,6 +53,7 @@ def test_full_fake_run_scores_unrepaired_answers_and_reconstructs_inputs(complet
     assert all('test-secret' not in p.read_text() for p in out.glob('*.json*'))
 
 
+@pytest.mark.requires_git_history
 def test_reader_generation_never_opens_gold(prepared,tmp_path,monkeypatch):
     original=Path.open
     def trapped(path,*args,**kwargs):
@@ -78,6 +80,7 @@ def test_persisted_packet_source_order_and_equal_byte_ceiling(prepared):
     assert next(r for r in rows if r['key']=='Q000:N')['context']==''
 
 
+@pytest.mark.requires_git_history
 @pytest.mark.parametrize('tamper',['raw','gold','packet','answer-id','request','duplicate','incomplete'])
 def test_tampering_cannot_produce_a_complete_score(completed,tamper):
     prepared,out,freeze=completed
@@ -108,6 +111,7 @@ def test_normalized_exact_match_never_becomes_substring_success():
     assert not H.metrics(None,['Nile'])['exact']
 
 
+@pytest.mark.requires_git_history
 def test_old_results_cannot_be_overwritten(completed):
     prepared,out,_=completed
     with pytest.raises(FileExistsError):H.run(prepared,out,'flash',out/'ledger',require_clean=False)

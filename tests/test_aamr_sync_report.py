@@ -66,6 +66,7 @@ def test_secret_like_names():
         assert not sync.is_secret_name(name), name
 
 
+@pytest.mark.requires_git
 def test_unpushed_branch_is_an_alert_after_a_day_and_a_warning_before(world):
     work = world["work"]
     g(work, "checkout", "-q", "-b", "claude/old")
@@ -78,6 +79,7 @@ def test_unpushed_branch_is_an_alert_after_a_day_and_a_warning_before(world):
     assert found["claude/new"].severity == sync.WARN
 
 
+@pytest.mark.requires_git
 def test_allowed_local_branch_is_visible_but_not_an_alert(world):
     work = world["work"]
     g(work, "checkout", "-q", "-b", "claude/held")
@@ -88,6 +90,7 @@ def test_allowed_local_branch_is_visible_but_not_an_alert(world):
     assert len(found) == 1 and found[0].severity == sync.INFO and "owner decision pending" in found[0].detail
 
 
+@pytest.mark.requires_git
 def test_pushed_branch_then_merged_branch_disappears_from_the_report(world):
     work = world["work"]
     g(work, "checkout", "-q", "-b", "claude/topic")
@@ -103,6 +106,7 @@ def test_pushed_branch_then_merged_branch_disappears_from_the_report(world):
     assert not codes(findings, "PUSHED_NOT_MERGED") and not codes(findings, "LOCAL_ONLY_BRANCH")
 
 
+@pytest.mark.requires_git
 def test_squash_merged_branch_is_patch_equivalent_not_reported(world):
     work = world["work"]
     g(work, "checkout", "-q", "-b", "claude/sq")
@@ -115,6 +119,7 @@ def test_squash_merged_branch_is_patch_equivalent_not_reported(world):
     assert not codes(review(work), "PUSHED_NOT_MERGED")
 
 
+@pytest.mark.requires_git
 def test_cherry_picked_commits_are_recognised_by_patch_id(world):
     work, root = world["work"], world["root"]
     g(work, "checkout", "-q", "-b", "claude/local-copy")
@@ -139,6 +144,7 @@ def test_cherry_picked_commits_are_recognised_by_patch_id(world):
     assert len(copy) == 1 and "every patch is there" in copy[0].detail
 
 
+@pytest.mark.requires_git
 def test_dirty_and_untracked_files_are_compared_with_the_main_line(world):
     work = world["work"]
     (work / "README.md").write_text("changed\n", encoding="utf-8")
@@ -153,6 +159,7 @@ def test_dirty_and_untracked_files_are_compared_with_the_main_line(world):
     assert "secret-like name, not opened (1): .env" in untracked
 
 
+@pytest.mark.requires_git
 def test_detached_head_with_orphan_commit_is_an_alert(world):
     work = world["work"]
     g(work, "checkout", "-q", "--detach")
@@ -160,6 +167,7 @@ def test_detached_head_with_orphan_commit_is_an_alert(world):
     assert codes(review(work), "DETACHED_UNREACHABLE")[0].severity == sync.ALERT
 
 
+@pytest.mark.requires_git
 def test_repository_without_remote(tmp_path):
     repo = tmp_path / "private-coord"
     repo.mkdir()
@@ -169,6 +177,7 @@ def test_repository_without_remote(tmp_path):
     assert codes(review(repo, private_repos=["private-coord"]), "NO_REMOTE")[0].severity == sync.INFO
 
 
+@pytest.mark.requires_git
 def test_missing_worktree_is_reported(world):
     work, root = world["work"], world["root"]
     wt = root / "wt-gone"
@@ -177,6 +186,7 @@ def test_missing_worktree_is_reported(world):
     assert codes(review(work), "STALE_WORKTREE_MISSING")
 
 
+@pytest.mark.requires_git
 def test_merged_clean_worktree_is_only_a_removal_candidate(world):
     work, root = world["work"], world["root"]
     wt = root / "wt-merged"
@@ -188,6 +198,7 @@ def test_merged_clean_worktree_is_only_a_removal_candidate(world):
     assert found and found[0].severity == sync.INFO and "consent" in found[0].detail
 
 
+@pytest.mark.requires_git
 def test_finished_tasks_not_on_github(world):
     work, root = world["work"], world["root"]
     done = root / "DONE.json"
@@ -219,6 +230,7 @@ def test_finished_tasks_not_on_github(world):
     assert states["T-notarget"] == "finished, no export target declared"
 
 
+@pytest.mark.requires_git
 def test_four_states_are_told_apart(world):
     work, root = world["work"], world["root"]
     done = root / "DONE.json"
@@ -272,6 +284,7 @@ def write_fake_coordinator(root: Path) -> dict:
             "missions_dir": str(missions), "mission_targets": {"M-MAPPED": "docs/mapped/README.md"}}
 
 
+@pytest.mark.requires_git
 def test_coordinator_adapter_discovers_finished_work_without_listing_it_by_hand(world, monkeypatch):
     spec = write_fake_coordinator(world["root"])
     opened: list[str] = []
@@ -286,6 +299,7 @@ def test_coordinator_adapter_discovers_finished_work_without_listing_it_by_hand(
     assert sorted(set(opened)) == ["coordinator.local.toml", "coordinator.toml"]  # nothing else was opened
 
 
+@pytest.mark.requires_git
 def test_coordinator_secrets_never_reach_the_report(world):
     spec = write_fake_coordinator(world["root"])
     cfg = {"canonical_repo": str(world["work"]), "remote_main": "origin/main", "coordinator": spec, "roots": [],
@@ -301,6 +315,7 @@ def test_coordinator_secrets_never_reach_the_report(world):
     assert any(f.code == "FINISHED_NO_EXPORT_TARGET" and f.where == "mission M-PLAN" for f in findings)
 
 
+@pytest.mark.requires_git
 def test_coordinator_task_moves_from_local_to_pr_to_main(world):
     work, root = world["work"], world["root"]
     spec = write_fake_coordinator(root)
@@ -327,6 +342,7 @@ def test_coordinator_task_moves_from_local_to_pr_to_main(world):
     assert state(fetch=True) == "on main"
 
 
+@pytest.mark.requires_git
 def test_override_marks_a_discovered_task_as_held(world):
     work, root = world["work"], world["root"]
     spec = write_fake_coordinator(root)
@@ -366,6 +382,7 @@ def test_non_git_folder_tracks_changes_and_never_hashes_secrets(tmp_path, monkey
     assert hashed == ["notes.txt"]  # reporting alone hashed nothing and wrote no manifest
 
 
+@pytest.mark.requires_git
 def test_report_run_does_not_touch_scanned_repositories(world):
     work, root = world["work"], world["root"]
     (work / "docs" / "scratch.md").write_text("u", encoding="utf-8")
@@ -379,6 +396,7 @@ def test_report_run_does_not_touch_scanned_repositories(world):
     assert codes(findings, "UNTRACKED")
 
 
+@pytest.mark.requires_git
 def test_repositories_are_found_once_even_with_worktrees(world):
     work, root = world["work"], world["root"]
     g(work, "worktree", "add", "-q", "-b", "claude/second", str(root / "second-checkout"))
@@ -426,6 +444,7 @@ def test_issue_review():
     assert ("Issue #12", "ISSUE_STALE") not in found and ("Issue #12", "ISSUE_NO_ACCEPTANCE") not in found
 
 
+@pytest.mark.requires_git
 def test_branch_and_experiment_review(world):
     work = world["work"]
     g(work, "checkout", "-q", "-b", "claude/merged-one")
@@ -464,6 +483,7 @@ def test_exit_codes_and_rendering():
     assert "## ALERT (1)" in text
 
 
+@pytest.mark.requires_git
 def test_command_line_github_section_from_a_file(world, tmp_path, capsys):
     snapshot = tmp_path / "snap.json"
     snapshot.write_text(json.dumps({"prs": [], "issues": [], "merged_prs": []}), encoding="utf-8")
@@ -505,6 +525,7 @@ def codes_of(findings, name):
     return sorted((f.code, f.severity) for f in findings if f.where == name and f.code.startswith("EXPORT_"))
 
 
+@pytest.mark.requires_git
 def test_export_record_complete_and_on_main_is_quiet_and_shown_in_the_table(world):
     work, root = world["work"], world["root"]
     tasks = [finished(root, "T-ok", "docs/x.md")]
@@ -515,6 +536,7 @@ def test_export_record_complete_and_on_main_is_quiet_and_shown_in_the_table(worl
     assert "| Task | Source | State | Export record |" in text and "check clean 2026-11-14; PR #12" in text
 
 
+@pytest.mark.requires_git
 def test_a_finished_task_without_a_protected_check_is_a_warning_before_export_and_a_note_after(world):
     work, root = world["work"], world["root"]
     tasks = [finished(root, "T-local", "data/lab/t-local/README.md"), finished(root, "T-main", "docs/x.md")]
@@ -525,6 +547,7 @@ def test_a_finished_task_without_a_protected_check_is_a_warning_before_export_an
     assert rows["T-local"]["export"] == "check missing"
 
 
+@pytest.mark.requires_git
 def test_the_protected_check_must_have_a_known_result_and_list_what_is_withheld(world):
     work, root = world["work"], world["root"]
     tasks = [finished(root, "T-open", "docs/x.md"), finished(root, "T-vague", "docs/x.md"), finished(root, "T-good", "docs/x.md")]
@@ -538,6 +561,7 @@ def test_the_protected_check_must_have_a_known_result_and_list_what_is_withheld(
     assert rows["T-good"]["export"].startswith("check withheld")
 
 
+@pytest.mark.requires_git
 def test_a_record_that_names_a_branch_nobody_pushed_is_an_alert(world):
     work, root = world["work"], world["root"]
     tasks = [finished(root, "T-nobranch", "data/lab/t-nobranch/README.md")]
@@ -546,6 +570,7 @@ def test_a_record_that_names_a_branch_nobody_pushed_is_an_alert(world):
     assert any(f.code == "FINISHED_NOT_PUBLISHED" and f.severity == sync.ALERT for f in findings)
 
 
+@pytest.mark.requires_git
 def test_a_hold_goes_stale_and_needs_a_date(world):
     work, root = world["work"], world["root"]
     now = time.mktime((2026, 11, 14, 12, 0, 0, 0, 0, 0))
@@ -562,6 +587,7 @@ def test_a_hold_goes_stale_and_needs_a_date(world):
     assert rows["T-fresh"]["export"].endswith("hold since 2026-11-12")
 
 
+@pytest.mark.requires_git
 def test_a_record_not_for_publication_is_held_without_alarm(world):
     work, root = world["work"], world["root"]
     spec = write_fake_coordinator(root)
@@ -582,6 +608,7 @@ def test_a_record_not_for_publication_is_held_without_alarm(world):
     assert any(f.where == "FAKE-1" and (f.code, f.severity) == ("FINISHED_NOT_PUBLISHED", sync.ALERT) for f in findings)
 
 
+@pytest.mark.requires_git
 def test_require_export_record_flags_finished_tasks_without_one_and_ignores_running_ones(world):
     work, root = world["work"], world["root"]
     tasks = [finished(root, "T-none-local", "data/lab/x/README.md"), finished(root, "T-none-main", "docs/x.md"),
@@ -596,6 +623,7 @@ def test_require_export_record_flags_finished_tasks_without_one_and_ignores_runn
     assert not [f for f in off if f.code.startswith("EXPORT_")]
 
 
+@pytest.mark.requires_git
 def test_run_local_takes_the_target_and_the_hold_from_the_export_record_of_a_coordinator_mission(world):
     work, root = world["work"], world["root"]
     spec = write_fake_coordinator(root)
@@ -612,6 +640,7 @@ def test_run_local_takes_the_target_and_the_hold_from_the_export_record_of_a_coo
     assert codes_of(findings, "FAKE-1") == []
 
 
+@pytest.mark.requires_git
 def test_export_records_and_the_report_never_open_the_coordinator_database(world, monkeypatch):
     work, root = world["work"], world["root"]
     spec = write_fake_coordinator(root)
@@ -631,6 +660,7 @@ def test_export_records_and_the_report_never_open_the_coordinator_database(world
     assert "SUPERSECRET" not in text
 
 
+@pytest.mark.requires_git
 def test_all_uses_the_repository_named_in_the_configuration_for_the_github_section(world, tmp_path, monkeypatch, capsys):
     """`all` read the repository from the configuration for the local section but demanded --repo for the GitHub section."""
     seen = []

@@ -104,6 +104,7 @@ def test_the_sealed_split_has_not_been_materialised() -> None:
     )
 
 
+@pytest.mark.requires_git
 def test_the_secret_seed_is_not_in_the_repository() -> None:
     """A commitment whose secret sits beside it commits to nothing."""
     commitment = CORPUS / "preregistration-addr-e2" / "sealed-c-commitment.json"

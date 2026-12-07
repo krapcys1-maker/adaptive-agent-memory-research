@@ -48,6 +48,7 @@ def tree(tmp_path, monkeypatch):
     return tmp_path
 
 
+@pytest.mark.requires_git
 def test_path_key_with_current_digest_freezes_the_file(tree):
     table = pf.declarations(tree)
     answer = pf.verdict("scripts/a.py", table["scripts/a.py"])
@@ -55,44 +56,52 @@ def test_path_key_with_current_digest_freezes_the_file(tree):
     assert answer["pinning_manifests"] == ["data/lab/x/manifest.json"]
 
 
+@pytest.mark.requires_git
 def test_drifted_declaration_is_reported_but_does_not_freeze(tree):
     answer = pf.verdict("scripts/b.py", pf.declarations(tree)["scripts/b.py"])
     assert answer["frozen"] is False
     assert answer["stale_declarations"] == ["data/lab/x/manifest.json"]
 
 
+@pytest.mark.requires_git
 def test_guessed_sha256_key_is_listed_separately_and_never_freezes(tree):
     answer = pf.verdict("data/lab/x/notes.json", pf.declarations(tree)["data/lab/x/notes.json"])
     assert answer["frozen"] is False
     assert answer["guessed_declarations"] == ["data/lab/x/manifest.json"]
 
 
+@pytest.mark.requires_git
 def test_valid_supersession_marker_releases_its_packet(tree):
     assert "scripts/c.py" not in pf.declarations(tree)
 
 
+@pytest.mark.requires_git
 def test_invalid_supersession_marker_suppresses_nothing(tree):
     write(tree / "data/lab/old/SUPERSEDED.json", "{}")                 # the audit rejects an empty marker
     answer = pf.verdict("scripts/c.py", pf.declarations(tree)["scripts/c.py"])
     assert answer["frozen"] is True
 
 
+@pytest.mark.requires_git
 def test_drift_notes_are_not_read_as_manifests(tree):
     write(tree / "data/lab/x/manifest.DRIFT.json", json.dumps({"scripts/free.py": sha(b"F = 4\n")}))
     assert "scripts/free.py" not in pf.declarations(tree)
 
 
+@pytest.mark.requires_git
 def test_orphan_drift_note_is_checked_as_an_ordinary_manifest_like_the_audit_does(tree):
     write(tree / "data/lab/y/lonely.DRIFT.json", json.dumps({"scripts/free.py": sha(b"F = 4\n")}))
     assert pf.verdict("scripts/free.py", pf.declarations(tree)["scripts/free.py"])["frozen"] is True
 
 
+@pytest.mark.requires_git
 def test_check_exit_code_separates_frozen_from_free(tree, capsys):
     assert pf.main(["--check", str(tree / "scripts/a.py")]) == 1
     assert pf.main(["--check", str(tree / "scripts/free.py")]) == 0
     assert "not frozen" in capsys.readouterr().out
 
 
+@pytest.mark.requires_git
 def test_under_lists_only_frozen_files_and_json_is_parseable(tree, capsys):
     assert pf.main(["--under", "scripts", "--format", "json"]) == 0
     out = json.loads(capsys.readouterr().out)
@@ -100,10 +109,12 @@ def test_under_lists_only_frozen_files_and_json_is_parseable(tree, capsys):
     assert out["frozen"] == 1
 
 
+@pytest.mark.requires_git
 def test_unknown_path_is_an_error(tree, capsys):
     assert pf.main(["scripts/missing.py"]) == 2
 
 
+@pytest.mark.requires_git
 def test_this_repositorys_live_kernel_line_is_reported_frozen():
     """The kernel README calls 0.2.0 the live line; manifests pin its bytes, so the audit forbids editing it in place."""
     table = pf.declarations(ROOT)
