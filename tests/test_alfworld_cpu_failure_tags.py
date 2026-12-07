@@ -68,11 +68,18 @@ def test_desklamp_requires_object_held_and_lamp_on_at_look():
         "look at cellphone 1",
     ]
     no_look_attempt = ["take cellphone 1 from desk 1"]
+    dropped_before_look = [
+        "take cellphone 1 from desk 1",
+        "use desklamp 1",
+        "move cellphone 1 to countertop 1",
+        "look at cellphone 1",
+    ]
 
     assert tag_failure(goal, missing_lamp) == ["desklamp_procedure"]
     assert "desklamp_procedure" not in tag_failure(goal, valid_sequence)
     assert "desklamp_procedure" not in tag_failure(goal, lamp_before_take_is_still_valid_when_left_on)
     assert "desklamp_procedure" not in tag_failure(goal, no_look_attempt)
+    assert tag_failure(goal, dropped_before_look) == ["desklamp_procedure"]
 
 
 def test_search_exhausted_uses_fixed_default_or_declared_step_limit():
