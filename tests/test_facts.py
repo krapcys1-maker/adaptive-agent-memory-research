@@ -231,6 +231,10 @@ def test_sentence_rules_respect_negation_assignment_and_file_names(rules):
         "The lab _cannot_ re-run your games on its own GPU.",
         "Spot-checks on the lab's GPU are _paused_.",
         "Open GPU jobs include rung 0, which is _assigned_ on #172.",
+        # snake_case names are identifiers, not words
+        "The coordinator runs verify_state.py on its machine.",
+        "The lab verifies results on our gpu_status page.",
+        "You can run rung 0 with now_utc.",
     ]
     for text in clean:
         assert keys(text) == set(), text
