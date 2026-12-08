@@ -72,6 +72,13 @@ FIXED_FILES = {"agent": os.path.join(HERE, "agent.py"), "random_bank": os.path.j
                "placebo": os.path.join(HERE, "instrument", "placebo.txt"),
                "bank": os.path.join(HERE, "data", "bank.jsonl"), "prompt_template": PROMPT_TEMPLATE}
 
+
+def fixed_files_for_arms(arms: list) -> dict:
+    """Return only inputs needed by this cell; old/default cards do not pin the optional random-bank helper."""
+    uses_random_bank = "random_bank" in arms
+    return {key: path for key, path in FIXED_FILES.items()
+            if key != "random_bank" or uses_random_bank}
+
 # The configuration the lab's V3 and V4 programs measured (their knowledge.jsonl pins).
 V3V4_MODEL = "Qwen/Qwen3-4B-Instruct-2507-FP8"
 V3V4_PROMPT_TEMPLATE_SHA256 = "e1d94a682d38c95d47e0341adb2c66048509dcfbfb1d5a7f07d4d2828b0424ff"
@@ -249,7 +256,7 @@ def cmd_prepare(a) -> None:
         "fixed": {"model": cfg["model"], "temperature": cfg["temperature"], "max_tokens": cfg["max_tokens"],
                   "min_tokens": a.min_tokens, "format_reminder": fr, "max_steps": cfg["max_steps"],
                   "history_length": cfg["history_length"], "k": cfg["k"], "prompt": prompt,
-                  "sha256": {k: sha_file(p) for k, p in FIXED_FILES.items()}, "harness_commit": commit},
+                  "sha256": {k: sha_file(p) for k, p in fixed_files_for_arms(arms).items()}, "harness_commit": commit},
         "replication": ("V3/V4 setup (model and prompts); min_tokens as chosen" if replication else
                         "conceptual: model or prompts differ from V3/V4; analysed separately"),
         "agent_note": ("agent.py is the current public runner, not the V4 agent pin (68f48c2f, unpublished). "
@@ -614,7 +621,7 @@ def remaining_jobs(d: str, card: dict) -> list:
 
 def cmd_run(a) -> None:
     card = load_card(a.cell)
-    for k, p in FIXED_FILES.items():
+    for k, p in fixed_files_for_arms(card.get("arms", [])).items():
         if sha_file(p) != card["fixed"]["sha256"].get(k):
             sys.exit(f"{k} changed since prepare ({p}); prepare a new cell")
     if prompt_config(load_agent(card["fixed"]["format_reminder"]), card["fixed"]["format_reminder"]) != card["fixed"]["prompt"]:
@@ -816,7 +823,8 @@ COUNTERS = ["steps", "empty_retries", "invalid_no_action_tag", "invalid_actions"
 # Recorded by agent.py since 2026-11-17; written per episode (blank when not recorded), never summed.
 SIMILARITY = ["top1_similarity", "memory_similarity"]
 RANDOM_BANK_DIAGNOSTICS = ["random_bank_target_tokens", "random_bank_memory_tokens", "random_bank_token_diff",
-                            "random_bank_length_diff", "random_bank_candidates", "random_bank_token_checks"]
+                            "random_bank_length_diff", "random_bank_candidates", "random_bank_token_checks",
+                            "overlap_with_retrieved"]
 
 
 def write_per_unit(recs: list, card: dict, path: str) -> None:
