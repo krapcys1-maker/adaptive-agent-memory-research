@@ -120,6 +120,21 @@ def test_prepare_with_random_bank_arm(pc, tmp_path):
         pc.main(["prepare", "--block", "B03", "--none-only", "--with-random-bank"])
 
 
+def test_default_card_without_optional_random_bank_pin_remains_accepted(pc, tmp_path, monkeypatch):
+    # A default card from before the optional helper existed has no random_bank arm or hash.
+    pc.main(["prepare", "--block", "B03"])
+    d = tmp_path / "placebo-v4-B03-r1-mt8-fr0"
+    card = pc.load_card(str(d))
+    assert "random_bank" not in card["arms"]
+    assert "random_bank" not in card["fixed"]["sha256"]
+
+    monkeypatch.setattr(pc, "verify_game_archive", lambda *args, **kwargs: {})
+    monkeypatch.setattr(pc, "remaining_jobs", lambda *args, **kwargs: [])
+    with pytest.raises(SystemExit) as exit_:
+        pc.main(["run", str(d)])
+    assert exit_.value.code == 0
+
+
 
 def test_random_bank_diagnostics_are_added_only_for_random_bank_cells(pc, tmp_path):
     pc.main(["prepare", "--block", "B04", "--with-random-bank"])
@@ -148,6 +163,7 @@ def test_random_bank_diagnostics_are_added_only_for_random_bank_cells(pc, tmp_pa
             "random_bank_length_diff": 0.002,
             "random_bank_candidates": 400,
             "random_bank_token_checks": 8,
+            "overlap_with_retrieved": 1,
             "model": fixed["model"],
             "min_tokens": fixed["min_tokens"],
             "format_reminder": fixed["format_reminder"],
@@ -161,9 +177,9 @@ def test_random_bank_diagnostics_are_added_only_for_random_bank_cells(pc, tmp_pa
     rows = out.read_text(encoding="utf-8").splitlines()
     assert rows[0].endswith(
         "random_bank_target_tokens,random_bank_memory_tokens,random_bank_token_diff,"
-        "random_bank_length_diff,random_bank_candidates,random_bank_token_checks"
+        "random_bank_length_diff,random_bank_candidates,random_bank_token_checks,overlap_with_retrieved"
     )
-    assert rows[1].endswith(",500,501,1,0.002,400,8")
+    assert rows[1].endswith(",500,501,1,0.002,400,8,1")
 
 
 def test_prepare_with_mismatched_arm(pc, tmp_path):
