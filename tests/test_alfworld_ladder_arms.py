@@ -1,4 +1,5 @@
 """CPU tests of the ALFWorld ladder arms: no GPU, no model, no ALFWorld install (token counts are faked)."""
+import hashlib
 import importlib.util
 import pathlib
 
@@ -35,8 +36,8 @@ def test_none_has_no_block(bank):
 
 
 
-def test_random_bank_excludes_evaluated_task_and_reports_retrieval_overlap(bank):
-    # The bank deliberately includes the evaluated game plus two different task types.
+def test_random_bank_and_retrieval_both_exclude_evaluated_task_and_report_overlap(bank):
+    # Even if the evaluated game is present in the bank, neither arm may retrieve itself.
     goal = "heat some egg and put it in fridge"
     evaluated = entry(TASK, goal)
     mixed_bank = [bank[0], bank[5], evaluated]
@@ -48,15 +49,24 @@ def test_random_bank_excludes_evaluated_task_and_reports_retrieval_overlap(bank)
 
     assert first == second
     assert len(first[1]) == agent.CFG["k"]
+    assert set(retrieved_sources) == {bank[0]["task"], bank[5]["task"]}
     assert set(first[1]) == {bank[0]["task"], bank[5]["task"]}
-    assert TASK not in first[1]
-    assert TASK in retrieved_sources
-    assert any("pick_and_place_simple" in source for source in first[1])
+    assert TASK not in retrieved_sources and TASK not in first[1]
     target_tokens = agent.count_tokens(agent.MEMORY_WRAPPER.format(retrieved_exp=target))
     random_tokens = agent.count_tokens(agent.MEMORY_WRAPPER.format(retrieved_exp=first[0]))
     assert info["random_bank_token_diff"] == random_tokens - target_tokens
     assert info["random_bank_candidates"] == 1
-    assert info["overlap_with_retrieved"] == len(set(first[1]) & set(retrieved_sources)) == 1
+    assert info["overlap_with_retrieved"] == len(set(first[1]) & set(retrieved_sources))
+    expected_helper_hash = hashlib.sha256((LADDER_DIR / "random_bank.py").read_bytes()).hexdigest()
+    assert info["random_bank_helper_sha256"] == expected_helper_hash
+
+
+def test_episode_memory_tokens_reuse_random_bank_measurement(monkeypatch):
+    def unexpected_tokenizer_call(_text):
+        raise AssertionError("episode should reuse random_bank's measured token count")
+    monkeypatch.setattr(agent, "count_tokens", unexpected_tokenizer_call)
+    assert agent.selected_memory_tokens("a measured block", {"random_bank_memory_tokens": 501}) == 501
+    assert agent.selected_memory_tokens(None, {}) == 0
 
 
 def test_random_bank_is_part_of_the_batch_arm_catalogue():

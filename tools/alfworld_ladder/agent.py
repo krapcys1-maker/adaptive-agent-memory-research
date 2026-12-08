@@ -231,9 +231,10 @@ def random_bank_items(
     # Load this optional helper only when the experimental arm is selected. Loading
     # agent.py by file path must keep the default and --none-only arms independent
     # of the helper module and of the caller's current working directory.
-    spec = importlib.util.spec_from_file_location(
-        "ladder_random_bank", os.path.join(HERE, "random_bank.py")
-    )
+    helper_path = os.path.join(HERE, "random_bank.py")
+    with open(helper_path, "rb") as helper_file:
+        helper_sha256 = hashlib.sha256(helper_file.read()).hexdigest()
+    spec = importlib.util.spec_from_file_location("ladder_random_bank", helper_path)
     if spec is None or spec.loader is None:
         raise ImportError("could not load the ALFWorld random-bank helper")
     random_bank = importlib.util.module_from_spec(spec)
@@ -275,6 +276,7 @@ def random_bank_items(
         "random_bank_memory_tokens": selected_tokens,
         "random_bank_token_diff": selected_tokens - target_tokens,
         "random_bank_length_diff": round((selected_tokens - target_tokens) / max(1, target_tokens), 4),
+        "random_bank_helper_sha256": helper_sha256,
         "overlap_with_retrieved": len({item["task"] for item in picks} & set(retrieved_sources)),
     })
     return block, [item["task"] for item in picks]
@@ -285,17 +287,24 @@ def choose_memory(task: str, goal: str, arm: str, seed: int, bank: list, control
     if arm == "none":
         return None, []
     if arm == "random_same_type":
-        pool = [b for b in bank if b["type"] == ttype_of(task)]
+        pool = [b for b in bank if b["type"] == ttype_of(task) and b["task"] != task]
         picks = random.Random(_h(task, seed, "rst")).sample(pool, k)
         return wrap([render(b) for b in picks]), [b["task"] for b in picks]
     if arm == "random_bank":
         target_block, retrieved_sources = choose_memory(task, goal, "retrieved_task", seed, bank)
         return random_bank_items(task, seed, bank, target_block, retrieved_sources)
     if arm in ("retrieved_task", "placebo", "mismatched_type", "oracle_self"):
+        # A task must never retrieve its own walkthrough: keep the same exclusion rule
+        # for the retrieval baseline and the random-bank control.
+        eligible_bank = [b for b in bank if b["task"] != task]
+        if len(eligible_bank) < k:
+            raise ValueError(
+                f"the retrieval arms require at least {k} bank entries after excluding the evaluated task"
+            )
         gw = words(goal)
         rng = random.Random(_h(task, seed, "ret"))
-        scored = sorted(bank, key=lambda b: (-len(gw & words(b["goal"])) / max(1, len(gw | words(b["goal"]))),
-                                             rng.random()))
+        scored = sorted(eligible_bank, key=lambda b: (-len(gw & words(b["goal"])) / max(1, len(gw | words(b["goal"]))),
+                                                      rng.random()))
         picks = scored[:k]
         if control:
             # positive control: Item 0 = the expert walkthrough of THIS game (same trial), Item 1 = the top
@@ -318,6 +327,15 @@ def choose_memory(task: str, goal: str, arm: str, seed: int, bank: list, control
         n = count_tokens(wrap([render(b) for b in picks]))
         return wrap(placebo_items(n)), []
     raise ValueError(f"unknown arm {arm}")
+
+
+def selected_memory_tokens(block: str | None, random_bank_info: dict) -> int:
+    """Return the chosen block's token count, reusing the measured count for random_bank."""
+    if block is None:
+        return 0
+    if random_bank_info:
+        return int(random_bank_info["random_bank_memory_tokens"])
+    return count_tokens(MEMORY_WRAPPER.format(retrieved_exp=block))
 
 
 class ServerError(RuntimeError):
@@ -397,9 +415,7 @@ def episode(job: dict) -> dict:
         suffix = ACTION_INSTR if block is None else MEMORY_WRAPPER.format(retrieved_exp=block)
         if CFG["format_reminder"]:
             suffix += FORMAT_REMINDER
-        mem_tokens = (0 if block is None else
-                      random_bank_info["random_bank_memory_tokens"] if random_bank_info else
-                      count_tokens(MEMORY_WRAPPER.format(retrieved_exp=block)))
+        mem_tokens = selected_memory_tokens(block, random_bank_info)
         hist, tokens, invalid, won, cur = [], 0, 0, False, obs0
         no_tag, bad_samples, empty_retries = 0, [], 0
         truncated, untagged_nt = 0, 0

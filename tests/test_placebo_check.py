@@ -135,6 +135,33 @@ def test_default_card_without_optional_random_bank_pin_remains_accepted(pc, tmp_
     assert exit_.value.code == 0
 
 
+def test_random_bank_helper_hash_is_pinned_and_run_refuses_changed_helper(pc, tmp_path, monkeypatch):
+    helper = tmp_path / "random_bank.py"
+    helper.write_text("# initial helper\\n", encoding="utf-8")
+    monkeypatch.setitem(pc.FIXED_FILES, "random_bank", str(helper))
+
+    pc.main(["prepare", "--block", "B03", "--with-random-bank"])
+    d = tmp_path / "placebo-v4-B03-r1-mt8-fr0-rdb"
+    card = pc.load_card(str(d))
+    assert card["fixed"]["sha256"]["random_bank"] == pc.sha_file(str(helper))
+
+    helper.write_text("# changed helper\\n", encoding="utf-8")
+    with pytest.raises(SystemExit, match="random_bank changed since prepare"):
+        pc.main(["run", str(d)])
+
+
+def test_prepare_with_random_bank_and_mismatched_arms_composes_in_order(pc, tmp_path):
+    pc.main(["prepare", "--block", "B05", "--with-random-bank", "--with-mismatched"])
+    d = tmp_path / "placebo-v4-B05-r1-mt8-fr0-mis-rdb"
+    card = json.loads((d / "card.json").read_text())
+    batch = [json.loads(line) for line in (d / "batch.jsonl").read_text().splitlines()]
+
+    assert card["cell_id"] == "placebo-v4-B05-r1-mt8-fr0-mis-rdb"
+    assert card["arms"] == ["none", "placebo", "retrieved_task", "random_bank", "mismatched_type"]
+    assert [arm for arm in card["arms"]] == list(dict.fromkeys(record["arm"] for record in batch))
+    assert len(batch) == 100
+
+
 
 def test_random_bank_diagnostics_are_added_only_for_random_bank_cells(pc, tmp_path):
     pc.main(["prepare", "--block", "B04", "--with-random-bank"])
