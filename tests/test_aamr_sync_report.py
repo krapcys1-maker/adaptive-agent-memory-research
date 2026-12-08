@@ -168,6 +168,21 @@ def test_detached_head_with_orphan_commit_is_an_alert(world):
 
 
 @pytest.mark.requires_git
+def test_detached_head_of_a_squash_merged_pull_request_is_not_an_alert(world):
+    # the review worktree of a pull request merged by squash: its commits live on GitHub only under refs/pull/N/head
+    work = world["work"]
+    g(work, "checkout", "-q", "--detach")
+    commit_file(work, "docs/pr.md", "p")
+    g(work, "push", "-q", "origin", "HEAD:refs/pull/302/head")
+    assert codes(review(work), "DETACHED_UNREACHABLE")                  # without the PR heads: looks unreachable
+    findings, _ = sync.run_local({"remote_main": "origin/main", "canonical_repo": str(work), "roots": [],
+                                  "manifest_dir": str(world["root"] / "m")}, time.time(), False, None, True)
+    assert g(work, "rev-parse", f"{sync.PR_HEADS}/302") == g(work, "rev-parse", "HEAD")
+    assert not codes(review(work), "DETACHED_UNREACHABLE")
+    assert not [r for r in g(work, "branch", "-r").splitlines() if "302" in r]   # remote-branch findings unaffected
+
+
+@pytest.mark.requires_git
 def test_repository_without_remote(tmp_path):
     repo = tmp_path / "private-coord"
     repo.mkdir()
