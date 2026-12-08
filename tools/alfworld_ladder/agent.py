@@ -11,6 +11,8 @@ Arms (memory block is chosen once per episode and shown at every step, same posi
                     of the same (task, seed).
 - random_same_type: k=2 expert walkthroughs drawn at random from bank entries of the same task type
                     (ladder rung 3, the TRAD "Random" control).
+- random_bank:      k=2 seeded walkthroughs sampled from the whole bank, excluding the evaluated task,
+                    with a token-budget match to retrieved_task (opt-in rung-2 control).
 - retrieved_task:   k=2 expert walkthroughs whose goal text is most similar to this task's goal
                     (content-word Jaccard over the whole bank; ladder rung 4).
 """
@@ -209,15 +211,22 @@ def mismatched_items(task: str, goal: str, seed: int, bank: list, target: int, e
     return block, [x["task"] for x in picks]
 
 
-def random_bank_items(task: str, seed: int, bank: list, target_block: str):
-    """Sample candidate walkthroughs from the whole bank and match the retrieved_task token budget.
+def random_bank_items(
+    task: str, seed: int, bank: list, target_block: str, retrieved_sources=()
+):
+    """Sample from the whole bank, excluding the evaluated task, and match the retrieved_task token budget.
 
     The SHA-256 sampler is independent of task type and goal relevance. A cheap character-length
     prefilter ranks 400 seeded candidates; the eight closest are then measured with the actual
-    vLLM tokenizer. The closest exact token count is shown, and its signed difference is recorded.
+    vLLM tokenizer. The selected block's signed token difference and overlap with retrieved_task
+    sources are recorded for audit.
     """
-    if not bank:
-        raise ValueError("the random_bank arm requires a non-empty bank")
+    eligible_bank = [item for item in bank if item["task"] != task]
+    if len(eligible_bank) < CFG["k"]:
+        raise ValueError(
+            "the random_bank arm requires at least "
+            f"{CFG['k']} distinct bank entries after excluding the evaluated task"
+        )
 
     # Load this optional helper only when the experimental arm is selected. Loading
     # agent.py by file path must keep the default and --none-only arms independent
@@ -233,13 +242,13 @@ def random_bank_items(task: str, seed: int, bank: list, target_block: str):
     closest_length_positions = random_bank.closest_length_positions
 
     candidates = seeded_candidate_indices(
-        len(bank),
+        len(eligible_bank),
         task=task,
         seed=seed,
         k=CFG["k"],
         candidate_count=RANDOM_BANK_CANDIDATES,
     )
-    rendered = [render(item) for item in bank]
+    rendered = [render(item) for item in eligible_bank]
     blocks = [wrap([rendered[index] for index in candidate]) for candidate in candidates]
     target_prompt = MEMORY_WRAPPER.format(retrieved_exp=target_block)
     target_tokens = count_tokens(target_prompt)
@@ -256,7 +265,7 @@ def random_bank_items(task: str, seed: int, bank: list, target_block: str):
         measured.append((abs(token_count - target_tokens), position, token_count))
     token_diff, selected_position, selected_tokens = min(measured)
     selected_indices = candidates[selected_position]
-    picks = [bank[index] for index in selected_indices]
+    picks = [eligible_bank[index] for index in selected_indices]
     block = blocks[selected_position]
     RANDOM_BANK_INFO.clear()
     RANDOM_BANK_INFO.update({
@@ -266,6 +275,7 @@ def random_bank_items(task: str, seed: int, bank: list, target_block: str):
         "random_bank_memory_tokens": selected_tokens,
         "random_bank_token_diff": selected_tokens - target_tokens,
         "random_bank_length_diff": round((selected_tokens - target_tokens) / max(1, target_tokens), 4),
+        "overlap_with_retrieved": len({item["task"] for item in picks} & set(retrieved_sources)),
     })
     return block, [item["task"] for item in picks]
 
@@ -279,8 +289,8 @@ def choose_memory(task: str, goal: str, arm: str, seed: int, bank: list, control
         picks = random.Random(_h(task, seed, "rst")).sample(pool, k)
         return wrap([render(b) for b in picks]), [b["task"] for b in picks]
     if arm == "random_bank":
-        target_block, _ = choose_memory(task, goal, "retrieved_task", seed, bank)
-        return random_bank_items(task, seed, bank, target_block)
+        target_block, retrieved_sources = choose_memory(task, goal, "retrieved_task", seed, bank)
+        return random_bank_items(task, seed, bank, target_block, retrieved_sources)
     if arm in ("retrieved_task", "placebo", "mismatched_type", "oracle_self"):
         gw = words(goal)
         rng = random.Random(_h(task, seed, "ret"))
