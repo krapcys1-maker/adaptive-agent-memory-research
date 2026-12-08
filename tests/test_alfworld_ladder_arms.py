@@ -35,26 +35,28 @@ def test_none_has_no_block(bank):
 
 
 
-def test_random_bank_draws_from_the_whole_bank_and_matches_retrieved_budget(bank):
-    # The query is a heat task, but the two-entry bank deliberately contains two different task types.
-    mixed_bank = [bank[0], bank[5]]
-    agent._ITEM_TOKENS.clear()
+def test_random_bank_excludes_evaluated_task_and_reports_retrieval_overlap(bank):
+    # The bank deliberately includes the evaluated game plus two different task types.
     goal = "heat some egg and put it in fridge"
-    target, _ = agent.choose_memory(TASK, goal, "retrieved_task", 7, mixed_bank)
+    evaluated = entry(TASK, goal)
+    mixed_bank = [bank[0], bank[5], evaluated]
+    agent._ITEM_TOKENS.clear()
+    target, retrieved_sources = agent.choose_memory(TASK, goal, "retrieved_task", 7, mixed_bank)
     first = agent.choose_memory(TASK, goal, "random_bank", 7, mixed_bank)
     info = dict(agent.RANDOM_BANK_INFO)
     second = agent.choose_memory(TASK, goal, "random_bank", 7, mixed_bank)
 
     assert first == second
     assert len(first[1]) == agent.CFG["k"]
-    assert set(first[1]) == {item["task"] for item in mixed_bank}
+    assert set(first[1]) == {bank[0]["task"], bank[5]["task"]}
+    assert TASK not in first[1]
+    assert TASK in retrieved_sources
     assert any("pick_and_place_simple" in source for source in first[1])
     target_tokens = agent.count_tokens(agent.MEMORY_WRAPPER.format(retrieved_exp=target))
     random_tokens = agent.count_tokens(agent.MEMORY_WRAPPER.format(retrieved_exp=first[0]))
-    assert random_tokens == target_tokens
+    assert info["random_bank_token_diff"] == random_tokens - target_tokens
     assert info["random_bank_candidates"] == 1
-    assert info["random_bank_token_diff"] == 0
-    assert info["random_bank_length_diff"] == 0.0
+    assert info["overlap_with_retrieved"] == len(set(first[1]) & set(retrieved_sources)) == 1
 
 
 def test_random_bank_is_part_of_the_batch_arm_catalogue():
