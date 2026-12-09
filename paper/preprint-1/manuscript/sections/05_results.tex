@@ -179,6 +179,29 @@ so the unit-level interval is too narrow; its lower bound stays above the SESOI 
 showed a walkthrough with a ``twin'' recipe, and the gain is present without such leakage (Table~\ref{tab:leakage}).
 The binding clustered analysis and the calibration of this instrument are discussed in Section~\ref{sec:limitations}.
 
+\paragraph{Claude Haiku 5.5, swapped bank and test (RT-SWAP-V1).} \textbf{With the roles of bank and test swapped,
+two retrieved walkthroughs raised Haiku's solve rate by \ev{TCS/retrieved_task-placebo/diff}, and walkthroughs of other
+targets did not help.} RT-SWAP-V1 repeated COMPOUND-V1B's design on \ev{TCS/n} new units, drawing the test targets from
+the side that had been the bank and the walkthroughs from the side that had been tested, with the package's retrieval
+rule ($k=2$) inserted by the instrument. The solve rate rose from \ev{TCS/solve/placebo} (placebo) to
+\ev{TCS/solve/retrieved_task} (\ev{TCS/retrieved_task-placebo/cilab} at the laboratory's $z=\ev{TCS/zlab}$,
+\ev{TCS/retrieved_task-placebo/wl} units gained/lost), and the laboratory labelled it \emph{practical}
+[C18]. Walkthroughs of the right targets beat walkthroughs of other targets by
+\ev{TCS/retrieved_task-mismatched_target/diff} (\ev{TCS/retrieved_task-mismatched_target/ci}); the wrong-target
+walkthroughs were equivalent to the placebo (\ev{TCS/mismatched_target-placebo/diff},
+\ev{TCS/mismatched_target-placebo/cilab}), and the placebo matched no memory (\ev{TCS/placebo-none/diff}). The
+laboratory had also registered a hypothesis that the swap would weaken the effect to below the SESOI; the result
+refutes it (Table~\ref{tab:findings}). As in COMPOUND-V1B, units share targets and the binding label rests on a
+target-cluster bootstrap that the public package cannot reproduce; the unit-level lower bound stays above the SESOI
+for a variance design effect up to \ev{TCS/retrieved_task-placebo/deff/practical}. Before the main data, the
+laboratory disclosed that for some test targets a bank walkthrough contains the target's full solution as a
+sub-plan, shown in \ev{TCS/leak/n} of \ev{TCS/n} units, and registered that every contrast is also reported without
+those units: walkthroughs $-$ placebo is then \ev{TCS/noleak/retrieved_task-placebo/diff}
+(\ev{TCS/noleak/retrieved_task-placebo/ci}) and walkthroughs $-$ wrong target
+\ev{TCS/noleak/retrieved_task-mismatched_target/diff} (\ev{TCS/noleak/retrieved_task-mismatched_target/ci}), so the
+leakage does not carry the result. The pilot and the main run used the same target set but never the same target
+pair, and pilot units are not in the analysis.
+
 \subsection{RQ6: rule, demonstration or own experience}
 \label{sec:pending}
 \textbf{For Claude Haiku 5.5, a type-level procedure card did not replace the walkthroughs, and the agent's own

@@ -255,7 +255,7 @@ def analyse_program(p: dict) -> dict:
     # content contrasts
     for a, b in [("retrieved_task", "mismatched_type"), ("experience_memory", "mismatched_target"),
                  ("type_only", "entity_only"), ("retrieved_self", "retrieved_task"),
-                 ("experience_memory", "retrieved_task"), ("retrieved_task", "type_rule"),
+                 ("experience_memory", "retrieved_task"), ("retrieved_task", "type_rule"), ("retrieved_task", "mismatched_target"),
                  ("placebo_v2", "placebo")]:
         if a in arms and b in arms:
             pairs_wanted.append((a, b))
@@ -329,8 +329,9 @@ def analyse_program(p: dict) -> dict:
         # 'twin_recipe' = at least one twin recipe shown, 'target_in_shown_tree' = target in a shown tree.
         # The last two strata can overlap.
         flags = {}
+        main = p["memory_arms"][0]  # experience_memory (COMPOUND-V1B) or retrieved_task (RT-SWAP)
         for r in rows:
-            if r["arm"] == "experience_memory":
+            if r["arm"] == main:
                 flags[r["unit"]] = (int(r.get("twin_recipe") or 0) > 0, int(r.get("target_in_shown_tree") or 0) > 0)
         sel = {"neither": lambda f: not f[0] and not f[1], "twin_recipe": lambda f: f[0],
                "target_in_shown_tree": lambda f: f[1]}
@@ -340,7 +341,7 @@ def analyse_program(p: dict) -> dict:
             if not sub:
                 continue
             row = {"n": len(sub)}
-            for a, b in [("experience_memory", plc), ("experience_memory", "mismatched_target")]:
+            for a, b in [(main, plc), (main, "mismatched_target")]:
                 c = contrast(sub, a, b, clusters=False)
                 if c:
                     row[f"{a}-{b}"] = {"diff": c["diff"], "ci95": c["ci95"], "wins": c["wins"], "losses": c["losses"]}
@@ -596,8 +597,8 @@ def table_leakage(progs):
     for p in progs:
         if p.get("leakage_strata"):
             for s, r in p["leakage_strata"].items():
-                a = r.get("experience_memory-placebo")
-                b = r.get("experience_memory-mismatched_target")
+                a = r.get(f"{p['memory_arms'][0]}-placebo")
+                b = r.get(f"{p['memory_arms'][0]}-mismatched_target")
                 lines.append(f"{tex_escape(p['program'])} & {tex_escape(s)} & {r['n']} & "
                              f"{f3(a['diff']) + ' ' + ci3(a['ci95']) if a else '--'} & "
                              f"{f3(b['diff']) + ' ' + ci3(b['ci95']) if b else '--'} \\\\")

@@ -82,6 +82,12 @@ PROGRAMS = [
          memory_arms=["experience_memory", "mismatched_target"], placebo="placebo",
          binding_note="valid (lab audit); binding envelope analysis is a target-clustered bootstrap that the public "
                       "package cannot reproduce (no unit-to-target map)"),
+    dict(key="TCS", program="TEXTCRAFT-API-HAIKU-RT-SWAP-V1", package="autolab-textcraft-api-haiku-rt-swap-v1",
+         env="TextCraft (compound)", model="Claude Haiku 5.5", mode="compound, budget 1.25x expert", role="extension",
+         memory_arms=["retrieved_task", "mismatched_target"], placebo="placebo",
+         binding_note="valid (lab audit); COMPOUND-V1B with the roles of bank and test swapped; binding label from a "
+                      "target-cluster bootstrap that the public package cannot reproduce (no unit-to-target map); "
+                      "pre-registered sub-plan leakage rule (B1): results also without units flagged target_in_shown_tree"),
 ]
 
 # Exploratory runs outside the lab pipeline (published per-game tables only).

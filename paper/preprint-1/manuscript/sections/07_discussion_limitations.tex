@@ -6,7 +6,9 @@ block of the same length does not. For Qwen3-4B in ALFWorld they raised the solv
 \ev{VsixQ/retrieved_task-placebo/diff} in the replication program V6, and walkthroughs of the wrong task type did not
 help, replicating earlier evidence that task similarity matters \citep{zhao2024expel,verma2024brittle}. For Claude
 Haiku 5.5, under an instrument chosen for headroom, the gain was of similar size and part of it came from any
-walkthrough. In compound TextCraft the gain for Haiku was larger still, \ev{TCB/experience_memory-placebo/diff}.
+walkthrough. In compound TextCraft the gain for Haiku was larger still, \ev{TCB/experience_memory-placebo/diff}, and it held
+at \ev{TCS/retrieved_task-placebo/diff} when the roles of bank and test were swapped, with walkthroughs of other
+targets equivalent to the placebo.
 
 \paragraph{Demonstrations, not rules.} For Qwen the gain sits in the transform task types, where a goal implies an
 appliance step, as expected if walkthroughs transmit a procedural convention \citep{kohar2025procedural,wang2025awm}.
@@ -74,7 +76,9 @@ two kinds of control disagreed for Haiku); and per-type results with a pre-speci
   \item \textbf{TextCraft.} Units share targets (60 targets, up to 10 units each); the laboratory's binding
   target-clustered analysis is neither public nor recomputable from the public package. The instrument was calibrated
   for headroom (\arm{none} near 0.5, a step budget that rewards near-optimal paths), so the size of the gain is
-  specific to it, and it rests on one goal set and one seed.
+  specific to it. COMPOUND-V1B and RT-SWAP-V1 use the two halves of one goal set, each with one seed. In RT-SWAP-V1
+  a bank walkthrough contained a test target's full solution in \ev{TCS/leak/n} of \ev{TCS/n} units; the registered
+  analysis without those units gives the same conclusion, but the bank is not free of such overlap.
   \item \textbf{Time budget.} The Haiku end point $T^\ast=20$ rewards speed; at $T=50$ the point estimate is smaller.
   \item \textbf{Closed instruments.} For several programs, notably the Haiku and TextCraft ones, the agent and
   environment code, banks, unit lists and placebo texts are pinned by hash but not public

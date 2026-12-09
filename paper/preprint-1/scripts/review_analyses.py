@@ -237,6 +237,13 @@ def run(be, progs, cells) -> dict:
         na = sum(int(float(r.get("api_answers") or 0)) for r in rows)
         out["TCB/nothink"] = f"{nt:,}".replace(",", "{,}")
         out["TCB/answers"] = f"{na:,}".replace(",", "{,}")
+    p = P.get("TCS")
+    if p and p["status"] != be.PENDING:
+        for key in ("retrieved_task-placebo", "retrieved_task-mismatched_target"):
+            c = p["contrasts"][key]
+            m_, se_ = c["diff"], c["se"]
+            out[f"TCS/{key}/deff/practical"] = f"{((m_ - 0.12) / (Z * se_)) ** 2:.1f}"
+            out[f"TCS/{key}/deff/positive"] = f"{(m_ / (Z * se_)) ** 2:.1f}"
 
     # ---------------------------------------------------------------- 7. D8 one-sentence convention arm (across runs)
     for key, fname, pkey in (("DeightVsix", "d8-v6.csv", "VsixQ"), ("DeightVfive", "d8-v5b-pilot.csv", "VfiveB")):
@@ -417,6 +424,23 @@ def run(be, progs, cells) -> dict:
         # identical units between the bare card and no memory (explains equal rt - bare and rt - none)
         out["RuleD/bare_eq_none"] = str(sum(1 for v in p["_units"].values()
                                             if v.get("type_rule_bare") == v.get("none")))
+
+    # ---------------------------------------------------------------- 12. RT-SWAP: B1 sub-plan leakage rule
+    # Registered before the main data: every registered contrast is also reported on the units WITHOUT the
+    # target_in_shown_tree flag of the retrieved_task block (a bank walkthrough containing a target's full solution).
+    p = P.get("TCS")
+    if p and p["status"] != be.PENDING:
+        rows = _rows(os.path.join(be.REPO, be.ROOT_PACKAGES, p["package"], "per_unit.csv"))
+        leaked = {r["unit"] for r in rows if r["arm"] == "retrieved_task" and int(r.get("target_in_shown_tree") or 0) > 0}
+        out["TCS/leak/n"] = str(len(leaked))
+        sub = {u: x for u, x in p["_units"].items() if u not in leaked}
+        out["TCS/noleak/n"] = str(len(sub))
+        for a, b in [("retrieved_task", "placebo"), ("retrieved_task", "none"), ("retrieved_task", "mismatched_target"),
+                     ("mismatched_target", "placebo")]:
+            c = be.contrast(sub, a, b, clusters=False)
+            out[f"TCS/noleak/{a}-{b}/diff"] = _f3(c["diff"])
+            out[f"TCS/noleak/{a}-{b}/ci"] = _ci(*c["ci95"])
+            out[f"TCS/noleak/{a}-{b}/wl"] = f"{c['wins']}/{c['losses']}"
 
     # ---------------------------------------------------------------- 10. what the cross-checks cover
     n_int = sum(1 for c in be.CHECKS if "interval reproduced" in c["check"])

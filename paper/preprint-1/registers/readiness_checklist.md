@@ -18,6 +18,7 @@ Legend: [x] done · [ ] open · [~] partly done · **(O)** needs the owner's dec
 - [x] The dependency and overlap between programs is tabulated (`tab_dependency`).
 - [ ] The REP-T20-V1B and SELFBANK-V1 packages are published (M1, M2).
 - [x] The rule test is published as RULE-V2 (M3, PR #351) and described in §5 RQ6.
+- [x] RT-SWAP-V1 (PR #353) is described in §5 RQ5 (C18), with the B1 no-leak analysis.
 - [ ] The TextCraft unit-to-target map is published (M4).
 - [ ] **(O)** Whether to disclose the unpublished predecessor programs that measured zero units (§4, `\ownerdecision`).
 

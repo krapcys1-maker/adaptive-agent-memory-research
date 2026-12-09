@@ -1,6 +1,6 @@
 # Reproduction checks (generated)
 
-84 of 84 checks passed.
+91 of 91 checks passed.
 
 | ok | check | detail |
 |---|---|---|
@@ -76,6 +76,12 @@
 | yes | TEXTCRAFT-API-HAIKU-COMPOUND-V1B: experience_memory-none diff and lab interval reproduced | ours +0.263333 [+0.187804, +0.338863] vs published +0.263333 [+0.187804, +0.338863] (z=2.241403) |
 | yes | TEXTCRAFT-API-HAIKU-COMPOUND-V1B: mismatched_target-none diff and lab interval reproduced | ours +0.063333 [-0.014238, +0.140905] vs published +0.063333 [-0.014238, +0.140905] (z=2.241403) |
 | yes | TEXTCRAFT-API-HAIKU-COMPOUND-V1B: placebo-none diff and lab interval reproduced | ours +0.003333 [-0.071004, +0.077671] vs published +0.003333 [-0.071004, +0.077671] (z=2.241403) |
+| yes | TEXTCRAFT-API-HAIKU-RT-SWAP-V1: protocol object precedes end of measurement | 2026-12-09T05:46:15.353323+00:00 < 2026-12-09T09:50:38.863768+00:00 |
+| yes | TEXTCRAFT-API-HAIKU-RT-SWAP-V1: mismatched_target-placebo diff and lab interval reproduced | ours +0.029167 [-0.051603, +0.109936] vs published +0.029167 [-0.051603, +0.109936] (z=2.241403) |
+| yes | TEXTCRAFT-API-HAIKU-RT-SWAP-V1: retrieved_task-placebo diff and lab interval reproduced | ours +0.250000 [+0.170206, +0.329794] vs published +0.250000 [+0.170206, +0.329794] (z=2.241403) |
+| yes | TEXTCRAFT-API-HAIKU-RT-SWAP-V1: mismatched_target-none diff and lab interval reproduced | ours +0.012500 [-0.072565, +0.097565] vs published +0.012500 [-0.072565, +0.097565] (z=2.241403) |
+| yes | TEXTCRAFT-API-HAIKU-RT-SWAP-V1: placebo-none diff and lab interval reproduced | ours -0.016667 [-0.099113, +0.065779] vs published -0.016667 [-0.099113, +0.065779] (z=2.241403) |
+| yes | TEXTCRAFT-API-HAIKU-RT-SWAP-V1: retrieved_task-none diff and lab interval reproduced | ours +0.233333 [+0.151418, +0.315249] vs published +0.233333 [+0.151418, +0.315249] (z=2.241403) |
 | yes | TEXTCRAFT-M5-EM7: registered bootstrap interval for experience_memory - none recomputed (random.Random(20261202), 10000 resamples, indices 250/9749) | ours [+0.126667, +0.233333] vs registered [+0.126667, +0.233333] |
 | yes | TEXTCRAFT-M5-EM7: registered bootstrap interval for experience_memory - mismatched_target recomputed (random.Random(20261202), 10000 resamples, indices 250/9749) | ours [-0.010000, +0.093333] vs registered [-0.010000, +0.093333] |
 | yes | TEXTCRAFT-M5-EM7: registered bootstrap interval for experience_memory - placebo recomputed (random.Random(20261202), 10000 resamples, indices 250/9749) | ours [+0.050000, +0.150000] vs registered [+0.050000, +0.150000] |
@@ -88,3 +94,4 @@
 | yes | ALFWORLD-API-HAIKU-RULE-V2: protocol object precedes the estimated START of measurement (finished_at - work_s) | protocol 6 min before the estimated start |
 | yes | TEXTCRAFT-M5-EM7: protocol object precedes the estimated START of measurement (finished_at - work_s) | protocol 6 min before the estimated start |
 | yes | TEXTCRAFT-API-HAIKU-COMPOUND-V1B: protocol object precedes the estimated START of measurement (finished_at - work_s) | protocol 86 min before the estimated start |
+| yes | TEXTCRAFT-API-HAIKU-RT-SWAP-V1: protocol object precedes the estimated START of measurement (finished_at - work_s) | protocol 116 min before the estimated start |

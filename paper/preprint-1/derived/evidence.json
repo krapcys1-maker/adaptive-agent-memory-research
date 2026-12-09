@@ -9578,6 +9578,355 @@
     }
    ],
    "api_usd": 10.483581
+  },
+  {
+   "key": "TCS",
+   "program": "TEXTCRAFT-API-HAIKU-RT-SWAP-V1",
+   "package": "autolab-textcraft-api-haiku-rt-swap-v1",
+   "env": "TextCraft (compound)",
+   "model": "Claude Haiku 5.5",
+   "mode": "compound, budget 1.25x expert",
+   "role": "extension",
+   "memory_arms": [
+    "retrieved_task",
+    "mismatched_target"
+   ],
+   "placebo": "placebo",
+   "binding_note": "valid (lab audit); COMPOUND-V1B with the roles of bank and test swapped; binding label from a target-cluster bootstrap that the public package cannot reproduce (no unit-to-target map); pre-registered sub-plan leakage rule (B1): results also without units flagged target_in_shown_tree",
+   "status": "published",
+   "source": {
+    "per_unit": "data/lab/autolab-textcraft-api-haiku-rt-swap-v1/per_unit.csv",
+    "per_unit_sha256": "c3f7f361beec9feda97fc5a0e40b24d5d0c5f7996d270aa6bd6d0d12efb71063",
+    "knowledge": "data/lab/autolab-textcraft-api-haiku-rt-swap-v1/knowledge.jsonl",
+    "readme": "data/lab/autolab-textcraft-api-haiku-rt-swap-v1/README.md"
+   },
+   "arms": [
+    "mismatched_target",
+    "none",
+    "placebo",
+    "retrieved_task"
+   ],
+   "n_units": 240,
+   "errors": 0,
+   "solve": {
+    "mismatched_target": {
+     "k": 137,
+     "n": 240,
+     "rate": 0.5708333333333333
+    },
+    "none": {
+     "k": 134,
+     "n": 240,
+     "rate": 0.5583333333333333
+    },
+    "placebo": {
+     "k": 130,
+     "n": 240,
+     "rate": 0.5416666666666666
+    },
+    "retrieved_task": {
+     "k": 190,
+     "n": 240,
+     "rate": 0.7916666666666666
+    }
+   },
+   "z_lab": 2.241403,
+   "family_size": 2,
+   "protocol_created_at": "2026-12-09T05:46:15.353323+00:00",
+   "run_finished_at": "2026-12-09T09:50:38.863768+00:00",
+   "contrasts": {
+    "mismatched_target-placebo": {
+     "a": "mismatched_target",
+     "b": "placebo",
+     "n": 240,
+     "diff": 0.029166666666666667,
+     "se": 0.036035243486733204,
+     "ci95": [
+      -0.041461113298564896,
+      0.09979444663189824
+     ],
+     "wins": 41,
+     "losses": 34,
+     "ci95_newcombe": [
+      -0.04117661328855632,
+      0.0990076614726441
+     ],
+     "p_mcnemar": 0.48868297090314333,
+     "z_lab": 2.241403,
+     "ci_lab": [
+      -0.051602836190227604,
+      0.10993616952356094
+     ],
+     "ci95_boot": [
+      -0.041666666666666664,
+      0.1
+     ],
+     "lab_state": "equivalent"
+    },
+    "mismatched_target-none": {
+     "a": "mismatched_target",
+     "b": "none",
+     "n": 240,
+     "diff": 0.0125,
+     "se": 0.03795156361147134,
+     "ci95": [
+      -0.06188369842219382,
+      0.08688369842219382
+     ],
+     "wins": 43,
+     "losses": 40,
+     "ci95_newcombe": [
+      -0.061436744035330185,
+      0.08621045709138678
+     ],
+     "p_mcnemar": 0.8264047244491933,
+     "z_lab": 2.241403,
+     "ci_lab": [
+      -0.0725647485334427,
+      0.0975647485334427
+     ],
+     "ci95_boot": [
+      -0.0625,
+      0.0875
+     ],
+     "lab_state": "equivalent"
+    },
+    "retrieved_task-placebo": {
+     "a": "retrieved_task",
+     "b": "placebo",
+     "n": 240,
+     "diff": 0.25,
+     "se": 0.03560001560548971,
+     "ci95": [
+      0.18022525101380196,
+      0.31977474898619807
+     ],
+     "wins": 74,
+     "losses": 14,
+     "ci95_newcombe": [
+      0.1787191376240006,
+      0.3176607771870979
+     ],
+     "p_mcnemar": 5.0891941127085865e-11,
+     "z_lab": 2.241403,
+     "ci_lab": [
+      0.17020601822180853,
+      0.32979398177819147
+     ],
+     "ci95_boot": [
+      0.17916666666666667,
+      0.32083333333333336
+     ],
+     "lab_state": "practical"
+    },
+    "retrieved_task-none": {
+     "a": "retrieved_task",
+     "b": "none",
+     "n": 240,
+     "diff": 0.23333333333333334,
+     "se": 0.03654652032886508,
+     "ci95": [
+      0.1617034691634896,
+      0.3049631975031771
+     ],
+     "wins": 73,
+     "losses": 17,
+     "ci95_newcombe": [
+      0.16027419859914133,
+      0.3029183977365165
+     ],
+     "p_mcnemar": 1.94823766277557e-09,
+     "z_lab": 2.241403,
+     "ci_lab": [
+      0.15141785302865415,
+      0.3152488136380125
+     ],
+     "ci95_boot": [
+      0.1625,
+      0.30416666666666664
+     ],
+     "lab_state": "practical"
+    },
+    "placebo-none": {
+     "a": "placebo",
+     "b": "none",
+     "n": 240,
+     "diff": -0.016666666666666666,
+     "se": 0.036783274178072554,
+     "ci95": [
+      -0.08876055985781846,
+      0.05542722652448513
+     ],
+     "wins": 37,
+     "losses": 41,
+     "ci95_newcombe": [
+      -0.08806062466520774,
+      0.055021909445389
+     ],
+     "p_mcnemar": 0.7343420330298468,
+     "z_lab": 2.241403,
+     "ci_lab": [
+      -0.09911280775922102,
+      0.06577947442588769
+     ],
+     "ci95_boot": [
+      -0.09166666666666666,
+      0.05416666666666667
+     ],
+     "lab_state": "equivalent"
+    },
+    "retrieved_task-mismatched_target": {
+     "a": "retrieved_task",
+     "b": "mismatched_target",
+     "n": 240,
+     "diff": 0.22083333333333333,
+     "se": 0.03468504954641174,
+     "ci95": [
+      0.15285188488414997,
+      0.2888147817825167
+     ],
+     "wins": 67,
+     "losses": 14,
+     "ci95_newcombe": [
+      0.15167838760567276,
+      0.28712399037727
+     ],
+     "p_mcnemar": 1.8890284038209312e-09,
+     "z_lab": 2.241403,
+     "ci_lab": [
+      0.1430901592248574,
+      0.29857650744180925
+     ],
+     "ci95_boot": [
+      0.15416666666666667,
+      0.2875
+     ]
+    }
+   },
+   "leakage_strata": {
+    "neither": {
+     "n": 148,
+     "retrieved_task-placebo": {
+      "diff": 0.20270270270270271,
+      "ci95": [
+       0.11493955328752807,
+       0.29046585211787734
+      ],
+      "wins": 40,
+      "losses": 10
+     },
+     "retrieved_task-mismatched_target": {
+      "diff": 0.20270270270270271,
+      "ci95": [
+       0.11696113578635653,
+       0.2884442696190489
+      ],
+      "wins": 39,
+      "losses": 9
+     }
+    },
+    "twin_recipe": {
+     "n": 77,
+     "retrieved_task-placebo": {
+      "diff": 0.2857142857142857,
+      "ci95": [
+       0.16710187212928873,
+       0.40432669929928267
+      ],
+      "wins": 25,
+      "losses": 3
+     },
+     "retrieved_task-mismatched_target": {
+      "diff": 0.18181818181818182,
+      "ci95": [
+       0.0695470984640041,
+       0.29408926517235956
+      ],
+      "wins": 18,
+      "losses": 4
+     }
+    },
+    "target_in_shown_tree": {
+     "n": 16,
+     "retrieved_task-placebo": {
+      "diff": 0.5,
+      "ci95": [
+       0.19994301786098195,
+       0.800056982139018
+      ],
+      "wins": 9,
+      "losses": 1
+     },
+     "retrieved_task-mismatched_target": {
+      "diff": 0.625,
+      "ci95": [
+       0.3312607145075597,
+       0.9187392854924403
+      ],
+      "wins": 11,
+      "losses": 1
+     }
+    }
+   },
+   "findings": [
+    {
+     "arm": "retrieved_task",
+     "hypothesis": "H1",
+     "level": "rozwojowy",
+     "predicted": "practical",
+     "state": "practical",
+     "verdict": "supported",
+     "diff": 0.25,
+     "ci": [
+      0.170206,
+      0.329794
+     ],
+     "measurement_problem": false
+    },
+    {
+     "arm": "retrieved_task",
+     "hypothesis": "H2",
+     "level": "rozwojowy",
+     "predicted": "positive_below_sesoi",
+     "state": "practical",
+     "verdict": "refuted",
+     "diff": 0.25,
+     "ci": [
+      0.170206,
+      0.329794
+     ],
+     "measurement_problem": false
+    },
+    {
+     "arm": "mismatched_target",
+     "hypothesis": "H3",
+     "level": "rozwojowy",
+     "predicted": "positive_below_sesoi",
+     "state": "equivalent",
+     "verdict": "inconclusive",
+     "diff": 0.029167,
+     "ci": [
+      -0.051603,
+      0.109936
+     ],
+     "measurement_problem": false
+    },
+    {
+     "arm": "mismatched_target",
+     "hypothesis": "H4",
+     "level": "rozwojowy",
+     "predicted": "equivalent",
+     "state": "equivalent",
+     "verdict": "supported",
+     "diff": 0.029167,
+     "ci": [
+      -0.051603,
+      0.109936
+     ],
+     "measurement_problem": false
+    }
+   ],
+   "api_usd": 8.152435
   }
  ],
  "side_runs": [
@@ -10491,6 +10840,10 @@
   "TCB/deff/positive": "16.5",
   "TCB/nothink": "19{,}109",
   "TCB/answers": "19{,}147",
+  "TCS/retrieved_task-placebo/deff/practical": "3.5",
+  "TCS/retrieved_task-placebo/deff/positive": "12.8",
+  "TCS/retrieved_task-mismatched_target/deff/practical": "2.2",
+  "TCS/retrieved_task-mismatched_target/deff/positive": "10.6",
   "DeightVsix/tr/n": "151",
   "DeightVsix/tr/d8-none/diff": "+0.066",
   "DeightVsix/tr/d8-none/ci": "[-0.023, +0.154]",
@@ -10550,6 +10903,7 @@
   "RuleD/protocolgap": "6",
   "EMseven/protocolgap": "6",
   "TCB/protocolgap": "86",
+  "TCS/protocolgap": "116",
   "VthreeQ/pins/all": "7",
   "VthreeQ/pins/public": "4",
   "VfourQ/pins/all": "7",
@@ -10574,6 +10928,8 @@
   "EMseven/pins/public": "9",
   "TCB/pins/all": "36",
   "TCB/pins/public": "8",
+  "TCS/pins/all": "40",
+  "TCS/pins/public": "9",
   "types/nmin": "28",
   "types/nmax": "122",
   "RuleD/rr/retrieved_task-type_rule/diff": "+0.157",
@@ -10626,9 +10982,23 @@
   "RuleD/rr/retrieved_self-retrieved_task/state": "equivalent",
   "RuleD/rr/retrieved_self-retrieved_task/cifp": "[-0.057, +0.037]",
   "RuleD/bare_eq_none": "238",
-  "checks/intervals": "60",
-  "checks/all": "84",
-  "checks/other": "24"
+  "TCS/leak/n": "16",
+  "TCS/noleak/n": "224",
+  "TCS/noleak/retrieved_task-placebo/diff": "+0.232",
+  "TCS/noleak/retrieved_task-placebo/ci": "[+0.161, +0.303]",
+  "TCS/noleak/retrieved_task-placebo/wl": "65/13",
+  "TCS/noleak/retrieved_task-none/diff": "+0.214",
+  "TCS/noleak/retrieved_task-none/ci": "[+0.141, +0.287]",
+  "TCS/noleak/retrieved_task-none/wl": "64/16",
+  "TCS/noleak/retrieved_task-mismatched_target/diff": "+0.192",
+  "TCS/noleak/retrieved_task-mismatched_target/ci": "[+0.124, +0.260]",
+  "TCS/noleak/retrieved_task-mismatched_target/wl": "56/13",
+  "TCS/noleak/mismatched_target-placebo/diff": "+0.040",
+  "TCS/noleak/mismatched_target-placebo/ci": "[-0.032, +0.113]",
+  "TCS/noleak/mismatched_target-placebo/wl": "39/30",
+  "checks/intervals": "65",
+  "checks/all": "91",
+  "checks/other": "26"
  },
  "unit_overlap": {
   "VthreeQ|VthreeQ": 100,
@@ -10643,6 +11013,7 @@
   "VthreeQ|RuleD": 0,
   "VthreeQ|EMseven": 0,
   "VthreeQ|TCB": 0,
+  "VthreeQ|TCS": 0,
   "VfourQ|VthreeQ": 0,
   "VfourQ|VfourQ": 300,
   "VfourQ|KzeroP": 0,
@@ -10655,6 +11026,7 @@
   "VfourQ|RuleD": 0,
   "VfourQ|EMseven": 0,
   "VfourQ|TCB": 0,
+  "VfourQ|TCS": 0,
   "KzeroP|VthreeQ": 0,
   "KzeroP|VfourQ": 0,
   "KzeroP|KzeroP": 36,
@@ -10667,6 +11039,7 @@
   "KzeroP|RuleD": 0,
   "KzeroP|EMseven": 0,
   "KzeroP|TCB": 0,
+  "KzeroP|TCS": 0,
   "VfiveB|VthreeQ": 0,
   "VfiveB|VfourQ": 0,
   "VfiveB|KzeroP": 0,
@@ -10679,6 +11052,7 @@
   "VfiveB|RuleD": 0,
   "VfiveB|EMseven": 0,
   "VfiveB|TCB": 0,
+  "VfiveB|TCS": 0,
   "VsixQ|VthreeQ": 0,
   "VsixQ|VfourQ": 0,
   "VsixQ|KzeroP": 0,
@@ -10691,6 +11065,7 @@
   "VsixQ|RuleD": 300,
   "VsixQ|EMseven": 0,
   "VsixQ|TCB": 0,
+  "VsixQ|TCS": 0,
   "WtwoQ|VthreeQ": 0,
   "WtwoQ|VfourQ": 0,
   "WtwoQ|KzeroP": 0,
@@ -10703,6 +11078,7 @@
   "WtwoQ|RuleD": 0,
   "WtwoQ|EMseven": 0,
   "WtwoQ|TCB": 0,
+  "WtwoQ|TCS": 0,
   "HardA|VthreeQ": 0,
   "HardA|VfourQ": 0,
   "HardA|KzeroP": 0,
@@ -10715,6 +11091,7 @@
   "HardA|RuleD": 300,
   "HardA|EMseven": 0,
   "HardA|TCB": 0,
+  "HardA|TCS": 0,
   "RepB|VthreeQ": 0,
   "RepB|VfourQ": 0,
   "RepB|KzeroP": 0,
@@ -10727,6 +11104,7 @@
   "RepB|RuleD": 0,
   "RepB|EMseven": 0,
   "RepB|TCB": 0,
+  "RepB|TCS": 0,
   "SelfC|VthreeQ": 0,
   "SelfC|VfourQ": 0,
   "SelfC|KzeroP": 0,
@@ -10739,6 +11117,7 @@
   "SelfC|RuleD": 300,
   "SelfC|EMseven": 0,
   "SelfC|TCB": 0,
+  "SelfC|TCS": 0,
   "RuleD|VthreeQ": 0,
   "RuleD|VfourQ": 0,
   "RuleD|KzeroP": 0,
@@ -10751,6 +11130,7 @@
   "RuleD|RuleD": 300,
   "RuleD|EMseven": 0,
   "RuleD|TCB": 0,
+  "RuleD|TCS": 0,
   "EMseven|VthreeQ": 0,
   "EMseven|VfourQ": 0,
   "EMseven|KzeroP": 0,
@@ -10763,6 +11143,7 @@
   "EMseven|RuleD": 0,
   "EMseven|EMseven": 300,
   "EMseven|TCB": 0,
+  "EMseven|TCS": 0,
   "TCB|VthreeQ": 0,
   "TCB|VfourQ": 0,
   "TCB|KzeroP": 0,
@@ -10774,7 +11155,21 @@
   "TCB|SelfC": 0,
   "TCB|RuleD": 0,
   "TCB|EMseven": 0,
-  "TCB|TCB": 300
+  "TCB|TCB": 300,
+  "TCB|TCS": 0,
+  "TCS|VthreeQ": 0,
+  "TCS|VfourQ": 0,
+  "TCS|KzeroP": 0,
+  "TCS|VfiveB": 0,
+  "TCS|VsixQ": 0,
+  "TCS|WtwoQ": 0,
+  "TCS|HardA": 0,
+  "TCS|RepB": 0,
+  "TCS|SelfC": 0,
+  "TCS|RuleD": 0,
+  "TCS|EMseven": 0,
+  "TCS|TCB": 0,
+  "TCS|TCS": 240
  },
  "checks": [
   {
@@ -11138,6 +11533,36 @@
    "detail": "ours +0.003333 [-0.071004, +0.077671] vs published +0.003333 [-0.071004, +0.077671] (z=2.241403)"
   },
   {
+   "check": "TEXTCRAFT-API-HAIKU-RT-SWAP-V1: protocol object precedes end of measurement",
+   "ok": true,
+   "detail": "2026-12-09T05:46:15.353323+00:00 < 2026-12-09T09:50:38.863768+00:00"
+  },
+  {
+   "check": "TEXTCRAFT-API-HAIKU-RT-SWAP-V1: mismatched_target-placebo diff and lab interval reproduced",
+   "ok": true,
+   "detail": "ours +0.029167 [-0.051603, +0.109936] vs published +0.029167 [-0.051603, +0.109936] (z=2.241403)"
+  },
+  {
+   "check": "TEXTCRAFT-API-HAIKU-RT-SWAP-V1: retrieved_task-placebo diff and lab interval reproduced",
+   "ok": true,
+   "detail": "ours +0.250000 [+0.170206, +0.329794] vs published +0.250000 [+0.170206, +0.329794] (z=2.241403)"
+  },
+  {
+   "check": "TEXTCRAFT-API-HAIKU-RT-SWAP-V1: mismatched_target-none diff and lab interval reproduced",
+   "ok": true,
+   "detail": "ours +0.012500 [-0.072565, +0.097565] vs published +0.012500 [-0.072565, +0.097565] (z=2.241403)"
+  },
+  {
+   "check": "TEXTCRAFT-API-HAIKU-RT-SWAP-V1: placebo-none diff and lab interval reproduced",
+   "ok": true,
+   "detail": "ours -0.016667 [-0.099113, +0.065779] vs published -0.016667 [-0.099113, +0.065779] (z=2.241403)"
+  },
+  {
+   "check": "TEXTCRAFT-API-HAIKU-RT-SWAP-V1: retrieved_task-none diff and lab interval reproduced",
+   "ok": true,
+   "detail": "ours +0.233333 [+0.151418, +0.315249] vs published +0.233333 [+0.151418, +0.315249] (z=2.241403)"
+  },
+  {
    "check": "TEXTCRAFT-M5-EM7: registered bootstrap interval for experience_memory - none recomputed (random.Random(20261202), 10000 resamples, indices 250/9749)",
    "ok": true,
    "detail": "ours [+0.126667, +0.233333] vs registered [+0.126667, +0.233333]"
@@ -11196,6 +11621,11 @@
    "check": "TEXTCRAFT-API-HAIKU-COMPOUND-V1B: protocol object precedes the estimated START of measurement (finished_at - work_s)",
    "ok": true,
    "detail": "protocol 86 min before the estimated start"
+  },
+  {
+   "check": "TEXTCRAFT-API-HAIKU-RT-SWAP-V1: protocol object precedes the estimated START of measurement (finished_at - work_s)",
+   "ok": true,
+   "detail": "protocol 116 min before the estimated start"
   }
  ]
 }
