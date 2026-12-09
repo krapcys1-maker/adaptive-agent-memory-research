@@ -17,6 +17,10 @@ job. The format is the batch contract of the autonomous lab (`solved`, `memory_s
 | `mismatched_type` | 2 bank walkthroughs of OTHER task types from the least goal-similar quarter, chosen so the block is about as long as the `retrieved_task` block: real walkthrough content, wrong task. Separates "any walkthrough" from "the right walkthrough". `placebo_check.py prepare --with-mismatched` adds it to a cell |
 
 Bank, families and the separation from the test games: `instrument/memory_build.md`.
+**RULE-V2 on a local model:** [`rule_v2/`](rule_v2/README.md) runs the six arms of the lab program
+ALFWORLD-API-HAIKU-RULE-V2 (task-type rule versus expert walkthroughs versus the model's own successes) with an open
+model on your own GPU, on top of the V6 runner.
+
 Prompts: `instrument/prompt_template.txt`. Since V5 every arm ends with the same one-line format reminder (`LADDER_FORMAT_REMINDER=0` turns it off and reproduces the V3/V4 prompts).
 
 ## Placebo check: a volunteer cell (no coding needed)
