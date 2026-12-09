@@ -75,6 +75,9 @@ def test_each_arm_renders_its_block(lab, mode):
     assert out["type_rule_bare"]["metrics"]["block_length_diff"] is None
     for arm in ("placebo", "type_rule"):
         assert abs(out[arm]["metrics"]["block_length_diff"]) <= 0.05, (arm, out[arm]["metrics"])
+    assert out["retrieved_task"]["metrics"]["block_length_diff"] == 0.0
+    for arm in ("placebo", "retrieved_task", "type_rule", "type_rule_bare"):
+        assert out[arm]["metrics"]["matched_block_tokens"] == out["retrieved_task"]["memory_tokens"]
     for arm, s in out.items():
         assert s == R.select(t, goal, arm, 0, mode)                     # deterministic
         closing = R.ACTION_ONLY if mode == "hard" else A.FORMAT_REMINDER
@@ -167,6 +170,8 @@ def test_summary_pairs_the_registered_contrasts():
     assert "solved_20" in short and "solved_30" not in short
     with pytest.raises(ValueError):
         R.summarize([record("rv2~g0", "none", 5, max_steps=20)], 30)
+    with pytest.raises(ValueError):
+        R.summarize(recs + recs[:1], 20)
 
 
 def test_self_bank_is_built_from_won_stage1_records(tmp_path):

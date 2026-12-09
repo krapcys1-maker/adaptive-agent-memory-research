@@ -51,7 +51,8 @@ walkthroughs; and the filler itself cost 10 points against no memory. That is on
   the same goal-similarity rule as `retrieved_task`. They are trimmed to the `retrieved_task` length (no-op steps
   first, the winning step always kept) and padded with the filler.
 
-`src/rule_derive.py` is the lab's derivation, byte for byte (its SHA-256 is recorded inside the rules file).
+`src/rule_derive.py` is the lab's derivation, byte for byte (its SHA-256 is recorded inside the rules file), so its
+own default paths and command line refer to the lab's layout; use it only through `check-rules`.
 `python src/rule_agent.py check-rules` derives the rules again from the public V6 bank and checks that the result
 is identical to the frozen file, byte for byte.
 
@@ -93,7 +94,7 @@ python -m vllm.entrypoints.openai.api_server --model <your model> --served-model
   --host 127.0.0.1 --port 8001 --max-model-len 16384 --seed 0
 export LADDER_VLLM=http://127.0.0.1:8001 LADDER_MODEL=<name>
 
-# one block of 20 games x the four core arms (the block number is assigned in the issue thread)
+# one block of 20 games x the five core arms (the block number is assigned in the issue thread)
 python src/rule_agent.py batch --block 3 --arms none,placebo,retrieved_task,type_rule,type_rule_bare --out batch.jsonl
 python src/rule_agent.py run --batch batch.jsonl --out records.jsonl --data-root "$ALFWORLD_DATA/json_2.1.1" --parallel 16
 python src/rule_agent.py summary --records records.jsonl
@@ -106,7 +107,7 @@ command again to retry it.
 **`retrieved_self` (optional, two stages).**
 
 ```bash
-# stage 1: arm none on the 350 bank games (7 blocks of 50), 50 steps; won episodes keep their trajectory
+# stage 1: arm none on the 350 bank games, 50 steps (--block 1..7 splits it into blocks of 50); won episodes keep their trajectory
 python src/rule_agent.py batch --self-build --out build_batch.jsonl
 python src/rule_agent.py run --batch build_batch.jsonl --out build_records.jsonl --data-root "$ALFWORLD_DATA/json_2.1.1"
 python src/rule_agent.py self-bank --records build_records.jsonl --out self_bank.jsonl

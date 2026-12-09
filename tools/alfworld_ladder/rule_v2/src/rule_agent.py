@@ -263,12 +263,13 @@ def episode(job: dict) -> dict:
     task, arm, seed = job["task"], job["arm"], int(job["seed"])
     build = job.get("stage") == SELF_BUILD
     mode, t_star, max_steps = CFG["mode"], CFG["t_star"], CFG["max_steps"]
-    game = os.path.join(A.DATA_ROOT, *task.split("/"), "game.tw-pddl")
-    infos = textworld.EnvInfos(won=True, admissible_commands=True)
-    env_id = textworld.gym.register_game(game, infos, max_episode_steps=max_steps,
-                                         wrappers=[AlfredDemangler(), AlfredInfos])
-    env = textworld.gym.make(env_id)
+    env = None
     try:
+        game = os.path.join(A.DATA_ROOT, *task.split("/"), "game.tw-pddl")
+        infos = textworld.EnvInfos(won=True, admissible_commands=True)
+        env_id = textworld.gym.register_game(game, infos, max_episode_steps=max_steps,
+                                             wrappers=[AlfredDemangler(), AlfredInfos])
+        env = textworld.gym.make(env_id)
         obs, info = env.reset()
         tail = obs.split("\n\n", 1)[-1]
         cur = tail if "Your task is to" in tail else obs
@@ -327,7 +328,8 @@ def episode(job: dict) -> dict:
     except Exception as e:  # noqa: BLE001  a missing result is re-run; never a fake 'solved'
         return {"unit": job["unit"], "arm": arm, "seed": seed, "error": repr(e)[:300]}
     finally:
-        env.close()
+        if env is not None:
+            env.close()
 
 
 def init_worker(data_root: str, self_bank, mode: str, t_star: int, max_steps: int) -> None:
@@ -400,12 +402,16 @@ def cmd_run(a) -> int:
     except (ValueError, KeyError) as e:
         sys.exit(f"config error: {e}")
     done = set()
+    want = {"prompt": a.prompt, "max_steps": a.max_steps, "model": A.CFG["model"]}
     if os.path.exists(a.out):
         for x in open(a.out, encoding="utf-8"):
             try:
                 r = json.loads(x)
             except ValueError:
                 continue
+            got = {k: r["metrics"].get(k) for k in want}
+            if got != want:
+                sys.exit(f"{a.out} holds a record made with other settings ({got}, now {want}); use a new file")
             done.add((r["unit"], r["arm"], int(r["seed"])))
     todo = [j for j in jobs if (j["unit"], j["arm"], int(j["seed"])) not in done]
     print(f"{len(jobs)} jobs, {len(jobs) - len(todo)} already in {a.out}, running {len(todo)}", flush=True)
@@ -482,6 +488,8 @@ def summarize(recs: list, t_star: int) -> dict:
     if any(t_star > r["metrics"]["max_steps"] for r in main):
         raise ValueError(f"--t-star {t_star} is beyond the max_steps of some records")
     by_arm: dict = {}
+    if len({(r["unit"], r["arm"], r["seed"]) for r in main}) != len(main) or len({r["seed"] for r in main}) > 1:
+        raise ValueError("summary needs one record per (game, arm) and a single seed")
     for r in main:
         ws = r["metrics"].get("won_step")
         by_arm.setdefault(r["arm"], {})[r["unit"]] = {"t": bool(ws is not None and ws <= t_star), "m": r["metrics"]}
