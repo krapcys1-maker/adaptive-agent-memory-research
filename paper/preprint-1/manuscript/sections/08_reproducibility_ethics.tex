@@ -11,8 +11,10 @@ script.
 
 This paper is built by \repo{paper/preprint-1/scripts/build_evidence.py}: it reads only the files above, computes
 every number, table and figure, writes \texttt{derived/evidence.json} with the SHA-256 of each input, and fails if
-any interval published by the laboratory cannot be reproduced. Instructions are in
-\repo{paper/preprint-1/REPRODUCE.md}. The script also recomputes the three registered EM7 bootstrap intervals exactly. \textbf{The analyses are
+any solve-rate contrast interval published by the laboratory cannot be reproduced. Instructions are in
+\repo{paper/preprint-1/REPRODUCE.md}. The script also recomputes the three registered EM7 bootstrap intervals exactly.
+The laboratory's process-criterion (format) bootstrap intervals are copied from the packages and not recomputed,
+because their bootstrap parameters are not all stated there (REPRODUCE.md). \textbf{The analyses are
 reproducible; the experiments, for several programs, are not.} Table~\ref{tab:instruments} counts, per program, the
 instrument files pinned by SHA-256 and how many of them are public: all for V5B, all but one for V6, but only about a
 third or fewer for Haiku~A, EM7 and COMPOUND-V1B, whose agent and environment code, banks, unit lists and placebo

@@ -55,7 +55,9 @@ resamples with seed 20261209. The laboratory's family-wise $z$ is $\Phi^{-1}(1-0
 \centering\scriptsize
 \caption{Volunteer placebo-check cells (Qwen3-4B-Instruct-2507-FP8, V4 pool, 20 games each; descriptive, reported
 separately as the volunteer plan requires). Each cell's hardware, vLLM version and \texttt{min\_tokens} are on its
-card in \texttt{data/contrib/}; B01 is incomplete, so its counts cover only the games played in every arm.}
+card in \texttt{data/contrib/}. B01 is incomplete: its solve counts are per arm (each over the games that arm
+played), and each paired contrast uses the games played in both of its arms ($n=13$ for retrieved\_task $-$ placebo,
+$n=15$ for placebo $-$ none). On the 13 games played in all three arms the counts are 10/13, 12/13 and 13/13.}
 \label{tab:cells}
 \begin{adjustbox}{max width=\textwidth}\input{generated/tab_cells.tex}\end{adjustbox}
 \end{table}
