@@ -1,34 +1,34 @@
 \section{Control studies: the placebo is not neutral}
 \label{sec:placebo}
 
-The placebo was meant to be inert relative to no text. It was not, and for Qwen3-4B we can point to a likely
-mechanism [C5].
+The placebo was meant to be inert relative to no text. For Qwen3-4B it was not: it lowered the solve rate slightly
+and changed the format of the answers, and we attribute the drop to that format change [C5]. For Claude Haiku 5.5 it was
+neutral.
 
 \subsection{Placebo against no memory}
 \begin{itemize}
-  \item \textbf{Qwen3-4B, ALFWorld.} W2, which tested this question on new games after an external audit raised it
-  (issue \#231), gave \ev{WtwoQ/placebo-none/diff} (\ev{WtwoQ/placebo-none/ci}): the interval includes both zero and
-  the pooled size seen earlier (\ev{pooledQwen/placebo-none/diff}), so W2 alone is inconclusive. The two earlier programs also showed the placebo
-  below no memory (V5B \ev{VfiveB/placebo-none/diff}, V6 \ev{VsixQ/placebo-none/diff}). Pooling V5B and V6
-  (\ev{pooledQwen/placebo-none/n} games, disjoint), as the audit proposed after seeing the results (per-type
-  placebo-versus-none tables: PR \#242), gives
-  \ev{pooledQwen/placebo-none/diff} (\ev{pooledQwen/placebo-none/ci}): different from zero but inside the
-  equivalence margin of $\pm 0.12$, so small by the laboratory's own standard. The effect does not differ clearly
-  between task types (V6: Cochran's $Q=\ev{VsixQ/plnone/cochranQ}$, $p=\ev{VsixQ/plnone/cochranQ/p}$; transform
-  \ev{VsixQ/plnone/transform/diff}, other \ev{VsixQ/plnone/other/diff}).
-  \item \textbf{Claude Haiku 5.5, ALFWorld.} The placebo was close to no memory (\ev{HardA/placebo-none/diff},
-  \ev{HardA/placebo-none/ci}), and its effect did not differ between task types (Cochran's
-  $Q=\ev{HardA/plnone/cochranQ}$, $df=\ev{HardA/plnone/cochranQ/df}$, $p=\ev{HardA/plnone/cochranQ/p}$). The largest
-  single-type value, in heating (\ev{HardA/type/heat/placebo-none/diff}, score interval
-  \ev{HardA/type/heat/placebo-none/cinc}, \ev{HardA/type/heat/placebo-none/wl} games gained/lost, exact McNemar
+  \item \textbf{Qwen3-4B, ALFWorld: a small harm.} V5B and V6 both showed the placebo below no memory
+  (\ev{VfiveB/placebo-none/diff}, \ev{VsixQ/placebo-none/diff}). Pooled over their
+  \ev{pooledQwen/placebo-none/n} disjoint games, as an external audit proposed after the results (issue \#231;
+  per-type tables in PR \#242), the effect is \ev{pooledQwen/placebo-none/diff} (\ev{pooledQwen/placebo-none/ci}):
+  non-zero and inside the equivalence margin of $\pm 0.12$. W2, run on new games after the audit, gave
+  \ev{WtwoQ/placebo-none/diff} (\ev{WtwoQ/placebo-none/ci}), an interval that contains both zero and the pooled value.
+  The effect is similar across task types (V6: Cochran's $Q=\ev{VsixQ/plnone/cochranQ}$,
+  $p=\ev{VsixQ/plnone/cochranQ/p}$; transform \ev{VsixQ/plnone/transform/diff}, other
+  \ev{VsixQ/plnone/other/diff}).
+  \item \textbf{Claude Haiku 5.5, ALFWorld: neutral.} The placebo matched no memory (\ev{HardA/placebo-none/diff},
+  \ev{HardA/placebo-none/ci}) with no difference between task types (Cochran's $Q=\ev{HardA/plnone/cochranQ}$,
+  $df=\ev{HardA/plnone/cochranQ/df}$, $p=\ev{HardA/plnone/cochranQ/p}$). The largest single-type value, in heating
+  (\ev{HardA/type/heat/placebo-none/diff}, score interval \ev{HardA/type/heat/placebo-none/cinc},
+  \ev{HardA/type/heat/placebo-none/wl} games gained/lost, exact McNemar
   $p=\ev{HardA/type/heat/placebo-none/pmcnemar}$, Holm-adjusted over the six types
-  $p=\ev{HardA/type/heat/placebo-none/pholm}$), is one post-hoc subgroup. The A/A comparison shows that noise alone
-  produces type-level differences of this size: the two byte-identical arms differed by
-  \ev{HardA/aa/maxtype/diff} in \ev{HardA/aa/maxtype} games (\ev{HardA/aa/maxtype/wl}, $p=\ev{HardA/aa/maxtype/p}$).
+  $p=\ev{HardA/type/heat/placebo-none/pholm}$), is within noise: the two byte-identical arms of the same program
+  differed by \ev{HardA/aa/maxtype/diff} in \ev{HardA/aa/maxtype} games (\ev{HardA/aa/maxtype/wl},
+  $p=\ev{HardA/aa/maxtype/p}$).
   \item \textbf{Claude Haiku 5.5, TextCraft.} Neutral (\ev{TCB/placebo-none/diff}).
   \item \textbf{Qwen3-4B, TextCraft (EM7, invalid program).} The placebo scored above no memory
-  (\ev{EMseven/placebo-none/diff}, \ev{EMseven/placebo-none/ci}); EM7 is a measurement problem overall, so this is
-  descriptive only.
+  (\ev{EMseven/placebo-none/diff}, \ev{EMseven/placebo-none/ci}); EM7 is a measurement problem, so this value is
+  descriptive.
   \item \textbf{V3 decoder artefact.} In the first program the placebo appeared to help strongly
   (\ev{VthreeQ/placebo-none/diff}) because the decoder returned empty answers in most no-memory episodes; this was found
   by the laboratory's own audit, corrected in V4 by \texttt{min\_tokens}=8 (erratum CORR-V3), and later seen again
@@ -37,25 +37,24 @@ mechanism [C5].
 
 \subsection{A format mechanism for Qwen}
 \label{sec:placebofmt}
-The Qwen filler is a short meta-text repeated to length. Any block in the wrapper -- filler or walkthroughs --
-changed the format of Qwen's answers: the rate of untagged, non-truncated answers per step was
+\textbf{Any block in the wrapper -- filler or walkthroughs -- changed the format of Qwen's answers.} The Qwen filler is
+a short meta-text repeated to length. The rate of untagged, non-truncated answers per step was
 \ev{VsixQ/untagged/none} without a block, \ev{VsixQ/untagged/placebo} with the placebo and
 \ev{VsixQ/untagged/retrieved_task} with walkthroughs in V6 (V5B: \ev{VfiveB/untagged/none}, \ev{VfiveB/untagged/placebo},
 \ev{VfiveB/untagged/retrieved_task}; W2: \ev{WtwoQ/untagged/none}, \ev{WtwoQ/untagged/placebo},
 \ev{WtwoQ/untagged/experience_memory}). The registered criterion compares each arm with the placebo, and on that
 comparison the main arms are balanced. But the differences against \arm{none} -- \ev{VsixQ/untagged/placebo-none/diff}
 for the placebo and \ev{VsixQ/untagged/retrieved_task-none/diff} for walkthroughs in V6 -- exceed the 0.03 tolerance
-that made V4 and the V6 plan arm measurement problems. Under the laboratory's own standard, therefore, every Qwen
-contrast against \arm{none} (placebo $-$ none and memory $-$ none) is format-confounded, and the small placebo harm is
-most plausibly format disruption by an extra block rather than an effect of ``meaningless text'' as such. Haiku showed
+that made V4 and the V6 plan arm measurement problems. Under the laboratory's own standard, every Qwen contrast against \arm{none} (placebo $-$ none and memory $-$ none) is
+therefore format-confounded, and we attribute the small placebo harm to format disruption by an extra block, not to
+``meaningless text'' as such; no arm tested this mechanism directly. Haiku showed
 no untagged answers in any arm (\ev{HardA/untagged/none}). The laboratory had already tested a prose placebo
 (\arm{placebo\_v2}, K0P, $n=\ev{KzeroP/n}$) as a candidate replacement; its registered decision was \emph{not
 better}, and solve rates there are descriptive.
 
 \paragraph{Consequences for interpretation.} The placebo-controlled contrast answers ``does the content help, given a
 block of this length in this wrapper?''; it is format-balanced and is our primary evidence. The no-memory contrast
-answers ``does adding this block help?''; for Qwen it is format-confounded. The two can differ in size and we report
-both. Comparable observations exist elsewhere: a same-length placebo moved a ReAct agent up in ALFWorld and
+answers ``does adding this block help?''; for Qwen it is format-confounded. The two differ in size, and we report both. Comparable observations exist elsewhere: a same-length placebo moved a ReAct agent up in ALFWorld and
 ScienceWorld and down in WebShop \citep{yu2026skillrsi}. A whole-bank random-walkthrough control (community PR \#332,
 open) would separate ``any real walkthrough'' from ``a retrieved walkthrough'' without the filler problem.
 

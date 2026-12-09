@@ -5,6 +5,10 @@ Every empirical claim in the manuscript carries a marker `[Cn]`. Numbers are nev
 Status: **supported** (evidence sufficient for the wording used), **qualified** (supported only with the stated
 caveats), **pending** (waiting for a named program), **withdrawn** (removed after review).
 
+Since the revision requested by a co-author in PR #342 (comment 7539894645), each result is stated directly in
+§5–§6 and its caveats stand either next to it or in §7 Limitations; the "caveats that must stay in the text" below are
+all still in the text, in one of those two places.
+
 | ID | Claim (as worded in the manuscript) | Evidence (repository paths) | Macro keys | Class of evidence | Status | Caveats that must stay in the text |
 |---|---|---|---|---|---|---|
 | C1 | For Qwen3-4B, two goal-similar expert walkthroughs raise the ALFWorld solve rate over a token-matched placebo: V6 (replication on fresh games, run to its final look) is the main estimate; V5B (development, stopped early) is larger and biased upwards. | `data/lab/autolab-alfworld-ladder-r4-v5b/per_unit.csv`, `…-v6/per_unit.csv`; registered results in each `knowledge.jsonl`; interval errata `docs/11-research-laboratory/errata/2026-11-30-*` | `VsixQ/retrieved_task-placebo/*`, `VfiveB/retrieved_task-placebo/*` | replication (V6) and development (V5B), internally pre-registered | supported | not confirmatory; single seed; V5B early stop; main arm vs placebo is format-balanced |

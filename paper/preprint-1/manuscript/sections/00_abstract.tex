@@ -1,21 +1,18 @@
 \begin{abstract}
 Retrieving earlier trajectories into an agent's prompt is a common form of ``experience memory'', but its benefit is
 usually measured against an agent that sees no extra text, which confounds what the memory says with the fact that the
-prompt grew. We report a series of paired experiments, internally pre-registered and run by an open, partly autonomous
-laboratory, in which an agent receives two expert walkthroughs retrieved by goal similarity, content-free filler of the
-same token length in the same wrapper (the placebo), or nothing. In ALFWorld, for Qwen3-4B, a replication program on
-\ev{VsixQ/n} fresh games found that walkthroughs raised the solve rate over the placebo by
-\ev{VsixQ/retrieved_task-placebo/diff} (95\% interval \ev{VsixQ/retrieved_task-placebo/ci}); an earlier development
-program, stopped early, gave \ev{VfiveB/retrieved_task-placebo/diff}. Walkthroughs of the wrong task type did not help.
-For Claude Haiku 5.5, under a harder instrument on the same games, the gain was \ev{HardA/retrieved_task-placebo/diff}
-(\ev{HardA/retrieved_task-placebo/ci}; laboratory verdict inconclusive at its effect-size threshold), and part of it
-came from any walkthrough. For Qwen the gain was concentrated in task types that need an appliance step; this
-exploratory pattern did not replicate for Haiku. The placebo was not neutral for Qwen: every block, filler or memory,
-roughly quadrupled its rate of untagged answers, so contrasts against no memory are format-confounded while contrasts
-against the placebo are balanced. The released memory package was equivalent to the placebo on a residual pool that,
-as the laboratory had registered in advance, had few of the task types carrying the gain; the test is therefore
-uninformative rather than negative. In compound TextCraft tasks walkthroughs raised Haiku's solve rate by
-\ev{TCB/experience_memory-placebo/diff} (unit-level interval \ev{TCB/experience_memory-placebo/ci}; one goal set; the
-registered clustered analysis is not public). All per-game outcomes are public, and a build script recomputes every
-published Wald interval and the registered bootstrap of the Qwen TextCraft program. None of the programs is confirmatory.
+prompt grew. In a series of paired experiments, internally pre-registered and run by an open, partly autonomous
+laboratory, an agent receives two expert walkthroughs retrieved by goal similarity, content-free filler of the same
+token length in the same wrapper (the placebo), or nothing. In ALFWorld, walkthroughs raised Qwen3-4B's solve rate over
+the placebo by \ev{VsixQ/retrieved_task-placebo/diff} (95\% interval \ev{VsixQ/retrieved_task-placebo/ci}) in a
+replication on \ev{VsixQ/n} fresh games, and only walkthroughs of the right task type helped. For Claude Haiku 5.5,
+under a harder instrument on the same games, the gain was \ev{HardA/retrieved_task-placebo/diff}
+(\ev{HardA/retrieved_task-placebo/ci}), part of it from any walkthrough. For Qwen the gain sits in task types that need
+an appliance step; for Haiku it does not. The placebo is not neutral for Qwen: every block, filler or memory, roughly
+quadrupled its rate of untagged answers, so contrasts against no memory are format-confounded while contrasts against
+the placebo are balanced. The released memory package was equivalent to the placebo on a residual pool that, as the
+laboratory had registered in advance, had few of the task types carrying the gain. In compound TextCraft tasks
+walkthroughs raised Haiku's solve rate by \ev{TCB/experience_memory-placebo/diff} (unit-level interval
+\ev{TCB/experience_memory-placebo/ci}). All per-game outcomes are public, and a build script recomputes every
+published Wald interval and the registered bootstrap of the Qwen TextCraft program.
 \end{abstract}

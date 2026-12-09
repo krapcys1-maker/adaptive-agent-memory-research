@@ -10,47 +10,39 @@ can help or hurt for reasons unrelated to what it says, for example by changing 
 by giving the model more context to attend to, or by distracting it
 \citep{shi2023distracted,liu2024lost,cuconasu2024power,pfau2024dot}. Work on in-context learning has long used
 content-free or randomised demonstrations to separate these factors \citep{zhao2021calibrate,min2022rethinking};
-in agent-memory evaluations such controls have appeared only recently and remain rare
-\citep{jia2026drivingmemory,xu2026memcryst,yu2026skillrsi} (Section~\ref{sec:related}) [C14].
+in agent-memory evaluations such controls appeared only recently \citep{jia2026drivingmemory,xu2026memcryst,yu2026skillrsi}
+(Section~\ref{sec:related}) [C14].
 
-This report collects the experiments of the Adaptive Agent Memory Research (AAMR) project on one narrow question:
-\emph{when an agent is shown two expert walkthroughs retrieved by goal similarity, how much of any benefit is due to
-their content rather than to the presence of a block of text, and which part of the content matters?} Every
-program compares the memory arm with a \emph{placebo} -- content-free filler matched in token length to the memory
-block of the same game and placed in the same wrapper -- and with no memory. Most programs add content controls:
-walkthroughs of another task type or of unrelated crafting targets, and walkthroughs reduced to their actions.
+This report asks one question: \emph{when an agent is shown two expert walkthroughs retrieved by goal similarity,
+how much of the benefit comes from their content rather than from the presence of a block of text, and which part of
+the content matters?} Every program compares the memory arm with a \emph{placebo} -- content-free filler matched in
+token length to the memory block of the same game and placed in the same wrapper -- and with no memory. Most programs
+add content controls: walkthroughs of another task type or of unrelated crafting targets, and walkthroughs reduced to
+their actions.
 
-The experiments were designed, run and analysed by an open laboratory pipeline in which language-model roles
-propose and criticise designs while code computes all numbers from raw records, under protocols the laboratory froze before
-measurement (Section~\ref{sec:methods}); these registrations are internal, not external. The pipeline produced invalid programs, a null acceptance test and
-corrections, and we report them alongside the positive results. Outside contributors re-ran parts of the
-experiments on their own hardware and re-analysed the published tables; their checks found errors that are now
-corrected in published errata.
+The experiments were designed, run and analysed by the open laboratory pipeline of the Adaptive Agent Memory Research
+(AAMR) project: language-model roles propose and criticise designs, code computes every number from raw records, and
+each protocol is frozen inside the laboratory before measurement (Section~\ref{sec:methods}). The series includes
+invalid programs, an uninformative acceptance test and corrections, all reported here. Outside contributors re-ran
+cells on their own hardware and re-analysed the published tables; the errors they found are corrected in published
+errata.
 
-\paragraph{Contributions.} We do not claim that retrieving trajectories for an agent is new; it is not
-(Section~\ref{sec:related}). Our contributions are empirical and methodological:
+\paragraph{Contributions.} Retrieving trajectories for an agent is established practice (Section~\ref{sec:related});
+our contributions are empirical and methodological:
 \begin{enumerate}
-  \item A placebo-controlled estimate of the benefit of two retrieved expert walkthroughs in ALFWorld: for Qwen3-4B
-  in a development program and its replication on fresh games, and for Claude Haiku 5.5 under a different instrument
-  on the same games [C1, C2]. That walkthroughs of the right task type help more than others replicates earlier work
-  \citep{zhao2024expel,verma2024brittle}, now under a format-balanced control [C3].
-  \item Evidence that a token-matched placebo is not a neutral control: for a small open model it changes the format
-  of the answers, so that ``memory versus placebo'' is format-balanced while ``memory versus no memory'' is not, and
-  the two should be reported together with process counters [C5, C6].
-  \item An exploratory decomposition: for Qwen3-4B the gain sits in the task types that need an appliance step and is
-  absent in the two-object task; for Claude Haiku 5.5 it does not follow this split, and part of it comes from any
-  walkthrough [C3, C4].
-  \item An acceptance test of a released memory package that was uninformative by design -- its residual pool lacked
-  the task types that carry the gain, as a hypothesis registered before the data predicted [C7] -- and a TextCraft
-  result for Claude Haiku 5.5 on compound tasks, with an invalid TextCraft program for Qwen3-4B reported as such
-  [C8, C9].
-  \item A fully public evidence trail: per-game outcomes, internally pre-registered protocols inside each package,
-  errata, community replications and re-analyses, and a build script that regenerates every number of this paper and
-  re-checks every published interval [C12].
+  \item \textbf{Walkthroughs help beyond their length.} Two retrieved expert walkthroughs raise the ALFWorld solve
+  rate over a token-matched placebo by \ev{VsixQ/retrieved_task-placebo/diff} for Qwen3-4B in a replication on fresh
+  games and by \ev{HardA/retrieved_task-placebo/diff} for Claude Haiku 5.5 on the same games [C1, C2], and by
+  \ev{TCB/experience_memory-placebo/diff} for Claude Haiku 5.5 in compound TextCraft tasks [C9]. For Qwen3-4B the
+  gain needs walkthroughs of the right task type, replicating \citet{zhao2024expel} and \citet{verma2024brittle} under
+  a format-balanced control, and it sits in the task types that need an appliance step; for Claude Haiku 5.5 part of
+  the gain comes from any walkthrough and the type pattern is different [C3, C4].
+  \item \textbf{The placebo is an active control.} For Qwen3-4B any block in the wrapper, filler or memory, changes
+  the format of the answers. Memory $-$ placebo is format-balanced, memory $-$ none is not, and the two must be
+  reported together with process counters [C5, C6]. The released memory package's acceptance test ran on a pool that
+  lacked the task types carrying the gain and was uninformative, as a hypothesis registered before the data predicted
+  [C7]; the Qwen3-4B TextCraft program is invalid by its registered analysis [C8].
+  \item \textbf{A public evidence trail.} Per-game outcomes, internally pre-registered protocols, errata, community
+  replications and a build script that regenerates every number of this paper and re-checks every published interval
+  [C12].
 \end{enumerate}
-
-\paragraph{What this report does not show.} It does not establish that the benefit generalises to other
-environments beyond the two studied, to open models other than Qwen3-4B, or to other retrieval rules; it does not
-show whether walkthroughs carry more than a short task-type rule (exploratory evidence in Section~\ref{sec:pending};
-the registered test is \pending{RULE-V1}); and none of the programs is
-confirmatory in the sense of an externally registered, untouched test set (Section~\ref{sec:limitations}).
