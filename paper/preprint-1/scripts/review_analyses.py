@@ -369,6 +369,55 @@ def run(be, progs, cells) -> dict:
         out["types/nmin"] = str(min(ns))
         out["types/nmax"] = str(max(ns))
 
+    # ---------------------------------------------------------------- 11. RULE-V2: registered arm - arm contrasts
+    # Plan of ALFWORLD-API-HAIKU-RULE-V2: primary retrieved_task - type_rule; conditioning retrieved_task -
+    # type_rule_bare (intersection-union with the primary, same z); secondary family k = 3; descriptive rest.
+    # The lab's arm - placebo verdicts are secondary. Paired Wald at the plan's z = 2.39398 and at 95%.
+    p = P.get("RuleD")
+    if p and p["status"] != be.PENDING:
+        z_rule = 2.39398
+        sesoi = 0.12
+
+        def state(lo, hi):
+            if lo >= sesoi:
+                return "practical"
+            if lo > 0:
+                return "positive"
+            if hi < 0:
+                return "negative"
+            if lo > -sesoi and hi < sesoi:
+                return "equivalent"
+            return "inconclusive"
+        family = [("primary", "retrieved_task", "type_rule"),
+                  ("conditioning", "retrieved_task", "type_rule_bare"),
+                  ("secondary", "type_rule", "none"),
+                  ("secondary", "type_rule_bare", "type_rule"),
+                  ("secondary", "retrieved_self", "type_rule"),
+                  ("descriptive", "type_rule_bare", "none"),
+                  ("descriptive", "retrieved_self", "retrieved_task")]
+        lines = [be.HEADER, r"\begin{tabular}{@{}lllrrrl@{}}", r"\toprule",
+                 r"Role & Contrast & Gains/losses & Difference & 95\% Wald & Plan interval ($z=2.394$) & State \\",
+                 r"\midrule"]
+        for role, a, b in family:
+            c = be.contrast(p["_units"], a, b, z_lab=z_rule, clusters=True)
+            st = state(*c["ci_lab"])
+            key = f"RuleD/rr/{a}-{b}"
+            out[f"{key}/diff"] = _f3(c["diff"])
+            out[f"{key}/ci"] = _ci(*c["ci95"])
+            out[f"{key}/cilab"] = _ci(*c["ci_lab"])
+            out[f"{key}/wl"] = f"{c['wins']}/{c['losses']}"
+            out[f"{key}/p"] = _p(c["p_mcnemar"])
+            out[f"{key}/state"] = st
+            if c.get("ci95_floorplan"):
+                out[f"{key}/cifp"] = _ci(*c["ci95_floorplan"])
+            lines.append(f"{role} & {be.tex_escape(a)} $-$ {be.tex_escape(b)} & {c['wins']}/{c['losses']} & "
+                         f"{_f3(c['diff'])} & {_ci(*c['ci95'])} & {_ci(*c['ci_lab'])} & {st} \\\\")
+        lines += [r"\bottomrule", r"\end{tabular}", ""]
+        be.write(os.path.join(be.OUT_TABLES, "tab_rule.tex"), "\n".join(lines))
+        # identical units between the bare card and no memory (explains equal rt - bare and rt - none)
+        out["RuleD/bare_eq_none"] = str(sum(1 for v in p["_units"].values()
+                                            if v.get("type_rule_bare") == v.get("none")))
+
     # ---------------------------------------------------------------- 10. what the cross-checks cover
     n_int = sum(1 for c in be.CHECKS if "interval reproduced" in c["check"])
     out["checks/intervals"] = str(n_int)

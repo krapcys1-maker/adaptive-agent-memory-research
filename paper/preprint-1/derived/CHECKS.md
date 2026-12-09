@@ -1,6 +1,6 @@
 # Reproduction checks (generated)
 
-59 of 59 checks passed.
+84 of 84 checks passed.
 
 | ok | check | detail |
 |---|---|---|
@@ -42,6 +42,28 @@
 | yes | ALFWORLD-API-HAIKU-HARD-V1: mismatched_type-none diff and lab interval reproduced | ours +0.053333 [-0.014916, +0.121582] vs published +0.053333 [-0.014916, +0.121582] (z=2.39398) |
 | yes | ALFWORLD-API-HAIKU-HARD-V1: placebo-none diff and lab interval reproduced | ours -0.030000 [-0.097112, +0.037112] vs published -0.030000 [-0.097112, +0.037112] (z=2.39398) |
 | yes | ALFWORLD-API-HAIKU-HARD-V1: retrieved_task-none diff and lab interval reproduced | ours +0.103333 [+0.031162, +0.175505] vs published +0.103333 [+0.031162, +0.175505] (z=2.39398) |
+| yes | ALFWORLD-API-HAIKU-REP-T20-V1B: protocol object precedes end of measurement | 2026-12-08T19:56:17.544858+00:00 < 2026-12-08T23:23:14.164061+00:00 |
+| yes | ALFWORLD-API-HAIKU-REP-T20-V1B: entity_only-placebo diff and lab interval reproduced | ours +0.070000 [+0.002509, +0.137491] vs published +0.070000 [+0.002509, +0.137491] (z=2.39398) |
+| yes | ALFWORLD-API-HAIKU-REP-T20-V1B: retrieved_task-placebo diff and lab interval reproduced | ours +0.140000 [+0.066810, +0.213190] vs published +0.140000 [+0.066810, +0.213190] (z=2.39398) |
+| yes | ALFWORLD-API-HAIKU-REP-T20-V1B: type_only-placebo diff and lab interval reproduced | ours +0.136667 [+0.068301, +0.205032] vs published +0.136667 [+0.068301, +0.205032] (z=2.39398) |
+| yes | ALFWORLD-API-HAIKU-REP-T20-V1B: entity_only-none diff and lab interval reproduced | ours +0.036667 [-0.035857, +0.109190] vs published +0.036667 [-0.035857, +0.109190] (z=2.39398) |
+| yes | ALFWORLD-API-HAIKU-REP-T20-V1B: placebo-none diff and lab interval reproduced | ours -0.033333 [-0.100888, +0.034222] vs published -0.033333 [-0.100888, +0.034222] (z=2.39398) |
+| yes | ALFWORLD-API-HAIKU-REP-T20-V1B: retrieved_task-none diff and lab interval reproduced | ours +0.106667 [+0.037749, +0.175584] vs published +0.106667 [+0.037749, +0.175584] (z=2.39398) |
+| yes | ALFWORLD-API-HAIKU-REP-T20-V1B: type_only-none diff and lab interval reproduced | ours +0.103333 [+0.031162, +0.175505] vs published +0.103333 [+0.031162, +0.175505] (z=2.39398) |
+| yes | ALFWORLD-API-HAIKU-SELFBANK-V1: protocol object precedes end of measurement | 2026-12-08T20:41:37.203365+00:00 < 2026-12-09T00:46:32.924137+00:00 |
+| yes | ALFWORLD-API-HAIKU-SELFBANK-V1: retrieved_self-placebo diff and lab interval reproduced | ours +0.176667 [+0.110835, +0.242498] vs published +0.176667 [+0.110835, +0.242498] (z=2.241403) |
+| yes | ALFWORLD-API-HAIKU-SELFBANK-V1: retrieved_task-placebo diff and lab interval reproduced | ours +0.143333 [+0.078700, +0.207967] vs published +0.143333 [+0.078700, +0.207967] (z=2.241403) |
+| yes | ALFWORLD-API-HAIKU-SELFBANK-V1: placebo-none diff and lab interval reproduced | ours +0.006667 [-0.056724, +0.070057] vs published +0.006667 [-0.056724, +0.070057] (z=2.241403) |
+| yes | ALFWORLD-API-HAIKU-SELFBANK-V1: retrieved_self-none diff and lab interval reproduced | ours +0.183333 [+0.121309, +0.245357] vs published +0.183333 [+0.121309, +0.245357] (z=2.241403) |
+| yes | ALFWORLD-API-HAIKU-SELFBANK-V1: retrieved_task-none diff and lab interval reproduced | ours +0.150000 [+0.081422, +0.218578] vs published +0.150000 [+0.081422, +0.218578] (z=2.241403) |
+| yes | ALFWORLD-API-HAIKU-RULE-V2: protocol object precedes end of measurement | 2026-12-09T05:31:13.998236+00:00 < 2026-12-09T07:38:51.956259+00:00 |
+| yes | ALFWORLD-API-HAIKU-RULE-V2: retrieved_self-placebo diff and lab interval reproduced | ours +0.213333 [+0.140045, +0.286621] vs published +0.213333 [+0.140045, +0.286621] (z=2.39398) |
+| yes | ALFWORLD-API-HAIKU-RULE-V2: retrieved_task-placebo diff and lab interval reproduced | ours +0.223333 [+0.154670, +0.291996] vs published +0.223333 [+0.154670, +0.291996] (z=2.39398) |
+| yes | ALFWORLD-API-HAIKU-RULE-V2: type_rule-placebo diff and lab interval reproduced | ours +0.066667 [-0.000415, +0.133749] vs published +0.066667 [-0.000415, +0.133749] (z=2.39398) |
+| yes | ALFWORLD-API-HAIKU-RULE-V2: placebo-none diff and lab interval reproduced | ours -0.100000 [-0.162325, -0.037675] vs published -0.100000 [-0.162325, -0.037675] (z=2.39398) |
+| yes | ALFWORLD-API-HAIKU-RULE-V2: retrieved_self-none diff and lab interval reproduced | ours +0.113333 [+0.043699, +0.182968] vs published +0.113333 [+0.043699, +0.182968] (z=2.39398) |
+| yes | ALFWORLD-API-HAIKU-RULE-V2: retrieved_task-none diff and lab interval reproduced | ours +0.123333 [+0.056361, +0.190306] vs published +0.123333 [+0.056361, +0.190306] (z=2.39398) |
+| yes | ALFWORLD-API-HAIKU-RULE-V2: type_rule-none diff and lab interval reproduced | ours -0.033333 [-0.095998, +0.029332] vs published -0.033333 [-0.095998, +0.029332] (z=2.39398) |
 | yes | TEXTCRAFT-M5-EM7: protocol object precedes end of measurement | 2026-12-02T22:41:28.028855+00:00 < 2026-12-03T16:03:04.028972+00:00 |
 | yes | TEXTCRAFT-M5-EM7: experience_memory-placebo diff and lab interval reproduced | ours +0.100000 [+0.042612, +0.157388] vs published +0.100000 [+0.042612, +0.157388] (z=2.241403) |
 | yes | TEXTCRAFT-M5-EM7: mismatched_target-placebo diff and lab interval reproduced | ours +0.060000 [+0.004631, +0.115369] vs published +0.060000 [+0.004631, +0.115369] (z=2.241403) |
@@ -61,5 +83,8 @@
 | yes | ALFWORLD-LADDER-R4-V6: protocol object precedes the estimated START of measurement (finished_at - work_s) | protocol 18 min before the estimated start |
 | yes | ALFWORLD-LADDER-R4-V6-W2: protocol object precedes the estimated START of measurement (finished_at - work_s) | protocol 11 min before the estimated start |
 | yes | ALFWORLD-API-HAIKU-HARD-V1: protocol object precedes the estimated START of measurement (finished_at - work_s) | protocol 6 min before the estimated start |
+| yes | ALFWORLD-API-HAIKU-REP-T20-V1B: protocol object precedes the estimated START of measurement (finished_at - work_s) | protocol 131 min before the estimated start |
+| yes | ALFWORLD-API-HAIKU-SELFBANK-V1: protocol object precedes the estimated START of measurement (finished_at - work_s) | protocol 166 min before the estimated start |
+| yes | ALFWORLD-API-HAIKU-RULE-V2: protocol object precedes the estimated START of measurement (finished_at - work_s) | protocol 6 min before the estimated start |
 | yes | TEXTCRAFT-M5-EM7: protocol object precedes the estimated START of measurement (finished_at - work_s) | protocol 6 min before the estimated start |
 | yes | TEXTCRAFT-API-HAIKU-COMPOUND-V1B: protocol object precedes the estimated START of measurement (finished_at - work_s) | protocol 86 min before the estimated start |

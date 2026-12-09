@@ -28,15 +28,15 @@ question, \citet{kohar2025procedural} study retrieval of equivalent procedures w
 and \citet{hu2026experiencereuse} report that abstract procedural memories transfer more reliably across task
 families, while detailed trajectories are highly informative within a family; \citet{xing2026agentsreaddemos} find that subgoal structure is the active ingredient of web-agent
 demonstrations. Counter-evidence that raw episodes are competitive with abstractions also exists
-\citep{zhang2026faulty,wang2026antipersistence}. Our finding that the gain is concentrated in convention-heavy task
-types is consistent with this line of work and does not by itself establish that a rule would suffice
-(\pending{RULE-V1}).
+\citep{zhang2026faulty,wang2026antipersistence}. In our data the gain for Qwen3-4B is concentrated in convention-heavy task types, yet for Claude Haiku 5.5 a
+type-level procedure card did not replace the walkthroughs (Section~\ref{sec:pending}).
 
 \paragraph{Own versus expert experience.}
 An agent's own successful trajectories can serve as in-context examples \citep{sarukkai2025selfgen}; ExpRAG retrieves expert trajectories and the agent's own failed first attempts, includes a mismatched-expert
 control, and reports that its fine-tuned variant helps in ALFWorld but not in ScienceWorld \citep{ferraz2026exprag}.
 ExpeL, ReasoningBank, AdaMEM and Memp build banks from the agent's own successes
-\citep{zhao2024expel,ouyang2026reasoningbank,adamem2026,fang2026memp}. Our own-bank comparison is \pending{SELFBANK-V1}.
+\citep{zhao2024expel,ouyang2026reasoningbank,adamem2026,fang2026memp}. In our RULE-V2 program the agent's own successful trajectories matched the expert walkthroughs
+(Section~\ref{sec:pending}).
 
 \paragraph{Controls for added context.}
 In in-context learning, content-free inputs \citep{zhao2021calibrate} and randomised labels \citep{min2022rethinking}

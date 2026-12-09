@@ -66,10 +66,12 @@ PROGRAMS = [
          env="ALFWorld", model="Claude Haiku 5.5", mode="HARD, T*=20", role="extension",
          memory_arms=["retrieved_task", "retrieved_self"], placebo="placebo",
          binding_note="PENDING publication: bank of the agent's own successes vs expert bank, same games as A"),
-    dict(key="RuleD", program="ALFWORLD-API-HAIKU-RULE-V1", package="autolab-alfworld-api-haiku-rule-v1",
+    dict(key="RuleD", program="ALFWORLD-API-HAIKU-RULE-V2", package="autolab-alfworld-api-haiku-rule-v2",
          env="ALFWorld", model="Claude Haiku 5.5", mode="HARD, T*=20", role="extension",
-         memory_arms=["retrieved_task", "retrieved_self", "type_rule"], placebo="placebo",
-         binding_note="PENDING measurement: one-sentence type rule vs demonstration vs own experience"),
+         memory_arms=["retrieved_task", "retrieved_self", "type_rule", "type_rule_bare"], placebo="placebo",
+         binding_note="valid; realises the design selected as RULE-V1; primary analysis = arm - arm contrasts "
+                      "(retrieved_task - type_rule, conditioning retrieved_task - type_rule_bare; z = 2.394, family "
+                      "of 3); the lab's arm - placebo verdicts are secondary; same 300 games as Haiku A"),
     dict(key="EMseven", program="TEXTCRAFT-M5-EM7", package="autolab-textcraft-m5-em7",
          env="TextCraft", model="Qwen3-4B", mode="normal", role="invalid",
          memory_arms=["experience_memory", "mismatched_target"], placebo="placebo",

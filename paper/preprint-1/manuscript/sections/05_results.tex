@@ -179,20 +179,49 @@ so the unit-level interval is too narrow; its lower bound stays above the SESOI 
 showed a walkthrough with a ``twin'' recipe, and the gain is present without such leakage (Table~\ref{tab:leakage}).
 The binding clustered analysis and the calibration of this instrument are discussed in Section~\ref{sec:limitations}.
 
-\subsection{RQ6: a one-sentence rule}
+\subsection{RQ6: rule, demonstration or own experience}
 \label{sec:pending}
-\textbf{In exploratory across-run comparisons, a one-sentence convention did not replace the walkthroughs for
-Qwen3-4B.} The laboratory ran a \emph{D8} arm, the \arm{none} prompt plus one sentence stating the ALFWorld convention
+\textbf{For Claude Haiku 5.5, a type-level procedure card did not replace the walkthroughs, and the agent's own
+successful trajectories worked as well as expert ones.} RULE-V2 played the 300 games of Haiku~A again in six arms
+(fresh samples): \arm{none}, \arm{placebo}, \arm{retrieved\_task}, \arm{retrieved\_self} (two of Haiku's own successful
+trajectories), \arm{type\_rule} (the steps shared by at least 80\% of the expert walkthroughs of the goal's task type,
+written with symbols for objects and places, derived mechanically and frozen before any episode, padded with the
+placebo filler to the walkthrough block length) and \arm{type\_rule\_bare} (the same card without filler). Its
+registered primary analysis compares arms directly, at $z=2.394$ (Table~\ref{tab:rule}): walkthroughs beat the padded
+card by \ev{RuleD/rr/retrieved_task-type_rule/diff} (\ev{RuleD/rr/retrieved_task-type_rule/cilab},
+\ev{RuleD/rr/retrieved_task-type_rule/wl}) and the bare card by \ev{RuleD/rr/retrieved_task-type_rule_bare/diff}
+(\ev{RuleD/rr/retrieved_task-type_rule_bare/cilab}); the bare card was equivalent to no memory
+(\ev{RuleD/rr/type_rule_bare-none/diff}, \ev{RuleD/rr/type_rule_bare-none/cilab}; the two arms had the same outcome in
+\ev{RuleD/bare_eq_none} of \ev{RuleD/n} games, which is why walkthroughs $-$ bare card equals walkthroughs $-$ none),
+and so was the padded card (\ev{RuleD/rr/type_rule-none/diff}, \ev{RuleD/rr/type_rule-none/cilab}). Own experience
+matched the expert walkthroughs (\ev{RuleD/rr/retrieved_self-retrieved_task/diff},
+\ev{RuleD/rr/retrieved_self-retrieved_task/cilab}, equivalent) [C16]. The laboratory's secondary arm $-$ placebo
+verdicts agree: walkthroughs \ev{RuleD/retrieved_task-placebo/diff} (\ev{RuleD/retrieved_task-placebo/cilab}) and
+own experience \ev{RuleD/retrieved_self-placebo/diff} (\ev{RuleD/retrieved_self-placebo/cilab}), both
+\emph{practical}; the padded card \ev{RuleD/type_rule-placebo/diff} (\ev{RuleD/type_rule-placebo/cilab},
+inconclusive). The equivalence power of this design was below 0.80, as the laboratory recorded before the data.
+
+\begin{table}[t]
+\centering\small
+\caption{RULE-V2 (Claude Haiku 5.5, ALFWorld HARD, $T^\ast=20$, \ev{RuleD/n} games): registered arm $-$ arm
+contrasts. The primary and conditioning contrasts form one intersection-union test; the secondary family has
+$k=3$; state from the plan interval and SESOI $0.12$.}
+\label{tab:rule}
+\begin{adjustbox}{max width=\textwidth}\input{generated/tab_rule.tex}\end{adjustbox}
+\end{table}
+
+\textbf{For Qwen3-4B, in exploratory across-run comparisons, a one-sentence convention did not replace the walkthroughs
+either.} The laboratory ran a \emph{D8} arm, the \arm{none} prompt plus one sentence stating the ALFWorld convention
 for transform goals, on the V6 games and on V5B's transform games, and compared it game by game with those programs'
 arms (rules written before the data, published with an addendum). On V6's transform games the sentence gave
 \ev{DeightVsix/tr/d8-none/diff} (\ev{DeightVsix/tr/d8-none/ci}) against \arm{none}, and the walkthroughs beat the
 sentence by \ev{DeightVsix/tr/retrieved_task-d8/diff} (\ev{DeightVsix/tr/retrieved_task-d8/ci},
 $p=\ev{DeightVsix/tr/retrieved_task-d8/p}$). In the first pilot on V5B's transform games the sentence gained more
 (\ev{DeightVfive/tr/d8-none/diff}, \ev{DeightVfive/tr/d8-none/ci}) and the walkthroughs' margin over it was
-\ev{DeightVfive/tr/retrieved_task-d8/diff} (\ev{DeightVfive/tr/retrieved_task-d8/ci}). This agrees with prior work
-finding raw trajectories at least as good as a compiled per-type procedure in ALFWorld \citep{yu2026skillrsi} [C15].
-The registered within-run test of the rule (RULE-V1), the content dissection (REP-T20-V1B) and the self-generated bank
-(SELFBANK-V1) are \pending{not yet published}.
+\ev{DeightVfive/tr/retrieved_task-d8/diff} (\ev{DeightVfive/tr/retrieved_task-d8/ci}). Both models therefore agree with
+prior work finding raw trajectories at least as good as a compiled per-type procedure in ALFWorld
+\citep{yu2026skillrsi} [C15]. The content dissection (REP-T20-V1B) and the first own-bank program (SELFBANK-V1) were
+published after this draft's analysis and are not yet described here \pending{REP-T20-V1B, SELFBANK-V1 text}.
 
 \subsection{Time budget}
 \textbf{For Haiku the gain over the placebo was \ev{HardA/retrieved_task-placebo/diff} within $T^\ast=20$ steps and

@@ -2,8 +2,8 @@
 \label{sec:placebo}
 
 The placebo was meant to be inert relative to no text. For Qwen3-4B it was not: it lowered the solve rate slightly
-and changed the format of the answers, and we attribute the drop to that format change [C5]. For Claude Haiku 5.5 it was
-neutral.
+and changed the format of the answers, and we attribute the drop to that format change [C5]. For Claude Haiku 5.5 it was neutral in Haiku~A but harmful when
+RULE-V2 played the same games again [C17].
 
 \subsection{Placebo against no memory}
 \begin{itemize}
@@ -16,7 +16,7 @@ neutral.
   The effect is similar across task types (V6: Cochran's $Q=\ev{VsixQ/plnone/cochranQ}$,
   $p=\ev{VsixQ/plnone/cochranQ/p}$; transform \ev{VsixQ/plnone/transform/diff}, other
   \ev{VsixQ/plnone/other/diff}).
-  \item \textbf{Claude Haiku 5.5, ALFWorld: neutral.} The placebo matched no memory (\ev{HardA/placebo-none/diff},
+  \item \textbf{Claude Haiku 5.5, ALFWorld: neutral in A, harmful in RULE-V2.} In Haiku~A the placebo matched no memory (\ev{HardA/placebo-none/diff},
   \ev{HardA/placebo-none/ci}) with no difference between task types (Cochran's $Q=\ev{HardA/plnone/cochranQ}$,
   $df=\ev{HardA/plnone/cochranQ/df}$, $p=\ev{HardA/plnone/cochranQ/p}$). The largest single-type value, in heating
   (\ev{HardA/type/heat/placebo-none/diff}, score interval \ev{HardA/type/heat/placebo-none/cinc},
@@ -25,6 +25,11 @@ neutral.
   $p=\ev{HardA/type/heat/placebo-none/pholm}$), is within noise: the two byte-identical arms of the same program
   differed by \ev{HardA/aa/maxtype/diff} in \ev{HardA/aa/maxtype} games (\ev{HardA/aa/maxtype/wl},
   $p=\ev{HardA/aa/maxtype/p}$).
+  In RULE-V2, a fresh sample of the same \ev{RuleD/n} games, the placebo lowered the solve rate by
+  \ev{RuleD/placebo-none/diff} (\ev{RuleD/placebo-none/ci}; \ev{RuleD/placebo-none/wl} games gained/lost), an interval
+  that excludes A's estimate of \ev{HardA/placebo-none/diff}. Two other fresh samples of the same model gave
+  \ev{SelfC/placebo-none/diff} (SELFBANK-V1, A's games) and \ev{RepB/placebo-none/diff} (REP-T20-V1B, V5B's games). For
+  Haiku the placebo is therefore not reliably neutral either, and its effect varies between samples of the same games.
   \item \textbf{Claude Haiku 5.5, TextCraft.} Neutral (\ev{TCB/placebo-none/diff}).
   \item \textbf{Qwen3-4B, TextCraft (EM7, invalid program).} The placebo scored above no memory
   (\ev{EMseven/placebo-none/diff}, \ev{EMseven/placebo-none/ci}); EM7 is a measurement problem, so this value is

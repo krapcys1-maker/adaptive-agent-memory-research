@@ -36,10 +36,13 @@ our contributions are empirical and methodological:
   \ev{TCB/experience_memory-placebo/diff} for Claude Haiku 5.5 in compound TextCraft tasks [C9]. For Qwen3-4B the
   gain needs walkthroughs of the right task type, replicating \citet{zhao2024expel} and \citet{verma2024brittle} under
   a format-balanced control, and it sits in the task types that need an appliance step; for Claude Haiku 5.5 part of
-  the gain comes from any walkthrough and the type pattern is different [C3, C4].
+  the gain comes from any walkthrough and the type pattern is different [C3, C4]. For Claude Haiku 5.5, in a
+  registered within-run test, a type-level procedure card did not replace the walkthroughs, while the agent's own
+  successful trajectories did [C16].
   \item \textbf{The placebo is an active control.} For Qwen3-4B any block in the wrapper, filler or memory, changes
   the format of the answers. Memory $-$ placebo is format-balanced, memory $-$ none is not, and the two must be
-  reported together with process counters [C5, C6]. The released memory package's acceptance test ran on a pool that
+  reported together with process counters [C5, C6]. For Claude Haiku 5.5 the placebo was neutral in one sample of
+  the games and harmful in another [C17]. The released memory package's acceptance test ran on a pool that
   lacked the task types carrying the gain and was uninformative, as a hypothesis registered before the data predicted
   [C7]; the Qwen3-4B TextCraft program is invalid by its registered analysis [C8].
   \item \textbf{A public evidence trail.} Per-game outcomes, internally pre-registered protocols, errata, community
