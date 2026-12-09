@@ -1,0 +1,87 @@
+{
+ "task": "autolab ALFWORLD-API-HAIKU-SELFBANK-V1",
+ "published": [
+  {
+   "path": "README.md",
+   "target": "data/lab/autolab-alfworld-api-haiku-selfbank-v1/README.md",
+   "sha256": "32b9554b84bdcdf446be4489263526d4eeeaf72bde25e1757505393f5b3f529f",
+   "sha256_source": "32b9554b84bdcdf446be4489263526d4eeeaf72bde25e1757505393f5b3f529f",
+   "bytes": 6745,
+   "edits": [
+    "none"
+   ]
+  },
+  {
+   "path": "knowledge.jsonl",
+   "target": "data/lab/autolab-alfworld-api-haiku-selfbank-v1/knowledge.jsonl",
+   "sha256": "92d2d925decdd3522c7d979c276f1107e340db03645f85c7cf9a9a32fab49071",
+   "sha256_source": "92d2d925decdd3522c7d979c276f1107e340db03645f85c7cf9a9a32fab49071",
+   "bytes": 280408,
+   "edits": [
+    "none"
+   ]
+  },
+  {
+   "path": "PROVENANCE.json",
+   "target": "data/lab/autolab-alfworld-api-haiku-selfbank-v1/PROVENANCE.json",
+   "sha256": "42bc2cbecf8f025db31b8ee9d4c39a67aed4b143aa8eea30294e1a0d8b222e6d",
+   "sha256_source": "42bc2cbecf8f025db31b8ee9d4c39a67aed4b143aa8eea30294e1a0d8b222e6d",
+   "bytes": 3745,
+   "edits": [
+    "none"
+   ]
+  },
+  {
+   "path": "verify_provenance.py",
+   "target": "data/lab/autolab-alfworld-api-haiku-selfbank-v1/verify_provenance.py",
+   "sha256": "e5479cfbdc7bf8dc26894da0081a9f7b1887d256110e28eb746559ebcb847408",
+   "sha256_source": "e5479cfbdc7bf8dc26894da0081a9f7b1887d256110e28eb746559ebcb847408",
+   "bytes": 1500,
+   "edits": [
+    "none"
+   ]
+  },
+  {
+   "path": "per_unit.csv",
+   "target": "data/lab/autolab-alfworld-api-haiku-selfbank-v1/per_unit.csv",
+   "sha256": "0725601d151c4ad92971e850b9d27981ce1529bcc55f34671aa592e6eb8e7ab8",
+   "sha256_source": "0725601d151c4ad92971e850b9d27981ce1529bcc55f34671aa592e6eb8e7ab8",
+   "bytes": 258908,
+   "edits": [
+    "none"
+   ]
+  },
+  {
+   "path": "NV_BASELINE.json",
+   "target": "data/lab/autolab-alfworld-api-haiku-selfbank-v1/NV_BASELINE.json",
+   "sha256": "bcd8dba343a22226dd97039107fe94d231dd2c4b30224778625d2406b7d98a70",
+   "sha256_source": "bcd8dba343a22226dd97039107fe94d231dd2c4b30224778625d2406b7d98a70",
+   "bytes": 2146,
+   "edits": [
+    "none"
+   ]
+  }
+ ],
+ "private": [
+  {
+   "to": "private/autolab/ALFWORLD-API-HAIKU-SELFBANK-V1/final",
+   "files": 6,
+   "moved": false,
+   "what": "package final (registry, provenance)"
+  },
+  {
+   "to": "private/autolab/ALFWORLD-API-HAIKU-SELFBANK-V1/raw/c1",
+   "files": 35,
+   "moved": false,
+   "what": "raw data of run c1"
+  }
+ ],
+ "paths_are_relative": true,
+ "protected_check": {
+  "result": "withheld",
+  "withheld": [
+   "package final (registry, provenance)",
+   "raw data of run c1"
+  ]
+ }
+}
