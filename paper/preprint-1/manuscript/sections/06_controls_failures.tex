@@ -1,0 +1,61 @@
+\section{Control studies: the placebo is an active control}
+\label{sec:placebo}
+
+The placebo was meant to be inert. It was not, and the direction of its effect changed with the model, the
+environment and the task type [C5].
+
+\begin{itemize}
+  \item \textbf{Qwen3-4B, ALFWorld.} In both valid development programs the placebo scored below no memory
+  (V5B \ev{VfiveB/placebo-none/diff}, V6 \ev{VsixQ/placebo-none/diff}; W2 \ev{WtwoQ/placebo-none/diff}). Pooling V5B
+  and V6 (\ev{pooledQwen/placebo-none/n} games, disjoint) gives \ev{pooledQwen/placebo-none/diff}
+  (\ev{pooledQwen/placebo-none/ci}). This pooling was proposed by an external audit after the results were seen
+  (issue \#231) and is post hoc; the W2 test registered afterwards was too small to settle it.
+  \item \textbf{Qwen3-4B, TextCraft.} The placebo \emph{raised} the solve rate (EM7 \ev{EMseven/placebo-none/diff},
+  \ev{EMseven/placebo-none/ci}; EM7 is a measurement problem overall, so this is descriptive).
+  \item \textbf{Claude Haiku 5.5, ALFWorld.} Overall the placebo was close to no memory (\ev{HardA/placebo-none/diff},
+  \ev{HardA/placebo-none/ci}), but in heating tasks it lowered the solve rate
+  (\ev{HardA/type/heat/placebo-none/diff}, score interval \ev{HardA/type/heat/placebo-none/cinc},
+  \ev{HardA/type/heat/placebo-none/wl} games gained/lost). Whether this replicates is \pending{REP-T20-V1B, SELFBANK-V1}.
+  \item \textbf{Claude Haiku 5.5, TextCraft.} Neutral (\ev{TCB/placebo-none/diff}).
+  \item \textbf{V3 decoder artefact.} In the first program the placebo appeared to help strongly
+  (\ev{VthreeQ/placebo-none/diff}) because the decoder returned empty answers in most no-memory episodes; this was found
+  by the laboratory's own audit, corrected in V4 by \texttt{min\_tokens}=8 (erratum CORR-V3), and later reproduced
+  independently on volunteer hardware (cell B03 run with \texttt{min\_tokens}=0).
+\end{itemize}
+
+Consequences for interpretation. In heating tasks, where Haiku's gain over the placebo is large
+(\ev{HardA/type/heat/retrieved_task-placebo/diff}), its gain over no memory is much smaller
+(\ev{HardA/type/heat/retrieved_task-none/diff}); part of the memory-versus-placebo effect there is recovery from damage
+done by the placebo. A placebo-controlled contrast answers ``does the content help, given a block of this length?'';
+a no-memory contrast answers ``does adding this block help?''. We report both and treat neither as the single truth.
+The laboratory also tested a prose placebo (\arm{placebo\_v2}, K0P, $n=\ev{KzeroP/n}$) as a candidate replacement;
+its registered decision was \emph{not better}, and solve rates there are descriptive.
+A whole-bank random-walkthrough control (community PR \#332, open) would separate ``any real walkthrough'' from
+``retrieved walkthrough'' without the filler problem.
+
+\section{Failure analysis}
+\label{sec:failures}
+
+\paragraph{Invalid programs.} V3 (empty-answer artefact) and V4 (a pre-registered format criterion was exceeded:
+answers without a valid action tag per step differed between memory and placebo by more than the
+registered tolerance of 0.03; see the V4 package README) produced the
+largest effects of the series (\ev{VfourQ/retrieved_task-placebo/diff} in V4) and are excluded from every claim. Their
+pattern -- a large effect that shrank once the instrument was fixed -- is the reason we distrust uncontrolled
+estimates, including our own exploratory runs.
+
+\paragraph{Measurement problems inside valid programs.} The V6 abstract-plan arm and the EM7 program failed
+pre-registered process criteria. EM7 also exposed that the laboratory's automatic analysis differed from the
+registered binding script (interval method, which contrasts are primary, whether truncation counts as a format
+failure). We report the binding verdict.
+
+\paragraph{Errors found by others.} Outside checks found: interval labels that were not 95\% intervals (V5B, V6;
+issue \#231, corrected by errata); two rounding errors in a V6 addendum (PR \#283); per-step artefacts in W2's process
+table, including one not in the erratum's list (PR \#311); a scoring path in which a transport failure after an empty
+completion becomes an ordinary unsolved game, and a counter that did not count doubled action tags (PRs \#240, \#241;
+no effect on published data). No published headline number was found to be wrong.
+
+\paragraph{What the agents fail at.} \pending{rule-based failure tags (PR \#333, open) and the anatomy of failed
+episodes are not yet published; a qualitative failure taxonomy is deferred.} From the published action-level
+counters we can only say that memory does not help in the two-object search task, where failures are search failures,
+and that whether heating failures are convention errors rather than search errors is an open question
+(\pending{publish per-episode convention-error counts from the action logs before making this claim}).

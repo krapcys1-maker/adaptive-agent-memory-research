@@ -1,0 +1,55 @@
+% AAMR preprint 1 -- WORKING DRAFT. Not approved for publication by the project owner or by the co-authors.
+% Every number in the text comes from generated/macros.tex (the ev macro) or a generated table, built by
+% paper/preprint-1/scripts/build_evidence.py from the published packages. Do not type results by hand.
+% Claim markers [Cn] refer to paper/preprint-1/registers/claims_evidence.md.
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{adjustbox}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{enumitem}
+\setlist{itemsep=1pt,topsep=3pt}
+
+\input{generated/macros.tex}
+\newcommand{\pending}[1]{\textcolor{orange!80!black}{\textbf{[PENDING: #1]}}}
+\newcommand{\ownerdecision}[1]{\textcolor{red!70!black}{\textbf{[OWNER DECISION: #1]}}}
+\newcommand{\arm}[1]{\texttt{#1}}
+\newcommand{\repo}[1]{\href{https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/#1}{\texttt{\detokenize{#1}}}}
+
+\title{What Do Retrieved Walkthroughs Give an LLM Agent?\\
+\large Placebo-controlled experiments with experience memory in ALFWorld and TextCraft\\
+\normalsize\textcolor{red!70!black}{WORKING DRAFT -- \today{} -- not for circulation outside the AAMR review}}
+
+\author{\ownerdecision{author list and order: proposal in \texttt{paper/preprint-1/authorship/},
+to be confirmed by the maintainer and accepted by every co-author}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\input{sections/00_abstract}
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_questions}
+\input{sections/04_methods}
+\input{sections/05_results}
+\input{sections/06_controls_failures}
+\input{sections/07_discussion_limitations}
+\input{sections/08_reproducibility_ethics}
+\input{sections/09_credit}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\input{sections/10_appendix}
+
+\end{document}

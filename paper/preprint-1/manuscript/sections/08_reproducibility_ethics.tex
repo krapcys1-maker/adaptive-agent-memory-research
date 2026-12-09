@@ -1,0 +1,47 @@
+\section{Reproducibility}
+\label{sec:repro}
+Every program's public package (\repo{data/lab/autolab-alfworld-ladder-r4-v6/} and siblings) contains
+\texttt{per\_unit.csv} (one row per game and arm with outcome and process counters), \texttt{knowledge.jsonl} (the
+laboratory's objects: program, protocol, calibration, run, result, audit, findings, decisions, with SHA-256 chains),
+\texttt{PROVENANCE.json} and a verifier (\texttt{verify\_provenance.py}); \repo{scripts/verify_autolab_packages.py}
+recomputes every number recomputable from a package. Errata live in \repo{docs/11-research-laboratory/errata/};
+frozen packages are never edited. Exploratory side runs publish per-game tables only
+(\repo{data/lab/side-runs-2026-11/}). Community cells and re-analyses are under \repo{data/contrib/}, each with a
+script.
+
+This paper is built by \repo{paper/preprint-1/scripts/build_evidence.py}: it reads only the files above, computes
+every number, table and figure, writes \texttt{derived/evidence.json} with the SHA-256 of each input, and fails if
+any interval published by the laboratory cannot be reproduced. Instructions are in
+\repo{paper/preprint-1/REPRODUCE.md}. What cannot be reproduced from public data: model outputs and prompts (private),
+the target-clustered TextCraft interval (unit-to-target map missing), per-step counts for the side runs, and the
+laboratory's power simulations beyond their recorded results. API costs of the Haiku programs are recorded per episode
+(A: \$\ev{HardA/usd}; TextCraft V1B: \$\ev{TCB/usd}).
+
+\section{Ethics and AI disclosure}
+\label{sec:ethics}
+\paragraph{Human participants and data.} No human-subject data were collected. Volunteers ran experiment cells on
+their own hardware and chose what personal information to share; only names and affiliations they gave publicly are
+used, with their consent to be confirmed before posting (Section~\ref{sec:credit}).
+
+\paragraph{Use of AI systems.} AI systems were tools in this work, not authors.
+\begin{itemize}
+  \item \textbf{Laboratory.} The AAMR laboratory is a pipeline in which language-model roles (pinned per program; e.g.\
+  Claude Fable 5.2, Claude Opus 5.5, Claude Sonnet 5.5, GPT-6.2, Gemini 4, DeepSeek V4.1 Flash and a local
+  Qwen2.5-7B, see each \texttt{protocol} object) propose designs, review instruments and audit code; deterministic code
+  freezes protocols, runs the agents and computes all statistics. The maintainer sets goals and budgets and approves
+  merges.
+  \item \textbf{Project assistants.} A bot (NIA) and a coordinator agent answer issues within published rules; a Codex
+  agent drafted the scope proposal in issue \#274.
+  \item \textbf{This manuscript.} This draft, its build script and its registers were prepared by Claude Opus 5.5 at the
+  maintainer's request, from the public repository; every empirical statement is linked to a repository source in
+  \texttt{registers/claims\_evidence.md}. Human authors must check and accept the text
+  (\ownerdecision{who reviews which section}).
+  \item \textbf{Contributors' tools.} Contributors disclosed AI assistance in their own work (e.g.\ ChatGPT/Codex for
+  the V5B parity re-check, GPT-6.2/Codex for the side-run and interval re-checks); one audit (issue \#231) was written
+  by an AI agent and is acknowledged, not credited as authorship.
+  \item \textbf{Subject model.} Claude Haiku 5.5 is a subject of the experiments; its vendor is also the vendor of the
+  drafting model.
+\end{itemize}
+
+\paragraph{Compute and cost.} Qwen3-4B programs ran on a single local GPU (see \repo{docs/research-map/VOLUNTEER_COMPUTE.md}); volunteer cells ran on
+the volunteers' own hardware; the laboratory currently runs no GPU measurements. Paid API runs used a capped budget with a per-call ledger.

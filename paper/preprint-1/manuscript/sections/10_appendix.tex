@@ -1,0 +1,65 @@
+\section{All registered contrasts}
+\label{app:contrasts}
+\begin{table}[h]
+\centering\scriptsize
+\caption{Every contrast computed from the packages: 95\% Wald interval, wins/losses, and the laboratory's registered
+interval with its critical value and state.}
+\label{tab:contrasts}
+\begin{adjustbox}{max width=\textwidth}\input{generated/tab_contrasts.tex}\end{adjustbox}
+\end{table}
+
+\section{Registered hypotheses and verdicts}
+\label{app:hypotheses}
+\begin{table}[h]
+\centering\scriptsize
+\caption{Registered expected states and the laboratory's verdicts, including refuted ones (finding objects).}
+\begin{adjustbox}{max width=\textwidth}\input{generated/tab_findings.tex}\end{adjustbox}
+\end{table}
+
+\section{Statistical details}
+\label{app:stats}
+For a contrast $A-B$ over $n$ paired units with differences $d_u\in\{-1,0,1\}$, the point estimate is
+$\bar d$ and the Wald standard error is $\sqrt{\tfrac1n\sum(d_u-\bar d)^2/n}$ (variance divided by $n$, as in the
+laboratory and the community re-checks). The floor-plan-clustered standard error sums the centred differences by floor
+plan $g$ and uses $\sqrt{G/(G-1)\sum_g(\sum_{u\in g}(d_u-\bar d))^2}/n$. The score interval is Newcombe's method~10 for
+paired proportions; the exact McNemar test is two-sided on the discordant pairs. The unit bootstrap uses 10{,}000
+resamples with seed 20261209. The laboratory's family-wise $z$ is $\Phi^{-1}(1-0.025/k)$ for $k$ treatment arms.
+
+\section{Dependency between programs}
+\begin{table}[h]
+\centering\scriptsize
+\caption{Number of shared games between published programs (game identifier without the program prefix).}
+\label{tab:dependency}
+\begin{adjustbox}{max width=\textwidth}\input{generated/tab_dependency.tex}\end{adjustbox}
+\end{table}
+
+\section{Time budget, leakage strata, community cells and exploratory runs}
+\begin{table}[h]
+\centering\scriptsize
+\caption{Haiku A at the primary end point ($T^\ast=20$) and within 50 steps (descriptive).}
+\label{tab:t50}
+\input{generated/tab_t50.tex}
+\end{table}
+\begin{table}[h]
+\centering\scriptsize
+\caption{TextCraft contrasts by leakage stratum (strata of the package arm; twin and target strata can overlap).}
+\label{tab:leakage}
+\input{generated/tab_leakage.tex}
+\end{table}
+\begin{table}[h]
+\centering\scriptsize
+\caption{Volunteer placebo-check cells (Qwen3-4B-Instruct-2507-FP8, V4 pool, 20 games each; descriptive).}
+\label{tab:cells}
+\begin{adjustbox}{max width=\textwidth}\input{generated/tab_cells.tex}\end{adjustbox}
+\end{table}
+\begin{table}[h]
+\centering\scriptsize
+\caption{Exploratory runs outside the laboratory pipeline (plans not published before data; not evidence).}
+\label{tab:side}
+\begin{adjustbox}{max width=\textwidth}\input{generated/tab_side.tex}\end{adjustbox}
+\end{table}
+
+\section{Reproduction checks}
+\label{app:checks}
+The build script's checks (that each protocol object precedes the end of its measurement, and that every published
+difference and interval is reproduced to $10^{-5}$) are listed in \texttt{paper/preprint-1/derived/CHECKS.md}.

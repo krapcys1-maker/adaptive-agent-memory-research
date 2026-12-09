@@ -1,0 +1,87 @@
+\section{Methodology and experimental design}
+\label{sec:methods}
+
+\subsection{Environments and agents}
+\paragraph{ALFWorld.} Text versions of household tasks of six types \citep{shridhar2021alfworld}: put an object
+somewhere (\emph{simple}), examine an object under a lamp (\emph{look}), clean, heat or cool an object and put it
+somewhere (\emph{clean}, \emph{heat}, \emph{cool}), and find and place two objects (\emph{two}). A unit is one game.
+Test games come from the \texttt{train} split in families disjoint from the memory bank (V3 used \texttt{valid\_seen});
+the sealed \texttt{valid\_unseen} split was never used.
+\paragraph{TextCraft.} A re-implementation of the crafting environment of ADaPT \citep{prasad2024adapt} on
+Minecraft~1.16.5 recipes; EM7 uses single targets, V1B compound units with two targets of depth 3--4, at least 30
+distractor recipes and a step budget of $\lceil 1.25\times\rceil$ the expert path. Test units are disjoint from the
+bank by target item.
+\paragraph{Models.} Qwen3-4B-Instruct-2507-FP8 served locally with vLLM (temperature 0.7, \texttt{min\_tokens}~8
+from V4 on, 50 steps, AdaMEM prompt with an admissible-action list: ``normal'' mode). Claude Haiku 5.5
+(\texttt{claude-haiku-5-5}) through the Anthropic Messages API, API-default sampling, no seed; in ALFWorld with thinking
+disabled, effort medium and ``HARD'' mode (command grammar, no admissible-action list), primary end point a win within
+$T^\ast=20$ steps of a 50-step episode; in TextCraft with native adaptive thinking. Exact settings are the
+\texttt{arms} and \texttt{domain\_params} fields of each package's \texttt{program} object.
+\pending{exact vLLM version and GPU are in unpublished server logs; the README of each package says so}
+
+\subsection{Arms}
+All memory arms share one wrapper (the AdaMEM retrieval block) and differ only in what is inside it.
+\begin{description}
+  \item[\arm{none}] No memory block.
+  \item[\arm{placebo}] Two items of neutral filler (a fixed text file, \texttt{placebo.txt}), token-matched to the
+  memory block of the same game and seed ($|\Delta|\le 3\%$ of tokens; matched with the Qwen3 tokenizer for both
+  models).
+  \item[\arm{retrieved\_task}] The two expert walkthroughs whose goal text is most similar to the game's goal
+  (content-word Jaccard; bank of 350--360 expert \texttt{train} trajectories), rendered in the agent's own history
+  format with observations.
+  \item[\arm{experience\_memory}] The released package \texttt{experience\_memory} 0.1.0 (certified commit
+  \texttt{7ec35fa4}) called through its API with the same bank and rule; in Haiku~A its block equalled the
+  \arm{retrieved\_task} block byte for byte in every game (a pre-registered contract of that arm).
+  \item[Content controls] \arm{mismatched\_type}: two walkthroughs of other task types, least goal-similar,
+  length-matched. \arm{mismatched\_target} (TextCraft): two walkthroughs whose crafting trees share no item with the
+  unit. \arm{retrieved\_steps}/\arm{retrieved\_plan} (V6): the same walkthroughs reduced to actions or to an abstract
+  plan. \arm{type\_only}/\arm{entity\_only}, \arm{retrieved\_self}, \arm{type\_rule}: \pending{REP-T20-V1B,
+  SELFBANK-V1, RULE-V1}.
+\end{description}
+
+\subsection{Design, pre-registration and analysis}
+Each program is a within-game paired design: every unit is played once in every arm with seed~0. Before measurement
+the laboratory freezes a protocol object (arms, hypotheses with expected states, SESOI $=0.12$, family size, number of
+units from a power simulation) and pins every instrument file by SHA-256; the package's \texttt{knowledge.jsonl}
+records the protocol, the run, the result and the code audit, and our build script checks that the protocol object
+precedes the end of measurement in every package (Appendix~\ref{app:checks}).
+The laboratory's primary analysis is a paired Wald interval on the per-unit difference with a family-wise $z$
+(Bonferroni over the treatment arms; $z=2.394$ for three arms) or, in V5B and V6, the critical value of the
+sequential look at which the program stopped (2.7777 and 2.4166). Following an external audit (issue \#231), these are
+now labelled as such in errata rather than as ``95\%'' intervals. A contrast is \emph{positive} if the interval
+excludes 0, \emph{practical} if its lower bound reaches the SESOI, \emph{equivalent} if it lies within $\pm$SESOI.
+A program with a failed pre-registered process criterion (format failures per step differing between arms by more than
+0.03) is a \emph{measurement problem} and supports no direction.
+
+In this paper we report, for comparability across programs, \textbf{95\% paired Wald intervals} ($z=1.96$) as the
+main summary, together with the laboratory's registered interval, a floor-plan-clustered interval for ALFWorld (games
+on the same floor plan share layout), a Newcombe score interval and an exact McNemar test
+(Appendix~\ref{app:stats}). This is a change of reporting, not of the registered decision rule: where the two
+disagree we say so. EM7 has a separately registered binding analysis (paired bootstrap with a pooled process
+criterion), which we follow.
+
+\subsection{Evidence classes}
+\label{sec:classes}
+Table~\ref{tab:programs} lists every published program of this line with the class we assign. \emph{Instrument}
+programs test the measurement, not memory. \emph{Invalid} programs are memory tests that the laboratory's own
+pre-registered criteria flag; we report them and never use them as support. \emph{Development} programs are valid but
+were designed iteratively on related game pools; \emph{acceptance}, \emph{replication} and \emph{extension} programs
+are pre-registered tests of an earlier contrast or a new question on an established instrument. No program is
+confirmatory in the strict sense: protocols are registered inside the laboratory, not with an external registry, and
+the reserved \texttt{valid\_unseen} confirmation (issue \#276) has not been run.
+\ownerdecision{disclose that the laboratory also started further programs in this line that stopped or were
+invalidated before measuring any unit (zero units, no outcome data); the list is in the private program inventory}
+
+\begin{table}[t]
+\centering\small
+\caption{Published programs used in this report (generated from \texttt{programs.py} and the packages).}
+\label{tab:programs}
+\begin{adjustbox}{max width=\textwidth}\input{generated/tab_programs.tex}\end{adjustbox}
+\end{table}
+
+\subsection{Shared data and independence}
+Programs are not independent samples. Haiku~A was run on exactly the 300 games of V6 (Table~\ref{tab:dependency});
+the pending Haiku programs reuse the V5B games (REP-T20-V1B) and A's games (SELFBANK-V1, RULE-V1). All ALFWorld
+programs draw on the same expert bank family split, and both TextCraft programs on the EM7 bank. Cross-model
+agreement on the same games is therefore evidence of robustness to the model, not to the game sample. V4, V5B, V6
+and W2 use mutually disjoint game sets; the volunteer cells use the V4 pool.

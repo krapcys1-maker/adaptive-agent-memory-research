@@ -1,0 +1,53 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{What we can say.} Two goal-similar expert walkthroughs carry information that a block of the same length
+does not: \ev{VsixQ/retrieved_task-placebo/diff} to \ev{VfiveB/retrieved_task-placebo/diff} in ALFWorld solve rate over the placebo for a 4B open model and for a small API
+model on the same games, and a larger gain in compound TextCraft tasks for the API model. The gain is located in task
+types whose solution depends on an environment convention, and it is absent where the difficulty is search. For
+Qwen3-4B it requires walkthroughs of the right task type; for Claude Haiku 5.5 in HARD mode, part of it comes from
+any walkthrough.
+
+\paragraph{What this suggests, but does not show.} The pattern is what one would expect if walkthroughs mainly
+transmit a short procedural convention (``use the lamp while holding the object'', ``heat by holding the object at
+the microwave''), in line with work on procedural abstraction
+\citep{kohar2025procedural,hu2026experiencereuse,wang2025awm}. If so, a one-sentence rule could replace the
+walkthroughs, and the useful role of experience would be to \emph{acquire} such rules automatically -- possibly from the
+agent's own successes. Both are being tested (\pending{RULE-V1, SELFBANK-V1}); until then ``memory'' in our results
+should be read as ``demonstrations of the task-type procedure''.
+
+\paragraph{Why the released package failed its acceptance test.} The most economical explanation is the composition
+of the reserved pool (Section~\ref{sec:w2}); the alternative that the package or the fresh game families differ cannot
+be excluded with these data. A pre-registered acceptance test on a type-balanced reserved pool would settle it.
+
+\paragraph{For evaluators of agent memory.} Our results agree with \citet{jia2026drivingmemory} that a no-memory
+baseline alone can mislead, and add that the opposite error is also possible: a length-matched placebo can itself help
+or harm, by task type, so a single ``memory $-$ placebo'' number can overstate (Haiku heating) or understate the
+content effect. We recommend reporting both baselines, per-type results, and a real-but-irrelevant-walkthrough control.
+
+\section{Limitations}
+\label{sec:limitations}
+\begin{enumerate}
+  \item \textbf{One seed per program and arm.} Model sampling is stochastic; game-level agreement between two Haiku
+  samples of the same arm is far from perfect (\pending{SELFBANK-V1 provides the second sample of A's games}). The
+  Qwen seed-1 re-runs are exploratory (Table~\ref{tab:side}).
+  \item \textbf{Not confirmatory.} Protocols are pre-registered inside the laboratory with timestamps and hashes, not in
+  an external registry; V5B and V6 were designed after V3/V4 on related pools; the sealed confirmation set has not been
+  used.
+  \item \textbf{Shared games.} Cross-model agreement is on the same games; the effect of the game sample is estimated
+  only within Qwen3-4B (V5B, V6, W2 disjoint).
+  \item \textbf{Two models, two environments, one retrieval rule.} Only Qwen3-4B is an open model; Claude Haiku 5.5 is
+  closed and its sampling is not seedable. TextCraft evidence for Qwen is invalid and for Haiku rests on one goal set.
+  \item \textbf{Placebo not neutral} (Section~\ref{sec:placebo}).
+  \item \textbf{Intervals.} Programs used different registered critical values; we harmonise at 95\% Wald and show
+  alternatives. Per-type estimates are small-sample and descriptive. Several analyses (pooled placebo harm, W2
+  composition, heating mechanism) are post hoc.
+  \item \textbf{Time budget.} The Haiku end point $T^\ast=20$ rewards speed; at $T=50$ the effect is smaller.
+  \item \textbf{Closed instruments.} Raw prompts, model outputs and server logs are private; the public packages carry
+  per-unit outcomes, counters and hashes, so model behaviour cannot be audited from the repository.
+  \item \textbf{Autonomous pipeline.} Designs and analyses were proposed and criticised by language-model roles; numbers
+  are computed by code, but the choice of questions and the stopping of programs reflect that pipeline, including
+  programs that stopped before measuring anything (\ownerdecision{disclosure of the zero-unit programs}).
+  \item \textbf{Same vendor.} One subject model (Claude Haiku 5.5) and the model that drafted this text (Claude Opus 5.5)
+  come from the same company.
+\end{enumerate}

@@ -1,0 +1,24 @@
+\begin{abstract}
+Retrieving earlier trajectories and placing them in an agent's prompt is a common form of ``experience memory'' for
+language-model agents, but its benefit is usually measured against an agent that sees no extra text at all. That
+comparison confounds what the memory says with the fact that the prompt became longer. We report a series of
+pre-registered paired experiments, run by an open, partly autonomous laboratory, in which an agent receives two expert
+walkthroughs retrieved by goal similarity, a block of neutral filler of the same token length in the same wrapper
+(the placebo), or nothing. In ALFWorld, retrieved walkthroughs raised the share of solved games over the placebo for
+Qwen3-4B (\ev{VfiveB/retrieved_task-placebo/diff} and \ev{VsixQ/retrieved_task-placebo/diff} in two development
+programs of \ev{VfiveB/n} and \ev{VsixQ/n} games) and for Claude Haiku 5.5 on the same \ev{HardA/n} games as the
+second program (\ev{HardA/retrieved_task-placebo/diff}, 95\% interval \ev{HardA/retrieved_task-placebo/ci}).
+The gains sit in task types that require an environment convention (cleaning, cooling, heating, inspecting under a
+lamp) and are absent in the two-object search task. The released memory package, tested on \ev{WtwoQ/n} reserved
+games, was equivalent to the placebo (\ev{WtwoQ/experience_memory-placebo/diff},
+\ev{WtwoQ/experience_memory-placebo/ci}); a post-hoc reading attributes this to a pool without the convention-heavy
+task types. The placebo itself was not neutral: it lowered the solve rate of Qwen3-4B in ALFWorld (pooled
+\ev{pooledQwen/placebo-none/diff}, post hoc), raised it in TextCraft, and harmed Claude Haiku 5.5 specifically in
+heating tasks, so effects against the placebo and against no memory can differ in size and must both be reported. In
+compound TextCraft tasks, retrieved expert solutions raised Claude Haiku 5.5's solve rate over the placebo by
+\ev{TCB/experience_memory-placebo/diff} (unit-level interval \ev{TCB/experience_memory-placebo/ci}; one goal set, one
+seed). Whether the walkthroughs carry more than a one-sentence task-type rule, and whether a bank of the agent's own
+successes matches the expert bank, are \pending{ALFWORLD-API-HAIKU-REP-T20-V1B, -SELFBANK-V1, -RULE-V1}.
+All per-game outcomes, analysis code and community re-analyses are public; this script-generated draft reproduces
+every interval the laboratory published.
+\end{abstract}
