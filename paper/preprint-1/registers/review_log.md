@@ -148,6 +148,7 @@ Status codes:
 | ID | Objection | Response | Evidence | Status |
 |---|---|---|---|---|
 | H1 | Xiao Cui (@2018cx), [PR #342 comment](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/342#issuecomment-7539894645), 2026-12-09: revise the full manuscript in an anti-defensive style (state findings directly, discuss substantive limitations where they matter); remove the standalone "What this report does not show" paragraph from the Introduction and cover its caveats in Limitations; merge the five contribution bullets into three. | Abstract, Introduction, Results, Controls and Discussion now state each finding first and directly. Caveats that concern one result stay next to it, and the general ones are collected in Limitations, which grew from 11 to 14 items (generalisation, content controls, rule versus demonstration, small samples, TextCraft). No limitation was removed, and negative, invalid and inconclusive results are still described as such. The paragraph is gone; its content is in Limitations items 1, 2 and 6. There are now three contributions. Numbers are unchanged: all 198 evidence macros are still used, the build passes 59/59 checks, and the claims register was re-checked. | commit `d479bd6` | resolved (`d479bd6`) |
+| H2 | Minchul Kang (@kangtegong), [PR #342 comment](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/342), 2026-12-09: B07 solve counts and paired contrasts match the original submission. In §5 RQ4, (1) package − none is called inconclusive while the published W2 package classifies it as equivalent; separate the registered statistical classification from the limits of its interpretation; (2) "the effect does not appear" is too strong for a positive observed difference (+4.4 pp) whose interval includes zero. | Both accepted and checked against `data/lab/autolab-alfworld-ladder-r4-v6-w2/README.md` (package − none −0.019 [−0.093, +0.054], equivalent). §5 RQ4 now gives the registered classification (equivalent) for package − none, and the interpretation sentence reads "a positive effect was not established on the residual W2 pool", stating that the observed difference was positive with an interval that includes zero. The limits of interpretation (non-representative pool) stay in the same paragraph and in Limitations. Numbers unchanged. | this commit | resolved |
 
 ## Summary
 
@@ -161,7 +162,7 @@ Counts by status across 88 objections:
 | owner | 2 |
 | rejected | 1 |
 
-Co-author comments: 1 (H1, resolved in `d479bd6`).
+Co-author comments: 2 (H1, resolved in `d479bd6`; H2, resolved in the RQ4 wording commit).
 
 Some partly items also carry an owner decision. The decisions are collected in
 `registers/readiness_checklist.md` and in the owner report. A second review round should be run on the revised text
