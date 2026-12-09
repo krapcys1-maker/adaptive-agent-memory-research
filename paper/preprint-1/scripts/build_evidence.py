@@ -398,6 +398,14 @@ def analyse_cell(c: dict) -> dict:
         if cc:
             out["contrasts"][f"{a}-{b}"] = cc
     out["_units"] = units
+    # empty-response retries per step, by arm (measurement context promised for the B03 appendix in #274)
+    retries = collections.defaultdict(lambda: [0, 0])
+    with open(path, newline="", encoding="utf-8") as fh:
+        for row in csv.DictReader(fh):
+            if row.get("empty_retries", "") != "" and row.get("steps", "") != "":
+                retries[row["arm"]][0] += int(float(row["empty_retries"]))
+                retries[row["arm"]][1] += int(float(row["steps"]))
+    out["retry_per_step"] = {a: (r / s if s else None) for a, (r, s) in retries.items()}
     return out
 
 
@@ -694,6 +702,8 @@ def macros(progs, sides, cells, extra):
         for key, cc in (c.get("contrasts") or {}).items():
             put(f"{c['key']}/{key}/diff", f3(cc["diff"]))
             put(f"{c['key']}/{key}/wl", f"{cc['wins']}/{cc['losses']}")
+        for arm, v in (c.get("retry_per_step") or {}).items():
+            put(f"{c['key']}/retry/{arm}", "--" if v is None else f"{v:.3f}")
     for k, v in extra.items():
         put(k, v)
     out += [r"\makeatother", ""]
@@ -807,6 +817,14 @@ def main():
         extra["cellsPooled/retrieved_task-placebo/diff"] = f3(m)
         extra["cellsPooled/retrieved_task-placebo/ci"] = ci3(ci)
         extra["cellsPooled/retrieved_task-placebo/n"] = str(len(vp))
+    # V5B net gains (wins - losses) of retrieved_task over placebo in clean/cool/look vs all types (2018cx, PR #239)
+    v5 = next(p for p in progs if p["key"] == "VfiveB")
+    if v5["status"] != PENDING and v5.get("by_type"):
+        net = {t: r["retrieved_task-placebo"]["wins"] - r["retrieved_task-placebo"]["losses"]
+               for t, r in v5["by_type"].items() if "retrieved_task-placebo" in r}
+        conv = sum(v for t, v in net.items() if t.startswith(("pick_clean", "pick_cool", "look_at")))
+        extra["VfiveB/netgain/convention"] = str(conv)
+        extra["VfiveB/netgain/all"] = str(sum(net.values()))
     # W2 standardised by V6 per-type effects on W2's type mix (the composition explanation)
     v6 = next(p for p in progs if p["key"] == "VsixQ")
     w2 = next(p for p in progs if p["key"] == "WtwoQ")

@@ -1,0 +1,24 @@
+# Preprint 1 (draft, not for distribution)
+
+**Status: draft, unpublished.** The author list is a proposal. Numbers marked PENDING await public packages.
+
+Draft title: *What Do Retrieved Walkthroughs Give an LLM Agent? Placebo-controlled experiments with experience
+memory in ALFWorld and TextCraft*
+
+| Path | Contents |
+|---|---|
+| `manuscript/` | LaTeX sources (`main.tex`, `sections/`, `references.bib`), plus the generated tables and figures |
+| `scripts/programs.py` | Inventory of the programs, side runs and volunteer cells used in the paper |
+| `scripts/build_evidence.py` | Recomputes every number, table and figure from `data/lab/` and `data/contrib/` |
+| `scripts/check_manuscript.py` | Static checks on the sources |
+| `derived/` | `evidence.json` (all estimates) and `CHECKS.md` (cross-checks against the lab's result objects) |
+| `registers/claims_evidence.md` | Each claim, its evidence and its status, and the claims not made |
+| `registers/literature_review.md` | Literature review and novelty assessment |
+| `registers/review_log.md` | Objections from the six reviewer roles, with responses and status |
+| `registers/missing_experiments.md` | Missing experiments, with priority, cost and value |
+| `registers/readiness_checklist.md` | What is still needed before posting |
+| `authorship/contributor_audit.md` | Contributor audit and the proposed author list |
+| `community/` | Drafts of the #274 update, the #84 cut-off notice and the invitations; **none of them posted** |
+| `REPRODUCE.md` | How to rebuild everything |
+
+The history of this draft is the git history of branch `claude/preprint-1-58b4b6`.

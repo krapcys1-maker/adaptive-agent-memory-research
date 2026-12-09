@@ -6394,6 +6394,11 @@
      ],
      "p_mcnemar": 0.375
     }
+   },
+   "retry_per_step": {
+    "none": 0.5770862800565771,
+    "placebo": 0.0014144271570014145,
+    "retrieved_task": 0.5449826989619377
    }
   },
   {
@@ -6462,6 +6467,11 @@
      ],
      "p_mcnemar": 0.375
     }
+   },
+   "retry_per_step": {
+    "none": 0.0,
+    "placebo": 0.0,
+    "retrieved_task": 0.0
    }
   },
   {
@@ -6530,6 +6540,11 @@
      ],
      "p_mcnemar": 0.25
     }
+   },
+   "retry_per_step": {
+    "none": 0.0,
+    "placebo": 0.0,
+    "retrieved_task": 0.0
    }
   }
  ],
@@ -6540,6 +6555,8 @@
   "cellsPooled/retrieved_task-placebo/diff": "+0.175",
   "cellsPooled/retrieved_task-placebo/ci": "[-0.007, +0.357]",
   "cellsPooled/retrieved_task-placebo/n": "40",
+  "VfiveB/netgain/convention": "31",
+  "VfiveB/netgain/all": "34",
   "Wtwo/v6weighted/diff": "-0.023",
   "Wtwo/v6unweighted/diff": "+0.044",
   "Wtwo/types": "simple, clean, two",

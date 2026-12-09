@@ -68,8 +68,10 @@ type. In every valid ALFWorld program the gain over the placebo is near zero or 
 (\emph{two}) and concentrated in task types that need an environment convention: cleaning and cooling for Qwen3-4B
 (V6: \ev{VsixQ/type/clean/retrieved_task-placebo/diff}, \ev{VsixQ/type/cool/retrieved_task-placebo/diff}), inspecting
 under a lamp and heating for Haiku (\ev{HardA/type/look/retrieved_task-placebo/diff},
-\ev{HardA/type/heat/retrieved_task-placebo/diff}) [C4]. A community re-analysis of V5B (PR \#239) found the same
-pattern: cleaning, cooling and lamp inspection accounted for 31 of the 34 net gains over the placebo. Per-type
+\ev{HardA/type/heat/retrieved_task-placebo/diff}) [C4]. The pattern was first reported by a community re-analysis of V5B
+(PR \#239, \repo{data/contrib/2018cx-alfworld-ladder-r4-v5b-reanalysis}): cleaning, cooling and lamp inspection
+accounted for \ev{VfiveB/netgain/convention} of the \ev{VfiveB/netgain/all} net gains over the placebo, which our
+build reproduces from the public per-game table. Per-type
 estimates rest on 30--53 games each; their score intervals are in \texttt{derived/evidence.json} and most of them
 include zero. This pattern was observed, not registered as a hypothesis, except in the pending factorial
 (\pending{REP-T20-V1B: type\_only $-$ entity\_only}).

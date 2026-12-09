@@ -52,6 +52,15 @@ resamples with seed 20261209. The laboratory's family-wise $z$ is $\Phi^{-1}(1-0
 \label{tab:cells}
 \begin{adjustbox}{max width=\textwidth}\input{generated/tab_cells.tex}\end{adjustbox}
 \end{table}
+The two validated cells differ in their measurement context. B03 (sensitivity class: vLLM 0.20.0 and the older
+game archive, run with \texttt{min\_tokens}=0) produced empty model responses that the harness retried:
+\ev{BzeroThree/retry/none} retries per step under \arm{none}, \ev{BzeroThree/retry/placebo} under \arm{placebo} and
+\ev{BzeroThree/retry/retrieved_task} under \arm{retrieved_task}. B07 (reference class, \texttt{min\_tokens}=8)
+produced \ev{BzeroSeven/retry/none}, \ev{BzeroSeven/retry/placebo} and \ev{BzeroSeven/retry/retrieved_task}. The
+B03 \arm{retrieved_task} $-$ \arm{placebo} difference (\ev{BzeroThree/retrieved_task-placebo/diff}, gains/losses
+\ev{BzeroThree/retrieved_task-placebo/wl}) therefore compares an arm with frequent empty-response retries to one with
+almost none, which is the same imbalance that invalidated V4 (Section~\ref{sec:failures}); it is reported as a
+sensitivity result only.
 \begin{table}[h]
 \centering\scriptsize
 \caption{Exploratory runs outside the laboratory pipeline (plans not published before data; not evidence).}
