@@ -45,7 +45,8 @@ Legend: [x] done · [ ] open · [~] partly done · **(O)** needs the owner's dec
 - [ ] **(O)** Paramesh-Aennam: acknowledgement or author.
 - [ ] **(O)** The maintainer's credited name and affiliation.
 - [~] Cut-off: announcement 2026-12-09, cut-off 2027-01-06 23:59 UTC (owner's approval relayed 2026-12-09); final texts in `community/FINAL-84.md`, `FINAL-274.md` and `FINAL-invitations-274.md`, to be posted through the NIA bot gate.
-- [ ] Each author accepts, chooses their credited name and approves the final text (AUTHORSHIP.md §4).
+- [~] Each author accepts, chooses their credited name and approves the final text (AUTHORSHIP.md §4). Accepted so
+  far: Xiao Cui (2018cx), 2026-12-09, #274. Final-text approval is still open for everyone.
 - [ ] **(O)** Bring CONTRIBUTORS.md up to date (separate PR).
 
 ## Technical
