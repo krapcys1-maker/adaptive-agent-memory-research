@@ -6,7 +6,7 @@ Legend: [x] done · [ ] open · [~] partly done · **(O)** needs the owner's dec
 
 - [x] Every empirical number in the text comes from `\ev{}`, built from public packages. The static check flags
   hand-typed decimals.
-- [x] The lab's intervals are reproduced: 84/84 checks in `derived/CHECKS.md` (60 Wald intervals, 3 EM7 bootstrap
+- [x] The lab's intervals are reproduced: 91/91 checks in `derived/CHECKS.md` (65 Wald intervals, 3 EM7 bootstrap
   intervals recomputed exactly, protocol timing against the end and, where recorded, the start of measurement).
 - [ ] **(O)** The hash-only instrument files of HARD-V1, EM7 and COMPOUND-V1B are published (M13, `tab_instruments`).
 - [x] Programs without a public package print PENDING. Since 2026-12-09 REP-T20-V1B, SELFBANK-V1 and RULE-V2 are
