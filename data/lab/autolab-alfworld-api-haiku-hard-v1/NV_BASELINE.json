@@ -1,0 +1,32 @@
+{
+ "package": "autolab-alfworld-api-haiku-hard-v1",
+ "fields": [
+  "PROVENANCE.json: generated_by 'AAMR coordinator lab (export)', exported_at '2026-12-09T01:41:13.376048+00:00', note",
+  "PROVENANCE.json: raw_sha256 and location of each run [('03f264e0b976184f', 'private/autolab/ALFWORLD-API-HAIKU-HARD-V1/raw/c1/raw.jsonl')]",
+  "PUBLISHED_FILES.json: private area (2 item(s))",
+  "calibration:63670908dde9550c (ok True, power_at_sesoi 0.8685, alpha_at_null 0.007, false_close_at_sesoi 0.0075, close_power_at_zero 0.6805)",
+  "cycle 1 audit:a01e004a1ec71834: checks.fresh_units (ok = True)",
+  "cycle 1 audit:a01e004a1ec71834: checks.leakage (ok = True)",
+  "cycle 1 audit:a01e004a1ec71834: checks.raw_integrity (ok = True)",
+  "cycle 1 audit:a01e004a1ec71834: checks.recompute (ok = True)",
+  "cycle 1 audit:a01e004a1ec71834: checks.rule_null_calibration (ok = True, severity info)",
+  "cycle 1 finding:14155c84144484a4 (H4-package-parity-explains-W2): level rozwojowy",
+  "cycle 1 finding:1fc18a6aaa10183f (H2-competence-ceiling-below-sesoi): level rozwojowy",
+  "cycle 1 finding:9411ce45bf147a16 (H1-transfer-practical): level rozwojowy",
+  "cycle 1 finding:de634bb6ea1c751a (H3-mismatched-null-strong-model): level rozwojowy",
+  "cycle 1 run:b6a7482d38dcae64: units_sha256 03f264e0b976184f, raw_sha256 03f264e0b976184f, runner pins, lab_code",
+  "knowledge.jsonl: original hashes of the redacted objects",
+  "per_unit.csv column n_memory_sources",
+  "report.arms[experience_memory].status = open",
+  "report.arms[mismatched_type].status = open",
+  "report.arms[retrieved_task].status = open",
+  "report: ideation = 0 item(s), sha256 4f53cda18c2b",
+  "report: model_calls = 9",
+  "report: new_variants = 0 item(s), sha256 4f53cda18c2b",
+  "report: provenance = 2 item(s), sha256 c4b0ee592759",
+  "report: role_blocks = 5 item(s), sha256 646b5d699271",
+  "report: role_calls = 9",
+  "report: role_notes = 20 item(s), sha256 c3723a0e614b"
+ ],
+ "comment": "N/V (not verifiable from the package) fields of this package, written by scripts/verify_autolab_packages.py --write-package-baseline when every verifiable number matched. The verifier fails unless the package's N/V fields equal this list."
+}
