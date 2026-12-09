@@ -53,7 +53,9 @@ UNITS_SHA256 = "ef16c88986382f51988eb974de31910f03ea95b3bc603ac18d40a385fdded3d6
 
 _spec = importlib.util.spec_from_file_location("ladder_v6_agent", V6_AGENT)
 A = importlib.util.module_from_spec(_spec)
+_dwb, sys.dont_write_bytecode = sys.dont_write_bytecode, True   # no __pycache__ in ../v6: that folder is pinned file by file
 _spec.loader.exec_module(A)
+sys.dont_write_bytecode = _dwb
 sys.path.insert(0, HERE)
 import rule_derive  # noqa: E402  (byte-identical copy of the lab's derivation)
 
