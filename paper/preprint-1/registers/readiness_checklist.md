@@ -27,9 +27,9 @@ Legend: [x] done · [ ] open · [~] partly done · **(O)** needs the owner's dec
 
 ## Review
 
-- [x] Six independent reviewer roles were run; objections and responses are in `registers/review_log.md`.
+- [~] Six independent reviewer roles are running; their objections and responses will be recorded in `registers/review_log.md`.
 - [ ] Contributors review the draft (AUTHORSHIP.md §2: every author is invited to review).
-- [ ] An outside reviewer is invited in #274 (draft in `community/`).
+- [~] Open invitation to review and join in #274 (`community/FINAL-274.md`); draft PR #342 opened 2026-12-09.
 
 ## Authorship and community
 
@@ -37,7 +37,7 @@ Legend: [x] done · [ ] open · [~] partly done · **(O)** needs the owner's dec
 - [ ] **(O)** Author list, order, and the "major contributor" question (2018cx).
 - [ ] **(O)** Paramesh-Aennam: acknowledgement or author.
 - [ ] **(O)** The maintainer's credited name and affiliation.
-- [ ] **(O)** Announce the cut-off in #84 at least 14 days in advance (draft in `community/`).
+- [~] Cut-off: announcement 2026-12-09, cut-off 2027-01-06 23:59 UTC (owner's approval relayed 2026-12-09); final texts in `community/FINAL-84.md`, `FINAL-274.md` and `FINAL-invitations-274.md`, to be posted through the NIA bot gate.
 - [ ] Each author accepts, chooses their credited name and approves the final text (AUTHORSHIP.md §4).
 - [ ] **(O)** Bring CONTRIBUTORS.md up to date (separate PR).
 

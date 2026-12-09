@@ -62,7 +62,9 @@ The order follows AUTHORSHIP.md §3:
    - Minchul Kang (kangtegong)
    - Yusyer174
 
-Borderline: Paramesh-Aennam. The recommendation is an acknowledgement; owner decision.
+Borderline: Paramesh-Aennam. They are invited to qualify before the cut-off, by completing B01 (path 1) or by a review or replication (path 3); otherwise they are acknowledged (`community/FINAL-invitations-274.md`).
+
+Cut-off: 2027-01-06 23:59 UTC, announced in #84 on 2026-12-09.
 
 Acknowledgements: moxclaw (an AI agent; described as such), doge-th, dchaudhari7177, Mr-Neutr0n, jay23606,
 henderson-01, and Paramesh-Aennam if not an author.

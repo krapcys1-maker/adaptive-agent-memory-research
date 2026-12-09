@@ -18,7 +18,7 @@ memory in ALFWorld and TextCraft*
 | `registers/missing_experiments.md` | Missing experiments, with priority, cost and value |
 | `registers/readiness_checklist.md` | What is still needed before posting |
 | `authorship/contributor_audit.md` | Contributor audit and the proposed author list |
-| `community/` | Drafts of the #274 update, the #84 cut-off notice and the invitations; **none of them posted** |
+| `community/` | Final texts of the #274 update, the #84 cut-off notice (cut-off 2027-01-06 23:59 UTC) and the invitations, to be posted by the maintainer's bot |
 | `REPRODUCE.md` | How to rebuild everything |
 
 The history of this draft is the git history of branch `claude/preprint-1-58b4b6`.
