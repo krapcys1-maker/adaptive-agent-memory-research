@@ -1,0 +1,33 @@
+{
+ "package": "autolab-alfworld-api-haiku-rep-t20-v1b",
+ "fields": [
+  "PROVENANCE.json: generated_by 'AAMR coordinator lab (export)', exported_at '2026-12-09T05:46:17.222093+00:00', note",
+  "PROVENANCE.json: raw_sha256 and location of each run [('32b9ffd096053924', 'private/autolab/ALFWORLD-API-HAIKU-REP-T20-V1B/raw/c1/raw.jsonl')]",
+  "PUBLISHED_FILES.json: private area (2 item(s))",
+  "calibration:c760ba50dec89bd2 (ok True, power_at_sesoi 0.8365, alpha_at_null 0.008, false_close_at_sesoi 0.0105, close_power_at_zero 0.639)",
+  "cycle 1 audit:bad3274d857ec85f: checks.fresh_units (ok = True)",
+  "cycle 1 audit:bad3274d857ec85f: checks.leakage (ok = True)",
+  "cycle 1 audit:bad3274d857ec85f: checks.raw_integrity (ok = True)",
+  "cycle 1 audit:bad3274d857ec85f: checks.recompute (ok = True)",
+  "cycle 1 audit:bad3274d857ec85f: checks.rule_null_calibration (ok = True, severity info)",
+  "cycle 1 finding:59eef94362bf8067 (H3): level rozwojowy",
+  "cycle 1 finding:8a4d9237d922ba54 (H2): level rozwojowy",
+  "cycle 1 finding:b7676efb4209cc57 (H4): level rozwojowy",
+  "cycle 1 finding:b838a1a9376ce874 (H1): level rozwojowy",
+  "cycle 1 run:3e6d7b640fb0f9fd: units_sha256 32b9ffd096053924, raw_sha256 32b9ffd096053924, runner pins, lab_code",
+  "knowledge.jsonl: original hashes of the redacted objects",
+  "per_unit.csv column mismatched_length_diff",
+  "per_unit.csv column n_memory_sources",
+  "report.arms[entity_only].status = open",
+  "report.arms[retrieved_task].status = open",
+  "report.arms[type_only].status = open",
+  "report: ideation = 0 item(s), sha256 4f53cda18c2b",
+  "report: model_calls = 9",
+  "report: new_variants = 0 item(s), sha256 4f53cda18c2b",
+  "report: provenance = 2 item(s), sha256 c4b0ee592759",
+  "report: role_blocks = 5 item(s), sha256 646b5d699271",
+  "report: role_calls = 9",
+  "report: role_notes = 24 item(s), sha256 f6d8da8535a3"
+ ],
+ "comment": "N/V (not verifiable from the package) fields of this package, written by scripts/verify_autolab_packages.py --write-package-baseline when every verifiable number matched. The verifier fails unless the package's N/V fields equal this list."
+}
