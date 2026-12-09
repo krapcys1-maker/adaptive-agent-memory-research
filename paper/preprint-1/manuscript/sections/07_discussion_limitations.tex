@@ -1,53 +1,68 @@
 \section{Discussion}
 \label{sec:discussion}
 
-\paragraph{What we can say.} Two goal-similar expert walkthroughs carry information that a block of the same length
-does not: \ev{VsixQ/retrieved_task-placebo/diff} to \ev{VfiveB/retrieved_task-placebo/diff} in ALFWorld solve rate over the placebo for a 4B open model and for a small API
-model on the same games, and a larger gain in compound TextCraft tasks for the API model. The gain is located in task
-types whose solution depends on an environment convention, and it is absent where the difficulty is search. For
-Qwen3-4B it requires walkthroughs of the right task type; for Claude Haiku 5.5 in HARD mode, part of it comes from
-any walkthrough.
+\paragraph{What we can say.} Two goal-similar expert walkthroughs carry information that a format-balanced block of
+the same length does not. For Qwen3-4B in ALFWorld the gain over the placebo was \ev{VsixQ/retrieved_task-placebo/diff}
+in the replication program V6 (and larger, but biased by early stopping, in V5B); under that format-balanced control
+walkthroughs of the wrong task type did not help, replicating earlier evidence that task similarity matters
+\citep{zhao2024expel,verma2024brittle}. For Claude Haiku 5.5, under a different instrument chosen for headroom, the
+gain was of similar size, and part of it came from any walkthrough. In compound TextCraft the gain for Haiku was
+larger, on one goal set and with a clustered analysis that is not public.
 
-\paragraph{What this suggests, but does not show.} The pattern is what one would expect if walkthroughs mainly
-transmit a short procedural convention (``use the lamp while holding the object'', ``heat by holding the object at
-the microwave''), in line with work on procedural abstraction
-\citep{kohar2025procedural,hu2026experiencereuse,wang2025awm}. If so, a one-sentence rule could replace the
-walkthroughs, and the useful role of experience would be to \emph{acquire} such rules automatically -- possibly from the
-agent's own successes. Both are being tested (\pending{RULE-V1, SELFBANK-V1}); until then ``memory'' in our results
-should be read as ``demonstrations of the task-type procedure''.
+\paragraph{What this suggests, but does not show.} For Qwen the gain sits in the transform task types, where a goal
+implies an appliance step, which is what one would expect if walkthroughs transmit a procedural convention
+\citep{kohar2025procedural,wang2025awm}. Three findings argue against reading this as ``a rule would do''. The
+pattern does not hold for Haiku. Hu et al.\ report that detailed trajectories are highly informative within the same
+task family, although abstractions transfer better across families \citep{hu2026experiencereuse}; our retrieval is
+within type. In the laboratory's exploratory D8 runs a one-sentence statement of the convention did not match the
+walkthroughs on V6's transform games, and a system study found raw trajectories at least as good as a compiled
+per-type procedure \citep{yu2026skillrsi}. The registered rule and content-dissection programs are \pending{RULE-V1,
+REP-T20-V1B}. Until they are published, ``memory'' in our results should be read as ``two demonstrations of the same
+task type''.
 
-\paragraph{Why the released package failed its acceptance test.} The most economical explanation is the composition
-of the reserved pool (Section~\ref{sec:w2}); the alternative that the package or the fresh game families differ cannot
-be excluded with these data. A pre-registered acceptance test on a type-balanced reserved pool would settle it.
+\paragraph{The released package.} W2 was run on the pool left after V4--V6, which the laboratory's own registered
+hypothesis predicted would show equivalence because it lacks the task types that carried the gain. It did. W2 is
+therefore uninformative about the package on a representative pool, and the package's acceptance remains open; a
+registered test on a type-balanced pool, or on \texttt{valid\_unseen}, would settle it.
 
-\paragraph{For evaluators of agent memory.} Our results agree with \citet{jia2026drivingmemory} that a no-memory
-baseline alone can mislead, and add that the opposite error is also possible: a length-matched placebo can itself help
-or harm, by task type, so a single ``memory $-$ placebo'' number can overstate (Haiku heating) or understate the
-content effect. We recommend reporting both baselines, per-type results, and a real-but-irrelevant-walkthrough control.
+\paragraph{For evaluators of agent memory.} Our results agree with \citet{jia2026drivingmemory} and \citet{he2026memorytax}
+that a no-memory baseline alone can mislead, and add a concrete reason: a length-matched filler can change the
+\emph{format} of a small model's answers, so that contrasts against no memory fail the format checks that contrasts
+against the placebo pass. We recommend reporting both baselines with process counters for each, a real-but-irrelevant
+walkthrough control in addition to a content-free one (irrelevant-trajectory controls exist already
+\citep{zhao2024expel,ferraz2026exprag,xu2026memcryst}; we show that the two kinds of control can disagree, as they did
+for Haiku), and per-type results with a pre-specified type grouping.
 
 \section{Limitations}
 \label{sec:limitations}
 \begin{enumerate}
-  \item \textbf{One seed per program and arm.} Model sampling is stochastic; game-level agreement between two Haiku
-  samples of the same arm is far from perfect (\pending{SELFBANK-V1 provides the second sample of A's games}). The
-  Qwen seed-1 re-runs are exploratory (Table~\ref{tab:side}).
-  \item \textbf{Not confirmatory.} Protocols are pre-registered inside the laboratory with timestamps and hashes, not in
-  an external registry; V5B and V6 were designed after V3/V4 on related pools; the sealed confirmation set has not been
-  used.
+  \item \textbf{Not confirmatory.} Protocols are pre-registered inside the laboratory, by language-model roles, with
+  internal timestamps and hashes, not in an external registry; V5B and V6 were designed after V3/V4 on related pools;
+  the sealed confirmation set has not been used. The laboratory rates all findings as developmental.
+  \item \textbf{Instrument changes.} The format rule changed after V4 failed; the Haiku end point was set by a pilot
+  rule revised before measurement; the TextCraft instrument was calibrated for headroom. Each is disclosed in
+  Section~\ref{sec:methods}, but together they mean that each program measured with a somewhat different instrument.
+  \item \textbf{Placebo not neutral for Qwen} (Section~\ref{sec:placebo}); contrasts against \arm{none} are
+  format-confounded for that model.
+  \item \textbf{One seed per program and arm.} Model sampling is stochastic; in Haiku~A two byte-identical arms
+  differed by up to \ev{HardA/aa/maxtype/diff} within one task type. A second sample of A's games is
+  \pending{SELFBANK-V1}. The Qwen seed-1 re-runs are exploratory (Table~\ref{tab:side}).
   \item \textbf{Shared games.} Cross-model agreement is on the same games; the effect of the game sample is estimated
-  only within Qwen3-4B (V5B, V6, W2 disjoint).
-  \item \textbf{Two models, two environments, one retrieval rule.} Only Qwen3-4B is an open model; Claude Haiku 5.5 is
-  closed and its sampling is not seedable. TextCraft evidence for Qwen is invalid and for Haiku rests on one goal set.
-  \item \textbf{Placebo not neutral} (Section~\ref{sec:placebo}).
-  \item \textbf{Intervals.} Programs used different registered critical values; we harmonise at 95\% Wald and show
-  alternatives. Per-type estimates are small-sample and descriptive. Several analyses (pooled placebo harm, W2
-  composition, heating mechanism) are post hoc.
-  \item \textbf{Time budget.} The Haiku end point $T^\ast=20$ rewards speed; at $T=50$ the effect is smaller.
-  \item \textbf{Closed instruments.} Raw prompts, model outputs and server logs are private; the public packages carry
-  per-unit outcomes, counters and hashes, so model behaviour cannot be audited from the repository.
+  only within Qwen3-4B (V5B, V6 and W2 are disjoint, but W2's pool is not representative).
+  \item \textbf{Scale.} One 4B open model and one small closed model, 200--300 \texttt{train} games per program, one
+  retrieval rule, and no comparison with published memory systems under the same harness.
+  \item \textbf{Multiplicity.} The 95\% intervals are unadjusted. Only the registered primary contrasts are inferential;
+  per-type results, the pooled placebo effect, the same-goal split, the W2 re-weighting and the D8 comparisons are
+  descriptive or post hoc.
+  \item \textbf{Time budget.} The Haiku end point $T^\ast=20$ rewards speed; at $T=50$ the point estimate is smaller.
+  \item \textbf{Closed instruments.} For several programs, notably the Haiku and TextCraft ones, the agent and
+  environment code, banks, unit lists and placebo texts are pinned by hash but not public
+  (Table~\ref{tab:instruments}); model outputs and server logs are private. The analyses can be rebuilt from the
+  public per-unit tables, but the experiments cannot be re-run by an outsider.
   \item \textbf{Autonomous pipeline.} Designs and analyses were proposed and criticised by language-model roles; numbers
   are computed by code, but the choice of questions and the stopping of programs reflect that pipeline, including
   programs that stopped before measuring anything (\ownerdecision{disclosure of the zero-unit programs}).
-  \item \textbf{Same vendor.} One subject model (Claude Haiku 5.5) and the model that drafted this text (Claude Opus 5.5)
-  come from the same company.
+  \item \textbf{Same vendor and AI-heavy verification.} One subject model (Claude Haiku 5.5) and the models that drafted
+  and reviewed this text come from the same company. Our cross-checks recompute the laboratory's numbers from the same
+  public tables; the human re-analyses by outside contributors are the only independent checks.
 \end{enumerate}

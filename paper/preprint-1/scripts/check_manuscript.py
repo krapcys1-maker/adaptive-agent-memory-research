@@ -57,6 +57,27 @@ def main():
                 if m in ("0.12", "0.18", "0.03", "0.05", "0.7", "0.025"):
                     continue  # registered design constants
                 print(f"WARN {name}:{ln}: number outside a macro: {m}  | {line.strip()[:100]}")
+    # unescaped underscores outside commands that take raw arguments, and outside math
+    raw_re = re.compile(re.escape(BS) + r"(ev|repo|ref|label|cite[tp]?|input|includegraphics|href|url)(\[[^\]]*\])?\{[^}]*\}")
+    labels, refs = set(), []
+    for p in sorted(glob.glob(os.path.join(MS, "sections", "*.tex"))) + [os.path.join(MS, "main.tex")]:
+        s = open(p, encoding="utf-8").read()
+        name = os.path.relpath(p, MS)
+        labels |= set(re.findall(re.escape(BS) + r"label\{([^}]+)\}", s))
+        refs += [(name, r) for r in re.findall(re.escape(BS) + r"(?:eq)?ref\{([^}]+)\}", s)]
+        if name == "main.tex":
+            continue
+        for ln, line in enumerate(s.split("\n"), 1):
+            if line.lstrip().startswith("%"):
+                continue
+            t = re.sub(r"\$[^$]*\$", "", raw_re.sub("", line))
+            if re.search(r"(?<!\\)_", t):
+                print(f"FAIL {name}:{ln}: unescaped underscore  | {line.strip()[:100]}")
+                failed = True
+    for name, r in refs:
+        if r not in labels:
+            print(f"FAIL {name}: reference to undefined label {r}")
+            failed = True
     print(f"{len(used_cites)} distinct citations, {len(bib)} BibTeX entries ({len(bib - used_cites)} unused)")
     print("FAILED" if failed else "OK")
     return 1 if failed else 0

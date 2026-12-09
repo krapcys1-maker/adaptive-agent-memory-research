@@ -12,9 +12,15 @@ script.
 This paper is built by \repo{paper/preprint-1/scripts/build_evidence.py}: it reads only the files above, computes
 every number, table and figure, writes \texttt{derived/evidence.json} with the SHA-256 of each input, and fails if
 any interval published by the laboratory cannot be reproduced. Instructions are in
-\repo{paper/preprint-1/REPRODUCE.md}. What cannot be reproduced from public data: model outputs and prompts (private),
-the target-clustered TextCraft interval (unit-to-target map missing), per-step counts for the side runs, and the
-laboratory's power simulations beyond their recorded results. API costs of the Haiku programs are recorded per episode
+\repo{paper/preprint-1/REPRODUCE.md}. The script also recomputes the three registered EM7 bootstrap intervals exactly. \textbf{The analyses are
+reproducible; the experiments, for several programs, are not.} Table~\ref{tab:instruments} counts, per program, the
+instrument files pinned by SHA-256 and how many of them are public: all for V5B, all but one for V6, but only about a
+third or fewer for Haiku~A, EM7 and COMPOUND-V1B, whose agent and environment code, banks, unit lists and placebo
+texts are hash-only. What cannot be reproduced from public data: model outputs and prompts (private), the binding
+target-clustered TextCraft analysis (unit-to-target map not published; the laboratory has not published its value
+either), per-step counts for the side runs, and the laboratory's power simulations beyond their recorded results.
+\ownerdecision{publish the hash-only instrument files of Haiku~A, EM7 and COMPOUND-V1B and the TextCraft
+unit-to-target map, so that the binding analysis can be recomputed} API costs of the Haiku programs are recorded per episode
 (A: \$\ev{HardA/usd}; TextCraft V1B: \$\ev{TCB/usd}).
 
 \section{Ethics and AI disclosure}
@@ -30,17 +36,21 @@ used, with their consent to be confirmed before posting (Section~\ref{sec:credit
   Qwen2.5-7B, see each \texttt{protocol} object) propose designs, review instruments and audit code; deterministic code
   freezes protocols, runs the agents and computes all statistics. The maintainer sets goals and budgets and approves
   merges.
-  \item \textbf{Project assistants.} A bot (NIA) and a coordinator agent answer issues within published rules; a Codex
-  agent drafted the scope proposal in issue \#274.
+  \item \textbf{Project assistants.} A bot (NIA) and a coordinator agent answer issues within published rules; some
+  coordinator posts appear under the maintainer's account after passing the bot's gate. A Codex agent drafted the
+  scope proposal in issue \#274.
   \item \textbf{This manuscript.} This draft, its build script and its registers were prepared by Claude Opus 5.5 at the
   maintainer's request, from the public repository; every empirical statement is linked to a repository source in
-  \texttt{registers/claims\_evidence.md}. Human authors must check and accept the text
-  (\ownerdecision{who reviews which section}).
-  \item \textbf{Contributors' tools.} Contributors disclosed AI assistance in their own work (e.g.\ ChatGPT/Codex for
-  the V5B parity re-check, GPT-6.2/Codex for the side-run and interval re-checks); one audit (issue \#231) was written
+  \texttt{registers/claims\_evidence.md}. The contributor audit, the proposed CRediT roles and the invitations to co-authors were also drafted by Claude
+  Opus 5.5. The draft was then criticised by six reviewer roles (statistics, novelty, methodology, experiments,
+  authorship, reproducibility), each an instance of the same model given only the repository; their objections and our
+  responses are logged in \texttt{registers/review\_log.md}. This is AI review of AI-drafted text and does not replace
+  human review. Human authors must check and accept the text (\ownerdecision{who reviews which section}).
+  \item \textbf{Contributors' tools.} Contributors disclosed AI assistance in their own work (e.g.\ WorkBuddy and Codex for the V5B re-analysis, PR \#239; ChatGPT and Codex for the V5B parity re-check,
+  PR \#280; GPT-6.2/Codex for the side-run and interval re-checks); one audit (issue \#231) was written
   by an AI agent and is acknowledged, not credited as authorship.
   \item \textbf{Subject model.} Claude Haiku 5.5 is a subject of the experiments; its vendor is also the vendor of the
-  drafting model.
+  drafting and reviewing model.
 \end{itemize}
 
 \paragraph{Compute and cost.} Qwen3-4B programs ran on a single local GPU (see \repo{docs/research-map/VOLUNTEER_COMPUTE.md}); volunteer cells ran on

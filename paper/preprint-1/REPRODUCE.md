@@ -5,9 +5,13 @@ calls, network access, GPU, private data or sealed data are needed.
 
 ## Requirements
 
-- Python 3.10 or later, with `numpy` and `matplotlib` (used only for the figures).
+- Python 3.12 (the build was run with 3.12.10; other versions may differ in the last digit of float sums), with
+  `matplotlib` for the figures. Everything else is the standard library. `git` must be on the path (the instrument
+  table hashes the tracked files).
 - A LaTeX distribution with `pdflatex` and `bibtex`, to typeset the PDF. The packages used are listed in
-  `manuscript/main.tex`: natbib, booktabs, adjustbox, hyperref, xcolor, graphicx, amsmath.
+  `manuscript/main.tex`: geometry, fontenc, inputenc, lmodern, microtype, amsmath, amssymb, booktabs, graphicx,
+  xcolor, adjustbox, natbib, hyperref, enumitem. The draft has not yet been typeset on the build machine (no TeX
+  installation there); `check_manuscript.py` catches undefined keys, citations, references and unescaped underscores.
 
 ## Steps
 
@@ -15,12 +19,13 @@ Run from the repository root.
 
 ```bash
 # 1. Recompute every number, table and figure from the published packages, and cross-check them against the
-#    laboratory's own result objects. Takes about 25 s.
+#    laboratory's own result objects. Takes about 15 s.
 python paper/preprint-1/scripts/build_evidence.py
-#    Expected last line: "50/50 checks passed; outputs in paper/preprint-1"
+#    Expected last line: "59/59 checks passed; outputs in paper/preprint-1"
 
 # 2. Static checks on the LaTeX sources: undefined evidence keys, missing citations, unbalanced braces, stray
-#    control characters, and decimals typed by hand.
+#    control characters, unescaped underscores, references to undefined labels, and decimals typed by hand
+#    (warnings only; the remaining warnings are quoted design constants and values quoted from package READMEs).
 python paper/preprint-1/scripts/check_manuscript.py
 #    Expected last line: "OK"
 
@@ -33,11 +38,12 @@ pdflatex main && bibtex main && pdflatex main && pdflatex main
 
 | Output | Built by | From |
 |---|---|---|
-| `manuscript/generated/macros.tex` (every `\ev{...}` number in the text) | `build_evidence.py` | `data/lab/<package>/per_unit.csv`, `result.json`, `README.md` |
+| `manuscript/generated/macros.tex` (every `\ev{...}` number in the text) | `build_evidence.py` | `data/lab/<package>/per_unit.csv`, `knowledge.jsonl` (protocol, run, result and finding objects), `registered_analysis.json` (EM7); `data/lab/side-runs-2026-11/*.csv`; `data/contrib/placebo-v4-*/` |
 | `manuscript/generated/tab_*.tex` | `build_evidence.py` | same |
 | `manuscript/figures/fig_*.pdf` | `build_evidence.py` | same |
 | `derived/evidence.json` | `build_evidence.py` | same; all intervals, including those not printed |
-| `derived/CHECKS.md` | `build_evidence.py` | our estimates compared with the laboratory's frozen result objects |
+| `derived/CHECKS.md` | `build_evidence.py` | our estimates compared with the laboratory's frozen result objects; EM7 bootstrap recomputation; protocol timing |
+| additional analyses requested by the reviewers (`registers/review_log.md`) | `scripts/review_analyses.py`, called by `build_evidence.py` | same inputs |
 
 `scripts/programs.py` is the inventory of programs and their package paths:
 
@@ -65,8 +71,17 @@ Sensitivity checks:
 
 ## Known limits of reproduction
 
-- **TEXTCRAFT-API-HAIKU-COMPOUND-V1B.** Its binding interval is clustered by target item. The public package does
-  not include the unit-to-target map, so that interval is quoted from the laboratory rather than recomputed
-  (`registers/missing_experiments.md`, M4). The unit-level interval is recomputed.
+- **TEXTCRAFT-API-HAIKU-COMPOUND-V1B.** Its registered binding analysis is a bootstrap clustered by target item.
+  The public package includes neither the unit-to-target map nor the value of that analysis, so it is neither
+  recomputed nor quoted (`registers/missing_experiments.md`, M4). The unit-level interval and design-effect
+  thresholds are computed instead.
+- **TEXTCRAFT-M5-EM7.** Its registered binding bootstrap is recomputed exactly (Python `random.Random(20261202)`, a
+  fresh generator per contrast, `randrange` draws, 10,000 resamples, order statistics 250 and 9749).
+- **Instrument code.** Several programs pin agent and environment files by SHA-256 without publishing them
+  (`manuscript/generated/tab_instruments.tex`). The analyses can be rebuilt; those experiments cannot be re-run.
+- **ALFWORLD-LADDER-R4-V3.** Its `per_unit.csv` was added to the package after the package's
+  `PUBLISHED_FILES.json` was written, so it is not covered by that file's hashes.
+- **Process-criterion bootstraps.** The laboratory's process (format) intervals are taken from the packages; their
+  bootstrap parameters are not all stated in the public packages and are not recomputed.
 - **Raw episode logs.** Some packages publish them only as SHA-256 digests. The per-game tables are public; the
   episode transcripts are not always.

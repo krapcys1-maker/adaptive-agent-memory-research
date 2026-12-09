@@ -10,19 +10,19 @@ can help or hurt for reasons unrelated to what it says, for example by changing 
 by giving the model more context to attend to, or by distracting it
 \citep{shi2023distracted,liu2024lost,cuconasu2024power,pfau2024dot}. Work on in-context learning has long used
 content-free or randomised demonstrations to separate these factors \citep{zhao2021calibrate,min2022rethinking};
-in agent-memory evaluations such controls are, to our knowledge, rare (Section~\ref{sec:related}).
-\pending{literature search result on prior placebo arms -- see registers/literature\_review.md}
+in agent-memory evaluations such controls have appeared only recently and remain rare
+\citep{jia2026drivingmemory,xu2026memcryst,yu2026skillrsi} (Section~\ref{sec:related}) [C14].
 
 This report collects the experiments of the Adaptive Agent Memory Research (AAMR) project on one narrow question:
 \emph{when an agent is shown two expert walkthroughs retrieved by goal similarity, how much of any benefit is due to
 their content rather than to the presence of a block of text, and which part of the content matters?} Every
-program compares the memory arm with a \emph{placebo} -- neutral filler matched in token length to the memory block
-of the same game and placed in the same wrapper -- and with no memory. Most programs add content controls:
-walkthroughs of another task type, walkthroughs that share the task type but no objects, and the reverse.
+program compares the memory arm with a \emph{placebo} -- content-free filler matched in token length to the memory
+block of the same game and placed in the same wrapper -- and with no memory. Most programs add content controls:
+walkthroughs of another task type or of unrelated crafting targets, and walkthroughs reduced to their actions.
 
 The experiments were designed, run and analysed by an open laboratory pipeline in which language-model roles
-propose and criticise designs while code computes all numbers from raw records, under protocols frozen before
-measurement (Section~\ref{sec:methods}). The pipeline produced invalid programs, a null acceptance test and
+propose and criticise designs while code computes all numbers from raw records, under protocols the laboratory froze before
+measurement (Section~\ref{sec:methods}); these registrations are internal, not external. The pipeline produced invalid programs, a null acceptance test and
 corrections, and we report them alongside the positive results. Outside contributors re-ran parts of the
 experiments on their own hardware and re-analysed the published tables; their checks found errors that are now
 corrected in published errata.
@@ -30,21 +30,27 @@ corrected in published errata.
 \paragraph{Contributions.} We do not claim that retrieving trajectories for an agent is new; it is not
 (Section~\ref{sec:related}). Our contributions are empirical and methodological:
 \begin{enumerate}
-  \item A placebo-controlled estimate of the benefit of two retrieved expert walkthroughs in ALFWorld for two
-  model families (Qwen3-4B, Claude Haiku 5.5), with the same games used for both models [C1, C2].
-  \item Evidence that a token-matched placebo is an \emph{active} control whose effect depends on the model, the
-  environment and the task type, so that ``memory versus placebo'' and ``memory versus no memory'' answer different
-  questions and should both be reported [C5, C6].
-  \item A decomposition of where the benefit comes from: task types that need an environment convention, not search
-  tasks, and -- for Qwen3-4B -- walkthroughs of the right task type rather than any walkthrough [C3, C4];
-  the procedure-versus-entity factorial for Claude Haiku 5.5 is \pending{REP-T20-V1B}.
-  \item A null acceptance test of a released memory package on reserved games, with a composition-based
-  explanation that we label post hoc [C7].
-  \item A fully public evidence trail: per-game outcomes, pre-registered protocols inside each package, errata,
-  community replications and re-analyses, and a build script that regenerates every number of this paper [C12].
+  \item A placebo-controlled estimate of the benefit of two retrieved expert walkthroughs in ALFWorld: for Qwen3-4B
+  in a development program and its replication on fresh games, and for Claude Haiku 5.5 under a different instrument
+  on the same games [C1, C2]. That walkthroughs of the right task type help more than others replicates earlier work
+  \citep{zhao2024expel,verma2024brittle}, now under a format-balanced control [C3].
+  \item Evidence that a token-matched placebo is not a neutral control: for a small open model it changes the format
+  of the answers, so that ``memory versus placebo'' is format-balanced while ``memory versus no memory'' is not, and
+  the two should be reported together with process counters [C5, C6].
+  \item An exploratory decomposition: for Qwen3-4B the gain sits in the task types that need an appliance step and is
+  absent in the two-object task; for Claude Haiku 5.5 it does not follow this split, and part of it comes from any
+  walkthrough [C3, C4].
+  \item An acceptance test of a released memory package that was uninformative by design -- its residual pool lacked
+  the task types that carry the gain, as a hypothesis registered before the data predicted [C7] -- and a TextCraft
+  result for Claude Haiku 5.5 on compound tasks, with an invalid TextCraft program for Qwen3-4B reported as such
+  [C8, C9].
+  \item A fully public evidence trail: per-game outcomes, internally pre-registered protocols inside each package,
+  errata, community replications and re-analyses, and a build script that regenerates every number of this paper and
+  re-checks every published interval [C12].
 \end{enumerate}
 
 \paragraph{What this report does not show.} It does not establish that the benefit generalises to other
 environments beyond the two studied, to open models other than Qwen3-4B, or to other retrieval rules; it does not
-show that walkthroughs carry more than a short task-type rule (\pending{RULE-V1}); and none of the programs is
+show whether walkthroughs carry more than a short task-type rule (exploratory evidence in Section~\ref{sec:pending};
+the registered test is \pending{RULE-V1}); and none of the programs is
 confirmatory in the sense of an externally registered, untouched test set (Section~\ref{sec:limitations}).

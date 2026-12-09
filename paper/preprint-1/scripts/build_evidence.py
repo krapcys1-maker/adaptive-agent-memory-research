@@ -188,6 +188,8 @@ def load_units(path: str, seed: str | None = None, solved_col="solved"):
         if seed is not None and r.get("seed") != seed:
             continue
         v = r[solved_col]
+        if r["arm"] in units[r["unit"]]:
+            raise ValueError(f"duplicate (unit, arm) row in {path}: {r['unit']} {r['arm']}")
         units[r["unit"]][r["arm"]] = 1 if v in ("1", "True", "true") else 0
     return units, rows
 
@@ -348,12 +350,18 @@ def analyse_program(p: dict) -> dict:
     # registered hypotheses and the lab's verdicts (finding objects), incl. refuted ones
     hyp = {h["id"]: h["payload"] for h in know.get("hypothesis", [])}
 
-    def expected(f):
+    def parent_hyp(f):
         for par in f.get("parents", []):
             if par in hyp:
-                return hyp[par].get("expected_state")
-        return f["payload"].get("predicted")
-    out["findings"] = [dict(arm=f["payload"].get("arm"), hypothesis=f["payload"].get("hypothesis"),
+                return hyp[par]
+        return {}
+
+    def expected(f):
+        h = parent_hyp(f)
+        return h.get("expected_state") or h.get("predicted") or f["payload"].get("predicted")
+    out["findings"] = [dict(arm=f["payload"].get("arm"),
+                            hypothesis=parent_hyp(f).get("id") or f["payload"].get("hypothesis"),
+                            level=f["payload"].get("level"),
                             predicted=expected(f), state=f["payload"].get("state"),
                             verdict=f["payload"].get("verdict"), diff=f["payload"].get("diff"),
                             ci=f["payload"].get("ci"), measurement_problem=bool(f["payload"].get("measurement_problem")))
@@ -615,16 +623,21 @@ def table_t50(progs):
 
 
 def table_findings(progs):
-    lines = [HEADER, r"\begin{tabular}{@{}llllrl@{}}", r"\toprule",
-             r"Program & Arm & Expected state & Lab state & Diff. & Lab verdict \\", r"\midrule"]
+    lines = [HEADER, r"\begin{tabular}{@{}lllllrl@{}}", r"\toprule",
+             r"Program & Hyp. & Arm & Expected state & Lab state & Diff. & Lab verdict \\", r"\midrule"]
     for p in progs:
         if p["status"] == PENDING or not p.get("findings"):
             continue
+        seen = set()
         for f in p["findings"]:
             v = (f["verdict"] or "--") + (" (measurement problem)" if f["measurement_problem"] else "")
-            lines.append(f"{tex_escape(p['program'])} & {arm(f['arm'] or '--')} & "
-                         f"{tex_escape(str(f['predicted']))} & {tex_escape(str(f['state']))} & "
-                         f"{f3(f['diff']) if f['diff'] is not None else '--'} & {tex_escape(v)} \\\\")
+            row = (f"{tex_escape(p['program'])} & {tex_escape(str(f['hypothesis'] or '--'))} & {arm(f['arm'] or '--')} & "
+                   f"{tex_escape(str(f['predicted'] or 'not stated'))} & {tex_escape(str(f['state']))} & "
+                   f"{f3(f['diff']) if f['diff'] is not None else '--'} & {tex_escape(v)} \\\\")
+            if row in seen:
+                continue
+            seen.add(row)
+            lines.append(row)
         lines.append(r"\addlinespace")
     lines += [r"\bottomrule", r"\end{tabular}", ""]
     return "\n".join(lines)
@@ -756,7 +769,7 @@ def figures(progs):
     ax.plot([], [], "o", color="grey", mfc="white", label="hollow: flagged invalid by the lab")
     ax.legend(loc="lower right", fontsize=6.5, frameon=False)
     fig.tight_layout()
-    fig.savefig(os.path.join(OUT_FIGS, "fig_forest.pdf"))
+    fig.savefig(os.path.join(OUT_FIGS, "fig_forest.pdf"), metadata={"CreationDate": None})
     fig.savefig(os.path.join(OUT_FIGS, "fig_forest.png"), dpi=200)
     plt.close(fig)
 
@@ -773,18 +786,18 @@ def figures(progs):
                 if r:
                     xs.append(i + (j - (len(alf) - 1) / 2) * 0.15)
                     ys.append(r["diff"])
-                    lo.append(r["diff"] - r["ci95"][0])
-                    hi.append(r["ci95"][1] - r["diff"])
+                    lo.append(r["diff"] - r["ci95_newcombe"][0])
+                    hi.append(r["ci95_newcombe"][1] - r["diff"])
             ax.errorbar(xs, ys, yerr=[lo, hi], fmt="o", ms=3, capsize=1.5, lw=0.8,
                         label=p["program"].replace("ALFWORLD-", "").replace("LADDER-R4-", ""))
         ax.axhline(0, color="black", lw=0.6)
         ax.set_xticks(range(len(ALFWORLD_TYPES)))
         ax.set_xticklabels([TYPE_SHORT[t] for t in ALFWORLD_TYPES], rotation=0)
         ax.set_title(title)
-    axes[0].set_ylabel("Paired difference (95% Wald, per type)")
+    axes[0].set_ylabel("Paired difference (95% Newcombe, per type)")
     axes[1].legend(fontsize=6, frameon=False, loc="lower left")
     fig.tight_layout()
-    fig.savefig(os.path.join(OUT_FIGS, "fig_types.pdf"))
+    fig.savefig(os.path.join(OUT_FIGS, "fig_types.pdf"), metadata={"CreationDate": None})
     fig.savefig(os.path.join(OUT_FIGS, "fig_types.png"), dpi=200)
     plt.close(fig)
 
@@ -807,16 +820,8 @@ def main():
         extra["pooledQwen/placebo-none/diff"] = f3(m)
         extra["pooledQwen/placebo-none/ci"] = ci3(ci)
         extra["pooledQwen/placebo-none/n"] = str(len(pooled))
-    # Volunteer cells B03 + B07 pooled (descriptive)
-    vp = []
-    for c in cells:
-        if c["key"] in ("BzeroThree", "BzeroSeven") and c.get("_units"):
-            vp += [d for _, d in paired(c["_units"], "retrieved_task", "placebo")]
-    if vp:
-        m, se, ci = wald(vp, Z95)
-        extra["cellsPooled/retrieved_task-placebo/diff"] = f3(m)
-        extra["cellsPooled/retrieved_task-placebo/ci"] = ci3(ci)
-        extra["cellsPooled/retrieved_task-placebo/n"] = str(len(vp))
+    # Volunteer cells are NOT pooled: VOLUNTEER_COMPUTE.md keeps reference cells (B07) and sensitivity cells (B03)
+    # apart, and the maintainer promised in #274 to keep B03's sensitivity designation (review A1, S9).
     # V5B net gains (wins - losses) of retrieved_task over placebo in clean/cool/look vs all types (2018cx, PR #239)
     v5 = next(p for p in progs if p["key"] == "VfiveB")
     if v5["status"] != PENDING and v5.get("by_type"):
@@ -836,6 +841,9 @@ def main():
         extra["Wtwo/v6unweighted/diff"] = f3(sum(eff.values()) / len(eff))
         extra["Wtwo/types"] = ", ".join(TYPE_SHORT[t] for t in mix)
         extra["Wtwo/mix"] = ", ".join(f"{TYPE_SHORT[t]} {mix[t]}" for t in mix)
+
+    import review_analyses  # analyses added in response to the reviewer roles
+    extra.update(review_analyses.run(sys.modules[__name__], progs, cells))
 
     dep_tex, dep_matrix = table_dependency(progs)
     os.makedirs(OUT_TABLES, exist_ok=True)

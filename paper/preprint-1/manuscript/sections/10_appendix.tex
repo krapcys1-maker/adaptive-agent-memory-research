@@ -2,8 +2,11 @@
 \label{app:contrasts}
 \begin{table}[h]
 \centering\scriptsize
-\caption{Every contrast computed from the packages: 95\% Wald interval, wins/losses, and the laboratory's registered
-interval with its critical value and state.}
+\caption{Every contrast computed from the packages: 95\% Wald interval, wins/losses, and the laboratory's automatic
+paired Wald interval at its critical value with its state. For EM7 and COMPOUND-V1B the binding registered analysis is
+a bootstrap (Section~\ref{sec:methods}), so their states here are not the binding verdicts; contrasts the laboratory
+did not publish are computed by us at its critical value; a state is meaningless for an arm with a measurement
+problem (V6 \arm{retrieved\_plan}).}
 \label{tab:contrasts}
 \begin{adjustbox}{max width=\textwidth}\input{generated/tab_contrasts.tex}\end{adjustbox}
 \end{table}
@@ -12,7 +15,9 @@ interval with its critical value and state.}
 \label{app:hypotheses}
 \begin{table}[h]
 \centering\scriptsize
-\caption{Registered expected states and the laboratory's verdicts, including refuted ones (finding objects).}
+\caption{Registered expected states and the laboratory's verdicts, including refuted ones (finding objects). One arm
+often carries several hypotheses with different expected states.}
+\label{tab:findings}
 \begin{adjustbox}{max width=\textwidth}\input{generated/tab_findings.tex}\end{adjustbox}
 \end{table}
 
@@ -48,27 +53,63 @@ resamples with seed 20261209. The laboratory's family-wise $z$ is $\Phi^{-1}(1-0
 \end{table}
 \begin{table}[h]
 \centering\scriptsize
-\caption{Volunteer placebo-check cells (Qwen3-4B-Instruct-2507-FP8, V4 pool, 20 games each; descriptive).}
+\caption{Volunteer placebo-check cells (Qwen3-4B-Instruct-2507-FP8, V4 pool, 20 games each; descriptive, reported
+separately as the volunteer plan requires). Each cell's hardware, vLLM version and \texttt{min\_tokens} are on its
+card in \texttt{data/contrib/}; B01 is incomplete, so its counts cover only the games played in every arm.}
 \label{tab:cells}
 \begin{adjustbox}{max width=\textwidth}\input{generated/tab_cells.tex}\end{adjustbox}
 \end{table}
 The two validated cells differ in their measurement context. B03 (sensitivity class: vLLM 0.20.0 and the older
 game archive, run with \texttt{min\_tokens}=0) produced empty model responses that the harness retried:
 \ev{BzeroThree/retry/none} retries per step under \arm{none}, \ev{BzeroThree/retry/placebo} under \arm{placebo} and
-\ev{BzeroThree/retry/retrieved_task} under \arm{retrieved_task}. B07 (reference class, \texttt{min\_tokens}=8)
+\ev{BzeroThree/retry/retrieved_task} under \arm{retrieved\_task}. B07 (reference class, \texttt{min\_tokens}=8)
 produced \ev{BzeroSeven/retry/none}, \ev{BzeroSeven/retry/placebo} and \ev{BzeroSeven/retry/retrieved_task}. The
-B03 \arm{retrieved_task} $-$ \arm{placebo} difference (\ev{BzeroThree/retrieved_task-placebo/diff}, gains/losses
+B03 \arm{retrieved\_task} $-$ \arm{placebo} difference (\ev{BzeroThree/retrieved_task-placebo/diff}, gains/losses
 \ev{BzeroThree/retrieved_task-placebo/wl}) therefore compares an arm with frequent empty-response retries to one with
-almost none, which is the same imbalance that invalidated V4 (Section~\ref{sec:failures}); it is reported as a
+almost none, which is the same empty-answer imbalance that invalidated V3 (Section~\ref{sec:placebo}); it is reported as a
 sensitivity result only.
 \begin{table}[h]
 \centering\scriptsize
-\caption{Exploratory runs outside the laboratory pipeline (plans not published before data; not evidence).}
+\caption{Exploratory runs outside the laboratory pipeline (plans not published before data; not evidence;
+statistics re-computed independently in PRs \#283 and \#288).}
 \label{tab:side}
 \begin{adjustbox}{max width=\textwidth}\input{generated/tab_side.tex}\end{adjustbox}
 \end{table}
 
+\section{Instrument files: public or pinned by hash only}
+\begin{table}[h]
+\centering\scriptsize
+\caption{Files pinned by SHA-256 in each program's run objects, and how many of them are present in the public
+repository (matched by content hash against every tracked file). Hash-only files can be verified if released but not
+inspected now.}
+\label{tab:instruments}
+\begin{adjustbox}{max width=\textwidth}\input{generated/tab_instruments.tex}\end{adjustbox}
+\end{table}
+
+\section{Other public runs of this line}
+\label{app:inventory}
+These runs are public but are not used as evidence for the research questions:
+\begin{itemize}
+  \item \textbf{Side runs and their pilots} (\repo{data/lab/side-runs-2026-11}): the DeepSeek and Mistral Nemo runs
+  and the Qwen seed-1 re-runs of Table~\ref{tab:side}, plus their qualification pilots (\texttt{ds-pilot-hard},
+  \texttt{ds-pilot-normal}, \texttt{nemo-pilot}, \texttt{nemo-1-pilot-r3}) and the two D8 one-sentence-convention runs
+  used descriptively in Section~\ref{sec:pending}.
+  \item \textbf{Haiku ceiling pilot ANT-CEIL-2} (\repo{data/lab/ant-ceil-1}, issue \#304): baseline feasibility on
+  52 development games; its stop decision led to the HARD-mode, $T^\ast$ design of Haiku~A.
+  \item \textbf{Memory display gate} (\repo{data/lab/alfworld-memory-gate-cpu-v1},
+  \repo{data/lab/alfworld-memory-gate-b07-v1}, issue \#201): a CPU replay of published pairs from V5B, V6 and W2
+  asking whether a relevance signal can decide when to show memory; neither registered criterion was met.
+  \item \textbf{EXP-PILOT-0} (\repo{data/lab/experience-pilot-v0}): an earlier pilot with a 14B local model on a
+  tool-use benchmark in which the agent's own experience gained 4 of 30 tasks and did not meet its registered threshold.
+  \item \textbf{K0P} (\repo{data/lab/autolab-alfworld-ladder-r4-k0p}): the instrument test of a prose placebo listed in
+  Table~\ref{tab:programs}.
+\end{itemize}
+
 \section{Reproduction checks}
 \label{app:checks}
-The build script's checks (that each protocol object precedes the end of its measurement, and that every published
-difference and interval is reproduced to $10^{-5}$) are listed in \texttt{paper/preprint-1/derived/CHECKS.md}.
+The build script's checks are listed in \texttt{paper/preprint-1/derived/CHECKS.md}: \ev{checks/all} checks, of which
+\ev{checks/intervals} reproduce every published difference and Wald interval to $10^{-5}$, and the others verify that
+each protocol object precedes the end of its measurement and, where the run records its work time, its estimated start;
+that the three registered EM7 bootstrap intervals are recomputed exactly (Python \texttt{random.Random(20261202)}, a
+fresh generator per contrast, 10{,}000 resamples, order statistics 250 and 9749); and that the unit tables have no
+duplicate unit--arm rows. The binding target-clustered analysis of COMPOUND-V1B cannot be checked from public data.

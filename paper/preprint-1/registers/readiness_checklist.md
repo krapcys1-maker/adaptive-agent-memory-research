@@ -6,12 +6,14 @@ Legend: [x] done · [ ] open · [~] partly done · **(O)** needs the owner's dec
 
 - [x] Every empirical number in the text comes from `\ev{}`, built from public packages. The static check flags
   hand-typed decimals.
-- [x] The lab's intervals are reproduced: 50/50 cross-checks in `derived/CHECKS.md`.
+- [x] The lab's intervals are reproduced: 59/59 checks in `derived/CHECKS.md` (41 Wald intervals, 3 EM7 bootstrap
+  intervals recomputed exactly, protocol timing against the end and, where recorded, the start of measurement).
+- [ ] **(O)** The hash-only instrument files of HARD-V1, EM7 and COMPOUND-V1B are published (M13, `tab_instruments`).
 - [x] Programs without a public package print PENDING: REP-T20-V1B, SELFBANK-V1 and RULE-V1.
 - [x] Negative and invalid results are reported: V3, V4, EM7 (measurement_problem), the W2 null result, and the
   invalid plan arm in V6.
-- [x] Programs are classified as instrument, invalid, development, acceptance, replication or extension. None is
-  confirmatory.
+- [x] Programs are classified as instrument, invalid, development, acceptance, replication or extension (V6 =
+  replication; Haiku programs = extension). None is confirmatory.
 - [x] The dependency and overlap between programs is tabulated (`tab_dependency`).
 - [ ] The REP-T20-V1B and SELFBANK-V1 packages are published (M1, M2).
 - [ ] RULE-V1 is finished and published (M3).
@@ -20,14 +22,19 @@ Legend: [x] done · [ ] open · [~] partly done · **(O)** needs the owner's dec
 
 ## Scope and novelty
 
-- [x] Literature review on OpenAlex/arXiv (`registers/literature_review.md`), with 72 verified BibTeX entries.
-- [x] No priority claim for retrieved walkthroughs or for placebo controls. Jia & Li (2026) is cited as prior work.
+- [x] Literature review on OpenAlex/arXiv (`registers/literature_review.md`), with 79 verified BibTeX entries (21 not
+  yet cited; prune before submission).
+- [x] No priority claim for retrieved walkthroughs or for placebo controls. Jia & Li, MemCryst, SkillRSI and the
+  self-simulation study are cited as prior work.
 - [x] Claims, and the claims deliberately not made, are listed in `registers/claims_evidence.md`.
 - [ ] **(O)** The title. The draft title differs from the working title posted in #274.
 
 ## Review
 
-- [~] Six independent reviewer roles are running; their objections and responses will be recorded in `registers/review_log.md`.
+- [x] Round 1 of six independent reviewer roles: 88 objections logged with responses in `registers/review_log.md`
+  (68 fixed, 13 partly, 4 open, 2 owner, 1 rejected).
+- [ ] Round 2 of the reviewer roles on the revised text.
+- [ ] Readability edit, glossary and a design figure (review X11, X15).
 - [ ] Contributors review the draft (AUTHORSHIP.md §2: every author is invited to review).
 - [~] Open invitation to review and join in #274 (`community/FINAL-274.md`); draft PR #342 opened 2026-12-09.
 
@@ -49,4 +56,4 @@ Legend: [x] done · [ ] open · [~] partly done · **(O)** needs the owner's dec
 - [ ] CITATION.cff and a release with a DOI, after the author list is final.
 - [ ] arXiv category and licence **(O)**: suggested cs.CL, with cs.AI and cs.LG as cross-lists; CC BY 4.0.
 - [x] AI-tool disclosure (§8). AI systems are not listed as authors.
-- [x] No private, SCOMP or sealed data is used.
+- [x] No private or sealed data is used.

@@ -43,19 +43,23 @@ PROGRAMS = [
          memory_arms=["retrieved_task", "mismatched_type"], placebo="placebo",
          binding_note="valid; sequential design stopped at look 2 (z = 2.7777)"),
     dict(key="VsixQ", program="ALFWORLD-LADDER-R4-V6", package="autolab-alfworld-ladder-r4-v6",
-         env="ALFWorld", model="Qwen3-4B", mode="normal, T=50", role="development",
+         env="ALFWorld", model="Qwen3-4B", mode="normal, T=50", role="replication",
          memory_arms=["retrieved_task", "retrieved_steps", "retrieved_plan"], placebo="placebo",
-         binding_note="valid; final look z = 2.4166; retrieved_plan arm has a format measurement problem"),
+         binding_note="valid; retrieved_task registered as the replication of V5B on fresh games (milestone M2), "
+                      "the steps/plan arms are development; ran to its final look (z = 2.4166); "
+                      "retrieved_plan arm has a format measurement problem"),
     dict(key="WtwoQ", program="ALFWORLD-LADDER-R4-V6-W2", package="autolab-alfworld-ladder-r4-v6-w2",
          env="ALFWorld", model="Qwen3-4B", mode="normal, T=50", role="acceptance",
          memory_arms=["experience_memory"], placebo="placebo",
          binding_note="valid; acceptance test of the released package on 206 reserved games; equivalent at ±0.12"),
     dict(key="HardA", program="ALFWORLD-API-HAIKU-HARD-V1", package="autolab-alfworld-api-haiku-hard-v1",
-         env="ALFWorld", model="Claude Haiku 5.5", mode="HARD, T*=20", role="replication",
+         env="ALFWorld", model="Claude Haiku 5.5", mode="HARD, T*=20", role="extension",
          memory_arms=["retrieved_task", "mismatched_type", "experience_memory"], placebo="placebo",
-         binding_note="valid; second model family on the V6 games (z = 2.394, family of 3)"),
+         binding_note="valid; second model family on the V6 games under a different instrument (HARD mode, T*=20 "
+                      "chosen after a ceiling pilot); lab verdict on retrieved - placebo: inconclusive at SESOI 0.12 "
+                      "(z = 2.394, family of 3)"),
     dict(key="RepB", program="ALFWORLD-API-HAIKU-REP-T20-V1B", package="autolab-alfworld-api-haiku-rep-t20-v1b",
-         env="ALFWorld", model="Claude Haiku 5.5", mode="HARD, T*=20", role="replication",
+         env="ALFWorld", model="Claude Haiku 5.5", mode="HARD, T*=20", role="extension",
          memory_arms=["retrieved_task", "type_only", "entity_only"], placebo="placebo",
          binding_note="PENDING publication: replication on the V5B games plus the procedure-vs-entity factorial"),
     dict(key="SelfC", program="ALFWORLD-API-HAIKU-SELFBANK-V1", package="autolab-alfworld-api-haiku-selfbank-v1",

@@ -1,6 +1,6 @@
 # Reproduction checks (generated)
 
-50 of 50 checks passed.
+59 of 59 checks passed.
 
 | ok | check | detail |
 |---|---|---|
@@ -54,3 +54,12 @@
 | yes | TEXTCRAFT-API-HAIKU-COMPOUND-V1B: experience_memory-none diff and lab interval reproduced | ours +0.263333 [+0.187804, +0.338863] vs published +0.263333 [+0.187804, +0.338863] (z=2.241403) |
 | yes | TEXTCRAFT-API-HAIKU-COMPOUND-V1B: mismatched_target-none diff and lab interval reproduced | ours +0.063333 [-0.014238, +0.140905] vs published +0.063333 [-0.014238, +0.140905] (z=2.241403) |
 | yes | TEXTCRAFT-API-HAIKU-COMPOUND-V1B: placebo-none diff and lab interval reproduced | ours +0.003333 [-0.071004, +0.077671] vs published +0.003333 [-0.071004, +0.077671] (z=2.241403) |
+| yes | TEXTCRAFT-M5-EM7: registered bootstrap interval for experience_memory - none recomputed (random.Random(20261202), 10000 resamples, indices 250/9749) | ours [+0.126667, +0.233333] vs registered [+0.126667, +0.233333] |
+| yes | TEXTCRAFT-M5-EM7: registered bootstrap interval for experience_memory - mismatched_target recomputed (random.Random(20261202), 10000 resamples, indices 250/9749) | ours [-0.010000, +0.093333] vs registered [-0.010000, +0.093333] |
+| yes | TEXTCRAFT-M5-EM7: registered bootstrap interval for experience_memory - placebo recomputed (random.Random(20261202), 10000 resamples, indices 250/9749) | ours [+0.050000, +0.150000] vs registered [+0.050000, +0.150000] |
+| yes | ALFWORLD-LADDER-R4-K0P: protocol object precedes the estimated START of measurement (finished_at - work_s) | protocol 11 min before the estimated start |
+| yes | ALFWORLD-LADDER-R4-V6: protocol object precedes the estimated START of measurement (finished_at - work_s) | protocol 18 min before the estimated start |
+| yes | ALFWORLD-LADDER-R4-V6-W2: protocol object precedes the estimated START of measurement (finished_at - work_s) | protocol 11 min before the estimated start |
+| yes | ALFWORLD-API-HAIKU-HARD-V1: protocol object precedes the estimated START of measurement (finished_at - work_s) | protocol 6 min before the estimated start |
+| yes | TEXTCRAFT-M5-EM7: protocol object precedes the estimated START of measurement (finished_at - work_s) | protocol 6 min before the estimated start |
+| yes | TEXTCRAFT-API-HAIKU-COMPOUND-V1B: protocol object precedes the estimated START of measurement (finished_at - work_s) | protocol 86 min before the estimated start |

@@ -1,0 +1,160 @@
+# Review log: preprint 1 (six reviewer roles)
+
+Round 1, 2026-12-09. Six independent reviewer roles read the draft at commit `0237d3d` together with the public
+repository: statistics (S), novelty and literature (N), methodology (M), a reviewer instructed to argue for
+rejection (X), authorship and credit (A), and reproducibility (R). Each role was an instance of Claude Opus 5.5 given
+only the repository and its brief. None saw another role's report or the drafting session's conclusions. This is AI
+review of an AI-drafted text, and it does not replace review by the human authors (see the AI disclosure in §8 of the
+manuscript).
+
+Verdicts:
+- S: the arithmetic is sound, the inference and labelling need fixes.
+- N: the novelty is real but narrower than claimed.
+- M: major revision.
+- X: reject in the current form.
+- A: the contributor list is complete, but there are fixes to make before the invitations.
+- R: the analysis reproduces strongly, but the experiments reproduce weakly.
+
+Status codes:
+- **fixed**: the text or code was changed as asked.
+- **partly**: fixed in part; the remainder is stated.
+- **rejected**: with the reason given.
+- **open**: needs data, a new experiment or more work.
+- **owner**: needs the maintainer's decision.
+
+"Evidence" points to the file or the generated macro that supports the response. All numbers are in
+`derived/evidence.json`.
+
+## Statistics (S)
+
+| ID | Objection (condensed) | Response | Evidence | Status |
+|---|---|---|---|---|
+| S1 | The convention-versus-search claim is made in general, but it fails for Haiku (two-object task +0.094; interaction not significant). | Restricted to Qwen as an exploratory finding, using the lab's transform split throughout. Added the transform−other difference, Cochran's Q and the Haiku non-replication. Removed from the abstract as a general claim. | `review_analyses.py` §1; `*/main/trminusot/*`, `*/main/cochranQ*`; 05 "Where the gain sits" | fixed |
+| S2 | The Haiku heating placebo harm in the abstract is a post-hoc subgroup with p = 0.064. | Removed from the abstract. Now reported with exact McNemar, Holm over the six types (0.381) and the A/A noise reference (cool +0.143, 8/1). "Recovery" is no longer claimed. | `HardA/type/heat/placebo-none/*`, `HardA/aa/*`; 06 | fixed |
+| S3 | The Qwen "active placebo" rests on inconclusive registered tests; the pooled −0.058 lies inside ±SESOI; the placebo−none format imbalance was never flagged; the TextCraft "raised" rests on the invalid EM7. | Reframed: W2 alone is inconclusive; the pooled value is non-zero but small and post hoc; added the untagged-answer mechanism; EM7 is marked descriptive and invalid. | `*/untagged/*`, `pooledQwen/*`; 06 §placebofmt | fixed |
+| S4 | V5B stopped at look 2, so its estimate is biased; its sequential schedule was not calibrated before measurement, an undisclosed deviation. | Disclosed in Methods. V6 is now the main Qwen estimate throughout. | V5B README caveats; 04 | fixed |
+| S5 | The appendix caption calls all lab intervals "registered"; EM7 and TCB have different binding analyses; the plan arm's state is meaningless. | Caption rewritten: lab automatic Wald at its critical value; EM7/TCB binding analyses differ; unpublished contrasts are computed by us; the plan-arm state is meaningless. | 10 `tab:contrasts` caption | fixed |
+| S6 | TCB: give design-effect thresholds; package−wrong-target is unregistered. | Thresholds added (4.8 for practical, 16.5 for positive). Checked against the program object: package − mismatched_target *is* a registered contrast, and mismatched_target − placebo is descriptive. The text was corrected accordingly. | `TCB/deff/*`; TCB `knowledge.jsonl` program object | partly (registration status was reversed) |
+| S7 | The T20−T50 shrinkage is not significant. | The paired shrinkage is now reported and the "a third" claim removed. | `HardA/T20minusT50/*`; 05 Time budget | fixed |
+| S8 | W2 re-weighting: −0.023 [−0.127, +0.081]; drop the equal-weights version; report V6−W2 and per-type matches. | Done. The equal-weights version was dropped from the text. | `Wtwo/*`, `V6minusW2/*`; 05 §w2 | fixed |
+| S9 | Pooling B03 with B07 contradicts the volunteer plan. | Pooling removed from the code and the text. B07 is primary and B03 a sensitivity analysis. | `build_evidence.py` (cellsPooled removed); 05 RQ1 | fixed |
+| S10 | Per-type Wald intervals are degenerate; "30–53 games" is wrong (28–122); V4 is unflagged in tab_types; the EM7 stratum display is odd. | Newcombe intervals are used in the figure. The range now comes from the macro (28–122). The V4 caption is flagged. The EM7 stratum display was not changed. | `fig_types`, `types/nmin`, `types/nmax`; 05 | partly (EM7 stratum display open) |
+| S11 | "50/50 checks" is really 41 intervals plus 9 timestamps; the TCB binding and EM7 bootstrap are unchecked. | The checks now count separately: 41 intervals, 59 checks in all. EM7 bootstrap recomputed exactly (3 checks). TCB is stated as not checkable. | `derived/CHECKS.md`; `checks/*` | fixed |
+| S12 | Haiku's generic share is about 62% of the point estimate. | Text says "part of the gain is generic; how large a part is not estimated precisely". | 05 RQ3 | fixed |
+| S13 | Report the V6 steps − task direct contrast. | Added: +0.007 [−0.050, +0.063]. | `VsixQ/retrieved_steps-retrieved_task/*` | fixed |
+| S14 | Add a multiplicity statement. | Added to Methods and Limitations. | 04, 07 | fixed |
+| S15 | SE divided by n versus n−1, CR1: negligible. | Noted; no change. The convention matches the lab and the community re-checks. | 10 app:stats | rejected (negligible, kept for comparability) |
+
+## Novelty (N)
+
+| ID | Objection | Response | Evidence | Status |
+|---|---|---|---|---|
+| N1 | The claim that no ALFWorld memory study uses a token-matched control is false: MemCryst, SkillRSI and self-simulation do. | Claim withdrawn. Narrowed to: per-game token-matched content-free filler in the same wrapper, plus wrong-type/target walkthroughs and per-arm process counters, on two model families. Added C14 marker and citations. | 01, 02; `claims_evidence.md` C14 | fixed |
+| N2 | SkillRSI: the placebo's sign depends on the environment; raw trajectories are at least as good as a per-type procedure. | Cited in Controls, RQ6 and Discussion. | 05 RQ6, 06, 07 | fixed |
+| N3 | MATE: action normalisation is the main mechanism. | Cited at actions-only and at Haiku's generic gain. | 05 RQ3 | fixed |
+| N4 | `retrieved_task` is the ReAct protocol; C3 replicates ExpeL and Verma; irrelevant controls exist already. | Stated in Methods, RQ3, Contributions and Discussion. | 04, 05, 01, 07 | fixed |
+| N5 | The per-type localisation is stated as fact; DICE shows large two-object gains. | Labelled exploratory and Qwen-only; DICE cited. | 05 | fixed |
+| N6 | ExpRAG is mis-described. | Description corrected. | 02 | fixed |
+| N7 | Hu et al.: detailed trajectories are informative within a task family. | Added in Related work and Discussion. | 02, 07 | fixed |
+| N8 | The contributions omit TextCraft and lack the C14 marker. | Added. | 01 | fixed |
+| N9 | No TextCraft related work. | ADaPT and the dual-memory agent cited. | 02 | fixed |
+| N10 | Uncited bibliography entries; Memory Tax. | MATE and Memory Tax cited. 21 entries remain uncited; to be pruned at submission. | `check_manuscript.py` count | partly |
+| N11 | Hajimiri matches the compute budget, not filler. | Corrected. | 02 | fixed |
+
+## Methodology (M)
+
+| ID | Objection | Response | Evidence | Status |
+|---|---|---|---|---|
+| M1 | The validity rule changed after V4 failed; under V4's rule the V6 steps arm fails. | Disclosed in Methods with both rules. The process-table values are quoted, our recomputation added, and C3 qualified. | V6 README process table; `VsixQ/v4rule/*`; 04 | fixed |
+| M2 | The W2 composition explanation was registered (H2) and supported, so it is not post hoc; the pool is a residual. | Reframed: W2 is uninformative by design, not a null. The registration is stated. | W2 finding objects; 05 §w2, 07 | fixed |
+| M3 | Haiku A is not a replication: ANT-CEIL, the T* revision and DS-HARD-1; the lab verdict is inconclusive; V6 is the registered replication. | Haiku A reclassified as an extension and V6 as a replication. A paragraph on how the instrument was chosen was added. The inconclusive verdict is stated. | `programs.py`; `HardA` program object `pilot.supersedes`; 04, 05 | fixed |
+| M4 | The convention category drifts and is post hoc; the Haiku scout prediction failed. | The lab's transform split is used everywhere; the claim is exploratory and Qwen-only. | 04, 05 | fixed |
+| M5 | Heat placebo harm: Cochran Q across types p ≈ 0.41. | Reported. | `HardA/plnone/cochranQ*`; 06 | fixed |
+| M6 | Contrasts against none fail the format criterion; format disruption is the likely mechanism. | Adopted as the central control finding (C5, C6). | `*/untagged/*`; 06 §placebofmt | fixed |
+| M7 | "Disjoint by family" covers only scenes; exact goal overlap affects 51% of games; the same-goal split is missing. | Section added with the type-stratified split. We could not confirm from the public package that Haiku A *registered* its same-goal split, so that claim is not made. | `*/samegoal/*`; 05 §samegoal | partly (registration of the Haiku split not verified) |
+| M8 | TCB: 60 targets with up to 10 units each, a deviation from the plan; budget and calibration. | Disclosed. | TCB program object `target_reuse`, `units_per_target_max`; 04 | fixed |
+| M9 | V5B early stop: lead with V6. | Done. | 00, 05, 07 | fixed |
+| M10 | The SESOI is close to the effect; power overrides. | Disclosed (`run_despite_power_block` in V5B, V6 and Haiku A). | 04 | fixed |
+| M11 | `mismatched_type` repeats a few walkthroughs, so relevance is confounded with exposure. | Disclosed. An exposure-sensitivity analysis was not run. | 04, 05 | partly (analysis open) |
+| M12 | Haiku tokenizer: the placebo is about 14% longer. | Disclosed with first-step token counts. | `HardA/step0tokens/*`; 04 | fixed |
+| M13 | Pre-registration was checked against the end of measurement only; EM7's analysis was fixed during measurement. | Added a check against the estimated start (6–86 min in six packages); "internally pre-registered"; EM7 timing disclosed. | `*/protocolgap`; 04 | fixed |
+| M14 | "Reproduces every interval" is overstated. | Narrowed. | 00, 05, 10 | fixed |
+| M15 | The B03 retry imbalance is V3's artefact, not V4's. | Corrected. | 10 | fixed |
+| M16 | The "search" label is unsupported; W2's H3 gives another mechanism. | The "search" label was dropped and H3 cited as the lab's hypothesis. | 06 | fixed |
+| M17 | The abstract's "raised in TextCraft" uses the invalid EM7. | Removed. | 00 | fixed |
+
+## Rejection reviewer (X)
+
+| ID | Objection | Response | Evidence | Status |
+|---|---|---|---|---|
+| X1 | The Qwen placebo is cycled meta-text; all contrasts against none fail the format criterion; no established benefit over none. | Accepted: C5/C6 now say exactly this. The placebo contrast is format-balanced and remains the primary evidence. | 04, 05, 06 | fixed |
+| X2 | W2 is the only fresh-pool test and its pool was known in advance; "in line with" is selective. | The registration and the residual nature of the pool are disclosed. The W2-proportion prediction is reported with its interval, and the observed value lies inside it. "Reserved" was replaced. | 05 §w2 | fixed |
+| X3 | The type claim is false for Haiku; the taxonomy drifts; per-game seed correlation is weak. | Qwen-only, one taxonomy, and the seed-correlation caution added. | 05 | fixed |
+| X4 | Haiku A is not a replication (ANT-CEIL headroom design). | Reclassified as an extension. | 04 | fixed |
+| X5 | Omitted data: D8, the side-run pilots, ANT-CEIL, the memory gate, EXP-PILOT-0, zero-unit programs. | D8 added as an exploratory RQ6 section; the inventory appendix lists the rest. Zero-unit programs need the owner's decision. | 05 §pending; 10 app:inventory | partly (zero-unit disclosure: owner) |
+| X6 | Pre-registration is internal; checks against the end only; multiple expectations per arm; power overrides; 95% Wald is not the registered analysis. | All disclosed in Methods. | 04 | fixed |
+| X7 | V5B bias, clustering, multiplicity, heat subgroup. | Disclosed or reframed (see S2, S4, S14). | — | fixed |
+| X8 | TCB tuned instrument; the content control is inconclusive; twins; thinking almost never used. | Disclosed; the registration status of the TCB contrasts was corrected (see S6). | 04, 05 | fixed |
+| X9 | Exact goal overlap. | See M7. | 05 §samegoal | fixed |
+| X10 | Not finished: PENDING in the abstract; compile error from an underscore. | PENDING removed from the abstract. Underscore fixed, and `check_manuscript.py` now fails on unescaped underscores and dangling references. A real LaTeX compile has not been run on this machine. | `check_manuscript.py` | partly (no TeX compile run) |
+| X11 | Reads as a lab notebook. | The narrative was restructured around V6, controls and limitations. A full edit for readability is still needed. | — | open |
+| X12 | EM7 and heat in the abstract. | Removed. | 00 | fixed |
+| X13 | Bank split wording; "30–53"; B03 pooled; duplicate rows in tab_findings; W2 placebo−none. | Fixed (bank swap disclosed; range macro; no pooling; rows deduplicated). | 04, `tab_findings.tex` | fixed |
+| X14 | Scale is thin. | Stated in Limitations. | 07 | fixed |
+| X15 | Readability: glossary and a design figure. | Not done. | — | open |
+| X16 | Circular, AI-dominated verification. | Stated in Limitations and the AI disclosure. Human checks by contributors are named as the only independent ones. | 07, 08 | fixed (disclosed) |
+| X17 | Haiku tokens. | See M12. | — | fixed |
+
+## Authorship (A)
+
+| ID | Objection | Response | Evidence | Status |
+|---|---|---|---|---|
+| A1 | Pooling B03 with B07 breaks VOLUNTEER_COMPUTE. | Removed (see S9). | — | fixed |
+| A2 | B01 handling is contradictory: counts are shown, the acknowledgement says "not used". | The table shows B01 as incomplete and not pooled. Whether showing its counts counts as reliance (authorship path 2) is the maintainer's call. | `authorship/contributor_audit.md` | owner |
+| A3 | B01 path 1 is likely unattainable; the B01 card is off the reference configuration. | Recorded in the audit. The coordinator was asked to correct the invitation (do not offer path 1). | audit; `community/posted/INV-P*` | partly (posted text correction is with the coordinator) |
+| A4 | CRediT credits unused tools; several PRs are not cited in the text. | Yusyer174's Software role removed (tools acknowledged). #280, #303, #316, #242, #283 and #288 are now cited where relied on. | 04, 06, 09, 10 | fixed |
+| A5 | The #274 promises: per-type paired counts. | Net gains by type are in the text (macros); Newcombe intervals and gains/losses are in evidence.json. Ask 2018cx to check. | `VfiveB/netgain/*` | partly (contributor check pending) |
+| A6 | Scope expanded beyond the reviewed outline. | To be stated in the #274 update; the audit is to be re-run at the final scope. | — | owner |
+| A7 | moxclaw's "not eligible" rests on an unpublished rule; drop "Fork". | Now based on its own request plus the AI-tools policy; platform name removed. | 09 | fixed |
+| A8 | CRediT degrees missing; Writing–review should go to every author who reviews the final draft. | Degrees present; Writing–review conditioned on reviewing the final draft. | 09 | fixed |
+| A9 | AI disclosure gaps. | Added: coordinator posts, AI-drafted audit and invitations, the six AI reviewer roles, contributors' tools (#239, #280). | 08 | fixed |
+| A10 | Report W2 placebo−none on its own first. | Done: −0.063 [−0.131, +0.004], containing both 0 and −0.06. | 06 | fixed |
+| A11 | The tab:cells caption is wrong for B01. | The caption now points to each cell's card and says B01 counts cover games with all arms. | 10 | fixed |
+| A12 | "Not in the erratum's list" versus "added to the erratum". | Harmonised: "since added to the erratum by addendum". | 05, 06, 09 | fixed |
+| A13 | The CONTRIBUTORS gap list omits moxclaw. | To be added in the audit. | audit | open |
+| A14 | Pin the AUTHORSHIP.md commit; decide credit against the text at cut-off. | To be added in the audit. | audit | open |
+
+## Reproducibility (R)
+
+| ID | Objection | Response | Evidence | Status |
+|---|---|---|---|---|
+| R1 | Instrument files are hash-pinned but not public. | Generated table of pinned versus public files per program; §8 rewritten. Publishing the files needs the owner. | `tab_instruments.tex`; 08 | partly (publication: owner) |
+| R2 | TCB's binding clustered analysis is neither recomputable nor quoted; REPRODUCE.md is wrong. | Stated in the text; REPRODUCE.md corrected. The map and the value need publishing (owner). | 05, 08; `REPRODUCE.md` | partly (owner) |
+| R3 | Unescaped underscore causes a compile error. | Fixed; added a check. | `check_manuscript.py` | fixed |
+| R4 | The vLLM/GPU PENDING is wrong; decoding details exist. | Replaced with the reference configuration and the decoding parameters. | 04; `docs/research-map/VOLUNTEER_COMPUTE.md` | fixed |
+| R5 | The EM7 registered bootstrap was copied, not checked. | Recomputed exactly in the build (3 checks). | `CHECKS.md` | fixed |
+| R6 | Pre-registration versus measurement start. | Check added (see M13). | `*/protocolgap` | fixed |
+| R7 | Cite the tools paths. | Cited (`tools/alfworld_ladder/v5b`, `v6`, `tools/experience_memory`). | 04 | fixed |
+| R8 | "30–53" and "93 recomputable numbers". | Both corrected or removed. | 05 | fixed |
+| R9 | Float sums differ between Python 3.11 and 3.12; pin the version or use fsum. | Python 3.12 is stated in REPRODUCE.md. fsum is not used. | `REPRODUCE.md` | partly |
+| R10 | PDF CreationDate. | Figures are saved without CreationDate. | `build_evidence.py` | fixed |
+| R11 | REPRODUCE.md inaccuracies. | Corrected. | `REPRODUCE.md` | fixed |
+| R12 | V3 per_unit.csv was added later and is not in PUBLISHED_FILES.json. | Noted in REPRODUCE.md. | `REPRODUCE.md` | fixed (disclosed) |
+| R13 | load_units: duplicates and seed. | Raises on a duplicate (unit, arm). | `build_evidence.py` | fixed |
+| R14 | PENDING programs; the process-bootstrap parameters are unstated. | PENDING programs are listed in §pending. The process bootstrap parameters could not be found in the public packages; REPRODUCE.md says so. | `REPRODUCE.md` | partly |
+
+## Summary
+
+Counts by status across 88 objections:
+
+| Status | Count |
+|---|---:|
+| fixed | 68 |
+| partly | 13 |
+| open | 4 |
+| owner | 2 |
+| rejected | 1 |
+
+Some partly items also carry an owner decision. The decisions are collected in
+`registers/readiness_checklist.md` and in the owner report. A second review round should be run on the revised text
+before any public posting of the PDF.
