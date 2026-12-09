@@ -4,7 +4,7 @@
 
 Cost estimates come from the published API ledgers:
 
-- HARD-V1 (ALFWorld, Claude Haiku 4.5): 1500 episodes for 8.02 USD, about **0.0053 USD per episode**
+- HARD-V1 (ALFWorld, Claude Haiku 5.5): 1500 episodes for 8.02 USD, about **0.0053 USD per episode**
   (`\ev{HardA/usd}`).
 - COMPOUND-V1B (TextCraft): 1200 episodes for 10.48 USD, about **0.0087 USD per episode**.
 
