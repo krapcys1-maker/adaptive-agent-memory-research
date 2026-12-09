@@ -1,0 +1,149 @@
+# RULE-V2 on your own GPU: rule, demonstration or own experience
+
+This folder lets you repeat the lab program
+[ALFWORLD-API-HAIKU-RULE-V2](../../../data/lab/autolab-alfworld-api-haiku-rule-v2/README.md) with an open model that
+you serve yourself with vLLM. The lab ran it with one model, Claude Haiku 5.5, through the API. Whether the pattern
+holds for open models of other sizes is the open question.
+
+**What the lab found with Claude Haiku 5.5** (300 ALFWorld games, solved = won within 20 steps, one sample per arm):
+
+| arm | what the agent sees before every step | solved |
+|---|---|---|
+| `none` | nothing | 0.670 |
+| `placebo` | neutral filler text, as long as the `retrieved_task` block | 0.570 |
+| `retrieved_task` | 2 expert walkthroughs of the most similar goals | 0.793 |
+| `retrieved_self` | 2 of the model's own earlier successful episodes, same retrieval rule | 0.783 |
+| `type_rule` | the procedure of the goal's task type (below), padded with the filler to the same length | 0.637 |
+| `type_rule_bare` | the same procedure, no filler | 0.670 |
+
+The coordinator's registered arm-versus-arm analysis gives `retrieved_task` − `type_rule` = +0.157
+(multiplicity-adjusted interval [+0.092, +0.221]), `type_rule_bare` − `none` = 0.000 and `retrieved_self` −
+`retrieved_task` = −0.010 (both inside the equivalence margin of 0.12). In words: for this model, concrete
+episodes helped and a short task-type procedure did not; the model's own successes were as useful as expert
+walkthroughs; and the filler itself cost 10 points against no memory. That is one model in one environment.
+
+## The arms
+
+- `none`, `placebo` and `retrieved_task` are the V6 arms, run by the public V6 runner (`../v6/src/agent.py`,
+  imported unchanged) on the V6 expert bank (`../v6/data/bank.jsonl`).
+- `type_rule` shows one item per task type from [`rule/type_rules.json`](rule/type_rules.json) (SHA-256
+  `e7961f036b30a2fca6f515db0d2b4c2d0f2eef3940e034536d7a2365dac5a8f2`). The rules were derived by code, with no
+  model and no hand-written rule text, from the V6 expert bank and frozen before any episode: the steps present in
+  at least 80% of a type's expert walkthroughs, in median order, with symbols for the object and the game-dependent
+  places, and the type's fixed appliance by name (for example the microwave for heating). The task type comes from
+  the goal text, never from the game id. Example (heating):
+
+  ```
+  Task type: heat some O and put it in R / put a hot O in R.
+  Procedure (the steps common to the expert solutions of this type; O = the object named in the task, R = the receptacle named in the task, P = the place where O is found):
+  - go to P
+  - take O from P
+  - go to microwave
+  - heat O with microwave
+  - go to R
+  - move O to R
+  ```
+
+  The block is padded with the V6 filler items (filler first, rule last) to the token length of the
+  `retrieved_task` block of the same game and seed, as the padded V6 arms are.
+- `type_rule_bare` is the same rule item with no filler and no length match. In the lab it was a descriptive arm.
+- `retrieved_self` needs a **self bank built from your own model** (stage 1 below). Its two episodes are chosen by
+  the same goal-similarity rule as `retrieved_task`. They are trimmed to the `retrieved_task` length (no-op steps
+  first, the winning step always kept) and padded with the filler.
+
+`src/rule_derive.py` is the lab's derivation, byte for byte (its SHA-256 is recorded inside the rules file).
+`python src/rule_agent.py check-rules` derives the rules again from the public V6 bank and checks that the result
+is identical to the frozen file, byte for byte.
+
+## The games
+
+[`data/units.json`](data/units.json) (SHA-256 `ef16c88986382f51988eb974de31910f03ea95b3bc603ac18d40a385fdded3d6`)
+lists the 300 `train` games of RULE-V2, the games in the published `per_unit.csv`. They are a subset of
+`../v6/data/units.json`, and no game shares a family with a bank walkthrough. Stage 1 runs on the 350 bank games
+themselves, as the lab did, so a self-bank episode never comes from a test game's family. No `valid_seen` or
+`valid_unseen` game is used, and the runner refuses any game outside these two lists.
+
+## The prompt
+
+- `--prompt hard` (the default) is the prompt of the Haiku programs. It has the V6 step template with the
+  admissible-action list replaced by a short command grammar, and ends with a one-line "reply with one action in
+  `<action>` tags" instruction (no reasoning request). This is what RULE-V2 measured.
+- `--prompt v6` is the V6 prompt: the admissible-action list, step-by-step reasoning in `<think>` tags and the
+  format reminder. Use it if your model solves almost nothing in HARD mode (`none` below about 0.15 within 20 steps
+  on your first block). Report it as a different setup.
+
+Every episode runs up to `--max-steps` (default 50, as the lab). `solved` means won within `--t-star` steps
+(default 20). Each record also keeps `won_step`, so success within 10, 30, 40 or 50 steps can be computed later.
+`--max-steps 20` cuts the cost of failed episodes and gives the same `solved` at T* = 20, but loses the later step
+limits.
+
+## Running it
+
+You need the environment of the V6 runner (ALFWorld 0.4.2, TextWorld 1.7.0, the `json_2.1.2_tw-pddl` game archive
+that `alfworld-download` extracts into a folder named `json_2.1.1`; see [`../v6/SETUP_SAME.md`](../v6/SETUP_SAME.md))
+and a vLLM server for your model. The runner uses vLLM's `/tokenize` endpoint for every length match, so the
+lengths are counted in your model's own tokens. Other OpenAI-compatible servers do not have that endpoint.
+
+```bash
+cd tools/alfworld_ladder/rule_v2
+python src/rule_agent.py check-rules          # CPU, no model: must end with "fresh derivation identical: True"
+
+# your model, served on port 8001 (any vLLM flags that fit your GPU)
+python -m vllm.entrypoints.openai.api_server --model <your model> --served-model-name <name> \
+  --host 127.0.0.1 --port 8001 --max-model-len 16384 --seed 0
+export LADDER_VLLM=http://127.0.0.1:8001 LADDER_MODEL=<name>
+
+# one block of 20 games x the four core arms (the block number is assigned in the issue thread)
+python src/rule_agent.py batch --block 3 --arms none,placebo,retrieved_task,type_rule,type_rule_bare --out batch.jsonl
+python src/rule_agent.py run --batch batch.jsonl --out records.jsonl --data-root "$ALFWORLD_DATA/json_2.1.1" --parallel 16
+python src/rule_agent.py summary --records records.jsonl
+```
+
+`run` appends to `records.jsonl` and skips jobs that already have a record, so an interrupted run is resumed with
+the same command. An episode that fails (server error, timeout) is printed to stderr and not written. Run the same
+command again to retry it.
+
+**`retrieved_self` (optional, two stages).**
+
+```bash
+# stage 1: arm none on the 350 bank games (7 blocks of 50), 50 steps; won episodes keep their trajectory
+python src/rule_agent.py batch --self-build --out build_batch.jsonl
+python src/rule_agent.py run --batch build_batch.jsonl --out build_records.jsonl --data-root "$ALFWORLD_DATA/json_2.1.1"
+python src/rule_agent.py self-bank --records build_records.jsonl --out self_bank.jsonl
+# stage 2: the main arms, with retrieved_self
+python src/rule_agent.py batch --block 3 --out batch.jsonl          # all six arms
+python src/rule_agent.py run --batch batch.jsonl --out records.jsonl --self-bank self_bank.jsonl --data-root "$ALFWORLD_DATA/json_2.1.1"
+```
+
+`self-bank` prints how many stage-1 games were won within 20 steps. The lab required this share to lie in
+[0.15, 0.85]. Outside that band the self bank is too small, or the games are too easy for the model, and the
+comparison says little.
+
+**Cost.** We have not timed it on open models. Each episode makes at most 50 model calls. In HARD mode the answers
+are a few tokens long, so prompt processing dominates. Please report your own times. As a rough guide from the V6
+run, a 4B model averaged about 84 s of batch time per episode on one RTX 3060 with longer, reasoning answers. That
+puts one block of 20 games × 5 arms (100 episodes) at a few GPU hours, and all 300 games × 6 arms at a few days on a
+single consumer card.
+
+## Submitting
+
+Comment on the issue first. Run only the block you are assigned (the issue says how blocks are given out). Then
+open a pull request adding `data/contrib/rulev2-<model-slug>-<your-login>-b<block>/` with:
+
+- `batch.jsonl` and `records.jsonl` (and `build_batch.jsonl`, `build_records.jsonl`, `self_bank.jsonl` for
+  `retrieved_self`), unedited;
+- `card.json` and `summary.json`, written by
+  `python src/rule_agent.py summary --records records.jsonl --card-dir data/contrib/<your folder>`. The card records
+  the model name, the vLLM version, the GPU (if `nvidia-smi` is present), the settings and the SHA-256 of every
+  instrument file. Add the model's exact revision, the quantisation and the vLLM flags in a short `README.md`;
+- every started run, including an interrupted one, marked as such.
+
+Use relative paths only. The records hold the full action sequence of every episode, so the maintainer can replay
+them on the CPU and recompute `won`, `won_step` and the retrieved entries, as for every volunteer cell
+([how results are checked](../../../docs/research-map/VOLUNTEER_COMPUTE.md#how-results-are-checked)).
+
+## Tests
+
+`tests/test_alfworld_ladder_rule_v2.py` (CPU only, faked token counts) checks the pinned digests, the byte-identical
+re-derivation of the rules, the game list, the block of every arm in both prompt modes, the self-bank trimming,
+the job checks and the summary.
