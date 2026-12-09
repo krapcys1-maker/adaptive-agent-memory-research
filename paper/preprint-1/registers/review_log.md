@@ -143,6 +143,12 @@ Status codes:
 | R13 | load_units: duplicates and seed. | Raises on a duplicate (unit, arm). | `build_evidence.py` | fixed |
 | R14 | PENDING programs; the process-bootstrap parameters are unstated. | PENDING programs are listed in §pending. The process bootstrap parameters could not be found in the public packages; REPRODUCE.md says so. | `REPRODUCE.md` | partly |
 
+## Co-author comments
+
+| ID | Objection | Response | Evidence | Status |
+|---|---|---|---|---|
+| H1 | Xiao Cui (@2018cx), [PR #342 comment](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/342#issuecomment-7539894645), 2026-12-09: revise the full manuscript in an anti-defensive style (state findings directly, discuss substantive limitations where they matter); remove the standalone "What this report does not show" paragraph from the Introduction and cover its caveats in Limitations; merge the five contribution bullets into three. | Abstract, Introduction, Results, Controls and Discussion now state each finding first and directly. Caveats that concern one result stay next to it, and the general ones are collected in Limitations, which grew from 11 to 14 items (generalisation, content controls, rule versus demonstration, small samples, TextCraft). No limitation was removed, and negative, invalid and inconclusive results are still described as such. The paragraph is gone; its content is in Limitations items 1, 2 and 6. There are now three contributions. Numbers are unchanged: all 198 evidence macros are still used, the build passes 59/59 checks, and the claims register was re-checked. | commit `d479bd6` | resolved (`d479bd6`) |
+
 ## Summary
 
 Counts by status across 88 objections:
@@ -154,6 +160,8 @@ Counts by status across 88 objections:
 | open | 4 |
 | owner | 2 |
 | rejected | 1 |
+
+Co-author comments: 1 (H1, resolved in `d479bd6`).
 
 Some partly items also carry an owner decision. The decisions are collected in
 `registers/readiness_checklist.md` and in the owner report. A second review round should be run on the revised text
