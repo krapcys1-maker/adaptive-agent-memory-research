@@ -17,8 +17,8 @@ list is confirmed by the maintainer at the cut-off.
 
 Your work qualifies through three independent paths:
 
-- **Path 1:** the validated placebo-check cell B03 (#243). It is reported in the volunteer-cell table and in the
-  pooled cell estimate, with its sensitivity designation. As you suggested, its empty-response retry rates are shown
+- **Path 1:** the validated placebo-check cell B03 (#243). It is reported in the volunteer-cell results as a
+  separate sensitivity estimate, next to the reference cell, keeping its sensitivity designation. As you suggested, its empty-response retry rates are shown
   next to its five gains and two losses.
 - **Path 2:** the V5B per-task reanalysis (#239). It is cited in the results as the first report that the gain is
   concentrated in cleaning, cooling and lamp inspection (31 of the 34 net gains over the placebo).
@@ -35,7 +35,7 @@ Proposed CRediT roles (supporting):
 
 Thank you for B07 and the W2 re-check. The draft relies on both, so you qualify through two independent paths:
 
-- **Path 1:** the validated reference cell B07 (#298), included in the volunteer-cell table and the pooled estimate.
+- **Path 1:** the validated reference cell B07 (#298), the reference-class volunteer estimate in the draft.
 - **Path 3:** the independent CPU re-check of the W2 acceptance package (#311). W2 is the report's central acceptance
   result.
 
