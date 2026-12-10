@@ -1,0 +1,124 @@
+{
+  "schema": "aamr.rung0-comparator-sidecar.v1",
+  "comparator": {
+    "repository": "krapcys1-maker/adaptive-agent-memory-research",
+    "commit_sha": "6118a13255a69366b6493b6dc91181f9d0fd49c6",
+    "path": "tools/alfworld_cpu/compare_units.py",
+    "blob_sha": "bc40912d67b5da5aa5be7c6ddbddeec8b5956ae7"
+  },
+  "cohort": {
+    "id": "synthetic-cohort",
+    "split": "valid_seen",
+    "manifest_path": "fixture/manifest.json",
+    "manifest_json": "[\"game-01\",\"game-02\",\"game-03\"]"
+  },
+  "configuration": {
+    "model": "synthetic-model",
+    "revision": "rev-a1",
+    "runtime": "fixture-runtime-v1",
+    "seed_scope": "per-run",
+    "protocol_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "settings": {
+      "memory": "none",
+      "temperature": 0
+    }
+  },
+  "candidate_configuration": {
+    "model": "synthetic-model",
+    "revision": "rev-b1",
+    "runtime": "fixture-runtime-v1",
+    "seed_scope": "per-run",
+    "protocol_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "settings": {
+      "memory": "retrieved",
+      "temperature": 0
+    }
+  },
+  "arms": {
+    "baseline": "placebo",
+    "candidate": "retrieved_task"
+  },
+  "rung0_arm": "baseline",
+  "independence_documented": true,
+  "independence_ref": "synthetic-design.md#independence",
+  "repeats": [
+    {
+      "id": "ref-run-10",
+      "seed": 10,
+      "execution_block": "block-10",
+      "source": {
+        "report_id": "pair-a",
+        "slot": "primary"
+      }
+    },
+    {
+      "id": "ref-run-20",
+      "seed": 20,
+      "execution_block": "block-20",
+      "source": {
+        "report_id": "pair-a",
+        "slot": "repeat"
+      }
+    },
+    {
+      "id": "ref-run-30",
+      "seed": 30,
+      "execution_block": "block-30",
+      "source": {
+        "report_id": "pair-b",
+        "slot": "primary"
+      }
+    }
+  ],
+  "reports": [
+    {
+      "id": "pair-a",
+      "csv": "pair-a.csv",
+      "summary": "pair-a-summary.json",
+      "sha256": {
+        "csv": "74cb73d7700c26e4821f9de6efba375e3121074989cef423e8862228eeaa6957",
+        "summary": "cfff556c86f4579d0d5748089bf33a26870f8e8bf27d88b3b632eade7e6af89a"
+      },
+      "comparator_inputs": {
+        "input_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "repeat_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "manifest_sha256": "ece476b5edbe5e72ca0d5cc98722dff83b640ade7b2566e95550634415d2c88e"
+      },
+      "runs": {
+        "primary": {
+          "baseline_run_id": "ref-run-10",
+          "candidate_run_id": "candidate-run-10"
+        },
+        "repeat": {
+          "baseline_run_id": "ref-run-20",
+          "candidate_run_id": "candidate-run-20"
+        }
+      }
+    },
+    {
+      "id": "pair-b",
+      "csv": "pair-b.csv",
+      "summary": "pair-b-summary.json",
+      "sha256": {
+        "csv": "3a8522ec920bbc97f7e4fa87e1adad83ad03cd2e3b2c5ade9e681659e592224c",
+        "summary": "62e7c68374ff41b7ff1b0c12e1a8f106dc169efd7f24aa40d23a44e5d5af97f5"
+      },
+      "comparator_inputs": {
+        "input_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+        "repeat_sha256": null,
+        "manifest_sha256": "ece476b5edbe5e72ca0d5cc98722dff83b640ade7b2566e95550634415d2c88e"
+      },
+      "runs": {
+        "primary": {
+          "baseline_run_id": "ref-run-30",
+          "candidate_run_id": "candidate-run-30"
+        },
+        "repeat": null
+      }
+    }
+  ],
+  "comparison_source": {
+    "report_id": "pair-a",
+    "slot": "primary"
+  }
+}

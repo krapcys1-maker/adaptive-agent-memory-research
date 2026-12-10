@@ -1,0 +1,87 @@
+{
+ "task": "autolab TEXTCRAFT-API-HAIKU-COMPOUND-V1B",
+ "published": [
+  {
+   "path": "README.md",
+   "target": "data/lab/autolab-textcraft-api-haiku-compound-v1b/README.md",
+   "sha256": "63b6d1c04e9fd94a46a5c50ca06acc5ea7425db5b7dd552cb1fbf380fea6fd7d",
+   "sha256_source": "63b6d1c04e9fd94a46a5c50ca06acc5ea7425db5b7dd552cb1fbf380fea6fd7d",
+   "bytes": 7899,
+   "edits": [
+    "none"
+   ]
+  },
+  {
+   "path": "knowledge.jsonl",
+   "target": "data/lab/autolab-textcraft-api-haiku-compound-v1b/knowledge.jsonl",
+   "sha256": "e39af99b5dacc1fe505a4458af085afbba65cf29aeb2e984ca34cc13635918b7",
+   "sha256_source": "e39af99b5dacc1fe505a4458af085afbba65cf29aeb2e984ca34cc13635918b7",
+   "bytes": 178433,
+   "edits": [
+    "none"
+   ]
+  },
+  {
+   "path": "PROVENANCE.json",
+   "target": "data/lab/autolab-textcraft-api-haiku-compound-v1b/PROVENANCE.json",
+   "sha256": "c4218670a3fa5d9a659f0c9f8f476ec16f6300909ac2e1f1f5af3f877abd0ea1",
+   "sha256_source": "c4218670a3fa5d9a659f0c9f8f476ec16f6300909ac2e1f1f5af3f877abd0ea1",
+   "bytes": 4760,
+   "edits": [
+    "none"
+   ]
+  },
+  {
+   "path": "verify_provenance.py",
+   "target": "data/lab/autolab-textcraft-api-haiku-compound-v1b/verify_provenance.py",
+   "sha256": "e5479cfbdc7bf8dc26894da0081a9f7b1887d256110e28eb746559ebcb847408",
+   "sha256_source": "e5479cfbdc7bf8dc26894da0081a9f7b1887d256110e28eb746559ebcb847408",
+   "bytes": 1500,
+   "edits": [
+    "none"
+   ]
+  },
+  {
+   "path": "per_unit.csv",
+   "target": "data/lab/autolab-textcraft-api-haiku-compound-v1b/per_unit.csv",
+   "sha256": "607200411d5f4a4cbffd3d2b6226824c34c5d200d22af86d87140e97d8cfb73c",
+   "sha256_source": "607200411d5f4a4cbffd3d2b6226824c34c5d200d22af86d87140e97d8cfb73c",
+   "bytes": 251053,
+   "edits": [
+    "none"
+   ]
+  },
+  {
+   "path": "NV_BASELINE.json",
+   "target": "data/lab/autolab-textcraft-api-haiku-compound-v1b/NV_BASELINE.json",
+   "sha256": "fd4668ca4e55d207c6d52982cf277b40dc48879d9fd0c6b297f7685b61d99827",
+   "sha256_source": "fd4668ca4e55d207c6d52982cf277b40dc48879d9fd0c6b297f7685b61d99827",
+   "bytes": 2146,
+   "edits": [
+    "none"
+   ]
+  }
+ ],
+ "private": [
+  {
+   "to": "private/autolab/TEXTCRAFT-API-HAIKU-COMPOUND-V1B/final",
+   "files": 6,
+   "moved": false,
+   "what": "package final (registry, provenance)"
+  },
+  {
+   "to": "private/autolab/TEXTCRAFT-API-HAIKU-COMPOUND-V1B/raw/c1",
+   "files": 55,
+   "moved": false,
+   "what": "raw data of run c1"
+  }
+ ],
+ "paths_are_relative": true,
+ "protected_check": {
+  "result": "withheld",
+  "withheld": [
+   "package final (registry, provenance)",
+   "raw data of run c1"
+  ]
+ }
+}

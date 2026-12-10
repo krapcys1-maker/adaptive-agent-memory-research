@@ -1,0 +1,4 @@
+unit,baseline,candidate,outcome,repeat_baseline,repeat_candidate,baseline_seed_disagrees,candidate_seed_disagrees,any_seed_disagrees
+game-01,0,1,gain,1,1,1,0,1
+game-02,1,1,both_solved,1,0,0,1,1
+game-03,0,0,both_unsolved,0,1,0,1,1

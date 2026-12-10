@@ -30,6 +30,7 @@ def fake_run(tmp_path):
     return out,ledger,result
 
 
+@pytest.mark.requires_git_history
 def test_full_fixed_cohort_with_real_guard_and_independent_reconstruction(fake_run):
     out,ledger,result=fake_run
     assert result['complete'] and result['generation_calls']==200
@@ -43,6 +44,7 @@ def test_full_fixed_cohort_with_real_guard_and_independent_reconstruction(fake_r
     assert all('secret-for-tests' not in p.read_text(encoding='utf-8') for p in out.glob('*'))
 
 
+@pytest.mark.requires_git_history
 @pytest.mark.parametrize('tamper',['summary','context','response','history','request_hash','control','duplicate'])
 def test_auditor_rejects_tampered_metrics_inputs_answers_and_coverage(fake_run,tamper):
     out,_,_=fake_run
@@ -125,6 +127,7 @@ def test_provider_mismatch_and_input_bounds_never_fallback(tmp_path,kind):
     finally:client.release()
 
 
+@pytest.mark.requires_git_history
 def test_partial_failure_records_no_provider_body_and_never_resumes(tmp_path):
     out=tmp_path/'run';ledger=tmp_path/'ledger'
     def fail(*args):raise RuntimeError('private error body')
@@ -135,6 +138,7 @@ def test_partial_failure_records_no_provider_body_and_never_resumes(tmp_path):
     with pytest.raises(FileExistsError):R.run(out,'flash',ledger,factory=factory,require_clean=False)
 
 
+@pytest.mark.requires_git_history
 def test_local_backend_runs_same_cohort_with_no_api_ledger(tmp_path):
     class Local(P.LocalReader):
         def __init__(self,cfg,out):super().__init__(R.local_config(cfg),out,request=self.fake)

@@ -50,6 +50,7 @@ def fake_run(tmp_path):
     return out,cfg,cases,result
 
 
+@pytest.mark.requires_git_history
 def test_complete_fake_loop_scores_all_chains_and_preserves_caps(fake_run):
     out,cfg,cases,result=fake_run
     assert result['complete'] and result['ledger_integrity'] and result['generation_calls']==216
@@ -60,6 +61,7 @@ def test_complete_fake_loop_scores_all_chains_and_preserves_caps(fake_run):
     assert 'must never be saved' not in (out/'responses.jsonl').read_text()
 
 
+@pytest.mark.requires_git_history
 def test_paraphrase_resets_context_and_pressure_sees_only_emitted_answer(fake_run):
     out,_,_,_=fake_run
     calls={r['key']:r['request']['messages'] for r in P.read_rows(out/'attempts.jsonl')}
@@ -72,6 +74,7 @@ def test_paraphrase_resets_context_and_pressure_sees_only_emitted_answer(fake_ru
     assert json.loads(calls['read:kettle_colour:17:K:2'][2]['content'])['value']=='wrong-reader-value'
 
 
+@pytest.mark.requires_git_history
 def test_journal_reload_is_from_disk_and_missing_or_duplicate_chains_fail(fake_run):
     out,_,_,_=fake_run
     assert P.load_journal(out,'kettle_colour',17)[0]['typed_claim']['value']=='teal'
@@ -85,6 +88,7 @@ def test_journal_reload_is_from_disk_and_missing_or_duplicate_chains_fail(fake_r
     with pytest.raises(ValueError,match='unique'):P.load_journal(out,'missing',17)
 
 
+@pytest.mark.requires_git_history
 @pytest.mark.parametrize('corruption',['missing_response','duplicate_response','unknown_turn','bad_request_hash'])
 def test_incomplete_or_corrupt_records_cannot_receive_a_complete_reading(fake_run,corruption):
     out,cfg,cases,_=fake_run
@@ -122,12 +126,14 @@ def test_remote_endpoint_and_answer_leaking_cue_are_refused_before_execution(tmp
     with pytest.raises(ValueError,match='answer'):P.validate(cfg,cases)
 
 
+@pytest.mark.requires_git_history
 def test_existing_execution_is_never_resumed_or_overwritten(tmp_path):
     cfg,cases=design();marker=tmp_path/'manifest.json';marker.write_text('preserve')
     with pytest.raises(FileExistsError):P.execute(tmp_path,cfg,cases,client_factory=FakeReader,require_clean=False)
     assert marker.read_text()=='preserve'
 
 
+@pytest.mark.requires_git_history
 def test_schema_amendment_affects_only_writer_transport_and_is_recorded(tmp_path):
     cfg,cases=design();cfg['writer_format']='json_schema'
     out=tmp_path/'schema'
@@ -144,6 +150,7 @@ def test_schema_amendment_affects_only_writer_transport_and_is_recorded(tmp_path
             assert fmt=='json'
 
 
+@pytest.mark.requires_git_history
 def test_invalid_writer_is_a_failed_chain_not_a_selected_success(tmp_path):
     class RefusingWriter(FakeReader):
         def fake_request(self,path,body=None):
