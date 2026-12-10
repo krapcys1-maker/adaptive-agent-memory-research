@@ -131,12 +131,14 @@ def verdicts(findings: list) -> list[tuple[str, str]]:
     return sorted((item.check, item.severity) for item in findings)
 
 
+@pytest.mark.requires_git
 def test_a_drifted_declaration_without_a_note_is_critical(drifted: Scenario) -> None:
     findings, counters = run_audit()
     assert verdicts(findings) == [("declared-hash", "critical")]
     assert counters["match_neither"] == 1
 
 
+@pytest.mark.requires_git
 def test_a_valid_note_downgrades_that_declaration_and_keeps_it_visible(drifted: Scenario) -> None:
     write_note(drifted, note_for(drifted))
     findings, counters = run_audit()
@@ -148,12 +150,14 @@ def test_a_valid_note_downgrades_that_declaration_and_keeps_it_visible(drifted: 
     assert drifted.changed in findings[0].detail
 
 
+@pytest.mark.requires_git
 def test_a_note_about_another_digest_explains_nothing(drifted: Scenario) -> None:
     write_note(drifted, note_for(drifted, declared_sha256=sha(b"something else")))
     findings, _ = run_audit()
     assert verdicts(findings) == [("declared-hash", "critical")]
 
 
+@pytest.mark.requires_git
 def test_an_empty_note_suppresses_nothing_and_is_reported(drifted: Scenario) -> None:
     write_note(drifted, {})
     findings, counters = run_audit()
@@ -161,6 +165,7 @@ def test_an_empty_note_suppresses_nothing_and_is_reported(drifted: Scenario) -> 
     assert counters["invalid_drift_annotations"] == 1
 
 
+@pytest.mark.requires_git
 def test_a_note_that_is_not_json_suppresses_nothing(drifted: Scenario) -> None:
     drifted.note.write_text("not json", encoding="utf-8")
     findings, _ = run_audit()
@@ -168,6 +173,7 @@ def test_a_note_that_is_not_json_suppresses_nothing(drifted: Scenario) -> None:
     assert ("invalid-drift-annotation", "high") in verdicts(findings)
 
 
+@pytest.mark.requires_git
 def test_a_note_is_void_once_the_file_changes_again(drifted: Scenario) -> None:
     write_note(drifted, note_for(drifted))
     (drifted.root / TARGET).write_bytes(EDITED_AGAIN)
@@ -176,6 +182,7 @@ def test_a_note_is_void_once_the_file_changes_again(drifted: Scenario) -> None:
     assert any("changed again" in item.detail for item in findings if item.check == "invalid-drift-annotation")
 
 
+@pytest.mark.requires_git
 def test_a_note_must_prove_the_declaration_was_once_true(drifted: Scenario) -> None:
     write_note(drifted, note_for(drifted, declared_matched_at=[drifted.changed]))
     findings, _ = run_audit()
@@ -183,6 +190,7 @@ def test_a_note_must_prove_the_declaration_was_once_true(drifted: Scenario) -> N
     assert any("never true" in item.detail for item in findings if item.check == "invalid-drift-annotation")
 
 
+@pytest.mark.requires_git
 def test_a_note_naming_an_unknown_commit_is_rejected(drifted: Scenario) -> None:
     write_note(drifted, note_for(drifted, changed_in="0" * 40))
     findings, _ = run_audit()
@@ -190,6 +198,7 @@ def test_a_note_naming_an_unknown_commit_is_rejected(drifted: Scenario) -> None:
     assert any("not a commit" in item.detail for item in findings if item.check == "invalid-drift-annotation")
 
 
+@pytest.mark.requires_git
 def test_a_note_cannot_claim_a_change_in_a_commit_that_holds_the_frozen_bytes(drifted: Scenario) -> None:
     write_note(drifted, note_for(drifted, changed_in=drifted.froze))
     findings, _ = run_audit()
@@ -197,6 +206,7 @@ def test_a_note_cannot_claim_a_change_in_a_commit_that_holds_the_frozen_bytes(dr
     assert any("nothing changed" in item.detail for item in findings if item.check == "invalid-drift-annotation")
 
 
+@pytest.mark.requires_git
 @pytest.mark.parametrize("bad", ["--output=leak", "abc1234\n", "ABCDEF1", "abc123", "abc1234; ls", ""])
 def test_only_a_lowercase_hex_commit_id_ever_reaches_git(drifted: Scenario, bad: str) -> None:
     write_note(drifted, note_for(drifted, changed_in=bad))
@@ -210,6 +220,7 @@ def test_only_a_lowercase_hex_commit_id_ever_reaches_git(drifted: Scenario, bad:
     assert not (drifted.root / "leak").exists()
 
 
+@pytest.mark.requires_git
 def test_a_note_explains_one_declaration_and_leaves_its_neighbour_critical(drifted: Scenario) -> None:
     other = drifted.root / "scripts" / "other.py"
     other.write_bytes(b"x = 1\n")
@@ -240,12 +251,14 @@ def multi_note(scenario):
     return document
 
 
+@pytest.mark.requires_git
 def test_multiple_declarations_each_require_their_own_git_proof(drifted):
     write_note(drifted,multi_note(drifted))
     findings,_=run_audit()
     assert verdicts(findings)==[('explained-drift','low'),('explained-drift','low')]
 
 
+@pytest.mark.requires_git
 @pytest.mark.parametrize('damage',['wrong_current','wrong_history','foreign_manifest','duplicate','nested'])
 def test_bad_additional_note_never_exempts_its_declaration(drifted,damage):
     doc=multi_note(drifted);extra=doc['additional_declarations'][0]
@@ -260,6 +273,7 @@ def test_bad_additional_note_never_exempts_its_declaration(drifted,damage):
     assert ('invalid-drift-annotation','high') in verdicts(findings)
 
 
+@pytest.mark.requires_git
 def test_further_change_voids_only_its_proved_additional_note(drifted):
     doc=multi_note(drifted);write_note(drifted,doc)
     (drifted.root/'scripts/other.py').write_bytes(EDITED_AGAIN)
@@ -269,6 +283,7 @@ def test_further_change_voids_only_its_proved_additional_note(drifted):
     assert ('explained-drift','low') in verdicts(findings)
 
 
+@pytest.mark.requires_git
 @pytest.mark.parametrize('field',['path','declared_sha256'])
 def test_non_string_note_identity_is_rejected_without_crashing(drifted,field):
     doc=note_for(drifted);doc[field]=['invalid']
@@ -278,6 +293,7 @@ def test_non_string_note_identity_is_rejected_without_crashing(drifted,field):
     assert ('invalid-drift-annotation','high') in verdicts(findings)
 
 
+@pytest.mark.requires_git
 def test_a_successor_manifest_that_declares_the_current_bytes_of_that_file_is_accepted(drifted: Scenario) -> None:
     successor = drifted.root / "data" / "lab" / "next.json"
     successor.write_text(json.dumps({"files": {TARGET: sha(EDITED)}}), encoding="utf-8")
@@ -286,6 +302,7 @@ def test_a_successor_manifest_that_declares_the_current_bytes_of_that_file_is_ac
     assert verdicts(findings) == [("explained-drift", "low")]
 
 
+@pytest.mark.requires_git
 @pytest.mark.parametrize(
     ("successor", "reason"),
     [
@@ -320,6 +337,7 @@ def elsewhere(drifted: Scenario) -> dict[str, str]:
     return {"frozen_again": frozen_again, "changed_elsewhere": changed_elsewhere}
 
 
+@pytest.mark.requires_git
 def test_a_matched_commit_must_precede_the_change(drifted: Scenario, elsewhere: dict[str, str]) -> None:
     write_note(drifted, note_for(drifted, declared_matched_at=[elsewhere["frozen_again"]]))
     findings, _ = run_audit()
@@ -327,6 +345,7 @@ def test_a_matched_commit_must_precede_the_change(drifted: Scenario, elsewhere: 
     assert any("not an ancestor" in item.detail for item in findings if item.check == "invalid-drift-annotation")
 
 
+@pytest.mark.requires_git
 def test_the_change_must_be_reachable_from_head(drifted: Scenario, elsewhere: dict[str, str]) -> None:
     write_note(
         drifted,
@@ -337,6 +356,7 @@ def test_the_change_must_be_reachable_from_head(drifted: Scenario, elsewhere: di
     assert any("not reachable from HEAD" in item.detail for item in findings if item.check == "invalid-drift-annotation")
 
 
+@pytest.mark.requires_git
 def test_an_unknown_matched_commit_is_rejected(drifted: Scenario) -> None:
     write_note(drifted, note_for(drifted, declared_matched_at=["0" * 40]))
     findings, _ = run_audit()
@@ -344,6 +364,7 @@ def test_an_unknown_matched_commit_is_rejected(drifted: Scenario) -> None:
     assert any("not a commit" in item.detail for item in findings if item.check == "invalid-drift-annotation")
 
 
+@pytest.mark.requires_git
 def test_a_note_that_is_not_utf8_is_reported_instead_of_crashing_the_audit(drifted: Scenario) -> None:
     drifted.note.write_bytes(b"\xff\xfe{")
     findings, _ = run_audit()
@@ -351,6 +372,7 @@ def test_a_note_that_is_not_utf8_is_reported_instead_of_crashing_the_audit(drift
     assert ("invalid-drift-annotation", "high") in verdicts(findings)
 
 
+@pytest.mark.requires_git
 def test_a_drift_note_with_no_manifest_beside_it_is_audited_like_any_manifest(drifted: Scenario) -> None:
     """A real manifest must not escape the audit by being named like a note."""
     hidden = drifted.root / "data" / "lab" / "hidden.DRIFT.json"
@@ -390,6 +412,7 @@ def test_an_invalid_percent_encoded_target_is_reported_and_does_not_abort_the_au
     assert counters["doc_links_checked"] == 2
 
 
+@pytest.mark.requires_git
 def test_a_declared_digest_keyed_by_an_absolute_path_outside_the_repository_is_not_a_crash(tmp_path, monkeypatch) -> None:
     """A frozen artifact can record the absolute path of a file on the machine that wrote it. If that file exists on the
     machine running the audit, it is outside the repository and cannot be checked; it must be skipped, not abort the audit."""

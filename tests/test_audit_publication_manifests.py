@@ -90,6 +90,7 @@ def exported(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     return tmp_path
 
 
+@pytest.mark.requires_git
 def test_a_valid_export_is_checked_and_clean(exported: Path) -> None:
     findings, counters = run_audit()
     assert findings == []
@@ -99,6 +100,7 @@ def test_a_valid_export_is_checked_and_clean(exported: Path) -> None:
     assert counters["declared_hashes_unresolvable"] == 0
 
 
+@pytest.mark.requires_git
 def test_a_one_byte_change_to_a_published_table_is_critical(exported: Path) -> None:
     table = exported / EXPORT_DIR / "per_unit.csv"
     table.write_bytes(TABLE.replace(b"c1,g1,none,1,0", b"c1,g1,none,1,1"))
@@ -108,6 +110,7 @@ def test_a_one_byte_change_to_a_published_table_is_critical(exported: Path) -> N
     assert findings[0].path == f"{EXPORT_DIR}/per_unit.csv"
 
 
+@pytest.mark.requires_git
 def test_a_deleted_published_table_is_critical(exported: Path) -> None:
     (exported / EXPORT_DIR / "per_unit.csv").unlink()
     commit_all(exported, "delete the published table")
@@ -117,12 +120,14 @@ def test_a_deleted_published_table_is_critical(exported: Path) -> None:
     assert counters["declared_files_missing"] == 1
 
 
+@pytest.mark.requires_git
 def test_a_deletion_is_critical_before_it_is_committed(exported: Path) -> None:
     (exported / EXPORT_DIR / "per_unit.csv").unlink()
     findings, _ = run_audit()
     assert verdicts(findings) == [("declared-file-missing", "critical")]
 
 
+@pytest.mark.requires_git
 def test_the_published_digest_is_compared_not_the_source_digest(exported: Path) -> None:
     """A sanitised export: the source digest differs from the published one, and only the latter binds."""
     manifest = exported / EXPORT_DIR / "PUBLISHED_FILES.json"
@@ -139,6 +144,7 @@ def test_the_published_digest_is_compared_not_the_source_digest(exported: Path) 
     assert verdicts(run_audit()[0]) == [("declared-hash", "critical")]
 
 
+@pytest.mark.requires_git
 def test_an_unresolvable_digest_in_a_publication_manifest_is_a_finding(exported: Path) -> None:
     manifest = exported / EXPORT_DIR / "PUBLISHED_FILES.json"
     manifest.write_bytes(export_manifest({"README.md": README, "per_unit.csv": TABLE}, bundle_digest=sha(b"x")))
@@ -148,6 +154,7 @@ def test_an_unresolvable_digest_in_a_publication_manifest_is_a_finding(exported:
     assert counters["unresolvable_in_publication_manifest"] == 1
 
 
+@pytest.mark.requires_git
 def test_a_publication_record_outside_the_repository_is_not_silent(exported: Path) -> None:
     manifest = exported / EXPORT_DIR / "PUBLISHED_FILES.json"
     document = json.loads(manifest.read_text(encoding="utf-8"))
@@ -178,6 +185,7 @@ def k1(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     return tmp_path
 
 
+@pytest.mark.requires_git
 def test_k1_shape_is_resolved_against_the_manifest_directory(k1: Path) -> None:
     findings, counters = run_audit()
     assert findings == []
@@ -185,6 +193,7 @@ def test_k1_shape_is_resolved_against_the_manifest_directory(k1: Path) -> None:
     assert counters["declared_source_digests"] == 2
 
 
+@pytest.mark.requires_git
 def test_k1_shape_detects_a_change_and_a_deletion(k1: Path) -> None:
     write(k1 / K1_DIR / "report/results.json", b'{"verdict": "confirmed"}\n')
     (k1 / K1_DIR / "eval/A.jsonl").unlink()
@@ -194,6 +203,7 @@ def test_k1_shape_detects_a_change_and_a_deletion(k1: Path) -> None:
     assert {item.path for item in findings} == {f"{K1_DIR}/report/results.json", f"{K1_DIR}/eval/A.jsonl"}
 
 
+@pytest.mark.requires_git
 def test_pinned_files_reports_publication_records_as_frozen(k1: Path) -> None:
     table = pf.declarations(k1)
     answer = pf.verdict(f"{K1_DIR}/report/results.json", table[f"{K1_DIR}/report/results.json"])
@@ -216,12 +226,14 @@ def path_keyed(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     return tmp_path
 
 
+@pytest.mark.requires_git
 def test_a_path_key_never_committed_stays_unresolvable(path_keyed: Path) -> None:
     findings, counters = run_audit()
     assert findings == []
     assert counters["declared_hashes_unresolvable"] == 1
 
 
+@pytest.mark.requires_git
 def test_a_deleted_path_keyed_freeze_is_critical(path_keyed: Path) -> None:
     (path_keyed / "scripts/tool.py").unlink()
     commit_all(path_keyed, "delete a frozen helper")
@@ -230,6 +242,7 @@ def test_a_deleted_path_keyed_freeze_is_critical(path_keyed: Path) -> None:
     assert findings[0].path == "scripts/tool.py"
 
 
+@pytest.mark.requires_git
 def test_a_deleted_freeze_that_arrived_by_rename_is_critical(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """A file that reached its frozen path through `git mv` was never "added" there with rename detection on."""
     git(tmp_path, "init", "-q")
@@ -275,12 +288,14 @@ def write_note(root: Path, document: dict) -> None:
     (root / "data/lab/run/manifest.DRIFT.json").write_text(json.dumps(document), encoding="utf-8")
 
 
+@pytest.mark.requires_git
 def test_a_git_proved_deletion_note_downgrades_the_deletion(moved: Path) -> None:
     write_note(moved, deletion_note(moved))
     findings, _ = run_audit()
     assert verdicts(findings) == [("explained-drift", "low")]
 
 
+@pytest.mark.requires_git
 @pytest.mark.parametrize(
     "overrides",
     [
@@ -295,12 +310,14 @@ def test_a_deletion_note_that_does_not_hold_suppresses_nothing(moved: Path, over
     assert ("declared-file-missing", "critical") in verdicts(run_audit()[0])
 
 
+@pytest.mark.requires_git
 def test_a_deletion_note_must_name_the_commit_that_removed_the_file(moved: Path) -> None:
     first = git(moved, "log", "--format=%H").split()[-1]
     write_note(moved, deletion_note(moved, changed_in=first, declared_matched_at=[first]))
     assert ("declared-file-missing", "critical") in verdicts(run_audit()[0])
 
 
+@pytest.mark.requires_git
 def test_an_absent_note_for_a_file_that_exists_is_rejected(path_keyed: Path) -> None:
     write(path_keyed / "scripts/tool.py", b"X = 2\n")
     commit_all(path_keyed, "edit")
@@ -308,6 +325,7 @@ def test_an_absent_note_for_a_file_that_exists_is_rejected(path_keyed: Path) -> 
     assert verdicts(run_audit()[0]) == [("declared-hash", "critical"), ("invalid-drift-annotation", "high")]
 
 
+@pytest.mark.requires_git
 def test_a_crlf_only_declaration_is_high_not_critical(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """A digest taken on a Windows checkout before .gitattributes disabled EOL conversion."""
     git(tmp_path, "init", "-q")

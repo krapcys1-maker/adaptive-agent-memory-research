@@ -3,6 +3,8 @@ import importlib.util
 import json
 from pathlib import Path
 
+import pytest
+
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("review_validator", ROOT / "scripts" / "validate_natural_history_contract_review.py")
@@ -31,6 +33,7 @@ def completed_form():
     }
 
 
+@pytest.mark.requires_git_history
 def test_completed_independent_form_validates(tmp_path):
     path = tmp_path / "review.json"
     path.write_text(json.dumps(completed_form()), encoding="utf-8")
@@ -51,6 +54,7 @@ def test_superseded_packet_rejects_every_form(tmp_path):
         raise AssertionError("superseded review packet accepted a form")
 
 
+@pytest.mark.requires_git_history
 def test_nonaccept_cannot_recommend_unlock(tmp_path):
     form = completed_form()
     form["overall_verdict"] = "needs_revision"

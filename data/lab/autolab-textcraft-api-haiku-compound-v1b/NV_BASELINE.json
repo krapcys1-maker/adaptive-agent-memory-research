@@ -1,0 +1,31 @@
+{
+ "package": "autolab-textcraft-api-haiku-compound-v1b",
+ "fields": [
+  "PROVENANCE.json: generated_by 'AAMR coordinator lab (export)', exported_at '2026-12-08T22:16:20.097296+00:00', note",
+  "PROVENANCE.json: raw_sha256 and location of each run [('1e7544f664962874', 'private/autolab/TEXTCRAFT-API-HAIKU-COMPOUND-V1B/raw/c1/raw.jsonl')]",
+  "PUBLISHED_FILES.json: private area (2 item(s))",
+  "calibration:5220cd4b0047ca20 (ok True, power_at_sesoi 0.8755, alpha_at_null 0.0125, false_close_at_sesoi 0.014, close_power_at_zero 0.725)",
+  "cycle 1 audit:6cbd12782acf75fd: checks.fresh_units (ok = True)",
+  "cycle 1 audit:6cbd12782acf75fd: checks.leakage (ok = True)",
+  "cycle 1 audit:6cbd12782acf75fd: checks.raw_integrity (ok = True)",
+  "cycle 1 audit:6cbd12782acf75fd: checks.recompute (ok = True)",
+  "cycle 1 audit:6cbd12782acf75fd: checks.rule_null_calibration (ok = True, severity info)",
+  "cycle 1 finding:18377e3710cc3b44 (H3-konwencja-zadania): level rozwojowy",
+  "cycle 1 finding:3bd063252faa906b (H1-tresc-proceduralna): level rozwojowy",
+  "cycle 1 finding:c0348725dd05a6e1 (H4-tylko-tresc-interferencja): level rozwojowy",
+  "cycle 1 finding:daa2e838c25adf14 (H2-sufit-silnego-modelu): level rozwojowy",
+  "cycle 1 run:af0b09dd0e889425: units_sha256 1e7544f664962874, raw_sha256 1e7544f664962874, runner pins, lab_code",
+  "knowledge.jsonl: original hashes of the redacted objects",
+  "per_unit.csv column n_memory_sources",
+  "report.arms[experience_memory].status = open",
+  "report.arms[mismatched_target].status = open",
+  "report: ideation = 0 item(s), sha256 4f53cda18c2b",
+  "report: model_calls = 9",
+  "report: new_variants = 0 item(s), sha256 4f53cda18c2b",
+  "report: provenance = 2 item(s), sha256 c4b0ee592759",
+  "report: role_blocks = 5 item(s), sha256 646b5d699271",
+  "report: role_calls = 9",
+  "report: role_notes = 22 item(s), sha256 4ec017ccd051"
+ ],
+ "comment": "N/V (not verifiable from the package) fields of this package, written by scripts/verify_autolab_packages.py --write-package-baseline when every verifiable number matched. The verifier fails unless the package's N/V fields equal this list."
+}

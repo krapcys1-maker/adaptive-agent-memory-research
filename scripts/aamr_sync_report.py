@@ -16,7 +16,8 @@ Local findings
                              patches have no copy on GitHub (compared by stable patch id)
     LOCAL_COPY_ON_GITHUB     commits with other ids on GitHub (cherry-picked or rebased): nothing is missing
     PUSHED_NOT_MERGED        branch is on the remote but not in the main line
-    DETACHED_UNREACHABLE     detached HEAD with commits no branch or remote contains
+    DETACHED_UNREACHABLE     detached HEAD with commits no branch, remote or pull-request head contains
+                             (pull-request heads: ``refs/pr-heads/*``, fetched by ``--fetch-canonical``)
     NO_REMOTE                repository without any remote (needs a backup instead)
     DIRTY / UNTRACKED        uncommitted work; untracked files are compared with the main line
     STASH                    stash entries
@@ -95,6 +96,10 @@ def is_secret_name(name: str) -> bool:
 # ---------------------------------------------------------------------------------------------
 # Git helpers (read-only)
 # ---------------------------------------------------------------------------------------------
+
+# heads of GitHub pull requests in the canonical clone, outside refs/remotes so remote-branch findings ignore them
+PR_HEADS = "refs/pr-heads"
+
 
 def git(repo: Path | str, *args: str) -> tuple[int, str]:
     env = dict(os.environ, GIT_TERMINAL_PROMPT="0", GIT_OPTIONAL_LOCKS="0")
@@ -268,7 +273,9 @@ def review_repository(repo: Path, cfg: dict[str, Any], now: float,
             continue
         detached = "detached" in wt
         if detached:
-            _, orphan = git(path, "rev-list", "--count", "HEAD", "--not", "--branches", "--remotes")
+            # a squash-merged pull request keeps its commits only under refs/pull/N/head on GitHub (PR_HEADS)
+            _, orphan = git(path, "rev-list", "--count", "HEAD", "--not", "--branches", "--remotes",
+                            f"--glob={PR_HEADS}/*")
             if int(orphan or 0):
                 findings.append(Finding(ALERT, "DETACHED_UNREACHABLE", str(path),
                                         f"detached HEAD carries {orphan} commit(s) no branch or remote contains"))
@@ -813,7 +820,8 @@ def run_local(cfg: dict[str, Any], now: float, update_manifests: bool,
     findings: list[Finding] = []
     canonical_path = Path(cfg["canonical_repo"]) if cfg.get("canonical_repo") else None
     if fetch_canonical and canonical_path is not None:
-        git(canonical_path, "fetch", "-q", "--prune", "origin")  # the only write: remote-tracking refs of the canonical clone
+        git(canonical_path, "fetch", "-q", "--prune", "origin")  # the only writes: remote-tracking refs of the canonical clone
+        git(canonical_path, "fetch", "-q", "--prune", "origin", f"+refs/pull/*/head:{PR_HEADS}/*")  # and PR heads
     canonical_ids = set(patch_ids(canonical_path, ["--remotes"], 800)) if canonical_path is not None else set()
     for repo in find_repositories(cfg.get("roots", []), int(cfg.get("repos_depth", 3))):
         findings += review_repository(repo, cfg, now, canonical_ids)

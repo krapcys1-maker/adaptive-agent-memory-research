@@ -1,0 +1,134 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "repeat_id": "ref-run-10",
+      "solved": 0,
+      "status": "completed",
+      "unit": "game-01"
+    },
+    {
+      "attempt": 1,
+      "repeat_id": "ref-run-10",
+      "solved": 1,
+      "status": "completed",
+      "unit": "game-02"
+    },
+    {
+      "attempt": 1,
+      "repeat_id": "ref-run-10",
+      "solved": 0,
+      "status": "completed",
+      "unit": "game-03"
+    },
+    {
+      "attempt": 1,
+      "repeat_id": "ref-run-20",
+      "solved": 1,
+      "status": "completed",
+      "unit": "game-01"
+    },
+    {
+      "attempt": 1,
+      "repeat_id": "ref-run-20",
+      "solved": 1,
+      "status": "completed",
+      "unit": "game-02"
+    },
+    {
+      "attempt": 1,
+      "repeat_id": "ref-run-20",
+      "solved": 0,
+      "status": "completed",
+      "unit": "game-03"
+    },
+    {
+      "attempt": 1,
+      "repeat_id": "ref-run-30",
+      "solved": 1,
+      "status": "completed",
+      "unit": "game-01"
+    },
+    {
+      "attempt": 1,
+      "repeat_id": "ref-run-30",
+      "solved": 1,
+      "status": "completed",
+      "unit": "game-02"
+    },
+    {
+      "attempt": 1,
+      "repeat_id": "ref-run-30",
+      "solved": 0,
+      "status": "completed",
+      "unit": "game-03"
+    }
+  ],
+  "cohort": {
+    "id": "synthetic-cohort",
+    "split": "valid_seen",
+    "units": [
+      "game-01",
+      "game-02",
+      "game-03"
+    ]
+  },
+  "comparison": {
+    "baseline_config_sha256": "12586452c25d18e09fa97b76ad7c861839e7bab7ea6f15042a9fd7ec21371eb5",
+    "baseline_run_id": "ref-run-10",
+    "candidate_config_sha256": "359fbcea202c450d832699c275dad69815ddbee10314081639ace1384228a6d3",
+    "candidate_run_id": "candidate-run-10",
+    "cohort_id": "synthetic-cohort",
+    "outcomes": {
+      "game-01": [
+        0,
+        1
+      ],
+      "game-02": [
+        1,
+        1
+      ],
+      "game-03": [
+        0,
+        0
+      ]
+    }
+  },
+  "configuration": {
+    "model": "synthetic-model",
+    "protocol_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "revision": "rev-a1",
+    "runtime": "fixture-runtime-v1",
+    "seed_scope": "per-run",
+    "settings": {
+      "memory": "none",
+      "temperature": 0
+    }
+  },
+  "independence_documented": true,
+  "independence_ref": "synthetic-design.md#independence",
+  "repeats": [
+    {
+      "cohort_id": "synthetic-cohort",
+      "config_sha256": "12586452c25d18e09fa97b76ad7c861839e7bab7ea6f15042a9fd7ec21371eb5",
+      "execution_block": "block-10",
+      "id": "ref-run-10",
+      "seed": 10
+    },
+    {
+      "cohort_id": "synthetic-cohort",
+      "config_sha256": "12586452c25d18e09fa97b76ad7c861839e7bab7ea6f15042a9fd7ec21371eb5",
+      "execution_block": "block-20",
+      "id": "ref-run-20",
+      "seed": 20
+    },
+    {
+      "cohort_id": "synthetic-cohort",
+      "config_sha256": "12586452c25d18e09fa97b76ad7c861839e7bab7ea6f15042a9fd7ec21371eb5",
+      "execution_block": "block-30",
+      "id": "ref-run-30",
+      "seed": 30
+    }
+  ],
+  "schema": "aamr.rung0-flips.v1"
+}

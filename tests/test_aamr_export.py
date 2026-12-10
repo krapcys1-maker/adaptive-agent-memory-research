@@ -102,6 +102,7 @@ def problems(w, plan):
 
 
 # ------------------------------------------------------------------------------------------------- the whole route
+@pytest.mark.requires_git
 def test_full_route_finished_task_to_main(world):
     w = world
     code, log = run_export(w, make_plan(w), merge=True, move_private=True)
@@ -127,6 +128,7 @@ def test_full_route_finished_task_to_main(world):
     assert "claude/export-fake-1" not in ex.git(w["canonical"], "branch").stdout
 
 
+@pytest.mark.requires_git
 def test_without_merge_the_pull_request_stays_open_and_main_is_untouched(world):
     w = world
     before = ex.git(w["canonical"], "rev-parse", "origin/main").stdout.strip()
@@ -138,6 +140,7 @@ def test_without_merge_the_pull_request_stays_open_and_main_is_untouched(world):
     assert (w["run"] / "sessions" / "s1.jsonl").exists()          # copied, not moved, unless asked
 
 
+@pytest.mark.requires_git
 def test_failing_checks_do_not_merge_and_the_report_gets_a_reason(world):
     w = world
     w["gh"].state = ("failure", "FAILURE")
@@ -146,6 +149,7 @@ def test_failing_checks_do_not_merge_and_the_report_gets_a_reason(world):
     assert "not merged" in record(w)["hold"] and record(w)["pr"] == 7
 
 
+@pytest.mark.requires_git
 def test_pending_checks_time_out_without_merging(world):
     w = world
     w["gh"].state = ("pending", "BLOCKED 3 checks")
@@ -154,6 +158,7 @@ def test_pending_checks_time_out_without_merging(world):
 
 
 # ------------------------------------------------------------------------------------------- uncertain data: hold this export only
+@pytest.mark.requires_git
 @pytest.mark.parametrize("name,content,code", [
     ("notes.txt", f"token = {FAKE_TOKEN}\n", "token"),
     ("config.txt", 'api_key = "abcdefghijklmnop1234"\n', "assigned_secret"),
@@ -182,6 +187,7 @@ def test_uncertain_files_hold_the_export_and_nothing_is_pushed(world, name, cont
     assert "claude/export-fake-1" not in ex.git(w["canonical"], "branch", "-r").stdout
 
 
+@pytest.mark.requires_git
 def test_a_raw_run_file_is_never_published(world):
     w = world
     plan = make_plan(w)
@@ -190,6 +196,7 @@ def test_a_raw_run_file_is_never_published(world):
     assert result == "hold" and "raw_run_file" in codes
 
 
+@pytest.mark.requires_git
 def test_a_large_file_is_held(world):
     w = world
     big = w["out"] / "big.json"
@@ -199,6 +206,7 @@ def test_a_large_file_is_held(world):
     assert "too_large" in problems(w, plan)[1]
 
 
+@pytest.mark.requires_git
 def test_the_content_scan_stays_linear_on_a_very_long_line(world):
     import time
     w = world
@@ -211,6 +219,7 @@ def test_the_content_scan_stays_linear_on_a_very_long_line(world):
     assert time.monotonic() - started < 20
 
 
+@pytest.mark.requires_git
 def test_an_address_is_found_and_only_its_domain_is_shown(world):
     w = world
     (w["out"] / "who.md").write_text("write to someone@gmail.com please\n", encoding="utf-8")
@@ -221,6 +230,7 @@ def test_an_address_is_found_and_only_its_domain_is_shown(world):
     assert "someone" not in detail
 
 
+@pytest.mark.requires_git
 def test_a_manifest_with_an_absolute_raw_root_is_held_because_new_manifests_are_relative(world):
     w = world
     (w["out"] / "raw-freeze.json").write_text(json.dumps({"raw_root": "/data/run", "files": {}}), encoding="utf-8")
@@ -228,6 +238,7 @@ def test_a_manifest_with_an_absolute_raw_root_is_held_because_new_manifests_are_
     assert result == "hold" and "absolute_manifest_path" in codes
 
 
+@pytest.mark.requires_git
 def test_the_publication_needs_a_readme_that_opens_with_its_status(world):
     w = world
     (w["out"] / "README.md").write_text("# Title\n\nNo status line here.\n", encoding="utf-8")
@@ -237,6 +248,7 @@ def test_the_publication_needs_a_readme_that_opens_with_its_status(world):
     assert "no_readme_status" in problems(w, plan)[1]
 
 
+@pytest.mark.requires_git
 def test_an_existing_path_is_never_overwritten_silently(world):
     w = world
     plan = make_plan(w)
@@ -246,6 +258,7 @@ def test_an_existing_path_is_never_overwritten_silently(world):
     assert "would_overwrite" not in problems(w, plan)[1]
 
 
+@pytest.mark.requires_git
 def test_targets_must_stay_inside_the_repository_folders(world):
     w = world
     for bad in ("../escape.md", "/abs.md", "C:/abs.md", "secrets/x.md"):
@@ -254,6 +267,7 @@ def test_targets_must_stay_inside_the_repository_folders(world):
         assert "bad_target" in problems(w, plan)[1], bad
 
 
+@pytest.mark.requires_git
 def test_a_file_that_is_not_frozen_can_have_its_paths_replaced_and_the_manifest_says_so(world):
     w = world
     (w["out"] / "REPORT.md").write_text("# Report\n\nrun folder `D:\\old\\layout\\run` and more\n", encoding="utf-8")
@@ -270,6 +284,7 @@ def test_a_file_that_is_not_frozen_can_have_its_paths_replaced_and_the_manifest_
     assert entry["edits"][0].startswith("replaced 1 machine-local path") and entry["sha256"] != entry["sha256_source"]
 
 
+@pytest.mark.requires_git
 def test_a_frozen_file_with_local_paths_needs_an_erratum_in_the_same_publication(world):
     w = world
     (w["out"] / "frozen.json").write_text(json.dumps({"note": "D:\\old\\folder\\x"}), encoding="utf-8")
@@ -283,6 +298,7 @@ def test_a_frozen_file_with_local_paths_needs_an_erratum_in_the_same_publication
     assert problems(w, plan) == ("withheld", set())
 
 
+@pytest.mark.requires_git
 def test_one_held_export_does_not_stop_the_next_one(world):
     w = world
     (w["out"] / "notes.txt").write_text(f"{FAKE_TOKEN}\n", encoding="utf-8")
@@ -297,6 +313,7 @@ def test_one_held_export_does_not_stop_the_next_one(world):
     assert "hold" in cfg["FAKE-1"] and cfg["FAKE-2"]["merged"] is True and "hold" not in cfg["FAKE-2"]
 
 
+@pytest.mark.requires_git
 def test_the_export_record_feeds_the_daily_report(world):
     """held, in a pull request, and on main are all visible to scripts/aamr_sync_report.py through the record this tool writes."""
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
@@ -328,6 +345,7 @@ def test_the_export_record_feeds_the_daily_report(world):
     assert not [f for f in findings if f.where == "DONE-1" and f.code.startswith("EXPORT_")]
 
 
+@pytest.mark.requires_git
 def test_the_command_line_check_reports_a_hold_without_changing_anything(world, capsys):
     w = world
     (w["out"] / "notes.txt").write_text(f"{FAKE_TOKEN}\n", encoding="utf-8")
@@ -346,6 +364,7 @@ def lock_file(w) -> Path:
     return w["config"].parent / ex.LOCK_NAME
 
 
+@pytest.mark.requires_git
 def test_a_second_export_of_a_confirmed_id_does_nothing(world):
     w = world
     assert run_export(w, make_plan(w), merge=True)[0] == 0 and len(w["gh"].prs) == 1
@@ -353,6 +372,7 @@ def test_a_second_export_of_a_confirmed_id_does_nothing(world):
     assert code == 0 and log[0].startswith("ALREADY EXPORTED") and len(w["gh"].prs) == 1 and w["gh"].merged == [7]
 
 
+@pytest.mark.requires_git
 def test_an_id_with_an_unmerged_pull_request_is_refused_not_duplicated(world):
     w = world
     assert run_export(w, make_plan(w), merge=False)[0] == 0
@@ -360,6 +380,7 @@ def test_an_id_with_an_unmerged_pull_request_is_refused_not_duplicated(world):
     assert code == ex.EXIT_BUSY and log[0].startswith("BUSY") and "#7" in log[0] and len(w["gh"].prs) == 1
 
 
+@pytest.mark.requires_git
 def test_allow_reexport_overrides_the_refusal_with_a_new_branch(world):
     w = world
     assert run_export(w, make_plan(w), merge=False)[0] == 0
@@ -368,6 +389,7 @@ def test_allow_reexport_overrides_the_refusal_with_a_new_branch(world):
     assert code == 0 and len(w["gh"].prs) == 2
 
 
+@pytest.mark.requires_git
 def test_a_fresh_lock_stops_the_export_before_anything_happens(world):
     w = world
     lock_file(w).write_text('{"pid": 1, "task": "someone else"}', encoding="utf-8")
@@ -378,6 +400,7 @@ def test_a_fresh_lock_stops_the_export_before_anything_happens(world):
     assert not (w["root"] / "work").exists() and not (w["root"] / "private" / "raw").exists()
 
 
+@pytest.mark.requires_git
 def test_a_stale_lock_left_by_a_dead_run_is_replaced(world):
     w = world
     lock_file(w).write_text('{"pid": 1, "task": "dead"}', encoding="utf-8")
@@ -387,6 +410,7 @@ def test_a_stale_lock_left_by_a_dead_run_is_replaced(world):
     assert not lock_file(w).exists()
 
 
+@pytest.mark.requires_git
 def test_the_lock_is_released_after_success_after_a_hold_and_after_a_failure(world):
     w = world
     assert run_export(w, make_plan(w), merge=True)[0] == 0 and not lock_file(w).exists()
@@ -401,6 +425,7 @@ def test_the_lock_is_released_after_success_after_a_hold_and_after_a_failure(wor
     assert run_export(w, failing, merge=True)[0] == 4 and not lock_file(w).exists()
 
 
+@pytest.mark.requires_git
 def test_two_different_ids_one_after_the_other_both_go_out(world):
     w = world
     assert run_export(w, make_plan(w), merge=True)[0] == 0
