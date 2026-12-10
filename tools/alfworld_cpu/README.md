@@ -31,5 +31,8 @@ Almost all incompatible actions are the old "put X in/on Y". The installed versi
 
 ## Caveats
 
+- **Desk-lamp failure tags:** the experimental `desklamp_procedure` rule is scoped to desk-lamp goal templates only. The published goal set contains no floor-lamp goals, so floor-lamp coverage is not claimed.
+
+
 - **Walkthroughs never search.** The planner knows where every object is. A bank of walkthroughs teaches procedures, not where to look. Compare it with a bank of the agent's own successful runs before using it alone.
 - **Translated banks need a replay check.** Rewriting "put X in/on Y" as "move X to Y" is simple. Replay a translated trajectory in the environment before trusting it.
