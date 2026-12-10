@@ -1,4 +1,5 @@
 """Synthetic tests for the conservative rule-based ALFWorld failure tags."""
+import json
 import pathlib
 import sys
 
@@ -211,3 +212,22 @@ def test_transform_verb_goal_parses_unarticled_alarmclock():
     ]
     assert "skipped_transform" in tag_failure(goal, skipped)
     assert "skipped_transform" not in tag_failure(goal, transformed)
+
+
+
+def test_recorded_real_alfworld_desklamp_order_replay():
+    fixture_path = pathlib.Path(__file__).parent / "fixtures" / "alfworld" / "desklamp-order-replay.json"
+    evidence = json.loads(fixture_path.read_text(encoding="utf-8"))
+    goal = evidence["goal"]
+
+    lamp_first = evidence["lamp_before_pickup"]
+    assert lamp_first["complete"] is True
+    assert lamp_first["won"] is False
+    assert lamp_first["done"] is False
+    assert tag_failure(goal, lamp_first["actions"]) == ["desklamp_procedure"]
+
+    official = evidence["official_walkthrough"]
+    assert official["complete"] is True
+    assert official["won"] is True
+    assert official["done"] is True
+    assert tag_failure(goal, official["actions"]) == []
