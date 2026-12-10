@@ -14,10 +14,10 @@ DEFAULT_STEP_LIMIT = 50
 
 ACTION_TAG = re.compile(r"<action>\s*(.*?)\s*</action>", re.I | re.S)
 TRANSFORM_GOAL = re.compile(
-    r"\b(?:put|place)\s+(?:a|an|some|the)\s+(clean|hot|heated|warm|cool|cooled|cold)\s+([a-z][a-z0-9_-]*)\b",
+    r"\b(?:put|place)\s+(?:a\b|an\b|some\b|the\b)\s+(clean|hot|heated|warm|cool|cooled|cold)\s+([a-z][a-z0-9_-]*)\b",
     re.I,
 )
-TRANSFORM_VERB_GOAL = re.compile(r"\b(clean|heat|cool)\s+(?:a|an|some|the)?\s*([a-z][a-z0-9_-]*)\b", re.I)
+TRANSFORM_VERB_GOAL = re.compile(r"\b(clean|heat|cool)\s+(?:(?:a|an|some|the)\b\s+)?([a-z][a-z0-9_-]*)\b", re.I)
 TRANSFORM_ACTION = re.compile(r"^(clean|heat|cool)\s+([a-z][a-z0-9_-]*)\s+(?:\d+\s+)?with\s+", re.I)
 PLACEMENT = re.compile(
     r"^(?:move|put)\s+([a-z][a-z0-9_-]*)\s+(\d+)\s+(?:to|in|on)\s+([a-z][a-z0-9_-]*)\s*\d*\b",
@@ -27,13 +27,13 @@ TAKE = re.compile(r"^take\s+([a-z][a-z0-9_-]*)\s+(\d+)\s+from\s+", re.I)
 GOAL_RECEPTACLE = re.compile(r"\b(?:in|on)\s+(?:the\s+)?([a-z][a-z0-9_-]*)\b", re.I)
 TWO_OBJECT_GOAL = re.compile(r"\b(?:put|place|find)\s+two\s+([a-z][a-z0-9_-]*)\b", re.I)
 LOOK_GOAL = re.compile(
-    r"\b(?:look\s+at|examine)\s+(?:(?:a|an|some|the)\s+)?([a-z][a-z0-9_-]*)\b"
+    r"\b(?:look\s+at|examine)\s+(?:(?:a|an|some|the)\b\s+)?([a-z][a-z0-9_-]*)\b"
     r".*\b(?:under|with)\b.*\b(?:desk\s*lamp|desklamp|lamp)\b",
     re.I,
 )
 USE_LAMP = re.compile(r"^use\s+(?:(?:desk\s*)?lamp|desklamp)\s+\d+\b", re.I)
 GOAL_OBJECT = re.compile(
-    r"\b(?:put|place|find|examine|look\s+at)\s+(?:two|a|an|some|the)?\s*([a-z][a-z0-9_-]*)\b",
+    r"\b(?:put|place|find|examine|look\s+at)\s+(?:(?:two|a|an|some|the)\b\s+)?([a-z][a-z0-9_-]*)\b",
     re.I,
 )
 
