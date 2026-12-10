@@ -6,7 +6,7 @@ import pytest
 
 CPU_TOOLS = pathlib.Path(__file__).resolve().parents[1] / "tools" / "alfworld_cpu"
 sys.path.insert(0, str(CPU_TOOLS))
-from failure_tags import LOOP_THRESHOLD, tag_failure
+from failure_tags import DEFAULT_STEP_LIMIT, LOOP_THRESHOLD, tag_failure
 
 
 def test_format_tag_for_missing_or_malformed_action_and_for_disallowed_action():
@@ -95,11 +95,11 @@ def test_desklamp_requires_use_while_holding_target_for_both_goal_templates():
         "use desklamp 1",
     ]
 
-    assert "desklamp_procedure" not in tag_failure(look_goal, valid_walkthrough)
+    assert tag_failure(look_goal, valid_walkthrough) == []
     assert tag_failure(look_goal, missing_lamp) == ["desklamp_procedure"]
     assert tag_failure(look_goal, lamp_before_take_only) == ["desklamp_procedure"]
     assert tag_failure(examine_goal, missing_lamp) == ["desklamp_procedure"]
-    assert "desklamp_procedure" not in tag_failure(examine_goal, valid_walkthrough)
+    assert tag_failure(examine_goal, valid_walkthrough) == []
     assert tag_failure(examine_goal, lamp_after_dropping_target) == ["desklamp_procedure"]
 
 
@@ -169,3 +169,44 @@ def test_invalid_arguments_fail_clearly():
         tag_failure(None, [])
     with pytest.raises(TypeError):
         tag_failure("goal", "not a sequence")
+
+
+
+@pytest.mark.parametrize(
+    "goal, placement",
+    [
+        ("put a cool egg in microwave", "put egg 1 in microwave 1"),
+        ("put a cool egg on sidetable", "put egg 1 on sidetable 1"),
+    ],
+)
+def test_legacy_put_in_on_placement_forms_are_recognised(goal, placement):
+    actions = ["take egg 1 from table 1", placement]
+    assert "skipped_transform" in tag_failure(goal, actions)
+
+
+def test_search_exhausted_default_limit_parses_unarticled_alarmclock():
+    """The leading 'a' in alarmclock is part of the object, not an optional article."""
+    goal = "put alarmclock on table"
+    exhausted_actions = [f"go to cabinet {index}" for index in range(DEFAULT_STEP_LIMIT)]
+    assert tag_failure(goal, exhausted_actions) == ["search_exhausted"]
+
+    completed_search_actions = [
+        "take alarmclock 1 from cabinet 1",
+        *[f"go to cabinet {index}" for index in range(DEFAULT_STEP_LIMIT - 1)],
+    ]
+    assert "search_exhausted" not in tag_failure(goal, completed_search_actions)
+
+
+def test_transform_verb_goal_parses_unarticled_alarmclock():
+    goal = "heat alarmclock and put it in microwave"
+    skipped = [
+        "take alarmclock 1 from table 1",
+        "put alarmclock 1 in microwave 1",
+    ]
+    transformed = [
+        "take alarmclock 1 from table 1",
+        "heat alarmclock 1 with microwave 1",
+        "put alarmclock 1 in microwave 1",
+    ]
+    assert "skipped_transform" in tag_failure(goal, skipped)
+    assert "skipped_transform" not in tag_failure(goal, transformed)
