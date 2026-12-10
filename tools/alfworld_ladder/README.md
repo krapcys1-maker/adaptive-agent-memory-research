@@ -1,4 +1,4 @@
-# ALFWorld ladder runner (rungs 0, placebo, 3 and 4)
+# ALFWorld ladder runner (rungs 0–4)
 
 **Status:** works end to end on one RTX 3060 (12 GB). Two short pilots on train games outside the test set and
 the bank. No ladder result yet: this is the instrument, not a finding.
@@ -12,12 +12,16 @@ job. The format is the batch contract of the autonomous lab (`solved`, `memory_s
 |---|---|
 | `none` | none. The prompt is AdaMEM's no-memory ALFWorld prompt (`yunx-z/AdaMEM`, Apache-2.0). |
 | `placebo` | AdaMEM's retrieval wrapper with neutral filler (`instrument/placebo.txt`), token-matched to the `retrieved_task` block of the same game and seed |
-| `random_bank` | optional rung-2 control (`--with-random-bank`): 2 seeded walkthroughs sampled across task types, excluding the evaluated task; selected by tokenizer length closest to `retrieved_task`, with token difference and source overlap recorded |
+| `random_bank` | optional rung-2 control (`--with-random-bank`): seeded whole-bank candidates with evaluated-task exclusion and a closest-token-length match to `retrieved_task`; selection bias and source overlap are documented below |
 | `random_same_type` | 2 random bank walkthroughs of the same task type (rung 3, the TRAD "Random" control) |
 | `retrieved_task` | the 2 bank walkthroughs whose goal is most similar to this game's goal (rung 4) |
 | `mismatched_type` | 2 bank walkthroughs of OTHER task types from the least goal-similar quarter, chosen so the block is about as long as the `retrieved_task` block: real walkthrough content, wrong task. Separates "any walkthrough" from "the right walkthrough". `placebo_check.py prepare --with-mismatched` adds it to a cell |
 
 Bank, families and the separation from the test games: `instrument/memory_build.md`.
+**RULE-V2 on a local model:** [`rule_v2/`](rule_v2/README.md) runs the six arms of the lab program
+ALFWORLD-API-HAIKU-RULE-V2 (task-type rule versus expert walkthroughs versus the model's own successes) with an open
+model on your own GPU, on top of the V6 runner.
+
 Prompts: `instrument/prompt_template.txt`. Since V5 every arm ends with the same one-line format reminder (`LADDER_FORMAT_REMINDER=0` turns it off and reproduces the V3/V4 prompts).
 
 ## Placebo check: a volunteer cell (no coding needed)
@@ -40,7 +44,6 @@ Then open a pull request with `data/contrib/<cell-id>/`.
 - Pool `fresh` holds 242 games that nobody has measured, but only three task types. Use it only if the cell board
   asks.
 - The bank is in `data/bank.jsonl`. Do not rebuild it: the card records its sha256.
-
 
 ### Optional rung-2 whole-bank control
 
