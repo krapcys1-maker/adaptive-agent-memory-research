@@ -176,6 +176,7 @@ def test_invalid_arguments_fail_clearly():
     "goal, placement",
     [
         ("put a cool egg in microwave", "put egg 1 in microwave 1"),
+        ("put a cool egg in microwave", "put egg 1 in/on microwave 1"),
         ("put a cool egg on sidetable", "put egg 1 on sidetable 1"),
     ],
 )
