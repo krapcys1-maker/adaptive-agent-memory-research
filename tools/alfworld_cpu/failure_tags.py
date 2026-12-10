@@ -20,7 +20,7 @@ TRANSFORM_GOAL = re.compile(
 TRANSFORM_VERB_GOAL = re.compile(r"\b(clean|heat|cool)\s+(?:(?:a|an|some|the)\b\s+)?([a-z][a-z0-9_-]*)\b", re.I)
 TRANSFORM_ACTION = re.compile(r"^(clean|heat|cool)\s+([a-z][a-z0-9_-]*)\s+(?:\d+\s+)?with\s+", re.I)
 PLACEMENT = re.compile(
-    r"^(?:move|put)\s+([a-z][a-z0-9_-]*)\s+(\d+)\s+(?:to|in|on)\s+([a-z][a-z0-9_-]*)\s*\d*\b",
+    r"^(?:move|put)\s+([a-z][a-z0-9_-]*)\s+(\d+)\s+(?:to|in/on|in|on)\s+([a-z][a-z0-9_-]*)\s*\d*\b",
     re.I,
 )
 TAKE = re.compile(r"^take\s+([a-z][a-z0-9_-]*)\s+(\d+)\s+from\s+", re.I)
