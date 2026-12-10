@@ -62,6 +62,25 @@ def test_random_bank_and_retrieval_both_exclude_evaluated_task_and_report_overla
     assert info["random_bank_helper_sha256"] == expected_helper_hash
 
 
+def test_random_bank_helper_executes_the_hashed_bytes_once(monkeypatch, tmp_path):
+    helper_path = tmp_path / "random_bank.py"
+    original_bytes = b"HELPER_VALUE = 'first version'\\n"
+    helper_path.write_bytes(original_bytes)
+    monkeypatch.setattr(agent, "HERE", str(tmp_path))
+    monkeypatch.setattr(agent, "_RANDOM_BANK_HELPER", None)
+    monkeypatch.setattr(agent, "_RANDOM_BANK_HELPER_SHA256", None)
+
+    module, helper_sha256 = agent._load_random_bank_helper()
+    assert helper_sha256 == hashlib.sha256(original_bytes).hexdigest()
+    assert module.HELPER_VALUE == "first version"
+
+    helper_path.write_bytes(b"HELPER_VALUE = 'changed on disk'\\n")
+    reused_module, reused_sha256 = agent._load_random_bank_helper()
+    assert reused_module is module
+    assert reused_sha256 == helper_sha256
+    assert reused_module.HELPER_VALUE == "first version"
+
+
 def test_episode_memory_tokens_reuse_random_bank_measurement(monkeypatch):
     def unexpected_tokenizer_call(_text):
         raise AssertionError("episode should reuse random_bank's measured token count")
@@ -239,8 +258,17 @@ def test_published_pools_do_not_overlap_the_bank_by_task_or_family():
     bank_tasks = {item["task"] for item in bank}
     bank_families = {item["family"] for item in bank}
 
-    for pool_name in ("v4", "fresh", "valid_seen"):
-        for block_name, games in pools[pool_name]["blocks"].items():
+    published_pools = {
+        pool_name: definition
+        for pool_name, definition in pools.items()
+        if not pool_name.startswith("_")
+        and isinstance(definition, dict)
+        and isinstance(definition.get("blocks"), dict)
+    }
+    assert published_pools, "contrib/pools.json contains no published block pools"
+
+    for pool_name, definition in published_pools.items():
+        for block_name, games in definition["blocks"].items():
             pool_tasks = set(games)
             pool_families = {game.split("/", 2)[1] for game in games}
             assert not (pool_tasks & bank_tasks), (pool_name, block_name, sorted(pool_tasks & bank_tasks))
