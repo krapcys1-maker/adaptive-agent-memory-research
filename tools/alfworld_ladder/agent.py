@@ -20,13 +20,13 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import types
 import json
 import os
 import random
 import re
 import sys
 import time
+import types
 import urllib.request
 from multiprocessing import Pool
 
