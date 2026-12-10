@@ -44,21 +44,26 @@ Then open a pull request with `data/contrib/<cell-id>/`.
 
 ### Optional rung-2 whole-bank control
 
-The whole-bank random arm is opt-in and does not change the default three-arm cell. After the maintainer has
-approved a cell containing this arm, prepare it with:
+The whole-bank random arm is opt-in and does not change the default three-arm cell. The evaluated task is excluded
+from the bank in every arm; for the published pools this removes nothing, as checked against the real
+`bank.jsonl` and `contrib/pools.json` by `test_published_pools_do_not_overlap_the_bank_by_task_or_family`.
+After the maintainer has approved a cell containing this arm, prepare it with:
 
 ```sh
 python placebo_check.py prepare --pool v4 --block B03 --replicate 1 --with-random-bank
 ```
 
-The arm creates 400 deterministic candidate samples across the **entire bank's task types**, without a task-type
-or relevance filter, but always excludes the evaluated game's own task. It ranks the rendered blocks by character
-length and checks the eight closest with the vLLM tokenizer, selecting the one whose full memory wrapper is
-nearest to the `retrieved_task` token count for that same task and seed. The exact signed token difference,
-candidate count, number of tokenizer checks and overlap with the task's `retrieved_task` sources are recorded in
-each episode. Overlap with other retrieved sources is allowed and made auditable. If no candidate is exactly
-matched, the real difference is still reported; it is not silently described as an exact match. The cell ID ends
-in `-rdb`, and only cards containing this arm pin `random_bank.py`.
+The arm generates up to 400 deterministic candidate pairs across the **entire bank's task types**, without a
+task-type or goal-relevance filter, but always excludes the evaluated game's own task. It first ranks rendered
+blocks by character length and then checks at most eight candidates with the vLLM tokenizer, selecting the one
+whose full memory wrapper is nearest to the `retrieved_task` token count for that task and seed.
+
+**This is not a uniformly sampled final control.** The deterministic candidate pool is drawn from the whole bank,
+but choosing the length-closest candidate can favour walkthroughs whose lengths correlate with task type or
+content. The per-episode overlap with the task's `retrieved_task` sources is recorded so this selection can be
+audited. The exact signed token difference, candidate count and number of tokenizer checks are also recorded.
+When no candidate is exactly matched, the real difference remains visible; it is not described as an exact match.
+The cell ID ends in `-rdb`, and only cards containing this arm pin `random_bank.py`.
 
 This implements the CPU-side runner/control only. It is not a measured result, and a single volunteer block is
 not evidence that retrieval beats random memory.
