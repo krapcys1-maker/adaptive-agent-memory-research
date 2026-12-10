@@ -61,7 +61,8 @@ The order follows AUTHORSHIP.md §3:
    - Xiao Cui (2018cx): **accepted** on 2026-12-09 and confirmed the proposed CRediT roles
      ([#274 comment](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/274#issuecomment-7539493364))
    - Minchul Kang (kangtegong)
-   - Yusyer174
+   - Yus-Builds (Yusyer174): **accepted** on 2026-12-10, credited name "Yus-Builds", no affiliation, and confirmed the
+     proposed roles ([#274 comment](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/274#issuecomment-7586602156))
 
 Borderline: Paramesh-Aennam. Invited on 2026-12-09 through path 2, because the draft shows the counts of the merged
 cell B01 as an unvalidated sensitivity cell (`community/posted/INV-P.md`, comment in #268); path 1 applies only if the
@@ -103,7 +104,7 @@ The fix is a separate, small PR for the maintainer to approve. It is not part of
 ## Facts this audit does not have
 
 - The maintainer's name and affiliation.
-- The credited name of Yusyer174. GitHub profiles were not consulted, so as not to compile personal data; each person
+- The credited name of Yusyer174: chosen as "Yus-Builds" in #274 on 2026-12-10. GitHub profiles were not consulted, so as not to compile personal data; each person
   chooses their name at the invitation. (2018cx chose "Xiao Cui, University of Science and Technology of China" in
   #274; that is the only source used for it.)
-- Whether kangtegong, Yusyer174 and Paramesh-Aennam accept authorship. 2018cx accepted on 2026-12-09.
+- Whether kangtegong, Yusyer174 and Paramesh-Aennam accept authorship. 2018cx accepted on 2026-12-09; Yusyer174 on 2026-12-10.
