@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import importlib.util
+import types
 import json
 import os
 import random
@@ -175,6 +175,25 @@ RANDOM_BANK_INFO: dict = {}  # exact token-budget diagnostic for the last random
 RANDOM_BANK_CANDIDATES = 400
 RANDOM_BANK_TOKEN_CHECKS = 8
 
+_RANDOM_BANK_HELPER = None
+_RANDOM_BANK_HELPER_SHA256 = None
+
+
+def _load_random_bank_helper():
+    """Load, hash and execute one exact helper byte sequence; reuse it for this worker's episodes."""
+    global _RANDOM_BANK_HELPER, _RANDOM_BANK_HELPER_SHA256
+    if _RANDOM_BANK_HELPER is None:
+        helper_path = os.path.join(HERE, "random_bank.py")
+        with open(helper_path, "rb") as helper_file:
+            helper_bytes = helper_file.read()
+        helper_sha256 = hashlib.sha256(helper_bytes).hexdigest()
+        helper_module = types.ModuleType("ladder_random_bank")
+        helper_module.__file__ = helper_path
+        exec(compile(helper_bytes, helper_path, "exec"), helper_module.__dict__)
+        _RANDOM_BANK_HELPER = helper_module
+        _RANDOM_BANK_HELPER_SHA256 = helper_sha256
+    return _RANDOM_BANK_HELPER, _RANDOM_BANK_HELPER_SHA256
+
 
 def mismatched_items(task: str, goal: str, seed: int, bank: list, target: int, exclude=(), tol: float = 0.03):
     """Two real walkthroughs of OTHER task types than the unit: real walkthrough content, unrelated task.
@@ -228,17 +247,9 @@ def random_bank_items(
             f"{CFG['k']} distinct bank entries after excluding the evaluated task"
         )
 
-    # Load this optional helper only when the experimental arm is selected. Loading
-    # agent.py by file path must keep the default and --none-only arms independent
-    # of the helper module and of the caller's current working directory.
-    helper_path = os.path.join(HERE, "random_bank.py")
-    with open(helper_path, "rb") as helper_file:
-        helper_sha256 = hashlib.sha256(helper_file.read()).hexdigest()
-    spec = importlib.util.spec_from_file_location("ladder_random_bank", helper_path)
-    if spec is None or spec.loader is None:
-        raise ImportError("could not load the ALFWorld random-bank helper")
-    random_bank = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(random_bank)
+    # Loading remains lazy so default and --none-only cells never depend on this optional helper.
+    # The helper loader hashes and executes the same bytes once, then reuses that module in this worker.
+    random_bank, helper_sha256 = _load_random_bank_helper()
     seeded_candidate_indices = random_bank.seeded_candidate_indices
     closest_length_positions = random_bank.closest_length_positions
 
