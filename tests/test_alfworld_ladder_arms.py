@@ -1,5 +1,6 @@
 """CPU tests of the ALFWorld ladder arms: no GPU, no model, no ALFWorld install (token counts are faked)."""
 import hashlib
+import json
 import importlib.util
 import pathlib
 
@@ -222,3 +223,47 @@ def test_positive_control_oracle_and_placebo(bank):
 
 def test_control_arms_are_not_program_arms():
     assert not set(agent.CONTROL_ARMS) & set(agent.ARMS)
+
+
+
+def test_published_pools_do_not_overlap_the_bank_by_task_or_family():
+    """The self-exclusion rule must be a no-op for every currently published pool."""
+    bank_path = LADDER_DIR / "data" / "bank.jsonl"
+    pools_path = LADDER_DIR / "contrib" / "pools.json"
+    bank = [
+        json.loads(line)
+        for line in bank_path.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    pools = json.loads(pools_path.read_text(encoding="utf-8"))
+    bank_tasks = {item["task"] for item in bank}
+    bank_families = {item["family"] for item in bank}
+
+    for pool_name in ("v4", "fresh", "valid_seen"):
+        for block_name, games in pools[pool_name]["blocks"].items():
+            pool_tasks = set(games)
+            pool_families = {game.split("/", 2)[1] for game in games}
+            assert not (pool_tasks & bank_tasks), (pool_name, block_name, sorted(pool_tasks & bank_tasks))
+            assert not (pool_families & bank_families), (
+                pool_name, block_name, sorted(pool_families & bank_families)
+            )
+
+
+def test_oracle_self_positive_control_keeps_its_self_memory_and_excludes_bank_duplicate(bank):
+    """The opt-in positive control keeps its pilot walkthrough while retrieval excludes a duplicate bank task."""
+    goal = "heat some egg and put it in fridge"
+    pilot = entry(TASK, goal, 6)
+    evaluated_bank_copy = entry(TASK, goal, 3)
+    mixed_bank = [evaluated_bank_copy, *bank]
+    agent.PILOT.clear()
+    agent.PILOT[TASK] = pilot
+    try:
+        block, sources = agent.choose_memory(TASK, goal, "oracle_self", 0, mixed_bank, control=True)
+        assert sources[0] == TASK
+        assert TASK not in sources[1:]
+        retrieved_entry = next(item for item in mixed_bank if item["task"] == sources[1])
+        expected = agent.wrap([agent.render(pilot), agent.render(retrieved_entry)])
+        assert block == expected
+        assert agent.render(pilot) in block
+    finally:
+        agent.PILOT.clear()
