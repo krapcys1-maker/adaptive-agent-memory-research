@@ -64,7 +64,7 @@ def test_random_bank_and_retrieval_both_exclude_evaluated_task_and_report_overla
 
 def test_random_bank_helper_executes_the_hashed_bytes_once(monkeypatch, tmp_path):
     helper_path = tmp_path / "random_bank.py"
-    original_bytes = b"HELPER_VALUE = 'first version'\\n"
+    original_bytes = b"HELPER_VALUE = 'first version'" + bytes([10])
     helper_path.write_bytes(original_bytes)
     monkeypatch.setattr(agent, "HERE", str(tmp_path))
     monkeypatch.setattr(agent, "_RANDOM_BANK_HELPER", None)
@@ -74,7 +74,7 @@ def test_random_bank_helper_executes_the_hashed_bytes_once(monkeypatch, tmp_path
     assert helper_sha256 == hashlib.sha256(original_bytes).hexdigest()
     assert module.HELPER_VALUE == "first version"
 
-    helper_path.write_bytes(b"HELPER_VALUE = 'changed on disk'\\n")
+    helper_path.write_bytes(b"HELPER_VALUE = 'changed on disk'" + bytes([10]))
     reused_module, reused_sha256 = agent._load_random_bank_helper()
     assert reused_module is module
     assert reused_sha256 == helper_sha256
