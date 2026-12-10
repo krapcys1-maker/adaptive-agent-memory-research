@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "source": "Manual real TextWorld replay from the local ALFWorld installation",
+    "alfworld_version": "0.4.2",
+    "textworld_version": "1.7.0",
+    "data_release": "json_2.1.1",
+    "game": "train/look_at_obj_in_light-AlarmClock-None-DeskLamp-303/trial_T20190908_144950_175895/game.tw-pddl",
+    "execution_mode": "CPU/text-only; no LLM, GPU, or visual/THOR environment"
+  },
+  "goal": "look at alarmclock under the desklamp",
+  "lamp_before_pickup": {
+    "actions": [
+      "go to desk 1",
+      "use desklamp 1",
+      "go to dresser 1",
+      "take alarmclock 1 from dresser 1"
+    ],
+    "step_results": [
+      {
+        "action": "go to desk 1",
+        "won": false,
+        "done": false
+      },
+      {
+        "action": "use desklamp 1",
+        "won": false,
+        "done": false
+      },
+      {
+        "action": "go to dresser 1",
+        "won": false,
+        "done": false
+      },
+      {
+        "action": "take alarmclock 1 from dresser 1",
+        "won": false,
+        "done": false
+      }
+    ],
+    "complete": true,
+    "won": false,
+    "done": false
+  },
+  "official_walkthrough": {
+    "source": "extra.walkthrough returned by the real ALFWorld/TextWorld environment",
+    "actions": [
+      "go to drawer 2",
+      "take alarmclock 1 from dresser 1",
+      "go to desk 1",
+      "use desklamp 1"
+    ],
+    "step_results": [
+      {
+        "action": "go to drawer 2",
+        "won": false,
+        "done": false
+      },
+      {
+        "action": "take alarmclock 1 from dresser 1",
+        "won": false,
+        "done": false
+      },
+      {
+        "action": "go to desk 1",
+        "won": false,
+        "done": false
+      },
+      {
+        "action": "use desklamp 1",
+        "won": true,
+        "done": true
+      }
+    ],
+    "complete": true,
+    "won": true,
+    "done": true
+  },
+  "interpretation": "For this published game instance and these exact action sequences, using the desk lamp before taking the alarm clock did not complete the goal (won=false, done=false). The environment-provided walkthrough completed it after the target was held (won=true, done=true). This is one task-level replay, not evidence that every possible continuation after the first sequence is unwinnable, and not a classifier-calibration result."
+}
