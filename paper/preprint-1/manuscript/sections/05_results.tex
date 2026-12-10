@@ -18,8 +18,10 @@ direction.}
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_forest.pdf}
-\caption{Memory $-$ placebo and memory $-$ none per program (95\% Wald, unadjusted). Dotted line: SESOI $0.12$.
-Hollow markers: programs the laboratory flagged as measurement problems.}
+\caption{Memory $-$ placebo and memory $-$ none per program. Markers with error bars: 95\% Wald intervals,
+unadjusted. Light wide bands: the laboratory's intervals at each program's sequential critical value (the stopping-look
+cutoffs). For V5B and V6 memory $-$ none excludes zero by the first interval and includes it by the second. Dotted
+line: SESOI $0.12$. Hollow markers: programs the laboratory flagged as measurement problems.}
 \label{fig:forest}
 \end{figure}
 
@@ -42,12 +44,14 @@ $z=\ev{HardA/zlab}$: \ev{HardA/retrieved_task-placebo/cilab}; exact McNemar $p=\
 ALFWorld program reached the \emph{practical} threshold (lower bound $\ge 0.12$); the only result that did, V4
 (\ev{VfourQ/retrieved_task-placebo/diff}), is a measurement problem (Section~\ref{sec:failures}).
 
-The volunteer placebo-check cells on the V4 pool point the same way and are reported separately, as the volunteer
-analysis plan requires (\repo{docs/research-map/VOLUNTEER_COMPUTE.md}): the reference-class cell B07 gave
-\ev{BzeroSeven/retrieved_task-placebo/diff} (\ev{BzeroSeven/retrieved_task-placebo/wl}, Newcombe
-\ev{BzeroSeven/retrieved_task-placebo/cinc}; 20 games), and the sensitivity-class cell B03, whose arms differed
-strongly in empty-response retries, gave \ev{BzeroThree/retrieved_task-placebo/diff}
-(\ev{BzeroThree/retrieved_task-placebo/wl}; Table~\ref{tab:cells}) [C11]. Exploratory runs outside the laboratory
+The volunteer placebo-check cells on the V4 pool are reported separately, as the volunteer analysis plan requires
+(\repo{docs/research-map/VOLUNTEER_COMPUTE.md}). The reference-class cell B07 gave
+\ev{BzeroSeven/retrieved_task-placebo/diff} (\ev{BzeroSeven/retrieved_task-placebo/wl} games gained/lost, Newcombe
+\ev{BzeroSeven/retrieved_task-placebo/cinc}; 20 games). The sensitivity-class cell B03 is a separate sensitivity
+result and is not pooled with B07: it gave \ev{BzeroThree/retrieved_task-placebo/diff}
+(\ev{BzeroThree/retrieved_task-placebo/wl}; 20 games), but its arms differed strongly in empty-response retries
+(\ev{BzeroThree/retry/retrieved_task} per step under \arm{retrieved\_task} against \ev{BzeroThree/retry/placebo} under
+\arm{placebo}), the imbalance that invalidated V3 (Table~\ref{tab:cells}, Appendix~\ref{app:inventory}) [C11]. Exploratory runs outside the laboratory
 pipeline with DeepSeek V4.1 Flash and Mistral Nemo 12B on V6 games also gave positive memory $-$ placebo differences
 (Table~\ref{tab:side}); their rules were not published before the data, so we list them without using them as
 evidence (their qualification pilots are in Appendix~\ref{app:inventory}).
@@ -56,9 +60,10 @@ evidence (their qualification pilots are in Appendix~\ref{app:inventory}).
 \textbf{For Haiku walkthroughs beat no memory; for Qwen3-4B this contrast is not established.} For Haiku~A the gain
 over \arm{none} was \ev{HardA/retrieved_task-none/diff} (\ev{HardA/retrieved_task-none/ci}) [C2]. For Qwen3-4B,
 \ev{VsixQ/retrieved_task-none/diff} (\ev{VsixQ/retrieved_task-none/ci}) in V6 and
-\ev{VfiveB/retrieved_task-none/diff} (\ev{VfiveB/retrieved_task-none/ci}) in V5B exclude zero at 95\% but are
-\emph{inconclusive} under the laboratory's sequential critical values for these registered secondary contrasts
-(\ev{VsixQ/retrieved_task-none/cilab}, \ev{VfiveB/retrieved_task-none/cilab}); clustering by floor plan widens the V6
+\ev{VfiveB/retrieved_task-none/diff} (\ev{VfiveB/retrieved_task-none/ci}) in V5B exclude zero with the unadjusted 95\% Wald interval, but the laboratory's intervals at the sequential
+critical values of the stopping looks include zero (\ev{VsixQ/retrieved_task-none/cilab},
+\ev{VfiveB/retrieved_task-none/cilab}), so these registered secondary contrasts are \emph{inconclusive}
+(Figure~\ref{fig:forest}); clustering by floor plan widens the V6
 interval to \ev{VsixQ/retrieved_task-none/cifp}; and in W2 the package gave \ev{WtwoQ/experience_memory-none/diff}
 (\ev{WtwoQ/experience_memory-none/ci}). Every Qwen memory arm also roughly quadrupled the rate of untagged answers
 relative to \arm{none}, beyond the format tolerance, so this contrast is format-confounded for that model
@@ -84,18 +89,24 @@ margin), in agreement with \citet{li2026mate}. The actions-only arm passes the f
 would have failed the rule used for V4 (Section~\ref{sec:methods}). The abstract-plan arm
 (\ev{VsixQ/retrieved_plan-placebo/diff}) is a format measurement problem and supports no conclusion [C3].
 
-\paragraph{Where the gain sits.} \textbf{For Qwen3-4B the gain is in the transform task types and absent in the
-two-object task.} This breakdown was not registered (Table~\ref{tab:types}, Figure~\ref{fig:types};
+\paragraph{Where the gain sits.} \textbf{For Qwen3-4B the gain is concentrated in the transform task types; in the
+two-object task the estimates were negative.} This breakdown was not registered (Table~\ref{tab:types}, Figure~\ref{fig:types};
 \ev{types/nmin}--\ev{types/nmax} games per point). In V6 the gain over the placebo was \ev{VsixQ/main/transform/diff}
 on \ev{VsixQ/main/transform/n} transform games and \ev{VsixQ/main/other/diff} on the \ev{VsixQ/main/other/n} others
 (difference \ev{VsixQ/main/trminusot/diff}, \ev{VsixQ/main/trminusot/ci}, $p=\ev{VsixQ/main/trminusot/p}$); in V5B it
-was \ev{VfiveB/main/transform/diff} against \ev{VfiveB/main/other/diff} ($p=\ev{VfiveB/main/trminusot/p}$). A
-community re-analysis of V5B first reported the pattern (PR \#239,
-\repo{data/contrib/2018cx-alfworld-ladder-r4-v5b-reanalysis}): cleaning, cooling and lamp inspection account for
-\ev{VfiveB/netgain/convention} of the \ev{VfiveB/netgain/all} net gains over the placebo (\ev{VfiveB/netgain/clean},
-\ev{VfiveB/netgain/cool} and \ev{VfiveB/netgain/look}), which our build reproduces from the public per-game table. In
-the two-object task the walkthroughs did not help Qwen over the placebo and lowered its solve rate against \arm{none}
-(\ev{VsixQ/type/two/retrieved_task-none/diff} in V6) [C4].
+was \ev{VfiveB/main/transform/diff} against \ev{VfiveB/main/other/diff} ($p=\ev{VfiveB/main/trminusot/p}$). The
+transform grouping contains cleaning, heating and cooling. A contributor's per-task re-analysis of V5B, which first
+reported the pattern (\repo{data/contrib/2018cx-alfworld-ladder-r4-v5b-reanalysis}; \rec{239}), uses a different,
+descriptive grouping: cleaning, cooling and lamp inspection account for \ev{VfiveB/netgain/convention} of the
+\ev{VfiveB/netgain/all} net gains over the placebo (\ev{VfiveB/netgain/clean}, \ev{VfiveB/netgain/cool} and
+\ev{VfiveB/netgain/look}), which our build reproduces from the public per-game table. That tally includes lamp
+inspection and leaves out heating, so it is a description of V5B and not a test of the transform grouping. In the
+two-object task the estimated memory $-$ placebo effects were negative in both programs, with intervals spanning zero
+(V5B \ev{VfiveB/type/two/retrieved_task-placebo/diff}, \ev{VfiveB/type/two/retrieved_task-placebo/cinc}; V6
+\ev{VsixQ/type/two/retrieved_task-placebo/diff}, \ev{VsixQ/type/two/retrieved_task-placebo/cinc}). Against
+\arm{none} the V6 walkthroughs lowered the solve rate (\ev{VsixQ/type/two/retrieved_task-none/diff},
+\ev{VsixQ/type/two/retrieved_task-none/cinc}), but so did the placebo (\ev{VsixQ/type/two/placebo-none/diff},
+\ev{VsixQ/type/two/placebo-none/cinc}), so this drop is not specific to walkthroughs [C4].
 
 \textbf{For Haiku the gain does not follow the transform split.} Effects differ between types (Cochran's
 $Q=\ev{HardA/main/cochranQ}$, $df=\ev{HardA/main/cochranQ/df}$, $p=\ev{HardA/main/cochranQ/p}$): transform
@@ -155,7 +166,7 @@ not test the package on a representative pool (Section~\ref{sec:limitations}). I
 present, the package arm -- byte-identical to \arm{retrieved\_task} -- gave \ev{HardA/experience_memory-placebo/diff}
 (\ev{HardA/experience_memory-placebo/ci}); the difference between the two identical prompts,
 \ev{HardA/experience_memory-retrieved_task/diff} (\ev{HardA/experience_memory-retrieved_task/ci}), measures the sampling
-noise of the API model. An independent CPU re-check of the W2 package (PR \#311) reproduced its contrast and format
+noise of the API model. An independent CPU re-check of the W2 package by a contributor \rec{311} reproduced its contrast and format
 counters and found a third process artefact, since added to the laboratory's erratum.
 
 \subsection{RQ5: TextCraft}

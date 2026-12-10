@@ -752,6 +752,10 @@ def figures(progs):
     for i, (lab, cp, cn, role) in enumerate(rows):
         y = len(rows) - 1 - i
         hollow = role == "invalid"
+        # light wide band behind each marker: the laboratory interval at the program's sequential critical value
+        for c, dy, col in ((cp, 0.13, "#1f4e79"), (cn, -0.13, "#b85c00")):
+            if c and c.get("ci_lab"):
+                ax.plot(c["ci_lab"], [y + dy, y + dy], color=col, lw=4.5, alpha=0.22, solid_capstyle="butt")
         if cp:
             ax.errorbar(cp["diff"], y + 0.13, xerr=[[cp["diff"] - cp["ci95"][0]], [cp["ci95"][1] - cp["diff"]]],
                         fmt="o", color="#1f4e79", mfc="white" if hollow else "#1f4e79", ms=4, capsize=2, lw=1)
@@ -764,14 +768,17 @@ def figures(progs):
     ax.axvline(0.12, color="grey", lw=0.6, ls=":")
     ax.set_yticks(range(len(rows)))
     ax.set_yticklabels([r[0] for r in rows][::-1])
-    ax.set_xlabel("Paired difference in solve rate (95% Wald interval)")
-    ax.plot([], [], "o", color="#1f4e79", label="memory − placebo")
-    ax.plot([], [], "s", color="#b85c00", label="memory − none")
+    ax.set_xlabel("Paired difference in solve rate")
+    ax.plot([], [], "o", color="#1f4e79", label="memory − placebo (95% Wald, unadjusted)")
+    ax.plot([], [], "s", color="#b85c00", label="memory − none (95% Wald, unadjusted)")
+    ax.plot([], [], color="grey", lw=4.5, alpha=0.35, label="band: lab interval at the sequential critical value")
     ax.plot([], [], "o", color="grey", mfc="white", label="hollow: flagged invalid by the lab")
-    ax.legend(loc="lower right", fontsize=6.5, frameon=False)
+    # legend below the axes, so it covers no error bar
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.11), ncol=2,
+              fontsize=6.5, frameon=False)
     fig.tight_layout()
-    fig.savefig(os.path.join(OUT_FIGS, "fig_forest.pdf"), metadata={"CreationDate": None})
-    fig.savefig(os.path.join(OUT_FIGS, "fig_forest.png"), dpi=200)
+    fig.savefig(os.path.join(OUT_FIGS, "fig_forest.pdf"), metadata={"CreationDate": None}, bbox_inches="tight")
+    fig.savefig(os.path.join(OUT_FIGS, "fig_forest.png"), dpi=200, bbox_inches="tight")
     plt.close(fig)
 
     # Per-type plot for the valid ALFWorld programs

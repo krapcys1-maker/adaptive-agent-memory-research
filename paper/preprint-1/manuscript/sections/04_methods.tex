@@ -60,8 +60,8 @@ All memory arms share one wrapper (the AdaMEM retrieval block) and differ only i
   the agent's own history format with observations. Two same-type demonstrations in the prompt is essentially the
   protocol of ReAct \citep{yao2023react}; what is added here is the controls around it.
   \item[\arm{experience\_memory}] The released package \texttt{experience\_memory} 0.1.0 (\repo{tools/experience_memory},
-  certified commit \texttt{7ec35fa4}; the parity certificate against V5B was independently re-checked on CPU in
-  PR~\#280) called through its API with the same bank and rule; in Haiku~A its block equalled the
+  certified commit \texttt{7ec35fa4}; the parity certificate against V5B, which shows that the package retrieves and renders the same blocks as the V5B
+  arm, was independently re-checked on CPU by a contributor \rec{280}) called through its API with the same bank and rule; in Haiku~A its block equalled the
   \arm{retrieved\_task} block byte for byte in every game (a pre-registered contract of that arm), so the two arms
   form an A/A comparison.
   \item[Content controls] \arm{mismatched\_type}: two walkthroughs of other task types, the least goal-similar ones,
@@ -92,8 +92,8 @@ sequential look at which the program stopped (2.7777 and 2.4166). V5B's register
 rule; the sequential schedule it actually executed was not calibrated before measurement (V5B README, caveats). V5B
 stopped early at its second of three looks because both primary contrasts were decided, so its point estimate is
 biased upwards and its unadjusted 95\% interval does not have nominal coverage; V6 ran to its final look, and we use
-V6 as the main Qwen estimate. Following an external audit (issue \#231), the laboratory's intervals are now labelled
-by their critical value in errata rather than as ``95\%'' intervals. A contrast is \emph{positive} if the interval
+V6 as the main Qwen estimate. An external statistical audit pointed out that intervals computed at sequential critical values had been
+labelled as 95\% intervals \rec{231}; the laboratory's intervals are now labelled by their critical value in errata rather than as ``95\%'' intervals. A contrast is \emph{positive} if the interval
 excludes 0, \emph{practical} if its lower bound reaches the SESOI, \emph{equivalent} if it lies within $\pm$SESOI.
 With a SESOI of 0.12, close to the main effects themselves, ``equivalent'' cannot exclude effects about half the size
 of the headline ones.
@@ -133,8 +133,8 @@ new games: V6, whose \arm{retrieved\_task} arm was registered as the V5B replica
 \emph{acceptance} test checks a released artefact (W2). \emph{Extensions} ask the question under a different model,
 instrument or environment (the Haiku programs and COMPOUND-V1B). The laboratory itself rates every finding in every
 package as developmental. No program is confirmatory in the strict sense: protocols are registered inside the
-laboratory, not with an external registry, and the reserved \texttt{valid\_unseen} confirmation (issue \#276) has not
-been run. Other public runs of this line that we do not use as evidence (pilots, side runs, the one-sentence
+laboratory, not with an external registry, and the reserved confirmation on the held-out \texttt{valid\_unseen} games (three seeds; its decision rule is
+still being simulated \rec{276}) has not been run. Other public runs of this line that we do not use as evidence (pilots, side runs, the one-sentence
 convention arm, screens) are listed in Appendix~\ref{app:inventory}.
 \ownerdecision{disclose that the laboratory also started further programs in this line that stopped or were
 invalidated before measuring any unit (zero units, no outcome data; e.g.\ V5 was stopped before measurement); the list

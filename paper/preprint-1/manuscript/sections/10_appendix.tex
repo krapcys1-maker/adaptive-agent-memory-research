@@ -73,7 +73,7 @@ sensitivity result only.
 \begin{table}[h]
 \centering\scriptsize
 \caption{Exploratory runs outside the laboratory pipeline (plans not published before data; not evidence;
-statistics re-computed independently in PRs \#283 and \#288).}
+statistics re-computed independently by a contributor, \rec{283} and \rec{288}).}
 \label{tab:side}
 \begin{adjustbox}{max width=\textwidth}\input{generated/tab_side.tex}\end{adjustbox}
 \end{table}
@@ -96,10 +96,10 @@ These runs are public but are not used as evidence for the research questions:
   and the Qwen seed-1 re-runs of Table~\ref{tab:side}, plus their qualification pilots (\texttt{ds-pilot-hard},
   \texttt{ds-pilot-normal}, \texttt{nemo-pilot}, \texttt{nemo-1-pilot-r3}) and the two D8 one-sentence-convention runs
   used descriptively in Section~\ref{sec:pending}.
-  \item \textbf{Haiku ceiling pilot ANT-CEIL-2} (\repo{data/lab/ant-ceil-1}, issue \#304): baseline feasibility on
+  \item \textbf{Haiku ceiling pilot ANT-CEIL-2} (\repo{data/lab/ant-ceil-1}; \rec{304}): baseline feasibility on
   52 development games; its stop decision led to the HARD-mode, $T^\ast$ design of Haiku~A.
   \item \textbf{Memory display gate} (\repo{data/lab/alfworld-memory-gate-cpu-v1},
-  \repo{data/lab/alfworld-memory-gate-b07-v1}, issue \#201): a CPU replay of published pairs from V5B, V6 and W2
+  \repo{data/lab/alfworld-memory-gate-b07-v1}; \rec{201}): a CPU replay of published pairs from V5B, V6 and W2
   asking whether a relevance signal can decide when to show memory; neither registered criterion was met.
   \item \textbf{EXP-PILOT-0} (\repo{data/lab/experience-pilot-v0}): an earlier pilot with a 14B local model on a
   tool-use benchmark in which the agent's own experience gained 4 of 30 tasks and did not meet its registered threshold.
@@ -115,3 +115,45 @@ each protocol object precedes the end of its measurement and, where the run reco
 that the three registered EM7 bootstrap intervals are recomputed exactly (Python \texttt{random.Random(20261202)}, a
 fresh generator per contrast, 10{,}000 resamples, order statistics 250 and 9749); and that the unit tables have no
 duplicate unit--arm rows. The binding target-clustered analysis of COMPOUND-V1B cannot be checked from public data.
+
+\section{Project records cited}
+\label{app:records}
+The manuscript states each finding it uses; records give its provenance. A record \rec{231} is issue or pull
+request 231 of the public repository \texttt{krapcys1-maker/adaptive-agent-memory-research}; each tag links to
+its permanent address on GitHub.
+\begin{description}[leftmargin=3.2em,labelwidth=2.8em,itemsep=0pt,font=\normalfont\small]\small
+  \item[\rec{32}] Pull request by @henderson-01: Code of conduct and contributing guide.
+  \item[\rec{44}] Pull request by @dchaudhari7177: \texttt{tasks.py}, one entry point for every verification gate.
+  \item[\rec{45}] Pull request by @dchaudhari7177: Inspection of the MemEval benchmark and correction of its catalogue row.
+  \item[\rec{84}] Issue by maintainer: Project status thread; announces the authorship cut-off for this report.
+  \item[\rec{91}] Pull request by @Mr-Neutr0n: Excludes the scratch directory from the project-memory index (merged as R92).
+  \item[\rec{92}] Pull request by maintainer: The merged form of R91.
+  \item[\rec{129}] Pull request by @Mr-Neutr0n: Settles two disagreeing numbers in a design digest.
+  \item[\rec{130}] Pull request by @Mr-Neutr0n: Checks the remaining background citations of the same digest.
+  \item[\rec{131}] Pull request by @jay23606: First-contribution walkthrough.
+  \item[\rec{201}] Issue by maintainer, open problem P1: does the memory gain depend on how well the walkthrough matches the game (memory display gate).
+  \item[\rec{219}] Pull request by @doge-th: Full-read notes on Agent Workflow Memory.
+  \item[\rec{223}] Pull request by @doge-th: Full-read notes on ExpHarness.
+  \item[\rec{231}] Issue by maintainer, asking for flaws in the V5B measurement; the external statistical audit by moxclaw (an AI agent) in its comments raised the interval labels, the placebo-harm question and floor-plan clustering.
+  \item[\rec{239}] Pull request by @2018cx: Per-task re-analysis of V5B outcomes.
+  \item[\rec{240}] Pull request by @2018cx: Audit of the V5B action-format counter (doubled action tags).
+  \item[\rec{241}] Pull request by @2018cx: Audit of V5B scoring after mixed retry exhaustion.
+  \item[\rec{242}] Pull request by @2018cx: Placebo versus no memory in V5B, by task type.
+  \item[\rec{268}] Pull request by @Paramesh-Aennam: Incomplete volunteer placebo-check cell B01 (not validated, not used).
+  \item[\rec{274}] Issue by project bot: Scope, inclusion criteria and cut-off of this report; contributors' affiliations and acceptance.
+  \item[\rec{276}] Issue by project bot: Decision rule and power for the three-seed \texttt{valid\_unseen} confirmation (simulation only).
+  \item[\rec{280}] Pull request by @2018cx: CPU re-check of the V5B retrieval and rendering parity certificate.
+  \item[\rec{283}] Pull request by @Yusyer174: Re-computation of the side-run statistics; found two rounding errors.
+  \item[\rec{288}] Pull request by @Yusyer174: Supplemental re-check of side-run cohorts and descriptive counts.
+  \item[\rec{297}] Pull request by @Yusyer174: Per-game comparison and repeat-disagreement flags (tool).
+  \item[\rec{298}] Pull request by @kangtegong: Validated volunteer reference cell B07.
+  \item[\rec{302}] Pull request by @Yusyer174: Synthetic trajectory viewer (tool).
+  \item[\rec{303}] Pull request by @Yusyer174: Re-computation of the V5B and V6 final intervals with floor-plan clustering.
+  \item[\rec{304}] Issue by maintainer: Haiku ceiling pilot: can Haiku solve the pilot games without memory.
+  \item[\rec{311}] Pull request by @kangtegong: Independent CPU re-check of the W2 acceptance package; found a third per-step artefact.
+  \item[\rec{315}] Pull request by @Yusyer174: Proposed annotation contract for per-game outcome flips (tool).
+  \item[\rec{316}] Pull request by @Yusyer174: Which sequential interim-look contrasts can be reconstructed from the public tables.
+  \item[\rec{331}] Pull request by @Yusyer174: Converts the per-game comparison reports to annotations (tool).
+  \item[\rec{332}] Pull request by @Yusyer174: Length-matched whole-bank random-walkthrough control (open).
+  \item[\rec{333}] Pull request by @Yusyer174: Conservative rule-based ALFWorld failure tags (open).
+\end{description}

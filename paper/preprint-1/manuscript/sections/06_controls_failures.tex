@@ -9,8 +9,8 @@ RULE-V2 played the same games again [C17].
 \begin{itemize}
   \item \textbf{Qwen3-4B, ALFWorld: a small harm.} V5B and V6 both showed the placebo below no memory
   (\ev{VfiveB/placebo-none/diff}, \ev{VsixQ/placebo-none/diff}). Pooled over their
-  \ev{pooledQwen/placebo-none/n} disjoint games, as an external audit proposed after the results (issue \#231;
-  per-type tables in PR \#242), the effect is \ev{pooledQwen/placebo-none/diff} (\ev{pooledQwen/placebo-none/ci}):
+  \ev{pooledQwen/placebo-none/n} disjoint games, as an external statistical audit proposed after the results
+  \rec{231} (a contributor's per-type comparison of placebo and no memory is in \rec{242}), the effect is \ev{pooledQwen/placebo-none/diff} (\ev{pooledQwen/placebo-none/ci}):
   non-zero and inside the equivalence margin of $\pm 0.12$. W2, run on new games after the audit, gave
   \ev{WtwoQ/placebo-none/diff} (\ev{WtwoQ/placebo-none/ci}), an interval that contains both zero and the pooled value.
   The effect is similar across task types (V6: Cochran's $Q=\ev{VsixQ/plnone/cochranQ}$,
@@ -60,8 +60,8 @@ better}, and solve rates there are descriptive.
 \paragraph{Consequences for interpretation.} The placebo-controlled contrast answers ``does the content help, given a
 block of this length in this wrapper?''; it is format-balanced and is our primary evidence. The no-memory contrast
 answers ``does adding this block help?''; for Qwen it is format-confounded. The two differ in size, and we report both. Comparable observations exist elsewhere: a same-length placebo moved a ReAct agent up in ALFWorld and
-ScienceWorld and down in WebShop \citep{yu2026skillrsi}. A whole-bank random-walkthrough control (community PR \#332,
-open) would separate ``any real walkthrough'' from ``a retrieved walkthrough'' without the filler problem.
+ScienceWorld and down in WebShop \citep{yu2026skillrsi}. A whole-bank random-walkthrough control (proposed by a contributor and not yet
+merged \rec{332}) would separate ``any real walkthrough'' from ``a retrieved walkthrough'' without the filler problem.
 
 \section{Failure analysis}
 \label{sec:failures}
@@ -80,16 +80,18 @@ binding script (interval method, which contrasts are primary, whether truncation
 report the binding verdict.
 
 \paragraph{Errors found by others.} Outside checks found: interval labels that were not 95\% intervals, and the
-placebo-harm question (V5B, V6; issue \#231, corrected by errata); two rounding errors in a V6 addendum (PR \#283);
-a third per-step artefact in W2's process table, since added to the erratum by addendum (PR \#311); a scoring path in
-which a transport failure after an empty completion becomes an ordinary unsolved game, and a counter that did not
-count doubled action tags (PRs \#240, \#241; no effect on published data). The floor-plan-clustered intervals used
-here were proposed in issue \#231 and re-computed independently for V5B and V6 (PR \#303); the limits of what the
-public tables say about the sequential interim looks were documented in PR \#316. No published headline number was
+placebo-harm question (V5B, V6; the external statistical audit \rec{231}, corrected by errata); two rounding errors
+in a V6 addendum \rec{283}; a third per-step artefact in W2's process table, since added to the erratum by addendum
+\rec{311}; a scoring path in which a transport failure after an empty completion becomes an ordinary unsolved game,
+and a counter that did not count doubled action tags (\rec{240}, \rec{241}; no effect on published data). The
+floor-plan-clustered intervals used here were proposed in the same audit and re-computed independently for V5B and V6
+\rec{303}; a contributor documented which sequential interim-look contrasts can and cannot be reconstructed from the
+public tables \rec{316}. No published headline number was
 found to be wrong.
 
-\paragraph{What the agents fail at.} \pending{rule-based failure tags (PR \#333, open) and the anatomy of failed
+\paragraph{What the agents fail at.} \pending{rule-based failure tags (proposed by a contributor, not yet merged \rec{333}) and the anatomy of failed
 episodes are not yet published; a qualitative failure taxonomy is deferred.} From the published counters we can say
-only that for Qwen the walkthroughs did not help in the two-object task and lowered the solve rate there against
-\arm{none}. The laboratory's registered W2 hypothesis attributes this to longer context and copying of the object
+only that for Qwen the estimated memory $-$ placebo effects in the two-object task were negative, with intervals
+spanning zero, and that in V6 both the walkthroughs and the placebo lowered the solve rate there against \arm{none}.
+The laboratory's registered W2 hypothesis attributes this to longer context and copying of the object
 order from the walkthrough; we have no episode-level evidence for that or for any other mechanism.
