@@ -62,6 +62,55 @@ def test_random_bank_and_retrieval_both_exclude_evaluated_task_and_report_overla
     assert info["random_bank_helper_sha256"] == expected_helper_hash
 
 
+def test_random_bank_token_matching_selects_best_of_multiple_candidates(monkeypatch, bank):
+    eligible_bank = [item for item in bank if item["task"] != TASK]
+    candidates = ((0, 1), (2, 3), (4, 5))
+    target_block = "retrieved target walkthrough"
+    target_prompt = agent.MEMORY_WRAPPER.format(retrieved_exp=target_block)
+    rendered = [agent.render(item) for item in eligible_bank]
+    blocks = [agent.wrap([rendered[index] for index in candidate]) for candidate in candidates]
+    candidate_prompts = [agent.MEMORY_WRAPPER.format(retrieved_exp=block) for block in blocks]
+    candidate_lengths = tuple(len(prompt) for prompt in candidate_prompts)
+
+    class FakeHelper:
+        def seeded_candidate_indices(self, bank_size, **kwargs):
+            assert bank_size == len(eligible_bank)
+            return candidates
+
+        def closest_length_positions(self, lengths, target_length, *, limit):
+            assert tuple(lengths) == candidate_lengths
+            assert target_length == len(target_prompt)
+            assert limit == len(candidates)
+            return (0, 1, 2)
+
+    token_counts = {target_prompt: 100}
+    token_counts.update(dict(zip(candidate_prompts, (70, 99, 120))))
+
+    def fake_count_tokens(prompt):
+        if prompt not in token_counts:
+            raise AssertionError(f"unexpected tokenizer input: {prompt[:80]!r}")
+        return token_counts[prompt]
+
+    monkeypatch.setattr(agent, "_load_random_bank_helper", lambda: (FakeHelper(), "a" * 64))
+    monkeypatch.setattr(agent, "count_tokens", fake_count_tokens)
+
+    selected_block, selected_sources = agent.random_bank_items(
+        TASK, 17, bank, target_block, retrieved_sources=[eligible_bank[2]["task"]]
+    )
+    info = dict(agent.RANDOM_BANK_INFO)
+
+    assert selected_block == blocks[1]
+    assert selected_sources == [eligible_bank[2]["task"], eligible_bank[3]["task"]]
+    assert info["random_bank_candidates"] == 3
+    assert info["random_bank_token_checks"] == 3
+    assert info["random_bank_target_tokens"] == 100
+    assert info["random_bank_memory_tokens"] == 99
+    assert info["random_bank_token_diff"] == -1
+    assert info["random_bank_length_diff"] == -0.01
+    assert info["random_bank_helper_sha256"] == "a" * 64
+    assert info["overlap_with_retrieved"] == 1
+
+
 def test_random_bank_helper_executes_the_hashed_bytes_once(monkeypatch, tmp_path):
     helper_path = tmp_path / "random_bank.py"
     original_bytes = b"HELPER_VALUE = 'first version'" + bytes([10])
