@@ -11,6 +11,8 @@ Arms (memory block is chosen once per episode and shown at every step, same posi
                     of the same (task, seed).
 - random_same_type: k=2 expert walkthroughs drawn at random from bank entries of the same task type
                     (ladder rung 3, the TRAD "Random" control).
+- random_bank:      k=2 seeded walkthroughs sampled from the whole bank, excluding the evaluated task,
+                    with a token-budget match to retrieved_task (opt-in rung-2 control).
 - retrieved_task:   k=2 expert walkthroughs whose goal text is most similar to this task's goal
                     (content-word Jaccard over the whole bank; ladder rung 4).
 """
@@ -24,6 +26,7 @@ import random
 import re
 import sys
 import time
+import types
 import urllib.request
 from multiprocessing import Pool
 
@@ -77,7 +80,7 @@ You should first reason step-by-step about the current situation. This reasoning
 Once you've finished your reasoning, you should choose an admissible action for current step and present it within <action> </action> tags.
 """
 FORMAT_REMINDER = "\nReminder: end your answer with exactly one admissible action inside <action> </action> tags.\n"
-ARMS = ("none", "placebo", "random_same_type", "retrieved_task", "mismatched_type")
+ARMS = ("none", "placebo", "random_same_type", "random_bank", "retrieved_task", "mismatched_type")
 # Positive-control arms (lab POSITIVE_CONTROL_SPEC): never in a program's arm catalogue; only in jobs marked
 # {"control": "positive"} and only on pilot games that have a replayed walkthrough in PILOT.
 CONTROL_ARMS = ("oracle_self", "scripted_expert", "scripted_null")
@@ -168,6 +171,28 @@ def similarity_metrics(goal: str, sources: list, bank: list) -> dict:
 
 
 MISMATCH_INFO: dict = {}   # details of the last mismatched_type choice in this process, read by episode()
+RANDOM_BANK_INFO: dict = {}  # exact token-budget diagnostic for the last random_bank choice in this process
+RANDOM_BANK_CANDIDATES = 400
+RANDOM_BANK_TOKEN_CHECKS = 8
+
+_RANDOM_BANK_HELPER = None
+_RANDOM_BANK_HELPER_SHA256 = None
+
+
+def _load_random_bank_helper():
+    """Load, hash and execute one exact helper byte sequence; reuse it for this worker's episodes."""
+    global _RANDOM_BANK_HELPER, _RANDOM_BANK_HELPER_SHA256
+    if _RANDOM_BANK_HELPER is None:
+        helper_path = os.path.join(HERE, "random_bank.py")
+        with open(helper_path, "rb") as helper_file:
+            helper_bytes = helper_file.read()
+        helper_sha256 = hashlib.sha256(helper_bytes).hexdigest()
+        helper_module = types.ModuleType("ladder_random_bank")
+        helper_module.__file__ = helper_path
+        exec(compile(helper_bytes, helper_path, "exec"), helper_module.__dict__)
+        _RANDOM_BANK_HELPER = helper_module
+        _RANDOM_BANK_HELPER_SHA256 = helper_sha256
+    return _RANDOM_BANK_HELPER, _RANDOM_BANK_HELPER_SHA256
 
 
 def mismatched_items(task: str, goal: str, seed: int, bank: list, target: int, exclude=(), tol: float = 0.03):
@@ -205,19 +230,92 @@ def mismatched_items(task: str, goal: str, seed: int, bank: list, target: int, e
     return block, [x["task"] for x in picks]
 
 
+def random_bank_items(
+    task: str, seed: int, bank: list, target_block: str, retrieved_sources=()
+):
+    """Sample from the whole bank, excluding the evaluated task, and match the retrieved_task token budget.
+
+    The SHA-256 sampler is independent of task type and goal relevance. A cheap character-length
+    prefilter ranks 400 seeded candidates; the eight closest are then measured with the actual
+    vLLM tokenizer. The selected block's signed token difference and overlap with retrieved_task
+    sources are recorded for audit.
+    """
+    eligible_bank = [item for item in bank if item["task"] != task]
+    if len(eligible_bank) < CFG["k"]:
+        raise ValueError(
+            "the random_bank arm requires at least "
+            f"{CFG['k']} distinct bank entries after excluding the evaluated task"
+        )
+
+    # Loading remains lazy so default and --none-only cells never depend on this optional helper.
+    # The helper loader hashes and executes the same bytes once, then reuses that module in this worker.
+    random_bank, helper_sha256 = _load_random_bank_helper()
+    seeded_candidate_indices = random_bank.seeded_candidate_indices
+    closest_length_positions = random_bank.closest_length_positions
+
+    candidates = seeded_candidate_indices(
+        len(eligible_bank),
+        task=task,
+        seed=seed,
+        k=CFG["k"],
+        candidate_count=RANDOM_BANK_CANDIDATES,
+    )
+    rendered = [render(item) for item in eligible_bank]
+    blocks = [wrap([rendered[index] for index in candidate]) for candidate in candidates]
+    target_prompt = MEMORY_WRAPPER.format(retrieved_exp=target_block)
+    target_tokens = count_tokens(target_prompt)
+    prompt_lengths = [len(MEMORY_WRAPPER.format(retrieved_exp=block)) for block in blocks]
+    shortlist = closest_length_positions(
+        prompt_lengths,
+        len(target_prompt),
+        limit=min(RANDOM_BANK_TOKEN_CHECKS, len(blocks)),
+    )
+
+    measured = []
+    for position in shortlist:
+        token_count = count_tokens(MEMORY_WRAPPER.format(retrieved_exp=blocks[position]))
+        measured.append((abs(token_count - target_tokens), position, token_count))
+    token_diff, selected_position, selected_tokens = min(measured)
+    selected_indices = candidates[selected_position]
+    picks = [eligible_bank[index] for index in selected_indices]
+    block = blocks[selected_position]
+    RANDOM_BANK_INFO.clear()
+    RANDOM_BANK_INFO.update({
+        "random_bank_candidates": len(candidates),
+        "random_bank_token_checks": len(shortlist),
+        "random_bank_target_tokens": target_tokens,
+        "random_bank_memory_tokens": selected_tokens,
+        "random_bank_token_diff": selected_tokens - target_tokens,
+        "random_bank_length_diff": round((selected_tokens - target_tokens) / max(1, target_tokens), 4),
+        "random_bank_helper_sha256": helper_sha256,
+        "overlap_with_retrieved": len({item["task"] for item in picks} & set(retrieved_sources)),
+    })
+    return block, [item["task"] for item in picks]
+
+
 def choose_memory(task: str, goal: str, arm: str, seed: int, bank: list, control: bool = False):
     k = CFG["k"]
     if arm == "none":
         return None, []
     if arm == "random_same_type":
-        pool = [b for b in bank if b["type"] == ttype_of(task)]
+        pool = [b for b in bank if b["type"] == ttype_of(task) and b["task"] != task]
         picks = random.Random(_h(task, seed, "rst")).sample(pool, k)
         return wrap([render(b) for b in picks]), [b["task"] for b in picks]
+    if arm == "random_bank":
+        target_block, retrieved_sources = choose_memory(task, goal, "retrieved_task", seed, bank)
+        return random_bank_items(task, seed, bank, target_block, retrieved_sources)
     if arm in ("retrieved_task", "placebo", "mismatched_type", "oracle_self"):
+        # A task must never retrieve its own walkthrough: keep the same exclusion rule
+        # for the retrieval baseline and the random-bank control.
+        eligible_bank = [b for b in bank if b["task"] != task]
+        if len(eligible_bank) < k:
+            raise ValueError(
+                f"the retrieval arms require at least {k} bank entries after excluding the evaluated task"
+            )
         gw = words(goal)
         rng = random.Random(_h(task, seed, "ret"))
-        scored = sorted(bank, key=lambda b: (-len(gw & words(b["goal"])) / max(1, len(gw | words(b["goal"]))),
-                                             rng.random()))
+        scored = sorted(eligible_bank, key=lambda b: (-len(gw & words(b["goal"])) / max(1, len(gw | words(b["goal"]))),
+                                                      rng.random()))
         picks = scored[:k]
         if control:
             # positive control: Item 0 = the expert walkthrough of THIS game (same trial), Item 1 = the top
@@ -240,6 +338,15 @@ def choose_memory(task: str, goal: str, arm: str, seed: int, bank: list, control
         n = count_tokens(wrap([render(b) for b in picks]))
         return wrap(placebo_items(n)), []
     raise ValueError(f"unknown arm {arm}")
+
+
+def selected_memory_tokens(block: str | None, random_bank_info: dict) -> int:
+    """Return the chosen block's token count, reusing the measured count for random_bank."""
+    if block is None:
+        return 0
+    if random_bank_info:
+        return int(random_bank_info["random_bank_memory_tokens"])
+    return count_tokens(MEMORY_WRAPPER.format(retrieved_exp=block))
 
 
 class ServerError(RuntimeError):
@@ -310,14 +417,16 @@ def episode(job: dict) -> dict:
         obs0 = obs.split("\n\n", 1)[-1] if "Your task is to" in obs.split("\n\n", 1)[-1] else obs
         goal = goal_of(obs)
         MISMATCH_INFO.clear()
+        RANDOM_BANK_INFO.clear()
         if arm in ("scripted_expert", "scripted_null"):
             return scripted_episode(job, env, obs, goal, t0)
         block, sources = choose_memory(task, goal, arm, seed, BANK, control=control)
         mis = dict(MISMATCH_INFO) if arm == "mismatched_type" else {}
+        random_bank_info = dict(RANDOM_BANK_INFO) if arm == "random_bank" else {}
         suffix = ACTION_INSTR if block is None else MEMORY_WRAPPER.format(retrieved_exp=block)
         if CFG["format_reminder"]:
             suffix += FORMAT_REMINDER
-        mem_tokens = 0 if block is None else count_tokens(MEMORY_WRAPPER.format(retrieved_exp=block))
+        mem_tokens = selected_memory_tokens(block, random_bank_info)
         hist, tokens, invalid, won, cur = [], 0, 0, False, obs0
         no_tag, bad_samples, empty_retries = 0, [], 0
         truncated, untagged_nt = 0, 0
@@ -372,6 +481,7 @@ def episode(job: dict) -> dict:
                             "mismatched_pool": mis.get("mismatched_pool"),
                             "mismatched_length_diff": mis.get("mismatched_length_diff"),
                             "overlap_with_retrieved": mis.get("overlap_with_retrieved"),
+                            **random_bank_info,
                             "invalid_samples": bad_samples, "empty_retries": empty_retries, "seconds": round(time.time() - t0, 1),
                             "temperature": CFG["temperature"], "max_tokens": CFG["max_tokens"],
                             "min_tokens": CFG["min_tokens"], "format_reminder": CFG["format_reminder"], "max_steps": CFG["max_steps"], "model": CFG["model"],

@@ -106,6 +106,150 @@ def test_agent_min_tokens_switch(monkeypatch):
     assert load("ladder_agent_mt8", "agent.py").CFG["min_tokens"] == 8
 
 
+
+def test_prepare_with_random_bank_arm(pc, tmp_path):
+    pc.main(["prepare", "--block", "B03", "--with-random-bank"])
+    d = tmp_path / "placebo-v4-B03-r1-mt8-fr0-rdb"
+    batch = [json.loads(line) for line in (d / "batch.jsonl").read_text().splitlines()]
+    card = json.loads((d / "card.json").read_text())
+    assert len(batch) == 80
+    assert {record["arm"] for record in batch} == {"none", "placebo", "retrieved_task", "random_bank"}
+    assert card["arms"][-1] == "random_bank"
+    assert card["fixed"]["sha256"]["random_bank"] == pc.sha_file(pc.FIXED_FILES["random_bank"])
+    with pytest.raises(SystemExit):
+        pc.main(["prepare", "--block", "B03", "--none-only", "--with-random-bank"])
+
+
+def test_default_card_without_optional_random_bank_pin_remains_accepted(pc, tmp_path, monkeypatch):
+    # A default card from before the optional helper existed has no random_bank arm or hash.
+    pc.main(["prepare", "--block", "B03"])
+    d = tmp_path / "placebo-v4-B03-r1-mt8-fr0"
+    card = pc.load_card(str(d))
+    assert "random_bank" not in card["arms"]
+    assert "random_bank" not in card["fixed"]["sha256"]
+
+    monkeypatch.setattr(pc, "verify_game_archive", lambda *args, **kwargs: {})
+    monkeypatch.setattr(pc, "remaining_jobs", lambda *args, **kwargs: [])
+    with pytest.raises(SystemExit) as exit_:
+        pc.main(["run", str(d)])
+    assert exit_.value.code == 0
+
+
+def test_random_bank_helper_hash_is_pinned_and_run_refuses_changed_helper(pc, tmp_path, monkeypatch):
+    helper = tmp_path / "random_bank.py"
+    helper.write_text("# initial helper\\n", encoding="utf-8")
+    monkeypatch.setitem(pc.FIXED_FILES, "random_bank", str(helper))
+
+    pc.main(["prepare", "--block", "B03", "--with-random-bank"])
+    d = tmp_path / "placebo-v4-B03-r1-mt8-fr0-rdb"
+    card = pc.load_card(str(d))
+    assert card["fixed"]["sha256"]["random_bank"] == pc.sha_file(str(helper))
+
+    helper.write_text("# changed helper\\n", encoding="utf-8")
+    with pytest.raises(SystemExit, match="random_bank changed since prepare"):
+        pc.main(["run", str(d)])
+
+
+def test_prepare_with_random_bank_and_mismatched_arms_composes_in_order(pc, tmp_path):
+    pc.main(["prepare", "--block", "B05", "--with-random-bank", "--with-mismatched"])
+    d = tmp_path / "placebo-v4-B05-r1-mt8-fr0-mis-rdb"
+    card = json.loads((d / "card.json").read_text())
+    batch = [json.loads(line) for line in (d / "batch.jsonl").read_text().splitlines()]
+
+    assert card["cell_id"] == "placebo-v4-B05-r1-mt8-fr0-mis-rdb"
+    assert card["arms"] == ["none", "placebo", "retrieved_task", "random_bank", "mismatched_type"]
+    assert [arm for arm in card["arms"]] == list(dict.fromkeys(record["arm"] for record in batch))
+    assert len(batch) == 100
+
+
+
+def test_random_bank_diagnostics_are_added_only_for_random_bank_cells(pc, tmp_path):
+    pc.main(["prepare", "--block", "B04", "--with-random-bank"])
+    d = tmp_path / "placebo-v4-B04-r1-mt8-fr0-rdb"
+    card = pc.load_card(str(d))
+    fixed = card["fixed"]
+    game = card["games"][0]
+    record = {
+        "unit": f"{card['cell_id']}~{game}",
+        "arm": "random_bank",
+        "seed": 1,
+        "solved": False,
+        "metrics": {
+            "steps": 4,
+            "empty_retries": 0,
+            "invalid_no_action_tag": 0,
+            "invalid_actions": 0,
+            "memory_tokens": 500,
+            "truncated": 0,
+            "untagged_not_truncated": 0,
+            "top1_similarity": 0.4,
+            "memory_similarity": 0.2,
+            "random_bank_target_tokens": 500,
+            "random_bank_memory_tokens": 501,
+            "random_bank_token_diff": 1,
+            "random_bank_length_diff": 0.002,
+            "random_bank_candidates": 400,
+            "random_bank_token_checks": 8,
+            "random_bank_helper_sha256": fixed["sha256"]["random_bank"],
+            "overlap_with_retrieved": 1,
+            "model": fixed["model"],
+            "min_tokens": fixed["min_tokens"],
+            "format_reminder": fixed["format_reminder"],
+            "temperature": fixed["temperature"],
+            "max_tokens": fixed["max_tokens"],
+            "max_steps": fixed["max_steps"],
+        },
+    }
+    out = d / "per_unit.csv"
+    pc.write_per_unit([record], card, str(out))
+    rows = out.read_text(encoding="utf-8").splitlines()
+    assert rows[0].endswith(
+        "random_bank_target_tokens,random_bank_memory_tokens,random_bank_token_diff,"
+        "random_bank_length_diff,random_bank_candidates,random_bank_token_checks,overlap_with_retrieved"
+    )
+    assert rows[1].endswith(",500,501,1,0.002,400,8,1")
+
+
+@pytest.mark.parametrize(
+    ("pinned_hash", "record_hash", "expected_mismatches", "pin_missing"),
+    [
+        ("a" * 64, "a" * 64, 0, False),
+        ("a" * 64, "b" * 64, 1, False),
+        ("a" * 64, None, 1, False),
+        (None, "a" * 64, 1, True),
+    ],
+)
+def test_check_records_enforces_random_bank_helper_hash_provenance(
+    pc, pinned_hash, record_hash, expected_mismatches, pin_missing
+):
+    fixed = dict(SETTINGS)
+    fixed["sha256"] = {} if pinned_hash is None else {"random_bank": pinned_hash}
+    card = {
+        "cell_id": "test-cell",
+        "replicate": 1,
+        "games": ["train/example/trial_1"],
+        "arms": ["random_bank"],
+        "fixed": fixed,
+    }
+    record = {
+        "unit": "test-cell~train/example/trial_1",
+        "arm": "random_bank",
+        "seed": 1,
+        "metrics": {**SETTINGS, "random_bank_helper_sha256": record_hash},
+    }
+
+    kept, report = pc.check_records([record], card)
+
+    assert report["random_bank_helper_hash_mismatches"] == expected_mismatches
+    assert (kept == [record]) is (expected_mismatches == 0)
+    if pin_missing:
+        assert any("no helper SHA-256 pin" in reason for reason in report["invalid_reasons"])
+    elif expected_mismatches:
+        assert any("do not match the helper SHA-256" in reason for reason in report["invalid_reasons"])
+    else:
+        assert report["invalid_reasons"] == []
+
+
 def test_prepare_with_mismatched_arm(pc, tmp_path):
     pc.main(["prepare", "--block", "B02", "--with-mismatched"])
     d = tmp_path / "placebo-v4-B02-r1-mt8-fr0-mis"
