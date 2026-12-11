@@ -2,7 +2,7 @@
 
 **Do examples from past tasks help an AI agent solve new ones?**
 
-We test experience memory in [ALFWorld](https://github.com/alfworld/alfworld), where a language-model agent has to find, move, clean, heat or cool objects. On the same games we compare an agent with no added examples, one given filler matched to the length of the memory block, and one shown walkthroughs retrieved from earlier tasks. That lets us ask whether useful content helps beyond the extra text itself.
+We test experience memory in [ALFWorld](https://github.com/alfworld/alfworld), where a language-model agent has to find, move, clean, heat or cool objects, and in TextCraft, where it has to craft items from recipes. The models are Qwen3-4B, run locally, and Claude Haiku 5.5, through its API. On the same games we compare an agent with no added examples, one given filler matched to the length of the memory block, and one shown walkthroughs retrieved from earlier tasks. That lets us ask whether useful content helps beyond the extra text itself.
 
 [Results](#what-we-have-learned) · [Method](#how-we-work-the-ladder) · [Open problems](#open-problems) · [Get involved](#where-to-help-now)
 
@@ -18,8 +18,11 @@ Early runs showed why the controls matter. In [V3](data/lab/autolab-alfworld-lad
 | [V6](data/lab/autolab-alfworld-ladder-r4-v6/README.md) · 300 games | Full walkthroughs scored **+13.0 points** and actions alone **+13.7 points** against placebo. Abstract plans also scored **+13.0 points**, with a flagged action-format imbalance. The study compared each form with placebo. |
 | [V6-W2](data/lab/autolab-alfworld-ladder-r4-v6-w2/README.md) · 206 games | The released memory package scored **+4.4 points** against placebo on fresh games (95% interval **−2.5 to +11.3 points**). The interval stayed inside the registered equivalence margin of 12 points in either direction. |
 | [K0P](data/lab/autolab-alfworld-ladder-r4-k0p/README.md#instrument-check-cycle-1-primary-measure) · 36 games | Natural-prose filler increased the rate of non-truncated answers without a valid action tag by **0.055 per step** versus the old filler. The preregistered instrument decision was **not better**. Solve rate was descriptive. |
+| [RULE-V2](data/lab/autolab-alfworld-api-haiku-rule-v2/README.md) · Claude Haiku 5.5 · 300 games, 20-step limit | Two retrieved walkthroughs scored **+22.3 points** and two of the model's own earlier successful runs **+21.3 points** against placebo. A short rule for the task type, derived from the same walkthroughs, scored **+6.7 points** (95% interval **−0.0 to +13.4 points**, inconclusive). The placebo alone scored **10.0 points** below no memory. |
+| [SELFBANK](data/lab/autolab-alfworld-api-haiku-selfbank-v1/README.md) · Claude Haiku 5.5 · 300 games, 20-step limit | The model's own successful runs scored **+17.7 points** and expert walkthroughs **+14.3 points** against placebo. |
+| [RT-SWAP](data/lab/autolab-textcraft-api-haiku-rt-swap-v1/README.md) · Claude Haiku 5.5 · 240 TextCraft tasks | Retrieved solutions of similar tasks scored **+25.0 points** against placebo (95% interval **+17.0 to +33.0 points**). Solutions for the wrong targets scored **+2.9 points**, which met the study's equivalence rule. |
 
-Each row covers its own games, model and settings. The V5B and V6 bounds use their sequential stopping cutoffs. The [full results](#current-findings) link each comparison to its uncertainty, caveats and errata.
+Each row covers its own games, model and settings. V5B, V6, V6-W2 and K0P used Qwen3-4B. The V5B and V6 bounds use their sequential stopping cutoffs. The [full results](#current-findings) link each comparison to its uncertainty, caveats and errata.
 
 ### What the project has built
 
