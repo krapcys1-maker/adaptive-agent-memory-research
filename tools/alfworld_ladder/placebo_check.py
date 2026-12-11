@@ -740,12 +740,10 @@ def read_records(d: str) -> list:
 
 
 def check_records(recs: list, card: dict) -> tuple[list, dict]:
-    """Match the records against the card's declared (game, arm, seed) triples.
+    """Match records to the card and verify the random-bank helper provenance.
 
-    Returns (kept, report). ``kept`` holds exactly one record per declared triple that is present once with the
-    declared seed. ``report`` lists what is missing and every reason the cell is invalid: records outside the card
-    (extra games or arms), duplicates, a seed other than the card's replicate, and records whose model,
-    min_tokens, format_reminder, temperature, max_tokens or max_steps differ from the card.
+    Returns kept records with the declared seed and settings. Random-bank episodes
+    must also report the exact helper SHA-256 pinned by the cell card.
     """
     seed = card["replicate"]
     want = {(f"{card['cell_id']}~{g}", arm) for g in card["games"] for arm in card["arms"]}
@@ -763,6 +761,22 @@ def check_records(recs: list, card: dict) -> tuple[list, dict]:
         for name in CHECKED_SETTINGS:
             if m.get(name) != card["fixed"].get(name):
                 settings.append((r.get("unit"), r.get("arm"), name, m.get(name)))
+
+    uses_random_bank = "random_bank" in card.get("arms", [])
+    fixed_hashes = card.get("fixed", {}).get("sha256") or {}
+    random_bank_helper_sha256 = fixed_hashes.get("random_bank")
+    random_bank_helper_hash_mismatches = []
+    invalid_random_bank_records = set()
+    if uses_random_bank:
+        for r in recs:
+            key = (r.get("unit"), r.get("arm"))
+            if key not in want or key[1] != "random_bank":
+                continue
+            observed_hash = (r.get("metrics") or {}).get("random_bank_helper_sha256")
+            if not random_bank_helper_sha256 or observed_hash != random_bank_helper_sha256:
+                random_bank_helper_hash_mismatches.append((r.get("unit"), observed_hash))
+                invalid_random_bank_records.add(key)
+
     reasons = []
     if extra:
         reasons.append(f"{len(extra)} record(s) outside the card's games and arms, e.g. {extra[:3]}")
@@ -774,11 +788,32 @@ def check_records(recs: list, card: dict) -> tuple[list, dict]:
     if settings:
         names = sorted({s[2] for s in settings})
         reasons.append(f"{len(settings)} setting(s) differ from the card ({', '.join(names)}), e.g. {settings[:3]}")
-    kept = [r for r in recs if (r.get("unit"), r.get("arm")) in want and counts[(r.get("unit"), r.get("arm"))] == 1
-            and r.get("seed") == seed]
-    report = {"expected": len(want), "present": len(want & set(counts)), "missing": missing,
-              "duplicates": len(duplicates), "extra": len(extra), "seed_mismatches": len(seed_mismatch),
-              "setting_mismatches": len(settings), "invalid_reasons": reasons}
+    if uses_random_bank and not random_bank_helper_sha256:
+        reasons.append("the random_bank arm has no helper SHA-256 pin in the cell card")
+    if random_bank_helper_hash_mismatches:
+        reasons.append(
+            f"{len(random_bank_helper_hash_mismatches)} random_bank record(s) do not match the helper SHA-256 "
+            f"pinned on the cell card, e.g. {random_bank_helper_hash_mismatches[:3]}"
+        )
+
+    kept = [
+        r for r in recs
+        if (r.get("unit"), r.get("arm")) in want
+        and counts[(r.get("unit"), r.get("arm"))] == 1
+        and r.get("seed") == seed
+        and (r.get("unit"), r.get("arm")) not in invalid_random_bank_records
+    ]
+    report = {
+        "expected": len(want),
+        "present": len(want & set(counts)),
+        "missing": missing,
+        "duplicates": len(duplicates),
+        "extra": len(extra),
+        "seed_mismatches": len(seed_mismatch),
+        "setting_mismatches": len(settings),
+        "random_bank_helper_hash_mismatches": len(random_bank_helper_hash_mismatches),
+        "invalid_reasons": reasons,
+    }
     return kept, report
 
 
