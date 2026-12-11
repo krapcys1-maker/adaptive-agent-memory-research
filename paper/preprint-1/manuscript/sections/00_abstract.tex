@@ -1,0 +1,24 @@
+\begin{abstract}
+Retrieving earlier trajectories into an agent's prompt is a common form of ``experience memory'', but its benefit is
+usually measured against an agent that sees no extra text, which confounds what the memory says with the fact that the
+prompt grew. In a series of paired experiments, internally pre-registered and run by an open, partly autonomous
+laboratory, an agent receives two expert walkthroughs retrieved by goal similarity, content-free filler of the same
+token length in the same wrapper (the placebo), or nothing. In ALFWorld, walkthroughs raised Qwen3-4B's solve rate over
+the placebo by \ev{VsixQ/retrieved_task-placebo/diff} (95\% interval \ev{VsixQ/retrieved_task-placebo/ci}) in a
+replication on \ev{VsixQ/n} fresh games, and only walkthroughs of the right task type helped. For Claude Haiku 5.5,
+under a harder instrument on the same games, the gain was \ev{HardA/retrieved_task-placebo/diff}
+(\ev{HardA/retrieved_task-placebo/ci}), part of it from any walkthrough. For Qwen the gain sits in task types that need
+an appliance step; for Haiku it does not. The placebo is not neutral for Qwen: every block, filler or memory, roughly
+quadrupled its rate of untagged answers, so contrasts against no memory are format-confounded while contrasts against
+the placebo are balanced. For Haiku the placebo was neutral in A but lowered the solve rate by
+\ev{RuleD/placebo-none/diff} when the same games were played again. In a registered within-run test on those games,
+walkthroughs beat a type-level procedure card by \ev{RuleD/rr/retrieved_task-type_rule/diff}
+(\ev{RuleD/rr/retrieved_task-type_rule/cilab}), the card was equivalent to no memory, and the agent's own successful
+trajectories matched expert walkthroughs. The released memory package was equivalent to the placebo on a residual pool that, as the
+laboratory had registered in advance, had few of the task types carrying the gain. In compound TextCraft tasks
+walkthroughs raised Haiku's solve rate by \ev{TCB/experience_memory-placebo/diff} (unit-level interval
+\ev{TCB/experience_memory-placebo/ci}), and by \ev{TCS/retrieved_task-placebo/diff}
+(\ev{TCS/retrieved_task-placebo/ci}) with the roles of bank and test swapped, while walkthroughs of other targets did
+not help. All per-game outcomes are public, and a build script recomputes every
+published Wald interval and the registered bootstrap of the Qwen TextCraft program.
+\end{abstract}

@@ -1,0 +1,30 @@
+\section{Research questions and hypotheses}
+\label{sec:questions}
+
+The questions below are those registered in the programs' protocols (the \texttt{hypothesis} and
+\texttt{protocol} objects in each package's \texttt{knowledge.jsonl}); we group them for the reader and add no new
+confirmatory hypothesis in this report. The analyses we add (transform-versus-other split, same-goal split,
+re-weighting, D8 comparisons) are exploratory.
+
+\begin{description}
+  \item[RQ1 (content over presence).] Do two goal-similar expert walkthroughs raise the solve rate over a
+  token-matched placebo? Registered as the primary contrast \arm{retrieved\_task} $-$ \arm{placebo} (or
+  \arm{experience\_memory} $-$ \arm{placebo} for the package) in every memory program, with a smallest effect size of
+  interest (SESOI) of $0.12$ (V3: $0.18$).
+  \item[RQ2 (benefit over nothing).] Do they raise it over no memory? Registered as secondary in V3--V6 and Haiku A,
+  as a co-primary non-inferiority condition in EM7.
+  \item[RQ3 (which content).] Is the benefit specific to the right task type (\arm{mismatched\_type},
+  \arm{mismatched\_target}), to the task-type procedure rather than shared objects (\arm{type\_only} versus
+  \arm{entity\_only}, \pending{REP-T20-V1B}), and to the full walkthrough rather than its actions or plan
+  (\arm{retrieved\_steps}, \arm{retrieved\_plan}, V6)?
+  \item[RQ4 (product).] Does the released package (\texttt{experience\_memory} 0.1.0) reproduce the effect on games
+  reserved for its acceptance (V6-W2), and is it byte-identical to the research arm (Haiku A)?
+  \item[RQ5 (transfer).] Does the effect appear for a second model family (Haiku A) and in a second environment
+  (TextCraft: EM7, compound V1B)?
+  \item[RQ6 (source of experience, rule versus demonstration).] Does a bank of the agent's own successes match the
+  expert bank, and does a single task-type rule match the walkthroughs? Registered for Claude Haiku 5.5 as RULE-V2 (arm $-$ arm contrasts); for Qwen3-4B there is exploratory across-run
+  evidence (D8). Both are in Section~\ref{sec:pending}.
+\end{description}
+
+The registered predictions and their outcomes, including refuted ones, are listed per program in
+Appendix~\ref{app:hypotheses} (generated from the packages' \texttt{finding} objects).

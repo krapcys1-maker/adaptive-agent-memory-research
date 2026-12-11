@@ -1,0 +1,69 @@
+\section{Related work}
+\label{sec:related}
+% Every entry below was verified on 2026-12-09 (abstract or landing page); see registers/literature_review.md.
+
+\paragraph{Experience and trajectory memory for agents.}
+ALFWorld \citep{shridhar2021alfworld}, built on TextWorld \citep{cote2018textworld}, has been the standard testbed
+for in-context experience since ReAct prompted agents with annotated trajectories of the same task type
+\citep{yao2023react}. Synapse retrieves whole trajectories as exemplars \citep{zheng2024synapse}; ExpeL
+extracts insights and retrieves successful trajectories, and reports that task-similarity retrieval beats random
+sampling \citep{zhao2024expel}; RAP, TRAD and AdaMEM retrieve experience per state or per step
+\citep{kagaya2024rap,zhou2024trad,adamem2026}. Reflexion stores verbal self-feedback \citep{shinn2023reflexion},
+Voyager a skill library \citep{wang2024voyager}, and CLIN and ReasoningBank accumulate distilled lessons
+\citep{majumder2023clin,ouyang2026reasoningbank}. Our ALFWorld harness, prompts and retrieval wrapper come from
+the public AdaMEM code \citep{adamem2026code}. Surveys cover the wider design space
+\citep{zhang2025memorysurvey,hu2025memoryage}. Retrieved demonstrations are brittle: their benefit depends on how
+similar they are to the task \citep{verma2024brittle}, and in ALFWorld demonstration effects are large on some task
+types, including the two-object task \citep{wang2025dice}. \citet{li2026mate} identify action normalisation as the
+main mechanism by which trajectory memory helps in ALFWorld. In TextCraft, ADaPT decomposes tasks recursively
+\citep{prasad2024adapt} and dual-memory agents have been proposed \citep{wen2026dualmemory}. The effect we measure -- retrieved trajectories help in ALFWorld --
+is therefore not new; what we add is an estimate of how much of it survives a length-matched control and where it
+comes from.
+
+\paragraph{Procedural memory, rules and abstraction.}
+Several systems turn trajectories into procedures: workflows with abstracted variables
+\citep{wang2025awm}, step instructions and scripts \citep{fang2026memp}, rule manuals \citep{chen2024automanual},
+cheatsheets \citep{suzgun2026dynamic} and in-context abstractions \citep{sarch2024ical}. Closer to our type-versus-entity
+question, \citet{kohar2025procedural} study retrieval of equivalent procedures with different objects in ALFWorld,
+and \citet{hu2026experiencereuse} report that abstract procedural memories transfer more reliably across task
+families, while detailed trajectories are highly informative within a family; \citet{xing2026agentsreaddemos} find that subgoal structure is the active ingredient of web-agent
+demonstrations. Counter-evidence that raw episodes are competitive with abstractions also exists
+\citep{zhang2026faulty,wang2026antipersistence}. In our data the gain for Qwen3-4B is concentrated in convention-heavy task types, yet for Claude Haiku 5.5 a
+type-level procedure card did not replace the walkthroughs (Section~\ref{sec:pending}).
+
+\paragraph{Own versus expert experience.}
+An agent's own successful trajectories can serve as in-context examples \citep{sarukkai2025selfgen}; ExpRAG retrieves expert trajectories and the agent's own failed first attempts, includes a mismatched-expert
+control, and reports that its fine-tuned variant helps in ALFWorld but not in ScienceWorld \citep{ferraz2026exprag}.
+ExpeL, ReasoningBank, AdaMEM and Memp build banks from the agent's own successes
+\citep{zhao2024expel,ouyang2026reasoningbank,adamem2026,fang2026memp}. In our RULE-V2 program the agent's own successful trajectories matched the expert walkthroughs
+(Section~\ref{sec:pending}).
+
+\paragraph{Controls for added context.}
+In in-context learning, content-free inputs \citep{zhao2021calibrate} and randomised labels \citep{min2022rethinking}
+separate the format of demonstrations from their content, and similarity-based selection of demonstrations is known
+to matter \citep{liu2022makes,rubin2022learning}. Added text can hurt -- irrelevant context distracts
+\citep{shi2023distracted}, longer inputs degrade reasoning \citep{levy2024same,du2025context}, and position matters
+\citep{liu2024lost} -- or help: random documents improved RAG accuracy \citep{cuconasu2024power}, and filler or pause
+tokens can add computation \citep{goyal2024pause,pfau2024dot}. A non-neutral placebo is therefore expected in
+principle; the direction is not.
+For agent memory specifically, \citet{jia2026drivingmemory} compared experience memory in closed-loop driving with
+explicitly irrelevant filler matched in token count and found that no retrieval design beat the filler, while a
+comparison with no memory alone would have shown spurious gains. In ALFWorld itself, MemCryst compared crystallised memory with length-matched random records
+\citep{xu2026memcryst}, and SkillRSI used a placebo of the same length and structure as its skills, finding that the
+placebo's sign depended on the environment and that raw trajectories were at least as good as a compiled per-type
+procedure \citep{yu2026skillrsi}; a self-simulation study replaced its notes with placebo notes
+\citep{chen2026selfsimulation}. Length-matched controls also appear in \citet{fan2026statemem}, and
+\citet{hajimiri2026worth} match the compute budget. \citet{he2026memorytax} discuss how memory evaluations can mislead.
+Length-matched controls for agent memory thus predate this work. Our design adds content-free filler
+token-matched per game in the same wrapper, wrong-type and wrong-target walkthroughs, process (format) counters for
+every arm, and two model families on the same games (search documented in \texttt{registers/literature\_review.md}).
+
+\paragraph{Statistics of agent evaluations.}
+We follow recommendations to report paired differences and clustered standard errors \citep{miller2024errorbars},
+and we report score (Newcombe) intervals and exact McNemar tests next to Wald intervals because Wald intervals are
+unreliable for small subsets \citep{bowyer2025clt}. Concerns about seeds and reporting practice in deep RL
+\citep{henderson2018deep,agarwal2021precipice,dodge2019show} apply: every program here uses a single seed.
+
+\paragraph{Open, many-author science.}
+Our authorship rule follows BIG-bench's cut-off-based inclusion \citep{srivastava2022bigbench}, and contributions are
+recorded with the CRediT taxonomy \citep{brand2015beyond,niso2022credit}.

@@ -1,0 +1,52 @@
+\section{Introduction}
+\label{sec:intro}
+
+An agent that acts in a text environment can be shown records of earlier episodes: full trajectories, distilled
+insights, workflows or rules
+\citep{zhao2024expel,zheng2024synapse,wang2025awm,kagaya2024rap,shinn2023reflexion,sarukkai2025selfgen}.
+Such ``experience memory'' is usually evaluated by comparing the agent with and without the memory block. That
+comparison changes two things at once: the content of the prompt and its length and structure. A longer prompt
+can help or hurt for reasons unrelated to what it says, for example by changing the position of the instructions,
+by giving the model more context to attend to, or by distracting it
+\citep{shi2023distracted,liu2024lost,cuconasu2024power,pfau2024dot}. Work on in-context learning has long used
+content-free or randomised demonstrations to separate these factors \citep{zhao2021calibrate,min2022rethinking};
+in agent-memory evaluations such controls appeared only recently \citep{jia2026drivingmemory,xu2026memcryst,yu2026skillrsi}
+(Section~\ref{sec:related}) [C14].
+
+This report asks one question: \emph{when an agent is shown two expert walkthroughs retrieved by goal similarity,
+how much of the benefit comes from their content rather than from the presence of a block of text, and which part of
+the content matters?} Every program compares the memory arm with a \emph{placebo} -- content-free filler matched in
+token length to the memory block of the same game and placed in the same wrapper -- and with no memory. Most programs
+add content controls: walkthroughs of another task type or of unrelated crafting targets, and walkthroughs reduced to
+their actions.
+
+The experiments were designed, run and analysed by the open laboratory pipeline of the Adaptive Agent Memory Research
+(AAMR) project: language-model roles propose and criticise designs, code computes every number from raw records, and
+each protocol is frozen inside the laboratory before measurement (Section~\ref{sec:methods}). The series includes
+invalid programs, an uninformative acceptance test and corrections, all reported here. Outside contributors re-ran
+cells on their own hardware and re-analysed the published tables; the errors they found are corrected in published
+errata.
+
+\paragraph{Contributions.} Retrieving trajectories for an agent is established practice (Section~\ref{sec:related});
+our contributions are empirical and methodological:
+\begin{enumerate}
+  \item \textbf{Walkthroughs help beyond their length.} Two retrieved expert walkthroughs raise the ALFWorld solve
+  rate over a token-matched placebo by \ev{VsixQ/retrieved_task-placebo/diff} for Qwen3-4B in a replication on fresh
+  games and by \ev{HardA/retrieved_task-placebo/diff} for Claude Haiku 5.5 on the same games [C1, C2], and by
+  \ev{TCB/experience_memory-placebo/diff} for Claude Haiku 5.5 in compound TextCraft tasks [C9], and by
+  \ev{TCS/retrieved_task-placebo/diff} there with the roles of bank and test swapped [C18]. For Qwen3-4B the
+  gain needs walkthroughs of the right task type, replicating \citet{zhao2024expel} and \citet{verma2024brittle} under
+  a format-balanced control, and it sits in the task types that need an appliance step; for Claude Haiku 5.5 part of
+  the gain comes from any walkthrough and the type pattern is different [C3, C4]. For Claude Haiku 5.5, in a
+  registered within-run test, a type-level procedure card did not replace the walkthroughs, while the agent's own
+  successful trajectories did [C16].
+  \item \textbf{The placebo is an active control.} For Qwen3-4B any block in the wrapper, filler or memory, changes
+  the format of the answers. Memory $-$ placebo is format-balanced, memory $-$ none is not, and the two must be
+  reported together with process counters [C5, C6]. For Claude Haiku 5.5 the placebo was neutral in one sample of
+  the games and harmful in another [C17]. The released memory package's acceptance test ran on a pool that
+  lacked the task types carrying the gain and was uninformative, as a hypothesis registered before the data predicted
+  [C7]; the Qwen3-4B TextCraft program is invalid by its registered analysis [C8].
+  \item \textbf{A public evidence trail.} Per-game outcomes, internally pre-registered protocols, errata, community
+  replications and a build script that regenerates every number of this paper and reproduces the laboratory's published
+  solve-rate contrast intervals and the three registered EM7 bootstrap intervals [C12].
+\end{enumerate}

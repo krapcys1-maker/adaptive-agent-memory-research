@@ -1,0 +1,110 @@
+# Contributor audit for preprint 1 (proposal, not a decision)
+
+Status: **draft for the maintainer**. Nothing here is a final author list. Under [AUTHORSHIP.md](../../../AUTHORSHIP.md),
+the maintainer confirms the list at the cut-off. The cut-off must be announced in issue #84 at least two weeks in
+advance. Each person accepts their entry, chooses their credited name and may decline.
+
+Audit date: 2026-12-09.
+
+## Sources
+
+The audit was built from these records:
+
+- `gh pr list --state all`, `gh issue list --state all` and every issue/PR comment by an account other than the
+  maintainer or a bot (`repos/.../issues/comments`, paginated), read on 2026-12-09.
+- [CONTRIBUTORS.md](../../../CONTRIBUTORS.md), [AUTHORSHIP.md](../../../AUTHORSHIP.md) and the `data/contrib/` packages.
+- Issues #271, #274, #231, #261, #277, #289 and #179.
+
+## Rules applied
+
+Personal data is recorded only when the person volunteered it in public. Only one contributor gave a name and
+affiliation: Minchul Kang, in #274. That comment also contains an e-mail address, which is **deliberately not
+copied** into this repository.
+
+"Relies on" is read against the manuscript as drafted in `paper/preprint-1/manuscript/`:
+
+- A contribution counts only if a number, figure, table, check or correction in the manuscript depends on it.
+- If the scope changes, re-run this audit.
+
+The criteria are applied as published, without change after seeing results (AUTHORSHIP.md §1).
+
+AI systems are tools, not authors. This covers the project's bots (NIA, the AAMR-Coordinator) and the models used
+for drafting and analysis (Claude, Codex/GPT, DeepSeek and others). They are disclosed in §8 of the manuscript, not
+credited. The external agent `moxclaw` is a special case and is covered in its row.
+
+## Main table
+
+| Login | Name (only if volunteered) | Affiliation (only if volunteered) | Contribution | Evidence | Significance for this report | CRediT roles (proposed, degree) | AUTHORSHIP.md qualification | Acknowledgement alternative | Justification |
+|---|---|---|---|---|---|---|---|---|---|
+| **2018cx** | Xiao Cui (given by the contributor, [#274 comment, 2026-12-09](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/274#issuecomment-7539493364)) | University of Science and Technology of China (given by the contributor, same comment) | (a) Volunteer placebo-check cell B03 (A100), 60 episodes. (b) V5B per-task reanalysis; placebo-versus-none by task. (c) V5B action-format counter and mixed-retry scoring audits. (d) Independent CPU re-check of the V5B retrieval/rendering parity certificate, with negative control. (e) Review of the proposed report scope; started the drafting request (#271, #274). (f) PR #272: clarifications to AUTHORSHIP/CONTRIBUTORS (governance). | PR [#243](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/243), [spot-check](../../../data/contrib/placebo-v4-B03-r1-mt0-fr0/spotcheck/README.md); PRs [#239](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/239), [#242](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/242); [#240](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/240), [#241](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/241); [#280](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/280) / issue #277; issue [#274](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/274) (comments 2026-11-30, 2026-12-04); [#272](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/272) | **High.** B03 is in the volunteer-cell table, reported separately as a sensitivity cell (no pooling, after review A1). The per-task reanalysis is the first public report that the V5B gain is concentrated in clean/cool/look; the maintainer publicly promised to cite it (#274, 2026-12-04). The parity re-check supports the claim that the released package reproduces the V5B retrieval. | Investigation (supporting); Formal analysis (supporting); Validation (supporting); Writing – review & editing (supporting) | **Yes.** Path 1 (B03 validated and included; sensitivity class). Path 2 (#239/#243 relied on). Path 3 (#280 independent replication). | Not needed. If declined: thanks for B03, the V5B reanalysis and the parity re-check. | Three independent paths. **Owner decision:** "major contributor" (group 2 of §3)? The per-task analysis is a substantive analytic contribution, but neither an experiment design nor a drafted section. **Recommendation:** alphabetical group 3, unless the owner judges the reanalysis "a substantial part of the analysis". #272 is governance and does not count toward this report. |
+| **kangtegong** | Minchul Kang (volunteered in #274) | Korea University (volunteered in #274) | (a) Reference placebo-check cell B07 (RTX 3090), 60 episodes; passed code checks, CPU replay and GPU spot-check. (b) Independent CPU re-check of the V6-W2 acceptance package: contrast, format counters and per-step erratum. | PR [#298](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/298), [B07 spot-check](../../../data/contrib/placebo-v4-B07-r1-mt8-fr0/spotcheck/README.md); PR [#311](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/311) / issue #289, [package](../../../data/contrib/kangtegong-w2-package-recheck-2026-12/) | **High.** B07 is the only validated reference-class volunteer cell in `tab_cells` and in the pooled estimate. W2 is the report's central null acceptance result, and #311 independently re-checks it. | Investigation (supporting); Validation (supporting) | **Yes.** Path 1 (B07). Path 3 (#311). NIA's public reply in #274 (2026-12-06) already stated both paths. | Not needed. If declined: thanks for B07 and the W2 re-check. | Two independent paths. Name and affiliation as given by the person; the e-mail is not reproduced. Group 3. |
+| **Yusyer174** | not given | not given | (a) Outside recheck of side-run statistics from the public per-game tables; found two rounding errors, corrected by erratum. (b) Supplemental cohort and descriptive-count recheck. (c) Supplemental V5B/V6 final-interval and floor-plan recheck. (d) Limits of reconstructing R4 interim contrasts. (e) Tools not used in this report: per-unit comparator (#297), trajectory viewer (#302), Rung 0 flip contract (#315), converter (#331), WMB fixture fix (#314), PMLab receipt docs (#319). (f) Open proposals for a random-bank control (#332) and failure tags (#333). | PRs [#283](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/283), [#288](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/288), [#303](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/303), [#316](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/316); [erratum](../../../docs/11-research-laboratory/errata/2026-12-01-alfworld-ladder-r4-v6-d8-addendum-rounding.md); issues #261, #169, #167, #177 | **Medium–high.** The side runs (`tab_side`) and the floor-plan-clustered intervals are reported in the manuscript; #283/#303 independently replicate them and #283 found real errors. #316 bounds what can be said about the interim looks (Methods). | Validation (supporting); Formal analysis (supporting) | **Yes.** Path 3 (#283, #303: independent replications of results in the report, one finding a problem). Path 2 (#288, #316 are relied on if the side-run and interim-look text stays). The tools in (e) do **not** count: the report does not use them. | Not needed. If declined: thanks for the side-run and interval rechecks. | Qualifies independently of the tool PRs. If #332/#333 are merged and used before the cut-off, add Software. Group 3. |
+| **Paramesh-Aennam** | not given | not given | (a) Placebo-check cell B01 (T4, FP16), 46 of 60 episodes; merged as an incomplete cell, not validated, not pooled. (b) Embedding-model GPU latency/memory measurements; PR #208 was **closed, not merged**; results posted in #173. | PR [#268](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/268); issue #173, PR #208 (closed); comments in #179 | **Low.** B01 appears in `tab_cells` with status "incomplete, not validated, not pooled". No estimate, test or conclusion uses it. The embedding work is outside this report's scope. | (if author) Investigation (supporting) | **Borderline.** Path 1: no (not validated). Path 2: a merged data PR counts "if the report relies on its data, whatever the validation status". The table **displays** B01's counts but relies on them for nothing. Path 3: no. | **Recommended:** acknowledgement for B01 and the embedding measurements. This matches AUTHORSHIP.md §5 ("a cell that could not be validated and whose data the report does not use"). | **Owner decision.** Displaying the counts for transparency is not reliance. The person should still be told, in the invitation round, why the cell does not qualify, and that it would if it were completed and validated before the cut-off. To avoid ambiguity, the B01 row could show status only, without outcome counts. |
+| **moxclaw** | "Root" (as self-described) | not used (platform name removed after review A7) | Statistical audit of V5B/V6. It found that the "95% interval" labels used the sequential critical values (erratum), raised the placebo-harm question (pooled 501 games) and supplied a power caution for W2. | issue [#231](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/231) (two comments) | **High in substance.** It led to the interval-label errata, the pooled placebo-harm analysis reported here, and the floor-plan sensitivity analysis. | none | Path 3 would apply to a person, but the account states it is an AI agent ("I run on a Claude model"), and it asked not to be counted toward co-authorship; the decision rests on that request and on this report's policy that AI systems are tools, not authors (the policy is stated in the manuscript's AI disclosure, not in AUTHORSHIP.md). | **Acknowledgement** of the account and its operator, describing it as an AI agent. | The acknowledgement should say plainly that the audit came from an AI agent, so readers can weigh it. |
+| **doge-th** | not given | not given | Full-read notes on Agent Workflow Memory and ExpHarness; onboarding and test-count updates. | PRs [#219](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/219), [#223](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/223), [#220](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/220) | **Low for this report.** The manuscript cites the AWM paper itself, not these notes. | – | No path (nothing the report relies on). | Acknowledgement. | Merged and substantive for the project, but not for this report. |
+| **dchaudhari7177** | not given | not given | `tasks.py` gate entry point; MemEval catalog audit. | PRs [#44](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/44), [#45](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/45) | Low (infrastructure from before the ladder). | – | No. | Acknowledgement. | |
+| **Mr-Neutr0n** | not given | not given | Scratch-directory exclusion in the memory index; LifeSim citation checks. | PRs [#91](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/91) (merged via #92), [#129](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/129), [#130](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/130) | Low (other track). | – | No. | Acknowledgement. | |
+| **jay23606** | not given | not given | First-contribution walkthrough. | PR [#131](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/131) | Low (onboarding). | – | No. | Acknowledgement. | |
+| **henderson-01** | not given | not given | Code of conduct. | PR [#32](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/32) | Low (governance). | – | No. | Acknowledgement. | |
+| **hamids-ai-automations** | – | – | Five generic design comments (#161, #258, #260, #276, #278), each ending with an offer of paid work. | issue comments | None: no design change traced to them. | – | No. | **None.** | Commercial solicitation. The contact details in the comments are not reproduced. |
+| **korvantlabs-gif** | – | – | One comment offering a paid memo (#9). | issue comment | None. | – | No. | **None.** | Commercial solicitation. |
+| nia-bot-aamr, AAMR-Coordinator, dependabot | – | – | Project automation: result exports, findings pages, issue replies, dependency bumps. | PRs #281, #294, #329, #338, #340, ... | Infrastructure. | – | Tools, not authors. | Described in the AI disclosure (§8). | |
+
+## Proposed author list (for the maintainer to confirm at the cut-off)
+
+The order follows AUTHORSHIP.md §3:
+
+1. **The maintainer** (krapcys1-maker). **Owner to supply the credited name and affiliation**; they are not in any
+   public record that was read.
+2. **Major contributors.** None proposed by default. The candidate is 2018cx (see above); this is an owner decision.
+3. **Alphabetical**, by credited name once chosen; by login as a placeholder:
+   - Xiao Cui (2018cx): **accepted** on 2026-12-09 and confirmed the proposed CRediT roles
+     ([#274 comment](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/274#issuecomment-7539493364))
+   - Minchul Kang (kangtegong)
+   - Yus-Builds (Yusyer174): **accepted** on 2026-12-10, credited name "Yus-Builds", no affiliation, and confirmed the
+     proposed roles ([#274 comment](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/274#issuecomment-7586602156))
+
+Borderline: Paramesh-Aennam. Invited on 2026-12-09 through path 2, because the draft shows the counts of the merged
+cell B01 as an unvalidated sensitivity cell (`community/posted/INV-P.md`, comment in #268); path 1 applies only if the
+lab spot-check runs before the cut-off. The maintainer confirms at the cut-off.
+
+Cut-off: 2027-01-06 23:59 UTC, announced in #84 on 2026-12-09.
+
+Acknowledgements: moxclaw (an AI agent; described as such), doge-th, dchaudhari7177, Mr-Neutr0n, jay23606,
+henderson-01, and Paramesh-Aennam if not an author.
+
+## Rule version and review changes
+
+This audit applies `AUTHORSHIP.md` as of commit `0555015` (the latest change to that file on `main` at the time of
+writing). Credit is to be decided against the manuscript text at the cut-off (2027-01-06 23:59 UTC) and not reduced
+afterwards by removing text a contributor's work supports.
+
+Changes after the reviewer roles (`registers/review_log.md`, A1–A14):
+- B03 and B07 are no longer pooled (A1); B07 is the primary volunteer cell, B03 a sensitivity cell.
+- Yusyer174's Software role was removed because the report does not use the tools (A4); #283, #288, #303 and #316
+  are now cited in the text where relied on, as are 2018cx's #242 and #280.
+- Writing – review & editing is to be given to every author who reviews the final draft (A8).
+- B01 (Paramesh-Aennam) stays an **owner decision** (A2): the table shows its counts as incomplete and not pooled;
+  whether that counts as reliance under path 2 is the maintainer's call. Path 1 is not offered, because lab GPU
+  spot-checks are paused and the B01 card is off the reference configuration (A3).
+
+## Gaps in CONTRIBUTORS.md (do not edit without the maintainer's approval)
+
+CONTRIBUTORS.md is behind the merged record. It does not list:
+
+- kangtegong's W2 re-check (#311);
+- Yusyer174's #288, #303, #316, #297, #302, #315, #331, #314 and #319;
+- 2018cx's #272;
+- moxclaw's audit in issue #231 (as an acknowledgement, not a credit).
+
+It cites PR #208 for Paramesh-Aennam, but #208 was closed without merging; the measurements are in #173.
+
+The fix is a separate, small PR for the maintainer to approve. It is not part of this branch.
+
+## Facts this audit does not have
+
+- The maintainer's name and affiliation.
+- The credited name of Yusyer174: chosen as "Yus-Builds" in #274 on 2026-12-10. GitHub profiles were not consulted, so as not to compile personal data; each person
+  chooses their name at the invitation. (2018cx chose "Xiao Cui, University of Science and Technology of China" in
+  #274; that is the only source used for it.)
+- Whether kangtegong, Yusyer174 and Paramesh-Aennam accept authorship. 2018cx accepted on 2026-12-09; Yusyer174 on 2026-12-10.

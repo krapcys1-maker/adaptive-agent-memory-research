@@ -1,0 +1,97 @@
+\section{Control studies: the placebo is not neutral}
+\label{sec:placebo}
+
+The placebo was meant to be inert relative to no text. For Qwen3-4B it was not: it lowered the solve rate slightly
+and changed the format of the answers, and we attribute the drop to that format change [C5]. For Claude Haiku 5.5 it was neutral in Haiku~A but harmful when
+RULE-V2 played the same games again [C17].
+
+\subsection{Placebo against no memory}
+\begin{itemize}
+  \item \textbf{Qwen3-4B, ALFWorld: a small harm.} V5B and V6 both showed the placebo below no memory
+  (\ev{VfiveB/placebo-none/diff}, \ev{VsixQ/placebo-none/diff}). Pooled over their
+  \ev{pooledQwen/placebo-none/n} disjoint games, as an external statistical audit proposed after the results
+  \rec{231} (a contributor's per-type comparison of placebo and no memory is in \rec{242}), the effect is \ev{pooledQwen/placebo-none/diff} (\ev{pooledQwen/placebo-none/ci}):
+  non-zero and inside the equivalence margin of $\pm 0.12$. W2, run on new games after the audit, gave
+  \ev{WtwoQ/placebo-none/diff} (\ev{WtwoQ/placebo-none/ci}), an interval that contains both zero and the pooled value.
+  The effect is similar across task types (V6: Cochran's $Q=\ev{VsixQ/plnone/cochranQ}$,
+  $p=\ev{VsixQ/plnone/cochranQ/p}$; transform \ev{VsixQ/plnone/transform/diff}, other
+  \ev{VsixQ/plnone/other/diff}).
+  \item \textbf{Claude Haiku 5.5, ALFWorld: neutral in A, harmful in RULE-V2.} In Haiku~A the placebo matched no memory (\ev{HardA/placebo-none/diff},
+  \ev{HardA/placebo-none/ci}) with no difference between task types (Cochran's $Q=\ev{HardA/plnone/cochranQ}$,
+  $df=\ev{HardA/plnone/cochranQ/df}$, $p=\ev{HardA/plnone/cochranQ/p}$). The largest single-type value, in heating
+  (\ev{HardA/type/heat/placebo-none/diff}, score interval \ev{HardA/type/heat/placebo-none/cinc},
+  \ev{HardA/type/heat/placebo-none/wl} games gained/lost, exact McNemar
+  $p=\ev{HardA/type/heat/placebo-none/pmcnemar}$, Holm-adjusted over the six types
+  $p=\ev{HardA/type/heat/placebo-none/pholm}$), is within noise: the two byte-identical arms of the same program
+  differed by \ev{HardA/aa/maxtype/diff} in \ev{HardA/aa/maxtype} games (\ev{HardA/aa/maxtype/wl},
+  $p=\ev{HardA/aa/maxtype/p}$).
+  In RULE-V2, a fresh sample of the same \ev{RuleD/n} games, the placebo lowered the solve rate by
+  \ev{RuleD/placebo-none/diff} (\ev{RuleD/placebo-none/ci}; \ev{RuleD/placebo-none/wl} games gained/lost), an interval
+  that excludes A's estimate of \ev{HardA/placebo-none/diff}. Two other fresh samples of the same model gave
+  \ev{SelfC/placebo-none/diff} (SELFBANK-V1, A's games) and \ev{RepB/placebo-none/diff} (REP-T20-V1B, V5B's games). For
+  Haiku the placebo is therefore not reliably neutral either, and its effect varies between samples of the same games.
+  \item \textbf{Claude Haiku 5.5, TextCraft.} Neutral (\ev{TCB/placebo-none/diff}).
+  \item \textbf{Qwen3-4B, TextCraft (EM7, invalid program).} The placebo scored above no memory
+  (\ev{EMseven/placebo-none/diff}, \ev{EMseven/placebo-none/ci}); EM7 is a measurement problem, so this value is
+  descriptive.
+  \item \textbf{V3 decoder artefact.} In the first program the placebo appeared to help strongly
+  (\ev{VthreeQ/placebo-none/diff}) because the decoder returned empty answers in most no-memory episodes; this was found
+  by the laboratory's own audit, corrected in V4 by \texttt{min\_tokens}=8 (erratum CORR-V3), and later seen again
+  independently on volunteer hardware (cell B03, run with \texttt{min\_tokens}=0).
+\end{itemize}
+
+\subsection{A format mechanism for Qwen}
+\label{sec:placebofmt}
+\textbf{Any block in the wrapper -- filler or walkthroughs -- changed the format of Qwen's answers.} The Qwen filler is
+a short meta-text repeated to length. The rate of untagged, non-truncated answers per step was
+\ev{VsixQ/untagged/none} without a block, \ev{VsixQ/untagged/placebo} with the placebo and
+\ev{VsixQ/untagged/retrieved_task} with walkthroughs in V6 (V5B: \ev{VfiveB/untagged/none}, \ev{VfiveB/untagged/placebo},
+\ev{VfiveB/untagged/retrieved_task}; W2: \ev{WtwoQ/untagged/none}, \ev{WtwoQ/untagged/placebo},
+\ev{WtwoQ/untagged/experience_memory}). The registered criterion compares each arm with the placebo, and on that
+comparison the main arms are balanced. But the differences against \arm{none} -- \ev{VsixQ/untagged/placebo-none/diff}
+for the placebo and \ev{VsixQ/untagged/retrieved_task-none/diff} for walkthroughs in V6 -- exceed the 0.03 tolerance
+that made V4 and the V6 plan arm measurement problems. Under the laboratory's own standard, every Qwen contrast against \arm{none} (placebo $-$ none and memory $-$ none) is
+therefore format-confounded, and we attribute the small placebo harm to format disruption by an extra block, not to
+``meaningless text'' as such; no arm tested this mechanism directly. Haiku showed
+no untagged answers in any arm (\ev{HardA/untagged/none}). The laboratory had already tested a prose placebo
+(\arm{placebo\_v2}, K0P, $n=\ev{KzeroP/n}$) as a candidate replacement; its registered decision was \emph{not
+better}, and solve rates there are descriptive.
+
+\paragraph{Consequences for interpretation.} The placebo-controlled contrast answers ``does the content help, given a
+block of this length in this wrapper?''; it is format-balanced and is our primary evidence. The no-memory contrast
+answers ``does adding this block help?''; for Qwen it is format-confounded. The two differ in size, and we report both. Comparable observations exist elsewhere: a same-length placebo moved a ReAct agent up in ALFWorld and
+ScienceWorld and down in WebShop \citep{yu2026skillrsi}. A whole-bank random-walkthrough control (proposed by a contributor and not yet
+merged \rec{332}) would separate ``any real walkthrough'' from ``a retrieved walkthrough'' without the filler problem.
+
+\section{Failure analysis}
+\label{sec:failures}
+
+\paragraph{Invalid programs.} V3 (empty-answer artefact) and V4 (its registered format criterion was exceeded:
+answers without a valid action tag per step differed between memory and placebo by more than the tolerance of 0.03;
+see the V4 package README) produced the largest effects of the series (\ev{VfourQ/retrieved_task-placebo/diff} in V4)
+and are excluded from every claim. The rule that invalidated V4 was then changed for later programs
+(Section~\ref{sec:methods}); we show what the old rule would have said about V6. The pattern of the invalid programs
+-- a large effect that shrank once the instrument was fixed -- is the reason we distrust uncontrolled estimates,
+including our own exploratory runs.
+
+\paragraph{Measurement problems inside valid programs.} The V6 abstract-plan arm and the EM7 program failed
+registered process criteria. EM7 also exposed that the laboratory's automatic analysis differed from the registered
+binding script (interval method, which contrasts are primary, whether truncation counts as a format failure). We
+report the binding verdict.
+
+\paragraph{Errors found by others.} Outside checks found: interval labels that were not 95\% intervals, and the
+placebo-harm question (V5B, V6; the external statistical audit \rec{231}, corrected by errata); two rounding errors
+in a V6 addendum \rec{283}; a third per-step artefact in W2's process table, since added to the erratum by addendum
+\rec{311}; a scoring path in which a transport failure after an empty completion becomes an ordinary unsolved game,
+and a counter that did not count doubled action tags (\rec{240}, \rec{241}; no effect on published data). The
+floor-plan-clustered intervals used here were proposed in the same audit and re-computed independently for V5B and V6
+\rec{303}; a contributor documented which sequential interim-look contrasts can and cannot be reconstructed from the
+public tables \rec{316}. No published headline number was
+found to be wrong.
+
+\paragraph{What the agents fail at.} \pending{rule-based failure tags (proposed by a contributor, not yet merged \rec{333}) and the anatomy of failed
+episodes are not yet published; a qualitative failure taxonomy is deferred.} From the published counters we can say
+only that for Qwen the estimated memory $-$ placebo effects in the two-object task were negative, with intervals
+spanning zero, and that in V6 both the walkthroughs and the placebo lowered the solve rate there against \arm{none}.
+The laboratory's registered W2 hypothesis attributes this to longer context and copying of the object
+order from the walkthrough; we have no episode-level evidence for that or for any other mechanism.
