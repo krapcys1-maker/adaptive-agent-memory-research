@@ -190,6 +190,7 @@ def test_random_bank_diagnostics_are_added_only_for_random_bank_cells(pc, tmp_pa
             "random_bank_length_diff": 0.002,
             "random_bank_candidates": 400,
             "random_bank_token_checks": 8,
+            "random_bank_helper_sha256": fixed["sha256"]["random_bank"],
             "overlap_with_retrieved": 1,
             "model": fixed["model"],
             "min_tokens": fixed["min_tokens"],
@@ -207,6 +208,46 @@ def test_random_bank_diagnostics_are_added_only_for_random_bank_cells(pc, tmp_pa
         "random_bank_length_diff,random_bank_candidates,random_bank_token_checks,overlap_with_retrieved"
     )
     assert rows[1].endswith(",500,501,1,0.002,400,8,1")
+
+
+@pytest.mark.parametrize(
+    ("pinned_hash", "record_hash", "expected_mismatches", "pin_missing"),
+    [
+        ("a" * 64, "a" * 64, 0, False),
+        ("a" * 64, "b" * 64, 1, False),
+        ("a" * 64, None, 1, False),
+        (None, "a" * 64, 1, True),
+    ],
+)
+def test_check_records_enforces_random_bank_helper_hash_provenance(
+    pc, pinned_hash, record_hash, expected_mismatches, pin_missing
+):
+    fixed = dict(SETTINGS)
+    fixed["sha256"] = {} if pinned_hash is None else {"random_bank": pinned_hash}
+    card = {
+        "cell_id": "test-cell",
+        "replicate": 1,
+        "games": ["train/example/trial_1"],
+        "arms": ["random_bank"],
+        "fixed": fixed,
+    }
+    record = {
+        "unit": "test-cell~train/example/trial_1",
+        "arm": "random_bank",
+        "seed": 1,
+        "metrics": {**SETTINGS, "random_bank_helper_sha256": record_hash},
+    }
+
+    kept, report = pc.check_records([record], card)
+
+    assert report["random_bank_helper_hash_mismatches"] == expected_mismatches
+    assert (kept == [record]) is (expected_mismatches == 0)
+    if pin_missing:
+        assert any("no helper SHA-256 pin" in reason for reason in report["invalid_reasons"])
+    elif expected_mismatches:
+        assert any("do not match the helper SHA-256" in reason for reason in report["invalid_reasons"])
+    else:
+        assert report["invalid_reasons"] == []
 
 
 def test_prepare_with_mismatched_arm(pc, tmp_path):
