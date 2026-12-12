@@ -122,12 +122,13 @@ def _has_skipped_transform(goal: str, actions: list[str | None]) -> bool:
 
 
 def _has_desklamp_failure(goal: str, actions: list[str | None]) -> bool:
-    """A desk-lamp task needs the lamp used while the goal object is being held."""
+    """Tag only an attempted desk-lamp use that never occurs while holding the target."""
     found = LOOK_GOAL.search(goal)
     if not found:
         return False
     target = _key(found.group(1))
     holding = False
+    used_lamp = False
     used_lamp_while_holding = False
     for action in actions:
         if not action:
@@ -138,10 +139,11 @@ def _has_desklamp_failure(goal: str, actions: list[str | None]) -> bool:
             holding = True
         elif placed and _key(placed.group(1)) == target:
             holding = False
-        elif holding and USE_LAMP.match(action):
-            used_lamp_while_holding = True
-    return not used_lamp_while_holding
-
+        elif USE_LAMP.match(action):
+            used_lamp = True
+            if holding:
+                used_lamp_while_holding = True
+    return used_lamp and not used_lamp_while_holding
 
 def _target(goal: str) -> str | None:
     requirement = _transform(goal)
@@ -151,19 +153,25 @@ def _target(goal: str) -> str | None:
     return _key(found.group(1)) if found else None
 
 
-def _search_exhausted(goal: str, actions: list[str | None], observations: Any) -> bool:
+def _search_exhausted(
+    goal: str,
+    actions: list[str | None],
+    observations: Any,
+    step_limit: int | None = None,
+) -> bool:
     target = _target(goal)
     if target is None:
         return False
-    limit = DEFAULT_STEP_LIMIT
-    if isinstance(observations, Mapping):
-        value = observations.get("step_limit", observations.get("max_steps"))
-        if isinstance(value, int) and not isinstance(value, bool) and value > 0:
-            limit = value
+    limit = step_limit
+    if limit is None:
+        limit = DEFAULT_STEP_LIMIT
+        if isinstance(observations, Mapping):
+            value = observations.get("step_limit", observations.get("max_steps"))
+            if isinstance(value, int) and not isinstance(value, bool) and value > 0:
+                limit = value
     if len(actions) < limit:
         return False
     return not any((m := TAKE.match(a or "")) and _key(m.group(1)) == target for a in actions)
-
 
 def _two_object_failure(goal: str, actions: list[str | None]) -> bool:
     found = TWO_OBJECT_GOAL.search(goal)
@@ -190,7 +198,13 @@ def _loop(actions: list[str | None]) -> bool:
     return False
 
 
-def tag_failure(goal: str, actions: Sequence[Any], observations: Any = None) -> list[str]:
+def tag_failure(
+    goal: str,
+    actions: Sequence[Any],
+    observations: Any = None,
+    *,
+    step_limit: int | None = None,
+) -> list[str]:
     """Return observable failure tags in a stable order.
 
     Actions can be parsed commands from the ladder record or raw model responses
@@ -216,7 +230,7 @@ def tag_failure(goal: str, actions: Sequence[Any], observations: Any = None) -> 
         tags.append("skipped_transform")
     if _has_desklamp_failure(goal, parsed):
         tags.append("desklamp_procedure")
-    if _search_exhausted(goal, parsed, observations):
+    if _search_exhausted(goal, parsed, observations, step_limit):
         tags.append("search_exhausted")
     if _two_object_failure(goal, parsed):
         tags.append("two_object_bookkeeping")
