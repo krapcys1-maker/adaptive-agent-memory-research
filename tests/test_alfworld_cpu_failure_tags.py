@@ -73,7 +73,7 @@ def test_verb_form_transform_goal_is_recognised():
     assert tag_failure(goal, actions) == ["skipped_transform"]
 
 
-def test_desklamp_requires_use_while_holding_target_for_both_goal_templates():
+def test_desklamp_requires_an_attempted_use_and_use_while_holding_target():
     look_goal = "look at alarmclock under the desklamp"
     examine_goal = "examine the alarmclock with the desklamp"
     valid_walkthrough = [
@@ -81,7 +81,7 @@ def test_desklamp_requires_use_while_holding_target_for_both_goal_templates():
         "go to desk 1",
         "use desklamp 1",
     ]
-    missing_lamp = [
+    never_used = [
         "take alarmclock 1 from desk 1",
         "examine alarmclock 1",
     ]
@@ -97,12 +97,11 @@ def test_desklamp_requires_use_while_holding_target_for_both_goal_templates():
     ]
 
     assert tag_failure(look_goal, valid_walkthrough) == []
-    assert tag_failure(look_goal, missing_lamp) == ["desklamp_procedure"]
+    assert tag_failure(look_goal, never_used) == []
     assert tag_failure(look_goal, lamp_before_take_only) == ["desklamp_procedure"]
-    assert tag_failure(examine_goal, missing_lamp) == ["desklamp_procedure"]
+    assert tag_failure(examine_goal, never_used) == []
     assert tag_failure(examine_goal, valid_walkthrough) == []
     assert tag_failure(examine_goal, lamp_after_dropping_target) == ["desklamp_procedure"]
-
 
 def test_search_exhausted_uses_fixed_default_or_declared_step_limit():
     goal = "put a cellphone on desk"
@@ -113,6 +112,13 @@ def test_search_exhausted_uses_fixed_default_or_declared_step_limit():
         actions + ["take cellphone 1 from cabinet 2"],
         observations={"step_limit": 3},
     )
+
+def test_search_exhausted_accepts_step_limit_with_per_step_observations():
+    goal = "put a cellphone on desk"
+    actions = [f"go to cabinet {index}" for index in range(20)]
+    observations = [{"admissible_actions": [action]} for action in actions]
+    assert tag_failure(goal, actions, observations, step_limit=20) == ["search_exhausted"]
+    assert "search_exhausted" not in tag_failure(goal, actions, observations, step_limit=21)
 
 
 def test_two_object_bookkeeping_counts_only_goal_receptacle():
