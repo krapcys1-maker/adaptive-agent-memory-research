@@ -54,13 +54,14 @@ credited. The external agent `moxclaw` is a special case and is covered in its r
 
 The order follows AUTHORSHIP.md §3:
 
-1. **The maintainer** (krapcys1-maker). **Owner to supply the credited name and affiliation**; they are not in any
-   public record that was read.
+1. **The maintainer** (krapcys1-maker): Krzysztof Teodorowski, Independent Researcher (supplied by the maintainer on
+   2026-12-12).
 2. **Major contributors.** None proposed by default. The candidate is 2018cx (see above); this is an owner decision.
 3. **Alphabetical**, by credited name once chosen; by login as a placeholder:
    - Xiao Cui (2018cx): **accepted** on 2026-12-09 and confirmed the proposed CRediT roles
      ([#274 comment](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/274#issuecomment-7539493364))
-   - Minchul Kang (kangtegong)
+   - Minchul Kang (kangtegong): **accepted** on 2026-12-09 and confirmed the proposed CRediT roles
+     ([#274 comment](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/274#issuecomment-7554588903))
    - Yus-Builds (Yusyer174): **accepted** on 2026-12-10, credited name "Yus-Builds", no affiliation, and confirmed the
      proposed roles ([#274 comment](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/274#issuecomment-7586602156))
 
@@ -103,8 +104,7 @@ The fix is a separate, small PR for the maintainer to approve. It is not part of
 
 ## Facts this audit does not have
 
-- The maintainer's name and affiliation.
 - The credited name of Yusyer174: chosen as "Yus-Builds" in #274 on 2026-12-10. GitHub profiles were not consulted, so as not to compile personal data; each person
   chooses their name at the invitation. (2018cx chose "Xiao Cui, University of Science and Technology of China" in
   #274; that is the only source used for it.)
-- Whether kangtegong, Yusyer174 and Paramesh-Aennam accept authorship. 2018cx accepted on 2026-12-09; Yusyer174 on 2026-12-10.
+- Whether Paramesh-Aennam accepts authorship. 2018cx and kangtegong accepted on 2026-12-09; Yusyer174 on 2026-12-10.
