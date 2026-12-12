@@ -22,6 +22,11 @@ The coordinator's registered arm-versus-arm analysis gives `retrieved_task` − 
 episodes helped and a short task-type procedure did not; the model's own successes were as useful as expert
 walkthroughs; and the filler itself cost 10 points against no memory. That is one model in one environment.
 
+**What we found with Qwen3-4B** (`--prompt v6`, the same 300 games, one sample per arm): walkthroughs again beat the
+rule, and here the bare rule helped a little. The numbers, the caveats and all records are in
+[`data/contrib/rulev2-qwen3-4b-krapcys1-maker-b1-15/`](../../../data/contrib/rulev2-qwen3-4b-krapcys1-maker-b1-15/README.md).
+With `--prompt hard` this model won 0 of 94 games. Other open models are still to be tested.
+
 ## The arms
 
 - `none`, `placebo` and `retrieved_task` are the V6 arms, run by the public V6 runner (`../v6/src/agent.py`,
@@ -120,7 +125,7 @@ python src/rule_agent.py run --batch batch.jsonl --out records.jsonl --self-bank
 [0.15, 0.85]. Outside that band the self bank is too small, or the games are too easy for the model, and the
 comparison says little.
 
-**Cost.** We have not timed it on open models. Each episode makes at most 50 model calls. In HARD mode the answers
+**Cost.** Qwen3-4B with `--prompt v6` took about 46 hours for both stages on one RTX 3060 (2,150 episodes). Each episode makes at most 50 model calls. In HARD mode the answers
 are a few tokens long, so prompt processing dominates. Please report your own times. As a rough guide from the V6
 run, a 4B model averaged about 84 s of batch time per episode on one RTX 3060 with longer, reasoning answers. That
 puts one block of 20 games × 5 arms (100 episodes) at a few GPU hours, and all 300 games × 6 arms at a few days on a
