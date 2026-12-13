@@ -62,7 +62,6 @@ def run(be, progs, cells) -> dict:
                 c = be.contrast(sub, a, b, clusters=False)
                 if c:
                     st[name] = c
-                    out[f"{key}/{tag}/{name}/baseline"] = _f3(sum(x[b] for x in sub.values()) / len(sub))
             if len(st) == 2:
                 dd = st["tr"]["diff"] - st["ot"]["diff"]
                 se = math.sqrt(st["tr"]["se"] ** 2 + st["ot"]["se"] ** 2)
@@ -306,6 +305,7 @@ def run(be, progs, cells) -> dict:
 
     # ---------------------------------------------------------------- 10b. protocol versus START of measurement
     import json
+    gaps = []
     for p in progs:
         if p["status"] == be.PENDING:
             continue
@@ -324,8 +324,12 @@ def run(be, progs, cells) -> dict:
             be.check(f"{p['program']}: protocol object precedes the estimated START of measurement "
                      f"(finished_at - work_s)", gap > 0, f"protocol {gap:.0f} min before the estimated start")
             out[f"{p['key']}/protocolgap"] = f"{gap:.0f}"
+            gaps.append(gap)
         else:
             out[f"{p['key']}/protocolgap"] = "not bounded"
+    out["protocolgap/programs"] = str(len(gaps))
+    out["protocolgap/min"] = f"{min(gaps):.0f}"
+    out["protocolgap/max"] = f"{max(gaps):.0f}"
 
     # ---------------------------------------------------------------- 10c. instrument files: public or hash-only
     import re
@@ -446,6 +450,7 @@ def run(be, progs, cells) -> dict:
     # ---------------------------------------------------------------- 10. what the cross-checks cover
     n_int = sum(1 for c in be.CHECKS if "interval reproduced" in c["check"])
     out["checks/intervals"] = str(n_int)
+    out["checks/all"] = str(len(be.CHECKS))
     out["checks/other"] = str(len(be.CHECKS) - n_int)
     return out
 

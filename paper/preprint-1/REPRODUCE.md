@@ -10,7 +10,8 @@ calls, network access, GPU, private data or sealed data are needed.
   table hashes the tracked files).
 - A LaTeX distribution with `pdflatex` and `bibtex`, to typeset the PDF. The packages used are listed in
   `manuscript/main.tex`: geometry, fontenc, inputenc, lmodern, microtype, amsmath, amssymb, booktabs, graphicx,
-  xcolor, adjustbox, natbib, hyperref, enumitem. The draft also builds with Tectonic from the manuscript directory. The script `check_manuscript.py` catches undefined keys, citations, references and unescaped underscores.
+  xcolor, adjustbox, natbib, hyperref, enumitem. The draft has not yet been typeset on the build machine (no TeX
+  installation there); `check_manuscript.py` catches undefined keys, citations, references and unescaped underscores.
 
 ## Steps
 
@@ -18,9 +19,9 @@ Run from the repository root.
 
 ```bash
 # 1. Recompute every number, table and figure from the published packages, and cross-check them against the
-#    laboratory's own result objects. Takes about 15 s on an idle machine.
+#    laboratory's own result objects. Takes about 40 s on an idle machine.
 python paper/preprint-1/scripts/build_evidence.py
-#    Expected last line: "106/106 checks passed; outputs in paper/preprint-1"
+#    Expected last line: "124/124 checks passed; outputs in paper/preprint-1"
 
 # 2. Static checks on the LaTeX sources: undefined evidence keys, missing citations, unbalanced braces, stray
 #    control characters, unescaped underscores, references to undefined labels, and decimals typed by hand
@@ -41,6 +42,8 @@ pdflatex main && bibtex main && pdflatex main && pdflatex main
 | `manuscript/generated/tab_*.tex` | `build_evidence.py` | same |
 | `manuscript/figures/fig_*.pdf` | `build_evidence.py` | same |
 | `derived/evidence.json` | `build_evidence.py` | same; all intervals, including those not printed |
+| `derived/textcraft_cluster.json`, `manuscript/generated/tab_cluster.tex` | `scripts/textcraft_cluster.py`, called by `build_evidence.py` | `data/lab/autolab-textcraft-api-haiku-{compound-v1b,rt-swap-v1}/per_unit.csv` and `paper/preprint-1/data/textcraft_unit_targets.csv` |
+| numbers added after the comparison with the released data (`registers/review_log.md`, rows D) | `scripts/consistency_analyses.py`, called by `build_evidence.py` | same inputs, plus the public banks and goals in `tools/alfworld_ladder/{v5b,v6}/data/` |
 | `derived/CHECKS.md` | `build_evidence.py` | our estimates compared with the laboratory's frozen result objects; EM7 bootstrap recomputation; protocol timing; the Qwen3-4B repeat of RULE-V2 compared with its package README |
 | additional analyses requested by the reviewers (`registers/review_log.md`) | `scripts/review_analyses.py`, called by `build_evidence.py` | same inputs |
 
@@ -49,13 +52,6 @@ pdflatex main && bibtex main && pdflatex main && pdflatex main
 - A program whose package is not public yet has `status: PENDING`.
 - Every macro for such a program prints `PENDING`.
 - Once the package is exported to `data/lab/`, re-running step 1 fills the numbers in. No text edit is needed.
-
-Run `python scripts/audit_budget_controls.py` from the repository root to inspect deadline curves, transitions,
-clustered changes and the repeated-game analysis separately. The current build requires all six public panels.
-For pooled heating comparisons, average repeat contrasts by game first. Use an intercept-only cluster
-sandwich with the G/(G−1) correction over G floor plans, then a 1.96 cutoff. The retention sensitivity
-uses Python's Random.choices on sorted full game IDs, 10,000 paired draws and zero-based order
-statistics 83 and 9916. A nonpositive denominator goes to negative infinity. None occurred.
 
 ## Statistics in brief
 
@@ -79,10 +75,11 @@ Sensitivity checks:
 
 ## Known limits of reproduction
 
-- **TEXTCRAFT-API-HAIKU-COMPOUND-V1B.** Its registered binding analysis is a bootstrap clustered by target item.
-  The public package includes neither the unit-to-target map nor the value of that analysis, so it is neither
-  recomputed nor quoted (`registers/missing_experiments.md`, M4). The unit-level interval and design-effect
-  thresholds are computed instead.
+- **TEXTCRAFT-API-HAIKU-COMPOUND-V1B and TEXTCRAFT-API-HAIKU-RT-SWAP-V1.** Their registered binding analysis is a
+  bootstrap clustered by target. It is recomputed here (Python `random.Random(20261208)`, a fresh generator per
+  contrast, 2000 resamples, product weights, percentile interval). The frozen packages contain neither the
+  unit-to-target map nor the intervals. The map is in `data/textcraft_unit_targets.csv`, with anonymised targets; the
+  unit files it was made from are pinned by SHA-256 in the packages but are not public (`data/README.md`).
 - **TEXTCRAFT-M5-EM7.** Its registered binding bootstrap is recomputed exactly (Python `random.Random(20261202)`, a
   fresh generator per contrast, `randrange` draws, 10,000 resamples, order statistics 250 and 9749).
 - **Instrument code.** Several programs pin agent and environment files by SHA-256 without publishing them

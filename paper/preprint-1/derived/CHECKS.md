@@ -1,6 +1,6 @@
 # Reproduction checks (generated)
 
-106 of 106 checks passed.
+124 of 124 checks passed.
 
 | ok | check | detail |
 |---|---|---|
@@ -94,6 +94,27 @@
 | yes | rulev2-qwen3-4b-krapcys1-maker-b1-15: retrieved_task-placebo difference, adjusted clustered interval and gains/losses match the README | ours +0.233 [+0.174, +0.293] 77/7 vs README +0.233 [+0.174, +0.293] 77/7 |
 | yes | rulev2-qwen3-4b-krapcys1-maker-b1-15: solve counts within 20 steps and rates within 50 steps match the README | none 79/300, 0.513; placebo 72/300, 0.503; retrieved_self 126/300, 0.560; retrieved_task 142/300, 0.623; type_rule 95/300, 0.583; type_rule_bare 102/300, 0.617 |
 | yes | rulev2-qwen3-4b-krapcys1-maker-b1-15: number of floor plans and the stopped first attempt match the README | 94 floor plans; first attempt won 0 of 94 |
+| yes | TEXTCRAFT-API-HAIKU-COMPOUND-V1B: the SHA-256 of the target map's source file is pinned in the package | 618050ac8f5321d1600b4d34b590473a9e616e5a7481f6e2246d51f95efbe585 |
+| yes | TEXTCRAFT-API-HAIKU-COMPOUND-V1B: experience_memory - placebo point estimate of the clustered analysis equals the unit-level one | +0.260000 |
+| yes | TEXTCRAFT-API-HAIKU-COMPOUND-V1B: experience_memory - none point estimate of the clustered analysis equals the unit-level one | +0.263333 |
+| yes | TEXTCRAFT-API-HAIKU-COMPOUND-V1B: experience_memory - mismatched_target point estimate of the clustered analysis equals the unit-level one | +0.200000 |
+| yes | TEXTCRAFT-API-HAIKU-COMPOUND-V1B: mismatched_target - placebo point estimate of the clustered analysis equals the unit-level one | +0.060000 |
+| yes | TEXTCRAFT-API-HAIKU-COMPOUND-V1B: placebo - none point estimate of the clustered analysis equals the unit-level one | +0.003333 |
+| yes | TEXTCRAFT-API-HAIKU-RT-SWAP-V1: the SHA-256 of the target map's source file is pinned in the package | e9730a1aa274aca83f0ff8f12244efb0bc1241fb2c31e37a6a794b086e08f8fc |
+| yes | TEXTCRAFT-API-HAIKU-RT-SWAP-V1: retrieved_task - placebo point estimate of the clustered analysis equals the unit-level one | +0.250000 |
+| yes | TEXTCRAFT-API-HAIKU-RT-SWAP-V1: retrieved_task - none point estimate of the clustered analysis equals the unit-level one | +0.233333 |
+| yes | TEXTCRAFT-API-HAIKU-RT-SWAP-V1: retrieved_task - mismatched_target point estimate of the clustered analysis equals the unit-level one | +0.220833 |
+| yes | TEXTCRAFT-API-HAIKU-RT-SWAP-V1: mismatched_target - placebo point estimate of the clustered analysis equals the unit-level one | +0.029167 |
+| yes | TEXTCRAFT-API-HAIKU-RT-SWAP-V1: placebo - none point estimate of the clustered analysis equals the unit-level one | -0.016667 |
+| yes | ALFWORLD-LADDER-R4-V5B: replayed retrieval gives the published similarities | 201 of 201 games |
+| yes | ALFWORLD-LADDER-R4-V5B: no test game shares its family key with a bank game | 0 shared |
+| yes | ALFWORLD-LADDER-R4-V6: replayed retrieval gives the published similarities | 300 of 300 games |
+| yes | ALFWORLD-LADDER-R4-V6: no test game shares its family key with a bank game | 0 shared |
+| yes | Haiku's placebo block is longer by the same rounded percentage in its four ALFWorld programs | HardA +14.4%, RepB +14.4%, SelfC +14.4%, RuleD +14.4%, TCB +3.1%, TCS +2.9% |
+| yes | Haiku A, SELFBANK-V1, RULE-V2 and V6 use the same games | 300 games |
+| yes | REP-T20-V1B shares no game with Haiku A |  |
+| yes | every recorded DS-HARD-1 game is a V6 game | 195 games |
+| yes | every corrected or binding verdict matches a published hypothesis | 6 verdicts |
 | yes | TEXTCRAFT-M5-EM7: registered bootstrap interval for experience_memory - none recomputed (random.Random(20261202), 10000 resamples, indices 250/9749) | ours [+0.126667, +0.233333] vs registered [+0.126667, +0.233333] |
 | yes | TEXTCRAFT-M5-EM7: registered bootstrap interval for experience_memory - mismatched_target recomputed (random.Random(20261202), 10000 resamples, indices 250/9749) | ours [-0.010000, +0.093333] vs registered [-0.010000, +0.093333] |
 | yes | TEXTCRAFT-M5-EM7: registered bootstrap interval for experience_memory - placebo recomputed (random.Random(20261202), 10000 resamples, indices 250/9749) | ours [+0.050000, +0.150000] vs registered [+0.050000, +0.150000] |
@@ -107,6 +128,3 @@
 | yes | TEXTCRAFT-M5-EM7: protocol object precedes the estimated START of measurement (finished_at - work_s) | protocol 6 min before the estimated start |
 | yes | TEXTCRAFT-API-HAIKU-COMPOUND-V1B: protocol object precedes the estimated START of measurement (finished_at - work_s) | protocol 86 min before the estimated start |
 | yes | TEXTCRAFT-API-HAIKU-RT-SWAP-V1: protocol object precedes the estimated START of measurement (finished_at - work_s) | protocol 116 min before the estimated start |
-| yes | RuleD: first wins by 20 and bare-rule gap change agree | paired change equals the marginal difference of differences |
-| yes | RuleQ: first wins by 20 and bare-rule gap change agree | paired change equals the marginal difference of differences |
-| yes | RT-SWAP: early discordant pairs reconcile with registered point estimate | rounded 1.25x path budget, both targets |

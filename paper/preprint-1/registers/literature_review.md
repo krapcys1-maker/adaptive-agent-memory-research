@@ -33,7 +33,8 @@ notes (`docs/research-map/corpus.json`, `full-read-notes/`) are marked "(repo no
   AdaMEM Qwen3-4B seen 45.2 -> 54.0 (repo note); Sarukkai et al. 73 -> 89 (abstract); TraceRetain 39/50 -> 47-49/50
   (abstract). None of these, per their abstracts or the repo's full-read notes, has a length-matched placebo arm.
 - 2026 skeptical/diagnostic work: retrieval quality and memory format can make memory harmful - MATE
-  (`li2026mate`: outdated action syntax in a bank collapses success; action normalisation is the main gain),
+  (`li2026mate`: outdated action syntax in a bank collapses success; action normalisation is the main gain; checked in
+  the arXiv HTML on 2026-12-13),
   Anti-Persistence (`wang2026antipersistence`), "Useful memories become faulty" (`zhang2026faulty`: raw episodes
   competitive, consolidation harmful), experience-following (`xiong2025experiencefollowing`), SeqMem-Eval
   (`dong2026seqmem`), MemDelta (`wang2026memdelta`), budget-matched web-agent study (`hajimiri2026worth`), scaffolding
@@ -136,8 +137,8 @@ hajimiri2026worth, yang2026taskutility, ferraz2026exprag.
 ## 6. Evaluation statistics
 
 **What is known.** Treat evals as experiments, report standard errors, use paired analysis and clustered standard errors
-when items share structure (`miller2024errorbars`; the clustering point is in Miller's paper body as commonly cited, but I
-verified only the abstract, which mentions comparing two models and noise reduction). CLT/Wald intervals understate
+when items share structure (`miller2024errorbars`; clustered standard errors for questions drawn in related groups are a
+recommendation in the paper body and its Appendix A, read in the arXiv HTML on 2026-12-13). CLT/Wald intervals understate
 uncertainty below a few hundred items; use Bayesian or exact/score alternatives (`bowyer2025clt`). Report expected
 validation performance vs budget (`dodge2019show`); seed variance and reporting practice in deep RL
 (`henderson2018deep`); interval estimates, IQM and performance profiles for few-run comparisons
@@ -321,19 +322,3 @@ Paramesh-Aennam, doge-th) surfaced in web search; they are copies of this projec
 11. Web (extended): "sham OR placebo prompt control in-context learning ..." -> no agent-memory placebo; ICL length-matched controls in other settings (2610.12942, 2608.18379, not verified).
 12. OpenAlex search "placebo control memory language model agent" (2024+) -> nothing relevant.
 13. Web: "irrelevant context added to LLM agent prompt ... text game" -> 2411.12828.
-
-## Addendum, 13 December 2026
-
-OpenAlex searches combined ALFWorld with procedural memory, step budget and placebo. Direct DOI lookups
-supplemented the ranked results. The following arXiv pages were checked for title, authors and scope.
-These are methodological comparisons. We do not pool scores or claim priority.
-
-- Wang et al., [MetaDecomp](https://arxiv.org/abs/2611.33822), adapts procedural decomposition to progress.
-- Kim et al., [B-MEM](https://arxiv.org/abs/2612.16400), evaluates skill applicability against inferred beliefs.
-- Zhou et al., [SPEM](https://arxiv.org/abs/2610.26995), reports token and runtime measures for skill composition.
-
-The related [stale-notes preprint](https://doi.org/10.5281/zenodo.25143782) is by the lead author.
-We checked the public PDF and the [companion data](https://github.com/krapcys1-maker/stale-notes-llm-agents).
-It concerns one synthetic family. It is not peer reviewed or independent validation of AAMR.
-
-The original reference verification notes remain in BibTeX auditnote fields, excluded from the bibliography.

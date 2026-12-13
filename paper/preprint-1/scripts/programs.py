@@ -61,11 +61,13 @@ PROGRAMS = [
     dict(key="RepB", program="ALFWORLD-API-HAIKU-REP-T20-V1B", package="autolab-alfworld-api-haiku-rep-t20-v1b",
          env="ALFWorld", model="Claude Haiku 5.5", mode="HARD, T*=20", role="extension",
          memory_arms=["retrieved_task", "type_only", "entity_only"], placebo="placebo",
-         binding_note="Published. Type-only and entity-only retrieval on a second pool of games."),
+         binding_note="valid; 300 games, 180 of them from V5B; same-type walkthroughs without shared objects against "
+                      "other-type walkthroughs with shared objects (z = 2.394, family of 3)"),
     dict(key="SelfC", program="ALFWORLD-API-HAIKU-SELFBANK-V1", package="autolab-alfworld-api-haiku-selfbank-v1",
          env="ALFWorld", model="Claude Haiku 5.5", mode="HARD, T*=20", role="extension",
-         memory_arms=["retrieved_task", "retrieved_self"], placebo="placebo",
-         binding_note="Published. Own successes against placebo first, expert arm shown as the common reference."),
+         memory_arms=["retrieved_self", "retrieved_task"], placebo="placebo",
+         binding_note="valid; bank of the agent's own successes (first registered arm) and the expert bank, same games "
+                      "as A (z = 2.2414, family of 2)"),
     dict(key="RuleD", program="ALFWORLD-API-HAIKU-RULE-V2", package="autolab-alfworld-api-haiku-rule-v2",
          env="ALFWorld", model="Claude Haiku 5.5", mode="HARD, T*=20", role="extension",
          memory_arms=["retrieved_task", "retrieved_self", "type_rule", "type_rule_bare"], placebo="placebo",
@@ -80,13 +82,13 @@ PROGRAMS = [
     dict(key="TCB", program="TEXTCRAFT-API-HAIKU-COMPOUND-V1B", package="autolab-textcraft-api-haiku-compound-v1b",
          env="TextCraft (compound)", model="Claude Haiku 5.5", mode="compound, budget 1.25x expert", role="extension",
          memory_arms=["experience_memory", "mismatched_target"], placebo="placebo",
-         binding_note="valid (lab audit); binding envelope analysis is a target-clustered bootstrap that the public "
-                      "package cannot reproduce (no unit-to-target map)"),
+         binding_note="valid (lab audit); binding label from a target-cluster bootstrap, recomputed in "
+                      "textcraft_cluster.py from the unit-to-target map in paper/preprint-1/data/"),
     dict(key="TCS", program="TEXTCRAFT-API-HAIKU-RT-SWAP-V1", package="autolab-textcraft-api-haiku-rt-swap-v1",
          env="TextCraft (compound)", model="Claude Haiku 5.5", mode="compound, budget 1.25x expert", role="extension",
          memory_arms=["retrieved_task", "mismatched_target"], placebo="placebo",
          binding_note="valid (lab audit); COMPOUND-V1B with the roles of bank and test swapped; binding label from a "
-                      "target-cluster bootstrap that the public package cannot reproduce (no unit-to-target map); "
+                      "target-cluster bootstrap, recomputed in textcraft_cluster.py; "
                       "pre-registered sub-plan leakage rule (B1): results also without units flagged target_in_shown_tree"),
 ]
 
