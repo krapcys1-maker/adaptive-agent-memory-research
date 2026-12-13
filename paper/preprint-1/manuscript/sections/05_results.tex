@@ -246,6 +246,32 @@ $k=3$; state from the plan interval and SESOI $0.12$.}
 \begin{adjustbox}{max width=\textwidth}\input{generated/tab_rule.tex}\end{adjustbox}
 \end{table}
 
+\textbf{On Qwen3-4B the walkthroughs also beat the card within 20 steps, but here the short card helped a little, and
+own against expert experience stayed inconclusive.} A repeat of RULE-V2's six arms with Qwen3-4B on the same
+\ev{RuleQ/n} games (\repo{data/contrib/rulev2-qwen3-4b-krapcys1-maker-b1-15/}) had four planned comparisons; their
+intervals are clustered by floor plan (\ev{RuleQ/floorplans} plans) and adjusted for the four. As for Haiku, the
+walkthroughs beat the padded card, by \ev{RuleQ/retrieved_task-type_rule/diff}
+(\ev{RuleQ/retrieved_task-type_rule/ci}, \ev{RuleQ/retrieved_task-type_rule/wl} games gained/lost), and the placebo, by
+\ev{RuleQ/retrieved_task-placebo/diff} (\ev{RuleQ/retrieved_task-placebo/ci}). Unlike for Haiku
+(\ev{RuleD/rr/type_rule_bare-none/diff}), the bare card gained over no memory, by \ev{RuleQ/type_rule_bare-none/diff}
+(\ev{RuleQ/type_rule_bare-none/ci}). Own experience $-$ expert walkthroughs was
+\ev{RuleQ/retrieved_self-retrieved_task/diff} (\ev{RuleQ/retrieved_self-retrieved_task/ci}), which shows neither a
+difference nor equivalence [C19].
+
+Two further results limit this reading. Within 50 steps (descriptive) the walkthroughs' lead was
+\ev{RuleQ/T50/retrieved_task-type_rule/diff} (\ev{RuleQ/T50/retrieved_task-type_rule/ci}) over the padded card and
+\ev{RuleQ/T50/retrieved_task-type_rule_bare/diff} (\ev{RuleQ/T50/retrieved_task-type_rule_bare/ci}) over the bare card,
+so for Qwen the lead is established only under the 20-step limit; own experience was below the expert walkthroughs there
+(\ev{RuleQ/T50/retrieved_self-retrieved_task/diff}, \ev{RuleQ/T50/retrieved_self-retrieved_task/ci}, unadjusted). The padded card also drew more untagged answers per
+step (\ev{RuleQ/untagged/type_rule}) than the walkthroughs (\ev{RuleQ/untagged/retrieved_task}), and the bare card
+(\ev{RuleQ/untagged/type_rule_bare}) more than no memory (\ev{RuleQ/untagged/none}); both gaps exceed the 0.03
+tolerance, so these two contrasts are format-confounded (Section~\ref{sec:placebofmt}). Walkthroughs $-$ bare card stays
+within it and was \ev{RuleQ/retrieved_task-type_rule_bare/diff} (\ev{RuleQ/retrieved_task-type_rule_bare/ci},
+descriptive) within 20 steps. The two runs can be compared in pattern, not in level: with the HARD prompt Qwen won
+\ev{RuleQ/hard/won} of \ev{RuleQ/hard/n} games before that attempt was stopped, so this run used V6's prompt with the
+admissible-action list and reasoning. The comparisons were written down before the run in a private note and were not
+registered publicly (Section~\ref{sec:limitations}).
+
 \textbf{For Qwen3-4B, in exploratory across-run comparisons, a one-sentence convention did not replace the walkthroughs
 either.} The laboratory ran a \emph{D8} arm, the \arm{none} prompt plus one sentence stating the ALFWorld convention
 for transform goals, on the V6 games and on V5B's transform games, and compared it game by game with those programs'

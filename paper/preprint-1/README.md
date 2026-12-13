@@ -8,7 +8,7 @@ memory in ALFWorld and TextCraft*
 | Path | Contents |
 |---|---|
 | `manuscript/` | LaTeX sources (`main.tex`, `sections/`, `references.bib`), plus the generated tables and figures |
-| `scripts/programs.py` | Inventory of the programs, side runs and volunteer cells used in the paper |
+| `scripts/programs.py` | Inventory of the programs, side runs, volunteer cells and repeat runs used in the paper |
 | `scripts/build_evidence.py` | Recomputes every number, table and figure from `data/lab/` and `data/contrib/` |
 | `scripts/check_manuscript.py` | Static checks on the sources |
 | `derived/` | `evidence.json` (all estimates) and `CHECKS.md` (cross-checks against the lab's result objects) |

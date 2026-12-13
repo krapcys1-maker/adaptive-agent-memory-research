@@ -6,7 +6,8 @@ Run from the repository root:
     python paper/preprint-1/scripts/build_evidence.py
 
 Inputs (read-only): data/lab/autolab-*/{per_unit.csv,knowledge.jsonl,registered_analysis.json},
-data/lab/side-runs-2026-11/*.csv, data/contrib/placebo-v4-*/per_unit.csv.
+data/lab/side-runs-2026-11/*.csv, data/contrib/placebo-v4-*/per_unit.csv,
+data/contrib/rulev2-*/{records.jsonl,hard_aborted_build_records.jsonl,card.json,README.md}.
 Outputs (overwritten): paper/preprint-1/derived/, tables/, figures/, manuscript/generated/.
 
 Nothing is typed in by hand: a program whose package is absent is reported as PENDING.
@@ -21,11 +22,13 @@ import hashlib
 import json
 import math
 import os
+import re
 import sys
+from statistics import NormalDist
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from programs import PROGRAMS, SIDE_RUNS, CELLS, ALFWORLD_TYPES, TYPE_SHORT, ROOT_PACKAGES  # noqa: E402
+from programs import PROGRAMS, SIDE_RUNS, CELLS, CONTRIB_RUNS, ALFWORLD_TYPES, TYPE_SHORT, ROOT_PACKAGES  # noqa: E402
 
 PAPER = os.path.dirname(HERE)
 REPO = os.path.abspath(os.path.join(PAPER, "..", ".."))
@@ -418,6 +421,113 @@ def analyse_cell(c: dict) -> dict:
     return out
 
 
+def reading(ci, margin=0.12):
+    """Reading of an interval against zero and the equivalence margin."""
+    lo, hi = ci
+    if lo > 0 or hi < 0:
+        return "positive" if lo > 0 else "negative"
+    return "equivalent" if lo > -margin and hi < margin else "inconclusive"
+
+
+def analyse_contrib_run(c: dict, progs: list[dict]) -> dict:
+    """Repeat of a lab program with episode records in data/contrib.
+
+    Interval method of the package's recheck.py: paired difference, CR1 standard error clustered by floor plan; the
+    planned comparisons use the Bonferroni z for their number, the descriptive ones z = 1.96. Every number the package
+    README prints for these comparisons is parsed from the README and compared with ours.
+    """
+    pkg = os.path.join(REPO, "data", "contrib", c["dir"])
+    name = c["dir"]
+
+    def jsonl(f):
+        return [json.loads(x) for x in open(os.path.join(pkg, f), encoding="utf-8")]
+    path = os.path.join(pkg, "records.jsonl")
+    recs = jsonl("records.jsonl")
+    card = json.load(open(os.path.join(pkg, "card.json"), encoding="utf-8"))
+    readme = open(os.path.join(pkg, "README.md"), encoding="utf-8").read()
+    out = dict(c, source=rel(path), sha256=sha256(path))
+    check(f"{name}: records.jsonl has the SHA-256 on its card", out["sha256"] == card["records_sha256"]["records.jsonl"])
+
+    def outcomes(rs, limit):
+        units: dict[str, dict] = collections.defaultdict(dict)
+        for r in rs:
+            if r["arm"] in units[r["unit"]]:
+                raise ValueError(f"duplicate (unit, arm) record in {path}: {r['unit']} {r['arm']}")
+            m = r["metrics"]
+            units[r["unit"]][r["arm"]] = int(m["won"] and m["won_step"] <= limit)
+        return units
+    u20, u50 = outcomes(recs, card["t_star"]), outcomes(recs, 50)
+    arms = sorted({a for x in u20.values() for a in x})
+    out.update(arms=arms, n_units=len(u20), n_records=len(recs), n_planned=len(c["planned"]))
+    check(f"{name}: every game was played in every arm", all(len(x) == len(arms) for x in u20.values()),
+          f"{len(recs)} records = {len(u20)} games x {len(arms)} arms")
+    out["floorplans"] = len({floor_plan(u) for u in u20})
+    games = {unit_key(u) for u in u20}
+    for p in progs:
+        if p["key"] in c["same_games_as"] and p["status"] != PENDING:
+            check(f"{name}: same games as {p['program']}", games == {unit_key(u) for u in p["_units"]},
+                  f"{len(games)} games")
+
+    z = NormalDist().inv_cdf(1 - 0.05 / 2 / len(c["planned"]))
+    out["z_planned"] = z
+
+    def clustered(units, a, b, zz):
+        pairs = paired(units, a, b)
+        m = sum(d for _, d in pairs) / len(pairs)
+        se, G = cluster_se(pairs, floor_plan)
+        ci = [m - zz * se, m + zz * se]
+        return dict(a=a, b=b, n=len(pairs), diff=m, se_floorplan=se, floorplans=G, z=zz, ci=ci, reading=reading(ci),
+                    wins=sum(d > 0 for _, d in pairs), losses=sum(d < 0 for _, d in pairs))
+    out["contrasts"] = {f"{a}-{b}": clustered(u20, a, b, z) for a, b in c["planned"]}
+    out["contrasts"].update({f"{a}-{b}": clustered(u20, a, b, Z95) for a, b in c["descriptive"]})
+    # 50-step outcome: descriptive, not adjusted
+    out["contrasts50"] = {f"{a}-{b}": clustered(u50, a, b, Z95) for a, b in c["planned"] + c["descriptive"]}
+    out["solve"] = {a: dict(k=sum(x[a] for x in u20.values()), n=len(u20), k50=sum(x[a] for x in u50.values()))
+                    for a in arms}
+
+    before = outcomes(recs[:c["records_before_pause"]], card["t_star"])
+    out["n_before_pause"] = len(before)
+    early = {f"{a}-{b}": clustered(before, a, b, z) for a, b in c["planned"]}
+    out["contrasts_before_pause"] = early
+    check(f"{name}: planned readings unchanged on the games finished before the interruption",
+          all(len(x) == len(arms) for x in before.values())
+          and all(v["reading"] == out["contrasts"][k]["reading"] for k, v in early.items()),
+          f"{len(before)} games; " + "; ".join(f"{k} {ci3(v['ci'])} {v['reading']}" for k, v in early.items()))
+
+    # untagged, non-truncated answers per step (pooled over steps), as for the Qwen programs in review_analyses.py
+    steps, untagged = collections.Counter(), collections.Counter()
+    for r in recs:
+        steps[r["arm"]] += r["metrics"]["steps"]
+        untagged[r["arm"]] += r["metrics"]["untagged_not_truncated"]
+    out["untagged_per_step"] = {a: untagged[a] / steps[a] for a in arms}
+
+    hard = jsonl("hard_aborted_build_records.jsonl")
+    out["hard_attempt"] = dict(n=len(hard), won=sum(bool(r["metrics"]["won"]) for r in hard))
+
+    # the package README against our numbers
+    text = readme.replace("\u2212", "-")
+    table = {f"{a}-{b}": (d, ci, f"{int(w)}/{int(l)}") for a, b, d, ci, w, l in re.findall(
+        r"^\| `(\w+)` - `(\w+)` \| ([+-][\d.]+) \| (\[[^\]]+\]) \| (\d+) / (\d+) \|", text, re.M)}
+    check(f"{name}: the README lists exactly the planned comparisons",
+          set(table) == {f"{a}-{b}" for a, b in c["planned"]}, ", ".join(table))
+    for a, b in c["planned"]:
+        k = f"{a}-{b}"
+        v = out["contrasts"][k]
+        ours = (f3(v["diff"]), ci3(v["ci"]), f"{v['wins']}/{v['losses']}")
+        check(f"{name}: {k} difference, adjusted clustered interval and gains/losses match the README",
+              table.get(k) == ours, f"ours {' '.join(ours)} vs README {' '.join(table.get(k, ('missing',)))}")
+    solved = {a: (int(k), int(n), t50) for a, k, n, t50 in re.findall(
+        r"^\| `(\w+)` \|[^|]*\| (\d+)/(\d+) = [\d.]+ \| ([\d.]+) \|", text, re.M)}
+    check(f"{name}: solve counts within 20 steps and rates within 50 steps match the README",
+          solved == {a: (s["k"], s["n"], f"{s['k50'] / s['n']:.3f}") for a, s in out["solve"].items()},
+          "; ".join(f"{a} {s['k']}/{s['n']}, {s['k50'] / s['n']:.3f}" for a, s in out["solve"].items()))
+    h = out["hard_attempt"]
+    check(f"{name}: number of floor plans and the stopped first attempt match the README",
+          f"({out['floorplans']} plans)" in text and f"won {h['won']} of {h['n']} " in text,
+          f"{out['floorplans']} floor plans; first attempt won {h['won']} of {h['n']}")
+    return out
+
+
 # ----------------------------------------------------------------------------- formatting
 
 def f3(x):
@@ -644,7 +754,7 @@ def table_findings(progs):
     return "\n".join(lines)
 
 
-def macros(progs, sides, cells, extra):
+def macros(progs, sides, cells, runs, extra):
     out = [HEADER, r"% Usage: \ev{<key>} ; an undefined key prints a red MISSING marker.",
            r"\makeatletter",
            r"\newcommand{\ev}[1]{\ifcsname ev@#1\endcsname\csname ev@#1\endcsname\else\textcolor{red}{\textbf{MISSING:#1}}\fi}"]
@@ -718,6 +828,23 @@ def macros(progs, sides, cells, extra):
             put(f"{c['key']}/{key}/wl", f"{cc['wins']}/{cc['losses']}")
         for arm, v in (c.get("retry_per_step") or {}).items():
             put(f"{c['key']}/retry/{arm}", "--" if v is None else f"{v:.3f}")
+    for r in runs:
+        k = r["key"]
+        put(f"{k}/n", str(r["n_units"]))
+        put(f"{k}/floorplans", str(r["floorplans"]))
+        put(f"{k}/nbeforepause", str(r["n_before_pause"]))
+        put(f"{k}/hard/won", str(r["hard_attempt"]["won"]))
+        put(f"{k}/hard/n", str(r["hard_attempt"]["n"]))
+        for a, s in r["solve"].items():
+            put(f"{k}/solve/{a}", f"{s['k'] / s['n']:.3f}")
+            put(f"{k}/T50/solve/{a}", f"{s['k50'] / s['n']:.3f}")
+            put(f"{k}/untagged/{a}", f"{r['untagged_per_step'][a]:.3f}")
+        # /ci is clustered by floor plan: adjusted for the planned comparisons, 95% for the descriptive ones and T50
+        for tag, cons in (("", r["contrasts"]), ("T50/", r["contrasts50"])):
+            for key, v in cons.items():
+                put(f"{k}/{tag}{key}/diff", f3(v["diff"]))
+                put(f"{k}/{tag}{key}/ci", ci3(v["ci"]))
+                put(f"{k}/{tag}{key}/wl", f"{v['wins']}/{v['losses']}")
     for k, v in extra.items():
         put(k, v)
     out += [r"\makeatother", ""]
@@ -816,6 +943,7 @@ def main():
     progs = [analyse_program(p) for p in PROGRAMS]
     sides = [analyse_side_run(s) for s in SIDE_RUNS]
     cells = [analyse_cell(c) for c in CELLS]
+    runs = [analyse_contrib_run(c, progs) for c in CONTRIB_RUNS]
 
     extra = {}
     # Pooled placebo - none across the two Qwen development programs (as in the #231 audit), descriptive
@@ -865,7 +993,7 @@ def main():
     write(os.path.join(OUT_TABLES, "tab_leakage.tex"), table_leakage(progs))
     write(os.path.join(OUT_TABLES, "tab_t50.tex"), table_t50(progs))
     write(os.path.join(OUT_TABLES, "tab_findings.tex"), table_findings(progs))
-    write(os.path.join(OUT_TABLES, "macros.tex"), macros(progs, sides, cells, extra))
+    write(os.path.join(OUT_TABLES, "macros.tex"), macros(progs, sides, cells, runs, extra))
     figures(progs)
 
     def strip(x):
@@ -874,6 +1002,7 @@ def main():
     evidence = {"generated_by": "paper/preprint-1/scripts/build_evidence.py", "z95": Z95,
                 "bootstrap": {"reps": BOOT_REPS, "seed": BOOT_SEED},
                 "programs": [strip(p) for p in progs], "side_runs": sides, "cells": [strip(c) for c in cells],
+                "contrib_runs": runs,
                 "extra": extra, "unit_overlap": dep_matrix, "checks": CHECKS}
     write(os.path.join(OUT_DERIVED, "evidence.json"), json.dumps(evidence, indent=1, ensure_ascii=False, sort_keys=False))
     failed = [c for c in CHECKS if not c["ok"]]

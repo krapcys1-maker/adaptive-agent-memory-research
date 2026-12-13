@@ -1,6 +1,6 @@
 # Reproduction checks (generated)
 
-91 of 91 checks passed.
+103 of 103 checks passed.
 
 | ok | check | detail |
 |---|---|---|
@@ -82,6 +82,18 @@
 | yes | TEXTCRAFT-API-HAIKU-RT-SWAP-V1: mismatched_target-none diff and lab interval reproduced | ours +0.012500 [-0.072565, +0.097565] vs published +0.012500 [-0.072565, +0.097565] (z=2.241403) |
 | yes | TEXTCRAFT-API-HAIKU-RT-SWAP-V1: placebo-none diff and lab interval reproduced | ours -0.016667 [-0.099113, +0.065779] vs published -0.016667 [-0.099113, +0.065779] (z=2.241403) |
 | yes | TEXTCRAFT-API-HAIKU-RT-SWAP-V1: retrieved_task-none diff and lab interval reproduced | ours +0.233333 [+0.151418, +0.315249] vs published +0.233333 [+0.151418, +0.315249] (z=2.241403) |
+| yes | rulev2-qwen3-4b-krapcys1-maker-b1-15: records.jsonl has the SHA-256 on its card |  |
+| yes | rulev2-qwen3-4b-krapcys1-maker-b1-15: every game was played in every arm | 1800 records = 300 games x 6 arms |
+| yes | rulev2-qwen3-4b-krapcys1-maker-b1-15: same games as ALFWORLD-LADDER-R4-V6 | 300 games |
+| yes | rulev2-qwen3-4b-krapcys1-maker-b1-15: same games as ALFWORLD-API-HAIKU-RULE-V2 | 300 games |
+| yes | rulev2-qwen3-4b-krapcys1-maker-b1-15: planned readings unchanged on the games finished before the interruption | 280 games; retrieved_task-type_rule [+0.081, +0.240] positive; type_rule_bare-none [+0.022, +0.142] positive; retrieved_self-retrieved_task [-0.128, +0.021] inconclusive; retrieved_task-placebo [+0.185, +0.308] positive |
+| yes | rulev2-qwen3-4b-krapcys1-maker-b1-15: the README lists exactly the planned comparisons | retrieved_task-type_rule, type_rule_bare-none, retrieved_self-retrieved_task, retrieved_task-placebo |
+| yes | rulev2-qwen3-4b-krapcys1-maker-b1-15: retrieved_task-type_rule difference, adjusted clustered interval and gains/losses match the README | ours +0.157 [+0.081, +0.233] 63/16 vs README +0.157 [+0.081, +0.233] 63/16 |
+| yes | rulev2-qwen3-4b-krapcys1-maker-b1-15: type_rule_bare-none difference, adjusted clustered interval and gains/losses match the README | ours +0.077 [+0.018, +0.136] 42/19 vs README +0.077 [+0.018, +0.136] 42/19 |
+| yes | rulev2-qwen3-4b-krapcys1-maker-b1-15: retrieved_self-retrieved_task difference, adjusted clustered interval and gains/losses match the README | ours -0.053 [-0.125, +0.018] 34/50 vs README -0.053 [-0.125, +0.018] 34/50 |
+| yes | rulev2-qwen3-4b-krapcys1-maker-b1-15: retrieved_task-placebo difference, adjusted clustered interval and gains/losses match the README | ours +0.233 [+0.174, +0.293] 77/7 vs README +0.233 [+0.174, +0.293] 77/7 |
+| yes | rulev2-qwen3-4b-krapcys1-maker-b1-15: solve counts within 20 steps and rates within 50 steps match the README | none 79/300, 0.513; placebo 72/300, 0.503; retrieved_self 126/300, 0.560; retrieved_task 142/300, 0.623; type_rule 95/300, 0.583; type_rule_bare 102/300, 0.617 |
+| yes | rulev2-qwen3-4b-krapcys1-maker-b1-15: number of floor plans and the stopped first attempt match the README | 94 floor plans; first attempt won 0 of 94 |
 | yes | TEXTCRAFT-M5-EM7: registered bootstrap interval for experience_memory - none recomputed (random.Random(20261202), 10000 resamples, indices 250/9749) | ours [+0.126667, +0.233333] vs registered [+0.126667, +0.233333] |
 | yes | TEXTCRAFT-M5-EM7: registered bootstrap interval for experience_memory - mismatched_target recomputed (random.Random(20261202), 10000 resamples, indices 250/9749) | ours [-0.010000, +0.093333] vs registered [-0.010000, +0.093333] |
 | yes | TEXTCRAFT-M5-EM7: registered bootstrap interval for experience_memory - placebo recomputed (random.Random(20261202), 10000 resamples, indices 250/9749) | ours [+0.050000, +0.150000] vs registered [+0.050000, +0.150000] |

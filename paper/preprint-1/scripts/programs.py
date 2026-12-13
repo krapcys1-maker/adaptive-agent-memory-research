@@ -108,6 +108,20 @@ CELLS = [
          status="incomplete (46/60), not validated, not pooled"),
 ]
 
+# Repeats of a laboratory program run outside the laboratory pipeline (data/contrib). They have episode records and a
+# card, but no protocol or result object, so they are not PROGRAMS; they are not 20-game placebo-check cells either.
+# The planned comparisons are the ones named in the package README; the build checks our numbers against that README.
+CONTRIB_RUNS = [
+    dict(key="RuleQ", dir="rulev2-qwen3-4b-krapcys1-maker-b1-15", repeats="ALFWORLD-API-HAIKU-RULE-V2",
+         same_games_as=["RuleD", "VsixQ"], env="ALFWorld", model="Qwen3-4B", mode="normal (V6 prompt), T*=20",
+         role="repeat, plan not registered publicly",
+         planned=[("retrieved_task", "type_rule"), ("type_rule_bare", "none"), ("retrieved_self", "retrieved_task"),
+                  ("retrieved_task", "placebo")],
+         descriptive=[("retrieved_task", "type_rule_bare"), ("type_rule", "none"), ("retrieved_self", "placebo"),
+                      ("placebo", "none")],
+         records_before_pause=1680),  # blocks 1-14, complete before the interruption (package README)
+]
+
 ALFWORLD_TYPES = [
     "pick_and_place_simple", "look_at_obj_in_light", "pick_clean_then_place_in_recep",
     "pick_heat_then_place_in_recep", "pick_cool_then_place_in_recep", "pick_two_obj_and_place",

@@ -10664,6 +10664,444 @@
    }
   }
  ],
+ "contrib_runs": [
+  {
+   "key": "RuleQ",
+   "dir": "rulev2-qwen3-4b-krapcys1-maker-b1-15",
+   "repeats": "ALFWORLD-API-HAIKU-RULE-V2",
+   "same_games_as": [
+    "RuleD",
+    "VsixQ"
+   ],
+   "env": "ALFWorld",
+   "model": "Qwen3-4B",
+   "mode": "normal (V6 prompt), T*=20",
+   "role": "repeat, plan not registered publicly",
+   "planned": [
+    [
+     "retrieved_task",
+     "type_rule"
+    ],
+    [
+     "type_rule_bare",
+     "none"
+    ],
+    [
+     "retrieved_self",
+     "retrieved_task"
+    ],
+    [
+     "retrieved_task",
+     "placebo"
+    ]
+   ],
+   "descriptive": [
+    [
+     "retrieved_task",
+     "type_rule_bare"
+    ],
+    [
+     "type_rule",
+     "none"
+    ],
+    [
+     "retrieved_self",
+     "placebo"
+    ],
+    [
+     "placebo",
+     "none"
+    ]
+   ],
+   "records_before_pause": 1680,
+   "source": "data/contrib/rulev2-qwen3-4b-krapcys1-maker-b1-15/records.jsonl",
+   "sha256": "9427672f976c777087d31601ca0ab0508838fe9cb1edf2bf37cf96be7533597d",
+   "arms": [
+    "none",
+    "placebo",
+    "retrieved_self",
+    "retrieved_task",
+    "type_rule",
+    "type_rule_bare"
+   ],
+   "n_units": 300,
+   "n_records": 1800,
+   "n_planned": 4,
+   "floorplans": 94,
+   "z_planned": 2.4977054744123737,
+   "contrasts": {
+    "retrieved_task-type_rule": {
+     "a": "retrieved_task",
+     "b": "type_rule",
+     "n": 300,
+     "diff": 0.15666666666666668,
+     "se_floorplan": 0.03043589751745163,
+     "floorplans": 94,
+     "z": 2.4977054744123737,
+     "ci": [
+      0.08064675881867377,
+      0.23268657451465957
+     ],
+     "reading": "positive",
+     "wins": 63,
+     "losses": 16
+    },
+    "type_rule_bare-none": {
+     "a": "type_rule_bare",
+     "b": "none",
+     "n": 300,
+     "diff": 0.07666666666666666,
+     "se_floorplan": 0.023660567867039607,
+     "floorplans": 94,
+     "z": 2.4977054744123737,
+     "ci": [
+      0.017569536777456332,
+      0.135763796555877
+     ],
+     "reading": "positive",
+     "wins": 42,
+     "losses": 19
+    },
+    "retrieved_self-retrieved_task": {
+     "a": "retrieved_self",
+     "b": "retrieved_task",
+     "n": 300,
+     "diff": -0.05333333333333334,
+     "se_floorplan": 0.028558118141342178,
+     "floorplans": 94,
+     "z": 2.4977054744123737,
+     "ci": [
+      -0.12466310135387901,
+      0.01799643468721234
+     ],
+     "reading": "inconclusive",
+     "wins": 34,
+     "losses": 50
+    },
+    "retrieved_task-placebo": {
+     "a": "retrieved_task",
+     "b": "placebo",
+     "n": 300,
+     "diff": 0.23333333333333334,
+     "se_floorplan": 0.0239329232123308,
+     "floorplans": 94,
+     "z": 2.4977054744123737,
+     "ci": [
+      0.17355594000720373,
+      0.293110726659463
+     ],
+     "reading": "positive",
+     "wins": 77,
+     "losses": 7
+    },
+    "retrieved_task-type_rule_bare": {
+     "a": "retrieved_task",
+     "b": "type_rule_bare",
+     "n": 300,
+     "diff": 0.13333333333333333,
+     "se_floorplan": 0.02977528119493788,
+     "floorplans": 94,
+     "z": 1.959964,
+     "ci": [
+      0.07497485410137811,
+      0.19169181256528856
+     ],
+     "reading": "positive",
+     "wins": 64,
+     "losses": 24
+    },
+    "type_rule-none": {
+     "a": "type_rule",
+     "b": "none",
+     "n": 300,
+     "diff": 0.05333333333333334,
+     "se_floorplan": 0.02765779468426145,
+     "floorplans": 94,
+     "z": 1.959964,
+     "ci": [
+      -0.0008749485672104734,
+      0.10754161523387715
+     ],
+     "reading": "equivalent",
+     "wins": 41,
+     "losses": 25
+    },
+    "retrieved_self-placebo": {
+     "a": "retrieved_self",
+     "b": "placebo",
+     "n": 300,
+     "diff": 0.18,
+     "se_floorplan": 0.02583326002995728,
+     "floorplans": 94,
+     "z": 1.959964,
+     "ci": [
+      0.1293677403386448,
+      0.2306322596613552
+     ],
+     "reading": "positive",
+     "wins": 65,
+     "losses": 11
+    },
+    "placebo-none": {
+     "a": "placebo",
+     "b": "none",
+     "n": 300,
+     "diff": -0.023333333333333334,
+     "se_floorplan": 0.019885965491350046,
+     "floorplans": 94,
+     "z": 1.959964,
+     "ci": [
+      -0.06230910980162174,
+      0.01564244313495507
+     ],
+     "reading": "equivalent",
+     "wins": 11,
+     "losses": 18
+    }
+   },
+   "contrasts50": {
+    "retrieved_task-type_rule": {
+     "a": "retrieved_task",
+     "b": "type_rule",
+     "n": 300,
+     "diff": 0.04,
+     "se_floorplan": 0.02923604590105022,
+     "floorplans": 94,
+     "z": 1.959964,
+     "ci": [
+      -0.01730159746840599,
+      0.097301597468406
+     ],
+     "reading": "equivalent",
+     "wins": 49,
+     "losses": 37
+    },
+    "type_rule_bare-none": {
+     "a": "type_rule_bare",
+     "b": "none",
+     "n": 300,
+     "diff": 0.10333333333333333,
+     "se_floorplan": 0.030148647440964585,
+     "floorplans": 94,
+     "z": 1.959964,
+     "ci": [
+      0.04424306970035062,
+      0.16242359696631603
+     ],
+     "reading": "positive",
+     "wins": 62,
+     "losses": 31
+    },
+    "retrieved_self-retrieved_task": {
+     "a": "retrieved_self",
+     "b": "retrieved_task",
+     "n": 300,
+     "diff": -0.06333333333333334,
+     "se_floorplan": 0.026376306803645323,
+     "floorplans": 94,
+     "z": 1.959964,
+     "ci": [
+      -0.11502994512143325,
+      -0.011636721545233437
+     ],
+     "reading": "negative",
+     "wins": 31,
+     "losses": 50
+    },
+    "retrieved_task-placebo": {
+     "a": "retrieved_task",
+     "b": "placebo",
+     "n": 300,
+     "diff": 0.12,
+     "se_floorplan": 0.029539930653047542,
+     "floorplans": 94,
+     "z": 1.959964,
+     "ci": [
+      0.062102799357530325,
+      0.17789720064246967
+     ],
+     "reading": "positive",
+     "wins": 62,
+     "losses": 26
+    },
+    "retrieved_task-type_rule_bare": {
+     "a": "retrieved_task",
+     "b": "type_rule_bare",
+     "n": 300,
+     "diff": 0.006666666666666667,
+     "se_floorplan": 0.029915913131464224,
+     "floorplans": 94,
+     "z": 1.959964,
+     "ci": [
+      -0.051967446098130476,
+      0.06530077943146381
+     ],
+     "reading": "equivalent",
+     "wins": 41,
+     "losses": 39
+    },
+    "type_rule-none": {
+     "a": "type_rule",
+     "b": "none",
+     "n": 300,
+     "diff": 0.07,
+     "se_floorplan": 0.03320370997393895,
+     "floorplans": 94,
+     "z": 1.959964,
+     "ci": [
+      0.004921923784638724,
+      0.13507807621536128
+     ],
+     "reading": "positive",
+     "wins": 59,
+     "losses": 38
+    },
+    "retrieved_self-placebo": {
+     "a": "retrieved_self",
+     "b": "placebo",
+     "n": 300,
+     "diff": 0.056666666666666664,
+     "se_floorplan": 0.03409897643352196,
+     "floorplans": 94,
+     "z": 1.959964,
+     "ci": [
+      -0.01016609957988477,
+      0.1234994329132181
+     ],
+     "reading": "inconclusive",
+     "wins": 58,
+     "losses": 41
+    },
+    "placebo-none": {
+     "a": "placebo",
+     "b": "none",
+     "n": 300,
+     "diff": -0.01,
+     "se_floorplan": 0.0307438820637353,
+     "floorplans": 94,
+     "z": 1.959964,
+     "ci": [
+      -0.0702569020651669,
+      0.05025690206516689
+     ],
+     "reading": "equivalent",
+     "wins": 32,
+     "losses": 35
+    }
+   },
+   "solve": {
+    "none": {
+     "k": 79,
+     "n": 300,
+     "k50": 154
+    },
+    "placebo": {
+     "k": 72,
+     "n": 300,
+     "k50": 151
+    },
+    "retrieved_self": {
+     "k": 126,
+     "n": 300,
+     "k50": 168
+    },
+    "retrieved_task": {
+     "k": 142,
+     "n": 300,
+     "k50": 187
+    },
+    "type_rule": {
+     "k": 95,
+     "n": 300,
+     "k50": 175
+    },
+    "type_rule_bare": {
+     "k": 102,
+     "n": 300,
+     "k50": 185
+    }
+   },
+   "n_before_pause": 280,
+   "contrasts_before_pause": {
+    "retrieved_task-type_rule": {
+     "a": "retrieved_task",
+     "b": "type_rule",
+     "n": 280,
+     "diff": 0.16071428571428573,
+     "se_floorplan": 0.0318304093013443,
+     "floorplans": 92,
+     "z": 2.4977054744123737,
+     "ci": [
+      0.08121129814953153,
+      0.2402172732790399
+     ],
+     "reading": "positive",
+     "wins": 61,
+     "losses": 16
+    },
+    "type_rule_bare-none": {
+     "a": "type_rule_bare",
+     "b": "none",
+     "n": 280,
+     "diff": 0.08214285714285714,
+     "se_floorplan": 0.02407497592882341,
+     "floorplans": 92,
+     "z": 2.4977054744123737,
+     "ci": [
+      0.02201065796908879,
+      0.1422750563166255
+     ],
+     "reading": "positive",
+     "wins": 40,
+     "losses": 17
+    },
+    "retrieved_self-retrieved_task": {
+     "a": "retrieved_self",
+     "b": "retrieved_task",
+     "n": 280,
+     "diff": -0.05357142857142857,
+     "se_floorplan": 0.029687159180982428,
+     "floorplans": 92,
+     "z": 2.4977054744123737,
+     "ci": [
+      -0.12772120857751995,
+      0.020578351434662807
+     ],
+     "reading": "inconclusive",
+     "wins": 33,
+     "losses": 48
+    },
+    "retrieved_task-placebo": {
+     "a": "retrieved_task",
+     "b": "placebo",
+     "n": 280,
+     "diff": 0.24642857142857144,
+     "se_floorplan": 0.02478142541342862,
+     "floorplans": 92,
+     "z": 2.4977054744123737,
+     "ci": [
+      0.18453186950970885,
+      0.30832527334743404
+     ],
+     "reading": "positive",
+     "wins": 76,
+     "losses": 7
+    }
+   },
+   "untagged_per_step": {
+    "none": 0.011562849682954122,
+    "placebo": 0.06541540160088324,
+    "retrieved_self": 0.044693344932579385,
+    "retrieved_task": 0.050101638168121486,
+    "type_rule": 0.11538847117794486,
+    "type_rule_bare": 0.07329306991503737
+   },
+   "hard_attempt": {
+    "n": 94,
+    "won": 0
+   }
+  }
+ ],
  "extra": {
   "pooledQwen/placebo-none/diff": "-0.058",
   "pooledQwen/placebo-none/ci": "[-0.100, -0.016]",
@@ -10923,7 +11361,7 @@
   "SelfC/pins/all": "44",
   "SelfC/pins/public": "13",
   "RuleD/pins/all": "49",
-  "RuleD/pins/public": "13",
+  "RuleD/pins/public": "15",
   "EMseven/pins/all": "30",
   "EMseven/pins/public": "9",
   "TCB/pins/all": "36",
@@ -10997,8 +11435,8 @@
   "TCS/noleak/mismatched_target-placebo/ci": "[-0.032, +0.113]",
   "TCS/noleak/mismatched_target-placebo/wl": "39/30",
   "checks/intervals": "65",
-  "checks/all": "91",
-  "checks/other": "26"
+  "checks/all": "103",
+  "checks/other": "38"
  },
  "unit_overlap": {
   "VthreeQ|VthreeQ": 100,
@@ -11561,6 +11999,66 @@
    "check": "TEXTCRAFT-API-HAIKU-RT-SWAP-V1: retrieved_task-none diff and lab interval reproduced",
    "ok": true,
    "detail": "ours +0.233333 [+0.151418, +0.315249] vs published +0.233333 [+0.151418, +0.315249] (z=2.241403)"
+  },
+  {
+   "check": "rulev2-qwen3-4b-krapcys1-maker-b1-15: records.jsonl has the SHA-256 on its card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "rulev2-qwen3-4b-krapcys1-maker-b1-15: every game was played in every arm",
+   "ok": true,
+   "detail": "1800 records = 300 games x 6 arms"
+  },
+  {
+   "check": "rulev2-qwen3-4b-krapcys1-maker-b1-15: same games as ALFWORLD-LADDER-R4-V6",
+   "ok": true,
+   "detail": "300 games"
+  },
+  {
+   "check": "rulev2-qwen3-4b-krapcys1-maker-b1-15: same games as ALFWORLD-API-HAIKU-RULE-V2",
+   "ok": true,
+   "detail": "300 games"
+  },
+  {
+   "check": "rulev2-qwen3-4b-krapcys1-maker-b1-15: planned readings unchanged on the games finished before the interruption",
+   "ok": true,
+   "detail": "280 games; retrieved_task-type_rule [+0.081, +0.240] positive; type_rule_bare-none [+0.022, +0.142] positive; retrieved_self-retrieved_task [-0.128, +0.021] inconclusive; retrieved_task-placebo [+0.185, +0.308] positive"
+  },
+  {
+   "check": "rulev2-qwen3-4b-krapcys1-maker-b1-15: the README lists exactly the planned comparisons",
+   "ok": true,
+   "detail": "retrieved_task-type_rule, type_rule_bare-none, retrieved_self-retrieved_task, retrieved_task-placebo"
+  },
+  {
+   "check": "rulev2-qwen3-4b-krapcys1-maker-b1-15: retrieved_task-type_rule difference, adjusted clustered interval and gains/losses match the README",
+   "ok": true,
+   "detail": "ours +0.157 [+0.081, +0.233] 63/16 vs README +0.157 [+0.081, +0.233] 63/16"
+  },
+  {
+   "check": "rulev2-qwen3-4b-krapcys1-maker-b1-15: type_rule_bare-none difference, adjusted clustered interval and gains/losses match the README",
+   "ok": true,
+   "detail": "ours +0.077 [+0.018, +0.136] 42/19 vs README +0.077 [+0.018, +0.136] 42/19"
+  },
+  {
+   "check": "rulev2-qwen3-4b-krapcys1-maker-b1-15: retrieved_self-retrieved_task difference, adjusted clustered interval and gains/losses match the README",
+   "ok": true,
+   "detail": "ours -0.053 [-0.125, +0.018] 34/50 vs README -0.053 [-0.125, +0.018] 34/50"
+  },
+  {
+   "check": "rulev2-qwen3-4b-krapcys1-maker-b1-15: retrieved_task-placebo difference, adjusted clustered interval and gains/losses match the README",
+   "ok": true,
+   "detail": "ours +0.233 [+0.174, +0.293] 77/7 vs README +0.233 [+0.174, +0.293] 77/7"
+  },
+  {
+   "check": "rulev2-qwen3-4b-krapcys1-maker-b1-15: solve counts within 20 steps and rates within 50 steps match the README",
+   "ok": true,
+   "detail": "none 79/300, 0.513; placebo 72/300, 0.503; retrieved_self 126/300, 0.560; retrieved_task 142/300, 0.623; type_rule 95/300, 0.583; type_rule_bare 102/300, 0.617"
+  },
+  {
+   "check": "rulev2-qwen3-4b-krapcys1-maker-b1-15: number of floor plans and the stopped first attempt match the README",
+   "ok": true,
+   "detail": "94 floor plans; first attempt won 0 of 94"
   },
   {
    "check": "TEXTCRAFT-M5-EM7: registered bootstrap interval for experience_memory - none recomputed (random.Random(20261202), 10000 resamples, indices 250/9749)",

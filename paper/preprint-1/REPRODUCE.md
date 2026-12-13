@@ -19,9 +19,9 @@ Run from the repository root.
 
 ```bash
 # 1. Recompute every number, table and figure from the published packages, and cross-check them against the
-#    laboratory's own result objects. Takes about 15 s.
+#    laboratory's own result objects. Takes about 15 s on an idle machine.
 python paper/preprint-1/scripts/build_evidence.py
-#    Expected last line: "91/91 checks passed; outputs in paper/preprint-1"
+#    Expected last line: "103/103 checks passed; outputs in paper/preprint-1"
 
 # 2. Static checks on the LaTeX sources: undefined evidence keys, missing citations, unbalanced braces, stray
 #    control characters, unescaped underscores, references to undefined labels, and decimals typed by hand
@@ -38,11 +38,11 @@ pdflatex main && bibtex main && pdflatex main && pdflatex main
 
 | Output | Built by | From |
 |---|---|---|
-| `manuscript/generated/macros.tex` (every `\ev{...}` number in the text) | `build_evidence.py` | `data/lab/<package>/per_unit.csv`, `knowledge.jsonl` (protocol, run, result and finding objects), `registered_analysis.json` (EM7); `data/lab/side-runs-2026-11/*.csv`; `data/contrib/placebo-v4-*/` |
+| `manuscript/generated/macros.tex` (every `\ev{...}` number in the text) | `build_evidence.py` | `data/lab/<package>/per_unit.csv`, `knowledge.jsonl` (protocol, run, result and finding objects), `registered_analysis.json` (EM7); `data/lab/side-runs-2026-11/*.csv`; `data/contrib/placebo-v4-*/`; `data/contrib/rulev2-qwen3-4b-krapcys1-maker-b1-15/` |
 | `manuscript/generated/tab_*.tex` | `build_evidence.py` | same |
 | `manuscript/figures/fig_*.pdf` | `build_evidence.py` | same |
 | `derived/evidence.json` | `build_evidence.py` | same; all intervals, including those not printed |
-| `derived/CHECKS.md` | `build_evidence.py` | our estimates compared with the laboratory's frozen result objects; EM7 bootstrap recomputation; protocol timing |
+| `derived/CHECKS.md` | `build_evidence.py` | our estimates compared with the laboratory's frozen result objects; EM7 bootstrap recomputation; protocol timing; the Qwen3-4B repeat of RULE-V2 compared with its package README |
 | additional analyses requested by the reviewers (`registers/review_log.md`) | `scripts/review_analyses.py`, called by `build_evidence.py` | same inputs |
 
 `scripts/programs.py` is the inventory of programs and their package paths:
@@ -61,6 +61,8 @@ Primary intervals:
   differences, dividing by n.
 - The laboratory's own intervals use its sequential or Bonferroni critical values. They are printed separately and
   labelled.
+- The Qwen3-4B repeat of RULE-V2 uses the method of its package's `recheck.py`: intervals clustered by floor plan, with
+  a Bonferroni z for its four planned comparisons.
 
 Sensitivity checks:
 
