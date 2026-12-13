@@ -19,7 +19,6 @@ Arms (memory block is chosen once per episode and shown at every step, same posi
 from __future__ import annotations
 
 import argparse
-from itertools import combinations
 import hashlib
 import json
 import os
@@ -250,19 +249,25 @@ def random_same_type_items(
             f"{CFG['k']} same-type bank entries after excluding the evaluated task"
         )
 
-    all_pairs = list(combinations(range(len(pool)), CFG["k"]))
-    rng = random.Random(_h(task, seed, "rst"))
-    candidates = rng.sample(all_pairs, min(RANDOM_SAME_TYPE_CANDIDATES, len(all_pairs)))
+    helper, helper_sha256 = _load_random_bank_helper()
+    candidates = helper.seeded_candidate_indices(
+        len(pool),
+        task=task,
+        seed=seed,
+        k=CFG["k"],
+        candidate_count=RANDOM_SAME_TYPE_CANDIDATES,
+    )
     rendered = [render(item) for item in pool]
     blocks = [wrap([rendered[index] for index in candidate]) for candidate in candidates]
 
     target_prompt = MEMORY_WRAPPER.format(retrieved_exp=target_block)
     target_tokens = count_tokens(target_prompt)
     candidate_prompts = [MEMORY_WRAPPER.format(retrieved_exp=block) for block in blocks]
-    shortlist = sorted(
-        range(len(candidate_prompts)),
-        key=lambda position: (abs(len(candidate_prompts[position]) - len(target_prompt)), position),
-    )[:min(RANDOM_SAME_TYPE_TOKEN_CHECKS, len(candidate_prompts))]
+    shortlist = helper.closest_length_positions(
+        [len(prompt) for prompt in candidate_prompts],
+        len(target_prompt),
+        limit=min(RANDOM_SAME_TYPE_TOKEN_CHECKS, len(candidate_prompts)),
+    )
 
     measured = []
     for position in shortlist:
@@ -281,9 +286,11 @@ def random_same_type_items(
         "random_same_type_memory_tokens": selected_tokens,
         "random_same_type_token_diff": selected_tokens - target_tokens,
         "random_same_type_length_diff": round((selected_tokens - target_tokens) / max(1, target_tokens), 4),
+        "random_same_type_helper_sha256": helper_sha256,
         "random_same_type_overlap_with_retrieved": len({item["task"] for item in picks} & set(retrieved_sources)),
     })
     return block, [item["task"] for item in picks]
+
 
 def random_bank_items(
     task: str, seed: int, bank: list, target_block: str, retrieved_sources=()
