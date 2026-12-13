@@ -1,6 +1,5 @@
 {
   "method": "paired Wald interval using each package's exported family-adjusted z; first protocol seed and audited cycle only",
-  "verification_note": "This compact JSON captures the independent calculation from the public package contents. recheck.py is the executable reproduction and invokes the exact package verify_provenance.py scripts; CI runs the same entry point.",
   "packages": [
     {
       "package": "rule-v2",
@@ -161,7 +160,8 @@
         }
       ],
       "manifest_digest_validation": "6/6 published file digests matched",
-      "provenance": "41 canonical objects checked; 4 machine-local-path redactions; hashes and parent ordering matched the public verifier algorithm"
+      "provenance_objects": 41,
+      "provenance_verifier_passed": true
     },
     {
       "package": "rt-swap",
@@ -270,7 +270,8 @@
         }
       ],
       "manifest_digest_validation": "6/6 published file digests matched",
-      "provenance": "39 canonical objects checked; 4 machine-local-path redactions; hashes and parent ordering matched the public verifier algorithm"
+      "provenance_objects": 39,
+      "provenance_verifier_passed": true
     }
   ]
 }
