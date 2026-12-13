@@ -972,7 +972,7 @@ def figures(progs):
         ax.set_xticks(range(len(ALFWORLD_TYPES)))
         ax.set_xticklabels([TYPE_SHORT[t] for t in ALFWORLD_TYPES], rotation=0)
         ax.set_title(title)
-    axes[0].set_ylabel("Paired difference (95% Newcombe, per type)")
+    axes[0].set_ylabel("Paired difference")
     fig.legend(*axes[0].get_legend_handles_labels(), fontsize=6, frameon=False,
                loc="lower center", ncol=3, bbox_to_anchor=(0.5, 0.0))
     fig.tight_layout(rect=(0, 0.17, 1, 1))
