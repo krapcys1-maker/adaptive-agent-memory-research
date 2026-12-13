@@ -63,7 +63,7 @@ def contrast(a, b, rows, seed, cycle, z):
         "difference": diff, "discordance": (gains + losses) / n,
         "ci95_family_adjusted": [diff - z * se, diff + z * se],
         "rate_a": sum(by_arm[a][u] for u in keys) / n,
-        "rate_b": sum(by_arm[b][u] for u in keys),
+        "rate_b": sum(by_arm[b][u] for u in keys) / n,
     }
 
 def parse_readme_comparisons(readme):
