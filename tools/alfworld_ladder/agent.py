@@ -257,6 +257,18 @@ def random_same_type_items(
         k=CFG["k"],
         candidate_count=RANDOM_SAME_TYPE_CANDIDATES,
     )
+    # Exclude the exact retrieved pair from the control candidates. A different pair
+    # may share one retrieved source; that overlap remains visible in episode metrics.
+    retrieved_pair = set(retrieved_sources)
+    if retrieved_pair:
+        candidates = [
+            candidate
+            for candidate in candidates
+            if {pool[index]["task"] for index in candidate} != retrieved_pair
+        ]
+    if not candidates:
+        raise ValueError("the random_same_type arm has no candidates after excluding the retrieved pair")
+
     rendered = [render(item) for item in pool]
     blocks = [wrap([rendered[index] for index in candidate]) for candidate in candidates]
 
