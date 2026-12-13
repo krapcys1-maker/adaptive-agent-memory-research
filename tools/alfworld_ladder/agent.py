@@ -9,8 +9,11 @@ Arms (memory block is chosen once per episode and shown at every step, same posi
 - none:             no block (AdaMEM no-memory prompt).
 - placebo:          the wrapper with neutral filler, token-matched to the retrieved_task block
                     of the same (task, seed).
-- random_same_type: k=2 expert walkthroughs drawn at random from bank entries of the same task type
-                    (ladder rung 3, the TRAD "Random" control).
+- random_same_type: k=2 expert walkthroughs of the same task type, excluding the evaluated task. Up to 400
+                    seeded candidate pairs, never the exact retrieved_task pair; at most eight are measured
+                    with the model tokenizer and the one closest in tokens to the retrieved_task block is
+                    shown. Length-matched, so not a uniform random sample (ladder rung 3, a variant of the
+                    TRAD "Random" control).
 - random_bank:      k=2 seeded walkthroughs sampled from the whole bank, excluding the evaluated task,
                     with a token-budget match to retrieved_task (opt-in rung-2 control).
 - retrieved_task:   k=2 expert walkthroughs whose goal text is most similar to this task's goal
