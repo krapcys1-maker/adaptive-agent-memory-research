@@ -32,6 +32,32 @@ EXPECTED_LINES = {
 }
 EXPECTED_FAILED = {"B03": 30, "B07": 22}
 EXPECTED_UNITS = {"B03": 13, "B07": 11}
+EXPECTED_TAGS = {
+    "B03": {
+        45: ["format"],
+        17: ["format", "search_exhausted"],
+        4: ["format", "skipped_transform", "loop"],
+        47: ["format"],
+        23: ["format", "skipped_transform"],
+        6: ["format", "search_exhausted"],
+        53: ["format", "skipped_transform"],
+        26: ["format", "search_exhausted"],
+        44: ["format"],
+        46: ["format"],
+    },
+    "B07": {
+        31: ["format", "skipped_transform", "loop"],
+        46: ["format", "skipped_transform"],
+        30: ["format", "skipped_transform", "loop"],
+        36: ["format"],
+        53: ["format", "skipped_transform"],
+        47: ["format", "loop"],
+        28: ["format"],
+        57: ["format"],
+        45: ["format"],
+        50: ["format", "two_object_bookkeeping"],
+    },
+}
 TAG_ORDER = (
     "format",
     "skipped_transform",
@@ -62,7 +88,9 @@ def load_failed_records(path: Path) -> list[dict[str, Any]]:
 
 def task_name(unit: str) -> str:
     """Return the game-task path component from a published unit path."""
-    tail = unit.split("~train/", 1)[-1]
+    if "~train/" not in unit:
+        raise ValueError(f"unit path is missing the '~train/' segment: {unit}")
+    tail = unit.split("~train/", 1)[1]
     return tail.split("/trial_", 1)[0]
 
 
@@ -133,6 +161,11 @@ def audit_cell(cell: str, relative_path: Path) -> tuple[dict[str, Any], Counter[
             )
         # No per-step admissible-action observations are available in these files.
         tags = tag_failure(goal, actions, observations=None)
+        expected_tags = EXPECTED_TAGS[cell][record["_source_line"]]
+        if tags != expected_tags:
+            raise AssertionError(
+                f"{cell} L{record['_source_line']}: expected tags {expected_tags}, got {tags}"
+            )
         counts.update(tags)
         rows.append(
             {
