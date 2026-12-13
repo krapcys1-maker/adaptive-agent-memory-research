@@ -13,9 +13,11 @@ job. The format is the batch contract of the autonomous lab (`solved`, `memory_s
 | `none` | none. The prompt is AdaMEM's no-memory ALFWorld prompt (`yunx-z/AdaMEM`, Apache-2.0). |
 | `placebo` | AdaMEM's retrieval wrapper with neutral filler (`instrument/placebo.txt`), token-matched to the `retrieved_task` block of the same game and seed |
 | `random_bank` | optional rung-2 control (`--with-random-bank`): seeded whole-bank candidates with evaluated-task exclusion and a closest-token-length match to `retrieved_task`; selection bias and source overlap are documented below |
-| `random_same_type` | 2 random bank walkthroughs of the same task type (rung 3, the TRAD "Random" control) |
+| `random_same_type` | seeded same-type candidate pairs (rung 3), selected to match the `retrieved_task` token budget; the final length-matched pair is not a uniform sample |
 | `retrieved_task` | the 2 bank walkthroughs whose goal is most similar to this game's goal (rung 4) |
 | `mismatched_type` | 2 bank walkthroughs of OTHER task types from the least goal-similar quarter, chosen so the block is about as long as the `retrieved_task` block: real walkthrough content, wrong task. Separates "any walkthrough" from "the right walkthrough". `placebo_check.py prepare --with-mismatched` adds it to a cell |
+
+The `random_same_type` rung-3 control first draws up to 400 distinct candidate pairs from the evaluated task's type, using a deterministic task/run-seed stream with its own `aamr.random-same-type.v1` salt, separate from the `random_bank` stream. It ranks the rendered full prompts by character length, checks at most eight candidates with the model tokenizer, and selects the pair whose full memory-wrapper token count is closest to `retrieved_task`. The chosen pair remains same-type and excludes the evaluated task. The exact two-item pair shown by `retrieved_task` is removed from the candidate set, so the control cannot reproduce the retrieval arm verbatim; a different pair may still share one source, and that overlap is recorded. The per-episode token target, selected count, signed difference, candidate count and overlap with the retrieved sources are recorded. Because the final pair is selected for length parity, it is not a uniform sample over every same-type pair; that selection effect must remain visible in interpretation.
 
 Bank, families and the separation from the test games: `instrument/memory_build.md`.
 **RULE-V2 on a local model:** [`rule_v2/`](rule_v2/README.md) runs the six arms of the lab program
