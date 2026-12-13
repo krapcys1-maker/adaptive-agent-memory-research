@@ -482,6 +482,18 @@ def test_state_rule_in_the_lab_order() -> None:
     assert m.interval_state(-0.10, -0.01, 0.12) == "negative"      # negative before equivalent
 
 
+def test_state_rule_2_needs_the_exact_test() -> None:
+    m = load_module()
+    z = 1.959964
+    assert not m.exact_confirms(4, 0, z) and not m.exact_confirms(0, 5, z)       # p = 0.125, 0.0625
+    assert m.exact_confirms(6, 0, z) and m.exact_confirms(20, 70, z)
+    lo, hi = m.paired_ci(4, 0, 300, z)
+    assert m.interval_state(lo, hi, 0.12) == "positive"                          # protocols without state_rule: unchanged
+    assert m.interval_state(lo, hi, 0.12, m.exact_confirms(4, 0, z)) == "equivalent"
+    lo, hi = m.paired_ci(5, 0, 20, z)
+    assert m.interval_state(lo, hi, 0.12, m.exact_confirms(5, 0, z)) == "inconclusive"
+
+
 def test_paired_interval_with_zero_variance_uses_one_over_n() -> None:
     m = load_module()
     lo, hi = m.paired_ci(0, 0, 80, 1.959964)
