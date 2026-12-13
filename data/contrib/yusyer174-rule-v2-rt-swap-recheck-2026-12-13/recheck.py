@@ -8,9 +8,9 @@ PACKAGES = {
     "rule-v2": {
         "folder": "autolab-alfworld-api-haiku-rule-v2",
         "requested": [
-            ("retrieved_task", "type_rule", "coordinator exploratory contrast"),
+            ("retrieved_task", "type_rule", "coordinator exploratory; outside lab registered family"),
             ("retrieved_task", "type_rule_bare", "coordinator exploratory contrast"),
-            ("type_rule_bare", "none", "descriptive contrast"),
+            ("type_rule_bare", "none", "descriptive"),
             ("retrieved_self", "retrieved_task", "descriptive contrast"),
         ],
     },
@@ -18,7 +18,7 @@ PACKAGES = {
         "folder": "autolab-textcraft-api-haiku-rt-swap-v1",
         "requested": [
             ("retrieved_task", "placebo", "registered primary contrast"),
-            ("retrieved_task", "mismatched_target", "exploratory content contrast"),
+            ("retrieved_task", "mismatched_target", "exploratory content contrast; outside registered variant-placebo family"),
         ],
     },
 }
@@ -145,7 +145,12 @@ def check_package(repo, key, spec):
             and actual["losses"] == declared["losses"]
         )
         readme_checks.append({"label": declared["label"], "actual": actual, "matches": ok})
-    if not readme_checks or not all(item["matches"] for item in readme_checks):
+    expected_readme_rows = {"rule-v2": 7, "rt-swap": 5}[key]
+    if len(readme_checks) != expected_readme_rows:
+        raise AssertionError(
+            f"{key}: expected {expected_readme_rows} README contrasts, found {len(readme_checks)}"
+        )
+    if not all(item["matches"] for item in readme_checks):
         raise AssertionError(f"{key}: a README contrast did not reproduce")
 
     requested = []
@@ -160,7 +165,7 @@ def check_package(repo, key, spec):
         "arm_solve_rates": rates, "published_file_digests": digest_checks,
         "provenance_verifier": verifier.stdout.strip(), "provenance_objects": len(objects),
         "readme_contrasts_reproduced": len(readme_checks),
-        "readme_contrasts_total": len(readme_checks), "readme_checks": readme_checks,
+        "readme_contrasts_total": expected_readme_rows, "readme_checks": readme_checks,
         "requested_contrasts": requested,
     }
 
