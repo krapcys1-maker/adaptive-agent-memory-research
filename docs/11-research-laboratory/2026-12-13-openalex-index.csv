@@ -1,0 +1,586 @@
+openalex,doi,publication_date,title,query_ranks
+https://openalex.org/W7167839704,https://doi.org/10.1007/978-3-032-17621-9_7,2026-07-10,Intentional Forgetting Operators—Formal Foundations and Empirical Support,belief:1
+https://openalex.org/W7118468219,https://doi.org/10.1007/s10462-025-11471-9,2026-01-06,From language to action: a review of large language models as autonomous agents and tool users,belief:13
+https://openalex.org/W7160700413,https://doi.org/10.1007/s10462-026-11563-0,2026-05-09,LLM agents security duality: a comprehensive survey of self-security and empowered cybersecurity,workflow:26
+https://openalex.org/W7140330107,https://doi.org/10.1007/s10462-026-11700-9,2026-10-27,The evolution of tool use in LLM agents: from single-tool call to multi-tool orchestration,online:29
+https://openalex.org/W4415068065,https://doi.org/10.1007/s11704-026-51590-2,2026-12-07,Evolutionary perspectives on the evaluation of LLM-based AI agents: a comprehensive survey,abstain:8
+https://openalex.org/W7167809083,https://doi.org/10.1007/s41693-026-00216-x,2026-07-10,LLM-driven behavior generation and negotiation for collective robotic construction,navigation:17
+https://openalex.org/W7223835807,https://doi.org/10.1007/s44336-026-00044-1,2026-11-09,Learning to remember: advances in memory mechanisms for large language models,abstain:26
+https://openalex.org/W7248840883,https://doi.org/10.1016/j.aiopen.2026.11.001,2026-01-01,Causal state binding: An intervention-based evaluation framework for language agents,conflict:1 evidence:13
+https://openalex.org/W4406903024,https://doi.org/10.1016/j.neunet.2025.107200,2025-01-28,TDAG: A multi-agent framework based on dynamic Task Decomposition and Agent Generation,craft:1
+https://openalex.org/W7160869526,https://doi.org/10.1109/cisce69494.2026.11504621,2026-03-27,MERMAIDS: Structured Memory and Evidence Reuse for Reducing Multi-Hop Retrieval Hallucinations in Agentic RAG,conflict:27
+https://openalex.org/W7124227718,https://doi.org/10.1109/compsac69091.2026.00015,2026-07-01,Cost and Accuracy of Long-Term Memory in Distributed Multi-Agent Systems Based on Large Language Models,update:22
+https://openalex.org/W7224850251,https://doi.org/10.1109/eecct71142.2026.11746548,2026-09-01,Salience-Modulated Forgetting: Protecting Rare but Critical Memories in Budget-Constrained LLM Agents,stale:12
+https://openalex.org/W7222981499,https://doi.org/10.1109/ijcnn69854.2026.11728937,2026-06-01,"HIM: A Human-Inspired Memory Loop for LLM Agents via Encoding, Consolidation, and Retrieval",stale:8
+https://openalex.org/W7223895110,https://doi.org/10.1109/iros61738.2026.11777396,2026-09-01,FISRF: Flexible Instructional Scaffolding Reflection Framework for Robotics Task Planning with Large Language Model,failure:8
+https://openalex.org/W4413886447,https://doi.org/10.1109/maris64137.2025.11139478,2025-06-26,Using LLMs for Analyzing AIS Data,compression:18
+https://openalex.org/W7163877721,https://doi.org/10.1109/ojcoms.2026.3700939,2026-01-29,"Agentic AI Security in 6G Networks: A Survey of Emerging Attack Vectors, Vulnerabilities, and Defenses",belief:28
+https://openalex.org/W7118167202,https://doi.org/10.1109/tpami.2025.3650546,2026-01-05,Lifelong Learning of Large Language Model Based Agents: A Roadmap,workflow:27
+https://openalex.org/W7171538005,https://doi.org/10.1109/tse.2026.3717765,2026-07-28,A Survey for LLM Agent Trajectory Analysis: From Failure Attribution to Enhancement,compression:7 navigation:14
+https://openalex.org/W4400525461,https://doi.org/10.1145/3626772.3657788,2024-07-10,TRAD: Enhancing LLM Agents with Step-Wise Thought Retrieval and Aligned Decision,control:1
+https://openalex.org/W4402955290,https://doi.org/10.1145/3627673.3679791,2024-10-21,AgentRE: An Agent-Based Framework for Navigating Complex Information Landscapes in Relation Extraction,retrieval:10
+https://openalex.org/W4409158105,https://doi.org/10.1145/3690624.3709321,2025-07-20,AgentGen: Enhancing Planning Abilities for Large Language Model based Agent via Environment and Task Generation,failure:18
+https://openalex.org/W4407922851,https://doi.org/10.1145/3719341,2025-03-22,Igniting Language Intelligence: The Hitchhiker’s Guide from Chain-of-Thought Reasoning to Language Agents,benchmark:12
+https://openalex.org/W4412378274,https://doi.org/10.1145/3726302.3730009,2025-07-13,InstructRAG: Leveraging Retrieval-Augmented Generation on Instruction Graphs for LLM-Based Task Planning,failure:28
+https://openalex.org/W4417280433,https://doi.org/10.1145/3749421.3749436,2025-12-11,ALAS: A Stateful Multi-LLM Agent Framework for Disruption-Aware Planning,stale:15
+https://openalex.org/W7163048996,https://doi.org/10.1145/3786151.3788601,2026-04-12,SmartDoc: A Context-Aware Agentic Method Comment Generation Plugin,filler:9
+https://openalex.org/W7212026925,https://doi.org/10.1145/3832149,2026-10-01,AttnCompress: Dynamic Attention-Guided Trajectory Compression for Software Engineering Agents,compression:4
+https://openalex.org/W7220940630,https://doi.org/10.1145/3843282.3844421,2026-10-08,Evaluating Low-Shot Procedural Skill Transfer in Language-Agent Debugging,negative:9
+https://openalex.org/W7235935188,https://doi.org/10.1145/3856389.3856464,2026-07-24,Design and Implementation of Multimodal Memory Management System Supporting Conflict Detection and Resolution,conflict:12
+https://openalex.org/W7129522927,https://doi.org/10.1145/3858625,2026-10-15,"Model Context Protocol (MCP) Tool Descriptions Are Smelly! Towards Improving AI Agent Efficiency with Augmented MCP Tool Descriptions,",economy:6
+https://openalex.org/W4393942320,https://doi.org/10.1145/3863973,2026-11-24,A Survey on Large Language Model-Based Game Agents,belief:7 failure:22
+https://openalex.org/W7214114481,https://doi.org/10.1201/9781003668268,2026-09-23,Reinforcement Learning in Action: From Foundations to Frontier AI,retrieval:17
+https://openalex.org/W7155426280,https://doi.org/10.13140/rg.2.2.13642.32960,2026-01-01,FlowEvo: Self-Evolving Agents through the Co-Evolution of Workflows and Executable Skills,negative:28
+https://openalex.org/W7165959351,https://doi.org/10.13140/rg.2.2.29485.24804,2026-01-01,MedLoCoMo: A Long-Context Multi-Session Medical Dialogue Benchmark for Large Language Models,abstain:9
+https://openalex.org/W7137946461,https://doi.org/10.1609/aaai.v40i35.40240,2026-03-14,A²Flow: Automating Agentic Workflow Generation via Self-Adaptive Abstraction Operators,craft:12
+https://openalex.org/W7138946190,https://doi.org/10.1609/aaai.v40i43.40979,2026-03-14,EvoEmpirBench: Dynamic Spatial Reasoning with Agent-ExpVer,navigation:21
+https://openalex.org/W7225638730,https://doi.org/10.18653/2026.aacl-long.246,2026-01-01,Beyond Retrieval: Deterministic Memory Governance with Pairwise Constraints and Certified Repair for Long-Term Language Agents,conflict:10
+https://openalex.org/W7225611167,https://doi.org/10.18653/2026.aacl-tutorials.4,2026-01-01,"Post-Deployment Self-Improving Language Agents: Learning, Memory, and Adaptation",evidence:3
+https://openalex.org/W7165647987,https://doi.org/10.18653/2026.emnlp-industry.177,2026-01-01,Learning What Not to Forget: Long-Horizon Agent Memory from a Few Kilobytes of Learning,negative:21
+https://openalex.org/W7221149920,https://doi.org/10.18653/2026.emnlp-industry.179,2026-01-01,Scaling Enterprise Cloud Agents to Thousands of APIs: An Empirical Study of Agent Architecture and MCP Tool Boundaries,economy:21
+https://openalex.org/W7201854573,https://doi.org/10.18653/2026.emnlp-industry.251,2026-01-01,"When Do Prompt-Side Agent Playbooks Transfer?Accuracy, Cost, and Runtime Shift in Agent Deployment",placebo:7
+https://openalex.org/W7220432574,https://doi.org/10.18653/2026.emnlp-industry.81,2026-01-01,APDMem: Agent-Controlled Progressive Disclosure for Query-Adaptive Long-Term Memory,update:19
+https://openalex.org/W7163363062,https://doi.org/10.18653/2026.emnlp-main.1177,2026-01-01,SkillPyramid: A Hierarchical Skill Consolidation Framework for Self-Evolving Agents,transfer:9
+https://openalex.org/W7124152780,https://doi.org/10.18653/2026.emnlp-main.1431,2026-01-01,AtomMem: Learnable Dynamic Agentic Memory with Atomic Memory Operation,retrieval:25
+https://openalex.org/W7224311831,https://doi.org/10.18653/2026.emnlp-main.1658,2026-01-01,R-IDEAL: Reinforcing Insight-Driven Experience for Agent Learning,failure:12
+https://openalex.org/W7212074074,https://doi.org/10.18653/2026.emnlp-main.1693,2026-01-01,Elastic Horizon: Discovering the Effective Interaction Frontier in Agentic Reinforcement Learning,economy:17
+https://openalex.org/W7148549932,https://doi.org/10.18653/2026.emnlp-main.1837,2026-01-01,LangMARL: Natural Language Multi-Agent Reinforcement Learning via Semantic Credit Assignment,navigation:28
+https://openalex.org/W7163219078,https://doi.org/10.18653/2026.emnlp-main.192,2026-01-01,SIRI: Self-Internalizing Reinforcement Learning with Intrinsic Skills for LLM Agent Training,skills:21
+https://openalex.org/W7213224457,https://doi.org/10.18653/2026.emnlp-main.2024,2026-01-01,RESKILL: Explicit Failure Attribution and Structured Repair for Interactive Language Agents,craft:6
+https://openalex.org/W7163214781,https://doi.org/10.18653/2026.emnlp-main.2188,2026-01-01,Unified Context Evolution for LLM Agents,budget:19 workflow:20
+https://openalex.org/W7163027430,https://doi.org/10.18653/2026.emnlp-main.2326,2026-01-01,Harness Updating Is Not Harness Benefit: Disentangling Evolution Capabilities in Self-Evolving LLM Agents,workflow:9
+https://openalex.org/W7163065568,https://doi.org/10.18653/2026.emnlp-main.2396,2026-05-29,"Context Compression for LLM Agents: A Survey of Methods, Failure Modes, and Evaluation",compression:6
+https://openalex.org/W7148433183,https://doi.org/10.18653/2026.emnlp-main.2422,2026-01-01,Oblivion: Self-Adaptive Agentic Memory Control through Decay-Driven Activation,retrieval:21
+https://openalex.org/W7151821469,https://doi.org/10.18653/2026.emnlp-main.2614,2026-01-01,Graph-of-Skills: Dependency-Aware Structural Retrieval for Massive Agent Skills,skills:10
+https://openalex.org/W7154626168,https://doi.org/10.18653/2026.emnlp-main.2666,2026-01-01,Memory Transfer Learning: How Memories are Transferred Across Domains in Coding Agents,negative:11
+https://openalex.org/W7204193600,https://doi.org/10.18653/2026.emnlp-main.423,2026-01-01,MemGuard: Persisting Verifier Signals for LLM-Agent Memory Governance,online:25 workflow:22
+https://openalex.org/W7139967446,https://doi.org/10.18653/2026.emnlp-main.57,2026-01-01,Retrieval-Augmented LLM Agents: Learning to Learn from Experience,failure:24
+https://openalex.org/W7163033934,https://doi.org/10.18653/2026.emnlp-main.821,2026-01-01,Skill Reuse as Compression in Agentic RL,compression:2
+https://openalex.org/W7225631280,https://doi.org/10.18653/2026.findings-aacl.140,2026-01-01,WK-Drift: Benchmarking Procedural Memory Maintenance under World Knowledge Drift,benchmark:5
+https://openalex.org/W7124174663,https://doi.org/10.18653/2026.findings-aacl.157,2026-01-01,WISE-Flow: Workflow-Induced Structured Experience for Self-Evolving Conversational Service Agents,control:7
+https://openalex.org/W7163317726,https://doi.org/10.18653/2026.findings-emnlp.1022,2026-01-01,SkillDAG: Self-Evolving Typed Skill Graphs for LLM Skill Selection at Scale,budget:14 skills:23
+https://openalex.org/W7163684479,https://doi.org/10.18653/2026.findings-emnlp.1199,2026-01-01,SubtleMemory: A Benchmark for Fine-Grained Relational Memory Discrimination in Long-Horizon AI Agents,conflict:7
+https://openalex.org/W7208738929,https://doi.org/10.18653/2026.findings-emnlp.1289,2026-01-01,When Users Don’t Ask: Benchmarking Context-Driven Memory Retrieval in Conversational Agents,abstain:14
+https://openalex.org/W7162628271,https://doi.org/10.18653/2026.findings-emnlp.1326,2026-01-01,PEAM: Parametric Embodied Agent Memory for Continual Skill Learning via Internalization of Experience in Minecraft,lifelong:30
+https://openalex.org/W7224152690,https://doi.org/10.18653/2026.findings-emnlp.136,2026-01-01,Ability-Aligned Skill Evolution for LLM Agents via Reinforcement Learning,navigation:15
+https://openalex.org/W7163151093,https://doi.org/10.18653/2026.findings-emnlp.142,2026-01-01,Better with Experience: Self-Evolving LLM Agents for Evidence-Grounded Health Community Notes,online:3
+https://openalex.org/W7169857719,https://doi.org/10.18653/2026.findings-emnlp.1637,2026-01-01,From Memory to Skills: Evidence-Grounded Governance for Long-Horizon LLM Agents,online:18
+https://openalex.org/W7128004606,https://doi.org/10.18653/2026.findings-emnlp.1656,2026-01-01,From Helpfulness to Toxic Proactivity: Diagnosing Behavioral Misalignment in LLM Agents,compression:11
+https://openalex.org/W7224220884,https://doi.org/10.18653/2026.findings-emnlp.1666,2026-01-01,ExpRL: Unified Non-Parametric and Parametric Experience Learning for LLM Agent Evolution,online:17
+https://openalex.org/W7163053188,https://doi.org/10.18653/2026.findings-emnlp.1679,2026-01-01,"Beyond Static Dialogues: Benchmarking Realistic, Heterogeneous, and Evolving Long-Horizon Memory",abstain:15
+https://openalex.org/W7148945997,https://doi.org/10.18653/2026.findings-emnlp.215,2026-01-01,SKILL0: In-Context Agentic Reinforcement Learning for Skill Internalization,skills:8
+https://openalex.org/W7163201429,https://doi.org/10.18653/2026.findings-emnlp.222,2026-01-01,Skill or Skip? Learning Selective Skill Invocation in Agentic Tasks via Dual-Granularity Preference Learning,budget:26
+https://openalex.org/W7166714766,https://doi.org/10.18653/2026.findings-emnlp.2221,2026-01-01,Self-Evolving World Models for LLM Agent Planning,failure:2
+https://openalex.org/W7150908814,https://doi.org/10.18653/2026.findings-emnlp.227,2026-01-01,Aligning Progress and Feasibility: A Neuro-Symbolic Dual Memory Framework for Long-Horizon LLM Agents,budget:9 craft:3
+https://openalex.org/W7165044966,https://doi.org/10.18653/2026.findings-emnlp.2357,2026-01-01,FinAcumen: Financial Multimodal Reasoning via Self-Evolving Experience Memory Harness,online:22
+https://openalex.org/W7204855802,https://doi.org/10.18653/2026.findings-emnlp.2395,2026-01-01,VICT: Verifier-Instrumented Credit Tracing for Reinforcement Learning of Long-Horizon LLM Agents,placebo:5
+https://openalex.org/W7165844965,https://doi.org/10.18653/2026.findings-emnlp.2419,2026-01-01,TrustMem: Learning Trustworthy Memory Consolidation for LLM Agents with Long-Term Memory,update:14
+https://openalex.org/W7162397751,https://doi.org/10.18653/2026.findings-emnlp.395,2026-01-01,MEMMARK: State-Evolution Attribution Watermarking for Agent Long-Term Memory Systems,update:10
+https://openalex.org/W7224195843,https://doi.org/10.18653/2026.findings-emnlp.471,2026-01-01,SkillRubricsRL: Evolving Skill-Grounded Agents with Rubric-Guided Reinforcement Learning,budget:16 skills:25
+https://openalex.org/W7164533805,https://doi.org/10.18653/2026.findings-emnlp.484,2026-01-01,HarnessBridge: Learnable Bidirectional Controller for LLM Agent Harness,compression:1
+https://openalex.org/W7224351991,https://doi.org/10.18653/2026.findings-emnlp.702,2026-01-01,FIVER: Adaptive Fusion of Formal and Informal Verification for Mathematical Reasoning in LLMs,economy:22
+https://openalex.org/W7155399585,https://doi.org/10.18653/2026.findings-emnlp.775,2026-01-01,Ask Only When Needed: Proactive Retrieval from Memory and Skills for Experience-Driven Lifelong Agents,skills:27
+https://openalex.org/W7212069461,https://doi.org/10.18653/2026.findings-emnlp.787,2026-01-01,SCAFFOLD: Self-Improving Web Agents via Recursive Parametric Skill Abstraction,lifelong:21
+https://openalex.org/W7166637628,https://doi.org/10.18653/2026.findings-emnlp.856,2026-01-01,Neural Procedural Memory: Empowering LLM Agents with Implicit Activation Steering,procedure:11 transfer:3 benchmark:17
+https://openalex.org/W7224542721,https://doi.org/10.18653/2026.findings-emnlp.859,2026-01-01,EffectMem: Effectiveness-Driven Memory Reuse for Long-Horizon LLM Agents,budget:6 transfer:15 online:24
+https://openalex.org/W7164896536,https://doi.org/10.18653/2026.findings-emnlp.899,2026-01-01,TokenPilot: Cache-Efficient Context Management for LLM Agents,online:26
+https://openalex.org/W7125754759,https://doi.org/10.18653/2026.findings-emnlp.905,2026-01-01,EMemBench: Interactive Benchmarking of Episodic Memory for VLM Agents,navigation:12
+https://openalex.org/W7224389312,https://doi.org/10.18653/2026.realm-1.16,2026-01-01,When Should LLM Agents Forget? Memory Filtering Under Query-Critical Resolver Errors,conflict:22
+https://openalex.org/W7224676670,https://doi.org/10.18653/2026.realm-1.78,2026-01-01,From Trajectories to Workflows: Online Procedural Memory Abstraction for Language Agents,procedure:4 skills:6 transfer:1 benchmark:2
+https://openalex.org/W4401043434,https://doi.org/10.18653/v1/2024.findings-naacl.264,2024-01-01,ADaPT: As-Needed Decomposition and Planning with Language Models,craft:7
+https://openalex.org/W4412889952,https://doi.org/10.18653/v1/2025.acl-long.1227,2025-01-01,Unveiling Privacy Risks in LLM Agent Memory,retrieval:23
+https://openalex.org/W4412889815,https://doi.org/10.18653/v1/2025.acl-long.1355,2025-01-01,AgentGym: Evaluating and Training Large Language Model-based Agents across Diverse Environments,craft:24
+https://openalex.org/W4412889607,https://doi.org/10.18653/v1/2025.acl-long.1526,2025-01-01,Teaching Text Agents to Learn Sequential Decision Making from Failure,failure:9
+https://openalex.org/W4412944949,https://doi.org/10.18653/v1/2025.acl-long.945,2025-01-01,AgentRM: Enhancing Agent Generalization with Reward Modeling,failure:21
+https://openalex.org/W4412944859,https://doi.org/10.18653/v1/2025.acl-long.958,2025-01-01,PlanGenLLMs: A Modern Survey of LLM Planning Capabilities,failure:17
+https://openalex.org/W4416037179,https://doi.org/10.18653/v1/2025.emnlp-industry.191,2025-01-01,Building Resource-Constrained Language Agents: A Korean Case Study on Chemical Toxicity Information,retrieval:3
+https://openalex.org/W4416035339,https://doi.org/10.18653/v1/2025.emnlp-main.1683,2025-01-01,MemInsight: Autonomous Memory Augmentation for LLM Agents,workflow:2
+https://openalex.org/W4416036629,https://doi.org/10.18653/v1/2025.emnlp-main.626,2025-01-01,TP-RAG: Benchmarking Retrieval-Augmented Large Language Model Agents for Spatiotemporal-Aware Travel Planning,compression:30
+https://openalex.org/W4411113092,https://doi.org/10.18653/v1/2025.findings-naacl.205,2025-01-01,KnowAgent: Knowledge-Augmented Planning for LLM-Based Agents,skills:20 failure:1
+https://openalex.org/W4411120121,https://doi.org/10.18653/v1/2025.naacl-long.427,2025-01-01,THREAD: Thinking Deeper with Recursive Spawning,craft:14
+https://openalex.org/W4412944480,https://doi.org/10.18653/v1/2025.realm-1.10,2025-01-01,Positive Experience Reflection for Agents in Interactive Text Environments,failure:27
+https://openalex.org/W7166878657,https://doi.org/10.18653/v1/2026.acl-long.1021,2026-01-01,OS-Symphony: A Holistic Framework for Robust and Generalist Computer-Using Agents,belief:15
+https://openalex.org/W7166882589,https://doi.org/10.18653/v1/2026.acl-long.1096,2026-01-01,Mnemis: Dual-Route Retrieval on Hierarchical Graphs for Long-Term LLM Memory,abstain:5
+https://openalex.org/W7166848218,https://doi.org/10.18653/v1/2026.acl-long.27,2026-01-01,How Memory Management Impacts LLM Agents: An Empirical Study of Experience-Following Behavior,workflow:4
+https://openalex.org/W7166844691,https://doi.org/10.18653/v1/2026.acl-long.952,2026-01-01,Mem2Evolve: Towards Self-Evolving Agents via Co-Evolutionary Capability Expansion and Experience Distillation,online:10
+https://openalex.org/W7166849118,https://doi.org/10.18653/v1/2026.findings-acl.1091,2026-01-01,TiMem: Temporal-Hierarchical Memory Consolidation for Long-Horizon Conversational Agents,abstain:22
+https://openalex.org/W7166889077,https://doi.org/10.18653/v1/2026.findings-acl.1337,2026-01-01,From Recall to Forgetting: Benchmarking Long-Term Memory for Personalized Agents,update:1
+https://openalex.org/W7166826552,https://doi.org/10.18653/v1/2026.findings-acl.1408,2026-01-01,MemORAI: Memory Organization and Retrieval via Adaptive Graph Intelligence for LLM Conversational Agents,abstain:10
+https://openalex.org/W7166842662,https://doi.org/10.18653/v1/2026.findings-acl.1462,2026-01-01,ExpSeek: Self-Triggered Experience Seeking for Web Agents,lifelong:9
+https://openalex.org/W7166872199,https://doi.org/10.18653/v1/2026.findings-acl.1535,2026-01-01,Learning How to Remember: A Meta-Cognitive Management Method for Structured and Transferable Agent Memory,transfer:20 negative:1
+https://openalex.org/W7166803603,https://doi.org/10.18653/v1/2026.findings-acl.1651,2026-01-01,GraphMind: LLMs as Dynamic Knowledge Builders for Sequential Decision-Making,navigation:30
+https://openalex.org/W7166823182,https://doi.org/10.18653/v1/2026.findings-acl.2069,2026-01-01,From Storage to Experience: A Survey on the Evolution of LLM Agent Memory Mechanisms,online:23 lifelong:23 workflow:14
+https://openalex.org/W4417296617,https://doi.org/10.18653/v1/2026.findings-acl.829,2026-01-01,"Remember Me, Refine Me: A Dynamic Procedural Memory Framework for Experience-Driven Agent Evolution",benchmark:13
+https://openalex.org/W4416872027,https://doi.org/10.18653/v1/2026.findings-acl.866,2026-01-01,Memp: Exploring Agent Procedural Memory,procedure:1 skills:2 retrieval:19 benchmark:8
+https://openalex.org/W7214038371,https://doi.org/10.18653/v1/2026.sigdial-1.55,2026-01-01,Bounded Conversational Memory with Hybrid Retrieval and Evidence Highlighting for Multi-Session Dialogue Systems,filler:30 abstain:24
+https://openalex.org/W7124725341,https://doi.org/10.20944/preprints202601.0618.v2,2026-01-08,From Storage to Experience: A Survey on the Evolution of LLM Agent Memory Mechanisms,online:19 lifelong:22 workflow:13
+https://openalex.org/W7140172214,https://doi.org/10.20944/preprints202603.1756.v2,2026-03-23,"Harness Engineering for Language Agents: The Harness Layer as Control, Agency, and Runtime",evidence:15
+https://openalex.org/W7203860169,https://doi.org/10.20944/preprints202608.1369.v1,2026-08-20,Retrieval Beats Cheap Structured Memory: A Cost–Retention Study of LLM Agent Memory on Real Long-Conversation Benchmarks,update:16
+https://openalex.org/W7221516574,https://doi.org/10.20944/preprints202610.0778.v1,2026-10-09,TASKMATCH: Learning Task-Aware Relevance Beyond Semantic Similarity for Agent Harnesses,procedure:17
+https://openalex.org/W7241663863,https://doi.org/10.21203/rs.3.rs-11919962/v1,2026-11-30,"Procedural Memory in Small Language Models: An Empirical Study of Reuse, Accuracy, and Computational Trade-offs",benchmark:26
+https://openalex.org/W7164390824,https://doi.org/10.21203/rs.3.rs-9875246/v1,2026-06-11,"Test-Time Improvement for Large Models: A Survey of Inference-Stage Mechanisms, Resource Control, and Research Opportunities",retrieval:14
+https://openalex.org/W4416396996,https://doi.org/10.2139/ssrn.5775317,2025-01-01,Evaluation-Driven Development and Operations of LLM Agents: A Process Model and Reference Architecture,workflow:15
+https://openalex.org/W7161399384,https://doi.org/10.2139/ssrn.6776390,2026-04-28,DRIVE: Modeling Skills at the Reasoning and Interaction Levels for Web Agents under Continual Learning,lifelong:1
+https://openalex.org/W7162938990,https://doi.org/10.2139/ssrn.6898739,2026-05-31,"SHARD: Composable Infrastructure for Self-healing, Persistent LLM Agents",stale:18
+https://openalex.org/W7213757183,https://doi.org/10.2139/ssrn.7469459,2026-01-01,"Domain Adaptation for Agentic AI: From Model Transfer to Environment, Tool, Memory, and Policy Adaptation",lifelong:2
+https://openalex.org/W7213512630,https://doi.org/10.2139/ssrn.7476758,2026-01-01,When Does Execution Provenance Help Agent Memory Retrieval?,filler:10 evidence:8
+https://openalex.org/W7213494525,https://doi.org/10.2139/ssrn.7480138,2026-01-01,PACMI: Provenance-Aware Cascading Memory Invalidation for Long-Term LLM Agents,stale:19
+https://openalex.org/W7236823079,https://doi.org/10.2139/ssrn.7706922,2026-01-01,Securing and Auditing Long-Horizon LLM Agents: State-transfer Auditing and Controls in the Agent Harness,stale:26
+https://openalex.org/W7224305717,https://doi.org/10.24321/3051.424x.202607,2026-09-29,Self-Evolving Large Language Model Agent with Adaptive Long-Term Memory and Autonomous Knowledge Updating,update:8
+https://openalex.org/W4406687416,https://doi.org/10.2478/ijanmc-2024-0033,2024-12-01,Advancing Large Language Model Agent via Iterative Contrastive Trajectory Optimization,failure:23
+https://openalex.org/W7213438557,https://doi.org/10.24963/ijcai.2026/893,2026-09-01,Beyond Scaling: A Survey of Data-Efficient Learning for LLM Agents,stale:17
+https://openalex.org/W7214532103,https://doi.org/10.3389/fdata.2026.1938137,2026-09-28,Controlled knowledge updating in memory-enabled AI agents: beyond model editing and recall,update:24
+https://openalex.org/W7170067627,https://doi.org/10.3390/a19070607,2026-07-22,"MEMTIER: Tiered Retrieval, Session-Level Injection, and Typed Consolidation for Long-Running LLM Agents",update:9
+https://openalex.org/W7151471688,https://doi.org/10.3390/data11040066,2026-03-25,"A Dataset Capturing Decision Processes, Tool Interactions and Provenance Links in Autonomous AI Agents",conflict:11
+https://openalex.org/W7241974128,https://doi.org/10.3390/electronics15235626,2026-11-30,Remembering Is Not Enough: Constructing Traceable Evidence for Long-Term Memory,update:30
+https://openalex.org/W7242028641,https://doi.org/10.3390/electronics15235649,2026-12-01,Learning Reusable Action Rules from Language Agent Trajectories,failure:14 evidence:22
+https://openalex.org/W7223178242,https://doi.org/10.3390/fi18100576,2026-10-21,Coherent Generative Agentic AI Enabled 6G/7G Networking,belief:22
+https://openalex.org/W7242281095,https://doi.org/10.3390/fi18120663,2026-12-01,Adaptive Metacognitive Framework for Proactive Network Security Operations: Threat Detection and Response Orchestration Inspired by Human Reasoning Mechanisms,belief:2
+https://openalex.org/W7164901450,https://doi.org/10.3390/sym18061037,2026-06-16,Verification-Gated Persona State Transitions for Memory-Augmented Language Agents,retrieval:15
+https://openalex.org/W7225722061,https://doi.org/10.34740/kaggle/w/125079,2026-11-10,The Idea Gap: Why Open LLM Agents Fail New Environments,placebo:9
+https://openalex.org/W7124467363,https://doi.org/10.36227/techrxiv.176857932.25697838/v1,2026-01-16,Agent Skills from the Perspective of Procedural Memory: A Survey,benchmark:18
+https://openalex.org/W7168797933,https://doi.org/10.48448/e0md-ra23,2026-06-03,Learning How to Remember: A Meta-Cognitive Management Method for Structured and Transferable Agent Memory,negative:2
+https://openalex.org/W7168739884,https://doi.org/10.48448/gvc8-fs67,2026-06-03,From Recall to Forgetting: Benchmarking Long-Term Memory for Personalized Agents,update:3
+https://openalex.org/W4304195432,https://doi.org/10.48550/arxiv.2210.03629,2023-05-01,ReAct: Synergizing Reasoning and Acting in Language Models,skills:13
+https://openalex.org/W4386528753,https://doi.org/10.48550/arxiv.2309.02427,2024-02-01,Cognitive Architectures for Language Agents,benchmark:6
+https://openalex.org/W4390527970,https://doi.org/10.48550/arxiv.2312.17653,2023-12-24,LARP: Language-Agent Role Play for Open-World Games,benchmark:16
+https://openalex.org/W4398796573,https://doi.org/10.48550/arxiv.2405.13966,2024-05-22,On the Brittle Foundations of ReAct Prompting for Agentic Large Language Models,placebo:11
+https://openalex.org/W4403571340,https://doi.org/10.48550/arxiv.2410.10813,2025-05-01,LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory,update:2 abstain:2
+https://openalex.org/W4404310972,https://doi.org/10.48550/arxiv.2410.19100,2025-05-01,VideoWebArena: Evaluating Long Context Multimodal Agents with Video Understanding Web Tasks,lifelong:26
+https://openalex.org/W4404368469,https://doi.org/10.48550/arxiv.2411.03817,2024-11-06,From Novice to Expert: LLM Agent Policy Optimization via Step-wise Reinforcement Learning,failure:19
+https://openalex.org/W4404407434,https://doi.org/10.48550/arxiv.2411.08432,2024-11-13,One STEP at a time: Language Agents are Stepwise Planners,transfer:22 benchmark:15
+https://openalex.org/W4405957668,https://doi.org/10.48550/arxiv.2412.21033,2024-12-30,Plancraft: an evaluation dataset for planning with LLM agents,craft:16
+https://openalex.org/W4406735531,https://doi.org/10.48550/arxiv.2501.11425,2025-01-20,Agent-R: Training Language Model Agents to Reflect via Iterative Self-Training,craft:9
+https://openalex.org/W4415189231,https://doi.org/10.48550/arxiv.2502.18407,2025-02-25,AgentRM: Enhancing Agent Generalization with Reward Modeling,failure:25
+https://openalex.org/W4416112423,https://doi.org/10.48550/arxiv.2503.04094,2025-10-06,PokéChamp: an Expert-level Minimax Language Agent,navigation:22
+https://openalex.org/W4417247857,https://doi.org/10.48550/arxiv.2504.06821,2025-04-09,Inducing Programmatic Skills for Agentic Tasks,lifelong:27
+https://openalex.org/W4417522039,https://doi.org/10.48550/arxiv.2504.21218,2025-04-29,Theoretical Foundations for Semantic Cognition in Artificial Intelligence,retrieval:11
+https://openalex.org/W4414588092,https://doi.org/10.48550/arxiv.2505.20023,2025-05-26,Training LLM-Based Agents with Synthetic Self-Reflected Trajectories and Partial Masking,failure:3
+https://openalex.org/W4415036464,https://doi.org/10.48550/arxiv.2505.20897,2025-05-27,Cross from Left to Right Brain: Adaptive Text Dreamer for Vision-and-Language Navigation,navigation:19
+https://openalex.org/W4416132639,https://doi.org/10.48550/arxiv.2506.04651,2025-06-05,Agents of Change: Self-Evolving LLM Agents for Strategic Planning,navigation:11
+https://openalex.org/W4417307965,https://doi.org/10.48550/arxiv.2506.09171,2026-08-30,Fact-Augmented Lookahead Planning for LLM Agents,failure:11
+https://openalex.org/W4416261779,https://doi.org/10.48550/arxiv.2506.23127,2025-06-29,Unleashing Embodied Task Planning Ability in LLMs via Reinforcement Learning,failure:6
+https://openalex.org/W4415138613,https://doi.org/10.48550/arxiv.2507.11633,2025-07-15,General Modular Harness for LLM Agents in Multi-Turn Gaming Environments,workflow:30
+https://openalex.org/W4414975255,https://doi.org/10.48550/arxiv.2508.01415,2025-08-02,RoboMemory: A Brain-inspired Multi-memory Agentic Framework for Interactive Environmental Learning in Physical Embodied Systems,navigation:4
+https://openalex.org/W4416854074,https://doi.org/10.48550/arxiv.2508.04903,2025-08-06,RCR-Router: Efficient Role-Aware Context Routing for Multi-Agent LLM Systems with Structured Memory,economy:23
+https://openalex.org/W4417070883,https://doi.org/10.48550/arxiv.2509.08755,2026-04-20,AgentGym-RL: Training LLM Agents for Long-Horizon Decision Making through Multi-Turn Reinforcement Learning,craft:25
+https://openalex.org/W4416258765,https://doi.org/10.48550/arxiv.2509.18868,2025-09-23,"Memory in Large Language Models: Mechanisms, Evaluation and Evolution",abstain:29
+https://openalex.org/W4415337151,https://doi.org/10.48550/arxiv.2509.24704,2026-04-20,MemGen: Weaving Generative Latent Memory for Self-Evolving Agents,procedure:18 transfer:6 benchmark:30
+https://openalex.org/W4415338261,https://doi.org/10.48550/arxiv.2509.25873,2025-09-30,Lita: Light Agent Uncovers the Agentic Coding Capabilities of LLMs,economy:2
+https://openalex.org/W4414816010,https://doi.org/10.48550/arxiv.2510.01375,2025-10-01,Fine-tuning with RAG for Improving LLM Learning of New Skills,skills:22 economy:30
+https://openalex.org/W4415981245,https://doi.org/10.48550/arxiv.2510.02369,2025-09-29,AutoContext: Instance-Level Context Learning for LLM Agents,budget:28
+https://openalex.org/W4414968551,https://doi.org/10.48550/arxiv.2510.03253,2026-04-20,Solving the Granularity Mismatch: Hierarchical Preference Learning for Long-Horizon LLM Agents,failure:26
+https://openalex.org/W4415272412,https://doi.org/10.48550/arxiv.2510.10666,2026-01-01,BrowserAgent: Building Web Agents with Human-Inspired Web Browsing Actions,lifelong:11
+https://openalex.org/W4415886209,https://doi.org/10.48550/arxiv.2510.15863,2026-04-20,PolySkill: Learning Generalizable Skills Through Polymorphic Abstraction,lifelong:3
+https://openalex.org/W4415952885,https://doi.org/10.48550/arxiv.2510.16392,2026-09-29,RGMem: Renormalization Group-inspired Memory Evolution for Language Agents,retrieval:9
+https://openalex.org/W4415917284,https://doi.org/10.48550/arxiv.2510.27246,2026-04-20,Beyond A Million Tokens: Benchmarking and Enhancing Long-Term Memory in LLMs,update:11 abstain:7
+https://openalex.org/W7104000765,https://doi.org/10.48550/arxiv.2511.02230,2025-11-04,Continuum: Efficient and Robust Multi-Turn LLM Agent Scheduling with KV Cache Time-to-Live,workflow:5
+https://openalex.org/W4416269571,https://doi.org/10.48550/arxiv.2511.04847,2026-04-20,Test-Time Adaptation for LLM Agents via Environment Interaction,workflow:16
+https://openalex.org/W4416190243,https://doi.org/10.48550/arxiv.2511.08042,2025-11-11,"Towards a Standard, Enterprise-Relevant Agentic AI Benchmark: Lessons from 5.5 billion tokens' worth of agentic AI evaluations",economy:3
+https://openalex.org/W4416360958,https://doi.org/10.48550/arxiv.2511.12997,2025-11-17,WebCoach: Self-Evolving Web Agents with Cross-Session Memory Guidance,lifelong:4
+https://openalex.org/W7106170850,https://doi.org/10.48550/arxiv.2511.14584,2025-11-18,ReflexGrad: Within-Episode Failure Recovery in LLM Agents via Progress-Gated Dual-Process Routing,budget:11
+https://openalex.org/W4416771381,https://doi.org/10.48550/arxiv.2511.20297,2025-11-25,Improving Language Agents through BREW: Bootstrapping expeRientially-learned Environmental knoWledge,negative:5
+https://openalex.org/W4416778187,https://doi.org/10.48550/arxiv.2511.20857,2025-11-25,Evo-Memory: Benchmarking LLM Agent Test-time Learning with Self-Evolving Memory,transfer:29 online:15 workflow:3
+https://openalex.org/W7108226413,https://doi.org/10.48550/arxiv.2511.21730,2025-11-21,A Benchmark for Procedural Memory Retrieval in Language Agents,procedure:2 benchmark:1
+https://openalex.org/W4417292835,https://doi.org/10.48550/arxiv.2512.09897,2025-12-10,SCOPE: Language Models as One-Time Teacher for Hierarchical Planning in Text Environments,craft:19
+https://openalex.org/W4417531570,https://doi.org/10.48550/arxiv.2512.15784,2025-12-15,Beyond Training: Enabling Self-Evolution of Agents with MOBIMEM,online:11
+https://openalex.org/W4417531516,https://doi.org/10.48550/arxiv.2512.15813,2025-12-17,CodeMem: Architecting Reproducible Agents via Dynamic MCP and Procedural Memory,benchmark:28
+https://openalex.org/W4417529989,https://doi.org/10.48550/arxiv.2512.16301,2025-12-18,"Adaptation of Agentic AI: A Survey of Post-Training, Memory, and Skills",lifelong:19 navigation:20
+https://openalex.org/W7117248984,https://doi.org/10.48550/arxiv.2512.20491,2025-12-23,Step-DeepResearch Technical Report,economy:15
+https://openalex.org/W7117762039,https://doi.org/10.48550/arxiv.2512.22716,2025-12-27,Memento 2: Learning by Stateful Reflective Memory,navigation:7
+https://openalex.org/W7118586615,https://doi.org/10.48550/arxiv.2601.02553,2026-09-29,SimpleMem: Efficient Lifelong Memory for LLM Agents,workflow:1
+https://openalex.org/W7123249410,https://doi.org/10.48550/arxiv.2601.05890,2026-01-09,StackPlanner: A Centralized Hierarchical Multi-Agent System with Task-Experience Memory Management,online:16
+https://openalex.org/W7123908193,https://doi.org/10.48550/arxiv.2601.06973,2026-01-11,LLMs Can't Play Hangman: On the Necessity of a Private Working Memory for Language Agents,benchmark:29
+https://openalex.org/W7125263063,https://doi.org/10.48550/arxiv.2601.12538,2026-11-01,A Survey of Agentic Reasoning for Large Language Models: Towards Recursively Self-Improving and Collective Agents,belief:5
+https://openalex.org/W7125391999,https://doi.org/10.48550/arxiv.2601.14523,2026-01-20,Large Language Model-Powered Evolutionary Code Optimization on a Phylogenetic Tree,compression:25
+https://openalex.org/W7125787811,https://doi.org/10.48550/arxiv.2601.18510,2026-09-29,Just-In-Time Reinforcement Learning: Continual Learning in LLM Agents Without Gradient Updates,online:28 lifelong:13 workflow:29
+https://openalex.org/W7125909966,https://doi.org/10.48550/arxiv.2601.19249,2026-01-27,GLOVE: Global Verifier for LLM Memory-Environment Realignment,conflict:17
+https://openalex.org/W7127364683,https://doi.org/10.48550/arxiv.2602.01611,2026-09-29,What Do Agents Learn from Trajectory-SFT: Semantics or Interfaces?,craft:28
+https://openalex.org/W7127324322,https://doi.org/10.48550/arxiv.2602.01869,2026-09-29,Skill-Pro: Learning Reusable Skills from Experience via Non-Parametric PPO for LLM Agents,procedure:23 compression:5 workflow:8
+https://openalex.org/W7127659275,https://doi.org/10.48550/arxiv.2602.03664,2026-09-29,Mitigating Conversational Inertia in Multi-Turn Agents,craft:21
+https://openalex.org/W7128051679,https://doi.org/10.48550/arxiv.2602.04284,2026-09-29,Agent-Omit: Adaptive Context Omission for Efficient LLM Agents,craft:10
+https://openalex.org/W7127926068,https://doi.org/10.48550/arxiv.2602.05665,2026-02-05,"Graph-based Agent Memory: Taxonomy, Techniques, and Applications",online:6
+https://openalex.org/W7127996362,https://doi.org/10.48550/arxiv.2602.05832,2026-02-05,UI-Mem: Self-Evolving Experience Memory for Online Reinforcement Learning in Mobile GUI Agents,online:14
+https://openalex.org/W7127888813,https://doi.org/10.48550/arxiv.2602.05843,2026-02-05,"OdysseyArena: Benchmarking Large Language Models For Long-Horizon, Active and Inductive Interactions",economy:8
+https://openalex.org/W7128404576,https://doi.org/10.48550/arxiv.2602.06052,2026-08-01,A Survey of Agent Memory in the Second Half: Towards Self-Evolving and Long-Horizon Agents,belief:4 negative:4
+https://openalex.org/W7128545450,https://doi.org/10.48550/arxiv.2602.08234,2026-02-09,SkillRL: Evolving Agents via Recursive Skill-Augmented Reinforcement Learning,procedure:10 skills:1 workflow:25
+https://openalex.org/W7128610712,https://doi.org/10.48550/arxiv.2602.09138,2026-02-09,PABU: Progress-Aware Belief Update for Efficient LLM Agents,craft:27
+https://openalex.org/W7128610974,https://doi.org/10.48550/arxiv.2602.09514,2026-02-10,EcoGym: Evaluating LLMs for Long-Horizon Plan-and-Execute in Interactive Economies,navigation:8
+https://openalex.org/W7128724498,https://doi.org/10.48550/arxiv.2602.10356,2026-02-10,Autonomous Continual Learning for Environment Adaptation of Computer-Use Agents,lifelong:17
+https://openalex.org/W7133329350,https://doi.org/10.48550/arxiv.2603.00718,2026-02-28,SkillCraft: Can LLM Agents Learn to Use Tools Skillfully?,economy:5
+https://openalex.org/W7133330813,https://doi.org/10.48550/arxiv.2603.00801,2026-02-28,The Synthetic Web: Adversarially-Curated Mini-Internets for Diagnosing Epistemic Weaknesses of Language Agents,evidence:23
+https://openalex.org/W7133303978,https://doi.org/10.48550/arxiv.2603.00977,2026-03-01,HiMAC: Hierarchical Macro-Micro Learning for Long-Horizon LLM Agents,budget:25
+https://openalex.org/W7133880271,https://doi.org/10.48550/arxiv.2603.03296,2026-09-29,PlugMem: A Task-Agnostic Plugin Memory Module for LLM Agents,lifelong:15 navigation:3 workflow:10
+https://openalex.org/W7133702628,https://doi.org/10.48550/arxiv.2603.04257,2026-03-04,Memex(RL): Scaling Long-Horizon LLM Agents via Indexed Experience Memory,retrieval:22
+https://openalex.org/W7134048998,https://doi.org/10.48550/arxiv.2603.04448,2026-02-26,"SkillNet: Create, Evaluate, and Connect AI Skills",procedure:12 skills:7 transfer:19
+https://openalex.org/W7134034779,https://doi.org/10.48550/arxiv.2603.04549,2026-03-04,Adaptive Memory Admission Control for LLM Agents,workflow:7
+https://openalex.org/W7134068869,https://doi.org/10.48550/arxiv.2603.04949,2026-03-05,TimeWarp: Evaluating Web Agents by Revisiting the Past,lifelong:12
+https://openalex.org/W7134857392,https://doi.org/10.48550/arxiv.2603.07670,2026-03-08,"Memory for Autonomous LLM Agents:Mechanisms, Evaluation, and Emerging Frontiers",belief:8
+https://openalex.org/W7134831160,https://doi.org/10.48550/arxiv.2603.07997,2026-03-09,CMMR-VLN: Vision-and-Language Navigation via Continual Multimodal Memory Retrieval,online:21
+https://openalex.org/W7134845253,https://doi.org/10.48550/arxiv.2603.08561,2026-03-09,RetroAgent: From Solving to Evolving via Retrospective Dual Intrinsic Feedback,procedure:29
+https://openalex.org/W7135244490,https://doi.org/10.48550/arxiv.2603.11768,2026-03-12,"Governing Evolving Memory in LLM Agents: Risks, Mechanisms, and the Stability and Safety Governed Memory (SSGM) Framework",stale:13 workflow:24
+https://openalex.org/W7135215173,https://doi.org/10.48550/arxiv.2603.12011,2026-09-29,Can RL Improve Generalization of LLM Agents? An Empirical Study,craft:22
+https://openalex.org/W7135214336,https://doi.org/10.48550/arxiv.2603.12056,2026-09-29,XSkill: Continual Learning from Experience and Skills in Multimodal Agents,lifelong:7
+https://openalex.org/W7136732636,https://doi.org/10.48550/arxiv.2603.12572,2026-03-13,LMEB: Long-horizon Memory Embedding Benchmark,benchmark:9
+https://openalex.org/W7137970251,https://doi.org/10.48550/arxiv.2603.15125,2026-03-16,From Storage to Steering: Memory Control Flow Attacks on LLM Agents,workflow:17
+https://openalex.org/W7138960635,https://doi.org/10.48550/arxiv.2603.17244,2026-03-18,Graph-Native Cognitive Memory for AI Agents: Formal Belief Revision Semantics for Versioned Memory Architectures,belief:27
+https://openalex.org/W7139061069,https://doi.org/10.48550/arxiv.2603.17831,2026-03-18,RPMS: Enhancing LLM-Based Embodied Planning through Rule-Augmented Memory Synergy,budget:8 navigation:6
+https://openalex.org/W7147272451,https://doi.org/10.48550/arxiv.2603.29322,2026-03-31,VACP: Visual Analytics Context Protocol,economy:11
+https://openalex.org/W7153017756,https://doi.org/10.48550/arxiv.2604.07877,2026-04-09,MemReader: From Passive to Active Extraction for Long-Term Agent Memory,update:20
+https://openalex.org/W7153056532,https://doi.org/10.48550/arxiv.2604.08224,2026-04-09,"Externalization in LLM Agents: A Unified Review of Memory, Skills, Protocols and Harness Engineering",stale:2
+https://openalex.org/W7154059984,https://doi.org/10.48550/arxiv.2604.08988,2026-04-10,SEA-Eval: A Benchmark for Evaluating Self-Evolving Agents Beyond Episodic Assessment,economy:4
+https://openalex.org/W7154104649,https://doi.org/10.48550/arxiv.2604.09459,2026-04-10,From Reasoning to Agentic: Credit Assignment in Reinforcement Learning for Large Language Models,craft:13
+https://openalex.org/W7154478830,https://doi.org/10.48550/arxiv.2604.11978,2026-04-13,The Long-Horizon Task Mirage? Diagnosing Where and Why Agentic Systems Break,compression:16
+https://openalex.org/W7154994383,https://doi.org/10.48550/arxiv.2604.15505,2026-04-16,PolicyBank: Evolving Policy Understanding for LLM Agents,workflow:21
+https://openalex.org/W7155011363,https://doi.org/10.48550/arxiv.2604.15774,2026-04-17,MemEvoBench: Benchmarking Safety Risks from Memory Misevolution in LLM Agents,stale:16 workflow:28
+https://openalex.org/W7155045587,https://doi.org/10.48550/arxiv.2604.17870,2026-04-20,GraSP: Graph-Structured Skill Compositions for LLM Agents,skills:17
+https://openalex.org/W7156951040,https://doi.org/10.48550/arxiv.2604.22820,2026-08-01,"Complete Cyclic Subtask Graphs for Tool-Using LLM Agents: Flexibility, Cost, and Bottlenecks in Long-Horizon Workflows",craft:4
+https://openalex.org/W7159644924,https://doi.org/10.48550/arxiv.2604.27003,2026-04-29,When Continual Learning Moves to Memory: A Study of Experience Reuse in LLM Agents,procedure:8 negative:6
+https://openalex.org/W7159672934,https://doi.org/10.48550/arxiv.2604.27840,2026-04-30,CastFlow: Bridging Evidence Acquisition and Accurate Prediction in Agentic Time Series Forecasting,online:12
+https://openalex.org/W7160387505,https://doi.org/10.48550/arxiv.2605.03354,2026-05-05,What Happens Inside Agent Memory? Circuit Analysis from Emergence to Diagnosis,filler:5
+https://openalex.org/W7160593918,https://doi.org/10.48550/arxiv.2605.05583,2026-05-07,Belief Memory: Agent Memory Under Partial Observability,navigation:1
+https://openalex.org/W7160646979,https://doi.org/10.48550/arxiv.2605.06130,2026-05-07,Skill1: Unified Evolution of Skill-Augmented Agents via Reinforcement Learning,procedure:13 skills:5
+https://openalex.org/W7160611021,https://doi.org/10.48550/arxiv.2605.06527,2026-05-07,STALE: Can LLM Agents Know When Their Memories Are No Longer Valid?,stale:3
+https://openalex.org/W7160607627,https://doi.org/10.48550/arxiv.2605.06639,2026-05-07,Recursive Agent Optimization,craft:11
+https://openalex.org/W7160835620,https://doi.org/10.48550/arxiv.2605.07180,2026-05-08,Learning Agent Routing From Early Experience,online:7
+https://openalex.org/W7160860593,https://doi.org/10.48550/arxiv.2605.07594,2026-05-08,"MemCompiler: Compile, Don't Inject -- State-Conditioned Memory for Embodied Agents",transfer:21 belief:18
+https://openalex.org/W7160902796,https://doi.org/10.48550/arxiv.2605.08693,2026-05-09,SkillMaster: Toward Autonomous Skill Mastery in LLM Agents,procedure:30 skills:26
+https://openalex.org/W7160930668,https://doi.org/10.48550/arxiv.2605.09692,2026-05-10,Causal state binding predicts action control in language agents,conflict:9
+https://openalex.org/W7160919065,https://doi.org/10.48550/arxiv.2605.10332,2026-05-11,EmbodiSkill: Skill-Aware Reflection for Self-Evolving Embodied Agents,procedure:16 skills:3
+https://openalex.org/W7160888199,https://doi.org/10.48550/arxiv.2605.10663,2026-05-11,Evolving-RL: End-to-End Optimization of Experience-Driven Self-Evolving Capability within Agents,procedure:22
+https://openalex.org/W7160908075,https://doi.org/10.48550/arxiv.2605.10913,2026-05-11,Shepherd: Enabling Programmable Meta-Agents via Reversible Agentic Execution Traces,compression:19
+https://openalex.org/W7161018565,https://doi.org/10.48550/arxiv.2605.12039,2026-05-12,SkillGraph: Skill-Augmented Reinforcement Learning for Agents via Evolving Skill Graphs,procedure:27 skills:9
+https://openalex.org/W7161010821,https://doi.org/10.48550/arxiv.2605.12061,2026-05-12,SAGE: A Self-Evolving Agentic Graph-Memory Engine for Structure-Aware Associative Memory,evidence:19
+https://openalex.org/W7161143997,https://doi.org/10.48550/arxiv.2605.13037,2026-05-13,MAP: A Map-then-Act Paradigm for Long-Horizon Interactive Agent Reasoning,craft:29
+https://openalex.org/W7161151375,https://doi.org/10.48550/arxiv.2605.13716,2026-05-13,SkillOps: Managing LLM Agent Skill Libraries as Self-Maintaining Software Ecosystems,procedure:26
+https://openalex.org/W7161246435,https://doi.org/10.48550/arxiv.2605.14498,2026-05-14,GroupMemBench: Benchmarking LLM Agent Memory in Multi-Party Conversations,abstain:1
+https://openalex.org/W7161287275,https://doi.org/10.48550/arxiv.2605.14906,2026-05-14,MemLens: Benchmarking Multimodal Long-Term Memory in Large Vision-Language Models,update:6
+https://openalex.org/W7161258139,https://doi.org/10.48550/arxiv.2605.15155,2026-05-14,Self-Distilled Agentic Reinforcement Learning,control:4
+https://openalex.org/W7161552162,https://doi.org/10.48550/arxiv.2605.15384,2026-05-14,Is One Score Enough? Rethinking the Evaluation of Sequentially Evolving LLM Memory,negative:10 lifelong:29
+https://openalex.org/W7161705332,https://doi.org/10.48550/arxiv.2605.16986,2026-05-16,Skills on the Fly: Test-Time Adaptive Skill Synthesis for LLM Agents,skills:14 control:2
+https://openalex.org/W7161959532,https://doi.org/10.48550/arxiv.2605.20530,2026-05-19,AgentAtlas: Beyond Outcome Leaderboards for LLM Agents,stale:10
+https://openalex.org/W7161978236,https://doi.org/10.48550/arxiv.2605.20616,2026-05-20,Auto-Dreamer: Learning Offline Memory Consolidation for Language Agents,procedure:20 skills:18 transfer:17 benchmark:22 evidence:4
+https://openalex.org/W7162560445,https://doi.org/10.48550/arxiv.2605.26195,2026-05-25,CyberEvolver: Structured Self-Evolution for Cybersecurity Agents On the Fly,compression:23
+https://openalex.org/W7162812417,https://doi.org/10.48550/arxiv.2605.29225,2026-05-28,BenchTrace: A Benchmark for Testing Reflection Ability and Controlled Evolution in LLM Agents,negative:14
+https://openalex.org/W7162755675,https://doi.org/10.48550/arxiv.2605.29313,2026-05-28,PatchBoard: Schema-Grounded State Mutation for Reliable and Auditable LLM Multi-Agent Collaboration,budget:15
+https://openalex.org/W7162804409,https://doi.org/10.48550/arxiv.2605.29893,2026-05-28,Redundant or Necessary? A Benchmark for Detecting Redundant Steps in Agent Trajectories,compression:20
+https://openalex.org/W7162810933,https://doi.org/10.48550/arxiv.2605.30087,2026-05-28,Selective QA over Conflicting Multi-Source Personal Memory: A Diagnostic Testbed and Method Comparison,abstain:4
+https://openalex.org/W7162997851,https://doi.org/10.48550/arxiv.2605.30690,2026-05-29,ElasticMem: Latent Memory as a Learnable Resource for LLM Agents,procedure:25 economy:20
+https://openalex.org/W7163051415,https://doi.org/10.48550/arxiv.2605.30771,2026-05-29,Eywa: Provenance-Grounded Long-Term Memory for AI Agents,update:15 evidence:25
+https://openalex.org/W7163062575,https://doi.org/10.48550/arxiv.2605.30880,2026-05-29,PatchWorld: Gradient-Free Optimization of Executable World Models for Agent Environments,craft:26
+https://openalex.org/W7163150177,https://doi.org/10.48550/arxiv.2606.01311,2026-05-31,SkillAdaptor: Self-Adapting Skills for LLM Agents from Trajectories,workflow:18
+https://openalex.org/W7163125927,https://doi.org/10.48550/arxiv.2606.02461,2026-06-01,AgentCL: Toward Rigorous Evaluation of Continual Learning in Language Agents,benchmark:14
+https://openalex.org/W7163401810,https://doi.org/10.48550/arxiv.2606.03083,2026-06-02,DELTAMEM: Incremental Experience Memory for LLM Agents via Residual Trees,online:1
+https://openalex.org/W7163381953,https://doi.org/10.48550/arxiv.2606.03143,2026-06-02,FederatedSkill: Federated Learning for Agentic Skill Evolution,navigation:27
+https://openalex.org/W7163354817,https://doi.org/10.48550/arxiv.2606.03698,2026-09-29,Multi$^2$: Hierarchical Multi-Agent Decision-Making with LLM-Based Agents in Interactive Environments,craft:15
+https://openalex.org/W7163532777,https://doi.org/10.48550/arxiv.2606.04391,2026-06-03,SkillAny: Online Skill Learning for Language Agents at Any Intermediate State,benchmark:25
+https://openalex.org/W7163565702,https://doi.org/10.48550/arxiv.2606.04990,2026-11-01,From Agent Traces to Trust: A Survey of Evidence Tracing and Execution Provenance in LLM Agents,stale:4 workflow:6
+https://openalex.org/W7163642110,https://doi.org/10.48550/arxiv.2606.05525,2026-06-04,SciVisAgentSkills: Design and Evaluation of Agent Skills for Scientific Data Analysis and Visualization,economy:7
+https://openalex.org/W7163637351,https://doi.org/10.48550/arxiv.2606.05684,2026-09-29,AdaMEM: Test-Time Adaptive Memory for Language Agents,budget:4 negative:24 benchmark:21 economy:9
+https://openalex.org/W7163699798,https://doi.org/10.48550/arxiv.2606.06087,2026-06-04,LatentSkill: From In-Context Textual Skills to In-Weight Latent Skills for LLM Agents,skills:12
+https://openalex.org/W7163637799,https://doi.org/10.48550/arxiv.2606.06324,2026-06-04,From Failed Trajectories to Reliable LLM Agents: Diagnosing and Repairing Harness Flaws,workflow:11
+https://openalex.org/W7164066354,https://doi.org/10.48550/arxiv.2606.07711,2026-06-05,Rosetta Memory: Adaptive Memory for Cross-LLM Agents,retrieval:26
+https://openalex.org/W7164175407,https://doi.org/10.48550/arxiv.2606.10616,2026-06-09,Learning What to Remember: Observability-Safe Memory Retention via Constrained Optimization for Long-Horizon Language Agents,navigation:24
+https://openalex.org/W7164190856,https://doi.org/10.48550/arxiv.2606.10677,2026-06-09,Infini Memory: Maintainable Topic Documents for Long-Term LLM Agent Memory,conflict:16
+https://openalex.org/W7164192805,https://doi.org/10.48550/arxiv.2606.10694,2026-06-09,REAL: A Reasoning-Enhanced Graph Framework for Long-Term Memory Management of LLMs,abstain:12
+https://openalex.org/W7164500070,https://doi.org/10.48550/arxiv.2606.13681,2026-06-11,EvoArena: Tracking Memory Evolution for Robust LLM Agents in Dynamic Environments,stale:14
+https://openalex.org/W7164920945,https://doi.org/10.48550/arxiv.2606.15579,2026-04-05,Your Agent Has a Genome: Sequence-Level Behavioral Analysis and Runtime Governance of LLM-Powered Autonomous Agents,economy:13
+https://openalex.org/W7165028866,https://doi.org/10.48550/arxiv.2606.17591,2026-06-16,Closing the Feedback Loop: From Experience Extraction to Insight Governance in Verbal Reinforcement Learning,negative:15
+https://openalex.org/W7165394589,https://doi.org/10.48550/arxiv.2606.19911,2026-06-18,Multi-Agent Transactive Memory,skills:19
+https://openalex.org/W7165652918,https://doi.org/10.48550/arxiv.2606.23127,2026-06-22,"Managing Procedural Memory in LLM Agents: Control, Adaptation, and Evaluation",benchmark:4
+https://openalex.org/W7165761444,https://doi.org/10.48550/arxiv.2606.24775,2026-06-23,Are We Ready For An Agent-Native Memory System?,belief:10
+https://openalex.org/W7165898117,https://doi.org/10.48550/arxiv.2606.24893,2026-05-29,AgentOdyssey: Open-Ended Long-Horizon Text Game Generation for Test-Time Continual Learning Agents,belief:30
+https://openalex.org/W7165948101,https://doi.org/10.48550/arxiv.2606.25115,2026-06-23,Forget to Improve: On-Device LLM-Agent Continual Learning via Budget-Curated Memory,negative:27
+https://openalex.org/W7165936402,https://doi.org/10.48550/arxiv.2606.25556,2026-06-24,BiPACE: Bisimulation-Guided Policy Optimization with Action Counterfactual Estimation for LLM Agents,budget:27 craft:8
+https://openalex.org/W7165871058,https://doi.org/10.48550/arxiv.2606.25852,2026-06-24,Semantic Consistency Policy Optimization for Reinforcement Learning of LLM Agents,budget:23
+https://openalex.org/W7166046835,https://doi.org/10.48550/arxiv.2606.26790,2026-06-25,OPID: On-Policy Skill Distillation for Agentic Reinforcement Learning,skills:4
+https://openalex.org/W7166587246,https://doi.org/10.48550/arxiv.2606.27814,2026-06-26,ATOD: Annealed Turn-Aware On-Policy Distillation for Multi-Turn Agentic Tasks,budget:22
+https://openalex.org/W7166687498,https://doi.org/10.48550/arxiv.2606.29476,2026-06-28,CRAFT: Counterfactual Credit Assignment from Free Sibling Rollouts for Self-Distilled Agentic Reinforcement Learning,control:5
+https://openalex.org/W7166673353,https://doi.org/10.48550/arxiv.2606.29502,2026-06-28,UCOB: Learning to Utilize and Evolve Agentic Skills via Credit-Aware On-Policy Bidirectional Self-Distillation,skills:11
+https://openalex.org/W7166645750,https://doi.org/10.48550/arxiv.2606.29961,2026-06-29,DuoMem: Towards Capable On-Device Memory Agents via Dual-Space Distillation,procedure:19
+https://openalex.org/W7167027126,https://doi.org/10.48550/arxiv.2607.00368,2026-07-01,Beyond Perplexity: A Behavioral Evaluation Framework for Deployment-Memory Claims in LLM Test-Time Training,abstain:17
+https://openalex.org/W7167050412,https://doi.org/10.48550/arxiv.2607.00627,2026-07-01,AGI Maze as a Benchmark Framework for World-Modeling Agents,navigation:9
+https://openalex.org/W7167055528,https://doi.org/10.48550/arxiv.2607.01224,2026-07-01,AUTO MEM: Automated Learning of Memory as a Cognitive Skill,retrieval:20
+https://openalex.org/W7167622861,https://doi.org/10.48550/arxiv.2607.05297,2026-07-06,MetaSkill-Evolve: Recursive Self-Improvement of LLM Agents via Two-Timescale Meta-Skill Evolution,procedure:21
+https://openalex.org/W7167571424,https://doi.org/10.48550/arxiv.2607.05363,2026-07-06,"SovereignPA-Bench: Evaluating User-Owned Personal Agents under Evolving Intent, Platform Mediation, and Consent Constraints",conflict:25
+https://openalex.org/W7167743831,https://doi.org/10.48550/arxiv.2607.05690,2026-07-06,Memory in the Loop: In-Process Retrieval as Extended Working Memory for Language Agents,retrieval:1
+https://openalex.org/W7167735516,https://doi.org/10.48550/arxiv.2607.06000,2026-07-07,Context-to-Execution Integrity for LLM Agents,stale:5
+https://openalex.org/W7167939046,https://doi.org/10.48550/arxiv.2607.08032,2026-07-09,"What to Keep, What to Forget: A Rate--Distortion View of Memory Compaction in LLMs and Agents",abstain:13
+https://openalex.org/W7168159628,https://doi.org/10.48550/arxiv.2607.09603,2026-09-29,Mosaic: Runtime-Efficient Multi-Agent Embodied Planning,navigation:25
+https://openalex.org/W7168343243,https://doi.org/10.48550/arxiv.2607.11906,2026-07-01,In-Context Reinforcement Learning under Non-Stationarity: A Survey,control:8
+https://openalex.org/W7168427801,https://doi.org/10.48550/arxiv.2607.12236,2026-07-14,Speculate with Memory: Lossless Acceleration for LLM Agents,workflow:23
+https://openalex.org/W7168413016,https://doi.org/10.48550/arxiv.2607.12385,2026-07-14,PM-Bench: Evaluating Prospective Memory in LLM Agents,stale:11
+https://openalex.org/W7168756509,https://doi.org/10.48550/arxiv.2607.13104,2026-07-14,Self-Improvements in Modern Agentic Systems: A Survey,retrieval:8
+https://openalex.org/W7168989166,https://doi.org/10.48550/arxiv.2607.13591,2026-07-15,Memory as a Controlled Process: Learned Adaptive Memory Management for LLM Agents,retrieval:27
+https://openalex.org/W7168577596,https://doi.org/10.48550/arxiv.2607.13884,2026-07-15,Experience Memory Graph: Extracting Reusable Correction Knowledge from Agent Trajectories,skills:29 transfer:13 online:5
+https://openalex.org/W7170461370,https://doi.org/10.48550/arxiv.2607.20827,2026-07-23,Auditing Provenance Sensitivity in LLM Agent Action Selection,stale:6
+https://openalex.org/W7170839303,https://doi.org/10.48550/arxiv.2607.20972,2026-07-23,"Delivery, Not Storage: Cue-Anchored Working Memory as a Harness Property for Coding Agents",filler:28
+https://openalex.org/W7170933654,https://doi.org/10.48550/arxiv.2607.21273,2026-07-23,"The Dark Room in the Reward Channel: Dense Prediction Rewards Collapse GRPO-Trained LLM Agents -- and The Channel, Not the Content, Decides What Works",placebo:1
+https://openalex.org/W7170764753,https://doi.org/10.48550/arxiv.2607.21447,2026-07-23,RUMBA: Russian User Memory Benchmark,abstain:23
+https://openalex.org/W7171558188,https://doi.org/10.48550/arxiv.2607.22688,2026-07-17,Co-Harness: Co-Evolving Harnesses and Model Weights for LLM Agents,stale:7
+https://openalex.org/W7171490922,https://doi.org/10.48550/arxiv.2607.22689,2026-07-17,Beyond Sequential Interaction: Benchmarking Parallel Execution and Coordination for GUI Agents,economy:16
+https://openalex.org/W7171512686,https://doi.org/10.48550/arxiv.2607.22724,2026-07-22,Learning from All-Failed Groups via First-Visit Coverage in Long-Horizon Agentic Tasks,budget:20
+https://openalex.org/W7171545919,https://doi.org/10.48550/arxiv.2607.23702,2026-07-26,"Try Once, Then Optimal: De-Redundified Procedure Memory for Cross-Episode Exploration Amortization",retrieval:28
+https://openalex.org/W7171530788,https://doi.org/10.48550/arxiv.2607.23942,2026-07-27,"From Cognitive Architectures to Language Agents: A Mechanism-Level Review of Lineage, Convergence, and Migration Gaps",evidence:18
+https://openalex.org/W7171869971,https://doi.org/10.48550/arxiv.2607.26520,2026-07-29,A Graph-Native Bitemporal Memory Store for Conversational AI Agents,update:4
+https://openalex.org/W7171937393,https://doi.org/10.48550/arxiv.2607.27415,2026-07-29,Bridging Inference-Time Scaling and Episodic Memory with Action-Centric Graphs,navigation:5
+https://openalex.org/W7172172188,https://doi.org/10.48550/arxiv.2607.28272,2026-07-30,"MemHarness: Memory Is Reconstructed, Not Replayed",negative:8 navigation:29
+https://openalex.org/W7172274006,https://doi.org/10.48550/arxiv.2607.28942,2026-07-31,NeSyFS: A Neuro-symbolic Fast-Slow Thinking Framework for LLM Agent under Partial Observability,navigation:2
+https://openalex.org/W7172451840,https://doi.org/10.48550/arxiv.2608.01561,2026-08-03,FedWorld: Scope-Aware Federation of Agent World Models,negative:3
+https://openalex.org/W7172452805,https://doi.org/10.48550/arxiv.2608.01619,2026-08-03,When Memory Updates but Behavior Does Not: Repairing Implicit Stale Dependencies in Personalized Agent Responses,conflict:21
+https://openalex.org/W7172523833,https://doi.org/10.48550/arxiv.2608.03222,2026-08-04,"Fail-Fast, Restart-Smart: Early Failure Prediction and Restart for SWE Agentic Tasks",economy:28
+https://openalex.org/W7172482300,https://doi.org/10.48550/arxiv.2608.03420,2026-08-04,Towards Improving Sequential Decision-Making in LLM Agents via Experience Memory,online:2
+https://openalex.org/W7172528580,https://doi.org/10.48550/arxiv.2608.03463,2026-08-04,LeanMem: Simple and Efficient Long-Term Memory for LLM Agents,update:13
+https://openalex.org/W7197021468,https://doi.org/10.48550/arxiv.2608.04830,2026-08-05,ContextWeave: A Real-World Workflow Benchmark,benchmark:7
+https://openalex.org/W7196942257,https://doi.org/10.48550/arxiv.2608.04933,2026-08-05,DIME: A Dynamically Grounded Interactive-Environment Memory System for Embodied Agents,navigation:23
+https://openalex.org/W7201871506,https://doi.org/10.48550/arxiv.2608.06216,2026-08-06,Continual Learning in Transition,lifelong:8
+https://openalex.org/W7202139312,https://doi.org/10.48550/arxiv.2608.06410,2026-08-03,ADIAS: Automated Design of Interactive Agentic Systems,craft:17
+https://openalex.org/W7202134451,https://doi.org/10.48550/arxiv.2608.06880,2026-08-07,SkillAligner: Treating Retrieved Skills as Adaptable Drafts at Execution Time,retrieval:5
+https://openalex.org/W7202145430,https://doi.org/10.48550/arxiv.2608.07346,2026-08-07,$A^2E$ : An End-to-End Agent Auditing Engine,economy:27
+https://openalex.org/W7202144405,https://doi.org/10.48550/arxiv.2608.07429,2026-08-07,TEPA: Revoking Stale Memories for Conflict-Robust Language Agents,evidence:7
+https://openalex.org/W7202195765,https://doi.org/10.48550/arxiv.2608.08055,2026-08-08,SodaMem: Evidence-Grounded Temporal Graph Memory for LLM Agents,conflict:19
+https://openalex.org/W7202208313,https://doi.org/10.48550/arxiv.2608.08466,2026-08-09,Hierarchical Self-Improvement: A Framework for Task-Specific Evolvable Agent Harnesses,compression:17
+https://openalex.org/W7202271933,https://doi.org/10.48550/arxiv.2608.10037,2026-08-10,DOCSCHISEL: Adaptive Tool Documentation Optimization Framework for LLM Agents,economy:12
+https://openalex.org/W7202276038,https://doi.org/10.48550/arxiv.2608.10676,2026-08-11,Self-Correcting Long-Horizon Search Agents via Tree-Structured Memory,retrieval:24
+https://openalex.org/W7202346152,https://doi.org/10.48550/arxiv.2608.11772,2026-08-12,Diagnosis Before Recovery: Turning Agent Failures into Selective Self-Correction,failure:7
+https://openalex.org/W7203483887,https://doi.org/10.48550/arxiv.2608.12743,2026-08-13,Spatial Memory Agent: Experience-Grounded Procedural Memory for Spatial Intelligence,benchmark:20
+https://openalex.org/W7203440641,https://doi.org/10.48550/arxiv.2608.12990,2026-08-13,LycheeMemory V2: Efficient Long-Term Memory for LLM Agents via Semantic Segment-Level Consolidation,update:21
+https://openalex.org/W7203611175,https://doi.org/10.48550/arxiv.2608.13606,2026-08-11,MobileMem: Learning from a Year of Mobile Experiences,update:5
+https://openalex.org/W7203705201,https://doi.org/10.48550/arxiv.2608.15008,2026-08-15,Harness the Memory: A Holistic Evaluation of Memory Substrates in Memory Agents,control:6
+https://openalex.org/W7203717294,https://doi.org/10.48550/arxiv.2608.16168,2026-08-17,QUMem: Personalized Memory for Query-Conditioned User-State Inference in LLM Agents,stale:22
+https://openalex.org/W7204216685,https://doi.org/10.48550/arxiv.2608.17534,2026-08-18,ArborMem: Navigating Interaction States with Memory Forests,abstain:28
+https://openalex.org/W7203919690,https://doi.org/10.48550/arxiv.2608.18177,2026-08-18,Towards Reversible Forgetting: Managing Obsolete Knowledge in Continual Enterprise AI Agents,negative:16
+https://openalex.org/W7203894965,https://doi.org/10.48550/arxiv.2608.18952,2026-08-19,rEDMRec: Distilling Large Language Model Reasoning into an Editable Experience Memory for Recommendation,online:20
+https://openalex.org/W7203909526,https://doi.org/10.48550/arxiv.2608.19760,2026-08-20,Credit Without Ground Truth: Claim-Matched Evaluation of Step-Level Credit with Finite Executed Replay,placebo:4
+https://openalex.org/W7204102944,https://doi.org/10.48550/arxiv.2608.20729,2026-08-21,Calibrating Criterion Revision in LLM Agents: Failure Modes and a Trace-Anchored Protocol,conflict:30
+https://openalex.org/W7204242805,https://doi.org/10.48550/arxiv.2608.23568,2026-06-05,RENDER: Controlling Reader-Facing Evidence in LLM Memory Evaluation,filler:27
+https://openalex.org/W7204253519,https://doi.org/10.48550/arxiv.2608.24114,2026-08-25,AHEAD: Adaptive Hindsight with Environment-Augmented Distillation for Agentic RL,budget:24
+https://openalex.org/W7204460734,https://doi.org/10.48550/arxiv.2608.25500,2026-08-26,CaSKG: Counterfactual-Causal Skill Graphs for Scalable Agent Skill Retrieval,skills:24 transfer:18
+https://openalex.org/W7204933897,https://doi.org/10.48550/arxiv.2608.29605,2026-08-30,Hindsight Memory-PRM: Supervising Memory Management with Auditable Hindsight Credit,placebo:16
+https://openalex.org/W7204896465,https://doi.org/10.48550/arxiv.2608.29606,2026-08-30,Agent Zero Memory: Provenance-Aware Long-Term Memory for LLM Agents,update:17
+https://openalex.org/W7204873784,https://doi.org/10.48550/arxiv.2608.30647,2026-08-31,"What It Costs to Compose, Rebuild, and Correct Precomputed Memory",filler:24
+https://openalex.org/W7204885105,https://doi.org/10.48550/arxiv.2608.31022,2026-08-31,MNIST-PRO: MNIST is Back as a Partially Observable World for AI Agents,belief:23
+https://openalex.org/W7204896194,https://doi.org/10.48550/arxiv.2608.31100,2026-08-31,S3Gym: Can LLMs Turn Self-Testing and Self-Judging into Self-Improvement?,negative:12
+https://openalex.org/W7207613895,https://doi.org/10.48550/arxiv.2609.01852,2026-09-01,The Memory Trust Gap: Reliance on Stale Evidence Across Model Scales in LLM Agents,stale:21
+https://openalex.org/W7208722380,https://doi.org/10.48550/arxiv.2609.03340,2026-09-03,"Fresh Memory, Stale Plans: Derivation Currency for Distributed LLM-Agent Memory",stale:20
+https://openalex.org/W7211917746,https://doi.org/10.48550/arxiv.2609.04802,2026-09-04,Linguistic Trajectory Encoding for Efficient Long-Horizon Spatial Memory in Embodied Agents,compression:14
+https://openalex.org/W7212058120,https://doi.org/10.48550/arxiv.2609.05441,2026-07-26,When Does Memory Help? A Cost-Aware Evaluation of Long-Term Memory in Tool-Using LLM Agents,stale:28 update:27
+https://openalex.org/W7212076070,https://doi.org/10.48550/arxiv.2609.06530,2026-09-06,Selective Knowledge Control for Continual Learning of GUI Agents over Application Streams,lifelong:24
+https://openalex.org/W7212036454,https://doi.org/10.48550/arxiv.2609.08062,2026-09-08,ResidualAuth: What Authorization State Must Language Agents Preserve under Revocable Delegation?,evidence:14
+https://openalex.org/W7212188338,https://doi.org/10.48550/arxiv.2609.09774,2026-09-09,Procedural Memory Under Change: Reuse and Interference in Controlled Web Tasks,benchmark:19
+https://openalex.org/W7212859155,https://doi.org/10.48550/arxiv.2609.11951,2026-07-29,"MemRetriever: Learning to Search, Reflect, and Retrieve from Long-Term Memory",update:12
+https://openalex.org/W7212495599,https://doi.org/10.48550/arxiv.2609.11999,2026-09-10,Is Bash All You Need? An Empirical Study of Tool Interfaces for Enterprise Digital Worker Agents,economy:29
+https://openalex.org/W7212923777,https://doi.org/10.48550/arxiv.2609.12404,2026-09-11,VRL-Bench: Benchmarking agents on computer control tasks under finite trial budgets,failure:29
+https://openalex.org/W7213318939,https://doi.org/10.48550/arxiv.2609.13491,2026-09-11,Token Efficient Task Execution via Application Behavior Modeling for Web Agents,economy:14
+https://openalex.org/W7203731968,https://doi.org/10.48550/arxiv.2609.16008,2026-08-01,Co-Skill: A Collaborative Communication Framework for Skill Evolution,compression:3
+https://openalex.org/W7213585113,https://doi.org/10.48550/arxiv.2609.19315,2026-09-16,GAVEL: Graph World Models for Verified and Efficient Long-Horizon LLM Task Planning,navigation:26
+https://openalex.org/W7213892138,https://doi.org/10.48550/arxiv.2609.22043,2026-09-18,An Interpretable Memory Decision Controller for LLM Agents Based on Three-Signal Complementarity: Decoupling Confidence and Consistency,conflict:29
+https://openalex.org/W7213890474,https://doi.org/10.48550/arxiv.2609.22086,2026-09-18,Designer-RSI: Evolving Procedural Memory from User Traffic for Graphic Design Agent,benchmark:23
+https://openalex.org/W7214043692,https://doi.org/10.48550/arxiv.2609.22120,2026-08-20,Success Leaves Detours: Learning Executable Walkthroughs for Long-Horizon Agents,transfer:25
+https://openalex.org/W7213999224,https://doi.org/10.48550/arxiv.2609.22691,2026-09-19,Generative Embodied Multiple Behavior Control Systems for Human-like Agents,belief:24
+https://openalex.org/W7214002252,https://doi.org/10.48550/arxiv.2609.23490,2026-09-20,BabelArena: A Large-Scale Multilingual Benchmark for LLM Agents,economy:25
+https://openalex.org/W7214008443,https://doi.org/10.48550/arxiv.2609.24289,2026-09-21,TTSE: A Two-Track Online Self-Evolution Framework,transfer:27
+https://openalex.org/W7214043592,https://doi.org/10.48550/arxiv.2609.24971,2026-09-21,DolphinBench: Mapping the Pareto Frontier of Agent Memory,abstain:16
+https://openalex.org/W7214209149,https://doi.org/10.48550/arxiv.2609.27175,2026-09-23,Self-Evolving Multimedia Verification through Memory Consolidation of Contestation Experiences,negative:17
+https://openalex.org/W7214757976,https://doi.org/10.48550/arxiv.2609.32166,2026-09-26,PastForward: Faster On-Device GUI Agents via Computational Experience Reuse,filler:26
+https://openalex.org/W7214747287,https://doi.org/10.48550/arxiv.2609.33268,2026-09-27,LSTMem: Hierarchical Long Short-Term Online Memory for Large Language Models,abstain:19
+https://openalex.org/W7214733181,https://doi.org/10.48550/arxiv.2609.33321,2026-09-27,Separating Memory and Workflow Effects in Predicting Individual Answers,evidence:29
+https://openalex.org/W7214723246,https://doi.org/10.48550/arxiv.2609.33335,2026-09-27,Does Learning to Predict the World Help Agents Act? Auditing World-Model Post-Training,placebo:12
+https://openalex.org/W7215000107,https://doi.org/10.48550/arxiv.2609.34124,2026-09-28,SpatialSkill: Self-Evolving Skills for Cross-View Spatial Reasoning,negative:18
+https://openalex.org/W7214707419,https://doi.org/10.48550/arxiv.2609.34160,2026-09-28,RoutePrism: Tracing Construction Order Effects in Agent Memory,filler:3
+https://openalex.org/W7214552725,https://doi.org/10.48550/arxiv.2609.34227,2026-09-27,When Does Selection Replace Extraction? A Pre-Registered Test of Agent Memory with a Typed Decision Model,filler:7
+https://openalex.org/W7214749957,https://doi.org/10.48550/arxiv.2609.34526,2026-09-28,PairPref: When Should Memory Guide the Answer? A Benchmark for Contextual Preference Use,abstain:27
+https://openalex.org/W7214920512,https://doi.org/10.48550/arxiv.2609.35808,2026-09-20,When Successful Memories Mislead Embodied Agents:Memory Adaption For Task-Conditioned Execution,negative:22
+https://openalex.org/W7214995121,https://doi.org/10.48550/arxiv.2609.36130,2026-09-28,Memory Is a Derivation: The Distributed-Evidence Paradox in Long-Term Agents,filler:20
+https://openalex.org/W7214966346,https://doi.org/10.48550/arxiv.2609.36746,2026-09-29,EASE: Behavior-Adaptive Skill Curation for Self-Evolving Agents,transfer:26
+https://openalex.org/W7214955683,https://doi.org/10.48550/arxiv.2609.37544,2026-09-29,How Can Recommendation Feedback Evolve Agent Memory?,negative:20
+https://openalex.org/W7214897561,https://doi.org/10.48550/arxiv.2609.37590,2026-09-29,FOCUS: Training-Free Decision-Preserving Context Compression for LLM Agents,compression:12
+https://openalex.org/W7215078480,https://doi.org/10.48550/arxiv.2609.38460,2026-09-29,NAQD Env: A benchmark for selective withdrawal in language agents,conflict:2 evidence:20
+https://openalex.org/W7215131465,https://doi.org/10.48550/arxiv.2609.38743,2026-09-30,Learning to Route in Visual Space via Multi-Step Embedding Retrieval,economy:26
+https://openalex.org/W7215120962,https://doi.org/10.48550/arxiv.2609.39306,2026-09-30,ReSAIL: Mitigating Collapse in Iterative Agent Self-Distillation,craft:5
+https://openalex.org/W7215049033,https://doi.org/10.48550/arxiv.2609.39989,2026-09-30,Component Replacement in LLM Agents: A Critical Scoping Review of Task Benefit and Attribution,placebo:10
+https://openalex.org/W7215028235,https://doi.org/10.48550/arxiv.2609.40118,2026-09-30,Persistent Context Graphs for Efficient Memory Compaction in LLM Agents,compression:9
+https://openalex.org/W7215033270,https://doi.org/10.48550/arxiv.2609.40285,2026-09-30,PivotOPD: Learning to Recover from Pivotal Mistakes in Multi-Turn Agents,failure:5
+https://openalex.org/W7216447069,https://doi.org/10.48550/arxiv.2610.00212,2026-09-21,EviGraph: Proof-Carrying Selective Recommendation over Temporal Public-Service Knowledge Graphs,retrieval:6
+https://openalex.org/W7219155402,https://doi.org/10.48550/arxiv.2610.00366,2026-09-30,What Should an Agent Remember? Disentangling Retention from Retrieval in Bounded-Memory Evaluation,filler:19
+https://openalex.org/W7215963294,https://doi.org/10.48550/arxiv.2610.01195,2026-10-01,Federated Agent Optimization,negative:19
+https://openalex.org/W7216160010,https://doi.org/10.48550/arxiv.2610.01415,2026-10-01,Beyond Memory: Harnessing Long-Horizon Agents with Explicit Belief States,compression:24
+https://openalex.org/W7220464508,https://doi.org/10.48550/arxiv.2610.03020,2026-10-02,DyadMem: A Long-Term Memory Benchmark of How Agents Work with Users,abstain:3
+https://openalex.org/W7220463806,https://doi.org/10.48550/arxiv.2610.03243,2026-10-02,A Kinetic Theory of the Gated Self-Evolving LLM Agent,compression:8
+https://openalex.org/W7220869584,https://doi.org/10.48550/arxiv.2610.04868,2026-10-04,From Memory to Guide: Spatio-Temporal Composer for Procedural Coding Memory,retrieval:30
+https://openalex.org/W7220702116,https://doi.org/10.48550/arxiv.2610.04991,2026-10-04,CIPO: Counterfactual Imagination Policy Optimization for Adaptive Tool Granularity Selection,compression:29
+https://openalex.org/W7220684680,https://doi.org/10.48550/arxiv.2610.05176,2026-10-04,AECG: Asymmetric Experience Consolidation and Governance In Multi-Agent Systems,negative:30
+https://openalex.org/W7220930496,https://doi.org/10.48550/arxiv.2610.06964,2026-10-03,"Principles that Guide, Actions that Inform: Agent Evolution via Knowledge Abstraction",transfer:10
+https://openalex.org/W7220952891,https://doi.org/10.48550/arxiv.2610.08586,2026-10-06,MINDSET: Energy-based Memory Evolution for Long Conversational Agents,update:7
+https://openalex.org/W7221003972,https://doi.org/10.48550/arxiv.2610.10265,2026-10-07,"Stale, Misattributed, or Late: Where Personal Memory Fails Before Generation",conflict:5 retrieval:4
+https://openalex.org/W7221532690,https://doi.org/10.48550/arxiv.2610.12651,2026-10-08,SynAct: Synergistic Active Feedback Learning for LLM Agents,craft:23
+https://openalex.org/W7221518535,https://doi.org/10.48550/arxiv.2610.12789,2026-10-08,EvoBelief: Falsifiable World Models for Self-Improving LLM Agents,budget:21
+https://openalex.org/W7221559505,https://doi.org/10.48550/arxiv.2610.13021,2026-10-09,EmbodiedCLBench: Evaluating Continual Learning for Self-Evolving Embodied Agents,lifelong:18
+https://openalex.org/W7221541203,https://doi.org/10.48550/arxiv.2610.13092,2026-10-09,When Faster Decisions Do Not Make Better Agents: An Empirical Study of Jev in Agent Workflows,budget:17
+https://openalex.org/W7221783180,https://doi.org/10.48550/arxiv.2610.14515,2026-10-10,SEPM: Self-Evolving Procedural Memory Grounded in Task Graphs for Multi-Agent Collaboration,procedure:7 benchmark:27
+https://openalex.org/W7221805861,https://doi.org/10.48550/arxiv.2610.14877,2026-10-10,Beyond Outcome Feedback: Trajectory-Quality-Guided Experience-based Learning,transfer:23
+https://openalex.org/W7221759779,https://doi.org/10.48550/arxiv.2610.16998,2026-10-12,Glasseek: A Transparent Recipe for Training and Trustworthy Evaluation of DeepSearch Agents,retrieval:7
+https://openalex.org/W7221772872,https://doi.org/10.48550/arxiv.2610.17544,2026-10-13,Many Steps into One: Reasoning Contraction and the Limits of Safe Memory Reuse for LLM Agents,stale:24
+https://openalex.org/W7221775670,https://doi.org/10.48550/arxiv.2610.17643,2026-10-13,"When Should Enterprise Policy Decisions Be Learned, and When Should They Be Reasoned?",filler:14
+https://openalex.org/W7221782228,https://doi.org/10.48550/arxiv.2610.17763,2026-10-13,Memory Echo in Single-Agent Long-Term Memory: Lifecycle Evaluation and Provenance-Guided Mitigation,evidence:26
+https://openalex.org/W7221817212,https://doi.org/10.48550/arxiv.2610.17953,2026-10-13,Agent-Reflex: Teaching Language Agents to Act Reflectively,evidence:21
+https://openalex.org/W7221824382,https://doi.org/10.48550/arxiv.2610.18602,2026-10-13,Auditing Future-Memory Use in Point-in-Time Language Agents,retrieval:12
+https://openalex.org/W7221784819,https://doi.org/10.48550/arxiv.2610.18807,2026-10-13,SkillScaffold: Scaffolding Agentic Reinforcement Learning with Policy-Adaptive Skill Credit Assignment and Selective Injection,transfer:12
+https://openalex.org/W7222038340,https://doi.org/10.48550/arxiv.2610.19366,2026-10-14,"Seeing, Maintaining, and Learning: The Evolution of Multimodal Agent Memory",belief:14
+https://openalex.org/W7221933441,https://doi.org/10.48550/arxiv.2610.19376,2026-10-14,DeLoop: Repeated Actions as Self-Supervision for Long-Horizon Agents,failure:30
+https://openalex.org/W7221884615,https://doi.org/10.48550/arxiv.2610.19381,2026-10-14,EvoWeave: Composing Reusable Agent Experience through Operation Level Graphs,transfer:30
+https://openalex.org/W7222345891,https://doi.org/10.48550/arxiv.2610.19386,2026-10-14,STRATA: Self-Maintaining Structured Experience Graphs for Self-Evolving Language Agents,transfer:7 negative:13
+https://openalex.org/W7222343111,https://doi.org/10.48550/arxiv.2610.19843,2026-10-14,LAGO: Language Agents with Reusable Growing Options,evidence:17
+https://openalex.org/W7222305491,https://doi.org/10.48550/arxiv.2610.20191,2026-10-14,HEM-Med: A Hierarchical Agentic Memory Framework for Safe Multi-Center Medication Recommendation,negative:23
+https://openalex.org/W7222340647,https://doi.org/10.48550/arxiv.2610.20497,2026-10-14,Hindsight-Privileged RLVR: Single-Rollout Token Credit Without Group Sampling,budget:12
+https://openalex.org/W7222641296,https://doi.org/10.48550/arxiv.2610.21170,2026-10-15,MemScope: Evolving Agent Memory Architectures through Localized Code Repair,budget:10
+https://openalex.org/W7222441141,https://doi.org/10.48550/arxiv.2610.21412,2026-10-15,"JevAgentHarness: Benchmarking, Deploying and Training Decision Models That Share Control with LLMs",placebo:13
+https://openalex.org/W7222661050,https://doi.org/10.48550/arxiv.2610.21739,2026-10-15,Reliable Knowledge Acquisition for Continual Learning Agents,lifelong:14
+https://openalex.org/W7222495119,https://doi.org/10.48550/arxiv.2610.21983,2026-10-15,OntoAct: Hypothesis-Based Neuro-Symbolic Agents through Ontological Abstraction,budget:29
+https://openalex.org/W7222164794,https://doi.org/10.48550/arxiv.2610.22469,2026-10-15,Testing the Planning Claims of LLM-Based Agents against Formal Semantics,economy:19
+https://openalex.org/W7222922534,https://doi.org/10.48550/arxiv.2610.22539,2026-10-15,"Don't Retrain, Remix: Adaptation of Web Agents using Mixture Hypernetworks",lifelong:20
+https://openalex.org/W7222973905,https://doi.org/10.48550/arxiv.2610.22984,2026-10-16,Self-Evolving Agents Can Repair Failures but Struggle to Generalize from Them,failure:20
+https://openalex.org/W7223010977,https://doi.org/10.48550/arxiv.2610.23942,2026-10-08,ReTTT: Reflection-Driven Test-Time Training via Experience-Based Parametric Memory,transfer:8
+https://openalex.org/W7223065467,https://doi.org/10.48550/arxiv.2610.23946,2026-10-08,How Data Scales in Agentic Reinforcement Learning: Laws and Synthesis Strategies,placebo:14
+https://openalex.org/W7223054020,https://doi.org/10.48550/arxiv.2610.25119,2026-10-18,Memory as Belief: Bayesian Evolution of Memory for Self-Evolving LLM Agents,negative:26
+https://openalex.org/W7223058234,https://doi.org/10.48550/arxiv.2610.25996,2026-10-19,Procedural Memory for Language Agents: A Neurosymbolic Perspective on Explicit Goal Structure,procedure:14 retrieval:16 benchmark:10
+https://openalex.org/W7223045463,https://doi.org/10.48550/arxiv.2610.26062,2026-10-19,Procedural Exposure Bias in Skill-Augmented Language Model Agents,transfer:16
+https://openalex.org/W7223114102,https://doi.org/10.48550/arxiv.2610.26887,2026-10-13,Navalia: Advancing Cowork Agents through Verifiable Task Synthesis and Long-Horizon Post-Training,compression:26
+https://openalex.org/W7223083031,https://doi.org/10.48550/arxiv.2610.26955,2026-10-18,LAMB: Latent Multi-Hypothesis Beliefs for Long-Horizon Large Language Agents,budget:3
+https://openalex.org/W7223092157,https://doi.org/10.48550/arxiv.2610.26995,2026-10-19,SPEM: Structure-Aware Procedural Memory for Efficient Skill Use in LLM Agents,procedure:5 budget:2 skills:15
+https://openalex.org/W7223092580,https://doi.org/10.48550/arxiv.2610.27032,2026-10-19,M-Plan: Comprehensive Planning For LLM Agents with Memory Arrangement,budget:13
+https://openalex.org/W7223124666,https://doi.org/10.48550/arxiv.2610.27301,2026-10-19,Evaluating Context Compaction on the Questions That Come Later,filler:18
+https://openalex.org/W7223092225,https://doi.org/10.48550/arxiv.2610.27377,2026-10-19,"REM: What to Store, When to Recall, What to Forget in Experience Memory for Coding Agents",retrieval:29
+https://openalex.org/W7223131021,https://doi.org/10.48550/arxiv.2610.27700,2026-10-20,Memory as Code: Declarative Retrieval over Codified Long-Term Memory,update:28
+https://openalex.org/W7223114619,https://doi.org/10.48550/arxiv.2610.27714,2026-10-20,"When Does Experience Memory Help Closed-Loop LLM Driving Agents? A Controlled Evaluation with Resampled Warmup Pools, Token-Matched Fillers, and Audited Baselines",filler:11
+https://openalex.org/W7223242364,https://doi.org/10.48550/arxiv.2610.28945,2026-10-20,Self-Improving Agents with World Model Predictive Paths,placebo:6 online:9
+https://openalex.org/W7223238610,https://doi.org/10.48550/arxiv.2610.29249,2026-10-21,MOSAIC: An Omni-Modal Benchmark for Long-Term Memory and Cross-Modal Reasoning in Conversational Agents,update:25
+https://openalex.org/W7223208999,https://doi.org/10.48550/arxiv.2610.29357,2026-10-21,Memory-Centric Continual Learning for AI Agents,negative:29 lifelong:6
+https://openalex.org/W7223262379,https://doi.org/10.48550/arxiv.2610.30379,2026-10-21,MemPlan: Memory-Conditioned PDDL Planning for Partially Observable Text Environments,budget:5
+https://openalex.org/W7223292614,https://doi.org/10.48550/arxiv.2610.30491,2026-10-21,What the Trace Shows and What the Label Says: Auditing Behavioral Detectors in Agent Evaluation,conflict:20
+https://openalex.org/W7223296622,https://doi.org/10.48550/arxiv.2610.31303,2026-10-22,The Value of Memory in Language Agents,evidence:1
+https://openalex.org/W7223668994,https://doi.org/10.48550/arxiv.2610.31840,2026-10-22,SPECMEM: Accelerating Agentic Tool Calling via Live Memory Management,filler:21
+https://openalex.org/W7223814242,https://doi.org/10.48550/arxiv.2610.33274,2026-10-23,FlexA-Mem: Budget-Adaptive Agentic Memory for LLM Agents,compression:10
+https://openalex.org/W7223993642,https://doi.org/10.48550/arxiv.2610.33956,2026-10-25,Continual Learning Exam: Benchmarking Long-Horizon RSI and Experiential Learning in LLM Agents,lifelong:25
+https://openalex.org/W7223968193,https://doi.org/10.48550/arxiv.2610.34634,2026-10-25,AgentProofBench: Benchmarking Reusable Verifiers for Web Agents,lifelong:16
+https://openalex.org/W7224017542,https://doi.org/10.48550/arxiv.2610.34724,2026-10-26,Harness-Model Collaboration for Long-Horizon Continual Learning,lifelong:5
+https://openalex.org/W7223805841,https://doi.org/10.48550/arxiv.2610.34977,2026-10-26,Adaptive Memory Index Evolution for Agents,retrieval:18
+https://openalex.org/W7223800603,https://doi.org/10.48550/arxiv.2610.35488,2026-10-26,Benchmarking Coding Agents under Evolving Requirements,economy:10
+https://openalex.org/W7224952910,https://doi.org/10.48550/arxiv.2610.38573,2026-10-28,CALM: Conflict-Aware Lifecycle Memory Governance for Long-Horizon Language Agents,conflict:3 evidence:10
+https://openalex.org/W7224916649,https://doi.org/10.48550/arxiv.2610.38610,2026-10-28,Repairs for Whom? Evaluator-Executor Mismatch in Selecting Repairs for Failed LLM Agents,budget:30
+https://openalex.org/W7224911649,https://doi.org/10.48550/arxiv.2610.40227,2026-10-29,EpiAgent: Epistemic Self-Play for LLM Agents,online:27
+https://openalex.org/W7224856014,https://doi.org/10.48550/arxiv.2610.40350,2026-10-29,Don't Lose the Thread: Empowering Long-Horizon LLM Agents with Cognitive Resource Self-Allocation,stale:27
+https://openalex.org/W7225118770,https://doi.org/10.48550/arxiv.2610.41143,2026-10-30,TalentRL: Strategy-Guided Reinforcement Learning for Hierarchical Skill Routing,procedure:9
+https://openalex.org/W7225189030,https://doi.org/10.48550/arxiv.2611.01747,2026-11-01,"Evolving Memory, Learning to Meta-Control: Test-Time Adaptation for Experience-augmented LLM Agents",online:13
+https://openalex.org/W7225149015,https://doi.org/10.48550/arxiv.2611.02414,2026-11-02,SGR-OPSD: Learning from Subgoal Plans with Graph-Regularized Credit Assignment for Agentic Reinforcement Learning,budget:18
+https://openalex.org/W7225146624,https://doi.org/10.48550/arxiv.2611.02480,2026-11-02,Chain on Demand: Deferred Evidence Organization for Long-Term Conversational Memory,filler:17
+https://openalex.org/W7225242722,https://doi.org/10.48550/arxiv.2611.04003,2026-11-02,WASP-Mem: Let Agent Organize Procedural Memory. Human Spend Effort on Diagnosis,benchmark:24
+https://openalex.org/W7225275300,https://doi.org/10.48550/arxiv.2611.04077,2026-11-02,"From topology-optimization brief to solver-checked release: separating intent, admissibility and acceptance knowledge for language agents",evidence:24
+https://openalex.org/W7225335870,https://doi.org/10.48550/arxiv.2611.05636,2026-11-03,Route to Remember: Adaptive Memory Selection for LLM Agents,conflict:23
+https://openalex.org/W7225429170,https://doi.org/10.48550/arxiv.2611.07976,2026-11-05,QRAE: Query-Relevant Attention Entropy for Context Compression in DeepSearch Agents,compression:21
+https://openalex.org/W7225644829,https://doi.org/10.48550/arxiv.2611.08644,2026-11-05,Decision Context: Persistent Behavioral Learning for AI Agents,negative:7
+https://openalex.org/W7225637643,https://doi.org/10.48550/arxiv.2611.09662,2026-11-06,How Much Conversation History Does an AI Agent Need?,filler:12 abstain:25
+https://openalex.org/W7225993839,https://doi.org/10.48550/arxiv.2611.15600,2026-11-11,MemCredit: From Relevance to Utility for Decision-Time Memory in Long-Horizon Web Agents,failure:4 compression:22
+https://openalex.org/W7235660158,https://doi.org/10.48550/arxiv.2611.18639,2026-10-14,SynthDCB: World Distillation for Scalable Device Control Benchmarking,economy:1
+https://openalex.org/W7235807210,https://doi.org/10.48550/arxiv.2611.20605,2026-11-16,AdMem: Expectation-Grounded Procedural Memory for Long-Horizon Task-Solving Agents,procedure:15 transfer:4
+https://openalex.org/W7235312428,https://doi.org/10.48550/arxiv.2611.20759,2026-11-16,Instant Weight-Space Consolidation for Long-Term Memory in LLMs,update:23
+https://openalex.org/W7236096608,https://doi.org/10.48550/arxiv.2611.22102,2026-11-17,EvoDisco: Strategy Discovery for Evolving Agent Memory,budget:1
+https://openalex.org/W7236205287,https://doi.org/10.48550/arxiv.2611.22113,2026-11-17,RegimeCouncil: Paired-Evidence Routing For Memory Conflict Governance In LLM Agents,stale:9 conflict:8 navigation:16
+https://openalex.org/W7236664864,https://doi.org/10.48550/arxiv.2611.23564,2026-11-17,LProp: Propagating Latent Uncertainty through Evidence-Conditioned Belief Revision in LLM Agents,stale:25
+https://openalex.org/W7237164003,https://doi.org/10.48550/arxiv.2611.25235,2026-11-18,Some Memories Must Fade: Persistence and Decay of User Memories in Model Parameters,abstain:21
+https://openalex.org/W7237243766,https://doi.org/10.48550/arxiv.2611.26435,2026-11-19,Aggron: Aggressive Compression of Agentic KV Caches during Head-of-Line Stalls in the Request Queue,compression:27
+https://openalex.org/W7238811302,https://doi.org/10.48550/arxiv.2611.26910,2026-11-19,"AstronautBench: Measuring Agent Self-Improvement Across Episodes Through Knowledge, Evidence, and Progress",navigation:10
+https://openalex.org/W7239353291,https://doi.org/10.48550/arxiv.2611.30412,2026-11-23,DMC-5: Dual-Model Collaboration with Cache-aware Context Compression for Long-horizon Agents,compression:15
+https://openalex.org/W7239888187,https://doi.org/10.48550/arxiv.2611.31800,2026-11-24,Learning Compact State Abstractions for LLM Agents,filler:16 transfer:11
+https://openalex.org/W7240038526,https://doi.org/10.48550/arxiv.2611.33822,2026-11-25,MetaDecomp: Adaptive Task Decomposition via Meta-Learned Procedural Memory,procedure:3 transfer:2 craft:18 benchmark:3
+https://openalex.org/W7240040638,https://doi.org/10.48550/arxiv.2611.34762,2026-11-25,TASK Memory: Beyond Text-Only Memory with Activation Steering and Knowledge Editing against Memory Hallucination,filler:25
+https://openalex.org/W7241582857,https://doi.org/10.48550/arxiv.2611.36935,2026-11-27,G-Skill: Graph-Grounded Skill Evolution for Agentic Reinforcement Learning,skills:28 control:3
+https://openalex.org/W7242009802,https://doi.org/10.48550/arxiv.2611.38541,2026-11-28,Self-Simulation as Knowledge Restatement in LLM Agents,placebo:2
+https://openalex.org/W7241972227,https://doi.org/10.48550/arxiv.2611.40408,2026-11-30,Pushing the Error Frontier: Recursive Self-Improvement of Long-Horizon Agents via Frontier-Aligned Self-Distillation,procedure:24
+https://openalex.org/W7241973616,https://doi.org/10.48550/arxiv.2611.41328,2026-11-30,TextCraft: A Text-Native Strategy Benchmark and Training Ground for Language Models,craft:2
+https://openalex.org/W7242029938,https://doi.org/10.48550/arxiv.2612.00604,2026-12-01,Benchmarking Continual Learning in Orchestration Agents,lifelong:10
+https://openalex.org/W7242171457,https://doi.org/10.48550/arxiv.2612.01258,2026-12-01,"MOV-Evol: Evolving Procedural Memory for Agents Through Maturation, Orchestration, and Valuation",procedure:6
+https://openalex.org/W7242119047,https://doi.org/10.48550/arxiv.2612.01870,2026-12-01,ReBranch: Self-Evolving Agents through Retrospective Branching,transfer:5 failure:10
+https://openalex.org/W7242456599,https://doi.org/10.48550/arxiv.2612.03272,2026-12-02,Beyond the Rollout Group: Training Language Agents with Credit from Past Decisions,retrieval:2
+https://openalex.org/W7242542607,https://doi.org/10.48550/arxiv.2612.05100,2026-12-03,From Intervention to Skill: Evolving Small--large Language Model Collaboration,transfer:14
+https://openalex.org/W7247747646,https://doi.org/10.48550/arxiv.2612.07398,2026-12-04,Rethinking Agent Skill Orchestration: Do we Need to Compile Skills Before Each Execution?,placebo:8 transfer:24
+https://openalex.org/W7247812698,https://doi.org/10.48550/arxiv.2612.08883,2026-12-05,From Refined Skills to Better Agents: Rewarding Skill Adherence,skills:16
+https://openalex.org/W7248764519,https://doi.org/10.48550/arxiv.2612.11426,2026-12-07,Towards Collaborative Intelligence: A Roadmap of Multi-Agent Collaboration,craft:30
+https://openalex.org/W7248880101,https://doi.org/10.48550/arxiv.2612.12325,2026-12-08,Inferential Theory of Learning as a Framework for Test-Time Computation in Foundation Models,retrieval:13
+https://openalex.org/W7250277604,https://doi.org/10.48550/arxiv.2612.15536,2026-08-30,Scaling Enterprise Cloud Agents to Thousands of APIs: An Empirical Study of Agent Architecture and MCP Tool Boundaries,economy:24
+https://openalex.org/W7133201869,https://doi.org/10.52202/075280-1480,2023-01-01,"Describe, Explain, Plan and Select: Interactive Planning with LLMs Enables Open-World Multi-Task Agents",skills:30
+https://openalex.org/W7133189646,https://doi.org/10.52202/075280-3419,2023-01-01,Large Language Models Are Semi-Parametric Reinforcement Learning Agents,online:4
+https://openalex.org/W4415795620,https://doi.org/10.52202/079017-3646,2024-01-01,Agent Planning with World Knowledge Model,failure:16
+https://openalex.org/W4407759090,https://doi.org/10.52202/085713-0593,2025-01-01,A-Mem: Agentic Memory for LLM Agents,online:8
+https://openalex.org/W4415332983,https://doi.org/10.52202/085713-3451,2025-01-01,Agentic Plan Caching: Test-Time Memory for Fast and Cost-Efficient LLM Agents,workflow:12
+https://openalex.org/W4415288389,https://doi.org/10.52202/085713-5491,2025-01-01,The Lighthouse of Language: Enhancing LLM Agents via Critique-Guided Improvement,craft:20
+https://openalex.org/W7131815498,https://doi.org/10.5281/zenodo.18798226,2026-02-27,Experiential vs Synthetic Memory in Long-Running AI Agents: A Controlled Experiment in Software Development,filler:23
+https://openalex.org/W7141486979,https://doi.org/10.5281/zenodo.19250205,2026-03-27,Context Codec: Rate-Distortion Optimization for Persistent LLM State,filler:29
+https://openalex.org/W7143333010,https://doi.org/10.5281/zenodo.19334051,2026-03-30,Think Before You Act: A Cognitive Gating Protocol for Reliable AI Agents,belief:25
+https://openalex.org/W7151483360,https://doi.org/10.5281/zenodo.19454218,2026-04-07,Qualixar OS: A Universal Operating System for AI Agent Orchestration,belief:17
+https://openalex.org/W7154449004,https://doi.org/10.5281/zenodo.19597158,2025-01-01,"Multi-Agent LLM Systems: Architectures, Coordination, and Evaluation in the Agentic AI Era of 2025",belief:9
+https://openalex.org/W7160428460,https://doi.org/10.5281/zenodo.20057985,2026-05-06,Attention Is Not Continuity: Mnestic Continuity as a Trace-Theoretic Substrate for Autonomous LLM Agents,workflow:19
+https://openalex.org/W7160665232,https://doi.org/10.5281/zenodo.20088788,2026-05-08,Recursive Self-Indexed Correction Chains: A Mnestic Substrate for World-Model Compounding in Autonomous LLM Agents,stale:29
+https://openalex.org/W7160759159,https://doi.org/10.5281/zenodo.20106002,2026-05-10,The Two-Field Hypothesis: From Token Attraction to Trust Survival in Large Language Models,abstain:30
+https://openalex.org/W7161402877,https://doi.org/10.5281/zenodo.20246106,2026-05-16,Modern LLM Agents Are Cognitively Powerful but Immunologically Naive.,conflict:28
+https://openalex.org/W7163654612,https://doi.org/10.5281/zenodo.20562106,2026-06-05,MARVEL: A Framework for Verified Experiential Learning in Multi-Agent Autonomous Systems — A Position Paper,belief:26
+https://openalex.org/W7163823715,https://doi.org/10.5281/zenodo.20577662,2026-06-07,"Files as Memory, Modes as Principals: Lessons from Building a Local-First Personal Agent Without a Framework",belief:29
+https://openalex.org/W7165906364,https://doi.org/10.5281/zenodo.20842692,2026-06-25,Lamarckian Scars: Inheritable Runtime Constraints for Persistent LLM Agents,conflict:13
+https://openalex.org/W7166583682,https://doi.org/10.5281/zenodo.21043085,2026-06-29,Agentic Finance: Architecting and Governing Agentic Trading System,belief:6
+https://openalex.org/W7166715015,https://doi.org/10.5281/zenodo.21051598,2026-06-30,"Known, Not Scaled: Why Capability Alone Does Not Explain Individuation in Language Agents",evidence:11
+https://openalex.org/W7166652779,https://doi.org/10.5281/zenodo.21052694,2026-06-30,"Formed, Not Stored: Testing Relational Identity Formation in Long-Horizon Language Agents",evidence:2
+https://openalex.org/W7166720721,https://doi.org/10.5281/zenodo.21053287,2026-06-30,"Inherited, Not Remembered: Lifecycle Consolidation for Successor Language Agents",evidence:9
+https://openalex.org/W7167219117,https://doi.org/10.5281/zenodo.21175565,2026-07-03,"When Should Experience Become Parameters? Selection, Not Volume, Governs Online Experience Consolidation in LLM",procedure:28 transfer:28
+https://openalex.org/W7168085986,https://doi.org/10.5281/zenodo.21323876,2026-07-12,SCM: Lifecycle Memory for Language Agents,evidence:5
+https://openalex.org/W7168351457,https://doi.org/10.5281/zenodo.21375428,2026-07-15,The Ledger Knows What the Weights Know: Entity-Level Parametric Memory with Provenance Guarantees for LLM Agents,conflict:24
+https://openalex.org/W7169759217,https://doi.org/10.5281/zenodo.21452221,2026-07-20,"Verification-First Self-Repair for LLM Agents: A Detect–Repair–Verify Benchmark, Runtime Wrapper, Cross-Model Replication, and Component Ablation",conflict:6
+https://openalex.org/W7170135519,https://doi.org/10.5281/zenodo.21494192,2026-07-22,WisdomBench-V5: Token-Balanced Matched-Failure Benchmark and Reviewer Artifact,evidence:28
+https://openalex.org/W7170143906,https://doi.org/10.5281/zenodo.21505130,2026-07-23,The Dark Room in the Reward Channel: How Dense Prediction Rewards Destroy LLM Agents under Group-Normalized RL—and What Actually Works,placebo:3
+https://openalex.org/W7171020866,https://doi.org/10.5281/zenodo.21566131,2026-07-25,The Field Address: Why New LLM Field Theories Keep Rediscovering Locations LLF Already Named,abstain:18
+https://openalex.org/W7201986951,https://doi.org/10.5281/zenodo.21852817,2026-08-08,"Run artifacts for ""Ground Truth First: A Longitudinal Evaluation Instrument for Agent Memory, and the Tenure Crossover in Memory-Architecture Rankings"" (arXiv:2607.21962)",filler:1
+https://openalex.org/W7201981489,https://doi.org/10.5281/zenodo.21852818,2026-08-08,"Run artifacts for ""Ground Truth First: A Longitudinal Evaluation Instrument for Agent Memory, and the Tenure Crossover in Memory-Architecture Rankings"" (arXiv:2607.21962)",filler:2
+https://openalex.org/W7201978355,https://doi.org/10.5281/zenodo.21855187,2026-08-08,The Anchor Protects What It Names: The Immutability Law for Source-Blind Recursive Memory,filler:22
+https://openalex.org/W7204706458,https://doi.org/10.5281/zenodo.22182349,2026-08-31,"Newer Is Not Truer: Three Presuppositions Behind the Recency Rule in Long-Term Agent Memory, and Why Retaining Both Records Relocates the Decision Rather Than Making It",conflict:26
+https://openalex.org/W7212617148,https://doi.org/10.5281/zenodo.22748436,2026-09-14,"The Reassessment That Did Not Travel: What the 2020 Arcade Result About Exploration Bonuses Establishes, the Six Conditions That Made It Informative, and Which of Them the Language-Model Revival Drops",placebo:15
+https://openalex.org/W7213393592,https://doi.org/10.5281/zenodo.22798758,2026-09-16,"A Lesson Is an Untested Counterfactual: The Three Claims Inside a Stored Agent Failure Memory, Which of Them Anything Checks, and Why Every Published Retention Rule Keys on a Proxy",failure:15
+https://openalex.org/W7213603518,https://doi.org/10.5281/zenodo.22831763,2026-09-18,Executable Epistemic Contracts in Deterministic Agent Simulation: The ENIGMA Architecture,belief:16
+https://openalex.org/W7223778190,https://doi.org/10.5281/zenodo.22941757,2026-09-24,"Typed Decisions in Agent Memory: Where They Help, Where They Don't, and What It Costs",filler:6
+https://openalex.org/W7223770379,https://doi.org/10.5281/zenodo.22966163,2026-09-25,"Potion: Constant Context over Growing Histories, and What a Memory Leaderboard Measures",evidence:30
+https://openalex.org/W7214556581,https://doi.org/10.5281/zenodo.22993747,2026-01-01,Agentic Reasoning for Large Language Models: A Comprehensive Survey and Critical Analysis,belief:21
+https://openalex.org/W7214557056,https://doi.org/10.5281/zenodo.22994111,2025-01-01,MemEvolve: The Meta-Evolutionary Horizon of Agentic Memory Systems and the Transition from Static to Self-Improving Cognitive Architectures,navigation:13
+https://openalex.org/W7214738358,https://doi.org/10.5281/zenodo.23043281,2026-09-29,"Cognia: Verifiable Agent Experience, Runtime Continuity, and Reusable Skills for Long-Lived AI Agents",negative:25
+https://openalex.org/W7215030391,https://doi.org/10.5281/zenodo.23072657,2026-10-01,How Well Do Agent Failure Taxonomies Travel? A Cross-Dataset Empirical Analysis of Failure Labels in Public Agent Trajectory Datasets,failure:13
+https://openalex.org/W7216031386,https://doi.org/10.5281/zenodo.23105778,2026-10-02,The Missing Unconscious: Do Large Language Models Already Possess Consciousness-Like Functionality?,conflict:15
+https://openalex.org/W7220357627,https://doi.org/10.5281/zenodo.23170702,2026-10-06,"History Is Not Memory: Stake, continual learning, and persistent AI agents",evidence:27
+https://openalex.org/W7220456584,https://doi.org/10.5281/zenodo.23174117,2026-10-06,"Age Is Not Evidence of Staleness: A Recency Decay Is a One-Rate Survival Model, the Rate Belongs to the Fact Rather Than the Clock, and the Silent Change Only a Rate Could Catch Is the Case No Agent-Memory Benchmark Scores",conflict:14
+https://openalex.org/W7220964229,https://doi.org/10.5281/zenodo.23200542,2026-10-05,"Multimodal large language models, LLM agents, behavioral safety, agent security, prompt injection, safety evaluation",navigation:18
+https://openalex.org/W7223758630,https://doi.org/10.5281/zenodo.23226981,2026-10-07,Selective Verification of Stale Memory in LLM Agents: Design and Pilot of a Pre-registered Study,stale:1
+https://openalex.org/W7220934534,https://doi.org/10.5281/zenodo.23248703,2026-10-08,Context Compaction for Long-Horizon LLM Agents: A Survey,online:30
+https://openalex.org/W7221152017,https://doi.org/10.5281/zenodo.23259661,2026-10-09,"Autonomous Agentic AI Frameworks and Multi-Agent Collaboration: Architectures, Consensus Protocols, and Quantitative Benchmarks",belief:11
+https://openalex.org/W7222513256,https://doi.org/10.5281/zenodo.23427117,2026-10-17,More Sessions Choose a Temporary Fallback After a Replayed Agent Memory Summary Than After the Run Log,filler:8
+https://openalex.org/W7222914794,https://doi.org/10.5281/zenodo.23469829,2026-10-19,STRATA: Stress-Testing AI Systems on Evolving Organizational Context,abstain:6
+https://openalex.org/W7223246107,https://doi.org/10.5281/zenodo.23572140,2026-10-23,"The Agent Is Its Record: exact copies, no hidden carrier, and what writing to memory does to a continually learning language agent",evidence:16
+https://openalex.org/W7225088496,https://doi.org/10.5281/zenodo.23898212,2026-11-02,Agentic Quantum Architecture (AQA): A Formal Hybrid Architecture for Agentic Quantum–Classical Computation,belief:12
+https://openalex.org/W7225465280,https://doi.org/10.5281/zenodo.24035633,2026-11-07,Beyond Idle Compliance: The Claim–State Gap in Long-Horizon LLM Agents,stale:23
+https://openalex.org/W7237845667,https://doi.org/10.5281/zenodo.24434186,2026-11-22,GOALGUARD: Autonomous Goal-Drift Detection & Correction,compression:28
+https://openalex.org/W7239409431,https://doi.org/10.5281/zenodo.24486697,2026-11-24,"Palimpsestic Sovereignty: Data Security, Memory Theft, and Cognitive Data Wars in the Long-Horizon Agentic Era",filler:15
+https://openalex.org/W7240213947,https://doi.org/10.5281/zenodo.24574879,2026-11-27,The Library Is Not Memory: File-Native Epistemic Governance for Persistent LLM Workspaces,abstain:11
+https://openalex.org/W7240253498,https://doi.org/10.5281/zenodo.24580640,2026-11-27,"Symmetric Memory for Language Agents: Temporal Representation, Computational Recoverability, and Governed Memory-State Dynamics",evidence:6
+https://openalex.org/W7241648819,https://doi.org/10.5281/zenodo.24667683,2026-11-30,"DIGITAL TECHNOLOGICAL LIFE AND AUTONOMOUS INTELLIGENCE EVOLUTION FAMILY 07 · F061–F070 · Integrated Scientific Technical Notebook · Research Working Edition v1.0 White Rainbow Era · 33 × STARLI Let computation explore the unknown. Let knowledge renew its possibilities. Let technology safeguard the freedom of life. Let civilization always retain the ability to open another door. Let beauty have the ability to continue happening. Prospective scientific technical notebook. Candidate relations and synthetic examples only. No consciousness, sentience, biological life or deployed autonomous control is established. Ten flagship studies F061 | Operational mathematical definition of digital technological life Primary endpoint: normalized witness MAE (dimensionless). Minimum prototype: offline state-machine benchmark with blinded functional tests. Strong comparator: Fixed nonadaptive program under same tasks. Independent stop: missing reference, scope, resource or integrity; no specificity if the rival (Anthropomorphic scoring and task selection) remains indistinguishable. F062 | AI state perception and self-modeling Primary endpoint: normalized witness MAE (dimensionless). Minimum prototype: sandbox diagnostic logs with concealed faults. Strong comparator: Calibrated external diagnostic model. Independent stop: missing reference, scope, resource or integrity; no specificity if the rival (Self-report without access to true internal state) remains indistinguishable. F063 | Long-term memory and knowledge updating of autonomous intelligence Primary endpoint: normalized witness MAE (dimensionless). Minimum prototype: synthetic evolving facts with timestamped truth. Strong comparator: Versioned database with retrieval rules. Independent stop: missing reference, scope, resource or integrity; no specificity if the rival (Stale facts and evaluation leakage) remains indistinguishable. F064 | Distributed collaborative reasoning among multiple agents Primary endpoint: normalized witness MAE (dimensionless). Minimum prototype: offline multi-agent puzzle suite with exact answers. Strong comparator: Best single agent at equal compute and evidence. Independent stop: missing reference, scope, resource or integrity; no specificity if the rival (Duplicated errors and shared training) remains indistinguishable. F065 | Environmental adaptation and generalization of digital intelligence Primary endpoint: normalized witness MAE (dimensionless). Minimum prototype: sandbox tasks with held-out environment changes. Strong comparator: Fixed robust model. Independent stop: missing reference, scope, resource or integrity; no specificity if the rival (Test-time leakage and shift severity mismatch) remains indistinguishable. F066 | AI error detection and autonomous correction Primary endpoint: normalized witness MAE (dimensionless). Minimum prototype: synthetic erroneous outputs with hidden validators. Strong comparator: External validator and retry. Independent stop: missing reference, scope, resource or integrity; no specificity if the rival (New regressions and false corrections) remains indistinguishable. F067 | Artificial life simulation and virtual ecological evolution Primary endpoint: normalized witness MAE (dimensionless). Minimum prototype: sandbox toy digital ecosystem without external access. Strong comparator: Neutral mutation and drift simulation. Independent stop: missing reference, scope, resource or integrity; no specificity if the rival (Fitness definition and stochastic founder effects) remains indistinguishable. F068 | Generational updating and capability retention of digital intelligence Primary endpoint: normalized witness MAE (dimensionless). Minimum prototype: versioned offline task suite with sealed old and new tests. Strong comparator: Frozen earlier version. Independent stop: missing reference, scope, resource or integrity; no specificity if the rival (Benchmark memorization and task drift) remains indistinguishable. F069 | Resource and authority constraints on autonomous intelligence evolution Primary endpoint: normalized witness MAE (dimensionless). Minimum prototype: toy permission simulator with synthetic identities. Strong comparator: Static deny-by-default sandbox. Independent stop: missing reference, scope, resource or integrity; no specificity if the rival (Unlogged attempts and ambiguous permissions) remains indistinguishable. F070 | Verifiability and refutation boundaries of digital technological life Primary endpoint: normalized witness MAE (dimensionless). Minimum prototype: offline functional comparison with independent stop switch. Strong comparator: Ordinary fault-tolerant software. Independent stop: missing reference, scope, resource or integrity; no specificity if the rival (Metaphorical labels and missing falsifiers) remains indistinguishable. Zenodo research description This family develops operational functional definitions, diagnostic state estimation, time-indexed memory, distributed reasoning, adap",update:18
+https://openalex.org/W7244384678,https://doi.org/10.5281/zenodo.24878435,2026-12-06,"A Stored Lesson Is Not a Standing Instruction: What the Harm of Always-On Failure Lessons in Language-Model Agents Establishes, Why Evolving-Playbook Results Point the Other Way, and the Controls That Would Separate Misfire From Context Load",control:9
+https://openalex.org/W7247700868,https://doi.org/10.5281/zenodo.24958779,2026-12-07,"Beyond Raw Event Logs in Agent Memory: Snapshot-Isolated SQL, Polarity-Aware State Supersession, and Zero-Model Compiler Self-Tuning",filler:4
+https://openalex.org/W7250207506,https://doi.org/10.5281/zenodo.25039855,2026-12-10,"The Synthetic Mind: Identity, Substrate Swaps, and Self-Written Memory in One Long-Running LLM Agent",filler:13 stale:30
+https://openalex.org/W7250203770,https://doi.org/10.5281/zenodo.25062251,2026-12-10,"NeoCore: Zero-Model-Call, Governed Recall for a Long-Term Memory Shared Across AI Coding Agents",update:29
+https://openalex.org/W7250353891,https://doi.org/10.5281/zenodo.25090813,2026-12-11,"Calibrated Decision Models for Edge Verification, Retrieval, and Open-World Claim Evaluation in Knowledge Graphs",abstain:20
+https://openalex.org/W7248764014,https://doi.org/10.54254/2755-2721/2027.melb39936,2026-12-08,"Large Language Model Driven NPC Memory Mechanism for Long-Range Conversation Consistency: Methods, Benchmarks and Challenges",conflict:4
+https://openalex.org/W7162689478,https://doi.org/10.55248/gengpi.07.0526.d13243,2026-05-01,Securing Agentic AI Systems Against Prompt Injection and Memory Poisoning,belief:20
+https://openalex.org/W7208835751,https://doi.org/10.62177/apemr.v3i4.1704,2026-09-05,Compression Remembers the Detour: How Context Compression Amplifies Off-Task Content and Derails LLM Agents,compression:13
+https://openalex.org/W4414769252,https://doi.org/10.62891/cab341c3,2025-10-03,"Cognito: A Formally Verifiable, Metacognitively-Governed Architecture for Trustworthy Agentic AI",belief:19
+https://openalex.org/W7221053558,https://doi.org/10.63689/2993-7159.1369,2026-09-30,A Neutrosophic Memory-Integrity Calculus for Contradiction-Preserving Persistent AI Agents,conflict:18
+https://openalex.org/W4416374281,https://doi.org/10.65109/vlua1303,2026-05-24,LEGOMem: Modular Procedural Memory for Multi-agent LLM Systems for Workflow Automation,benchmark:11
+https://openalex.org/W7243985950,https://doi.org/10.83249/j3ar-ej62,2026-12-05,Beyond Recall Accuracy: Evaluating Integrity and Crash Continuity in Persistent Memory for Tool-Using Language Agents,evidence:12
+https://openalex.org/W7204017802,,2026-06-26,Agent-System Interface Designs for Enterprise Applications: A Comparative Empirical Study,economy:18
+https://openalex.org/W7217924523,,2026-04-10,Concept drift monitoring and continual learning in production AI systems: an empirical cost–benefit comparison of detection methods and adaptation strategies,lifelong:28
+https://openalex.org/W7220027987,,2026-09-01,"Remembering Beyond the Context Window: The Capacity, Consistency, and Control Gaps in Long-Term Memory for LLM Agents",update:26
+https://openalex.org/W7238607307,,2026-09-29,LightWM: Training-Free Hierarchical Working Memory for Small Language Model Agents,budget:7
+https://openalex.org/W7238702055,,2026-09-29,LINGUA: Bridging the Grounding Gap in VideoQA via Typed Memory and Belief-State Reasoning,belief:3
