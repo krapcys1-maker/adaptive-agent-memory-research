@@ -322,3 +322,15 @@ Paramesh-Aennam, doge-th) surfaced in web search; they are copies of this projec
 11. Web (extended): "sham OR placebo prompt control in-context learning ..." -> no agent-memory placebo; ICL length-matched controls in other settings (2610.12942, 2608.18379, not verified).
 12. OpenAlex search "placebo control memory language model agent" (2024+) -> nothing relevant.
 13. Web: "irrelevant context added to LLM agent prompt ... text game" -> 2411.12828.
+
+## Supplement to the 9 December review (13 December 2026)
+
+The four additional entries bring the bibliography to 83. These sources motivate future controls.
+None contributes observations to the pooled estimates.
+
+| BibTeX key | Source checked | Relevance to the appendix |
+|---|---|---|
+| wang2026metadecomp | [MetaDecomp](https://arxiv.org/abs/2611.33822) | Revise a plan after feedback. |
+| kim2026bmem | [B-MEM](https://arxiv.org/abs/2612.16400) | Check skill applicability against inferred state. |
+| zhou2026spem | [SPEM](https://arxiv.org/abs/2610.26995) | Account for tokens and runtime of composed skills. |
+| teodorowski2026stale | [Tested, Empty, Built Anyway](https://doi.org/10.5281/zenodo.25143782) | Separate observations, acknowledgements and subsequent actions. This preprint covers a single synthetic task family. |

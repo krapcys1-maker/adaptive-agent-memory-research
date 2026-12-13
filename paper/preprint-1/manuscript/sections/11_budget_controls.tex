@@ -1,0 +1,91 @@
+\section{Exploratory deadline and control checks}
+\label{app:budgetcontrols}
+
+We re-score existing trajectories by the first winning step. A missing win is a failure through
+the recorded horizon. The analyses below use the original prompts. They cannot establish how an
+agent would adapt its plan if given a different limit. The earlier endpoints determine the original
+decisions. Code and tests are in \texttt{scripts/audit\_budget\_controls.py} and
+\texttt{tests/test\_audit\_budget\_controls.py} at the repository root.
+
+\paragraph{RULE-V2 [B1].} Compare expert examples with the bare rule on the same games.
+For each game subtract the binary expert-minus-rule difference at 50 steps from the difference at 20.
+A positive mean indicates a narrower lead at the later endpoint.
+For Haiku, expert and rule won \ev{budget/haiku/retrieved_task/20} and \ev{budget/haiku/type_rule_bare/20}
+of \ev{RuleD/n} games by 20, then \ev{budget/haiku/retrieved_task/50} and \ev{budget/haiku/type_rule_bare/50}
+by 50. The paired reduction was \ev{budget/haiku/change} (\ev{budget/haiku/ci}).
+For Qwen the corresponding counts were \ev{budget/qwen/retrieved_task/20} and
+\ev{budget/qwen/type_rule_bare/20} of \ev{RuleQ/n}, then \ev{budget/qwen/retrieved_task/50} and
+\ev{budget/qwen/type_rule_bare/50}. The paired reduction was \ev{budget/qwen/change}
+(\ev{budget/qwen/ci}). Similar final totals need not represent the same wins.
+
+Following \href{https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/84#issuecomment-7643864565}{@alexein-taha} in \rec{84}, Table~\ref{tab:stepscommon} separates solving from time among
+successes. In a separate pairwise comparison with no memory, of \ev{discordant/retrieved_task/only}
+Haiku games won by expert examples but missed by no memory at step 20, no memory won
+\ev{discordant/retrieved_task/caught} by step 50. In the reverse direction, of
+\ev{discordant/none/only} games won by no memory but missed by expert examples at step 20,
+expert examples won \ev{discordant/none/caught} by step 50.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Exploratory Haiku RULE-V2 step counts. The common set contains the \ev{common/n}
+games solved within 20 steps by all four arms listed. Conditioning on success selects easier games.}
+\label{tab:stepscommon}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Arm & Wins by step 20 & Mean steps on own wins & Mean on common wins \\
+\midrule
+Expert & \ev{early/retrieved_task/n} & \ev{early/retrieved_task/mean} & \ev{common/retrieved_task} \\
+Own successes & \ev{early/retrieved_self/n} & \ev{early/retrieved_self/mean} & \ev{common/retrieved_self} \\
+Filler & \ev{early/placebo/n} & \ev{early/placebo/mean} & \ev{common/placebo} \\
+No memory & \ev{early/none/n} & \ev{early/none/mean} & \ev{common/none} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{RT-SWAP [B1].} At $\lceil 1.25L\rceil$ steps for an expert path of length $L$,
+retrieval solved \ev{swap/early/retrieved_task} and filler \ev{swap/early/placebo} of \ev{TCS/n} units.
+At $2L$ the numbers were \ev{swap/late/retrieved_task} and \ev{swap/late/placebo}. Of
+\ev{swap/retrieved_task/only} units won only by retrieval at the first deadline, filler won
+\ev{swap/retrieved_task/caught} by $2L$. Of \ev{swap/placebo/only} early filler-only wins,
+retrieval won \ev{swap/placebo/caught} by $2L$. Both arms approach a ceiling. These late counts are
+descriptive. The target-clustered analysis in the main report applies to the original endpoint.
+
+\paragraph{Heating and the control [B2, exploratory].}
+We selected heating after inspecting outcomes for each of the six ALFWorld types against
+its complement in the filler comparison and examining the transform grouping.
+For each of the three contrasts, we averaged
+the within-game differences over A, SELFBANK and RULE-V2 and gave each distinct game equal weight,
+including the disjoint REP games. This gives \ev{pooled/heat/placebo-none/n} heating games on
+\ev{pooled/heat/placebo-none/floors} floor plans and \ev{pooled/other/placebo-none/n} other games on
+\ev{pooled/other/placebo-none/floors} plans. Table~\ref{tab:heatcontrol} shows why both baselines matter.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Exploratory Haiku comparisons by step 20, after averaging repeats. All intervals are
+descriptive. They omit selection, multiplicity and sampling across model runs.}
+\label{tab:heatcontrol}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Contrast & Heating (exploratory) & Remaining types (exploratory) \\
+\midrule
+Filler minus none & \ev{pooled/heat/placebo-none/diff} \ev{pooled/heat/placebo-none/ci} & \ev{pooled/other/placebo-none/diff} \ev{pooled/other/placebo-none/ci} \\
+Expert minus filler & \ev{pooled/heat/retrieved_task-placebo/diff} \ev{pooled/heat/retrieved_task-placebo/ci} & \ev{pooled/other/retrieved_task-placebo/diff} \ev{pooled/other/retrieved_task-placebo/ci} \\
+Expert minus none & \ev{pooled/heat/retrieved_task-none/diff} \ev{pooled/heat/retrieved_task-none/ci} & \ev{pooled/other/retrieved_task-none/diff} \ev{pooled/other/retrieved_task-none/ci} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For both ALFWorld analyses above, let $s_g$ sum the centred game differences on floor plan $g$.
+We report the mean plus or minus $1.96\sqrt{G\sum_g s_g^2/(G-1)}/N$ for $N$ games on $G$ plans.
+This does not test a between-group interaction. Filler length, game mix and model variability could
+all contribute. We invite independent checks in \rec{356}, \rec{376} and \rec{377}.
+
+\paragraph{Follow-up questions.}
+MetaDecomp revises a plan in response to feedback \citep{wang2026metadecomp}.
+B-MEM checks skills against an inferred state \citep{kim2026bmem}. SPEM measures the token and
+runtime costs of skill composition \citep{zhou2026spem}. These studies motivate testing which
+steps an agent can safely omit and measuring the cost of the check.
+In a separate preprint, \citet{teodorowski2026stale} reports that some agents in a
+synthetic workshop acknowledged an unavailable ingredient but still chose the route requiring it.
+This motivates measuring observations, statements and actions separately. That task family
+provides no direct evidence for the mechanism in ALFWorld.

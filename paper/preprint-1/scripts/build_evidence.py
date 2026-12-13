@@ -1031,6 +1031,9 @@ def main():
     corrected.update(consistency_analyses.cluster_verdicts(cluster))
     findings_tex = table_findings(progs, corrected)
 
+    import budget_supplement
+    extra.update(budget_supplement.run(sys.modules[__name__], progs))
+
     import review_analyses  # analyses added in response to the reviewer roles
     extra.update(review_analyses.run(sys.modules[__name__], progs, cells))
 

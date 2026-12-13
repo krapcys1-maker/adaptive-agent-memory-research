@@ -6,8 +6,10 @@ Legend: [x] done · [ ] open · [~] partly done · **(O)** needs the owner's dec
 
 - [x] Every empirical number in the text comes from `\ev{}`, built from public packages. The static check flags
   hand-typed decimals.
-- [x] The lab's intervals are reproduced: 124/124 checks in `derived/CHECKS.md` (65 Wald intervals, 3 EM7 bootstrap
-  intervals recomputed exactly, 12 checks of the Qwen3-4B repeat of RULE-V2 against its package, protocol timing against the end and, where recorded, the start of measurement).
+- [x] All 127/127 checks pass in `derived/CHECKS.md`. The 124 base checks include 65 Wald intervals, 3 EM7 bootstrap
+  intervals recomputed exactly, 12 checks of the Qwen3-4B repeat of RULE-V2 against its package, and protocol timing
+  against the end and, where recorded, the start of measurement. The three appendix checks compare paired
+  changes with win totals in both RULE-V2 runs and confirm early RT-SWAP outcomes from winning steps.
 - [ ] **(O)** The hash-only instrument files of HARD-V1, EM7 and COMPOUND-V1B are published (M13, `tab_instruments`).
 - [x] Programs without a public package print PENDING. Since 2026-12-09 REP-T20-V1B, SELFBANK-V1 and RULE-V2 are
   published; RULE-V2 is in the text (C16, C17), and since 2026-12-13 so are REP-T20-V1B (C20) and SELFBANK-V1 (C21).
@@ -27,7 +29,7 @@ Legend: [x] done · [ ] open · [~] partly done · **(O)** needs the owner's dec
 
 ## Scope and novelty
 
-- [x] Literature review on OpenAlex/arXiv (`registers/literature_review.md`), with 79 verified BibTeX entries (21 not
+- [x] Literature review on OpenAlex/arXiv (`registers/literature_review.md`), with 83 verified BibTeX entries (21 not
   yet cited; prune before submission).
 - [x] No priority claim for retrieved walkthroughs or for placebo controls. Jia & Li, MemCryst, SkillRSI and the
   self-simulation study are cited as prior work.
@@ -57,8 +59,7 @@ Legend: [x] done · [ ] open · [~] partly done · **(O)** needs the owner's dec
 ## Technical
 
 - [x] Reproduction instructions (`REPRODUCE.md`).
-- [~] The LaTeX compiles. **Untested:** no TeX distribution is installed on the build machine. Only the static check
-  has run.
+- [x] Built with Tectonic and BibTeX after fixing the verification notes. Independent clean-clone testing remains welcome in #345.
 - [ ] CITATION.cff and a release with a DOI, after the author list is final.
 - [ ] arXiv category and licence **(O)**: suggested cs.CL, with cs.AI and cs.LG as cross-lists; CC BY 4.0.
 - [x] AI-tool disclosure (§8). AI systems are not listed as authors.
