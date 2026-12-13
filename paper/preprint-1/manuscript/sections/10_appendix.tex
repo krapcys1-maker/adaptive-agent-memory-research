@@ -3,8 +3,9 @@
 \begin{table}[h]
 \centering\scriptsize
 \caption{Every contrast computed from the packages: 95\% Wald interval, wins/losses, and the laboratory's automatic
-paired Wald interval at its critical value with its state. For EM7 and COMPOUND-V1B the binding registered analysis is
-a bootstrap (Section~\ref{sec:methods}), so their states here are not the binding verdicts; contrasts the laboratory
+paired Wald interval at its critical value with its state. For EM7, COMPOUND-V1B and RT-SWAP-V1 the binding registered
+analysis is a bootstrap (Section~\ref{sec:methods}, Table~\ref{tab:cluster}), so their states here are not the binding
+verdicts; contrasts the laboratory
 did not publish are computed by us at its critical value; a state is meaningless for an arm with a measurement
 problem (V6 \arm{retrieved\_plan}).}
 \label{tab:contrasts}
@@ -15,7 +16,9 @@ problem (V6 \arm{retrieved\_plan}).}
 \label{app:hypotheses}
 \begin{table}[h]
 \centering\scriptsize
-\caption{Registered expected states and the laboratory's verdicts, including refuted ones (finding objects). One arm
+\caption{Registered expected states and the laboratory's automatic verdicts, including refuted ones (finding objects).
+Where an erratum or an interval clustered by target changes a verdict, the last column gives the one that counts. EM7
+is a measurement problem, so its verdicts are conditional and support no claim. One arm
 often carries several hypotheses with different expected states.}
 \label{tab:findings}
 \begin{adjustbox}{max width=\textwidth}\input{generated/tab_findings.tex}\end{adjustbox}
@@ -28,7 +31,33 @@ $\bar d$ and the Wald standard error is $\sqrt{\tfrac1n\sum(d_u-\bar d)^2/n}$ (v
 laboratory and the community re-checks). The floor-plan-clustered standard error sums the centred differences by floor
 plan $g$ and uses $\sqrt{G/(G-1)\sum_g(\sum_{u\in g}(d_u-\bar d))^2}/n$. The score interval is Newcombe's method~10 for
 paired proportions; the exact McNemar test is two-sided on the discordant pairs. The unit bootstrap uses 10{,}000
-resamples with seed 20261209. The laboratory's family-wise $z$ is $\Phi^{-1}(1-0.025/k)$ for $k$ treatment arms.
+resamples with seed 20261209. The analysis clustered by target is described in Appendix~\ref{app:cluster}. The
+laboratory's family-wise $z$ is $\Phi^{-1}(1-0.025/k)$ for $k$ treatment arms.
+
+\section{TextCraft: registered analysis clustered by target}
+\label{app:cluster}
+COMPOUND-V1B and RT-SWAP-V1 registered this analysis as binding for every label (program object,
+\texttt{analysis.dependence}). In one resample the $G$ targets are drawn $G$ times with replacement; a unit's weight is
+the product of the numbers of times its two targets were drawn, and the statistic is the weighted mean of the paired
+differences. The interval runs from the 2.5th to the 97.5th percentile of 2000 resamples (Python
+\texttt{random.Random(20261208)}, a fresh generator per contrast). The registered label rule reads only the three
+contrasts of the memory arm; the other two rows use the same method because the same units share the same targets.
+
+The input is \repo{paper/preprint-1/data/textcraft_unit_targets.csv}, which gives every unit two anonymous target ids
+(\ev{textcraft/targets/sum} targets over both programs, none shared), and the script is
+\repo{paper/preprint-1/scripts/textcraft_cluster.py} (standard library only). The map was made from the laboratory's
+unit files, which each package's \texttt{knowledge.jsonl} pins by SHA-256:
+
+\noindent{\scriptsize COMPOUND-V1B: \texttt{\ev{TCB/cl/sha}}\\
+RT-SWAP-V1: \texttt{\ev{TCS/cl/sha}}}
+
+\begin{table}[h]
+\centering\scriptsize
+\caption{Compound TextCraft: registered intervals clustered by target next to unit-level intervals. Leakage units: a
+shown bank walkthrough contains a target's full solution (RT-SWAP-V1 only; COMPOUND-V1B has none).}
+\label{tab:cluster}
+\begin{adjustbox}{max width=\textwidth}\input{generated/tab_cluster.tex}\end{adjustbox}
+\end{table}
 
 \section{Dependency between programs}
 \begin{table}[h]
@@ -41,7 +70,7 @@ resamples with seed 20261209. The laboratory's family-wise $z$ is $\Phi^{-1}(1-0
 \section{Time budget, leakage strata, community cells and exploratory runs}
 \begin{table}[h]
 \centering\scriptsize
-\caption{Haiku A at the primary end point ($T^\ast=20$) and within 50 steps (descriptive).}
+\caption{The four Haiku ALFWorld programs at the primary end point ($T^\ast=20$) and within 50 steps (descriptive).}
 \label{tab:t50}
 \input{generated/tab_t50.tex}
 \end{table}
@@ -115,7 +144,11 @@ each protocol object precedes the end of its measurement and, where the run reco
 that the three registered EM7 bootstrap intervals are recomputed exactly (Python \texttt{random.Random(20261202)}, a
 fresh generator per contrast, 10{,}000 resamples, order statistics 250 and 9749); that our numbers for the Qwen3-4B repeat of RULE-V2
 (planned comparisons, solve rates, games) match its package README; and that the unit tables have no
-duplicate unit--arm rows. The binding target-clustered analysis of COMPOUND-V1B cannot be checked from public data.
+duplicate unit--arm rows. For the analysis clustered by target they verify that the source files of the target map are
+pinned in the packages, that the map and the per-unit tables list the same units, and that the point estimates agree.
+The packages do not print the clustered intervals, so those have no published value to be compared with. Other checks
+replay the goal-similarity retrieval of V5B and V6 from the public banks and compare it with the published
+similarities.
 
 \section{Project records cited}
 \label{app:records}

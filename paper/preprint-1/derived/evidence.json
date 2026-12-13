@@ -24,7 +24,9 @@
     "per_unit": "data/lab/autolab-alfworld-ladder-r4-v3/per_unit.csv",
     "per_unit_sha256": "911aa590e1db78f6cf24f50d323b9710fcd407e673f555a98608f9475cb894bd",
     "knowledge": "data/lab/autolab-alfworld-ladder-r4-v3/knowledge.jsonl",
-    "readme": "data/lab/autolab-alfworld-ladder-r4-v3/README.md"
+    "knowledge_sha256": "c58e9c6d574bc3f248d4f044411a8f675ea0b385810c68d27cc204b0a1259a52",
+    "readme": "data/lab/autolab-alfworld-ladder-r4-v3/README.md",
+    "readme_sha256": "53b0ba80186f1a2e407731180b11245cea1e2839d19313420694775ad366f10e"
    },
    "arms": [
     "none",
@@ -531,7 +533,9 @@
     "per_unit": "data/lab/autolab-alfworld-ladder-r4-v4/per_unit.csv",
     "per_unit_sha256": "2f080a47ed3daf0be851460b452107c8d395849cbec800f11185b4f0d403a556",
     "knowledge": "data/lab/autolab-alfworld-ladder-r4-v4/knowledge.jsonl",
-    "readme": "data/lab/autolab-alfworld-ladder-r4-v4/README.md"
+    "knowledge_sha256": "0797bd3625f83dc9a2ec6473845feaca5904683641f768f5abe9c0d7023acbbb",
+    "readme": "data/lab/autolab-alfworld-ladder-r4-v4/README.md",
+    "readme_sha256": "4f5274f2c8423e78102f499ca476555e0a75b97c4d48a2cbbde626c128c62075"
    },
    "arms": [
     "none",
@@ -983,7 +987,9 @@
     "per_unit": "data/lab/autolab-alfworld-ladder-r4-k0p/per_unit.csv",
     "per_unit_sha256": "16450c294c02774d8a0252a21e27268f2f665b7b831cdec1df6e9c4cec19a4dd",
     "knowledge": "data/lab/autolab-alfworld-ladder-r4-k0p/knowledge.jsonl",
-    "readme": "data/lab/autolab-alfworld-ladder-r4-k0p/README.md"
+    "knowledge_sha256": "0f964a2d9d78e2aacc7071d8f7977efff9a48ccf97a4eb5b8bc857f98d538c6b",
+    "readme": "data/lab/autolab-alfworld-ladder-r4-k0p/README.md",
+    "readme_sha256": "de54296d9f87fe75393aed7e120075a960f56fd2a1d646bc0431ea52f07e534c"
    },
    "arms": [
     "none",
@@ -1505,7 +1511,9 @@
     "per_unit": "data/lab/autolab-alfworld-ladder-r4-v5b/per_unit.csv",
     "per_unit_sha256": "a7466cfd73fcfe0e64c157678d09903d7600d4fda45cccec12e3a0eb21c78471",
     "knowledge": "data/lab/autolab-alfworld-ladder-r4-v5b/knowledge.jsonl",
-    "readme": "data/lab/autolab-alfworld-ladder-r4-v5b/README.md"
+    "knowledge_sha256": "bf6a0d41a6b5814cd2afc56cc73f23f334b081911668f1ba3a98ac2fbea73bca",
+    "readme": "data/lab/autolab-alfworld-ladder-r4-v5b/README.md",
+    "readme_sha256": "5747292b6a545bcc738124d2283317f0b60429d18ff641f50e1234c599d7db22"
    },
    "arms": [
     "mismatched_type",
@@ -2399,7 +2407,9 @@
     "per_unit": "data/lab/autolab-alfworld-ladder-r4-v6/per_unit.csv",
     "per_unit_sha256": "ddb5669bf7e824df85e080c8754c424f350a82e5bd1b06a4d7ae4f79cc41fb8f",
     "knowledge": "data/lab/autolab-alfworld-ladder-r4-v6/knowledge.jsonl",
-    "readme": "data/lab/autolab-alfworld-ladder-r4-v6/README.md"
+    "knowledge_sha256": "8f88c6c5402c9c2b3ac08dd229ed701a4cc3f9d887df2760d39c569abf98b65d",
+    "readme": "data/lab/autolab-alfworld-ladder-r4-v6/README.md",
+    "readme_sha256": "d3c49d9b80f8c166d28ce60b784a3c2ce60db2e49934e35faf123703b57b897d"
    },
    "arms": [
     "none",
@@ -3410,7 +3420,9 @@
     "per_unit": "data/lab/autolab-alfworld-ladder-r4-v6-w2/per_unit.csv",
     "per_unit_sha256": "63fec6f8fe988125481e6e219caf441f634bd228d8550ef8930219b32d88f4ae",
     "knowledge": "data/lab/autolab-alfworld-ladder-r4-v6-w2/knowledge.jsonl",
-    "readme": "data/lab/autolab-alfworld-ladder-r4-v6-w2/README.md"
+    "knowledge_sha256": "f70eabbbd7872f56c9b03064f2cc4323db9b1f27e0b3f2a93be77d45142c8e95",
+    "readme": "data/lab/autolab-alfworld-ladder-r4-v6-w2/README.md",
+    "readme_sha256": "e2cbc3f0321beba511da1df32a92d944530b7194600e0c593be35d1cad025c6e"
    },
    "arms": [
     "experience_memory",
@@ -3760,7 +3772,9 @@
     "per_unit": "data/lab/autolab-alfworld-api-haiku-hard-v1/per_unit.csv",
     "per_unit_sha256": "5e7fd0c9e738f6d797a4806130a2fa426a0e4d891141864547a92c86fdbc4dd9",
     "knowledge": "data/lab/autolab-alfworld-api-haiku-hard-v1/knowledge.jsonl",
-    "readme": "data/lab/autolab-alfworld-api-haiku-hard-v1/README.md"
+    "knowledge_sha256": "758f0a4f4bc779f00993922d3975cc3190ecee92321f02e4193abd133523ac0d",
+    "readme": "data/lab/autolab-alfworld-api-haiku-hard-v1/README.md",
+    "readme_sha256": "c04dbe8ed4d608cc4ddcce2110b58c8b6ce9a8ada14a612472d07f8dae8ce17c"
    },
    "arms": [
     "experience_memory",
@@ -5101,13 +5115,15 @@
     "entity_only"
    ],
    "placebo": "placebo",
-   "binding_note": "PENDING publication: replication on the V5B games plus the procedure-vs-entity factorial",
+   "binding_note": "valid; 300 games, 180 of them from V5B; same-type walkthroughs without shared objects against other-type walkthroughs with shared objects (z = 2.394, family of 3)",
    "status": "published",
    "source": {
     "per_unit": "data/lab/autolab-alfworld-api-haiku-rep-t20-v1b/per_unit.csv",
     "per_unit_sha256": "fdaeb8efc93ff6a3c118472a2f88c30414ee5987057780974ee2bd54c5031de8",
     "knowledge": "data/lab/autolab-alfworld-api-haiku-rep-t20-v1b/knowledge.jsonl",
-    "readme": "data/lab/autolab-alfworld-api-haiku-rep-t20-v1b/README.md"
+    "knowledge_sha256": "c4692f2de5a3f981dd2a0749ae5ebfa5801968cd3d045b810233c7a283f721c1",
+    "readme": "data/lab/autolab-alfworld-api-haiku-rep-t20-v1b/README.md",
+    "readme_sha256": "a63e86cef65475b795b573fc74591145755dc7681f03d3c1005e6bae5766503e"
    },
    "arms": [
     "entity_only",
@@ -6316,17 +6332,19 @@
    "mode": "HARD, T*=20",
    "role": "extension",
    "memory_arms": [
-    "retrieved_task",
-    "retrieved_self"
+    "retrieved_self",
+    "retrieved_task"
    ],
    "placebo": "placebo",
-   "binding_note": "PENDING publication: bank of the agent's own successes vs expert bank, same games as A",
+   "binding_note": "valid; bank of the agent's own successes (first registered arm) and the expert bank, same games as A (z = 2.2414, family of 2)",
    "status": "published",
    "source": {
     "per_unit": "data/lab/autolab-alfworld-api-haiku-selfbank-v1/per_unit.csv",
     "per_unit_sha256": "0725601d151c4ad92971e850b9d27981ce1529bcc55f34671aa592e6eb8e7ab8",
     "knowledge": "data/lab/autolab-alfworld-api-haiku-selfbank-v1/knowledge.jsonl",
-    "readme": "data/lab/autolab-alfworld-api-haiku-selfbank-v1/README.md"
+    "knowledge_sha256": "92d2d925decdd3522c7d979c276f1107e340db03645f85c7cf9a9a32fab49071",
+    "readme": "data/lab/autolab-alfworld-api-haiku-selfbank-v1/README.md",
+    "readme_sha256": "32b9554b84bdcdf446be4489263526d4eeeaf72bde25e1757505393f5b3f529f"
    },
    "arms": [
     "none",
@@ -7278,7 +7296,9 @@
     "per_unit": "data/lab/autolab-alfworld-api-haiku-rule-v2/per_unit.csv",
     "per_unit_sha256": "e5c578049ccdc70424e2594eeac5d6d5386841ca0ffaa2ed9ce45407fce14486",
     "knowledge": "data/lab/autolab-alfworld-api-haiku-rule-v2/knowledge.jsonl",
-    "readme": "data/lab/autolab-alfworld-api-haiku-rule-v2/README.md"
+    "knowledge_sha256": "982f20443be89d7fab76eb4c90f30606595a70ad130a56a47726da2d6988ce25",
+    "readme": "data/lab/autolab-alfworld-api-haiku-rule-v2/README.md",
+    "readme_sha256": "0b87e0245ba224705120600978edc2aa638fc0ecc46c095c7e366b4729167420"
    },
    "arms": [
     "none",
@@ -8891,7 +8911,11 @@
     "per_unit": "data/lab/autolab-textcraft-m5-em7/per_unit.csv",
     "per_unit_sha256": "64604cf060fa95d0d4541d81d9601be285e6f9748250f8c581166eb30d159b9d",
     "knowledge": "data/lab/autolab-textcraft-m5-em7/knowledge.jsonl",
-    "readme": "data/lab/autolab-textcraft-m5-em7/README.md"
+    "knowledge_sha256": "5b763f1ea027f7789d4db2453f882758153a512aacf7d09348eac206e49ffa21",
+    "readme": "data/lab/autolab-textcraft-m5-em7/README.md",
+    "readme_sha256": "4ddd9d0536fa2014c3c93a1c7d03d1b19b1c79028a72ab754976133957b141f6",
+    "registered_analysis": "data/lab/autolab-textcraft-m5-em7/registered_analysis.json",
+    "registered_analysis_sha256": "daf687ce52608c47fe7404ea27ff488a20d12e79d11a86e2615c369a4338454d"
    },
    "arms": [
     "experience_memory",
@@ -9264,13 +9288,15 @@
     "mismatched_target"
    ],
    "placebo": "placebo",
-   "binding_note": "valid (lab audit); binding envelope analysis is a target-clustered bootstrap that the public package cannot reproduce (no unit-to-target map)",
+   "binding_note": "valid (lab audit); binding label from a target-cluster bootstrap, recomputed in textcraft_cluster.py from the unit-to-target map in paper/preprint-1/data/",
    "status": "published",
    "source": {
     "per_unit": "data/lab/autolab-textcraft-api-haiku-compound-v1b/per_unit.csv",
     "per_unit_sha256": "607200411d5f4a4cbffd3d2b6226824c34c5d200d22af86d87140e97d8cfb73c",
     "knowledge": "data/lab/autolab-textcraft-api-haiku-compound-v1b/knowledge.jsonl",
-    "readme": "data/lab/autolab-textcraft-api-haiku-compound-v1b/README.md"
+    "knowledge_sha256": "e39af99b5dacc1fe505a4458af085afbba65cf29aeb2e984ca34cc13635918b7",
+    "readme": "data/lab/autolab-textcraft-api-haiku-compound-v1b/README.md",
+    "readme_sha256": "63b6d1c04e9fd94a46a5c50ca06acc5ea7425db5b7dd552cb1fbf380fea6fd7d"
    },
    "arms": [
     "experience_memory",
@@ -9592,13 +9618,15 @@
     "mismatched_target"
    ],
    "placebo": "placebo",
-   "binding_note": "valid (lab audit); COMPOUND-V1B with the roles of bank and test swapped; binding label from a target-cluster bootstrap that the public package cannot reproduce (no unit-to-target map); pre-registered sub-plan leakage rule (B1): results also without units flagged target_in_shown_tree",
+   "binding_note": "valid (lab audit); COMPOUND-V1B with the roles of bank and test swapped; binding label from a target-cluster bootstrap, recomputed in textcraft_cluster.py; pre-registered sub-plan leakage rule (B1): results also without units flagged target_in_shown_tree",
    "status": "published",
    "source": {
     "per_unit": "data/lab/autolab-textcraft-api-haiku-rt-swap-v1/per_unit.csv",
     "per_unit_sha256": "c3f7f361beec9feda97fc5a0e40b24d5d0c5f7996d270aa6bd6d0d12efb71063",
     "knowledge": "data/lab/autolab-textcraft-api-haiku-rt-swap-v1/knowledge.jsonl",
-    "readme": "data/lab/autolab-textcraft-api-haiku-rt-swap-v1/README.md"
+    "knowledge_sha256": "bb0225099bc32bef08d9efe6423f44dc2f050d3063a339b827d00d9b17abed74",
+    "readme": "data/lab/autolab-textcraft-api-haiku-rt-swap-v1/README.md",
+    "readme_sha256": "9979a2df4e590f8b4c3e013ad2e2df09cec3f13bd6dd0e87d79732f9672bf4c1"
    },
    "arms": [
     "mismatched_target",
@@ -10450,6 +10478,7 @@
    "login": "2018cx",
    "status": "validated (sensitivity class)",
    "source": "data/contrib/placebo-v4-B03-r1-mt0-fr0/per_unit.csv",
+   "sha256": "5b0e36da8ca58044eab9cf585b04f82e97d00a5f7da23bb15fb6d7885dd47aed",
    "solve": {
     "none": "9/20",
     "placebo": "9/20",
@@ -10523,6 +10552,7 @@
    "login": "kangtegong",
    "status": "validated (reference class)",
    "source": "data/contrib/placebo-v4-B07-r1-mt8-fr0/per_unit.csv",
+   "sha256": "5858044f8faba6976f1c9bc8fbcb7b6c7d7aeb4b03f0bd16f46dd79888cbe19f",
    "solve": {
     "none": "12/20",
     "placebo": "11/20",
@@ -10596,6 +10626,7 @@
    "login": "Paramesh-Aennam",
    "status": "incomplete (46/60), not validated, not pooled",
    "source": "data/contrib/placebo-v4-B01-r1-mt0-fr0-x139ed663/per_unit.csv",
+   "sha256": "3ed88e8c509d545b92879675dd2a4392f0e7a51813b899887cd5a397dd0ce0c3",
    "solve": {
     "none": "12/15",
     "placebo": "14/15",
@@ -11102,6 +11133,274 @@
    }
   }
  ],
+ "textcraft_cluster": {
+  "generated_by": "paper/preprint-1/scripts/textcraft_cluster.py",
+  "method": {
+   "resamples": 2000,
+   "seed": 20261208,
+   "interval": "95% percentile",
+   "clusters": "targets",
+   "weights": "product of the draw counts of the unit's two targets",
+   "sesoi": 0.12,
+   "non_inferiority_margin": 0.05
+  },
+  "programs": {
+   "TCB": {
+    "program": "TEXTCRAFT-API-HAIKU-COMPOUND-V1B",
+    "package": "autolab-textcraft-api-haiku-compound-v1b",
+    "memory": "experience_memory",
+    "source_sha256": "618050ac8f5321d1600b4d34b590473a9e616e5a7481f6e2246d51f95efbe585",
+    "n_units": 300,
+    "n_targets": 60,
+    "units_per_target": [
+     10,
+     10
+    ],
+    "leaked_units": 0,
+    "sets": {
+     "all": {
+      "n_units": 300,
+      "contrasts": {
+       "experience_memory-placebo": {
+        "n": 300,
+        "diff": 0.26,
+        "wald95": [
+         0.19608126303938267,
+         0.32391873696061735
+        ],
+        "cluster95": [
+         0.15483372,
+         0.36580473
+        ]
+       },
+       "experience_memory-none": {
+        "n": 300,
+        "diff": 0.2633333333333333,
+        "wald95": [
+         0.19728753333182647,
+         0.32937913333484015
+        ],
+        "cluster95": [
+         0.14778798,
+         0.38516459
+        ]
+       },
+       "experience_memory-mismatched_target": {
+        "n": 300,
+        "diff": 0.2,
+        "wald95": [
+         0.13598784381034282,
+         0.26401215618965723
+        ],
+        "cluster95": [
+         0.09058893,
+         0.30771812
+        ]
+       },
+       "mismatched_target-placebo": {
+        "n": 300,
+        "diff": 0.06,
+        "wald95": [
+         -0.006920007457127189,
+         0.12692000745712717
+        ],
+        "cluster95": [
+         -0.04968163,
+         0.17275748
+        ]
+       },
+       "placebo-none": {
+        "n": 300,
+        "diff": 0.0033333333333333335,
+        "wald95": [
+         -0.0616702242090869,
+         0.06833689087575356
+        ],
+        "cluster95": [
+         -0.10062893,
+         0.10344828
+        ]
+       }
+      },
+      "label": "practical"
+     }
+    },
+    "seed_sensitivity": {
+     "contrast": "experience_memory-placebo",
+     "seeds": 60,
+     "lower_min": 0.14231086,
+     "lower_max": 0.15957447,
+     "at_least_sesoi": 60
+    }
+   },
+   "TCS": {
+    "program": "TEXTCRAFT-API-HAIKU-RT-SWAP-V1",
+    "package": "autolab-textcraft-api-haiku-rt-swap-v1",
+    "memory": "retrieved_task",
+    "source_sha256": "e9730a1aa274aca83f0ff8f12244efb0bc1241fb2c31e37a6a794b086e08f8fc",
+    "n_units": 240,
+    "n_targets": 51,
+    "units_per_target": [
+     9,
+     10
+    ],
+    "leaked_units": 16,
+    "sets": {
+     "all": {
+      "n_units": 240,
+      "contrasts": {
+       "retrieved_task-placebo": {
+        "n": 240,
+        "diff": 0.25,
+        "wald95": [
+         0.18022525101380196,
+         0.31977474898619807
+        ],
+        "cluster95": [
+         0.12132963,
+         0.38136749
+        ]
+       },
+       "retrieved_task-none": {
+        "n": 240,
+        "diff": 0.23333333333333334,
+        "wald95": [
+         0.1617034691634896,
+         0.3049631975031771
+        ],
+        "cluster95": [
+         0.0995554,
+         0.36036036
+        ]
+       },
+       "retrieved_task-mismatched_target": {
+        "n": 240,
+        "diff": 0.22083333333333333,
+        "wald95": [
+         0.15285188488414997,
+         0.2888147817825167
+        ],
+        "cluster95": [
+         0.10039664,
+         0.34335091
+        ]
+       },
+       "mismatched_target-placebo": {
+        "n": 240,
+        "diff": 0.029166666666666667,
+        "wald95": [
+         -0.041461113298564896,
+         0.09979444663189824
+        ],
+        "cluster95": [
+         -0.11357103,
+         0.17083333
+        ]
+       },
+       "placebo-none": {
+        "n": 240,
+        "diff": -0.016666666666666666,
+        "wald95": [
+         -0.08876055985781846,
+         0.05542722652448513
+        ],
+        "cluster95": [
+         -0.14429155,
+         0.11303106
+        ]
+       }
+      },
+      "label": "practical"
+     },
+     "no_leak": {
+      "n_units": 224,
+      "contrasts": {
+       "retrieved_task-placebo": {
+        "n": 224,
+        "diff": 0.23214285714285715,
+        "wald95": [
+         0.16109730254866927,
+         0.303188411737045
+        ],
+        "cluster95": [
+         0.11016755,
+         0.35137904
+        ]
+       },
+       "retrieved_task-none": {
+        "n": 224,
+        "diff": 0.21428571428571427,
+        "wald95": [
+         0.1412288601899343,
+         0.28734256838149425
+        ],
+        "cluster95": [
+         0.082451,
+         0.3437807
+        ]
+       },
+       "retrieved_task-mismatched_target": {
+        "n": 224,
+        "diff": 0.19196428571428573,
+        "wald95": [
+         0.12376854367070353,
+         0.26016002775786795
+        ],
+        "cluster95": [
+         0.07964492,
+         0.30054786
+        ]
+       },
+       "mismatched_target-placebo": {
+        "n": 224,
+        "diff": 0.04017857142857143,
+        "wald95": [
+         -0.03231235151642876,
+         0.11266949437357163
+        ],
+        "cluster95": [
+         -0.10715353,
+         0.18488173
+        ]
+       },
+       "placebo-none": {
+        "n": 224,
+        "diff": -0.017857142857142856,
+        "wald95": [
+         -0.09102619080570543,
+         0.05531190509141971
+        ],
+        "cluster95": [
+         -0.15277778,
+         0.1173778
+        ]
+       }
+      },
+      "label": "positive"
+     }
+    },
+    "seed_sensitivity": {
+     "contrast": "retrieved_task-placebo",
+     "seeds": 60,
+     "lower_min": 0.1155098,
+     "lower_max": 0.13078277,
+     "at_least_sesoi": 52
+    }
+   }
+  }
+ },
+ "other_inputs": {
+  "tools/alfworld_ladder/v5b/data/bank.jsonl": "67a747a0a548f1554a3d2dcb5eef64ca7b025cd4eabac8ced3d1e5103a3d8ef8",
+  "tools/alfworld_ladder/v5b/data/unit_goals.json": "afedda7b6408a12433ffb18954b03bf288a8b1faa75c134269a50fd553553838",
+  "tools/alfworld_ladder/v6/data/bank.jsonl": "e8bd0daf75f30847b8a839a0c45ccb72b0fa3d7e23b485fdc59c99743dfccef1",
+  "tools/alfworld_ladder/v6/data/unit_goals.json": "92cb33541dd97021787cb738c739814426d6fd4347e6f8b6a98bb3cb8760b07c",
+  "data/lab/side-runs-2026-11/d8-v6.csv": "4007b8a0fb4de1251283ebffb0ffa84c87ae16631353c513cccae538f0be4a82",
+  "data/lab/side-runs-2026-11/d8-v5b-pilot.csv": "ec39529b0ea49e5703163906f78410c2909f3e9e14addcb4a04a19a161352a39",
+  "data/contrib/rulev2-qwen3-4b-krapcys1-maker-b1-15/card.json": "1bce3049b6eb20338897887ea515ecbef02fb164a3a6da303d01723343d406b8",
+  "data/contrib/rulev2-qwen3-4b-krapcys1-maker-b1-15/README.md": "d9cec813d8fdad166fdd6616da0bff4e2e880b76a78173a2a5f84fff283c0ecb",
+  "data/contrib/rulev2-qwen3-4b-krapcys1-maker-b1-15/hard_aborted_build_records.jsonl": "bd3bd822117c1d3f9238ba2734b0cc70e55bd9b0f8fa7b1cf614761ce3d858fa",
+  "paper/preprint-1/data/textcraft_unit_targets.csv": "729e471cddc0338c730668ff725db9abc4e131d390f18de5cc3764a314589a02"
+ },
  "extra": {
   "pooledQwen/placebo-none/diff": "-0.058",
   "pooledQwen/placebo-none/ci": "[-0.100, -0.016]",
@@ -11112,6 +11411,109 @@
   "Wtwo/v6unweighted/diff": "+0.044",
   "Wtwo/types": "simple, clean, two",
   "Wtwo/mix": "simple 54, clean 30, two 122",
+  "TCB/cl/label": "practical",
+  "TCB/cl/experience_memory-placebo/ci": "[+0.155, +0.366]",
+  "TCB/cl/experience_memory-none/ci": "[+0.148, +0.385]",
+  "TCB/cl/experience_memory-mismatched_target/ci": "[+0.091, +0.308]",
+  "TCB/cl/mismatched_target-placebo/ci": "[-0.050, +0.173]",
+  "TCB/cl/placebo-none/ci": "[-0.101, +0.103]",
+  "TCB/cl/targets": "60",
+  "TCB/cl/sha": "618050ac8f5321d1600b4d34b590473a9e616e5a7481f6e2246d51f95efbe585",
+  "TCB/cl/seeds/n": "60",
+  "TCB/cl/seeds/ok": "60",
+  "TCB/cl/seeds/min": "+0.142",
+  "TCB/cl/seeds/max": "+0.160",
+  "TCS/cl/label": "practical",
+  "TCS/cl/retrieved_task-placebo/ci": "[+0.121, +0.381]",
+  "TCS/cl/retrieved_task-none/ci": "[+0.100, +0.360]",
+  "TCS/cl/retrieved_task-mismatched_target/ci": "[+0.100, +0.343]",
+  "TCS/cl/mismatched_target-placebo/ci": "[-0.114, +0.171]",
+  "TCS/cl/placebo-none/ci": "[-0.144, +0.113]",
+  "TCS/clnoleak/label": "positive",
+  "TCS/clnoleak/retrieved_task-placebo/ci": "[+0.110, +0.351]",
+  "TCS/clnoleak/retrieved_task-none/ci": "[+0.082, +0.344]",
+  "TCS/clnoleak/retrieved_task-mismatched_target/ci": "[+0.080, +0.301]",
+  "TCS/clnoleak/mismatched_target-placebo/ci": "[-0.107, +0.185]",
+  "TCS/clnoleak/placebo-none/ci": "[-0.153, +0.117]",
+  "TCS/cl/targets": "51",
+  "TCS/cl/sha": "e9730a1aa274aca83f0ff8f12244efb0bc1241fb2c31e37a6a794b086e08f8fc",
+  "TCS/cl/seeds/n": "60",
+  "TCS/cl/seeds/ok": "52",
+  "TCS/cl/seeds/min": "+0.116",
+  "TCS/cl/seeds/max": "+0.131",
+  "textcraft/targets/sum": "111",
+  "VfiveB/sametype/two": "158",
+  "VfiveB/sametype/one": "37",
+  "VfiveB/sametype/zero": "6",
+  "VfiveB/sametype/both/gain/diff": "+0.177",
+  "VfiveB/sametype/both/gain/ci": "[+0.082, +0.273]",
+  "VfiveB/sametype/both/gain/n": "158",
+  "VfiveB/sametype/fewer/gain/diff": "+0.140",
+  "VfiveB/sametype/fewer/gain/ci": "[-0.013, +0.292]",
+  "VfiveB/sametype/fewer/gain/n": "43",
+  "VfiveB/similarity/retrieved_task": "0.70",
+  "VfiveB/similarity/mismatched_type": "0.00",
+  "VfiveB/literal/same/diff": "+0.241",
+  "VfiveB/literal/same/ci": "[+0.118, +0.363]",
+  "VfiveB/literal/same/n": "79",
+  "VfiveB/literal/rest/diff": "+0.123",
+  "VfiveB/literal/rest/ci": "[+0.015, +0.231]",
+  "VfiveB/literal/rest/n": "122",
+  "VfiveB/floorplans/shared": "72",
+  "VfiveB/floorplans/sharedgames": "191",
+  "VsixQ/sametype/two": "259",
+  "VsixQ/sametype/one": "36",
+  "VsixQ/sametype/zero": "5",
+  "VsixQ/sametype/both/gain/diff": "+0.127",
+  "VsixQ/sametype/both/gain/ci": "[+0.057, +0.198]",
+  "VsixQ/sametype/both/gain/n": "259",
+  "VsixQ/sametype/fewer/gain/diff": "+0.146",
+  "VsixQ/sametype/fewer/gain/ci": "[-0.027, +0.320]",
+  "VsixQ/sametype/fewer/gain/n": "41",
+  "VsixQ/similarity/retrieved_task": "0.69",
+  "VsixQ/literal/same/diff": "+0.109",
+  "VsixQ/literal/same/ci": "[+0.006, +0.213]",
+  "VsixQ/literal/same/n": "119",
+  "VsixQ/literal/rest/diff": "+0.144",
+  "VsixQ/literal/rest/ci": "[+0.060, +0.228]",
+  "VsixQ/literal/rest/n": "181",
+  "VsixQ/floorplans/shared": "87",
+  "VsixQ/floorplans/sharedgames": "282",
+  "VsixQ/type/cool/placebosolved": "17 of 49",
+  "VsixQ/type/heat/placebosolved": "26 of 49",
+  "VsixQ/type/clean/placebosolved": "18 of 53",
+  "VsixQ/type/two/placebosolved": "17 of 53",
+  "VsixQ/type/look/placebosolved": "23 of 50",
+  "VsixQ/type/simple/placebosolved": "42 of 46",
+  "VfiveB/placebolength/maxpct": "1.0",
+  "VsixQ/placebolength/maxpct": "0.9",
+  "HardA/placebolength/pct": "14",
+  "RepB/placebolength/pct": "14",
+  "SelfC/placebolength/pct": "14",
+  "RuleD/placebolength/pct": "14",
+  "TCB/placebolength/pct": "3",
+  "TCS/placebolength/pct": "3",
+  "VfiveB/untaggedratio/mismatched_type": "3.7",
+  "VfiveB/untaggedratio/placebo": "4.6",
+  "VfiveB/untaggedratio/retrieved_task": "3.6",
+  "VsixQ/untaggedratio/placebo": "4.1",
+  "VsixQ/untaggedratio/retrieved_plan": "7.4",
+  "VsixQ/untaggedratio/retrieved_steps": "3.8",
+  "VsixQ/untaggedratio/retrieved_task": "3.9",
+  "WtwoQ/untaggedratio/experience_memory": "4.7",
+  "WtwoQ/untaggedratio/placebo": "5.0",
+  "between/RuleD-HardA/placebo-none/diff": "-0.070",
+  "between/RuleD-HardA/placebo-none/ci": "[-0.1402, +0.0002]",
+  "between/RuleD-SelfC/placebo-none/diff": "-0.107",
+  "between/RuleD-SelfC/placebo-none/ci": "[-0.181, -0.032]",
+  "between/SelfC-HardA/placebo-none/diff": "+0.037",
+  "between/SelfC-HardA/placebo-none/ci": "[-0.037, +0.111]",
+  "between/mean/placebo-none/diff": "-0.041",
+  "between/mean/placebo-none/ci": "[-0.075, -0.008]",
+  "RepB/shared/VfiveB": "180",
+  "findings/n": "48",
+  "findings/programs": "13",
+  "DShardOne/games": "195",
   "VfiveB/main/transform/diff": "+0.254",
   "VfiveB/main/transform/n": "114",
   "VfiveB/main/other/diff": "+0.057",
@@ -11192,6 +11594,66 @@
   "HardA/plnone/cochranQ": "5.03",
   "HardA/plnone/cochranQ/df": "5",
   "HardA/plnone/cochranQ/p": "0.412",
+  "RepB/main/transform/diff": "+0.100",
+  "RepB/main/transform/n": "150",
+  "RepB/main/other/diff": "+0.180",
+  "RepB/main/other/n": "150",
+  "RepB/main/trminusot/diff": "-0.080",
+  "RepB/main/trminusot/ci": "[-0.199, +0.039]",
+  "RepB/main/trminusot/p": "0.189",
+  "RepB/main/cochranQ": "9.16",
+  "RepB/main/cochranQ/df": "5",
+  "RepB/main/cochranQ/p": "0.103",
+  "RepB/plnone/transform/diff": "-0.040",
+  "RepB/plnone/transform/n": "150",
+  "RepB/plnone/other/diff": "-0.027",
+  "RepB/plnone/other/n": "150",
+  "RepB/plnone/trminusot/diff": "-0.013",
+  "RepB/plnone/trminusot/ci": "[-0.124, +0.097]",
+  "RepB/plnone/trminusot/p": "0.813",
+  "RepB/plnone/cochranQ": "17.22",
+  "RepB/plnone/cochranQ/df": "5",
+  "RepB/plnone/cochranQ/p": "0.004",
+  "SelfC/main/transform/diff": "+0.225",
+  "SelfC/main/transform/n": "151",
+  "SelfC/main/other/diff": "+0.060",
+  "SelfC/main/other/n": "149",
+  "SelfC/main/trminusot/diff": "+0.165",
+  "SelfC/main/trminusot/ci": "[+0.053, +0.276]",
+  "SelfC/main/trminusot/p": "0.004",
+  "SelfC/main/cochranQ": "25.40",
+  "SelfC/main/cochranQ/df": "5",
+  "SelfC/main/cochranQ/p": "1.2e-4",
+  "SelfC/plnone/transform/diff": "-0.060",
+  "SelfC/plnone/transform/n": "151",
+  "SelfC/plnone/other/diff": "+0.074",
+  "SelfC/plnone/other/n": "149",
+  "SelfC/plnone/trminusot/diff": "-0.133",
+  "SelfC/plnone/trminusot/ci": "[-0.243, -0.024]",
+  "SelfC/plnone/trminusot/p": "0.017",
+  "SelfC/plnone/cochranQ": "18.62",
+  "SelfC/plnone/cochranQ/df": "5",
+  "SelfC/plnone/cochranQ/p": "0.002",
+  "RuleD/main/transform/diff": "+0.272",
+  "RuleD/main/transform/n": "151",
+  "RuleD/main/other/diff": "+0.174",
+  "RuleD/main/other/n": "149",
+  "RuleD/main/trminusot/diff": "+0.097",
+  "RuleD/main/trminusot/ci": "[-0.015, +0.209]",
+  "RuleD/main/trminusot/p": "0.089",
+  "RuleD/main/cochranQ": "19.11",
+  "RuleD/main/cochranQ/df": "5",
+  "RuleD/main/cochranQ/p": "0.002",
+  "RuleD/plnone/transform/diff": "-0.139",
+  "RuleD/plnone/transform/n": "151",
+  "RuleD/plnone/other/diff": "-0.060",
+  "RuleD/plnone/other/n": "149",
+  "RuleD/plnone/trminusot/diff": "-0.079",
+  "RuleD/plnone/trminusot/ci": "[-0.180, +0.023]",
+  "RuleD/plnone/trminusot/p": "0.129",
+  "RuleD/plnone/cochranQ": "9.27",
+  "RuleD/plnone/cochranQ/df": "5",
+  "RuleD/plnone/cochranQ/p": "0.099",
   "HardA/type/heat/placebo-none/pmcnemar": "0.064",
   "HardA/type/heat/placebo-none/pholm": "0.381",
   "HardA/type/heat/retrieved_task-none/diff": "+0.061",
@@ -11342,6 +11804,9 @@
   "EMseven/protocolgap": "6",
   "TCB/protocolgap": "86",
   "TCS/protocolgap": "116",
+  "protocolgap/programs": "10",
+  "protocolgap/min": "6",
+  "protocolgap/max": "166",
   "VthreeQ/pins/all": "7",
   "VthreeQ/pins/public": "4",
   "VfourQ/pins/all": "7",
@@ -11435,8 +11900,8 @@
   "TCS/noleak/mismatched_target-placebo/ci": "[-0.032, +0.113]",
   "TCS/noleak/mismatched_target-placebo/wl": "39/30",
   "checks/intervals": "65",
-  "checks/all": "103",
-  "checks/other": "38"
+  "checks/all": "124",
+  "checks/other": "59"
  },
  "unit_overlap": {
   "VthreeQ|VthreeQ": 100,
@@ -12059,6 +12524,111 @@
    "check": "rulev2-qwen3-4b-krapcys1-maker-b1-15: number of floor plans and the stopped first attempt match the README",
    "ok": true,
    "detail": "94 floor plans; first attempt won 0 of 94"
+  },
+  {
+   "check": "TEXTCRAFT-API-HAIKU-COMPOUND-V1B: the SHA-256 of the target map's source file is pinned in the package",
+   "ok": true,
+   "detail": "618050ac8f5321d1600b4d34b590473a9e616e5a7481f6e2246d51f95efbe585"
+  },
+  {
+   "check": "TEXTCRAFT-API-HAIKU-COMPOUND-V1B: experience_memory - placebo point estimate of the clustered analysis equals the unit-level one",
+   "ok": true,
+   "detail": "+0.260000"
+  },
+  {
+   "check": "TEXTCRAFT-API-HAIKU-COMPOUND-V1B: experience_memory - none point estimate of the clustered analysis equals the unit-level one",
+   "ok": true,
+   "detail": "+0.263333"
+  },
+  {
+   "check": "TEXTCRAFT-API-HAIKU-COMPOUND-V1B: experience_memory - mismatched_target point estimate of the clustered analysis equals the unit-level one",
+   "ok": true,
+   "detail": "+0.200000"
+  },
+  {
+   "check": "TEXTCRAFT-API-HAIKU-COMPOUND-V1B: mismatched_target - placebo point estimate of the clustered analysis equals the unit-level one",
+   "ok": true,
+   "detail": "+0.060000"
+  },
+  {
+   "check": "TEXTCRAFT-API-HAIKU-COMPOUND-V1B: placebo - none point estimate of the clustered analysis equals the unit-level one",
+   "ok": true,
+   "detail": "+0.003333"
+  },
+  {
+   "check": "TEXTCRAFT-API-HAIKU-RT-SWAP-V1: the SHA-256 of the target map's source file is pinned in the package",
+   "ok": true,
+   "detail": "e9730a1aa274aca83f0ff8f12244efb0bc1241fb2c31e37a6a794b086e08f8fc"
+  },
+  {
+   "check": "TEXTCRAFT-API-HAIKU-RT-SWAP-V1: retrieved_task - placebo point estimate of the clustered analysis equals the unit-level one",
+   "ok": true,
+   "detail": "+0.250000"
+  },
+  {
+   "check": "TEXTCRAFT-API-HAIKU-RT-SWAP-V1: retrieved_task - none point estimate of the clustered analysis equals the unit-level one",
+   "ok": true,
+   "detail": "+0.233333"
+  },
+  {
+   "check": "TEXTCRAFT-API-HAIKU-RT-SWAP-V1: retrieved_task - mismatched_target point estimate of the clustered analysis equals the unit-level one",
+   "ok": true,
+   "detail": "+0.220833"
+  },
+  {
+   "check": "TEXTCRAFT-API-HAIKU-RT-SWAP-V1: mismatched_target - placebo point estimate of the clustered analysis equals the unit-level one",
+   "ok": true,
+   "detail": "+0.029167"
+  },
+  {
+   "check": "TEXTCRAFT-API-HAIKU-RT-SWAP-V1: placebo - none point estimate of the clustered analysis equals the unit-level one",
+   "ok": true,
+   "detail": "-0.016667"
+  },
+  {
+   "check": "ALFWORLD-LADDER-R4-V5B: replayed retrieval gives the published similarities",
+   "ok": true,
+   "detail": "201 of 201 games"
+  },
+  {
+   "check": "ALFWORLD-LADDER-R4-V5B: no test game shares its family key with a bank game",
+   "ok": true,
+   "detail": "0 shared"
+  },
+  {
+   "check": "ALFWORLD-LADDER-R4-V6: replayed retrieval gives the published similarities",
+   "ok": true,
+   "detail": "300 of 300 games"
+  },
+  {
+   "check": "ALFWORLD-LADDER-R4-V6: no test game shares its family key with a bank game",
+   "ok": true,
+   "detail": "0 shared"
+  },
+  {
+   "check": "Haiku's placebo block is longer by the same rounded percentage in its four ALFWorld programs",
+   "ok": true,
+   "detail": "HardA +14.4%, RepB +14.4%, SelfC +14.4%, RuleD +14.4%, TCB +3.1%, TCS +2.9%"
+  },
+  {
+   "check": "Haiku A, SELFBANK-V1, RULE-V2 and V6 use the same games",
+   "ok": true,
+   "detail": "300 games"
+  },
+  {
+   "check": "REP-T20-V1B shares no game with Haiku A",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "every recorded DS-HARD-1 game is a V6 game",
+   "ok": true,
+   "detail": "195 games"
+  },
+  {
+   "check": "every corrected or binding verdict matches a published hypothesis",
+   "ok": true,
+   "detail": "6 verdicts"
   },
   {
    "check": "TEXTCRAFT-M5-EM7: registered bootstrap interval for experience_memory - none recomputed (random.Random(20261202), 10000 resamples, indices 250/9749)",

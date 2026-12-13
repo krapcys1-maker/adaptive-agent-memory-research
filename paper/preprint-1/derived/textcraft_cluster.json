@@ -1,0 +1,256 @@
+{
+ "generated_by": "paper/preprint-1/scripts/textcraft_cluster.py",
+ "method": {
+  "resamples": 2000,
+  "seed": 20261208,
+  "interval": "95% percentile",
+  "clusters": "targets",
+  "weights": "product of the draw counts of the unit's two targets",
+  "sesoi": 0.12,
+  "non_inferiority_margin": 0.05
+ },
+ "programs": {
+  "TCB": {
+   "program": "TEXTCRAFT-API-HAIKU-COMPOUND-V1B",
+   "package": "autolab-textcraft-api-haiku-compound-v1b",
+   "memory": "experience_memory",
+   "source_sha256": "618050ac8f5321d1600b4d34b590473a9e616e5a7481f6e2246d51f95efbe585",
+   "n_units": 300,
+   "n_targets": 60,
+   "units_per_target": [
+    10,
+    10
+   ],
+   "leaked_units": 0,
+   "sets": {
+    "all": {
+     "n_units": 300,
+     "contrasts": {
+      "experience_memory-placebo": {
+       "n": 300,
+       "diff": 0.26,
+       "wald95": [
+        0.19608126303938267,
+        0.32391873696061735
+       ],
+       "cluster95": [
+        0.15483372,
+        0.36580473
+       ]
+      },
+      "experience_memory-none": {
+       "n": 300,
+       "diff": 0.2633333333333333,
+       "wald95": [
+        0.19728753333182647,
+        0.32937913333484015
+       ],
+       "cluster95": [
+        0.14778798,
+        0.38516459
+       ]
+      },
+      "experience_memory-mismatched_target": {
+       "n": 300,
+       "diff": 0.2,
+       "wald95": [
+        0.13598784381034282,
+        0.26401215618965723
+       ],
+       "cluster95": [
+        0.09058893,
+        0.30771812
+       ]
+      },
+      "mismatched_target-placebo": {
+       "n": 300,
+       "diff": 0.06,
+       "wald95": [
+        -0.006920007457127189,
+        0.12692000745712717
+       ],
+       "cluster95": [
+        -0.04968163,
+        0.17275748
+       ]
+      },
+      "placebo-none": {
+       "n": 300,
+       "diff": 0.0033333333333333335,
+       "wald95": [
+        -0.0616702242090869,
+        0.06833689087575356
+       ],
+       "cluster95": [
+        -0.10062893,
+        0.10344828
+       ]
+      }
+     },
+     "label": "practical"
+    }
+   },
+   "seed_sensitivity": {
+    "contrast": "experience_memory-placebo",
+    "seeds": 60,
+    "lower_min": 0.14231086,
+    "lower_max": 0.15957447,
+    "at_least_sesoi": 60
+   }
+  },
+  "TCS": {
+   "program": "TEXTCRAFT-API-HAIKU-RT-SWAP-V1",
+   "package": "autolab-textcraft-api-haiku-rt-swap-v1",
+   "memory": "retrieved_task",
+   "source_sha256": "e9730a1aa274aca83f0ff8f12244efb0bc1241fb2c31e37a6a794b086e08f8fc",
+   "n_units": 240,
+   "n_targets": 51,
+   "units_per_target": [
+    9,
+    10
+   ],
+   "leaked_units": 16,
+   "sets": {
+    "all": {
+     "n_units": 240,
+     "contrasts": {
+      "retrieved_task-placebo": {
+       "n": 240,
+       "diff": 0.25,
+       "wald95": [
+        0.18022525101380196,
+        0.31977474898619807
+       ],
+       "cluster95": [
+        0.12132963,
+        0.38136749
+       ]
+      },
+      "retrieved_task-none": {
+       "n": 240,
+       "diff": 0.23333333333333334,
+       "wald95": [
+        0.1617034691634896,
+        0.3049631975031771
+       ],
+       "cluster95": [
+        0.0995554,
+        0.36036036
+       ]
+      },
+      "retrieved_task-mismatched_target": {
+       "n": 240,
+       "diff": 0.22083333333333333,
+       "wald95": [
+        0.15285188488414997,
+        0.2888147817825167
+       ],
+       "cluster95": [
+        0.10039664,
+        0.34335091
+       ]
+      },
+      "mismatched_target-placebo": {
+       "n": 240,
+       "diff": 0.029166666666666667,
+       "wald95": [
+        -0.041461113298564896,
+        0.09979444663189824
+       ],
+       "cluster95": [
+        -0.11357103,
+        0.17083333
+       ]
+      },
+      "placebo-none": {
+       "n": 240,
+       "diff": -0.016666666666666666,
+       "wald95": [
+        -0.08876055985781846,
+        0.05542722652448513
+       ],
+       "cluster95": [
+        -0.14429155,
+        0.11303106
+       ]
+      }
+     },
+     "label": "practical"
+    },
+    "no_leak": {
+     "n_units": 224,
+     "contrasts": {
+      "retrieved_task-placebo": {
+       "n": 224,
+       "diff": 0.23214285714285715,
+       "wald95": [
+        0.16109730254866927,
+        0.303188411737045
+       ],
+       "cluster95": [
+        0.11016755,
+        0.35137904
+       ]
+      },
+      "retrieved_task-none": {
+       "n": 224,
+       "diff": 0.21428571428571427,
+       "wald95": [
+        0.1412288601899343,
+        0.28734256838149425
+       ],
+       "cluster95": [
+        0.082451,
+        0.3437807
+       ]
+      },
+      "retrieved_task-mismatched_target": {
+       "n": 224,
+       "diff": 0.19196428571428573,
+       "wald95": [
+        0.12376854367070353,
+        0.26016002775786795
+       ],
+       "cluster95": [
+        0.07964492,
+        0.30054786
+       ]
+      },
+      "mismatched_target-placebo": {
+       "n": 224,
+       "diff": 0.04017857142857143,
+       "wald95": [
+        -0.03231235151642876,
+        0.11266949437357163
+       ],
+       "cluster95": [
+        -0.10715353,
+        0.18488173
+       ]
+      },
+      "placebo-none": {
+       "n": 224,
+       "diff": -0.017857142857142856,
+       "wald95": [
+        -0.09102619080570543,
+        0.05531190509141971
+       ],
+       "cluster95": [
+        -0.15277778,
+        0.1173778
+       ]
+      }
+     },
+     "label": "positive"
+    }
+   },
+   "seed_sensitivity": {
+    "contrast": "retrieved_task-placebo",
+    "seeds": 60,
+    "lower_min": 0.1155098,
+    "lower_max": 0.13078277,
+    "at_least_sesoi": 52
+   }
+  }
+ }
+}

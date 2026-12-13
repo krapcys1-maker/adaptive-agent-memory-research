@@ -1,28 +1,35 @@
 \section{Discussion}
 \label{sec:discussion}
 
-\paragraph{Walkthroughs carry content.} Two goal-similar expert walkthroughs carry information that a format-balanced
-block of the same length does not. For Qwen3-4B in ALFWorld they raised the solve rate over the placebo by
-\ev{VsixQ/retrieved_task-placebo/diff} in the replication program V6, and walkthroughs of the wrong task type did not
-help, replicating earlier evidence that task similarity matters \citep{zhao2024expel,verma2024brittle}. For Claude
-Haiku 5.5, under an instrument chosen for headroom, the gain was of similar size and part of it came from any
-walkthrough. In compound TextCraft the gain for Haiku was larger still, \ev{TCB/experience_memory-placebo/diff}, and it held
-at \ev{TCS/retrieved_task-placebo/diff} when the roles of bank and test were swapped, with walkthroughs of other
-targets equivalent to the placebo.
+\paragraph{Walkthroughs carry content.} Two goal-similar expert walkthroughs carry information that a filler block of
+about the same length does not. For Qwen3-4B in ALFWorld they raised the solve rate over the placebo by
+\ev{VsixQ/retrieved_task-placebo/diff} in the replication program V6, and in V5B dissimilar walkthroughs of other task
+types scored about the same as the placebo, consistent with earlier evidence that task similarity matters
+\citep{zhao2024expel,verma2024brittle}. For Claude Haiku 5.5, under an instrument chosen for headroom, the gain was of
+similar size, and the dissimilar walkthroughs also beat the placebo.
+In compound TextCraft the gain for Haiku was larger still, \ev{TCB/experience_memory-placebo/diff}, and it held
+at \ev{TCS/retrieved_task-placebo/diff} when the roles of bank and test were swapped, with no established gain from
+walkthroughs of other targets. Both TextCraft gains are \emph{practical} in the registered analysis clustered by
+target, the second only just.
 
-\paragraph{Demonstrations, not rules.} For Qwen the gain sits in the transform task types, where a goal implies an
-appliance step, as expected if walkthroughs transmit a procedural convention \citep{kohar2025procedural,wang2025awm}.
+\paragraph{Demonstrations, not rules.} For Qwen, in an exploratory split, the gain was larger in the transform task
+types, where a goal implies an appliance step, as expected
+if walkthroughs transmit a procedural convention \citep{kohar2025procedural,wang2025awm}.
 Five results show that the walkthroughs are more than a carrier for a rule. In the registered RULE-V2 program a
 type-level procedure card, padded or bare, was equivalent to no memory for Haiku, and walkthroughs beat it by
-\ev{RuleD/rr/retrieved_task-type_rule/diff}. In a repeat on Qwen3-4B they beat the padded card by
-\ev{RuleQ/retrieved_task-type_rule/diff} within 20 steps, although there the bare card helped a little and the lead was
-not established within 50 steps. The type pattern itself does not hold for Haiku. In the laboratory's D8 runs a one-sentence statement of the convention did not match the walkthroughs on V6's transform
+\ev{RuleD/rr/retrieved_task-type_rule/diff}. In a repeat on Qwen3-4B they scored above the padded card by
+\ev{RuleQ/retrieved_task-type_rule/diff} within 20 steps, although there the bare card scored a little above no
+memory, both contrasts are format-confounded, and the lead was not established within 50 steps. The type pattern
+itself is not consistent across the Haiku runs.
+In the laboratory's D8 runs a one-sentence statement of the convention did not match the walkthroughs on V6's transform
 games, and a system study found raw trajectories at least as good as a compiled per-type procedure
 \citep{yu2026skillrsi}. Hu et al.\ report that detailed trajectories are highly informative within the same task
-family, while abstractions transfer better across families \citep{hu2026experiencereuse}; our retrieval is within
-type. ``Memory'' in our results therefore means ``two demonstrations of the same task type'', and for Haiku the
-demonstrations can be the agent's own successes: they matched expert walkthroughs in RULE-V2. For Qwen3-4B that comparison was inconclusive. The content dissection
-is \pending{REP-T20-V1B}.
+family, while abstractions transfer better across families \citep{hu2026experiencereuse}; our retrieval ranks by goal
+similarity and mostly, but not always, returns walkthroughs of the same type. ``Memory'' in our results therefore
+means ``two demonstrations with similar goals'', and for Haiku the
+demonstrations can be the agent's own successes: in RULE-V2 they did as well as expert walkthroughs, in a descriptive
+contrast. For Qwen3-4B that comparison was inconclusive. In REP-T20-V1B, for Haiku, same-type walkthroughs without
+shared objects scored above other-type walkthroughs with shared objects, but the difference is not established.
 
 \paragraph{The released package.} W2 ran on the pool left after V4--V6, and the laboratory's registered hypothesis
 predicted equivalence there because the pool lacks the task types that carried the gain. That is what W2 found. The
@@ -52,9 +59,13 @@ two kinds of control disagreed for Haiku); and per-type results with a pre-speci
   \item \textbf{Placebo not neutral for Qwen} (Section~\ref{sec:placebo}). Contrasts against \arm{none} are
   format-confounded for that model, so a benefit over no text is not established for it, and the format mechanism of
   the placebo harm is inferred from process counters, not tested by an arm. For Haiku the placebo was neutral in
-  three samples and harmful in one (RULE-V2, \ev{RuleD/placebo-none/diff}); its effect is not stable between samples
-  of the same games.
-  \item \textbf{Content controls.} With an equivalence margin of 0.12, close to the headline effects, ``equivalent''
+  three samples and harmful in one (RULE-V2, \ev{RuleD/placebo-none/diff}); on the same \ev{HardA/n} games its
+  estimates ranged from \ev{SelfC/placebo-none/diff} to \ev{RuleD/placebo-none/diff}. In Haiku's own tokens the
+  ALFWorld placebo was about \ev{HardA/placebolength/pct}\% longer than the walkthroughs, so for that model length is
+  matched only approximately.
+  \item \textbf{Content controls.} The retrieved and the other-type walkthroughs differ in goal similarity as well as
+  in task type, so their contrast does not isolate type. With
+  an equivalence margin of 0.12, close to the headline effects, ``equivalent''
   cannot exclude effects about half their size; the wrong-type control picks the least similar walkthroughs and
   repeats a few of them often, so it confounds relevance with exposure; and the generic share of Haiku's gain is
   estimated imprecisely.
@@ -76,16 +87,24 @@ two kinds of control disagreed for Haiku); and per-type results with a pre-speci
   \item \textbf{Small samples and multiplicity.} Per-type estimates rest on \ev{types/nmin}--\ev{types/nmax} games and
   each volunteer cell on 20, too few to decide anything alone. The 95\% intervals are unadjusted: only the registered
   primary contrasts are inferential, and the per-type results, the pooled placebo effect, the same-goal split, the W2
-  re-weighting and the D8 comparisons are descriptive or post hoc.
-  \item \textbf{Shared and unrepresentative games.} Cross-model agreement is on the same games; the effect of the game
-  sample is estimated only within Qwen3-4B. V5B, V6 and W2 are disjoint, but W2's pool is not representative, so the
+  re-weighting and the D8 comparisons are descriptive or post hoc. The laboratory's cutoffs control error within one
+  program; the series of \ev{findings/programs} programs and \ev{findings/n} recorded hypothesis verdicts has no joint
+  error guarantee.
+  \item \textbf{Shared and unrepresentative games.} V6, Haiku~A, SELFBANK-V1 and RULE-V2 share the same \ev{VsixQ/n}
+  games, so their agreement says nothing about other games. The other memory pools are V5B, W2 and, for Haiku,
+  REP-T20-V1B, which takes \ev{RepB/shared/VfiveB} of its \ev{RepB/n} games from V5B and shares none with A.
+  V5B, V6 and W2 are disjoint, but W2's pool is not representative, so the
   released package has not been tested on a representative pool.
-  \item \textbf{TextCraft.} Units share targets (60 targets, up to 10 units each); the laboratory's binding
-  target-clustered analysis is neither public nor recomputable from the public package. The instrument was calibrated
+  \item \textbf{TextCraft.} Units share targets (\ev{TCB/cl/targets} in COMPOUND-V1B, \ev{TCS/cl/targets} in
+  RT-SWAP-V1, up to 10 units each), so the labels rest on intervals clustered by target. In RT-SWAP-V1 the clustered
+  lower bound is only just above the SESOI: with \ev{TCS/cl/seeds/n} other random seeds of the same bootstrap it lies
+  between \ev{TCS/cl/seeds/min} and \ev{TCS/cl/seeds/max} and reaches the SESOI in \ev{TCS/cl/seeds/ok}.
+  The instrument was calibrated
   for headroom (\arm{none} near 0.5, a step budget that rewards near-optimal paths), so the size of the gain is
   specific to it. COMPOUND-V1B and RT-SWAP-V1 use the two halves of one goal set, each with one seed. In RT-SWAP-V1
-  a bank walkthrough contained a test target's full solution in \ev{TCS/leak/n} of \ev{TCS/n} units; the registered
-  analysis without those units gives the same conclusion, but the bank is not free of such overlap.
+  a bank walkthrough contained a test target's full solution in \ev{TCS/leak/n} of \ev{TCS/n} units; without those
+  units both registered lower bounds stay above zero, but the label is \emph{\ev{TCS/clnoleak/label}} instead of
+  \emph{\ev{TCS/cl/label}}.
   \item \textbf{Time budget.} The Haiku end point $T^\ast=20$ rewards speed; at $T=50$ the point estimate is smaller.
   In the Qwen3-4B repeat of RULE-V2, which has the same end point, the walkthroughs' lead over the cards is not
   established at $T=50$.

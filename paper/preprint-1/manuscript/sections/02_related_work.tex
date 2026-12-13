@@ -14,8 +14,9 @@ Voyager a skill library \citep{wang2024voyager}, and CLIN and ReasoningBank accu
 the public AdaMEM code \citep{adamem2026code}. Surveys cover the wider design space
 \citep{zhang2025memorysurvey,hu2025memoryage}. Retrieved demonstrations are brittle: their benefit depends on how
 similar they are to the task \citep{verma2024brittle}, and in ALFWorld demonstration effects are large on some task
-types, including the two-object task \citep{wang2025dice}. \citet{li2026mate} identify action normalisation as the
-main mechanism by which trajectory memory helps in ALFWorld. In TextCraft, ADaPT decomposes tasks recursively
+types, including the two-object task \citep{wang2025dice}. \citet{li2026mate} retrieve trajectories written in an
+outdated action syntax in ALFWorld and find that normalising the actions is the main step that restores their benefit.
+In TextCraft, ADaPT decomposes tasks recursively
 \citep{prasad2024adapt} and dual-memory agents have been proposed \citep{wen2026dualmemory}. The effect we measure -- retrieved trajectories help in ALFWorld --
 is therefore not new; what we add is an estimate of how much of it survives a length-matched control and where it
 comes from.
@@ -35,8 +36,9 @@ type-level procedure card did not replace the walkthroughs for Claude Haiku 5.5,
 An agent's own successful trajectories can serve as in-context examples \citep{sarukkai2025selfgen}; ExpRAG retrieves expert trajectories and the agent's own failed first attempts, includes a mismatched-expert
 control, and reports that its fine-tuned variant helps in ALFWorld but not in ScienceWorld \citep{ferraz2026exprag}.
 ExpeL, ReasoningBank, AdaMEM and Memp build banks from the agent's own successes
-\citep{zhao2024expel,ouyang2026reasoningbank,adamem2026,fang2026memp}. In our RULE-V2 program the agent's own successful trajectories matched the expert walkthroughs
-for Claude Haiku 5.5; a repeat on Qwen3-4B was inconclusive (Section~\ref{sec:pending}).
+\citep{zhao2024expel,ouyang2026reasoningbank,adamem2026,fang2026memp}. In our RULE-V2 program the agent's own
+successful trajectories did as well as the expert walkthroughs for Claude Haiku 5.5 (a descriptive comparison);
+a repeat on Qwen3-4B was inconclusive (Section~\ref{sec:pending}).
 
 \paragraph{Controls for added context.}
 In in-context learning, content-free inputs \citep{zhao2021calibrate} and randomised labels \citep{min2022rethinking}

@@ -33,7 +33,8 @@ notes (`docs/research-map/corpus.json`, `full-read-notes/`) are marked "(repo no
   AdaMEM Qwen3-4B seen 45.2 -> 54.0 (repo note); Sarukkai et al. 73 -> 89 (abstract); TraceRetain 39/50 -> 47-49/50
   (abstract). None of these, per their abstracts or the repo's full-read notes, has a length-matched placebo arm.
 - 2026 skeptical/diagnostic work: retrieval quality and memory format can make memory harmful - MATE
-  (`li2026mate`: outdated action syntax in a bank collapses success; action normalisation is the main gain),
+  (`li2026mate`: outdated action syntax in a bank collapses success; action normalisation is the main gain; checked in
+  the arXiv HTML on 2026-12-13),
   Anti-Persistence (`wang2026antipersistence`), "Useful memories become faulty" (`zhang2026faulty`: raw episodes
   competitive, consolidation harmful), experience-following (`xiong2025experiencefollowing`), SeqMem-Eval
   (`dong2026seqmem`), MemDelta (`wang2026memdelta`), budget-matched web-agent study (`hajimiri2026worth`), scaffolding
@@ -136,8 +137,8 @@ hajimiri2026worth, yang2026taskutility, ferraz2026exprag.
 ## 6. Evaluation statistics
 
 **What is known.** Treat evals as experiments, report standard errors, use paired analysis and clustered standard errors
-when items share structure (`miller2024errorbars`; the clustering point is in Miller's paper body as commonly cited, but I
-verified only the abstract, which mentions comparing two models and noise reduction). CLT/Wald intervals understate
+when items share structure (`miller2024errorbars`; clustered standard errors for questions drawn in related groups are a
+recommendation in the paper body and its Appendix A, read in the arXiv HTML on 2026-12-13). CLT/Wald intervals understate
 uncertainty below a few hundred items; use Bayesian or exact/score alternatives (`bowyer2025clt`). Report expected
 validation performance vs budget (`dodge2019show`); seed variance and reporting practice in deep RL
 (`henderson2018deep`); interval estimates, IQM and performance profiles for few-run comparisons

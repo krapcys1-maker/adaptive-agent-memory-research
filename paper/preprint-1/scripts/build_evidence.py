@@ -7,7 +7,8 @@ Run from the repository root:
 
 Inputs (read-only): data/lab/autolab-*/{per_unit.csv,knowledge.jsonl,registered_analysis.json},
 data/lab/side-runs-2026-11/*.csv, data/contrib/placebo-v4-*/per_unit.csv,
-data/contrib/rulev2-*/{records.jsonl,hard_aborted_build_records.jsonl,card.json,README.md}.
+data/contrib/rulev2-*/{records.jsonl,hard_aborted_build_records.jsonl,card.json,README.md},
+tools/alfworld_ladder/{v5b,v6}/data/{bank.jsonl,unit_goals.json}, paper/preprint-1/data/textcraft_unit_targets.csv.
 Outputs (overwritten): paper/preprint-1/derived/, tables/, figures/, manuscript/generated/.
 
 Nothing is typed in by hand: a program whose package is absent is reported as PENDING.
@@ -219,9 +220,13 @@ def analyse_program(p: dict) -> dict:
     know = load_knowledge(os.path.join(pkg, "knowledge.jsonl"))
     units, rows = load_units(per_unit)
     out["status"] = "published"
-    out["source"] = {"per_unit": rel(per_unit), "per_unit_sha256": sha256(per_unit),
-                     "knowledge": rel(os.path.join(pkg, "knowledge.jsonl")),
-                     "readme": rel(os.path.join(pkg, "README.md"))}
+    out["source"] = {}
+    for name, fname in (("per_unit", "per_unit.csv"), ("knowledge", "knowledge.jsonl"), ("readme", "README.md"),
+                        ("registered_analysis", "registered_analysis.json")):
+        path = os.path.join(pkg, fname)
+        if os.path.exists(path):
+            out["source"][name] = rel(path)
+            out["source"][f"{name}_sha256"] = sha256(path)
     arms = sorted({a for x in units.values() for a in x})
     out["arms"] = arms
     out["n_units"] = len(units)
@@ -400,6 +405,7 @@ def analyse_cell(c: dict) -> dict:
     if not os.path.exists(path):
         out["status_data"] = "no per_unit.csv"
         return out
+    out["sha256"] = sha256(path)
     units, _ = load_units(path)
     arms = sorted({a for x in units.values() for a in x})
     out["solve"] = {a: f"{sum(x[a] for x in units.values() if a in x)}/{sum(1 for x in units.values() if a in x)}"
@@ -733,23 +739,60 @@ def table_t50(progs):
     return "\n".join(lines)
 
 
-def table_findings(progs):
-    lines = [HEADER, r"\begin{tabular}{@{}lllllrl@{}}", r"\toprule",
-             r"Program & Hyp. & Arm & Expected state & Lab state & Diff. & Lab verdict \\", r"\midrule"]
+# Verdicts that replace the laboratory's automatic one. Sources: docs/11-research-laboratory/errata/
+# 2026-11-19-alfworld-ladder-r4-v4-h3-verdict.md (V4) and the registered analysis section of
+# data/lab/autolab-textcraft-m5-em7/README.md (EM7). RT-SWAP-V1 H4 is computed from the target-clustered interval.
+CORRECTED = {
+    ("ALFWORLD-LADDER-R4-V4", "H3"): "refuted (erratum; measurement problem)",
+    ("TEXTCRAFT-M5-EM7", "H1-sufit-przepisow"): "refuted (conditional; program invalid)",
+    ("TEXTCRAFT-M5-EM7", "H2-procedura-rozkladu-drzewa"): "refuted (conditional; program invalid)",
+    ("TEXTCRAFT-M5-EM7", "H3-szkoda-placebo-zamiast-tresci"): "supported (conditional; program invalid)",
+    ("TEXTCRAFT-M5-EM7", "H4-dowolne-przejscie-niesie-procedure"): "supported (conditional; program invalid)",
+}
+
+
+def table_findings(progs, corrected):
+    lines = [HEADER, r"\begin{tabular}{@{}lllllrll@{}}", r"\toprule",
+             r"Program & Hyp. & Arm & Expected state & Lab state & Diff. & Lab verdict & Corrected or binding verdict \\",
+             r"\midrule"]
+    used = set()
     for p in progs:
         if p["status"] == PENDING or not p.get("findings"):
             continue
         seen = set()
         for f in p["findings"]:
             v = (f["verdict"] or "--") + (" (measurement problem)" if f["measurement_problem"] else "")
+            key = (p["program"], f["hypothesis"])
+            used.add(key)
             row = (f"{tex_escape(p['program'])} & {tex_escape(str(f['hypothesis'] or '--'))} & {arm(f['arm'] or '--')} & "
                    f"{tex_escape(str(f['predicted'] or 'not stated'))} & {tex_escape(str(f['state']))} & "
-                   f"{f3(f['diff']) if f['diff'] is not None else '--'} & {tex_escape(v)} \\\\")
+                   f"{f3(f['diff']) if f['diff'] is not None else '--'} & {tex_escape(v)} & "
+                   f"{tex_escape(corrected.get(key, '--'))} \\\\")
             if row in seen:
                 continue
             seen.add(row)
             lines.append(row)
         lines.append(r"\addlinespace")
+    check("every corrected or binding verdict matches a published hypothesis", set(corrected) <= used,
+          f"{len(corrected)} verdicts")
+    lines += [r"\bottomrule", r"\end{tabular}", ""]
+    return "\n".join(lines)
+
+
+def table_cluster(cluster):
+    """Registered target-clustered intervals of the compound TextCraft programs next to the unit-level ones."""
+    lines = [HEADER, r"\begin{tabular}{@{}llrrll@{}}", r"\toprule",
+             r"Program and units & Contrast & $n$ & Diff. & Registered, clustered by target & 95\% Wald, unit level \\",
+             r"\midrule"]
+    for p in cluster["programs"].values():
+        for name, s in p["sets"].items():
+            lab = tex_escape(p["program"]) + ("" if name == "all" else ", without leakage units")
+            for key, c in s["contrasts"].items():
+                a, b = key.split("-")
+                lines.append(f"{lab} & {arm(a)} $-$ {arm(b)} & {c['n']} & {f3(c['diff'])} & {ci3(c['cluster95'])} & "
+                             f"{ci3(c['wald95'])} \\\\")
+                lab = ""
+            lines.append(r"\addlinespace")
     lines += [r"\bottomrule", r"\end{tabular}", ""]
     return "\n".join(lines)
 
@@ -879,7 +922,7 @@ def figures(progs):
     for i, (lab, cp, cn, role) in enumerate(rows):
         y = len(rows) - 1 - i
         hollow = role == "invalid"
-        # light wide band behind each marker: the laboratory interval at the program's sequential critical value
+        # light wide band behind each marker: the laboratory interval at the program's own critical value
         for c, dy, col in ((cp, 0.13, "#1f4e79"), (cn, -0.13, "#b85c00")):
             if c and c.get("ci_lab"):
                 ax.plot(c["ci_lab"], [y + dy, y + dy], color=col, lw=4.5, alpha=0.22, solid_capstyle="butt")
@@ -898,7 +941,7 @@ def figures(progs):
     ax.set_xlabel("Paired difference in solve rate")
     ax.plot([], [], "o", color="#1f4e79", label="memory − placebo (95% Wald, unadjusted)")
     ax.plot([], [], "s", color="#b85c00", label="memory − none (95% Wald, unadjusted)")
-    ax.plot([], [], color="grey", lw=4.5, alpha=0.35, label="band: lab interval at the sequential critical value")
+    ax.plot([], [], color="grey", lw=4.5, alpha=0.35, label="band: lab interval at the program's own cutoff")
     ax.plot([], [], "o", color="grey", mfc="white", label="hollow: flagged invalid by the lab")
     # legend below the axes, so it covers no error bar
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.11), ncol=2,
@@ -978,6 +1021,15 @@ def main():
         extra["Wtwo/types"] = ", ".join(TYPE_SHORT[t] for t in mix)
         extra["Wtwo/mix"] = ", ".join(f"{TYPE_SHORT[t]} {mix[t]}" for t in mix)
 
+    import textcraft_cluster  # registered target-clustered analysis of the compound TextCraft programs
+    cluster = textcraft_cluster.run()
+    # analyses added after the comparison of the draft with the released data
+    import consistency_analyses
+    extra.update(consistency_analyses.run(sys.modules[__name__], progs, sides, cluster))
+    corrected = dict(CORRECTED)
+    corrected.update(consistency_analyses.cluster_verdicts(cluster))
+    findings_tex = table_findings(progs, corrected)
+
     import review_analyses  # analyses added in response to the reviewer roles
     extra.update(review_analyses.run(sys.modules[__name__], progs, cells))
 
@@ -992,7 +1044,8 @@ def main():
     write(os.path.join(OUT_TABLES, "tab_cells.tex"), table_cells(cells))
     write(os.path.join(OUT_TABLES, "tab_leakage.tex"), table_leakage(progs))
     write(os.path.join(OUT_TABLES, "tab_t50.tex"), table_t50(progs))
-    write(os.path.join(OUT_TABLES, "tab_findings.tex"), table_findings(progs))
+    write(os.path.join(OUT_TABLES, "tab_findings.tex"), findings_tex)
+    write(os.path.join(OUT_TABLES, "tab_cluster.tex"), table_cluster(cluster))
     write(os.path.join(OUT_TABLES, "macros.tex"), macros(progs, sides, cells, runs, extra))
     figures(progs)
 
@@ -1002,7 +1055,8 @@ def main():
     evidence = {"generated_by": "paper/preprint-1/scripts/build_evidence.py", "z95": Z95,
                 "bootstrap": {"reps": BOOT_REPS, "seed": BOOT_SEED},
                 "programs": [strip(p) for p in progs], "side_runs": sides, "cells": [strip(c) for c in cells],
-                "contrib_runs": runs,
+                "contrib_runs": runs, "textcraft_cluster": cluster,
+                "other_inputs": {f: sha256(os.path.join(REPO, f)) for f in consistency_analyses.input_files()},
                 "extra": extra, "unit_overlap": dep_matrix, "checks": CHECKS}
     write(os.path.join(OUT_DERIVED, "evidence.json"), json.dumps(evidence, indent=1, ensure_ascii=False, sort_keys=False))
     failed = [c for c in CHECKS if not c["ok"]]

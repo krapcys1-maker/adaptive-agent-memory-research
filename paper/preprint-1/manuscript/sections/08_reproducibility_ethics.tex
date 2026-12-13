@@ -12,17 +12,20 @@ script.
 This paper is built by \repo{paper/preprint-1/scripts/build_evidence.py}: it reads only the files above, computes
 every number, table and figure, writes \texttt{derived/evidence.json} with the SHA-256 of each input, and fails if
 any solve-rate contrast interval published by the laboratory cannot be reproduced. Instructions are in
-\repo{paper/preprint-1/REPRODUCE.md}. The script also recomputes the three registered EM7 bootstrap intervals exactly.
+\repo{paper/preprint-1/REPRODUCE.md}. The script also recomputes the three registered EM7 bootstrap intervals exactly,
+and the registered bootstrap clustered by target of the two compound TextCraft programs. The latter needs to know
+which units share a target; the packages do not say, so this paper releases that map with anonymised targets
+(\repo{paper/preprint-1/data/textcraft_unit_targets.csv}).
 The laboratory's process-criterion (format) bootstrap intervals are copied from the packages and not recomputed,
 because their bootstrap parameters are not all stated there (REPRODUCE.md). \textbf{The analyses are
 reproducible; the experiments, for several programs, are not.} Table~\ref{tab:instruments} counts, per program, the
 instrument files pinned by SHA-256 and how many of them are public: all for V5B, all but one for V6, but only about a
 third or fewer for Haiku~A, EM7 and COMPOUND-V1B, whose agent and environment code, banks, unit lists and placebo
-texts are hash-only. What cannot be reproduced from public data: model outputs and prompts (private), the binding
-target-clustered TextCraft analysis (unit-to-target map not published; the laboratory has not published its value
-either), per-step counts for the side runs, and the laboratory's power simulations beyond their recorded results.
-\ownerdecision{publish the hash-only instrument files of Haiku~A, EM7 and COMPOUND-V1B and the TextCraft
-unit-to-target map, so that the binding analysis can be recomputed} API costs of the Haiku programs are recorded per episode
+texts are hash-only. What cannot be reproduced from public data: model outputs and prompts (private), the step from
+the laboratory's TextCraft unit files to the anonymised target map (the files are pinned by SHA-256 but not public),
+per-step counts for the side runs, and the laboratory's power simulations beyond their recorded results.
+\ownerdecision{publish the hash-only instrument files of Haiku~A, EM7 and COMPOUND-V1B}
+API costs of the Haiku programs are recorded per episode
 (A: \$\ev{HardA/usd}; TextCraft V1B: \$\ev{TCB/usd}).
 
 \section{Ethics and AI disclosure}
