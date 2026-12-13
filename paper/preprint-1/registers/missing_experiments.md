@@ -18,10 +18,10 @@ Priority scale:
 
 | # | What | Why (which claim or weakness) | Priority | Cost | Value | Status |
 |---|---|---|---|---|---|---|
-| M1 | Publish the ALFWORLD-API-HAIKU-REP-T20-V1B package (repo export with README, per_unit.csv and manifest) | Content-dissection results (type-only vs entity-only memory, RQ4) are PENDING in the manuscript until public | P0 | 0 USD (run finished; export only, via `scripts/aamr_export.py`) | Turns P1 of the claims register into a citable result | finished in the lab, private package only |
-| M2 | Publish the ALFWORLD-API-HAIKU-SELFBANK-V1 package | Self-generated vs expert bank (RQ5) is PENDING | P0 | 0 USD (export only) | Lets the paper speak to the self-generated-memory literature (Sarukkai et al.) | finished in the lab, private package only |
+| M1 | REP-T20-V1B published | RQ3 and RQ6 | done | — | Type vs entity | Included |
+| M2 | SELFBANK-V1 published | RQ6 | done | — | Own successes | Included |
 | M3 | ~~Finish and publish ALFWORLD-API-HAIKU-RULE-V1~~ **done as RULE-V2 (PR #351, 2026-12-09)** | Type-rule arm (RQ4): is a one-line rule as good as a walkthrough? | P0 | budgeted by the lab (about 6 USD) | Completes the dissection | running |
-| M4 | Publish the TextCraft unit-to-target map for COMPOUND-V1B | The binding target-clustered interval cannot be recomputed from public data (claims register C9; reproducibility review) | P0 | 0 USD | Makes the strongest single result fully reproducible | not started |
+| M4 | Reproducible dependence check in both compound studies | C9, C18 | P0 | CPU | Verify cluster intervals with an approved anonymised mapping and exact algorithm | Open |
 | M5 | Type-balanced acceptance test of the released package on Qwen3-4B (fresh games with the V5B/V6 task-type mix, or stratified by type) | W2 was uninformative by design: its residual pool (two-object 59%) lacked the task types that carry the gain, as the lab's registered H2 predicted. The package has not been tested on a representative pool. | P1 | 0 USD API; about 1–2 lab GPU days for 3 arms × ~300 games (estimate) | The only way to accept or reject the package; also tests the exploratory transform-type pattern prospectively if the split is registered. It is the most informative single experiment for the paper. | not registered |
 | M6 | TextCraft `retrieved_task` arm (the plain retriever, not the package) on the COMPOUND-V1B units | Whether the TextCraft gain belongs to the package's structure or to retrieval in general | P1 | about 9 USD (300 units × ~3.5 tool-heavy episodes; lab estimate) | Separates the package's effect from that of a plain retriever on TextCraft | not registered |
 | M7 | Random-bank, length-matched control (PR #332 by Yusyer174) | Distinguishes "any real walkthrough" from "a relevant walkthrough". `mismatched_type` partly does this (V5B equivalent; Haiku +0.083). | P1 | about 1.6 USD per 300-game arm on Haiku; 0 USD API on Qwen | Sharpens RQ3 (relevance vs presence) | PR open, not merged |
@@ -37,7 +37,5 @@ Priority scale:
 
 ## What the paper says while these are missing
 
-- Every M1–M3 number is set by `\pending{}`; the build writes PENDING macros for programs without a public package.
-- M4: the paper reports the reproducible unit-level interval and states that the binding clustered interval is the
-  lab's, not re-derived.
+- M1–M3 are in the results. M4 remains open. The public unit-level summaries do not settle the registered dependence checks.
 - M5–M11: listed as limitations in §7.

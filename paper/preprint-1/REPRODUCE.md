@@ -10,8 +10,7 @@ calls, network access, GPU, private data or sealed data are needed.
   table hashes the tracked files).
 - A LaTeX distribution with `pdflatex` and `bibtex`, to typeset the PDF. The packages used are listed in
   `manuscript/main.tex`: geometry, fontenc, inputenc, lmodern, microtype, amsmath, amssymb, booktabs, graphicx,
-  xcolor, adjustbox, natbib, hyperref, enumitem. The draft has not yet been typeset on the build machine (no TeX
-  installation there); `check_manuscript.py` catches undefined keys, citations, references and unescaped underscores.
+  xcolor, adjustbox, natbib, hyperref, enumitem. The draft also builds with Tectonic from the manuscript directory. The script `check_manuscript.py` catches undefined keys, citations, references and unescaped underscores.
 
 ## Steps
 
@@ -21,7 +20,7 @@ Run from the repository root.
 # 1. Recompute every number, table and figure from the published packages, and cross-check them against the
 #    laboratory's own result objects. Takes about 15 s on an idle machine.
 python paper/preprint-1/scripts/build_evidence.py
-#    Expected last line: "103/103 checks passed; outputs in paper/preprint-1"
+#    Expected last line: "106/106 checks passed; outputs in paper/preprint-1"
 
 # 2. Static checks on the LaTeX sources: undefined evidence keys, missing citations, unbalanced braces, stray
 #    control characters, unescaped underscores, references to undefined labels, and decimals typed by hand
@@ -50,6 +49,13 @@ pdflatex main && bibtex main && pdflatex main && pdflatex main
 - A program whose package is not public yet has `status: PENDING`.
 - Every macro for such a program prints `PENDING`.
 - Once the package is exported to `data/lab/`, re-running step 1 fills the numbers in. No text edit is needed.
+
+Run `python scripts/audit_budget_controls.py` from the repository root to inspect deadline curves, transitions,
+clustered changes and the repeated-game analysis separately. The current build requires all six public panels.
+For pooled heating comparisons, average repeat contrasts by game first. Use an intercept-only cluster
+sandwich with the G/(G−1) correction over G floor plans, then a 1.96 cutoff. The retention sensitivity
+uses Python's Random.choices on sorted full game IDs, 10,000 paired draws and zero-based order
+statistics 83 and 9916. A nonpositive denominator goes to negative infinity. None occurred.
 
 ## Statistics in brief
 

@@ -6,17 +6,15 @@ Legend: [x] done · [ ] open · [~] partly done · **(O)** needs the owner's dec
 
 - [x] Every empirical number in the text comes from `\ev{}`, built from public packages. The static check flags
   hand-typed decimals.
-- [x] The lab's intervals are reproduced: 103/103 checks in `derived/CHECKS.md` (65 Wald intervals, 3 EM7 bootstrap
-  intervals recomputed exactly, 12 checks of the Qwen3-4B repeat of RULE-V2 against its package, protocol timing against the end and, where recorded, the start of measurement).
+- [x] 106/106 checks passed in `derived/CHECKS.md`, including 65 Wald intervals, three EM7 bootstrap intervals, protocol timing, Qwen comparisons and three deadline checks.
 - [ ] **(O)** The hash-only instrument files of HARD-V1, EM7 and COMPOUND-V1B are published (M13, `tab_instruments`).
-- [x] Programs without a public package print PENDING. Since 2026-12-09 REP-T20-V1B, SELFBANK-V1 and RULE-V2 are
-  published; RULE-V2 is in the text (C16, C17); REP-T20-V1B and SELFBANK-V1 have numbers in the tables but no text yet.
+- [x] REP-T20-V1B, SELFBANK-V1 and RULE-V2 have public packages and results text.
 - [x] Negative and invalid results are reported: V3, V4, EM7 (measurement_problem), the W2 null result, and the
   invalid plan arm in V6.
 - [x] Programs are classified as instrument, invalid, development, acceptance, replication or extension (V6 =
   replication; Haiku programs = extension). None is confirmatory.
 - [x] The dependency and overlap between programs is tabulated (`tab_dependency`).
-- [ ] The REP-T20-V1B and SELFBANK-V1 packages are published (M1, M2).
+- [x] M1 and M2 are public.
 - [x] The rule test is published as RULE-V2 (M3, PR #351) and described in §5 RQ6.
 - [x] The Qwen3-4B repeat of RULE-V2 (`data/contrib/`) is described in §5 RQ6 (C19), with its limits in §7.
 - [ ] The Qwen3-4B repeat has an independent review.
@@ -56,8 +54,7 @@ Legend: [x] done · [ ] open · [~] partly done · **(O)** needs the owner's dec
 ## Technical
 
 - [x] Reproduction instructions (`REPRODUCE.md`).
-- [~] The LaTeX compiles. **Untested:** no TeX distribution is installed on the build machine. Only the static check
-  has run.
+- [x] Tectonic typeset the main file with BibTeX. Independent clean-clone verification remains open in #345.
 - [ ] CITATION.cff and a release with a DOI, after the author list is final.
 - [ ] arXiv category and licence **(O)**: suggested cs.CL, with cs.AI and cs.LG as cross-lists; CC BY 4.0.
 - [x] AI-tool disclosure (§8). AI systems are not listed as authors.

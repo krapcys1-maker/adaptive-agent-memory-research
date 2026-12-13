@@ -1,6 +1,6 @@
 # Reproduction checks (generated)
 
-103 of 103 checks passed.
+106 of 106 checks passed.
 
 | ok | check | detail |
 |---|---|---|
@@ -107,3 +107,6 @@
 | yes | TEXTCRAFT-M5-EM7: protocol object precedes the estimated START of measurement (finished_at - work_s) | protocol 6 min before the estimated start |
 | yes | TEXTCRAFT-API-HAIKU-COMPOUND-V1B: protocol object precedes the estimated START of measurement (finished_at - work_s) | protocol 86 min before the estimated start |
 | yes | TEXTCRAFT-API-HAIKU-RT-SWAP-V1: protocol object precedes the estimated START of measurement (finished_at - work_s) | protocol 116 min before the estimated start |
+| yes | RuleD: first wins by 20 and bare-rule gap change agree | paired change equals the marginal difference of differences |
+| yes | RuleQ: first wins by 20 and bare-rule gap change agree | paired change equals the marginal difference of differences |
+| yes | RT-SWAP: early discordant pairs reconcile with registered point estimate | rounded 1.25x path budget, both targets |

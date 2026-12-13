@@ -49,7 +49,7 @@ def run(be, progs, cells) -> dict:
         return "experience_memory" if p["key"] == "WtwoQ" else "retrieved_task"
 
     # ---------------------------------------------------------------- 1. type heterogeneity and transform split
-    for key in ("VfiveB", "VsixQ", "WtwoQ", "HardA"):
+    for key in ("VfiveB", "VsixQ", "WtwoQ", "HardA", "RepB", "SelfC", "RuleD"):
         p = P.get(key)
         if not p or p["status"] == be.PENDING:
             continue
@@ -62,6 +62,7 @@ def run(be, progs, cells) -> dict:
                 c = be.contrast(sub, a, b, clusters=False)
                 if c:
                     st[name] = c
+                    out[f"{key}/{tag}/{name}/baseline"] = _f3(sum(x[b] for x in sub.values()) / len(sub))
             if len(st) == 2:
                 dd = st["tr"]["diff"] - st["ot"]["diff"]
                 se = math.sqrt(st["tr"]["se"] ** 2 + st["ot"]["se"] ** 2)
@@ -445,7 +446,6 @@ def run(be, progs, cells) -> dict:
     # ---------------------------------------------------------------- 10. what the cross-checks cover
     n_int = sum(1 for c in be.CHECKS if "interval reproduced" in c["check"])
     out["checks/intervals"] = str(n_int)
-    out["checks/all"] = str(len(be.CHECKS))
     out["checks/other"] = str(len(be.CHECKS) - n_int)
     return out
 

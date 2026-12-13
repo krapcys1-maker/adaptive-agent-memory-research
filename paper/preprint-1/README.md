@@ -1,6 +1,6 @@
 # Preprint 1 (draft, not for distribution)
 
-**Status: draft, unpublished.** The author list is a proposal. Numbers marked PENDING await public packages.
+**Status: draft, unpublished.** The author list is a proposal. REP, SELFBANK and RULE-V2 are included. Target-level verification for compound TextCraft remains open.
 
 Draft title: *What Do Retrieved Walkthroughs Give an LLM Agent? Placebo-controlled experiments with experience
 memory in ALFWorld and TextCraft*

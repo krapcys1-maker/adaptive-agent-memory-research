@@ -742,6 +742,13 @@ def table_findings(progs):
         seen = set()
         for f in p["findings"]:
             v = (f["verdict"] or "--") + (" (measurement problem)" if f["measurement_problem"] else "")
+            # Apply the published V4 H3 erratum and the binding EM7 measurement decision.
+            if p["program"] == "ALFWORLD-LADDER-R4-V4" and f["hypothesis"] == "H3":
+                v = "refuted (measurement problem)"
+            if p["key"] == "EMseven":
+                v = "measurement problem"
+            if p["key"] in ("TCB", "TCS"):
+                v += " (unit only)"
             row = (f"{tex_escape(p['program'])} & {tex_escape(str(f['hypothesis'] or '--'))} & {arm(f['arm'] or '--')} & "
                    f"{tex_escape(str(f['predicted'] or 'not stated'))} & {tex_escape(str(f['state']))} & "
                    f"{f3(f['diff']) if f['diff'] is not None else '--'} & {tex_escape(v)} \\\\")
@@ -898,7 +905,7 @@ def figures(progs):
     ax.set_xlabel("Paired difference in solve rate")
     ax.plot([], [], "o", color="#1f4e79", label="memory − placebo (95% Wald, unadjusted)")
     ax.plot([], [], "s", color="#b85c00", label="memory − none (95% Wald, unadjusted)")
-    ax.plot([], [], color="grey", lw=4.5, alpha=0.35, label="band: lab interval at the sequential critical value")
+    ax.plot([], [], color="grey", lw=4.5, alpha=0.35, label="band: program-specific critical value")
     ax.plot([], [], "o", color="grey", mfc="white", label="hollow: flagged invalid by the lab")
     # legend below the axes, so it covers no error bar
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.11), ncol=2,
@@ -930,14 +937,101 @@ def figures(progs):
         ax.set_xticklabels([TYPE_SHORT[t] for t in ALFWORLD_TYPES], rotation=0)
         ax.set_title(title)
     axes[0].set_ylabel("Paired difference (95% Newcombe, per type)")
-    axes[1].legend(fontsize=6, frameon=False, loc="lower left")
-    fig.tight_layout()
+    fig.legend(*axes[0].get_legend_handles_labels(), fontsize=6, frameon=False,
+               loc="lower center", ncol=3, bbox_to_anchor=(0.5, 0.0))
+    fig.tight_layout(rect=(0, 0.17, 1, 1))
     fig.savefig(os.path.join(OUT_FIGS, "fig_types.pdf"), metadata={"CreationDate": None})
     fig.savefig(os.path.join(OUT_FIGS, "fig_types.png"), dpi=200)
     plt.close(fig)
 
 
 # ----------------------------------------------------------------------------- main
+
+def revision_checks(progs, sides, extra):
+    """Public paired outcomes only. Added analyses are descriptive."""
+    import random
+    import statistics
+    sys.path.insert(0, os.path.join(REPO, "scripts"))
+    import audit_budget_controls as audit
+
+    p = {x["key"]: x for x in progs}
+    report = audit.report()
+    for model in ("haiku", "qwen"):
+        item = report[model]
+        gap = item["change"][audit.U]
+        extra[f"budget/{model}/change"] = f3(gap["diff"])
+        extra[f"budget/{model}/ci"] = ci3([gap["low"], gap["high"]])
+        for a in (audit.R, audit.U):
+            for t in (20, 50):
+                extra[f"budget/{model}/{a}/{t}"] = str(item["curve"][a][t - 1])
+    for arm in (audit.R, audit.N):
+        summary = report["haiku"]["steps"][arm]
+        extra[f"common/{arm}"] = f"{summary['common_mean']:.2f}"
+        extra["common/n"] = str(summary["common_n"])
+        for k, v in report["haiku"]["transitions"][arm].items():
+            extra[f"discordant/{arm}/{k}"] = str(v)
+    for k, v in report["pooled"].items():
+        extra[f"pooled/{k}/diff"] = f3(v["diff"])
+        extra[f"pooled/{k}/ci"] = ci3([v["low"], v["high"]])
+        extra[f"pooled/{k}/n"] = str(v["n"])
+    for a in (audit.P, audit.R):
+        extra[f"added/{a}"] = f"{report['added_input_tokens'][audit.D][a]:.1f}"
+        extra[f"swap/late/{a}"] = str(report["textcraft"]["curve"][a][-1])
+    for k, v in report["textcraft"]["transitions"][audit.R].items():
+        extra[f"swap/{k}"] = str(v)
+    _, _, step0 = audit.parse(audit.D, audit.records(audit.D), 300)
+    for arm in (audit.T, audit.U):
+        extra[f"added/{arm}"] = f"{statistics.mean(r[arm] - r[audit.N] for r in step0.values()):.1f}"
+    diff = [v for _, v in paired(p["RuleD"]["_units"], audit.T, audit.P)]
+    _, _, ci = wald(diff, p["RuleD"]["z_lab"])
+    extra["card/precise"] = "[" + ", ".join(f"{b:+.5f}" for b in ci) + "]"
+    gaps = [int(v) for k, v in extra.items() if k.endswith("/protocolgap") and v.isdigit()]
+    extra["gap/min"], extra["gap/max"], extra["gap/n"] = map(str, (min(gaps), max(gaps), len(gaps)))
+    side = next(s for s in sides if s["key"] == "DShardOne")
+    extra["pilot/n"] = str(len(load_units(os.path.join(REPO, side["source"]))[0]))
+    extra["pilot/pairs"] = str(side["contrasts"]["retrieved_task-placebo"]["n"])
+
+    # Replicates of the same games. Retain the full unit string for the bootstrap order below.
+    def pn(key):
+        return {unit_key(u): d for u, d in paired(p[key]["_units"], audit.P, audit.N)}
+    a, d = pn("HardA"), pn("RuleD")
+    if a.keys() != d.keys():
+        raise ValueError("A and RULE-V2 are not paired")
+    m, _, bounds = wald([d[u] - a[u] for u in a], Z95)
+    extra["repeat/diff"] = f3(m)
+    extra["repeat/ci"] = "[" + ", ".join(f"{b:+.5f}" for b in bounds) + "]"
+
+    # Sensitivity replay of rule retention. Resample whole games, keeping arms paired.
+    rows = p["RuleD"]["_units"]
+    contrasts = [[rows[u][arm] - rows[u][audit.N] for arm in (audit.R, audit.T, audit.U)]
+                 for u in sorted(rows)]
+    totals = list(map(sum, zip(*contrasts)))
+    ratios = [[], []]
+    rng = random.Random(BOOT_SEED)
+    invalid = 0
+    for _ in range(BOOT_REPS):
+        den, *nums = map(sum, zip(*rng.choices(contrasts, k=len(contrasts))))
+        invalid += den <= 0
+        for values, num in zip(ratios, nums):
+            values.append(num / den if den > 0 else -math.inf)
+    extra["retention/invalid"] = str(invalid)
+    tail = int(BOOT_REPS * 0.025 / 3)
+    for j, arm in enumerate(("padded", "bare")):
+        values = sorted(ratios[j])
+        extra[f"retention/{arm}"] = f3(totals[j + 1] / totals[0])
+        extra[f"retention/{arm}/ci"] = ci3([values[tail], values[-tail-1]])
+    for model, key in [("haiku", "RuleD"), ("qwen", "RuleQ")]:
+        curve = report[model]["curve"]
+        check(f"{key}: first wins by 20 and bare-rule gap change agree",
+              abs((curve[audit.R][19] - curve[audit.U][19] - curve[audit.R][-1] + curve[audit.U][-1])
+                  / len(rows) - report[model]["change"][audit.U]["diff"]) < 1e-12,
+              "paired change equals the marginal difference of differences")
+    check("RT-SWAP: early discordant pairs reconcile with registered point estimate",
+          abs((report["textcraft"]["curve"][audit.R][1] - report["textcraft"]["curve"][audit.P][1])
+              / len(p["TCS"]["_units"]) - statistics.mean(
+                  x for _, x in paired(p["TCS"]["_units"], audit.R, audit.P))) < 1e-12,
+          "rounded 1.25x path budget, both targets")
+
 
 def main():
     progs = [analyse_program(p) for p in PROGRAMS]
@@ -980,6 +1074,8 @@ def main():
 
     import review_analyses  # analyses added in response to the reviewer roles
     extra.update(review_analyses.run(sys.modules[__name__], progs, cells))
+    revision_checks(progs, sides, extra)
+    extra["checks/all"] = str(len(CHECKS))
 
     dep_tex, dep_matrix = table_dependency(progs)
     os.makedirs(OUT_TABLES, exist_ok=True)

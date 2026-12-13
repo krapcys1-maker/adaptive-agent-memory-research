@@ -175,3 +175,23 @@ Co-author comments: 4 (H1, resolved in `d479bd6`; H2, resolved in `b200231`; H3,
 Some partly items also carry an owner decision. The decisions are collected in
 `registers/readiness_checklist.md` and in the owner report. A second review round should be run on the revised text
 before any public posting of the PDF.
+
+## 13 December 2026 — paired controls and deadlines
+
+A separate Claude Opus session inspected the revised sources, public counts and generators read-only.
+It checked the seven Haiku rule contrasts, endpoint arithmetic, transitions, retention point estimates
+and pooled identities. It did not rerun code or certify the private decision scripts.
+
+- Removed a SELFBANK non-inferiority interpretation unsupported by the public package.
+- Identified unadjusted Wald bounds as the inputs to both design-effect sensitivities.
+- Removed the claim that V3 and V4 had the largest effects in the series.
+- Limited the exclusion sensitivity in RT-SWAP to the direction of unit-level estimates.
+- Verified that SELFBANK H2 and H3 use the decision-rule states in the findings table. The short
+  prediction labels in the README differ. The table caption now identifies the distinction.
+
+A second review caught a stale check count in the generated appendix and an ambiguous
+reference to the COMPOUND sensitivity bound. The counter now runs after all deadline checks.
+The text names the package-minus-placebo contrast explicitly.
+
+The step analysis separates mean time on matched successes following the community suggestion in #84.
+Independent checks of the exploratory summaries are invited in #356, #376 and #377.

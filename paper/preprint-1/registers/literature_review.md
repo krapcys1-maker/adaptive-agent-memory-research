@@ -321,3 +321,19 @@ Paramesh-Aennam, doge-th) surfaced in web search; they are copies of this projec
 11. Web (extended): "sham OR placebo prompt control in-context learning ..." -> no agent-memory placebo; ICL length-matched controls in other settings (2610.12942, 2608.18379, not verified).
 12. OpenAlex search "placebo control memory language model agent" (2024+) -> nothing relevant.
 13. Web: "irrelevant context added to LLM agent prompt ... text game" -> 2411.12828.
+
+## Addendum, 13 December 2026
+
+OpenAlex searches combined ALFWorld with procedural memory, step budget and placebo. Direct DOI lookups
+supplemented the ranked results. The following arXiv pages were checked for title, authors and scope.
+These are methodological comparisons. We do not pool scores or claim priority.
+
+- Wang et al., [MetaDecomp](https://arxiv.org/abs/2611.33822), adapts procedural decomposition to progress.
+- Kim et al., [B-MEM](https://arxiv.org/abs/2612.16400), evaluates skill applicability against inferred beliefs.
+- Zhou et al., [SPEM](https://arxiv.org/abs/2610.26995), reports token and runtime measures for skill composition.
+
+The related [stale-notes preprint](https://doi.org/10.5281/zenodo.25143782) is by the lead author.
+We checked the public PDF and the [companion data](https://github.com/krapcys1-maker/stale-notes-llm-agents).
+It concerns one synthetic family. It is not peer reviewed or independent validation of AAMR.
+
+The original reference verification notes remain in BibTeX auditnote fields, excluded from the bibliography.
