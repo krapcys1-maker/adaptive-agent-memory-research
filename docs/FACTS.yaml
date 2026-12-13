@@ -15,7 +15,7 @@
 # When a fact changes, change its documents and this file in the same pull request.
 
 schema: 1
-updated: '2026-12-07'
+updated: '2026-12-13'
 
 facts:
   - id: rung0_scope
@@ -82,16 +82,16 @@ facts:
       - path: README.md
         quote: 'The verifier runs on a CPU from the public files.'
   - id: lab_gpu_status
-    statement: 'The lab runs no GPU measurements at present; volunteers run on their own hardware, and a check that needs a GPU re-run by the lab waits until the lab can run it. Until then a merged cell is listed as awaiting its lab spot-check in docs/challenges/RESULTS.md.'
+    statement: 'Volunteers run on their own hardware. The lab has one GPU and runs one measurement at a time, so a check that needs a GPU re-run by the lab waits in a queue behind running measurements, and we give no date for it. Until it has run, a merged cell is listed as awaiting its lab spot-check in docs/challenges/RESULTS.md.'
     sources:
       - path: AUTHORSHIP.md
-        quote: 'The lab runs no GPU measurements at present; volunteers run on their own hardware, and a check that needs a GPU re-run by the lab waits until the lab can run it.'
+        quote: 'The lab has one GPU and runs one measurement at a time, so a check that needs a GPU re-run by the lab waits in a queue behind running measurements, and we give no date for it.'
       - path: docs/research-map/VOLUNTEER_COMPUTE.md
-        quote: 'The lab runs no GPU measurements at present; volunteers run on their own hardware, and a check that needs a GPU re-run by the lab waits until the lab can run it.'
+        quote: 'The lab has one GPU and runs one measurement at a time, so a check that needs a GPU re-run by the lab waits in a queue behind running measurements, and we give no date for it.'
       - path: docs/challenges/placebo-check.md
-        quote: 'The lab runs no GPU measurements at present; volunteers run on their own hardware, and a check that needs a GPU re-run by the lab waits until the lab can run it.'
+        quote: 'The lab has one GPU and runs one measurement at a time, so a check that needs a GPU re-run by the lab waits in a queue behind running measurements, and we give no date for it.'
       - path: docs/research-map/VOLUNTEER_COMPUTE.md
-        quote: 'Until then a merged cell that passed step 1 is listed as awaiting its lab spot-check in the [results table](../challenges/RESULTS.md).'
+        quote: 'Until it has run, a merged cell that passed step 1 is listed as awaiting its lab spot-check in the [results table](../challenges/RESULTS.md).'
   - id: credit
     statement: 'Credit follows AUTHORSHIP.md: any one of three independent paths, contributed before the report''s cut-off announced in #84, makes you a co-author of the next report (a validated cell included in its results, a merged substantive pull request it relies on, or a written review or independent replication of a result in it). CONTRIBUTORS.md records every contribution regardless of authorship.'
     reference: 'AUTHORSHIP.md#1-co-authorship-of-the-next-report'
@@ -191,7 +191,7 @@ forbidden:
     label: 'the lab re-runs / spot-checks / verifies volunteers'' games on our (its own, the lab''s) GPU or hardware'
     pattern: '(?:^|(?<=[.;!?])(?=[*_"'')\]}`”’]*(?:[ \t\n]|$)))(?:(?!(?<!-)(?<![^\W_])(?<![^\W_]_)(?:not|no|cannot|can''t|never|isn''t|aren''t|doesn''t|don''t|won''t|yet|until|except|paused|stopped)(?![^\W_])(?!_[^\W_])(?!-))(?:[^.\n;!?]|[.;!?](?![*_"'')\]}`”’]*(?:[ \t\n]|$))))*?(?<![^\W_])(?<![^\W_]_)(?:re-?runs?|re-?running|re-?ran|spot-?checks?|verif(?:y|ies)|repeats?)(?:(?<=[^\W_])(?![^\W_])(?!_[^\W_])|(?<![^\W_])(?<![^\W_]_)(?=[^\W_]))(?:(?!(?<!-)(?<![^\W_])(?<![^\W_]_)(?:not|no|cannot|can''t|never|isn''t|aren''t|doesn''t|don''t|won''t|yet|until|except|paused|stopped)(?![^\W_])(?!_[^\W_])(?!-))(?:[^.\n;!?]|[.;!?](?![*_"'')\]}`”’]*(?:[ \t\n]|$))))*?(?:(?<=[^\W_])(?![^\W_])(?!_[^\W_])|(?<![^\W_])(?<![^\W_]_)(?=[^\W_]))(?:on|using) (?:our|its|the lab''?s) (?:own )?(?:GPUs?|hardware|machines?)(?:(?<=[^\W_])(?![^\W_])(?!_[^\W_])|(?<![^\W_])(?<![^\W_]_)(?=[^\W_]))(?!(?:[^.\n;!?]|[.;!?](?![*_"'')\]}`”’]*(?:[ \t\n]|$)))*(?<!-)(?<![^\W_])(?<![^\W_]_)(?:paused|stopped|suspended|on hold|waits?|waiting|awaiting|until|not (?:possible|available|running))(?![^\W_])(?!_[^\W_])(?!-))'
     ignore_case: true
-    use_instead: 'the lab runs no GPU measurements at present; the spot-check re-run of volunteer cells is paused until it can run again, and volunteers run on their own hardware'
+    use_instead: 'the lab has one GPU and runs one measurement at a time; the spot-check re-run of volunteer cells waits in a queue behind running measurements, with no date given, and volunteers run on their own hardware'
   - key: rung0_run_now
     label: 'rung 0 can be run now / you can run rung 0 now / open GPU jobs include rung 0'
     pattern: '(?:^|(?<=[.;!?])(?=[*_"'')\]}`”’]*(?:[ \t\n]|$)))(?:(?!(?<!-)(?<![^\W_])(?<![^\W_]_)(?:nobody|not|no|cannot|can''t|never|isn''t|aren''t|doesn''t|don''t|won''t|yet|until|except|paused|stopped)(?![^\W_])(?!_[^\W_])(?!-))(?:[^.\n;!?]|[.;!?](?![*_"'')\]}`”’]*(?:[ \t\n]|$))))*?(?:(?<![^\W_])(?<![^\W_]_)rung 0(?:(?<=[^\W_])(?![^\W_])(?!_[^\W_])|(?<![^\W_])(?<![^\W_]_)(?=[^\W_]))(?:(?!(?<!-)(?<![^\W_])(?<![^\W_]_)(?:not|no|cannot|can''t|never|isn''t|aren''t|doesn''t|don''t|won''t|yet|until|except|paused|stopped)(?![^\W_])(?!_[^\W_])(?!-))(?:[^.\n;!?]|[.;!?](?![*_"'')\]}`”’]*(?:[ \t\n]|$)))){0,60}?(?:(?<=[^\W_])(?![^\W_])(?!_[^\W_])|(?<![^\W_])(?<![^\W_]_)(?=[^\W_]))(?:can|could) (?:be )?(?:run|start)\w*(?: it)? (?:now|today|right away)(?:(?<=[^\W_])(?![^\W_])(?!_[^\W_])|(?<![^\W_])(?<![^\W_]_)(?=[^\W_]))|(?<![^\W_])(?<![^\W_]_)(?:can|could|may) (?:run|start)\w* rung 0(?:(?<=[^\W_])(?![^\W_])(?!_[^\W_])|(?<![^\W_])(?<![^\W_]_)(?=[^\W_]))(?:(?!(?<!-)(?<![^\W_])(?<![^\W_]_)(?:not|no|cannot|can''t|never|isn''t|aren''t|doesn''t|don''t|won''t|yet|until|except|paused|stopped)(?![^\W_])(?!_[^\W_])(?!-))(?:[^.\n;!?]|[.;!?](?![*_"'')\]}`”’]*(?:[ \t\n]|$)))){0,40}?(?:(?<=[^\W_])(?![^\W_])(?!_[^\W_])|(?<![^\W_])(?<![^\W_]_)(?=[^\W_]))(?:now|today|right away)(?:(?<=[^\W_])(?![^\W_])(?!_[^\W_])|(?<![^\W_])(?<![^\W_]_)(?=[^\W_]))|(?<![^\W_])(?<![^\W_]_)(?:can|could|may) now (?:run|start)\w* rung 0(?:(?<=[^\W_])(?![^\W_])(?!_[^\W_])|(?<![^\W_])(?<![^\W_]_)(?=[^\W_])))|(?<![^\W_])(?<![^\W_]_)can be run now(?:(?<=[^\W_])(?![^\W_])(?!_[^\W_])|(?<![^\W_])(?<![^\W_]_)(?=[^\W_]))(?:[^.\n]|\.(?![*_"'')\]}`”’]*(?:[ \t\n]|$)))*\n[ \t]*[-*][ \t]+(?:\*\*)?rung 0(?:(?<=[^\W_])(?![^\W_])(?!_[^\W_])|(?<![^\W_])(?<![^\W_]_)(?=[^\W_]))(?![^\n]*(?<!-)(?<![^\W_])(?<![^\W_]_)(?:not|no|cannot|can''t|never|isn''t|aren''t|doesn''t|don''t|won''t|yet|until|except|paused|stopped)(?![^\W_])(?!_[^\W_])(?!-))|(?<![^\W_])(?<![^\W_]_)open GPU jobs(?:(?<=[^\W_])(?![^\W_])(?!_[^\W_])|(?<![^\W_])(?<![^\W_]_)(?=[^\W_]))(?:(?!(?<!-)(?<![^\W_])(?<![^\W_]_)(?:not|no|cannot|can''t|never|isn''t|aren''t|doesn''t|don''t|won''t|yet|until|except|paused|stopped)(?![^\W_])(?!_[^\W_])(?!-))(?:[^.\n;!?]|[.;!?](?![*_"'')\]}`”’]*(?:[ \t\n]|$)))){0,80}?(?:(?<=[^\W_])(?![^\W_])(?!_[^\W_])|(?<![^\W_])(?<![^\W_]_)(?=[^\W_]))rung 0(?:(?<=[^\W_])(?![^\W_])(?!_[^\W_])|(?<![^\W_])(?<![^\W_]_)(?=[^\W_]))(?!(?:[^.\n;!?]|[.;!?](?![*_"'')\]}`”’]*(?:[ \t\n]|$)))*(?<!-)(?<![^\W_])(?<![^\W_]_)(?:not|no|cannot|can''t|never|isn''t|aren''t|doesn''t|don''t|won''t|yet|until|except|paused|stopped|assigned|only on the block|(?:after|before) (?:that |an |the |your )?assignment)(?![^\W_])(?!_[^\W_])(?!-))'
