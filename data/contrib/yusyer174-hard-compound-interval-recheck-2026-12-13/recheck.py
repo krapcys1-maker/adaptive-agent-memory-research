@@ -235,7 +235,14 @@ def run(repo=None):
             "unit_to_target_map_in_published_manifest": result[
                 "unit_to_target_map_in_published_manifest"
             ],
-            "published_file_digests": result["published_file_digests"],
+            "published_file_digests": [
+                {
+                    "path": f"data/lab/{folder_name}/{item['path']}",
+                    "sha256": item["sha256"],
+                    "ok": item["ok"],
+                }
+                for item in result["published_file_digests"]
+            ],
             "provenance_verifier_passed": True,
             "provenance_objects": result["provenance_objects"],
         })
