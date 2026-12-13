@@ -12,7 +12,7 @@
 ## What to verify next
 
 1. Independently recount heating games and cross-budget transitions in [#376](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/376) and [#377](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/377).
-2. Keep the [literature index](../docs/11-research-laboratory/2026-12-13-openalex-index.csv) separate from evidence. A search hit is a lead. Record the supporting passage, environment, comparator and missing control before relying on it.
+2. Keep the [literature index](../docs/11-research-laboratory/2026-12-13-openalex-index.csv) separate from evidence. A search hit is a lead. The [22 source checks and matched MERIT recount](../docs/11-research-laboratory/2026-12-13-memory-source-checks.md) distinguish source-level checks from log evidence. Record the supporting passage, environment, comparator and missing control before relying on it.
 3. For each numerical finding append a short event with a primary source, estimand, denominator, uncertainty, limitations and verification status. Keep hypotheses and decisions separate. When the evidence changes, supersede the prior event and preserve counterexamples and null results.
 
 [Memory schema](SCHEMA.md) · [Event history](events.jsonl) · [November orientation, historical](STATE-2026-11-22.md) · [Older lines](../docs/ARCHIVE_INDEX.md)
