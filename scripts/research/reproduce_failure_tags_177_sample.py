@@ -74,11 +74,6 @@ def extract_goal(record: dict[str, Any], path: Path) -> str:
     if start < 0 or end < 0:
         raise ValueError(f"{path}: cannot extract goal from evidence")
     return evidence_text[start + len("goal:"):end].strip()
-    if not match:
-        raise ValueError(
-            f"{path}:{record['_source_line']}: cannot extract goal from evidence"
-        )
-    return match.group(1).strip()
 
 
 def select_first_failed_per_unit(
