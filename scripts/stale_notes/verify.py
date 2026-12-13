@@ -68,8 +68,9 @@ def check_estimates(study: Path) -> tuple[int, list[str]]:
     for claim in load(release / "claims.json")["claims"]:
         for item in claim.get("estimates", []):
             node = load(release / item["source"])
+            parent = node
             for key in item["keys"]:
-                node = node[key]
+                parent, node = node, node[key]
             name = f"{claim['id']} {item['model']} {item['experiment']}"
             got = [node["estimate"], *node["ci95"]]
             want = [item["estimate_pp"], *item["ci95_pp"]]
@@ -80,8 +81,17 @@ def check_estimates(study: Path) -> tuple[int, list[str]]:
                     problems.append(f"{name}: the estimate is not the difference of the two rates")
                 if abs((node["wins"] - node["losses"]) / node["units"] - node["estimate"]) > 1e-9:
                     problems.append(f"{name}: the estimate is not (wins - losses) / units")
-            if item["valid"] and "decision" in node and node["decision"] != item["label"]:
-                problems.append(f"{name}: label {item['label']}, the result file says {node['decision']}")
+            # the label is stored beside the estimate, or one level above it; frozen code did not always apply the
+            # validity check, so its own decision is compared only for estimates that claims.json calls valid
+            label = node.get("decision") if item["valid"] else None
+            label = label or (parent.get("label") if isinstance(parent, dict) else None)
+            if label and label != item["label"]:
+                problems.append(f"{name}: label {item['label']}, the result file says {label}")
+            gap = node.get("format_gap") or (parent.get("format_gap") if isinstance(parent, dict) else None)
+            if isinstance(gap, dict) and "ok" in gap and gap["ok"] != item["valid"]:
+                problems.append(f"{name}: valid {item['valid']}, the result file's format check says {gap['ok']}")
+            if item["valid"] != (item["label"] != "measurement_problem"):
+                problems.append(f"{name}: 'valid' and the label disagree")
             checked += 1
     return checked, problems
 
@@ -134,7 +144,7 @@ def completion(study: Path) -> dict[str, dict[str, dict[str, tuple[int, int]]]]:
 
 
 def break_even(table: dict, shown: str, hidden: str) -> float | None:
-    """Share of stale notes at which two arms complete equally many tasks; None when one arm leads in both cases."""
+    """Share of stale notes up to which `shown` completes more tasks; None unless it leads on valid and trails on stale."""
 
     def gap(kind: str) -> float:
         (a, n), (b, m) = table[shown][kind], table[hidden][kind]
@@ -167,7 +177,7 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"  {ARMS[arm]:24} " + "  ".join(f"{k} {a}/{n}" for k, (a, n) in cells.items()))
             for shown, hidden in (("generic_check_own_note", "generic_check"), ("probe_first_gate", "none")):
                 share = break_even(arms, shown, hidden)
-                text = "one arm leads in both cases" if share is None else f"{100 * share:.0f}% stale"
+                text = "no such share" if share is None else f"{100 * share:.0f}% stale"
                 print(f"  break-even, {ARMS[shown]} vs {ARMS[hidden]}: {text}")
     return 0
 

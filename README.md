@@ -59,7 +59,7 @@ We write decision rules before measuring, retain run fingerprints and keep ALFWo
 
 ## Side studies (outside the lab pipeline)
 
-**When memory is out of date:** in a [controlled study of stale notes](data/lab/stale-notes-v1/README.md) an outdated note lowered correct first choices in all three models tested, even next to a reminder to check. An instruction that named the note's weak spot repaired this in Claude Haiku. Two small models tested that spot, wrote that the item was missing and in about one of five stale tasks still took the step that needs it. One synthetic task family; preprint, not peer reviewed ([doi:10.5281/zenodo.25143782](https://doi.org/10.5281/zenodo.25143782)).
+**When memory is out of date:** in a [controlled study of stale notes](data/lab/stale-notes-v1/README.md) an outdated note lowered correct first choices in the three models of its confirmation runs, even next to a reminder to check. An instruction that named the note's weak spot repaired this in Claude Haiku and only partly or not at all in two small models. The small models tested that spot, wrote that the item was missing and in about one of five stale tasks still took the step that needs it. One synthetic task family; preprint, not peer reviewed ([doi:10.5281/zenodo.25143782](https://doi.org/10.5281/zenodo.25143782)).
 
 See the [exploratory ALFWorld studies](docs/11-research-laboratory/side-studies-2026-11.md) and their [evidence summary](docs/11-research-laboratory/evidence-summary-2026-11.md) for early tests across models, modes and seeds. The earlier preregistered [K1 study](data/lab/aamr-k1/README.md) used BFCL tool-use tasks. [Earlier research and negative results](docs/ARCHIVE_INDEX.md) remain available in the archive.
 

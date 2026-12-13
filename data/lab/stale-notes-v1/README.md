@@ -44,7 +44,8 @@ Haiku harder ones (SCOMP-NEWSTRUCT-CONFIRM-V2), so compare versions within a mod
 | targeted check + note | 95/96 | 133/192 | 90/96 | 131/192 | 78/78 | 152/156 |
 | symmetric check | 92/96 | 184/192 | 85/96 | 172/192 | 75/78 | 154/156 |
 
-Registered comparisons on stale tasks, in percentage points with 95% intervals over task families:
+Registered comparisons on stale tasks at the generous step limit (C4 compares the two limits), in percentage points with
+95% intervals over task families:
 
 | Id | Comparison | Gemma 4 12B | Qwen3.5 9B | Claude Haiku |
 | --- | --- | --- | --- | --- |
@@ -55,7 +56,8 @@ Registered comparisons on stale tasks, in percentage points with 95% intervals o
 | C4 | Lead of targeted check + note over the generic check: tight − generous step limit | +22.4 [+13.5, +31.1] support | +24.0 [+12.5, +35.4] support | +1.0 [−10.7, +12.8] † |
 | C5 | Correct first choice: workable product named first − second | +18.8 [+10.1, +27.4] support | +64.6 [+53.4, +75.8] † | not run |
 
-† A validity check failed (the share of malformed replies differed between the two versions): read the number as a
+† A validity check failed (the share of episodes with malformed replies differed by more than 5 pp between
+the two versions): read the number as a
 description. *Reject* means that a gain of 5 pp is excluded, not that the versions are equal. An earlier Haiku run in BUDGET
 and the first Haiku confirmation also failed that check and are not counted as evidence. The second Haiku confirmation
 repeats the first one on the same 78 families with a larger output limit, so it repairs the measurement and is not a new
@@ -64,14 +66,16 @@ sample of tasks.
 In words:
 
 1. **A stale note did damage even next to a reminder to check.** This held for all three models (C1).
-2. **Pointing at the weak spot of the note repaired the damage in Claude Haiku and not in the two small models.** With the
-   note and the targeted check, the small models completed fewer stale tasks than with no help at all (C2).
+2. **Pointing at the weak spot of the note repaired the damage in Claude Haiku.** In Gemma 4 12B it repaired part of it
+   (exploratory), in Qwen3.5 9B no repair was shown, and both small models still completed fewer stale tasks than with no
+   help at all (C2).
 3. **A tight step limit can make a harmful memory look useful.** In the small models the note with its check led the generic
    reminder when steps were scarce and fell behind it when they were not (C4). A test at one limit returns one number that
    can have either sign.
-4. **Small models acted against their own test (exploratory, C6).** In 43 of 192 stale tasks Gemma 4 12B tested the note's
-   item, found it empty, wrote that it was unavailable and then built the route that needs it. Qwen3.5 9B did so in 38 of
-   191, and Claude Haiku never built that route after an empty test (0 of 156).
+4. **Small models acted against their own test (exploratory, C6).** With the targeted check and the note, Gemma
+   4 12B in 43 of 192 stale tasks tested the note's item, found it empty, wrote that it was unavailable and then built the
+   route that needs it. Qwen3.5 9B did so in 38 of 191, and Claude Haiku never built that route after an empty test (0 of
+   156).
 5. **The order in a list moved the choice** when the instruction named the products of the other routes (C5).
 6. **A larger model was not safer with a bare reminder (exploratory, tight limit only).** With the note and the generic check
    Gemma 4 31B completed 26 of 192 stale tasks, against 189 without the note (preprint, Table 3).

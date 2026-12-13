@@ -176,21 +176,24 @@ substantive pull request it relies on, or a written review or independent replic
   step that needs it. Claude Haiku did not.
 - **Hypothesis:** a check outside the model that objects right before that step, and says which earlier answer rules it out,
   removes most of these failures. A message that only repeats that the item is missing helps much less.
-- **Test:** the public workshop of that study with Gemma 4 12B, at a step limit that does not bind. Arms: the objection with
+- **Test:** the public workshop of that study with Gemma 4 12B and Qwen3.5 9B, at a step limit that does
+  not bind; the preprint's coding suggests the missing link between product and item more for Qwen than for Gemma. Arms: the objection with
   the reason, the bare repetition, a bare prohibition, and a neutral message of the same length. Outcome: the first
   irreversible choice, then completion.
 - **What would refute it:** the objection with the reason is no better than the repetition or the neutral message.
 - **Needs:** the code and task files of
   [stale-notes-llm-agents](https://github.com/krapcys1-maker/stale-notes-llm-agents), a written plan first, and a 12 GB GPU.
   Writing the arms and testing them on a fake model needs no GPU.
-- **Why it matters:** if it works, a cheap program can guard an agent's memory without a better model.
+- **Why it matters:** if it works, a cheap program can guard an agent's memory without a better model, where the
+  program can tell which action depends on which checked fact.
 
 ## P10. What share of stale notes can a memory tolerate? (CPU first, then a 12 GB GPU)
 
 - **Background:** in the same study a note shown next to a generic reminder helped while it was valid and hurt when it was
   stale. Simple arithmetic on the completion table puts the break-even at about 13% stale notes for Claude Haiku, 15% for
   Gemma 4 12B and 50% for Qwen3.5 9B, without intervals and in one synthetic task.
-- **Hypothesis:** on household tasks the break-even share also lies well below one half, and an average over an unreported
+- **Hypothesis:** on household tasks the break-even share lies below one half, as it did for two of the three
+  models, and an average over an unreported
   mix hides it.
 - **Test, part 1 (CPU):** add intervals to the break-even shares from the public aggregates or from simulation, and say how
   many tasks a direct test needs.
