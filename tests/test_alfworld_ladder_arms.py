@@ -186,7 +186,7 @@ def test_random_same_type_budget_matching_selects_closest_shortlisted_pair(monke
 
     helper, _ = agent._load_random_bank_helper()
     candidates = helper.seeded_candidate_indices(
-        len(pool), task=TASK, seed=seed, k=agent.CFG["k"],
+        len(pool), task=TASK, seed=agent._random_same_type_seed(TASK, seed), k=agent.CFG["k"],
         candidate_count=agent.RANDOM_SAME_TYPE_CANDIDATES,
     )
     rendered = [agent.render(item) for item in pool]
@@ -240,7 +240,7 @@ def test_random_same_type_excludes_exact_retrieved_pair(monkeypatch):
 
     helper, _ = agent._load_random_bank_helper()
     all_candidates = helper.seeded_candidate_indices(
-        len(pool), task=TASK, seed=seed, k=agent.CFG["k"],
+        len(pool), task=TASK, seed=agent._random_same_type_seed(TASK, seed), k=agent.CFG["k"],
         candidate_count=agent.RANDOM_SAME_TYPE_CANDIDATES,
     )
     all_blocks = [
@@ -293,6 +293,27 @@ def test_random_same_type_excludes_exact_retrieved_pair(monkeypatch):
     assert info["random_same_type_overlap_with_retrieved"] == len(
         set(selected_sources) & set(retrieved_sources)
     )
+
+
+
+def test_random_same_type_requires_an_alternative_to_the_retrieved_pair(monkeypatch):
+    pool = [
+        entry(
+            f"train/pick_heat_then_place_in_recep-Egg-None-Fridge-{index}/trial_1",
+            f"heat egg and put it in fridge variant {index}",
+        )
+        for index in range(2)
+    ]
+    retrieved_sources = [item["task"] for item in pool]
+
+    def unexpected_tokenizer_call(_text):
+        raise AssertionError("there is no candidate to tokenize after exact-pair exclusion")
+
+    monkeypatch.setattr(agent, "count_tokens", unexpected_tokenizer_call)
+    with pytest.raises(ValueError, match="no alternative pair after excluding the retrieved pair"):
+        agent.random_same_type_items(
+            TASK, 31, pool, "retrieved target walkthrough", retrieved_sources
+        )
 
 
 def test_episode_memory_tokens_reuse_random_same_type_measurement(monkeypatch):
