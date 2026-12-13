@@ -19,6 +19,7 @@ Arms (memory block is chosen once per episode and shown at every step, same posi
 from __future__ import annotations
 
 import argparse
+from itertools import combinations
 import hashlib
 import json
 import os
@@ -172,8 +173,11 @@ def similarity_metrics(goal: str, sources: list, bank: list) -> dict:
 
 MISMATCH_INFO: dict = {}   # details of the last mismatched_type choice in this process, read by episode()
 RANDOM_BANK_INFO: dict = {}  # exact token-budget diagnostic for the last random_bank choice in this process
+RANDOM_SAME_TYPE_INFO: dict = {}  # exact token-budget diagnostic for the last random_same_type choice
 RANDOM_BANK_CANDIDATES = 400
 RANDOM_BANK_TOKEN_CHECKS = 8
+RANDOM_SAME_TYPE_CANDIDATES = 400
+RANDOM_SAME_TYPE_TOKEN_CHECKS = 8
 
 _RANDOM_BANK_HELPER = None
 _RANDOM_BANK_HELPER_SHA256 = None
@@ -229,6 +233,57 @@ def mismatched_items(task: str, goal: str, seed: int, bank: list, target: int, e
                           "overlap_with_retrieved": len({x["task"] for x in picks} & set(exclude))})
     return block, [x["task"] for x in picks]
 
+
+def random_same_type_items(
+    task: str, seed: int, bank: list, target_block: str, retrieved_sources=()
+):
+    """Draw same-type walkthrough pairs with a seeded choice and match the retrieval token budget.
+
+    The random candidate pool is restricted to the evaluated task's ALFWorld type.
+    A character-length shortlist is checked with the actual model tokenizer; the pair
+    with the closest full-wrapper token count is selected and its diagnostics recorded.
+    """
+    pool = [item for item in bank if item["type"] == ttype_of(task) and item["task"] != task]
+    if len(pool) < CFG["k"]:
+        raise ValueError(
+            "the random_same_type arm requires at least "
+            f"{CFG['k']} same-type bank entries after excluding the evaluated task"
+        )
+
+    all_pairs = list(combinations(range(len(pool)), CFG["k"]))
+    rng = random.Random(_h(task, seed, "rst"))
+    candidates = rng.sample(all_pairs, min(RANDOM_SAME_TYPE_CANDIDATES, len(all_pairs)))
+    rendered = [render(item) for item in pool]
+    blocks = [wrap([rendered[index] for index in candidate]) for candidate in candidates]
+
+    target_prompt = MEMORY_WRAPPER.format(retrieved_exp=target_block)
+    target_tokens = count_tokens(target_prompt)
+    candidate_prompts = [MEMORY_WRAPPER.format(retrieved_exp=block) for block in blocks]
+    shortlist = sorted(
+        range(len(candidate_prompts)),
+        key=lambda position: (abs(len(candidate_prompts[position]) - len(target_prompt)), position),
+    )[:min(RANDOM_SAME_TYPE_TOKEN_CHECKS, len(candidate_prompts))]
+
+    measured = []
+    for position in shortlist:
+        token_count = count_tokens(candidate_prompts[position])
+        measured.append((abs(token_count - target_tokens), position, token_count))
+    _, selected_position, selected_tokens = min(measured)
+    selected_indices = candidates[selected_position]
+    picks = [pool[index] for index in selected_indices]
+    block = blocks[selected_position]
+
+    RANDOM_SAME_TYPE_INFO.clear()
+    RANDOM_SAME_TYPE_INFO.update({
+        "random_same_type_candidates": len(candidates),
+        "random_same_type_token_checks": len(shortlist),
+        "random_same_type_target_tokens": target_tokens,
+        "random_same_type_memory_tokens": selected_tokens,
+        "random_same_type_token_diff": selected_tokens - target_tokens,
+        "random_same_type_length_diff": round((selected_tokens - target_tokens) / max(1, target_tokens), 4),
+        "random_same_type_overlap_with_retrieved": len({item["task"] for item in picks} & set(retrieved_sources)),
+    })
+    return block, [item["task"] for item in picks]
 
 def random_bank_items(
     task: str, seed: int, bank: list, target_block: str, retrieved_sources=()
@@ -298,9 +353,8 @@ def choose_memory(task: str, goal: str, arm: str, seed: int, bank: list, control
     if arm == "none":
         return None, []
     if arm == "random_same_type":
-        pool = [b for b in bank if b["type"] == ttype_of(task) and b["task"] != task]
-        picks = random.Random(_h(task, seed, "rst")).sample(pool, k)
-        return wrap([render(b) for b in picks]), [b["task"] for b in picks]
+        target_block, retrieved_sources = choose_memory(task, goal, "retrieved_task", seed, bank)
+        return random_same_type_items(task, seed, bank, target_block, retrieved_sources)
     if arm == "random_bank":
         target_block, retrieved_sources = choose_memory(task, goal, "retrieved_task", seed, bank)
         return random_bank_items(task, seed, bank, target_block, retrieved_sources)
@@ -340,12 +394,14 @@ def choose_memory(task: str, goal: str, arm: str, seed: int, bank: list, control
     raise ValueError(f"unknown arm {arm}")
 
 
-def selected_memory_tokens(block: str | None, random_bank_info: dict) -> int:
-    """Return the chosen block's token count, reusing the measured count for random_bank."""
+def selected_memory_tokens(block: str | None, random_bank_info: dict, random_same_type_info: dict | None = None) -> int:
+    """Return the chosen block's token count, reusing an arm's measured count when available."""
     if block is None:
         return 0
     if random_bank_info:
         return int(random_bank_info["random_bank_memory_tokens"])
+    if random_same_type_info:
+        return int(random_same_type_info["random_same_type_memory_tokens"])
     return count_tokens(MEMORY_WRAPPER.format(retrieved_exp=block))
 
 
@@ -418,15 +474,17 @@ def episode(job: dict) -> dict:
         goal = goal_of(obs)
         MISMATCH_INFO.clear()
         RANDOM_BANK_INFO.clear()
+        RANDOM_SAME_TYPE_INFO.clear()
         if arm in ("scripted_expert", "scripted_null"):
             return scripted_episode(job, env, obs, goal, t0)
         block, sources = choose_memory(task, goal, arm, seed, BANK, control=control)
         mis = dict(MISMATCH_INFO) if arm == "mismatched_type" else {}
         random_bank_info = dict(RANDOM_BANK_INFO) if arm == "random_bank" else {}
+        random_same_type_info = dict(RANDOM_SAME_TYPE_INFO) if arm == "random_same_type" else {}
         suffix = ACTION_INSTR if block is None else MEMORY_WRAPPER.format(retrieved_exp=block)
         if CFG["format_reminder"]:
             suffix += FORMAT_REMINDER
-        mem_tokens = selected_memory_tokens(block, random_bank_info)
+        mem_tokens = selected_memory_tokens(block, random_bank_info, random_same_type_info)
         hist, tokens, invalid, won, cur = [], 0, 0, False, obs0
         no_tag, bad_samples, empty_retries = 0, [], 0
         truncated, untagged_nt = 0, 0
@@ -482,6 +540,7 @@ def episode(job: dict) -> dict:
                             "mismatched_length_diff": mis.get("mismatched_length_diff"),
                             "overlap_with_retrieved": mis.get("overlap_with_retrieved"),
                             **random_bank_info,
+                            **random_same_type_info,
                             "invalid_samples": bad_samples, "empty_retries": empty_retries, "seconds": round(time.time() - t0, 1),
                             "temperature": CFG["temperature"], "max_tokens": CFG["max_tokens"],
                             "min_tokens": CFG["min_tokens"], "format_reminder": CFG["format_reminder"], "max_steps": CFG["max_steps"], "model": CFG["model"],
