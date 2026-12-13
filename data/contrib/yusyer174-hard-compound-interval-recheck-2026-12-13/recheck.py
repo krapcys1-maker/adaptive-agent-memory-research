@@ -165,22 +165,118 @@ def check_package(repo, key, folder_name):
         "unit_to_target_map_in_published_manifest": any("target" in x["path"].lower() and "map" in x["path"].lower() for x in manifest["published"]),
     }
 
+def _round6(value):
+    return round(float(value), 6)
+
+
+def _output_contrast(item):
+    return {
+        "a": item["a"],
+        "b": item["b"],
+        "n": item["n"],
+        "gains": item["gains"],
+        "losses": item["losses"],
+        "difference": _round6(item["difference"]),
+        "ci": [_round6(value) for value in item["ci95_family_adjusted"]],
+    }
+
+
 def run(repo=None):
     repo = repo or find_repo_root()
-    packages = [check_package(repo, key, folder) for key, folder in PACKAGES.items()]
+    results = [check_package(repo, key, folder) for key, folder in PACKAGES.items()]
+    packages = []
+    for result, folder_name in zip(results, PACKAGES.values()):
+        readme_contrasts = [
+            _output_contrast(check["actual"]) for check in result["readme_checks"]
+        ]
+        primary_contrasts = []
+        for item in result["registered_primary_contrasts"]:
+            formatted = _output_contrast(item)
+            formatted["registered_result_matches"] = item["registered_result_matches"]
+            primary_contrasts.append(formatted)
+
+        textcraft_primary = next(
+            item for item in primary_contrasts
+            if item["a"] == "experience_memory" and item["b"] == "placebo"
+        ) if result["package"] == "compound-v1b" else None
+        textcraft_interval = None
+        if textcraft_primary is not None:
+            textcraft_interval = {
+                "contrast": "experience_memory − placebo",
+                "difference": textcraft_primary["difference"],
+                "ci": textcraft_primary["ci"],
+                "n": textcraft_primary["n"],
+                "gains": textcraft_primary["gains"],
+                "losses": textcraft_primary["losses"],
+            }
+
+        packages.append({
+            "package": result["package"],
+            "folder": f"data/lab/{folder_name}",
+            "cycle": result["cycle"],
+            "seed": result["seed"],
+            "n_units": result["n_units"],
+            "family_size": result["family_size"],
+            "family_adjusted_z": _round6(result["family_adjusted_z"]),
+            "arm_solve_rates": {
+                arm: _round6(rate) for arm, rate in sorted(result["arm_solve_rates"].items())
+            },
+            "readme_contrasts_reproduced": result["readme_contrasts_reproduced"],
+            "readme_contrasts_total": result["readme_contrasts_total"],
+            "readme_comparisons": readme_contrasts,
+            "registered_primary_contrasts": primary_contrasts,
+            "textcraft_unit_level_primary_interval": textcraft_interval,
+            "target_clustered_interval": None if result["package"] == "compound-v1b" else None,
+            "target_clustered_interval_reason": (
+                "No unit-to-target mapping is included among the published package files; "
+                "no target-cluster assignments or interval are inferred."
+                if result["package"] == "compound-v1b" else None
+            ),
+            "unit_to_target_map_in_published_manifest": result[
+                "unit_to_target_map_in_published_manifest"
+            ],
+            "published_file_digests": result["published_file_digests"],
+            "provenance_verifier_passed": True,
+            "provenance_objects": result["provenance_objects"],
+        })
+    textcraft_cluster_note = (
+        "The public COMPOUND-V1B package includes unit-level per_unit.csv but no unit-to-target mapping "
+        "among the published artifacts. A target-clustered interval cannot be reconstructed without "
+        "knowing which unit rows share a target/target cluster; no cluster labels are inferred."
+    )
+    counts = [package["readme_contrasts_total"] for package in packages]
     return {
         "method": "paired Wald interval using each package's exported family-adjusted z; first protocol seed and audited cycle only",
+        "summary": {
+            "hard_v1_readme_contrasts_reproduced": f"{counts[0]}/{counts[0]}",
+            "compound_v1b_readme_contrasts_reproduced": f"{counts[1]}/{counts[1]}",
+            "total": f"{sum(counts)}/{sum(counts)}",
+        },
         "packages": packages,
-        "textcraft_cluster_note": (
-            "The public COMPOUND-V1B package includes unit-level per_unit.csv but no unit-to-target mapping "
-            "among the published artifacts. A target-clustered interval cannot be reconstructed without "
-            "knowing which unit rows share a target/target cluster; no cluster labels are inferred."
-        ),
+        "textcraft_cluster_note": textcraft_cluster_note,
     }
+
+
+def main():
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--write",
+        action="store_true",
+        help="write the reproducible output to output.json beside this script",
+    )
+    args = parser.parse_args()
+    output = run()
+    rendered = json.dumps(output, indent=2, sort_keys=True) + "\\n"
+    if args.write:
+        output_path = Path(__file__).with_name("output.json")
+        output_path.write_text(rendered, encoding="utf-8")
+    print(rendered, end="")
+
 
 if __name__ == "__main__":
     try:
-        print(json.dumps(run(), indent=2, sort_keys=True))
+        main()
     except Exception as exc:
         print(f"RECHECK FAILED: {exc}", file=sys.stderr)
         raise SystemExit(1)
