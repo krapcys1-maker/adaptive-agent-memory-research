@@ -1,4 +1,5 @@
-"""Placebo check: one volunteer cell = one frozen block of 20 games × the arms none, placebo, retrieved_task.
+"""Placebo check: one volunteer cell = one frozen block of 20 games × the arms none, placebo and retrieved_task,
+with optional whole-bank random and mismatched-type controls.
 
 Why: in the lab's V3 run (100 valid_seen games, min_tokens not set), a token-matched placebo block raised the solve
 rate by 13 points over no memory, and in the same run it almost removed empty answers (the model ending its answer
@@ -19,6 +20,9 @@ is missing, unknown or changed. It writes a receipt to the card and runs only th
 accepts only records written by such runs. A run interrupted before its receipt was closed is closed as `recovered`
 by the next `run` or `finish` if the earlier records are unchanged and every new line is a complete record of the
 cell. A card prepared before the archive check is upgraded by `run` (see VOLUNTEER_COMPUTE.md).
+
+The optional `--with-random-bank` flag adds the whole-bank random control and gives the cell ID the `-rdb` suffix.
+It is separate from the default three-arm cell and is only run when the maintainer has approved that cell.
 
 `--min-tokens 0` re-creates the V3 decoding condition on train games (not the V3 games); run it as a second cell
 on the same block to compare. `--format-reminder 0` (the default) keeps the V3/V4 prompts; `1` adds the V5
@@ -64,8 +68,16 @@ ARMS = ["none", "placebo", "retrieved_task"]
 # The split every game of a pool must come from; a pool not named here is a train pool.
 POOL_SPLITS = {"valid_seen": "valid_seen/"}
 PROMPT_TEMPLATE = os.path.join(HERE, "instrument", "prompt_template.txt")
-FIXED_FILES = {"agent": os.path.join(HERE, "agent.py"), "placebo": os.path.join(HERE, "instrument", "placebo.txt"),
+FIXED_FILES = {"agent": os.path.join(HERE, "agent.py"), "random_bank": os.path.join(HERE, "random_bank.py"),
+               "placebo": os.path.join(HERE, "instrument", "placebo.txt"),
                "bank": os.path.join(HERE, "data", "bank.jsonl"), "prompt_template": PROMPT_TEMPLATE}
+
+
+def fixed_files_for_arms(arms: list) -> dict:
+    """Return only inputs needed by this cell; old/default cards do not pin the optional random-bank helper."""
+    uses_random_bank = "random_bank" in arms
+    return {key: path for key, path in FIXED_FILES.items()
+            if key != "random_bank" or uses_random_bank}
 
 # The configuration the lab's V3 and V4 programs measured (their knowledge.jsonl pins).
 V3V4_MODEL = "Qwen/Qwen3-4B-Instruct-2507-FP8"
@@ -195,9 +207,11 @@ def cmd_prepare(a) -> None:
     split = POOL_SPLITS.get(a.pool, "train/")
     if any("valid_unseen" in g or not g.startswith(split) for g in games):
         sys.exit(f"refusing: a block game is outside {split.rstrip('/')}")
-    if a.none_only and a.with_mismatched:
-        sys.exit("refusing: --none-only and --with-mismatched exclude each other")
-    arms = ["none"] if a.none_only else ARMS + (["mismatched_type"] if a.with_mismatched else [])
+    if a.none_only and (a.with_mismatched or a.with_random_bank):
+        sys.exit("refusing: --none-only excludes optional memory-control arms")
+    arms = (["none"] if a.none_only else ARMS
+            + (["random_bank"] if a.with_random_bank else [])
+            + (["mismatched_type"] if a.with_mismatched else []))
     profile = ARCHIVE_PROFILES.get(a.archive_profile)
     if profile is None:
         sys.exit(f"unknown archive profile {a.archive_profile}; known: {sorted(ARCHIVE_PROFILES)}")
@@ -217,6 +231,8 @@ def cmd_prepare(a) -> None:
     cid = cell_id(a.pool, a.block, a.replicate, a.min_tokens, fr, cfg["model"], prompt)
     if a.with_mismatched:
         cid += "-mis"
+    if a.with_random_bank:
+        cid += "-rdb"
     if a.none_only:
         cid += "-none"
     if a.archive_profile != REFERENCE_PROFILE:
@@ -240,7 +256,7 @@ def cmd_prepare(a) -> None:
         "fixed": {"model": cfg["model"], "temperature": cfg["temperature"], "max_tokens": cfg["max_tokens"],
                   "min_tokens": a.min_tokens, "format_reminder": fr, "max_steps": cfg["max_steps"],
                   "history_length": cfg["history_length"], "k": cfg["k"], "prompt": prompt,
-                  "sha256": {k: sha_file(p) for k, p in FIXED_FILES.items()}, "harness_commit": commit},
+                  "sha256": {k: sha_file(p) for k, p in fixed_files_for_arms(arms).items()}, "harness_commit": commit},
         "replication": ("V3/V4 setup (model and prompts); min_tokens as chosen" if replication else
                         "conceptual: model or prompts differ from V3/V4; analysed separately"),
         "agent_note": ("agent.py is the current public runner, not the V4 agent pin (68f48c2f, unpublished). "
@@ -605,7 +621,7 @@ def remaining_jobs(d: str, card: dict) -> list:
 
 def cmd_run(a) -> None:
     card = load_card(a.cell)
-    for k, p in FIXED_FILES.items():
+    for k, p in fixed_files_for_arms(card.get("arms", [])).items():
         if sha_file(p) != card["fixed"]["sha256"].get(k):
             sys.exit(f"{k} changed since prepare ({p}); prepare a new cell")
     if prompt_config(load_agent(card["fixed"]["format_reminder"]), card["fixed"]["format_reminder"]) != card["fixed"]["prompt"]:
@@ -724,12 +740,10 @@ def read_records(d: str) -> list:
 
 
 def check_records(recs: list, card: dict) -> tuple[list, dict]:
-    """Match the records against the card's declared (game, arm, seed) triples.
+    """Match records to the card and verify the random-bank helper provenance.
 
-    Returns (kept, report). ``kept`` holds exactly one record per declared triple that is present once with the
-    declared seed. ``report`` lists what is missing and every reason the cell is invalid: records outside the card
-    (extra games or arms), duplicates, a seed other than the card's replicate, and records whose model,
-    min_tokens, format_reminder, temperature, max_tokens or max_steps differ from the card.
+    Returns kept records with the declared seed and settings. Random-bank episodes
+    must also report the exact helper SHA-256 pinned by the cell card.
     """
     seed = card["replicate"]
     want = {(f"{card['cell_id']}~{g}", arm) for g in card["games"] for arm in card["arms"]}
@@ -747,6 +761,22 @@ def check_records(recs: list, card: dict) -> tuple[list, dict]:
         for name in CHECKED_SETTINGS:
             if m.get(name) != card["fixed"].get(name):
                 settings.append((r.get("unit"), r.get("arm"), name, m.get(name)))
+
+    uses_random_bank = "random_bank" in card.get("arms", [])
+    fixed_hashes = card.get("fixed", {}).get("sha256") or {}
+    random_bank_helper_sha256 = fixed_hashes.get("random_bank")
+    random_bank_helper_hash_mismatches = []
+    invalid_random_bank_records = set()
+    if uses_random_bank:
+        for r in recs:
+            key = (r.get("unit"), r.get("arm"))
+            if key not in want or key[1] != "random_bank":
+                continue
+            observed_hash = (r.get("metrics") or {}).get("random_bank_helper_sha256")
+            if not random_bank_helper_sha256 or observed_hash != random_bank_helper_sha256:
+                random_bank_helper_hash_mismatches.append((r.get("unit"), observed_hash))
+                invalid_random_bank_records.add(key)
+
     reasons = []
     if extra:
         reasons.append(f"{len(extra)} record(s) outside the card's games and arms, e.g. {extra[:3]}")
@@ -758,11 +788,32 @@ def check_records(recs: list, card: dict) -> tuple[list, dict]:
     if settings:
         names = sorted({s[2] for s in settings})
         reasons.append(f"{len(settings)} setting(s) differ from the card ({', '.join(names)}), e.g. {settings[:3]}")
-    kept = [r for r in recs if (r.get("unit"), r.get("arm")) in want and counts[(r.get("unit"), r.get("arm"))] == 1
-            and r.get("seed") == seed]
-    report = {"expected": len(want), "present": len(want & set(counts)), "missing": missing,
-              "duplicates": len(duplicates), "extra": len(extra), "seed_mismatches": len(seed_mismatch),
-              "setting_mismatches": len(settings), "invalid_reasons": reasons}
+    if uses_random_bank and not random_bank_helper_sha256:
+        reasons.append("the random_bank arm has no helper SHA-256 pin in the cell card")
+    if random_bank_helper_hash_mismatches:
+        reasons.append(
+            f"{len(random_bank_helper_hash_mismatches)} random_bank record(s) do not match the helper SHA-256 "
+            f"pinned on the cell card, e.g. {random_bank_helper_hash_mismatches[:3]}"
+        )
+
+    kept = [
+        r for r in recs
+        if (r.get("unit"), r.get("arm")) in want
+        and counts[(r.get("unit"), r.get("arm"))] == 1
+        and r.get("seed") == seed
+        and (r.get("unit"), r.get("arm")) not in invalid_random_bank_records
+    ]
+    report = {
+        "expected": len(want),
+        "present": len(want & set(counts)),
+        "missing": missing,
+        "duplicates": len(duplicates),
+        "extra": len(extra),
+        "seed_mismatches": len(seed_mismatch),
+        "setting_mismatches": len(settings),
+        "random_bank_helper_hash_mismatches": len(random_bank_helper_hash_mismatches),
+        "invalid_reasons": reasons,
+    }
     return kept, report
 
 
@@ -806,6 +857,9 @@ COUNTERS = ["steps", "empty_retries", "invalid_no_action_tag", "invalid_actions"
             "truncated", "untagged_not_truncated"]  # the first five match the lab's per_unit.csv
 # Recorded by agent.py since 2026-11-17; written per episode (blank when not recorded), never summed.
 SIMILARITY = ["top1_similarity", "memory_similarity"]
+RANDOM_BANK_DIAGNOSTICS = ["random_bank_target_tokens", "random_bank_memory_tokens", "random_bank_token_diff",
+                            "random_bank_length_diff", "random_bank_candidates", "random_bank_token_checks",
+                            "overlap_with_retrieved"]
 
 
 def write_per_unit(recs: list, card: dict, path: str) -> None:
@@ -813,12 +867,14 @@ def write_per_unit(recs: list, card: dict, path: str) -> None:
     kept, _ = check_records(recs, card)
     with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["unit", "task", "arm", "seed", "solved"] + COUNTERS + SIMILARITY)
+        diagnostics = RANDOM_BANK_DIAGNOSTICS if "random_bank" in card.get("arms", []) else []
+        w.writerow(["unit", "task", "arm", "seed", "solved"] + COUNTERS + SIMILARITY + diagnostics)
         for r in sorted(kept, key=lambda r: (r["unit"], r["arm"])):
             m = r.get("metrics") or {}
             w.writerow([r["unit"], r["unit"].split("~", 1)[-1], r["arm"], r.get("seed"), int(bool(r.get("solved")))]
                        + [m.get(c, 0) for c in COUNTERS]
-                       + ["" if m.get(c) is None else m.get(c) for c in SIMILARITY])
+                       + ["" if m.get(c) is None else m.get(c) for c in SIMILARITY]
+                       + [m.get(c, "") for c in diagnostics])
 
 
 def summarise(recs: list, card: dict) -> dict:
@@ -846,6 +902,8 @@ def summarise(recs: list, card: dict) -> dict:
     pairs = [("placebo", "none"), ("retrieved_task", "placebo"), ("retrieved_task", "none")]
     if "mismatched_type" in arms:
         pairs += [("mismatched_type", "placebo"), ("retrieved_task", "mismatched_type")]
+    if "random_bank" in arms:
+        pairs += [("random_bank", "placebo"), ("random_bank", "none"), ("retrieved_task", "random_bank")]
     pairs = [(a, b) for a, b in pairs if a in arms and b in arms]  # a --none-only cell has no pair
     for a, b in pairs:
         g = sum(by[u][a]["solved"] and not by[u][b]["solved"] for u in full)
@@ -886,6 +944,8 @@ def main(argv=None) -> None:
                         "can be prepared (today: reference)")
     p.add_argument("--with-mismatched", action="store_true",
                    help="add the mismatched_type arm (walkthroughs of other task types, length-matched)")
+    p.add_argument("--with-random-bank", action="store_true",
+                   help="add the random_bank arm (seeded sample from the whole bank, length-matched to retrieved_task)")
     p.add_argument("--none-only", action="store_true",
                    help="schedule only the arm none (rung 0 of #172); the cell id gets the suffix -none")
     p.set_defaults(f=cmd_prepare)

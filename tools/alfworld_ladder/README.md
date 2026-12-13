@@ -1,4 +1,4 @@
-# ALFWorld ladder runner (rungs 0, placebo, 3 and 4)
+# ALFWorld ladder runner (rungs 0–4)
 
 **Status:** works end to end on one RTX 3060 (12 GB). Two short pilots on train games outside the test set and
 the bank. No ladder result yet: this is the instrument, not a finding.
@@ -12,6 +12,7 @@ job. The format is the batch contract of the autonomous lab (`solved`, `memory_s
 |---|---|
 | `none` | none. The prompt is AdaMEM's no-memory ALFWorld prompt (`yunx-z/AdaMEM`, Apache-2.0). |
 | `placebo` | AdaMEM's retrieval wrapper with neutral filler (`instrument/placebo.txt`), token-matched to the `retrieved_task` block of the same game and seed |
+| `random_bank` | optional rung-2 control (`--with-random-bank`): seeded whole-bank candidates with evaluated-task exclusion and a closest-token-length match to `retrieved_task`; selection bias and source overlap are documented below |
 | `random_same_type` | 2 random bank walkthroughs of the same task type (rung 3, the TRAD "Random" control) |
 | `retrieved_task` | the 2 bank walkthroughs whose goal is most similar to this game's goal (rung 4) |
 | `mismatched_type` | 2 bank walkthroughs of OTHER task types from the least goal-similar quarter, chosen so the block is about as long as the `retrieved_task` block: real walkthrough content, wrong task. Separates "any walkthrough" from "the right walkthrough". `placebo_check.py prepare --with-mismatched` adds it to a cell |
@@ -43,6 +44,32 @@ Then open a pull request with `data/contrib/<cell-id>/`.
 - Pool `fresh` holds 242 games that nobody has measured, but only three task types. Use it only if the cell board
   asks.
 - The bank is in `data/bank.jsonl`. Do not rebuild it: the card records its sha256.
+
+### Optional rung-2 whole-bank control
+
+The whole-bank random arm is opt-in and does not change the default three-arm cell. The evaluated task is excluded
+from the bank in every arm; for the published pools this removes nothing, as checked against the real
+`bank.jsonl` and `contrib/pools.json` by `test_published_pools_do_not_overlap_the_bank_by_task_or_family`.
+After the maintainer has approved a cell containing this arm, prepare it with:
+
+```sh
+python placebo_check.py prepare --pool v4 --block B03 --replicate 1 --with-random-bank
+```
+
+The arm generates up to 400 deterministic candidate pairs across the **entire bank's task types**, without a
+task-type or goal-relevance filter, but always excludes the evaluated game's own task. It first ranks rendered
+blocks by character length and then checks at most eight candidates with the vLLM tokenizer, selecting the one
+whose full memory wrapper is nearest to the `retrieved_task` token count for that task and seed.
+
+**This is not a uniformly sampled final control.** The deterministic candidate pool is drawn from the whole bank,
+but choosing the length-closest candidate can favour walkthroughs whose lengths correlate with task type or
+content. The per-episode overlap with the task's `retrieved_task` sources is recorded so this selection can be
+audited. The exact signed token difference, candidate count and number of tokenizer checks are also recorded.
+When no candidate is exactly matched, the real difference remains visible; it is not described as an exact match.
+The cell ID ends in `-rdb`, and only cards containing this arm pin `random_bank.py`.
+
+This implements the CPU-side runner/control only. It is not a measured result, and a single volunteer block is
+not evidence that retrieval beats random memory.
 
 ## Run it
 

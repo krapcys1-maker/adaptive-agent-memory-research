@@ -1,11 +1,13 @@
 """CPU tests of the ALFWorld ladder arms: no GPU, no model, no ALFWorld install (token counts are faked)."""
+import hashlib
+import json
 import importlib.util
 import pathlib
 
 import pytest
 
-SPEC = importlib.util.spec_from_file_location(
-    "ladder_agent", pathlib.Path(__file__).resolve().parents[1] / "tools" / "alfworld_ladder" / "agent.py")
+LADDER_DIR = pathlib.Path(__file__).resolve().parents[1] / "tools" / "alfworld_ladder"
+SPEC = importlib.util.spec_from_file_location("ladder_agent", LADDER_DIR / "agent.py")
 agent = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(agent)
 
@@ -33,6 +35,111 @@ TASK = "valid_seen/pick_heat_then_place_in_recep-Egg-None-Fridge-99/trial_9"
 def test_none_has_no_block(bank):
     assert agent.choose_memory(TASK, "heat some egg and put it in fridge", "none", 0, bank) == (None, [])
 
+
+
+def test_random_bank_and_retrieval_both_exclude_evaluated_task_and_report_overlap(bank):
+    # Even if the evaluated game is present in the bank, neither arm may retrieve itself.
+    goal = "heat some egg and put it in fridge"
+    evaluated = entry(TASK, goal)
+    mixed_bank = [bank[0], bank[5], evaluated]
+    agent._ITEM_TOKENS.clear()
+    target, retrieved_sources = agent.choose_memory(TASK, goal, "retrieved_task", 7, mixed_bank)
+    first = agent.choose_memory(TASK, goal, "random_bank", 7, mixed_bank)
+    info = dict(agent.RANDOM_BANK_INFO)
+    second = agent.choose_memory(TASK, goal, "random_bank", 7, mixed_bank)
+
+    assert first == second
+    assert len(first[1]) == agent.CFG["k"]
+    assert set(retrieved_sources) == {bank[0]["task"], bank[5]["task"]}
+    assert set(first[1]) == {bank[0]["task"], bank[5]["task"]}
+    assert TASK not in retrieved_sources and TASK not in first[1]
+    target_tokens = agent.count_tokens(agent.MEMORY_WRAPPER.format(retrieved_exp=target))
+    random_tokens = agent.count_tokens(agent.MEMORY_WRAPPER.format(retrieved_exp=first[0]))
+    assert info["random_bank_token_diff"] == random_tokens - target_tokens
+    assert info["random_bank_candidates"] == 1
+    assert info["overlap_with_retrieved"] == len(set(first[1]) & set(retrieved_sources))
+    expected_helper_hash = hashlib.sha256((LADDER_DIR / "random_bank.py").read_bytes()).hexdigest()
+    assert info["random_bank_helper_sha256"] == expected_helper_hash
+
+
+def test_random_bank_token_matching_selects_best_of_multiple_candidates(monkeypatch, bank):
+    eligible_bank = [item for item in bank if item["task"] != TASK]
+    candidates = ((0, 1), (2, 3), (4, 5))
+    target_block = "retrieved target walkthrough"
+    target_prompt = agent.MEMORY_WRAPPER.format(retrieved_exp=target_block)
+    rendered = [agent.render(item) for item in eligible_bank]
+    blocks = [agent.wrap([rendered[index] for index in candidate]) for candidate in candidates]
+    candidate_prompts = [agent.MEMORY_WRAPPER.format(retrieved_exp=block) for block in blocks]
+    candidate_lengths = tuple(len(prompt) for prompt in candidate_prompts)
+
+    class FakeHelper:
+        def seeded_candidate_indices(self, bank_size, **kwargs):
+            assert bank_size == len(eligible_bank)
+            return candidates
+
+        def closest_length_positions(self, lengths, target_length, *, limit):
+            assert tuple(lengths) == candidate_lengths
+            assert target_length == len(target_prompt)
+            assert limit == len(candidates)
+            return (0, 1, 2)
+
+    token_counts = {target_prompt: 100}
+    token_counts.update(dict(zip(candidate_prompts, (70, 99, 120))))
+
+    def fake_count_tokens(prompt):
+        if prompt not in token_counts:
+            raise AssertionError(f"unexpected tokenizer input: {prompt[:80]!r}")
+        return token_counts[prompt]
+
+    monkeypatch.setattr(agent, "_load_random_bank_helper", lambda: (FakeHelper(), "a" * 64))
+    monkeypatch.setattr(agent, "count_tokens", fake_count_tokens)
+
+    selected_block, selected_sources = agent.random_bank_items(
+        TASK, 17, bank, target_block, retrieved_sources=[eligible_bank[2]["task"]]
+    )
+    info = dict(agent.RANDOM_BANK_INFO)
+
+    assert selected_block == blocks[1]
+    assert selected_sources == [eligible_bank[2]["task"], eligible_bank[3]["task"]]
+    assert info["random_bank_candidates"] == 3
+    assert info["random_bank_token_checks"] == 3
+    assert info["random_bank_target_tokens"] == 100
+    assert info["random_bank_memory_tokens"] == 99
+    assert info["random_bank_token_diff"] == -1
+    assert info["random_bank_length_diff"] == -0.01
+    assert info["random_bank_helper_sha256"] == "a" * 64
+    assert info["overlap_with_retrieved"] == 1
+
+
+def test_random_bank_helper_executes_the_hashed_bytes_once(monkeypatch, tmp_path):
+    helper_path = tmp_path / "random_bank.py"
+    original_bytes = b"HELPER_VALUE = 'first version'" + bytes([10])
+    helper_path.write_bytes(original_bytes)
+    monkeypatch.setattr(agent, "HERE", str(tmp_path))
+    monkeypatch.setattr(agent, "_RANDOM_BANK_HELPER", None)
+    monkeypatch.setattr(agent, "_RANDOM_BANK_HELPER_SHA256", None)
+
+    module, helper_sha256 = agent._load_random_bank_helper()
+    assert helper_sha256 == hashlib.sha256(original_bytes).hexdigest()
+    assert module.HELPER_VALUE == "first version"
+
+    helper_path.write_bytes(b"HELPER_VALUE = 'changed on disk'" + bytes([10]))
+    reused_module, reused_sha256 = agent._load_random_bank_helper()
+    assert reused_module is module
+    assert reused_sha256 == helper_sha256
+    assert reused_module.HELPER_VALUE == "first version"
+
+
+def test_episode_memory_tokens_reuse_random_bank_measurement(monkeypatch):
+    def unexpected_tokenizer_call(_text):
+        raise AssertionError("episode should reuse random_bank's measured token count")
+    monkeypatch.setattr(agent, "count_tokens", unexpected_tokenizer_call)
+    assert agent.selected_memory_tokens("a measured block", {"random_bank_memory_tokens": 501}) == 501
+    assert agent.selected_memory_tokens(None, {}) == 0
+
+
+def test_random_bank_is_part_of_the_batch_arm_catalogue():
+    assert "random_bank" in agent.ARMS
 
 def test_retrieved_task_returns_k_sources_and_is_deterministic(bank):
     a = agent.choose_memory(TASK, "heat some egg and put it in fridge", "retrieved_task", 0, bank)
@@ -184,3 +291,56 @@ def test_positive_control_oracle_and_placebo(bank):
 
 def test_control_arms_are_not_program_arms():
     assert not set(agent.CONTROL_ARMS) & set(agent.ARMS)
+
+
+
+def test_published_pools_do_not_overlap_the_bank_by_task_or_family():
+    """The self-exclusion rule must be a no-op for every currently published pool."""
+    bank_path = LADDER_DIR / "data" / "bank.jsonl"
+    pools_path = LADDER_DIR / "contrib" / "pools.json"
+    bank = [
+        json.loads(line)
+        for line in bank_path.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    pools = json.loads(pools_path.read_text(encoding="utf-8"))
+    bank_tasks = {item["task"] for item in bank}
+    bank_families = {item["family"] for item in bank}
+
+    published_pools = {
+        pool_name: definition
+        for pool_name, definition in pools.items()
+        if not pool_name.startswith("_")
+        and isinstance(definition, dict)
+        and isinstance(definition.get("blocks"), dict)
+    }
+    assert published_pools, "contrib/pools.json contains no published block pools"
+
+    for pool_name, definition in published_pools.items():
+        for block_name, games in definition["blocks"].items():
+            pool_tasks = set(games)
+            pool_families = {game.split("/", 2)[1] for game in games}
+            assert not (pool_tasks & bank_tasks), (pool_name, block_name, sorted(pool_tasks & bank_tasks))
+            assert not (pool_families & bank_families), (
+                pool_name, block_name, sorted(pool_families & bank_families)
+            )
+
+
+def test_oracle_self_positive_control_keeps_its_self_memory_and_excludes_bank_duplicate(bank):
+    """The opt-in positive control keeps its pilot walkthrough while retrieval excludes a duplicate bank task."""
+    goal = "heat some egg and put it in fridge"
+    pilot = entry(TASK, goal, 6)
+    evaluated_bank_copy = entry(TASK, goal, 3)
+    mixed_bank = [evaluated_bank_copy, *bank]
+    agent.PILOT.clear()
+    agent.PILOT[TASK] = pilot
+    try:
+        block, sources = agent.choose_memory(TASK, goal, "oracle_self", 0, mixed_bank, control=True)
+        assert sources[0] == TASK
+        assert TASK not in sources[1:]
+        retrieved_entry = next(item for item in mixed_bank if item["task"] == sources[1])
+        expected = agent.wrap([agent.render(pilot), agent.render(retrieved_entry)])
+        assert block == expected
+        assert agent.render(pilot) in block
+    finally:
+        agent.PILOT.clear()
