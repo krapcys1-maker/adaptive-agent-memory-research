@@ -32,6 +32,6 @@ The script uses only the Python standard library, reads only the two public pack
 - RULE-V2: 300 paired units, seed 0, family size 3; all 7 README contrasts reproduce.
 - RT-SWAP: 240 paired units, seed 0, family size 2; all 5 README contrasts reproduce.
 - The six requested contrasts and the full recomputed README tables are recorded in `output.json`.
-- Public manifest file digests and the provenance-object hashes/parent ordering were independently checked; exact Python-script execution is also performed by `recheck.py` and its CI test.
+- The script checks every published manifest file digest and the `knowledge.jsonl` digest, then invokes each package's own `verify_provenance.py`. It does not independently reconstruct the provenance-object hash chain or parent ordering; those checks belong to the package verifier.
 
 AI assistance was used and is disclosed. This is a package-level independent recomputation, not a blind review of the study design.
