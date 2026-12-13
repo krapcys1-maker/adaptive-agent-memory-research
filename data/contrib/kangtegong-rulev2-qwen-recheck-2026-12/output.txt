@@ -1,0 +1,123 @@
+1. Files
+  ok    records.jsonl matches the digest in card.json
+  ok    tools/alfworld_ladder/rule_v2/data/units.json matches card.json
+  ok    tools/alfworld_ladder/rule_v2/rule/type_rules.json matches card.json
+  ok    tools/alfworld_ladder/rule_v2/src/rule_agent.py matches card.json
+  ok    tools/alfworld_ladder/rule_v2/src/rule_derive.py matches card.json
+  ok    tools/alfworld_ladder/v6/data/bank.jsonl matches card.json
+  ok    tools/alfworld_ladder/v6/instrument/placebo.txt matches card.json
+  ok    tools/alfworld_ladder/v6/src/agent.py matches card.json
+  ok    1800 records, 1800 distinct jobs
+  ok    every batch job has exactly one record, and no record lacks a job
+  ok    the 300 games are exactly rule_v2/data/units.json
+  ok    300 records per arm, six arms
+  ok    seed 0 throughout
+  ok    settings [(20, 50, 'v6', 'Qwen/Qwen3-4B-Instruct-2507-FP8')]
+
+2. `solved` against won / won_step
+  ok    `solved` equals 'won within 20 steps' in 1800/1800 records
+  ok    won_step is set exactly when won is true
+  ok    steps equals the number of recorded actions
+  ok    a won episode ends at its winning step
+
+3. Shown walkthroughs, recomputed from the goal text
+  ok    the goal in each record's evidence equals v6/data/unit_goals.json
+  ok    retrieved_task: recomputed top-2 of the V6 bank equals memory_sources in 300/300
+  ok    retrieved_self: recomputed top-2 of the self bank equals memory_sources in 300/300
+  ok    no shown walkthrough comes from the evaluated game's own family
+  ok    retrieved_task shows only V6 bank walkthroughs
+
+4. Self bank against the stage-1 records
+  ok    stage 1: 350 episodes, one per V6 bank game
+  ok    stage 1 ran arm none only
+        stage 1 won 158/350, within 20 steps 92/350 = 0.263 (README: 158, 0.263)
+  ok    stage-1 counts match the README and lie in the band [0.15, 0.85]
+  ok    the self bank is exactly the won stage-1 games
+  ok    self-bank steps replay the stage-1 actions in 158/158
+
+5. Solve rates and differences
+        300 games on 94 floor plans
+        arm               solved (20)   README  within 50
+        none                79 = 0.263       79      0.513
+  ok    none: solved count equals the README
+        placebo             72 = 0.240       72      0.503
+  ok    placebo: solved count equals the README
+        type_rule           95 = 0.317       95      0.583
+  ok    type_rule: solved count equals the README
+        type_rule_bare     102 = 0.340      102      0.617
+  ok    type_rule_bare: solved count equals the README
+        retrieved_self     126 = 0.420      126      0.560
+  ok    retrieved_self: solved count equals the README
+        retrieved_task     142 = 0.473      142      0.623
+  ok    retrieved_task: solved count equals the README
+
+        Planned comparisons at 20 steps. Bootstrap over the 94 floor plans, 20000 draws, seed 20261214;
+        percentile intervals, 95% plain and 98.75% (Bonferroni for four comparisons).
+        Reading: 'difference' if the adjusted interval excludes 0, 'equivalent' if it lies inside +-0.12.
+        retrieved_task - type_rule: +0.157  gains/losses 63/16  95% [+0.097, +0.216]  adjusted [+0.080, +0.233] -> difference
+            README: +0.157  63/16  adjusted [+0.081, +0.233] -> difference
+  ok    retrieved_task - type_rule: difference and gains/losses equal the README
+  ok    retrieved_task - type_rule: the reading is unchanged under the bootstrap
+        type_rule_bare - none: +0.077  gains/losses 42/19  95% [+0.032, +0.125]  adjusted [+0.020, +0.138] -> difference
+            README: +0.077  42/19  adjusted [+0.018, +0.136] -> difference
+  ok    type_rule_bare - none: difference and gains/losses equal the README
+  ok    type_rule_bare - none: the reading is unchanged under the bootstrap
+        retrieved_self - retrieved_task: -0.053  gains/losses 34/50  95% [-0.110, +0.000]  adjusted [-0.124, +0.015] -> inconclusive
+            README: -0.053  34/50  adjusted [-0.125, +0.018] -> inconclusive
+  ok    retrieved_self - retrieved_task: difference and gains/losses equal the README
+  ok    retrieved_self - retrieved_task: the reading is unchanged under the bootstrap
+        retrieved_task - placebo: +0.233  gains/losses 77/7  95% [+0.187, +0.280]  adjusted [+0.174, +0.294] -> difference
+            README: +0.233  77/7  adjusted [+0.174, +0.293] -> difference
+  ok    retrieved_task - placebo: difference and gains/losses equal the README
+  ok    retrieved_task - placebo: the reading is unchanged under the bootstrap
+
+        The one reading near the margin, retrieved_self - retrieved_task (outside the paper's rule, for sensitivity only).
+        The paper calls a contrast equivalent when its adjusted two-sided interval lies inside +-0.12.
+        Two one-sided tests at the same family-wise level use the 97.5% interval instead:
+        97.5% [-0.117, +0.007] -> equivalent;  unadjusted 90% [-0.101, -0.007]
+
+        Descriptive, 20 steps (95% bootstrap interval; README: clustered, not adjusted)
+        retrieved_self - placebo: +0.180  [+0.129, +0.229]   README +0.180 [+0.129, +0.231]
+  ok    retrieved_self - placebo (20 steps): difference equals the README
+        type_rule - none: +0.053  [+0.000, +0.107]   README +0.053 [-0.001, +0.108]
+  ok    type_rule - none (20 steps): difference equals the README
+        placebo - none: -0.023  [-0.064, +0.014]   README -0.023 [-0.062, +0.016]
+  ok    placebo - none (20 steps): difference equals the README
+
+        Descriptive, 50 steps
+        retrieved_task - type_rule: +0.040  [-0.016, +0.097]   README +0.040 [-0.017, +0.097]
+  ok    retrieved_task - type_rule (50 steps): difference equals the README
+        retrieved_task - type_rule_bare: +0.007  [-0.054, +0.064]   README +0.007 [-0.052, +0.065]
+  ok    retrieved_task - type_rule_bare (50 steps): difference equals the README
+        retrieved_task - placebo: +0.120  [+0.062, +0.176]   README +0.120 [+0.062, +0.178]
+  ok    retrieved_task - placebo (50 steps): difference equals the README
+        retrieved_self - retrieved_task: -0.063  [-0.116, -0.013]   README -0.063 [-0.115, -0.012]
+  ok    retrieved_self - retrieved_task (50 steps): difference equals the README
+
+6. Per-type counts, untagged answers, length match
+        look_at_obj_in_light              50  [10, 10, 19, 19, 20, 25]
+  ok    look_at_obj_in_light: counts equal the README table
+        pick_and_place_simple             46  [34, 33, 30, 32, 35, 39]
+  ok    pick_and_place_simple: counts equal the README table
+        pick_clean_then_place_in_recep    53  [12, 10, 16, 16, 19, 21]
+  ok    pick_clean_then_place_in_recep: counts equal the README table
+        pick_cool_then_place_in_recep     49  [3, 5, 7, 8, 21, 27]
+  ok    pick_cool_then_place_in_recep: counts equal the README table
+        pick_heat_then_place_in_recep     49  [15, 13, 21, 19, 27, 25]
+  ok    pick_heat_then_place_in_recep: counts equal the README table
+        pick_two_obj_and_place            53  [5, 1, 2, 8, 4, 5]
+  ok    pick_two_obj_and_place: counts equal the README table
+        untagged, not truncated, per step: none             0.012 (README 0.012)
+  ok    none: untagged rate equals the README
+        untagged, not truncated, per step: placebo          0.065
+        untagged, not truncated, per step: type_rule        0.115 (README 0.115)
+  ok    type_rule: untagged rate equals the README
+        untagged, not truncated, per step: type_rule_bare   0.073 (README 0.073)
+  ok    type_rule_bare: untagged rate equals the README
+        untagged, not truncated, per step: retrieved_self   0.045
+        untagged, not truncated, per step: retrieved_task   0.050 (README 0.050)
+  ok    retrieved_task: untagged rate equals the README
+        largest |block_length_diff| over placebo, type_rule, retrieved_self: 0.0115
+  ok    length match within the 0.03 contract
+
+0 problem(s)
