@@ -1,10 +1,13 @@
 from __future__ import annotations
 import importlib.util
 import json
+import shutil
+import pytest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "data" / "contrib" / "yusyer174-rule-v2-rt-swap-recheck-2026-12-13" / "recheck.py"
+OUTPUT = ROOT / "data" / "contrib" / "yusyer174-rule-v2-rt-swap-recheck-2026-12-13" / "output.json"
 SPEC = importlib.util.spec_from_file_location("rule_v2_rt_swap_recheck", SCRIPT)
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
@@ -12,12 +15,14 @@ SPEC.loader.exec_module(MODULE)
 
 def test_rule_v2_and_rt_swap_public_rechecks_reproduce():
     result = MODULE.run(ROOT)
-    recorded = json.loads(
-        (ROOT / "data" / "contrib" / "yusyer174-rule-v2-rt-swap-recheck-2026-12-13" / "output.json")
-        .read_text(encoding="utf-8")
-    )
-    assert recorded["method"] == result["method"]
+    recorded = json.loads(OUTPUT.read_text(encoding="utf-8"))
+
+    # The committed artifact is the exact canonical output of the executable rechecker.
+    assert result == recorded
+    assert len(result["packages"]) == 2
     assert [package["package"] for package in result["packages"]] == ["rule-v2", "rt-swap"]
+    assert [package["readme_contrasts_total"] for package in result["packages"]] == [7, 5]
+    assert all(package["provenance_verifier_passed"] for package in result["packages"])
 
     expected_requested = {
         "rule-v2": [
@@ -31,46 +36,26 @@ def test_rule_v2_and_rt_swap_public_rechecks_reproduce():
             ("retrieved_task", "mismatched_target", 240, 67, 14, 0.220833),
         ],
     }
-
-    for package, saved in zip(result["packages"], recorded["packages"]):
-        name = package["package"]
-        assert package["readme_contrasts_reproduced"] == package["readme_contrasts_total"]
-        assert package["readme_contrasts_total"] == len(saved["readme_contrasts"])
-        assert package["arm_solve_rates"] == saved["arm_solve_rates"]
-
-        for actual_check, saved_row in zip(package["readme_checks"], saved["readme_contrasts"]):
-            actual = actual_check["actual"]
-            assert actual_check["matches"] is True
-            assert (actual["a"], actual["b"], actual["n"]) == (
-                saved_row["a"], saved_row["b"], saved_row["n"]
-            )
-            assert (actual["gains"], actual["losses"]) == (
-                saved_row["gains"], saved_row["losses"]
-            )
-            assert round(actual["difference"], 6) == round(saved_row["difference"], 6)
-            assert [round(x, 6) for x in actual["ci95_family_adjusted"]] == [
-                round(x, 6) for x in saved_row["ci"]
-            ]
-
-        requested = package["requested_contrasts"]
-        saved_requested = saved["requested_contrasts"]
-        assert len(requested) == len(saved_requested)
-        for actual, saved_row in zip(requested, saved_requested):
-            assert (actual["a"], actual["b"], actual["n"]) == (
-                saved_row["a"], saved_row["b"], saved_row["n"]
-            )
-            assert (actual["gains"], actual["losses"]) == (
-                saved_row["gains"], saved_row["losses"]
-            )
-            assert round(actual["difference"], 6) == round(saved_row["difference"], 6)
-            assert [round(x, 6) for x in actual["ci95_family_adjusted"]] == [
-                round(x, 6) for x in saved_row["ci"]
-            ]
-            assert actual["status"] == saved_row["status"]
-
-        observed = [
-            (item["a"], item["b"], item["n"], item["gains"], item["losses"],
-             round(item["difference"], 6))
-            for item in requested
+    for package in result["packages"]:
+        actual = [
+            (item["a"], item["b"], item["n"], item["gains"], item["losses"], item["difference"])
+            for item in package["requested_contrasts"]
         ]
-        assert observed == expected_requested[name]
+        assert actual == expected_requested[package["package"]]
+
+
+def test_rechecker_rejects_a_tampered_published_manifest(tmp_path):
+    package_name = "rule-v2"
+    folder_name = MODULE.PACKAGES[package_name]["folder"]
+    source = ROOT / "data" / "lab" / folder_name
+    destination = tmp_path / "data" / "lab" / folder_name
+    destination.parent.mkdir(parents=True)
+    shutil.copytree(source, destination)
+
+    manifest_path = destination / "PUBLISHED_FILES.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["published"][0]["sha256"] = "0" * 64
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    with pytest.raises(AssertionError, match="published file digest mismatch"):
+        MODULE.check_package(tmp_path, package_name, MODULE.PACKAGES[package_name])
