@@ -1,5 +1,5 @@
 {
-  "method": "paired Wald interval using each package's exported family-adjusted z; first protocol seed and single audited cycle",
+  "method": "paired Wald interval using each package's exported family-adjusted z; first protocol seed and audited cycle only",
   "verification_note": "This compact JSON captures the independent calculation from the public package contents. recheck.py is the executable reproduction and invokes the exact package verify_provenance.py scripts; CI runs the same entry point.",
   "packages": [
     {
