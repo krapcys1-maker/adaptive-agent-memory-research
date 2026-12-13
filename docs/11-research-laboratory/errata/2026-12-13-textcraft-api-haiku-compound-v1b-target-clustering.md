@@ -39,3 +39,13 @@ SHA-256 in `knowledge.jsonl`:
 `618050ac8f5321d1600b4d34b590473a9e616e5a7481f6e2246d51f95efbe585`
 
 That file is not public, so the step from it to the anonymous map cannot be checked from public data.
+
+## For the results table
+
+The generator of the main README reads these lines (comparison, difference, interval, state, direction status):
+
+```text
+Binding: `experience_memory` − `placebo` | +0.260 | [+0.155, +0.366] | practical | open
+Binding: `mismatched_target` − `placebo` | +0.060 | [−0.050, +0.173] | inconclusive | open
+Binding: `placebo` − `none` | +0.003 | [−0.101, +0.103] | equivalent | open
+```
