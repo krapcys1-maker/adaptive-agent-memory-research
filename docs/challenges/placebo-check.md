@@ -80,9 +80,9 @@ Two cells on the same block (one with each setting) answer both for those 20 gam
   - the counters are consistent with each other;
   - the CPU replay of every action sequence reproduces won, steps and the retrieved entries.
 - **A spot-check:** the lab re-runs a random sample of your games and compares the outcomes.
-  - The lab runs no GPU measurements at present; volunteers run on their own hardware, and a check that needs a
-    GPU re-run by the lab waits until the lab can run it. Until then a merged cell is listed as awaiting its lab
-    spot-check in the [results table](RESULTS.md).
+  - Volunteers run on their own hardware. The lab has one GPU and runs one measurement at a time, so a check that
+    needs a GPU re-run by the lab waits in a queue behind running measurements, and we give no date for it. Until it
+    has run, a merged cell is listed as awaiting its lab spot-check in the [results table](RESULTS.md).
   - The sample is 5 of the 20 games, with all arms, fixed in advance with a committed random salt.
   - It flags gross deviations only, with the limits declared in
     [VOLUNTEER_COMPUTE.md](../research-map/VOLUNTEER_COMPUTE.md#how-results-are-checked).
