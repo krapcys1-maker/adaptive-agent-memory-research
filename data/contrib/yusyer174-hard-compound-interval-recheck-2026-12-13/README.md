@@ -12,7 +12,7 @@ The paired unit is the package's `unit` key. The first protocol seed and the sin
 
 At unit level, COMPOUND-V1B's primary `experience_memory − placebo` contrast is +0.260000 (97 gains, 19 losses, n=300), with family-adjusted paired interval [+0.186903, +0.333097]. The other registered primary `mismatched_target − placebo` contrast is +0.060000 (62 gains, 44 losses), interval [−0.016529, +0.136529].
 
-A target-clustered interval is **not reproducible from the public package**: `per_unit.csv` supplies unit identifiers and outcomes, but the published-file manifest contains no unit-to-target mapping. Without knowing which unit rows share a target/cluster, cluster resampling would require inventing assignments. The contribution therefore reports the unit-level result and explicitly withholds a target-clustered estimate.
+A target-clustered interval is **not reproducible from the public package**: the published manifest contains no file whose path is named as a unit-to-target map, and `per_unit.csv` supplies unit identifiers and outcomes but no verified mapping used by this rechecker. This is a filename-based manifest check, not a claim that arbitrary payload content was exhaustively searched for target identifiers. Without a verified unit-to-target mapping, cluster resampling would require inventing assignments. The contribution therefore reports the unit-level result and explicitly withholds a target-clustered estimate.
 
 ## Reproduction
 
