@@ -131,7 +131,12 @@ def check_package(repo, key, folder_name):
             and actual["losses"] == declared["losses"]
         )
         readme_checks.append({"label": declared["label"], "actual": actual, "matches": ok})
-    if not readme_checks or not all(item["matches"] for item in readme_checks):
+    expected_readme_rows = {"hard-v1": 7, "compound-v1b": 5}[key]
+    if len(readme_checks) != expected_readme_rows:
+        raise AssertionError(
+            f"{key}: expected {expected_readme_rows} README contrasts, found {len(readme_checks)}"
+        )
+    if not all(item["matches"] for item in readme_checks):
         raise AssertionError(f"{key}: a README contrast did not reproduce")
 
     primary = result["primary"]
@@ -155,7 +160,7 @@ def check_package(repo, key, folder_name):
         "arm_solve_rates": rates, "published_file_digests": digest_checks,
         "provenance_verifier": verifier.stdout.strip(), "provenance_objects": len(objects),
         "readme_contrasts_reproduced": len(readme_checks),
-        "readme_contrasts_total": len(readme_checks), "readme_checks": readme_checks,
+        "readme_contrasts_total": expected_readme_rows, "readme_checks": readme_checks,
         "registered_primary_contrasts": registered,
         "unit_to_target_map_in_published_manifest": any("target" in x["path"].lower() and "map" in x["path"].lower() for x in manifest["published"]),
     }
