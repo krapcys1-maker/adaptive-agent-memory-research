@@ -233,6 +233,12 @@ def mismatched_items(task: str, goal: str, seed: int, bank: list, target: int, e
     return block, [x["task"] for x in picks]
 
 
+def _random_same_type_seed(task: str, seed: int) -> int:
+    """Derive a deterministic arm-specific seed, independent of random_bank's stream."""
+    material = f"aamr.random-same-type.v1|{task}|{seed}".encode("utf-8")
+    return int.from_bytes(hashlib.sha256(material).digest()[:8], "big")
+
+
 def random_same_type_items(
     task: str, seed: int, bank: list, target_block: str, retrieved_sources=()
 ):
@@ -253,7 +259,7 @@ def random_same_type_items(
     candidates = helper.seeded_candidate_indices(
         len(pool),
         task=task,
-        seed=seed,
+        seed=_random_same_type_seed(task, seed),
         k=CFG["k"],
         candidate_count=RANDOM_SAME_TYPE_CANDIDATES,
     )
@@ -267,7 +273,10 @@ def random_same_type_items(
             if {pool[index]["task"] for index in candidate} != retrieved_pair
         ]
     if not candidates:
-        raise ValueError("the random_same_type arm has no candidates after excluding the retrieved pair")
+        raise ValueError(
+            "the random_same_type arm has no alternative pair after excluding the retrieved pair; "
+            "at least one different same-type pair is required"
+        )
 
     rendered = [render(item) for item in pool]
     blocks = [wrap([rendered[index] for index in candidate]) for candidate in candidates]
