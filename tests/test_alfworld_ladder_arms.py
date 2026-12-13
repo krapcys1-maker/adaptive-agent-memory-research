@@ -3,6 +3,8 @@ import hashlib
 import json
 import importlib.util
 import pathlib
+import random
+from itertools import combinations
 
 import pytest
 
@@ -148,9 +150,88 @@ def test_retrieved_task_returns_k_sources_and_is_deterministic(bank):
     assert all("Egg" in s for s in a[1])
 
 
-def test_random_same_type_stays_in_type(bank):
-    block, src = agent.choose_memory(TASK, "x", "random_same_type", 3, bank)
-    assert len(src) == 2 and all("pick_heat" in s for s in src)
+def test_random_same_type_is_deterministic_and_stays_in_type(bank):
+    goal = "heat some egg and put it in fridge"
+    evaluated = entry(TASK, goal)
+    mixed_bank = [*bank, evaluated]
+
+    first = agent.choose_memory(TASK, goal, "random_same_type", 3, mixed_bank)
+    first_info = dict(agent.RANDOM_SAME_TYPE_INFO)
+    second = agent.choose_memory(TASK, goal, "random_same_type", 3, mixed_bank)
+    second_info = dict(agent.RANDOM_SAME_TYPE_INFO)
+
+    assert first == second
+    assert first_info == second_info
+    assert len(first[1]) == agent.CFG["k"]
+    assert TASK not in first[1]
+    assert all("pick_heat_then_place_in_recep" in source for source in first[1])
+    target, retrieved_sources = agent.choose_memory(TASK, goal, "retrieved_task", 3, mixed_bank)
+    target_tokens = agent.count_tokens(agent.MEMORY_WRAPPER.format(retrieved_exp=target))
+    random_tokens = agent.count_tokens(agent.MEMORY_WRAPPER.format(retrieved_exp=first[0]))
+    assert first_info["random_same_type_token_diff"] == random_tokens - target_tokens
+    assert first_info["random_same_type_token_diff"] == first_info["random_same_type_memory_tokens"] - target_tokens
+    assert first_info["random_same_type_overlap_with_retrieved"] == len(set(first[1]) & set(retrieved_sources))
+
+
+def test_random_same_type_budget_matching_selects_closest_shortlisted_pair(monkeypatch):
+    pool = [
+        entry(
+            f"train/pick_heat_then_place_in_recep-Egg-None-Fridge-{index}/trial_1",
+            f"heat egg and put it in fridge variant {index}",
+            n_steps=2 + index,
+        )
+        for index in range(5)
+    ]
+    seed = 17
+    target_block = "retrieved target walkthrough"
+    target_prompt = agent.MEMORY_WRAPPER.format(retrieved_exp=target_block)
+
+    all_pairs = list(combinations(range(len(pool)), agent.CFG["k"]))
+    candidates = random.Random(agent._h(TASK, seed, "rst")).sample(
+        all_pairs, min(agent.RANDOM_SAME_TYPE_CANDIDATES, len(all_pairs))
+    )
+    rendered = [agent.render(item) for item in pool]
+    blocks = [agent.wrap([rendered[index] for index in candidate]) for candidate in candidates]
+    candidate_prompts = [agent.MEMORY_WRAPPER.format(retrieved_exp=block) for block in blocks]
+    shortlist = sorted(
+        range(len(candidate_prompts)),
+        key=lambda position: (abs(len(candidate_prompts[position]) - len(target_prompt)), position),
+    )[:min(agent.RANDOM_SAME_TYPE_TOKEN_CHECKS, len(candidate_prompts))]
+    assert len(shortlist) > 1
+
+    selected_position = shortlist[-1]
+    token_counts = {target_prompt: 100}
+    for position in shortlist:
+        token_counts[candidate_prompts[position]] = 140 + position
+    token_counts[candidate_prompts[selected_position]] = 99
+
+    def fake_count_tokens(prompt):
+        if prompt not in token_counts:
+            raise AssertionError(f"unexpected tokenizer input: {prompt[:80]!r}")
+        return token_counts[prompt]
+
+    monkeypatch.setattr(agent, "count_tokens", fake_count_tokens)
+    selected_block, selected_sources = agent.random_same_type_items(TASK, seed, pool, target_block)
+    info = dict(agent.RANDOM_SAME_TYPE_INFO)
+
+    assert selected_block == blocks[selected_position]
+    assert selected_sources == [pool[index]["task"] for index in candidates[selected_position]]
+    assert info["random_same_type_candidates"] == len(candidates)
+    assert info["random_same_type_token_checks"] == len(shortlist)
+    assert info["random_same_type_target_tokens"] == 100
+    assert info["random_same_type_memory_tokens"] == 99
+    assert info["random_same_type_token_diff"] == -1
+    assert info["random_same_type_length_diff"] == -0.01
+
+
+def test_episode_memory_tokens_reuse_random_same_type_measurement(monkeypatch):
+    def unexpected_tokenizer_call(_text):
+        raise AssertionError("episode should reuse random_same_type measured token count")
+
+    monkeypatch.setattr(agent, "count_tokens", unexpected_tokenizer_call)
+    assert agent.selected_memory_tokens(
+        "a measured block", {}, {"random_same_type_memory_tokens": 501}
+    ) == 501
 
 
 def test_placebo_matches_memory_length_and_reports_no_source(bank):
