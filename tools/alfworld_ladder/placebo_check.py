@@ -740,10 +740,13 @@ def read_records(d: str) -> list:
 
 
 def check_records(recs: list, card: dict) -> tuple[list, dict]:
-    """Match records to the card and verify the random-bank helper provenance.
+    """Match the records against the card's declared (game, arm, seed) triples.
 
-    Returns kept records with the declared seed and settings. Random-bank episodes
-    must also report the exact helper SHA-256 pinned by the cell card.
+    Returns (kept, report). ``kept`` holds exactly one record per declared triple that is present once with the
+    declared seed. ``report`` lists what is missing and every reason the cell is invalid: records outside the card
+    (extra games or arms), duplicates, a seed other than the card's replicate, records whose model, min_tokens,
+    format_reminder, temperature, max_tokens or max_steps differ from the card, and ``random_bank`` records whose
+    helper SHA-256 is missing or differs from the one pinned on the card (these are not kept either).
     """
     seed = card["replicate"]
     want = {(f"{card['cell_id']}~{g}", arm) for g in card["games"] for arm in card["arms"]}
