@@ -339,6 +339,20 @@ def test_relabelled_cycle_is_reported_not_a_crash(tmp_path: Path) -> None:
     assert "Traceback" not in result.stdout + result.stderr
 
 
+@pytest.mark.parametrize("extra,action,ok", [(1, "no_decisive_test", True), (1, "continue", False), (2, "no_decisive_test", False)])
+def test_last_cycle_without_a_decisive_test(extra: int, action: str, ok: bool) -> None:
+    """A program may stop in the cycle after its last measurement: its report then counts one cycle more."""
+    m = load_module()
+    v = m.Verifier(V3, m.Report("V3"))
+    v.run()
+    assert not v.rep.failures
+    report = v.k.one("report")["payload"]
+    report["cycles"] += extra
+    v.k.objects.append({"id": "decision:test", "kind": "decision", "cycle": report["cycles"], "payload": {"action": action}, "parents": []})
+    v.report_checks()
+    assert any(f.startswith("report: cycles") for f in v.rep.failures) is not ok
+
+
 # --------------------------------------------------------------------------- input errors, unknown fields, baseline
 @pytest.mark.parametrize("name", ["per_unit.csv", "PUBLISHED_FILES.json", "PROVENANCE.json"])
 def test_missing_required_file_is_an_input_error(tmp_path: Path, name: str) -> None:
@@ -480,6 +494,18 @@ def test_state_rule_in_the_lab_order() -> None:
     assert m.interval_state(-0.30, -0.15, 0.12) == "negative"
     assert m.interval_state(0.01, 0.10, 0.12) == "positive"        # positive before equivalent, as Rule.label
     assert m.interval_state(-0.10, -0.01, 0.12) == "negative"      # negative before equivalent
+
+
+def test_state_rule_2_needs_the_exact_test() -> None:
+    m = load_module()
+    z = 1.959964
+    assert not m.exact_confirms(4, 0, z) and not m.exact_confirms(0, 5, z)       # p = 0.125, 0.0625
+    assert m.exact_confirms(6, 0, z) and m.exact_confirms(20, 70, z)
+    lo, hi = m.paired_ci(4, 0, 300, z)
+    assert m.interval_state(lo, hi, 0.12) == "positive"                          # protocols without state_rule: unchanged
+    assert m.interval_state(lo, hi, 0.12, m.exact_confirms(4, 0, z)) == "equivalent"
+    lo, hi = m.paired_ci(5, 0, 20, z)
+    assert m.interval_state(lo, hi, 0.12, m.exact_confirms(5, 0, z)) == "inconclusive"
 
 
 def test_paired_interval_with_zero_variance_uses_one_over_n() -> None:
