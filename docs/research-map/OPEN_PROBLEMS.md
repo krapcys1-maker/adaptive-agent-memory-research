@@ -154,6 +154,9 @@ substantive pull request it relies on, or a written review or independent replic
 
 ## P7. One instruction line against mismatch (12 GB GPU)
 
+- **Related result:** in a synthetic task a generic reminder did not protect three models from a stale note
+  ([stale-notes study](../../data/lab/stale-notes-v1/README.md), C1). Whether that holds on ALFWorld is open.
+
 - **Hypothesis:** an instruction such as "if the example does not fit this room, ignore it", added to every arm,
   cuts deliberation and truncation in the memory arm.
 - **Test:** 60 games, each arm with and without the line.
@@ -165,6 +168,37 @@ substantive pull request it relies on, or a written review or independent replic
 - **Hypothesis:** an action-only walkthrough or a short script recovers the gain with less deliberation.
 - **Test:** compare the full walkthrough, actions only and a summary, each with its own length-matched placebo.
 - **Why it matters:** this is direction D11. Memp and AWM report that the format of memory matters.
+
+## P9. An objection at the moment of commitment (code, then a 12 GB GPU)
+
+- **Background:** in the [stale-notes study](../../data/lab/stale-notes-v1/README.md) two small models tested the weak
+  point of a stored note, wrote that the item was missing, and in about one of five stale tasks still took the irreversible
+  step that needs it. Claude Haiku did not.
+- **Hypothesis:** a check outside the model that objects right before that step, and says which earlier answer rules it out,
+  removes most of these failures. A message that only repeats that the item is missing helps much less.
+- **Test:** the public workshop of that study with Gemma 4 12B, at a step limit that does not bind. Arms: the objection with
+  the reason, the bare repetition, a bare prohibition, and a neutral message of the same length. Outcome: the first
+  irreversible choice, then completion.
+- **What would refute it:** the objection with the reason is no better than the repetition or the neutral message.
+- **Needs:** the code and task files of
+  [stale-notes-llm-agents](https://github.com/krapcys1-maker/stale-notes-llm-agents), a written plan first, and a 12 GB GPU.
+  Writing the arms and testing them on a fake model needs no GPU.
+- **Why it matters:** if it works, a cheap program can guard an agent's memory without a better model.
+
+## P10. What share of stale notes can a memory tolerate? (CPU first, then a 12 GB GPU)
+
+- **Background:** in the same study a note shown next to a generic reminder helped while it was valid and hurt when it was
+  stale. Simple arithmetic on the completion table puts the break-even at about 13% stale notes for Claude Haiku, 15% for
+  Gemma 4 12B and 50% for Qwen3.5 9B, without intervals and in one synthetic task.
+- **Hypothesis:** on household tasks the break-even share also lies well below one half, and an average over an unreported
+  mix hides it.
+- **Test, part 1 (CPU):** add intervals to the break-even shares from the public aggregates or from simulation, and say how
+  many tasks a direct test needs.
+- **Test, part 2 (GPU):** ALFWorld with valid and stale walkthroughs reported separately, after a plan is accepted in
+  [#357](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/357); the overlay that makes bank entries
+  stale is [#170](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/170).
+- **What would refute it:** stale walkthroughs cost no more than the placebo, or the break-even share is above one half.
+- **Why it matters:** it tells a memory system when to withhold a note instead of adding a warning to it.
 
 Results go into the [results table](../challenges/RESULTS.md) when they are cells of the placebo check. Other results
 go in a short README in `data/contrib/<your-login>-<problem>/`, linked from the problem's issue.

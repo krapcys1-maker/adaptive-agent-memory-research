@@ -44,6 +44,7 @@ We write decision rules before measuring, retain run fingerprints and keep ALFWo
 | Why was the V6-W2 effect smaller on fresh games? | Check its paired outcomes, action-format counters and process-balance erratum. [W2 package](data/lab/autolab-alfworld-ladder-r4-v6-w2/README.md) · [completed recheck (#289)](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/289) |
 | Does retrieval beat a random walkthrough of the same kind of task? | Build the random-bank controls and keep format and token budget comparable. [Random-bank controls](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/167) |
 | Can the same V6 setup work with a model from a different family? | Keep games and instrument fixed, then check whether the positive control works on the second model. [Second-model check](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/255) |
+| When does an outdated memory cost more than it gives, and can a check at the moment of action prevent it? | Read the stale-notes results, then take P9 or P10 from the catalogue or help plan the ALFWorld version. [Stale notes](data/lab/stale-notes-v1/README.md) · [Plan for stale experience (#357)](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/357) |
 | Can the best method hold up on reserved tasks? | Simulate the decision rule and its power before the three-seed confirmation. [Confirmation design](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/276) |
 
 [Open-problem catalogue](docs/research-map/OPEN_PROBLEMS.md) · [Technical report scope and status](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/274)
@@ -57,6 +58,8 @@ We write decision rules before measuring, retain run fingerprints and keep ALFWo
 [Contribution guide](CONTRIBUTING.md) · [Contributors](CONTRIBUTORS.md) · [Credit and authorship](AUTHORSHIP.md) · [How to cite](CITATION.cff)
 
 ## Side studies (outside the lab pipeline)
+
+**When memory is out of date:** in a [controlled study of stale notes](data/lab/stale-notes-v1/README.md) an outdated note lowered correct first choices in all three models tested, even next to a reminder to check. An instruction that named the note's weak spot repaired this in Claude Haiku. Two small models tested that spot, wrote that the item was missing and in about one of five stale tasks still took the step that needs it. One synthetic task family; preprint, not peer reviewed ([doi:10.5281/zenodo.25143782](https://doi.org/10.5281/zenodo.25143782)).
 
 See the [exploratory ALFWorld studies](docs/11-research-laboratory/side-studies-2026-11.md) and their [evidence summary](docs/11-research-laboratory/evidence-summary-2026-11.md) for early tests across models, modes and seeds. The earlier preregistered [K1 study](data/lab/aamr-k1/README.md) used BFCL tool-use tasks. [Earlier research and negative results](docs/ARCHIVE_INDEX.md) remain available in the archive.
 

@@ -528,5 +528,19 @@
    "topic=truncation",
    "effect=negative"
   ]
+ },
+ {
+  "key": "stale-notes-2026",
+  "title": "Tested, Empty, Built Anyway: Stale Notes and Verification Instructions in LLM Agents",
+  "year": 2026,
+  "url": "https://doi.org/10.5281/zenodo.25143782",
+  "claim": "Synthetic crafting task with an irreversible first choice. A stale note beside a generic reminder lowered correct first choices by 11.5 to 66.0 points in three models. With an instruction naming the note's weak spot, Claude Haiku completed more stale tasks than with no help (+17.9) and Gemma 4 12B fewer (-12.5, confirmed -14.1); Qwen3.5 9B fewer (-16.7, its confirmation fails a validity check). Under a tight step limit the note's lead over a generic reminder grew by 22 to 24 points in the two small models. Preprint by the maintainer, not peer reviewed. [verification: numbers checked against data/lab/stale-notes-v1]",
+  "mentions": [
+   "topic=stale-memory",
+   "topic=mismatch",
+   "topic=verification",
+   "effect=mixed",
+   "level=P"
+  ]
  }
 ]
