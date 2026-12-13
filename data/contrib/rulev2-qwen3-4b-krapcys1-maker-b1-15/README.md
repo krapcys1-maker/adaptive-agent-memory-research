@@ -31,6 +31,12 @@ widened for four comparisons (Bonferroni). `recheck.py` also prints the plain in
 Descriptive, outside that family (clustered intervals, not adjusted): `retrieved_self` − `placebo` = +0.180
 [+0.129, +0.231]; `type_rule` − `none` = +0.053 [−0.001, +0.108]; `placebo` − `none` = −0.023 [−0.062, +0.016].
 
+**The lead over the rule holds at 20 steps, not at 50.** With the full 50 steps (descriptive, clustered 95% intervals,
+not adjusted), `retrieved_task` − `type_rule` is +0.040 [−0.017, +0.097] and `retrieved_task` − `type_rule_bare` is
++0.007 [−0.052, +0.065]. So this run shows that walkthroughs help the model finish sooner than the rule does. It does
+not show that they solve more games when time is not short. `retrieved_task` − `placebo` stays positive at +0.120
+[+0.062, +0.178], and `retrieved_self` − `retrieved_task` is −0.063 [−0.115, −0.012].
+
 **Next to Claude Haiku 5.5.** In the [lab's run](../../lab/autolab-alfworld-api-haiku-rule-v2/README.md) on the same
 300 games, walkthroughs also beat the rule (+0.157), but the bare rule added nothing (0.000). The two runs use
 different prompts (below), so compare the pattern, not the levels. Two models cannot show whether capability makes
@@ -62,6 +68,12 @@ These counts are descriptive. On `pick_two_obj_and_place` no arm solved more tha
   alone the four readings are the same.
 - **More invalid actions with memory.** The rate per step was 0.132 for `none`, 0.196 for `placebo`, 0.192 for
   `type_rule_bare`, 0.239 for `type_rule`, 0.282 for `retrieved_self` and 0.314 for `retrieved_task`. The arms with the most invalid actions still solved the most games.
+- **The arms differ in answer format.** Answers per step without an action tag, not counting those cut off by the token
+  limit: 0.012 for `none`, 0.045 for `retrieved_self`, 0.050 for `retrieved_task`, 0.065 for `placebo`, 0.073 for
+  `type_rule_bare` and 0.115 for `type_rule`. The gap is above the 0.03 tolerance the lab uses in two of the planned
+  comparisons, `retrieved_task` − `type_rule` and `type_rule_bare` − `none`, so part of those differences may come
+  from format. `retrieved_task` − `type_rule_bare` is within the tolerance: +0.133 [+0.075, +0.192] at 20 steps
+  (descriptive).
 - **One model, one environment, one sample per arm.** Games are from ALFWorld's `train` split; no `valid_seen` or
   `valid_unseen` game was used.
 - **Not independently reviewed yet.** A recheck by someone else is welcome, including one that finds a problem.
