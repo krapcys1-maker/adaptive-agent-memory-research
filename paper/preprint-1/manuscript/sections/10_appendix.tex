@@ -72,13 +72,13 @@ shown bank walkthrough contains a target's full solution (RT-SWAP-V1 only; COMPO
 \centering\scriptsize
 \caption{The four Haiku ALFWorld programs at the primary end point ($T^\ast=20$) and within 50 steps (descriptive).}
 \label{tab:t50}
-\input{generated/tab_t50.tex}
+\begin{adjustbox}{max width=\textwidth}\input{generated/tab_t50.tex}\end{adjustbox}
 \end{table}
 \begin{table}[h]
 \centering\scriptsize
 \caption{TextCraft contrasts by leakage stratum (strata of the package arm; twin and target strata can overlap).}
 \label{tab:leakage}
-\input{generated/tab_leakage.tex}
+\begin{adjustbox}{max width=\textwidth}\input{generated/tab_leakage.tex}\end{adjustbox}
 \end{table}
 \begin{table}[h]
 \centering\scriptsize
@@ -127,9 +127,9 @@ These runs are public but are not used as evidence for the research questions:
   used descriptively in Section~\ref{sec:pending}.
   \item \textbf{Haiku ceiling pilot ANT-CEIL-2} (\repo{data/lab/ant-ceil-1}; \rec{304}): baseline feasibility on
   52 development games; its stop decision led to the HARD-mode, $T^\ast$ design of Haiku~A.
-  \item \textbf{Memory display gate} (\repo{data/lab/alfworld-memory-gate-cpu-v1},
-  \repo{data/lab/alfworld-memory-gate-b07-v1}; \rec{201}): a CPU replay of published pairs from V5B, V6 and W2
-  asking whether a relevance signal can decide when to show memory; neither registered criterion was met.
+  \item \textbf{Memory display gate.} Two studies \rec{201} replayed published pairs from V5B,
+  V6 and W2 to decide when to show retrieved memory. Neither met its registered criterion.
+  See \repo{data/lab/alfworld-memory-gate-cpu-v1} and \repo{data/lab/alfworld-memory-gate-b07-v1}.
   \item \textbf{EXP-PILOT-0} (\repo{data/lab/experience-pilot-v0}): an earlier pilot with a 14B local model on a
   tool-use benchmark in which the agent's own experience gained 4 of 30 tasks and did not meet its registered threshold.
   \item \textbf{K0P} (\repo{data/lab/autolab-alfworld-ladder-r4-k0p}): the instrument test of a prose placebo listed in
