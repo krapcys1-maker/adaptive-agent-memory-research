@@ -1,6 +1,6 @@
 # Reproduction checks (generated)
 
-124 of 124 checks passed.
+127 of 127 checks passed.
 
 | ok | check | detail |
 |---|---|---|
@@ -115,6 +115,9 @@
 | yes | REP-T20-V1B shares no game with Haiku A |  |
 | yes | every recorded DS-HARD-1 game is a V6 game | 195 games |
 | yes | every corrected or binding verdict matches a published hypothesis | 6 verdicts |
+| yes | haiku: paired change agrees with marginal counts | expert vs bare, steps 20 and 50 |
+| yes | qwen: paired change agrees with marginal counts | expert vs bare, steps 20 and 50 |
+| yes | RT-SWAP: re-scored early transitions agree with binary outcomes | both directions at ceiling of 1.25 times expert steps |
 | yes | TEXTCRAFT-M5-EM7: registered bootstrap interval for experience_memory - none recomputed (random.Random(20261202), 10000 resamples, indices 250/9749) | ours [+0.126667, +0.233333] vs registered [+0.126667, +0.233333] |
 | yes | TEXTCRAFT-M5-EM7: registered bootstrap interval for experience_memory - mismatched_target recomputed (random.Random(20261202), 10000 resamples, indices 250/9749) | ours [-0.010000, +0.093333] vs registered [-0.010000, +0.093333] |
 | yes | TEXTCRAFT-M5-EM7: registered bootstrap interval for experience_memory - placebo recomputed (random.Random(20261202), 10000 resamples, indices 250/9749) | ours [+0.050000, +0.150000] vs registered [+0.050000, +0.150000] |

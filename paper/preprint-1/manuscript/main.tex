@@ -23,7 +23,7 @@
 \newcommand{\ownerdecision}[1]{\textcolor{red!70!black}{\textbf{[OWNER DECISION: #1]}}}
 \newcommand{\arm}[1]{\texttt{#1}}
 \newcommand{\rec}[1]{\href{https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/#1}{[R#1]}}
-\newcommand{\repo}[1]{\href{https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/#1}{\texttt{\detokenize{#1}}}}
+\newcommand{\repo}[1]{\href{https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/#1}{\nolinkurl{#1}}}
 
 \title{What Do Retrieved Walkthroughs Give an LLM Agent?\\
 \large Placebo-controlled experiments with experience memory in ALFWorld and TextCraft\\
@@ -31,10 +31,11 @@
 
 \author{Krzysztof Teodorowski\\
 Independent Researcher\\[4pt]
-\ownerdecision{co-authors and order: proposal in \texttt{paper/preprint-1/authorship/},
-to be confirmed by the maintainer and accepted by every co-author}}
+\parbox{0.85\textwidth}{\centering\small\ownerdecision{co-authors and order: proposal in
+\nolinkurl{paper/preprint-1/authorship/}, to be confirmed by the maintainer and accepted by every co-author}}}
 \date{}
 
+\setlength{\emergencystretch}{4em}
 \begin{document}
 \maketitle
 
@@ -54,5 +55,6 @@ to be confirmed by the maintainer and accepted by every co-author}}
 
 \appendix
 \input{sections/10_appendix}
+\input{sections/11_budget_controls}
 
 \end{document}

@@ -10,8 +10,7 @@ calls, network access, GPU, private data or sealed data are needed.
   table hashes the tracked files).
 - A LaTeX distribution with `pdflatex` and `bibtex`, to typeset the PDF. The packages used are listed in
   `manuscript/main.tex`: geometry, fontenc, inputenc, lmodern, microtype, amsmath, amssymb, booktabs, graphicx,
-  xcolor, adjustbox, natbib, hyperref, enumitem. The draft has not yet been typeset on the build machine (no TeX
-  installation there); `check_manuscript.py` catches undefined keys, citations, references and unescaped underscores.
+  xcolor, adjustbox, natbib, hyperref, enumitem. Tectonic also builds the PDF from the manuscript directory. The script `check_manuscript.py` catches undefined keys, citations, references and unescaped underscores.
 
 ## Steps
 
@@ -21,7 +20,7 @@ Run from the repository root.
 # 1. Recompute every number, table and figure from the published packages, and cross-check them against the
 #    laboratory's own result objects. Takes about 40 s on an idle machine.
 python paper/preprint-1/scripts/build_evidence.py
-#    Expected last line: "124/124 checks passed; outputs in paper/preprint-1"
+#    Expected last line: "127/127 checks passed; outputs in paper/preprint-1"
 
 # 2. Static checks on the LaTeX sources: undefined evidence keys, missing citations, unbalanced braces, stray
 #    control characters, unescaped underscores, references to undefined labels, and decimals typed by hand
@@ -52,6 +51,15 @@ pdflatex main && bibtex main && pdflatex main && pdflatex main
 - A program whose package is not public yet has `status: PENDING`.
 - Every macro for such a program prints `PENDING`.
 - Once the package is exported to `data/lab/`, re-running step 1 fills the numbers in. No text edit is needed.
+
+### Deadline and subgroup supplement
+
+From the repository root run `python scripts/audit_budget_controls.py` for JSON or add `--svg` for
+a plot of all 50 steps. The input panels are public HARD, REP, SELFBANK, both RULE-V2 runs and
+RT-SWAP. The supplement uses only the original unit records. Run
+`python -m pytest -q tests/test_audit_budget_controls.py` for the pairing and endpoint tests.
+The evidence builder imports `scripts/budget_supplement.py` in the paper directory.
+Its three additional checks reconcile changes and discordant pairs with the marginal counts.
 
 ## Statistics in brief
 

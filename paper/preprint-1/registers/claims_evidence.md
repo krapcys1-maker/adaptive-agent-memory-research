@@ -36,6 +36,13 @@ all still in the text, in one of those two places.
 | C21 | Claude Haiku 5.5 (SELFBANK-V1, A's games): two of the agent's own successful trajectories (first registered arm) and two expert walkthroughs each beat the placebo; own − expert is not established. | `data/lab/autolab-alfworld-api-haiku-selfbank-v1/` | `SelfC/*` | extension, one model, one sample, developmental | qualified | same games as A, so not independent of C2 |
 | P3 | one-sentence type rule vs demonstration | ALFWORLD-API-HAIKU-RULE-V1 → V2 | `RuleD/*` | — | **resolved as C16** (RULE-V1 was stopped before measurement; RULE-V2 realises its design) | — |
 
+## Exploratory supplement
+
+| ID | Claim | Evidence | Macro keys | Scope |
+|---|---|---|---|---|
+| B1 | Expert advantage over the bare rule narrows from 20 to 50. Many RT-SWAP early losses become late wins. | Both RULE-V2 runs and RT-SWAP, `scripts/audit_budget_controls.py` | `budget/*`, `swap/*`, `discordant/*`, `common/*`, `early/*` | Descriptive rescoring. Timing alone cannot establish plan quality. |
+| B2 | Heating estimates depend on which control is used. | HARD, REP, SELFBANK and RULE-V2, same script | `pooled/*` | Selected post hoc after screening six types. Weight each unique game once. |
+
 ## Claims deliberately NOT made
 - That retrieving trajectories for agents is new (it is not: Synapse, ExpeL, RAP, AdaMEM, …).
 - That we are the first to control agent memory with token-matched filler (Jia & Li 2026, arXiv 2610.27714, submitted 2026-10-20, predates our first length-matched placebo arm: EXP-PILOT-0 on BFCL, registered 2026-11-12, then ALFWorld V3 on 2026-11-16).

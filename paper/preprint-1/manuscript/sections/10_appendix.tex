@@ -72,13 +72,13 @@ shown bank walkthrough contains a target's full solution (RT-SWAP-V1 only; COMPO
 \centering\scriptsize
 \caption{The four Haiku ALFWorld programs at the primary end point ($T^\ast=20$) and within 50 steps (descriptive).}
 \label{tab:t50}
-\input{generated/tab_t50.tex}
+\begin{adjustbox}{max width=\textwidth}\input{generated/tab_t50.tex}\end{adjustbox}
 \end{table}
 \begin{table}[h]
 \centering\scriptsize
 \caption{TextCraft contrasts by leakage stratum (strata of the package arm; twin and target strata can overlap).}
 \label{tab:leakage}
-\input{generated/tab_leakage.tex}
+\begin{adjustbox}{max width=\textwidth}\input{generated/tab_leakage.tex}\end{adjustbox}
 \end{table}
 \begin{table}[h]
 \centering\scriptsize
@@ -127,15 +127,16 @@ These runs are public but are not used as evidence for the research questions:
   used descriptively in Section~\ref{sec:pending}.
   \item \textbf{Haiku ceiling pilot ANT-CEIL-2} (\repo{data/lab/ant-ceil-1}; \rec{304}): baseline feasibility on
   52 development games; its stop decision led to the HARD-mode, $T^\ast$ design of Haiku~A.
-  \item \textbf{Memory display gate} (\repo{data/lab/alfworld-memory-gate-cpu-v1},
-  \repo{data/lab/alfworld-memory-gate-b07-v1}; \rec{201}): a CPU replay of published pairs from V5B, V6 and W2
-  asking whether a relevance signal can decide when to show memory; neither registered criterion was met.
+  \item \textbf{Memory display gate.} Two studies \rec{201} replayed published pairs from V5B,
+  V6 and W2 to decide when to show retrieved memory. Neither met its registered criterion.
+  See \repo{data/lab/alfworld-memory-gate-cpu-v1} and \repo{data/lab/alfworld-memory-gate-b07-v1}.
   \item \textbf{EXP-PILOT-0} (\repo{data/lab/experience-pilot-v0}): an earlier pilot with a 14B local model on a
   tool-use benchmark in which the agent's own experience gained 4 of 30 tasks and did not meet its registered threshold.
   \item \textbf{K0P} (\repo{data/lab/autolab-alfworld-ladder-r4-k0p}): the instrument test of a prose placebo listed in
   Table~\ref{tab:programs}.
 \end{itemize}
 
+\clearpage
 \section{Reproduction checks}
 \label{app:checks}
 The build script's checks are listed in \texttt{paper/preprint-1/derived/CHECKS.md}: \ev{checks/all} checks, of which
@@ -143,9 +144,11 @@ The build script's checks are listed in \texttt{paper/preprint-1/derived/CHECKS.
 each protocol object precedes the end of its measurement and, where the run records its work time, its estimated start;
 that the three registered EM7 bootstrap intervals are recomputed exactly (Python \texttt{random.Random(20261202)}, a
 fresh generator per contrast, 10{,}000 resamples, order statistics 250 and 9749); that our numbers for the Qwen3-4B repeat of RULE-V2
-(planned comparisons, solve rates, games) match its package README; and that the unit tables have no
-duplicate unit--arm rows. For the analysis clustered by target they verify that the source files of the target map are
-pinned in the packages, that the map and the per-unit tables list the same units, and that the point estimates agree.
+(planned comparisons, solve rates, games) match its package README. Three checks in
+Appendix~\ref{app:budgetcontrols} compare paired changes with win totals and RT-SWAP transitions with recorded outcomes.
+The build also stops on duplicate unit--arm rows or a mismatch between the target map and the per-unit tables.
+For the analysis clustered by target the checks verify that the packages list the expected source file
+hashes and that the point estimates agree.
 The packages do not print the clustered intervals, so those have no published value to be compared with. Other checks
 replay the goal-similarity retrieval of V5B and V6 from the public banks and compare it with the published
 similarities.
@@ -190,4 +193,7 @@ its permanent address on GitHub.
   \item[\rec{331}] Pull request by @Yusyer174: Converts the per-game comparison reports to annotations (tool).
   \item[\rec{332}] Pull request by @Yusyer174: Length-matched whole-bank random-walkthrough control (merged).
   \item[\rec{333}] Pull request by @Yusyer174: Conservative rule-based ALFWorld failure tags (merged).
+  \item[\rec{356}] Issue by maintainer asking how many steps successful RULE-V2 games take.
+  \item[\rec{376}] Issue by maintainer requesting a recheck of the heating comparison across four Haiku series.
+  \item[\rec{377}] Issue by maintainer requesting a recheck of the RT-SWAP gap at later deadlines.
 \end{description}
