@@ -50,6 +50,8 @@ Then open a pull request with `data/contrib/<cell-id>/`.
 The whole-bank random arm is opt-in and does not change the default three-arm cell. The evaluated task is excluded
 from the bank in every arm; for the published pools this removes nothing, as checked against the real
 `bank.jsonl` and `contrib/pools.json` by `test_published_pools_do_not_overlap_the_bank_by_task_or_family`.
+The exclusion is by exact task path: another trial of the same task family would still be eligible, and the same
+test fails if a published pool ever shares a family with the bank.
 After the maintainer has approved a cell containing this arm, prepare it with:
 
 ```sh
