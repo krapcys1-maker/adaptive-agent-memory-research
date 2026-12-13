@@ -274,7 +274,7 @@ def main():
     )
     args = parser.parse_args()
     output = run()
-    rendered = json.dumps(output, indent=2, sort_keys=True) + "\\n"
+    rendered = json.dumps(output, indent=2, sort_keys=True) + "\n"
     if args.write:
         output_path = Path(__file__).with_name("output.json")
         output_path.write_text(rendered, encoding="utf-8")
