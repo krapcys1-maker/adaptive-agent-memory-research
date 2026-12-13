@@ -1,13 +1,10 @@
 """Synthetic tests for the conservative rule-based ALFWorld failure tags."""
 import json
 import pathlib
-import sys
 
 import pytest
 
-CPU_TOOLS = pathlib.Path(__file__).resolve().parents[1] / "tools" / "alfworld_cpu"
-sys.path.insert(0, str(CPU_TOOLS))
-from failure_tags import DEFAULT_STEP_LIMIT, LOOP_THRESHOLD, tag_failure
+from tools.alfworld_cpu.failure_tags import DEFAULT_STEP_LIMIT, LOOP_THRESHOLD, tag_failure
 
 
 def test_format_tag_for_missing_or_malformed_action_and_for_disallowed_action():
