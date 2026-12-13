@@ -128,7 +128,12 @@ $Q=\ev{HardA/main/cochranQ}$, $df=\ev{HardA/main/cochranQ/df}$, $p=\ev{HardA/mai
 (\ev{HardA/type/look/retrieved_task-placebo/diff}) and heating (\ev{HardA/type/heat/retrieved_task-placebo/diff}),
 and the two-object gain (\ev{HardA/type/two/retrieved_task-placebo/diff}) exceeded those in cleaning and cooling, as
 other ALFWorld setups have reported for demonstrations \citep{wang2025dice}. We therefore report the type pattern, as
-an exploratory result, only for Qwen3-4B. Headroom also differs between types: in V6 the placebo already solved
+an exploratory result, only for Qwen3-4B.
+In a separate exploratory analysis pooling the four Haiku runs by distinct heating game
+(Appendix~\ref{app:budgetcontrols}), the expert advantage was \ev{pooled/heat/retrieved_task-placebo/diff}
+over placebo and only \ev{pooled/heat/retrieved_task-none/diff} (\ev{pooled/heat/retrieved_task-none/ci})
+over no memory.
+Headroom also differs between types: in V6 the placebo already solved
 \ev{VsixQ/type/simple/placebosolved} simple games but \ev{VsixQ/type/clean/placebosolved} cleaning games [C4].
 
 \begin{figure}[t]
