@@ -182,8 +182,8 @@ supported (Table~\ref{tab:findings}). The per-type estimates match V6: cleaning 
 \ev{Wtwo/match/clean/v6} in V6, two-object \ev{Wtwo/match/two/w2} against \ev{Wtwo/match/two/v6}, simple
 \ev{Wtwo/match/simple/w2} against \ev{Wtwo/match/simple/v6}. Re-weighting V6's per-type effects to W2's proportions
 predicts \ev{Wtwo/v6weighted/diff} (\ev{Wtwo/v6weighted/ci}); the observed \ev{WtwoQ/experience_memory-placebo/diff}
-lies within that interval, and W2 does not differ clearly from V6 overall (difference \ev{V6minusW2/diff},
-$p=\ev{V6minusW2/p}$). W2 thus shows that a positive effect was not established on the residual W2 pool, which is dominated by two-object
+lies within that interval. W2's overall \ev{WtwoQ/experience_memory-placebo/diff} does not differ clearly from V6's
+overall \ev{VsixQ/retrieved_task-placebo/diff} (V6 $-$ W2 \ev{V6minusW2/diff}, $p=\ev{V6minusW2/p}$). W2 thus shows that a positive effect was not established on the residual W2 pool, which is dominated by two-object
 games (the observed package $-$ placebo difference was positive, but its interval includes zero); it does
 not test the package on a representative pool (Section~\ref{sec:limitations}). In Haiku~A, where all six types are
 present, the package arm -- byte-identical to \arm{retrieved\_task} -- gave \ev{HardA/experience_memory-placebo/diff}
@@ -259,8 +259,9 @@ registered primary analysis compares arms directly, at $z=2.394$ (Table~\ref{tab
 card by \ev{RuleD/rr/retrieved_task-type_rule/diff} (\ev{RuleD/rr/retrieved_task-type_rule/cilab},
 \ev{RuleD/rr/retrieved_task-type_rule/wl}) and the bare card by \ev{RuleD/rr/retrieved_task-type_rule_bare/diff}
 (\ev{RuleD/rr/retrieved_task-type_rule_bare/cilab}); the bare card was equivalent to no memory
-(\ev{RuleD/rr/type_rule_bare-none/diff}, \ev{RuleD/rr/type_rule_bare-none/cilab}; the two arms had the same outcome in
-\ev{RuleD/bare_eq_none} of \ev{RuleD/n} games, which is why walkthroughs $-$ bare card equals walkthroughs $-$ none),
+(\ev{RuleD/rr/type_rule_bare-none/diff}, \ev{RuleD/rr/type_rule_bare-none/cilab}; each arm solved
+\ev{RuleD/solved/none} games, so walkthroughs $-$ bare card has the same point estimate as walkthroughs $-$ none; the
+two arms had the same outcome in \ev{RuleD/bare_eq_none} games),
 and so was the padded card (\ev{RuleD/rr/type_rule-none/diff}, \ev{RuleD/rr/type_rule-none/cilab}). Own experience did
 as well as the expert walkthroughs (\ev{RuleD/rr/retrieved_self-retrieved_task/diff},
 \ev{RuleD/rr/retrieved_self-retrieved_task/cilab}; a descriptive contrast, equivalent) [C16].
@@ -280,8 +281,8 @@ $k=3$; state from the plan interval and SESOI $0.12$.}
 \end{table}
 
 \textbf{On Qwen3-4B the walkthroughs also scored above the padded card within 20 steps, and here the short card scored
-a little above no memory, but both contrasts are format-confounded; own against expert experience stayed
-inconclusive.} A repeat of RULE-V2's six arms with Qwen3-4B on the same
+a little above no memory, but both contrasts are format-confounded; own against expert experience was inconclusive,
+with a lower bound just outside the equivalence margin.} A repeat of RULE-V2's six arms with Qwen3-4B on the same
 \ev{RuleQ/n} games (\repo{data/contrib/rulev2-qwen3-4b-krapcys1-maker-b1-15/}) had four planned comparisons; their
 intervals are clustered by floor plan (\ev{RuleQ/floorplans} plans) and adjusted for the four. As for Haiku, the
 walkthroughs scored above the padded card, by \ev{RuleQ/retrieved_task-type_rule/diff}
@@ -290,7 +291,8 @@ placebo, by \ev{RuleQ/retrieved_task-placebo/diff} (\ev{RuleQ/retrieved_task-pla
 (\ev{RuleD/rr/type_rule_bare-none/diff}), the bare card scored above no memory, by \ev{RuleQ/type_rule_bare-none/diff}
 (\ev{RuleQ/type_rule_bare-none/ci}). Own experience $-$ expert walkthroughs was
 \ev{RuleQ/retrieved_self-retrieved_task/diff} (\ev{RuleQ/retrieved_self-retrieved_task/ci}), which shows neither a
-difference nor equivalence [C19].
+difference nor equivalence [C19]. The lower bound lies only just outside the margin of 0.12, so the different labels for
+Haiku (equivalent) and Qwen (inconclusive) do not show that the models differ.
 
 Two further results limit this reading. Within 50 steps (descriptive) the walkthroughs' lead was
 \ev{RuleQ/T50/retrieved_task-type_rule/diff} (\ev{RuleQ/T50/retrieved_task-type_rule/ci}) over the padded card and
