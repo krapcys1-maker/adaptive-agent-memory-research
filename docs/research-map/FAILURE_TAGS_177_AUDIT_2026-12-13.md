@@ -1,6 +1,6 @@
 # Issue #177 — preliminary audit of 20 published failed episodes
 
-**Status: AI-assisted pre-review only. The independent human hand-check requested by issue #177 is still outstanding.**
+**Status: partially independently checked. B03 (10/10 records) has external human verification; B07 (10/10) remains outstanding. The 20-episode criterion is not complete.**
 
 Date: 2026-12-13  
 Scope: the observable portions of the conservative failure tags merged in [PR #333](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/333).  
@@ -73,3 +73,40 @@ Please have a person who did not write the tagger independently inspect the 20 l
 The public files do not contain `observations[i].admissible_actions`; the minimum field needed to test out-of-list format violations is the admissible command list shown immediately before each action, aligned with `actions[i]`. The public B03/B07 sample also cannot validate `desklamp_procedure`. Those categories must remain unverified here.
 
 No experimental result, model-performance estimate, calibrated tag accuracy, or acceptance completion is claimed.
+
+
+## 5. Reproducible selection and tag output
+
+Run from the repository root at source snapshot `0489724ce5b0c94fc70ae25ee372f25bc0ca8e23`:
+
+```bash
+python scripts/research/reproduce_failure_tags_177_sample.py
+```
+
+The script reads the two pinned `records.jsonl` files, filters `solved: false`, preserves source-file order when choosing the first failed record for each distinct `unit`, sorts those unit paths lexicographically, and selects the first ten per cell. It imports the merged `tag_failure` implementation, extracts the goal from the retained evidence string, and calls the tagger with `observations=None` because no per-step admissible-action list is present. It checks the resulting source line selections against this report and prints each row plus tag totals as JSON.
+
+The selection scan covers all failed records, not only the selected ten: B03 has 30 failed records across 13 distinct failed units; B07 has 22 across 11. **Neither cell contains a failed unit whose task prefix is `look_at_obj_in_light-` or `pick_and_place_simple-`**, so no such unit sorts ahead of the selected `pick_clean_then_place_in_recep-` units. The sorted failed-unit families present are the clean, cool, heat, and two-object placement families. The selected records remain a deterministic convenience sample, not a random sample.
+
+## 6. Independent human check — B03 (13 December 2026)
+
+Reviewer [@2018cx independently checked the ten B03 records against the original action logs](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/370#issuecomment-7668023827). The reviewer agrees with all candidate labels on all ten records and reports no label changes. This is the first half of the 20-record check; the B07 half has not yet been independently recorded.
+
+| Tag | B03 positives | Recorded disagreements |
+|---|---:|---:|
+| `format` (missing action only) | 10/10 | 0 |
+| `skipped_transform` | 3/10 | 0 |
+| `search_exhausted` | 3/10 | 0 |
+| `loop` | 1/10 | 0 |
+| `two_object_bookkeeping` | 0/10 | 0 |
+| `desklamp_procedure` | Not validated | Not assessed |
+
+The reviewer also confirmed the evidence limits. B03 supports the missing-action part of `format`, not out-of-admissible-list detection, and contains no desk-lamp goal in this sample. The reviewer did not identify additional missing tags or false-positive tags among the ten candidate rows.
+
+### Command evidence versus environment outcome
+
+Two B03 records need explicit interpretation notes so a command tag is not mistaken for a confirmed environment state:
+
+- **B03 L45 (cloth):** the original log contains a pickup attempt at step 47 and the environment responds `Nothing happens`. The current `search_exhausted` rule looks for the presence of a pickup command, not whether pickup succeeded. The absence of that tag therefore does not prove that the cloth was successfully picked up.
+- **B03 L46 (two alarm clocks):** the log contains placement commands for two distinct alarm clocks, but the available record does not establish that both placements succeeded. The `two_object_bookkeeping` rule is based on the recorded commands and distinct target instances, not verified post-action world state.
+
+B03 is now independently checked with zero recorded disagreements. **B07 remains pending.** PR #370 stays Draft and issue #177 stays open until a second person who did not write the tagger checks the ten B07 records and records both tags present and tags missed. The project coordinator accepted this B03/B07 split in [issue #177](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/177#issuecomment-7668052577).
