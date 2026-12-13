@@ -1,0 +1,276 @@
+{
+  "method": "paired Wald interval using each package's exported family-adjusted z; first protocol seed and single audited cycle",
+  "verification_note": "This compact JSON captures the independent calculation from the public package contents. recheck.py is the executable reproduction and invokes the exact package verify_provenance.py scripts; CI runs the same entry point.",
+  "packages": [
+    {
+      "package": "rule-v2",
+      "folder": "data/lab/autolab-alfworld-api-haiku-rule-v2",
+      "cycle": 1,
+      "seed": 0,
+      "n_units": 300,
+      "family_size": 3,
+      "family_adjusted_z": 2.39398,
+      "arm_solve_rates": {
+        "none": 0.67,
+        "placebo": 0.57,
+        "retrieved_self": 0.783333,
+        "retrieved_task": 0.793333,
+        "type_rule": 0.636667,
+        "type_rule_bare": 0.67
+      },
+      "readme_contrasts_reproduced": 7,
+      "readme_contrasts_total": 7,
+      "readme_contrasts": [
+        {
+          "a": "retrieved_self",
+          "b": "placebo",
+          "n": 300,
+          "gains": 81,
+          "losses": 17,
+          "difference": 0.213333,
+          "ci": [
+            0.140045,
+            0.286621
+          ]
+        },
+        {
+          "a": "retrieved_task",
+          "b": "placebo",
+          "n": 300,
+          "gains": 78,
+          "losses": 11,
+          "difference": 0.223333,
+          "ci": [
+            0.15467,
+            0.291996
+          ]
+        },
+        {
+          "a": "type_rule",
+          "b": "placebo",
+          "n": 300,
+          "gains": 46,
+          "losses": 26,
+          "difference": 0.066667,
+          "ci": [
+            -0.000415,
+            0.133749
+          ]
+        },
+        {
+          "a": "placebo",
+          "b": "none",
+          "n": 300,
+          "gains": 17,
+          "losses": 47,
+          "difference": -0.1,
+          "ci": [
+            -0.162325,
+            -0.037675
+          ]
+        },
+        {
+          "a": "retrieved_self",
+          "b": "none",
+          "n": 300,
+          "gains": 57,
+          "losses": 23,
+          "difference": 0.113333,
+          "ci": [
+            0.043699,
+            0.182968
+          ]
+        },
+        {
+          "a": "retrieved_task",
+          "b": "none",
+          "n": 300,
+          "gains": 56,
+          "losses": 19,
+          "difference": 0.123333,
+          "ci": [
+            0.056361,
+            0.190306
+          ]
+        },
+        {
+          "a": "type_rule",
+          "b": "none",
+          "n": 300,
+          "gains": 26,
+          "losses": 36,
+          "difference": -0.033333,
+          "ci": [
+            -0.095998,
+            0.029332
+          ]
+        }
+      ],
+      "requested_contrasts": [
+        {
+          "a": "retrieved_task",
+          "b": "type_rule",
+          "n": 300,
+          "gains": 60,
+          "losses": 13,
+          "difference": 0.156667,
+          "ci": [
+            0.092016,
+            0.221317
+          ],
+          "status": "coordinator exploratory; outside lab registered family"
+        },
+        {
+          "a": "retrieved_task",
+          "b": "type_rule_bare",
+          "n": 300,
+          "gains": 56,
+          "losses": 19,
+          "difference": 0.123333,
+          "ci": [
+            0.056361,
+            0.190306
+          ],
+          "status": "coordinator exploratory; outside lab registered family"
+        },
+        {
+          "a": "type_rule_bare",
+          "b": "none",
+          "n": 300,
+          "gains": 31,
+          "losses": 31,
+          "difference": 0,
+          "ci": [
+            -0.062834,
+            0.062834
+          ],
+          "status": "descriptive"
+        },
+        {
+          "a": "retrieved_self",
+          "b": "retrieved_task",
+          "n": 300,
+          "gains": 22,
+          "losses": 25,
+          "difference": -0.01,
+          "ci": [
+            -0.06469,
+            0.04469
+          ],
+          "status": "descriptive"
+        }
+      ],
+      "manifest_digest_validation": "6/6 published file digests matched",
+      "provenance": "41 canonical objects checked; 4 machine-local-path redactions; hashes and parent ordering matched the public verifier algorithm"
+    },
+    {
+      "package": "rt-swap",
+      "folder": "data/lab/autolab-textcraft-api-haiku-rt-swap-v1",
+      "cycle": 1,
+      "seed": 0,
+      "n_units": 240,
+      "family_size": 2,
+      "family_adjusted_z": 2.241403,
+      "arm_solve_rates": {
+        "mismatched_target": 0.570833,
+        "none": 0.558333,
+        "placebo": 0.541667,
+        "retrieved_task": 0.791667
+      },
+      "readme_contrasts_reproduced": 5,
+      "readme_contrasts_total": 5,
+      "readme_contrasts": [
+        {
+          "a": "mismatched_target",
+          "b": "placebo",
+          "n": 240,
+          "gains": 41,
+          "losses": 34,
+          "difference": 0.029167,
+          "ci": [
+            -0.051603,
+            0.109936
+          ]
+        },
+        {
+          "a": "retrieved_task",
+          "b": "placebo",
+          "n": 240,
+          "gains": 74,
+          "losses": 14,
+          "difference": 0.25,
+          "ci": [
+            0.170206,
+            0.329794
+          ]
+        },
+        {
+          "a": "mismatched_target",
+          "b": "none",
+          "n": 240,
+          "gains": 43,
+          "losses": 40,
+          "difference": 0.0125,
+          "ci": [
+            -0.072565,
+            0.097565
+          ]
+        },
+        {
+          "a": "placebo",
+          "b": "none",
+          "n": 240,
+          "gains": 37,
+          "losses": 41,
+          "difference": -0.016667,
+          "ci": [
+            -0.099113,
+            0.065779
+          ]
+        },
+        {
+          "a": "retrieved_task",
+          "b": "none",
+          "n": 240,
+          "gains": 73,
+          "losses": 17,
+          "difference": 0.233333,
+          "ci": [
+            0.151418,
+            0.315249
+          ]
+        }
+      ],
+      "requested_contrasts": [
+        {
+          "a": "retrieved_task",
+          "b": "placebo",
+          "n": 240,
+          "gains": 74,
+          "losses": 14,
+          "difference": 0.25,
+          "ci": [
+            0.170206,
+            0.329794
+          ],
+          "status": "registered primary"
+        },
+        {
+          "a": "retrieved_task",
+          "b": "mismatched_target",
+          "n": 240,
+          "gains": 67,
+          "losses": 14,
+          "difference": 0.220833,
+          "ci": [
+            0.14309,
+            0.298577
+          ],
+          "status": "exploratory content contrast; outside registered variant-placebo family"
+        }
+      ],
+      "manifest_digest_validation": "6/6 published file digests matched",
+      "provenance": "39 canonical objects checked; 4 machine-local-path redactions; hashes and parent ordering matched the public verifier algorithm"
+    }
+  ]
+}
