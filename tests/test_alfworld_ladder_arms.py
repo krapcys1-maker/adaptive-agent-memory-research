@@ -224,6 +224,77 @@ def test_random_same_type_budget_matching_selects_closest_shortlisted_pair(monke
     assert info["random_same_type_length_diff"] == -0.01
 
 
+
+def test_random_same_type_excludes_exact_retrieved_pair(monkeypatch):
+    pool = [
+        entry(
+            f"train/pick_heat_then_place_in_recep-Egg-None-Fridge-{index}/trial_1",
+            f"heat egg and put it in fridge variant {index}",
+            n_steps=2 + index,
+        )
+        for index in range(5)
+    ]
+    seed = 23
+    target_block = "retrieved target walkthrough"
+    target_prompt = agent.MEMORY_WRAPPER.format(retrieved_exp=target_block)
+
+    helper, _ = agent._load_random_bank_helper()
+    all_candidates = helper.seeded_candidate_indices(
+        len(pool), task=TASK, seed=seed, k=agent.CFG["k"],
+        candidate_count=agent.RANDOM_SAME_TYPE_CANDIDATES,
+    )
+    all_blocks = [
+        agent.wrap([agent.render(pool[index]) for index in candidate])
+        for candidate in all_candidates
+    ]
+    all_prompts = [
+        agent.MEMORY_WRAPPER.format(retrieved_exp=block)
+        for block in all_blocks
+    ]
+    shortlist = helper.closest_length_positions(
+        [len(prompt) for prompt in all_prompts],
+        len(target_prompt),
+        limit=min(agent.RANDOM_SAME_TYPE_TOKEN_CHECKS, len(all_prompts)),
+    )
+    assert shortlist
+    excluded_position = shortlist[0]
+    retrieved_sources = [pool[index]["task"] for index in all_candidates[excluded_position]]
+    excluded_prompt = all_prompts[excluded_position]
+
+    remaining_candidates = [
+        candidate
+        for candidate in all_candidates
+        if {pool[index]["task"] for index in candidate} != set(retrieved_sources)
+    ]
+    assert len(remaining_candidates) == len(all_candidates) - 1
+    allowed_prompts = {
+        agent.MEMORY_WRAPPER.format(
+            retrieved_exp=agent.wrap([agent.render(pool[index]) for index in candidate])
+        )
+        for candidate in remaining_candidates
+    }
+
+    def fake_count_tokens(prompt):
+        assert prompt != excluded_prompt, "the exact retrieved pair must not be tokenized as a candidate"
+        if prompt == target_prompt:
+            return 100
+        assert prompt in allowed_prompts, f"unexpected tokenizer input: {prompt[:80]!r}"
+        return 140
+
+    monkeypatch.setattr(agent, "count_tokens", fake_count_tokens)
+    selected_block, selected_sources = agent.random_same_type_items(
+        TASK, seed, pool, target_block, retrieved_sources
+    )
+    info = dict(agent.RANDOM_SAME_TYPE_INFO)
+
+    assert set(selected_sources) != set(retrieved_sources)
+    assert selected_block != all_blocks[excluded_position]
+    assert info["random_same_type_candidates"] == len(remaining_candidates)
+    assert info["random_same_type_overlap_with_retrieved"] == len(
+        set(selected_sources) & set(retrieved_sources)
+    )
+
+
 def test_episode_memory_tokens_reuse_random_same_type_measurement(monkeypatch):
     def unexpected_tokenizer_call(_text):
         raise AssertionError("episode should reuse random_same_type measured token count")
