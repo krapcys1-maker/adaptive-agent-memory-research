@@ -1,0 +1,266 @@
+{
+  "method": "paired Wald interval using each package's exported family-adjusted z; first protocol seed and single audited cycle",
+  "summary": {
+    "hard_v1_readme_contrasts_reproduced": "7/7",
+    "compound_v1b_readme_contrasts_reproduced": "5/5",
+    "total": "12/12"
+  },
+  "packages": [
+    {
+      "package": "hard-v1",
+      "folder": "data/lab/autolab-alfworld-api-haiku-hard-v1",
+      "cycle": 1,
+      "seed": 0,
+      "n_units": 300,
+      "family_size": 3,
+      "family_adjusted_z": 2.39398,
+      "arm_solve_rates": {
+        "experience_memory": 0.763333,
+        "mismatched_type": 0.696667,
+        "none": 0.643333,
+        "placebo": 0.613333,
+        "retrieved_task": 0.746667
+      },
+      "readme_comparisons": [
+        {
+          "a": "experience_memory",
+          "b": "placebo",
+          "n": 300,
+          "gains": 64,
+          "losses": 19,
+          "difference": 0.15,
+          "ci": [
+            0.080318,
+            0.219682
+          ]
+        },
+        {
+          "a": "mismatched_type",
+          "b": "placebo",
+          "n": 300,
+          "gains": 48,
+          "losses": 23,
+          "difference": 0.083333,
+          "ci": [
+            0.017087,
+            0.14958
+          ]
+        },
+        {
+          "a": "retrieved_task",
+          "b": "placebo",
+          "n": 300,
+          "gains": 57,
+          "losses": 17,
+          "difference": 0.133333,
+          "ci": [
+            0.067207,
+            0.199459
+          ]
+        },
+        {
+          "a": "experience_memory",
+          "b": "none",
+          "n": 300,
+          "gains": 58,
+          "losses": 22,
+          "difference": 0.12,
+          "ci": [
+            0.050579,
+            0.189421
+          ]
+        },
+        {
+          "a": "mismatched_type",
+          "b": "none",
+          "n": 300,
+          "gains": 45,
+          "losses": 29,
+          "difference": 0.053333,
+          "ci": [
+            -0.014916,
+            0.121582
+          ]
+        },
+        {
+          "a": "placebo",
+          "b": "none",
+          "n": 300,
+          "gains": 31,
+          "losses": 40,
+          "difference": -0.03,
+          "ci": [
+            -0.097112,
+            0.037112
+          ]
+        },
+        {
+          "a": "retrieved_task",
+          "b": "none",
+          "n": 300,
+          "gains": 58,
+          "losses": 27,
+          "difference": 0.103333,
+          "ci": [
+            0.031162,
+            0.175505
+          ]
+        }
+      ],
+      "registered_primary_contrasts": [
+        {
+          "a": "experience_memory",
+          "b": "placebo",
+          "n": 300,
+          "gains": 64,
+          "losses": 19,
+          "difference": 0.15,
+          "ci": [
+            0.080318,
+            0.219682
+          ]
+        },
+        {
+          "a": "mismatched_type",
+          "b": "placebo",
+          "n": 300,
+          "gains": 48,
+          "losses": 23,
+          "difference": 0.083333,
+          "ci": [
+            0.017087,
+            0.14958
+          ]
+        },
+        {
+          "a": "retrieved_task",
+          "b": "placebo",
+          "n": 300,
+          "gains": 57,
+          "losses": 17,
+          "difference": 0.133333,
+          "ci": [
+            0.067207,
+            0.199459
+          ]
+        }
+      ]
+    },
+    {
+      "package": "compound-v1b",
+      "folder": "data/lab/autolab-textcraft-api-haiku-compound-v1b",
+      "cycle": 1,
+      "seed": 0,
+      "n_units": 300,
+      "family_size": 2,
+      "family_adjusted_z": 2.241403,
+      "arm_solve_rates": {
+        "experience_memory": 0.753333,
+        "mismatched_target": 0.553333,
+        "none": 0.49,
+        "placebo": 0.493333
+      },
+      "readme_comparisons": [
+        {
+          "a": "experience_memory",
+          "b": "placebo",
+          "n": 300,
+          "gains": 97,
+          "losses": 19,
+          "difference": 0.26,
+          "ci": [
+            0.186903,
+            0.333097
+          ]
+        },
+        {
+          "a": "mismatched_target",
+          "b": "placebo",
+          "n": 300,
+          "gains": 62,
+          "losses": 44,
+          "difference": 0.06,
+          "ci": [
+            -0.016529,
+            0.136529
+          ]
+        },
+        {
+          "a": "experience_memory",
+          "b": "none",
+          "n": 300,
+          "gains": 101,
+          "losses": 22,
+          "difference": 0.263333,
+          "ci": [
+            0.187804,
+            0.338863
+          ]
+        },
+        {
+          "a": "mismatched_target",
+          "b": "none",
+          "n": 300,
+          "gains": 64,
+          "losses": 45,
+          "difference": 0.063333,
+          "ci": [
+            -0.014238,
+            0.140905
+          ]
+        },
+        {
+          "a": "placebo",
+          "b": "none",
+          "n": 300,
+          "gains": 50,
+          "losses": 49,
+          "difference": 0.003333,
+          "ci": [
+            -0.071004,
+            0.077671
+          ]
+        }
+      ],
+      "registered_primary_contrasts": [
+        {
+          "a": "experience_memory",
+          "b": "placebo",
+          "n": 300,
+          "gains": 97,
+          "losses": 19,
+          "difference": 0.26,
+          "ci": [
+            0.186903,
+            0.333097
+          ]
+        },
+        {
+          "a": "mismatched_target",
+          "b": "placebo",
+          "n": 300,
+          "gains": 62,
+          "losses": 44,
+          "difference": 0.06,
+          "ci": [
+            -0.016529,
+            0.136529
+          ]
+        }
+      ],
+      "textcraft_unit_level_primary_interval": {
+        "contrast": "experience_memory − placebo",
+        "difference": 0.26,
+        "ci": [
+          0.186903,
+          0.333097
+        ],
+        "n": 300,
+        "gains": 97,
+        "losses": 19
+      },
+      "target_clustered_interval": null,
+      "target_clustered_interval_reason": "No unit-to-target mapping is included among the published package files; per_unit.csv alone cannot identify shared target clusters."
+    }
+  ]
+}
