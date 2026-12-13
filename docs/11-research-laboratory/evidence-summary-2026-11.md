@@ -192,9 +192,11 @@ Every run since V6 was published, including the ones not reported here:
 ### Qwen gains no net games on `pick_two`
 
 **Rests on:** V6 net games over `placebo` on the 53 `pick_two` games: −5 at seed 0 and 0 at seed 1 (V6 addendum,
-section 1, per-type table).
+section 1, per-type table). No other Qwen run shows a clear net gain: gains / losses were 1 / 5 in V3, 16 / 14 in V4, 5 / 8 in
+V5B and 19 / 21 in V6-W2 ([task-type note](2026-12-13-w2-task-type-mix.md), added 2026-12-13).
 
-**Limits:** a per-type stratum chosen after the data, one of six types; two seeds of the same games.
+**Limits:** a stratum of one of six types; V6's two seeds are the same games; the runs are not independent (V6's bank is
+V5B's test pool, W2 uses the package arm); no intervals.
 
 ## Contradictory or model-dependent
 
