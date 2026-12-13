@@ -11,7 +11,6 @@ implementation change.
 from __future__ import annotations
 
 import json
-import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -69,7 +68,12 @@ def task_name(unit: str) -> str:
 
 def extract_goal(record: dict[str, Any], path: Path) -> str:
     evidence = record.get("evidence")
-    match = re.search(r"\\bgoal:\\s*(.*?)\\s*\\|\\s*won:", str(evidence), re.S)
+    evidence_text = str(evidence)
+    start = evidence_text.find("goal:")
+    end = evidence_text.find("| won:", start)
+    if start < 0 or end < 0:
+        raise ValueError(f"{path}: cannot extract goal from evidence")
+    return evidence_text[start + len("goal:"):end].strip()
     if not match:
         raise ValueError(
             f"{path}:{record['_source_line']}: cannot extract goal from evidence"
