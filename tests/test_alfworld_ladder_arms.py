@@ -3,8 +3,6 @@ import hashlib
 import json
 import importlib.util
 import pathlib
-import random
-from itertools import combinations
 
 import pytest
 
@@ -186,17 +184,19 @@ def test_random_same_type_budget_matching_selects_closest_shortlisted_pair(monke
     target_block = "retrieved target walkthrough"
     target_prompt = agent.MEMORY_WRAPPER.format(retrieved_exp=target_block)
 
-    all_pairs = list(combinations(range(len(pool)), agent.CFG["k"]))
-    candidates = random.Random(agent._h(TASK, seed, "rst")).sample(
-        all_pairs, min(agent.RANDOM_SAME_TYPE_CANDIDATES, len(all_pairs))
+    helper, _ = agent._load_random_bank_helper()
+    candidates = helper.seeded_candidate_indices(
+        len(pool), task=TASK, seed=seed, k=agent.CFG["k"],
+        candidate_count=agent.RANDOM_SAME_TYPE_CANDIDATES,
     )
     rendered = [agent.render(item) for item in pool]
     blocks = [agent.wrap([rendered[index] for index in candidate]) for candidate in candidates]
     candidate_prompts = [agent.MEMORY_WRAPPER.format(retrieved_exp=block) for block in blocks]
-    shortlist = sorted(
-        range(len(candidate_prompts)),
-        key=lambda position: (abs(len(candidate_prompts[position]) - len(target_prompt)), position),
-    )[:min(agent.RANDOM_SAME_TYPE_TOKEN_CHECKS, len(candidate_prompts))]
+    shortlist = helper.closest_length_positions(
+        [len(prompt) for prompt in candidate_prompts],
+        len(target_prompt),
+        limit=min(agent.RANDOM_SAME_TYPE_TOKEN_CHECKS, len(candidate_prompts)),
+    )
     assert len(shortlist) > 1
 
     selected_position = shortlist[-1]
