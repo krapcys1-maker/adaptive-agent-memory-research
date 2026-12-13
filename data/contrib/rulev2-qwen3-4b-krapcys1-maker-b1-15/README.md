@@ -26,7 +26,11 @@ widened for four comparisons (Bonferroni). `recheck.py` also prints the plain in
 | `retrieved_task` − `type_rule` | +0.157 | [+0.081, +0.233] | 63 / 16 | Concrete walkthroughs beat the task-type rule |
 | `type_rule_bare` − `none` | +0.077 | [+0.018, +0.136] | 42 / 19 | The short rule helped this model a little |
 | `retrieved_self` − `retrieved_task` | −0.053 | [−0.125, +0.018] | 34 / 50 | Inconclusive: neither a difference nor equivalence |
-| `retrieved_task` − `placebo` | +0.233 | [+0.174, +0.293] | 77 / 7 | The content matters, not the length |
+| `retrieved_task` − `placebo` | +0.233 | [+0.174, +0.293] | 77 / 7 | Walkthroughs beat filler of matched length |
+
+Two of these comparisons also differ in answer format. Untagged answers per step were 0.115 for `type_rule` against
+0.050 for `retrieved_task`, and 0.073 for `type_rule_bare` against 0.012 for `none`. Both gaps exceed the project's
+tolerance of 0.03, so format may explain part of these two differences.
 
 Descriptive, outside that family (clustered intervals, not adjusted): `retrieved_self` − `placebo` = +0.180
 [+0.129, +0.231]; `type_rule` − `none` = +0.053 [−0.001, +0.108]; `placebo` − `none` = −0.023 [−0.062, +0.016].
