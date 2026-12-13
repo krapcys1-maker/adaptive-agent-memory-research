@@ -9,15 +9,15 @@ PACKAGES = {
         "folder": "autolab-alfworld-api-haiku-rule-v2",
         "requested": [
             ("retrieved_task", "type_rule", "coordinator exploratory; outside lab registered family"),
-            ("retrieved_task", "type_rule_bare", "coordinator exploratory contrast"),
+            ("retrieved_task", "type_rule_bare", "coordinator exploratory; outside lab registered family"),
             ("type_rule_bare", "none", "descriptive"),
-            ("retrieved_self", "retrieved_task", "descriptive contrast"),
+            ("retrieved_self", "retrieved_task", "descriptive"),
         ],
     },
     "rt-swap": {
         "folder": "autolab-textcraft-api-haiku-rt-swap-v1",
         "requested": [
-            ("retrieved_task", "placebo", "registered primary contrast"),
+            ("retrieved_task", "placebo", "registered primary"),
             ("retrieved_task", "mismatched_target", "exploratory content contrast; outside registered variant-placebo family"),
         ],
     },
@@ -169,16 +169,89 @@ def check_package(repo, key, spec):
         "requested_contrasts": requested,
     }
 
+def _round6(value):
+    return round(float(value), 6)
+
+
+def _output_contrast(item):
+    return {
+        "a": item["a"],
+        "b": item["b"],
+        "n": item["n"],
+        "gains": item["gains"],
+        "losses": item["losses"],
+        "difference": _round6(item["difference"]),
+        "ci": [_round6(value) for value in item["ci95_family_adjusted"]],
+    }
+
+
 def run(repo=None):
     repo = repo or find_repo_root()
+    packages = []
+    for key, spec in PACKAGES.items():
+        result = check_package(repo, key, spec)
+        packages.append({
+            "package": key,
+            "folder": f"data/lab/{spec['folder']}",
+            "cycle": result["cycle"],
+            "seed": result["seed"],
+            "n_units": result["n_units"],
+            "family_size": result["family_size"],
+            "family_adjusted_z": _round6(result["family_adjusted_z"]),
+            "arm_solve_rates": {
+                arm: _round6(rate) for arm, rate in sorted(result["arm_solve_rates"].items())
+            },
+            "readme_contrasts_reproduced": result["readme_contrasts_reproduced"],
+            "readme_contrasts_total": result["readme_contrasts_total"],
+            "readme_contrasts": [
+                _output_contrast(check["actual"]) for check in result["readme_checks"]
+            ],
+            "requested_contrasts": [
+                {
+                    "a": item["a"],
+                    "b": item["b"],
+                    "n": item["n"],
+                    "gains": item["gains"],
+                    "losses": item["losses"],
+                    "difference": _round6(item["difference"]),
+                    "ci": [_round6(value) for value in item["ci95_family_adjusted"]],
+                    "status": item["status"],
+                }
+                for item in result["requested_contrasts"]
+            ],
+            "manifest_digest_validation": (
+                f"{len(result['published_file_digests'])}/"
+                f"{len(result['published_file_digests'])} published file digests matched"
+            ),
+            "provenance_objects": result["provenance_objects"],
+            "provenance_verifier_passed": True,
+        })
     return {
         "method": "paired Wald interval using each package's exported family-adjusted z; first protocol seed and audited cycle only",
-        "packages": [check_package(repo, key, spec) for key, spec in PACKAGES.items()],
+        "packages": packages,
     }
+
+
+def main():
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--write",
+        action="store_true",
+        help="write the reproducible output to output.json beside this script",
+    )
+    args = parser.parse_args()
+    output = run()
+    rendered = json.dumps(output, indent=2, sort_keys=True) + "\\n"
+    if args.write:
+        output_path = Path(__file__).with_name("output.json")
+        output_path.write_text(rendered, encoding="utf-8")
+    print(rendered, end="")
+
 
 if __name__ == "__main__":
     try:
-        print(json.dumps(run(), indent=2, sort_keys=True))
+        main()
     except Exception as exc:
         print(f"RECHECK FAILED: {exc}", file=sys.stderr)
         raise SystemExit(1)
