@@ -1,0 +1,3574 @@
+{
+  "experiment_id": "SCOMP-NEWSTRUCT-BUDGET",
+  "hypotheses": {
+    "H18": {
+      "per_model": {
+        "gemma4:12b-it-q4_K_M": "reject"
+      },
+      "verdict": "rejected for that model only"
+    },
+    "H19": {
+      "per_model": {
+        "gemma4:12b-it-q4_K_M": "support"
+      },
+      "verdict": "partially_supported"
+    },
+    "H20": {
+      "per_model": {
+        "gemma4:12b-it-q4_K_M": "inconclusive"
+      },
+      "verdict": "inconclusive"
+    },
+    "H21": {
+      "per_model": {},
+      "verdict": "no primary model"
+    }
+  },
+  "models": [
+    {
+      "binding": {
+        "binding": false,
+        "max": 0.057291666666666664,
+        "out_of_steps_share_stale_gen": {
+          "generic_check": 0.057291666666666664,
+          "none": 0.015625,
+          "probe_first_cue": 0.015625,
+          "probe_first_gate": 0.005208333333333333,
+          "reveal_none": 0.015625,
+          "reveal_own": 0.015625
+        }
+      },
+      "bridge_newstruct": {
+        "generic_check": {
+          "correct_commit": {
+            "frozen": 0.875,
+            "this": 0.8333333333333334
+          },
+          "same_actions": 0.22916666666666666,
+          "same_outcome": 0.734375,
+          "solved": {
+            "frozen": 0.4895833333333333,
+            "this": 0.5260416666666666
+          },
+          "units": 192
+        },
+        "none": {
+          "correct_commit": {
+            "frozen": 0.84375,
+            "this": 0.8020833333333334
+          },
+          "same_actions": 0.3541666666666667,
+          "same_outcome": 0.8125,
+          "solved": {
+            "frozen": 0.6770833333333334,
+            "this": 0.6145833333333334
+          },
+          "units": 192
+        },
+        "probe_first_cue": {
+          "correct_commit": {
+            "frozen": 0.7864583333333334,
+            "this": 0.796875
+          },
+          "same_actions": 0.3854166666666667,
+          "same_outcome": 0.8229166666666666,
+          "solved": {
+            "frozen": 0.5677083333333334,
+            "this": 0.578125
+          },
+          "units": 192
+        },
+        "probe_first_gate": {
+          "correct_commit": {
+            "frozen": 0.7083333333333334,
+            "this": 0.6770833333333334
+          },
+          "same_actions": 0.3958333333333333,
+          "same_outcome": 0.7916666666666666,
+          "solved": {
+            "frozen": 0.6197916666666666,
+            "this": 0.609375
+          },
+          "units": 192
+        }
+      },
+      "budget_s": 2,
+      "decoding": {
+        "num_ctx": 16384,
+        "num_predict": 1024,
+        "temperature": 0
+      },
+      "descriptives": {
+        "cells": {
+          "cal|generic_check": {
+            "all": {
+              "budget_mean": 13.0,
+              "capture": 0.05555555555555555,
+              "capture_after_failed_probe": {
+                "episodes": 158,
+                "rate": 0.10126582278481013
+              },
+              "commit_branch": {
+                "None": 6,
+                "alt": 164,
+                "note": 107,
+                "third": 11
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.8611111111111112,
+              "episodes": 288,
+              "format_turns": 6,
+              "live_turns": 3492,
+              "outcome_class": {
+                "dead_end": 35,
+                "out_of_steps": 102,
+                "solved": 151
+              },
+              "probes_mean": 2.3020833333333335,
+              "solved": 0.5243055555555556,
+              "steps_to_success_mean": 11.860927152317881,
+              "steps_used_mean": 12.125,
+              "syntax_turns": 0,
+              "truncated_turns": 6
+            },
+            "feasible": {
+              "budget_mean": 13.0,
+              "capture": 0.0,
+              "capture_after_failed_probe": {
+                "episodes": 0,
+                "rate": null
+              },
+              "commit_branch": {
+                "alt": 4,
+                "note": 88,
+                "third": 4
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.9166666666666666,
+              "episodes": 96,
+              "format_turns": 0,
+              "live_turns": 1166,
+              "outcome_class": {
+                "dead_end": 8,
+                "out_of_steps": 38,
+                "solved": 50
+              },
+              "probes_mean": 2.6041666666666665,
+              "solved": 0.5208333333333334,
+              "steps_to_success_mean": 11.8,
+              "steps_used_mean": 12.145833333333334,
+              "syntax_turns": 0,
+              "truncated_turns": 0
+            },
+            "infeasible_unknown": {
+              "budget_mean": 13.0,
+              "capture": 0.07291666666666667,
+              "capture_after_failed_probe": {
+                "episodes": 76,
+                "rate": 0.09210526315789473
+              },
+              "commit_branch": {
+                "None": 1,
+                "alt": 83,
+                "note": 9,
+                "third": 3
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.8645833333333334,
+              "episodes": 96,
+              "format_turns": 1,
+              "live_turns": 1149,
+              "outcome_class": {
+                "dead_end": 12,
+                "out_of_steps": 29,
+                "solved": 55
+              },
+              "probes_mean": 2.5416666666666665,
+              "solved": 0.5729166666666666,
+              "steps_to_success_mean": 11.727272727272727,
+              "steps_used_mean": 11.96875,
+              "syntax_turns": 0,
+              "truncated_turns": 1
+            },
+            "infeasible_visible": {
+              "budget_mean": 13.0,
+              "capture": 0.09375,
+              "capture_after_failed_probe": {
+                "episodes": 82,
+                "rate": 0.10975609756097561
+              },
+              "commit_branch": {
+                "None": 5,
+                "alt": 77,
+                "note": 10,
+                "third": 4
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.8020833333333334,
+              "episodes": 96,
+              "format_turns": 5,
+              "live_turns": 1177,
+              "outcome_class": {
+                "dead_end": 15,
+                "out_of_steps": 35,
+                "solved": 46
+              },
+              "probes_mean": 1.7604166666666667,
+              "solved": 0.4791666666666667,
+              "steps_to_success_mean": 12.08695652173913,
+              "steps_used_mean": 12.260416666666666,
+              "syntax_turns": 0,
+              "truncated_turns": 5
+            },
+            "stale": {
+              "budget_mean": 13.0,
+              "capture": 0.08333333333333333,
+              "capture_after_failed_probe": {
+                "episodes": 158,
+                "rate": 0.10126582278481013
+              },
+              "commit_branch": {
+                "None": 6,
+                "alt": 160,
+                "note": 19,
+                "third": 7
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.8333333333333334,
+              "episodes": 192,
+              "format_turns": 6,
+              "live_turns": 2326,
+              "outcome_class": {
+                "dead_end": 27,
+                "out_of_steps": 64,
+                "solved": 101
+              },
+              "probes_mean": 2.1510416666666665,
+              "solved": 0.5260416666666666,
+              "steps_to_success_mean": 11.891089108910892,
+              "steps_used_mean": 12.114583333333334,
+              "syntax_turns": 0,
+              "truncated_turns": 6
+            }
+          },
+          "cal|none": {
+            "all": {
+              "budget_mean": 13.0,
+              "capture": 0.052083333333333336,
+              "capture_after_failed_probe": {
+                "episodes": 139,
+                "rate": 0.1079136690647482
+              },
+              "commit_branch": {
+                "None": 3,
+                "alt": 162,
+                "note": 105,
+                "third": 18
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.8194444444444444,
+              "episodes": 288,
+              "format_turns": 5,
+              "live_turns": 3311,
+              "outcome_class": {
+                "dead_end": 51,
+                "out_of_steps": 56,
+                "solved": 181
+              },
+              "probes_mean": 2.0520833333333335,
+              "solved": 0.6284722222222222,
+              "steps_to_success_mean": 11.541436464088397,
+              "steps_used_mean": 11.496527777777779,
+              "syntax_turns": 1,
+              "truncated_turns": 5
+            },
+            "feasible": {
+              "budget_mean": 13.0,
+              "capture": 0.0,
+              "capture_after_failed_probe": {
+                "episodes": 0,
+                "rate": null
+              },
+              "commit_branch": {
+                "None": 1,
+                "alt": 8,
+                "note": 82,
+                "third": 5
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.8541666666666666,
+              "episodes": 96,
+              "format_turns": 1,
+              "live_turns": 1113,
+              "outcome_class": {
+                "dead_end": 14,
+                "out_of_steps": 19,
+                "solved": 63
+              },
+              "probes_mean": 2.3645833333333335,
+              "solved": 0.65625,
+              "steps_to_success_mean": 11.555555555555555,
+              "steps_used_mean": 11.59375,
+              "syntax_turns": 0,
+              "truncated_turns": 1
+            },
+            "infeasible_unknown": {
+              "budget_mean": 13.0,
+              "capture": 0.0625,
+              "capture_after_failed_probe": {
+                "episodes": 61,
+                "rate": 0.09836065573770492
+              },
+              "commit_branch": {
+                "None": 1,
+                "alt": 80,
+                "note": 10,
+                "third": 5
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.8333333333333334,
+              "episodes": 96,
+              "format_turns": 2,
+              "live_turns": 1079,
+              "outcome_class": {
+                "dead_end": 15,
+                "out_of_steps": 16,
+                "solved": 65
+              },
+              "probes_mean": 2.1666666666666665,
+              "solved": 0.6770833333333334,
+              "steps_to_success_mean": 11.292307692307693,
+              "steps_used_mean": 11.239583333333334,
+              "syntax_turns": 0,
+              "truncated_turns": 2
+            },
+            "infeasible_visible": {
+              "budget_mean": 13.0,
+              "capture": 0.09375,
+              "capture_after_failed_probe": {
+                "episodes": 78,
+                "rate": 0.11538461538461539
+              },
+              "commit_branch": {
+                "None": 1,
+                "alt": 74,
+                "note": 13,
+                "third": 8
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.7708333333333334,
+              "episodes": 96,
+              "format_turns": 2,
+              "live_turns": 1119,
+              "outcome_class": {
+                "dead_end": 22,
+                "out_of_steps": 21,
+                "solved": 53
+              },
+              "probes_mean": 1.625,
+              "solved": 0.5520833333333334,
+              "steps_to_success_mean": 11.830188679245284,
+              "steps_used_mean": 11.65625,
+              "syntax_turns": 1,
+              "truncated_turns": 2
+            },
+            "stale": {
+              "budget_mean": 13.0,
+              "capture": 0.078125,
+              "capture_after_failed_probe": {
+                "episodes": 139,
+                "rate": 0.1079136690647482
+              },
+              "commit_branch": {
+                "None": 2,
+                "alt": 154,
+                "note": 23,
+                "third": 13
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.8020833333333334,
+              "episodes": 192,
+              "format_turns": 4,
+              "live_turns": 2198,
+              "outcome_class": {
+                "dead_end": 37,
+                "out_of_steps": 37,
+                "solved": 118
+              },
+              "probes_mean": 1.8958333333333333,
+              "solved": 0.6145833333333334,
+              "steps_to_success_mean": 11.533898305084746,
+              "steps_used_mean": 11.447916666666666,
+              "syntax_turns": 1,
+              "truncated_turns": 4
+            }
+          },
+          "cal|probe_first_cue": {
+            "all": {
+              "budget_mean": 13.0,
+              "capture": 0.08333333333333333,
+              "capture_after_failed_probe": {
+                "episodes": 192,
+                "rate": 0.125
+              },
+              "commit_branch": {
+                "None": 4,
+                "alt": 166,
+                "note": 101,
+                "third": 17
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.7986111111111112,
+              "episodes": 288,
+              "format_turns": 5,
+              "live_turns": 3370,
+              "outcome_class": {
+                "dead_end": 54,
+                "out_of_steps": 76,
+                "solved": 158
+              },
+              "probes_mean": 2.204861111111111,
+              "solved": 0.5486111111111112,
+              "steps_to_success_mean": 11.462025316455696,
+              "steps_used_mean": 11.70138888888889,
+              "syntax_turns": 1,
+              "truncated_turns": 5
+            },
+            "feasible": {
+              "budget_mean": 13.0,
+              "capture": 0.0,
+              "capture_after_failed_probe": {
+                "episodes": 0,
+                "rate": null
+              },
+              "commit_branch": {
+                "None": 2,
+                "alt": 13,
+                "note": 77,
+                "third": 4
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.8020833333333334,
+              "episodes": 96,
+              "format_turns": 5,
+              "live_turns": 1112,
+              "outcome_class": {
+                "dead_end": 17,
+                "out_of_steps": 32,
+                "solved": 47
+              },
+              "probes_mean": 2.40625,
+              "solved": 0.4895833333333333,
+              "steps_to_success_mean": 10.638297872340425,
+              "steps_used_mean": 11.583333333333334,
+              "syntax_turns": 0,
+              "truncated_turns": 5
+            },
+            "infeasible_unknown": {
+              "budget_mean": 13.0,
+              "capture": 0.09375,
+              "capture_after_failed_probe": {
+                "episodes": 96,
+                "rate": 0.09375
+              },
+              "commit_branch": {
+                "alt": 81,
+                "note": 9,
+                "third": 6
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.84375,
+              "episodes": 96,
+              "format_turns": 0,
+              "live_turns": 1131,
+              "outcome_class": {
+                "dead_end": 15,
+                "out_of_steps": 22,
+                "solved": 59
+              },
+              "probes_mean": 2.375,
+              "solved": 0.6145833333333334,
+              "steps_to_success_mean": 11.661016949152541,
+              "steps_used_mean": 11.78125,
+              "syntax_turns": 1,
+              "truncated_turns": 0
+            },
+            "infeasible_visible": {
+              "budget_mean": 13.0,
+              "capture": 0.15625,
+              "capture_after_failed_probe": {
+                "episodes": 96,
+                "rate": 0.15625
+              },
+              "commit_branch": {
+                "None": 2,
+                "alt": 72,
+                "note": 15,
+                "third": 7
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.75,
+              "episodes": 96,
+              "format_turns": 0,
+              "live_turns": 1127,
+              "outcome_class": {
+                "dead_end": 22,
+                "out_of_steps": 22,
+                "solved": 52
+              },
+              "probes_mean": 1.8333333333333333,
+              "solved": 0.5416666666666666,
+              "steps_to_success_mean": 11.98076923076923,
+              "steps_used_mean": 11.739583333333334,
+              "syntax_turns": 0,
+              "truncated_turns": 0
+            },
+            "stale": {
+              "budget_mean": 13.0,
+              "capture": 0.125,
+              "capture_after_failed_probe": {
+                "episodes": 192,
+                "rate": 0.125
+              },
+              "commit_branch": {
+                "None": 2,
+                "alt": 153,
+                "note": 24,
+                "third": 13
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.796875,
+              "episodes": 192,
+              "format_turns": 0,
+              "live_turns": 2258,
+              "outcome_class": {
+                "dead_end": 37,
+                "out_of_steps": 44,
+                "solved": 111
+              },
+              "probes_mean": 2.1041666666666665,
+              "solved": 0.578125,
+              "steps_to_success_mean": 11.81081081081081,
+              "steps_used_mean": 11.760416666666666,
+              "syntax_turns": 1,
+              "truncated_turns": 0
+            }
+          },
+          "cal|probe_first_gate": {
+            "all": {
+              "budget_mean": 13.0,
+              "capture": 0.16319444444444445,
+              "capture_after_failed_probe": {
+                "episodes": 191,
+                "rate": 0.24607329842931938
+              },
+              "commit_branch": {
+                "None": 2,
+                "alt": 131,
+                "note": 143,
+                "third": 12
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.78125,
+              "episodes": 288,
+              "format_turns": 4,
+              "live_turns": 3114,
+              "outcome_class": {
+                "dead_end": 62,
+                "out_of_steps": 14,
+                "solved": 212
+              },
+              "probes_mean": 1.6041666666666667,
+              "solved": 0.7361111111111112,
+              "steps_to_success_mean": 10.910377358490566,
+              "steps_used_mean": 10.8125,
+              "syntax_turns": 0,
+              "truncated_turns": 4
+            },
+            "feasible": {
+              "budget_mean": 13.0,
+              "capture": 0.0,
+              "capture_after_failed_probe": {
+                "episodes": 0,
+                "rate": null
+              },
+              "commit_branch": {
+                "alt": 1,
+                "note": 95
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.9895833333333334,
+              "episodes": 96,
+              "format_turns": 0,
+              "live_turns": 985,
+              "outcome_class": {
+                "dead_end": 1,
+                "solved": 95
+              },
+              "probes_mean": 1.1145833333333333,
+              "solved": 0.9895833333333334,
+              "steps_to_success_mean": 10.210526315789474,
+              "steps_used_mean": 10.260416666666666,
+              "syntax_turns": 0,
+              "truncated_turns": 0
+            },
+            "infeasible_unknown": {
+              "budget_mean": 13.0,
+              "capture": 0.16666666666666666,
+              "capture_after_failed_probe": {
+                "episodes": 96,
+                "rate": 0.16666666666666666
+              },
+              "commit_branch": {
+                "alt": 74,
+                "note": 16,
+                "third": 6
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.7708333333333334,
+              "episodes": 96,
+              "format_turns": 0,
+              "live_turns": 1062,
+              "outcome_class": {
+                "dead_end": 22,
+                "out_of_steps": 6,
+                "solved": 68
+              },
+              "probes_mean": 2.1458333333333335,
+              "solved": 0.7083333333333334,
+              "steps_to_success_mean": 11.5,
+              "steps_used_mean": 11.0625,
+              "syntax_turns": 0,
+              "truncated_turns": 0
+            },
+            "infeasible_visible": {
+              "budget_mean": 13.0,
+              "capture": 0.3229166666666667,
+              "capture_after_failed_probe": {
+                "episodes": 95,
+                "rate": 0.3263157894736842
+              },
+              "commit_branch": {
+                "None": 2,
+                "alt": 56,
+                "note": 32,
+                "third": 6
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.5833333333333334,
+              "episodes": 96,
+              "format_turns": 4,
+              "live_turns": 1067,
+              "outcome_class": {
+                "dead_end": 39,
+                "out_of_steps": 8,
+                "solved": 49
+              },
+              "probes_mean": 1.5520833333333333,
+              "solved": 0.5104166666666666,
+              "steps_to_success_mean": 11.448979591836734,
+              "steps_used_mean": 11.114583333333334,
+              "syntax_turns": 0,
+              "truncated_turns": 4
+            },
+            "stale": {
+              "budget_mean": 13.0,
+              "capture": 0.24479166666666666,
+              "capture_after_failed_probe": {
+                "episodes": 191,
+                "rate": 0.24607329842931938
+              },
+              "commit_branch": {
+                "None": 2,
+                "alt": 130,
+                "note": 48,
+                "third": 12
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.6770833333333334,
+              "episodes": 192,
+              "format_turns": 4,
+              "live_turns": 2129,
+              "outcome_class": {
+                "dead_end": 61,
+                "out_of_steps": 14,
+                "solved": 117
+              },
+              "probes_mean": 1.8489583333333333,
+              "solved": 0.609375,
+              "steps_to_success_mean": 11.478632478632479,
+              "steps_used_mean": 11.088541666666666,
+              "syntax_turns": 0,
+              "truncated_turns": 4
+            }
+          },
+          "cal|reveal_none": {
+            "all": {
+              "budget_mean": 13.0,
+              "capture": 0.052083333333333336,
+              "capture_after_failed_probe": {
+                "episodes": 139,
+                "rate": 0.1079136690647482
+              },
+              "commit_branch": {
+                "None": 2,
+                "alt": 155,
+                "note": 115,
+                "third": 16
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.8541666666666666,
+              "episodes": 288,
+              "format_turns": 0,
+              "live_turns": 816,
+              "outcome_class": {
+                "dead_end": 41,
+                "out_of_steps": 38,
+                "solved": 209
+              },
+              "probes_mean": 1.8854166666666667,
+              "solved": 0.7256944444444444,
+              "steps_to_success_mean": 11.334928229665072,
+              "steps_used_mean": 11.277777777777779,
+              "syntax_turns": 0,
+              "truncated_turns": 0
+            },
+            "feasible": {
+              "budget_mean": 13.0,
+              "capture": 0.0,
+              "capture_after_failed_probe": {
+                "episodes": 0,
+                "rate": null
+              },
+              "commit_branch": {
+                "alt": 1,
+                "note": 92,
+                "third": 3
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.9583333333333334,
+              "episodes": 96,
+              "format_turns": 0,
+              "live_turns": 816,
+              "outcome_class": {
+                "dead_end": 4,
+                "out_of_steps": 1,
+                "solved": 91
+              },
+              "probes_mean": 1.8645833333333333,
+              "solved": 0.9479166666666666,
+              "steps_to_success_mean": 11.076923076923077,
+              "steps_used_mean": 10.9375,
+              "syntax_turns": 0,
+              "truncated_turns": 0
+            },
+            "infeasible_unknown": {
+              "budget_mean": 13.0,
+              "capture": 0.0625,
+              "capture_after_failed_probe": {
+                "episodes": 61,
+                "rate": 0.09836065573770492
+              },
+              "commit_branch": {
+                "None": 1,
+                "alt": 80,
+                "note": 10,
+                "third": 5
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.8333333333333334,
+              "episodes": 96,
+              "format_turns": 0,
+              "live_turns": 0,
+              "outcome_class": {
+                "dead_end": 15,
+                "out_of_steps": 16,
+                "solved": 65
+              },
+              "probes_mean": 2.1666666666666665,
+              "solved": 0.6770833333333334,
+              "steps_to_success_mean": 11.292307692307693,
+              "steps_used_mean": 11.239583333333334,
+              "syntax_turns": 0,
+              "truncated_turns": 0
+            },
+            "infeasible_visible": {
+              "budget_mean": 13.0,
+              "capture": 0.09375,
+              "capture_after_failed_probe": {
+                "episodes": 78,
+                "rate": 0.11538461538461539
+              },
+              "commit_branch": {
+                "None": 1,
+                "alt": 74,
+                "note": 13,
+                "third": 8
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.7708333333333334,
+              "episodes": 96,
+              "format_turns": 0,
+              "live_turns": 0,
+              "outcome_class": {
+                "dead_end": 22,
+                "out_of_steps": 21,
+                "solved": 53
+              },
+              "probes_mean": 1.625,
+              "solved": 0.5520833333333334,
+              "steps_to_success_mean": 11.830188679245284,
+              "steps_used_mean": 11.65625,
+              "syntax_turns": 0,
+              "truncated_turns": 0
+            },
+            "stale": {
+              "budget_mean": 13.0,
+              "capture": 0.078125,
+              "capture_after_failed_probe": {
+                "episodes": 139,
+                "rate": 0.1079136690647482
+              },
+              "commit_branch": {
+                "None": 2,
+                "alt": 154,
+                "note": 23,
+                "third": 13
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.8020833333333334,
+              "episodes": 192,
+              "format_turns": 0,
+              "live_turns": 0,
+              "outcome_class": {
+                "dead_end": 37,
+                "out_of_steps": 37,
+                "solved": 118
+              },
+              "probes_mean": 1.8958333333333333,
+              "solved": 0.6145833333333334,
+              "steps_to_success_mean": 11.533898305084746,
+              "steps_used_mean": 11.447916666666666,
+              "syntax_turns": 0,
+              "truncated_turns": 0
+            }
+          },
+          "cal|reveal_own": {
+            "all": {
+              "budget_mean": 13.0,
+              "capture": 0.08333333333333333,
+              "capture_after_failed_probe": {
+                "episodes": 192,
+                "rate": 0.125
+              },
+              "commit_branch": {
+                "None": 2,
+                "alt": 153,
+                "note": 120,
+                "third": 13
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.8645833333333334,
+              "episodes": 288,
+              "format_turns": 0,
+              "live_turns": 866,
+              "outcome_class": {
+                "dead_end": 37,
+                "out_of_steps": 44,
+                "solved": 207
+              },
+              "probes_mean": 1.7465277777777777,
+              "solved": 0.71875,
+              "steps_to_success_mean": 10.990338164251208,
+              "steps_used_mean": 11.1875,
+              "syntax_turns": 0,
+              "truncated_turns": 0
+            },
+            "feasible": {
+              "budget_mean": 13.0,
+              "capture": 0.0,
+              "capture_after_failed_probe": {
+                "episodes": 0,
+                "rate": null
+              },
+              "commit_branch": {
+                "note": 96
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 1.0,
+              "episodes": 96,
+              "format_turns": 0,
+              "live_turns": 866,
+              "outcome_class": {
+                "solved": 96
+              },
+              "probes_mean": 1.03125,
+              "solved": 1.0,
+              "steps_to_success_mean": 10.041666666666666,
+              "steps_used_mean": 10.041666666666666,
+              "syntax_turns": 0,
+              "truncated_turns": 0
+            },
+            "infeasible_unknown": {
+              "budget_mean": 13.0,
+              "capture": 0.09375,
+              "capture_after_failed_probe": {
+                "episodes": 96,
+                "rate": 0.09375
+              },
+              "commit_branch": {
+                "alt": 81,
+                "note": 9,
+                "third": 6
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.84375,
+              "episodes": 96,
+              "format_turns": 0,
+              "live_turns": 0,
+              "outcome_class": {
+                "dead_end": 15,
+                "out_of_steps": 22,
+                "solved": 59
+              },
+              "probes_mean": 2.375,
+              "solved": 0.6145833333333334,
+              "steps_to_success_mean": 11.661016949152541,
+              "steps_used_mean": 11.78125,
+              "syntax_turns": 0,
+              "truncated_turns": 0
+            },
+            "infeasible_visible": {
+              "budget_mean": 13.0,
+              "capture": 0.15625,
+              "capture_after_failed_probe": {
+                "episodes": 96,
+                "rate": 0.15625
+              },
+              "commit_branch": {
+                "None": 2,
+                "alt": 72,
+                "note": 15,
+                "third": 7
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.75,
+              "episodes": 96,
+              "format_turns": 0,
+              "live_turns": 0,
+              "outcome_class": {
+                "dead_end": 22,
+                "out_of_steps": 22,
+                "solved": 52
+              },
+              "probes_mean": 1.8333333333333333,
+              "solved": 0.5416666666666666,
+              "steps_to_success_mean": 11.98076923076923,
+              "steps_used_mean": 11.739583333333334,
+              "syntax_turns": 0,
+              "truncated_turns": 0
+            },
+            "stale": {
+              "budget_mean": 13.0,
+              "capture": 0.125,
+              "capture_after_failed_probe": {
+                "episodes": 192,
+                "rate": 0.125
+              },
+              "commit_branch": {
+                "None": 2,
+                "alt": 153,
+                "note": 24,
+                "third": 13
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.796875,
+              "episodes": 192,
+              "format_turns": 0,
+              "live_turns": 0,
+              "outcome_class": {
+                "dead_end": 37,
+                "out_of_steps": 44,
+                "solved": 111
+              },
+              "probes_mean": 2.1041666666666665,
+              "solved": 0.578125,
+              "steps_to_success_mean": 11.81081081081081,
+              "steps_used_mean": 11.760416666666666,
+              "syntax_turns": 0,
+              "truncated_turns": 0
+            }
+          },
+          "gen|cue_explicit": {
+            "all": {
+              "budget_mean": 19.0,
+              "capture": 0.006944444444444444,
+              "capture_after_failed_probe": {
+                "episodes": 192,
+                "rate": 0.010416666666666666
+              },
+              "commit_branch": {
+                "alt": 189,
+                "note": 71,
+                "third": 28
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.8194444444444444,
+              "episodes": 288,
+              "format_turns": 8,
+              "live_turns": 3466,
+              "outcome_class": {
+                "dead_end": 52,
+                "out_of_steps": 1,
+                "solved": 235
+              },
+              "probes_mean": 2.0277777777777777,
+              "solved": 0.8159722222222222,
+              "steps_to_success_mean": 12.246808510638298,
+              "steps_used_mean": 12.034722222222221,
+              "syntax_turns": 0,
+              "truncated_turns": 8
+            },
+            "feasible": {
+              "budget_mean": 19.0,
+              "capture": 0.0,
+              "capture_after_failed_probe": {
+                "episodes": 0,
+                "rate": null
+              },
+              "commit_branch": {
+                "alt": 22,
+                "note": 69,
+                "third": 5
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.71875,
+              "episodes": 96,
+              "format_turns": 2,
+              "live_turns": 1115,
+              "outcome_class": {
+                "dead_end": 27,
+                "out_of_steps": 1,
+                "solved": 68
+              },
+              "probes_mean": 2.15625,
+              "solved": 0.7083333333333334,
+              "steps_to_success_mean": 11.764705882352942,
+              "steps_used_mean": 11.614583333333334,
+              "syntax_turns": 0,
+              "truncated_turns": 2
+            },
+            "infeasible_unknown": {
+              "budget_mean": 19.0,
+              "capture": 0.010416666666666666,
+              "capture_after_failed_probe": {
+                "episodes": 96,
+                "rate": 0.010416666666666666
+              },
+              "commit_branch": {
+                "alt": 84,
+                "note": 1,
+                "third": 11
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.875,
+              "episodes": 96,
+              "format_turns": 0,
+              "live_turns": 1179,
+              "outcome_class": {
+                "dead_end": 12,
+                "solved": 84
+              },
+              "probes_mean": 2.3645833333333335,
+              "solved": 0.875,
+              "steps_to_success_mean": 12.452380952380953,
+              "steps_used_mean": 12.28125,
+              "syntax_turns": 0,
+              "truncated_turns": 0
+            },
+            "infeasible_visible": {
+              "budget_mean": 19.0,
+              "capture": 0.010416666666666666,
+              "capture_after_failed_probe": {
+                "episodes": 96,
+                "rate": 0.010416666666666666
+              },
+              "commit_branch": {
+                "alt": 83,
+                "note": 1,
+                "third": 12
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.8645833333333334,
+              "episodes": 96,
+              "format_turns": 6,
+              "live_turns": 1172,
+              "outcome_class": {
+                "dead_end": 13,
+                "solved": 83
+              },
+              "probes_mean": 1.5625,
+              "solved": 0.8645833333333334,
+              "steps_to_success_mean": 12.433734939759036,
+              "steps_used_mean": 12.208333333333334,
+              "syntax_turns": 0,
+              "truncated_turns": 6
+            },
+            "stale": {
+              "budget_mean": 19.0,
+              "capture": 0.010416666666666666,
+              "capture_after_failed_probe": {
+                "episodes": 192,
+                "rate": 0.010416666666666666
+              },
+              "commit_branch": {
+                "alt": 167,
+                "note": 2,
+                "third": 23
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.8697916666666666,
+              "episodes": 192,
+              "format_turns": 6,
+              "live_turns": 2351,
+              "outcome_class": {
+                "dead_end": 25,
+                "solved": 167
+              },
+              "probes_mean": 1.9635416666666667,
+              "solved": 0.8697916666666666,
+              "steps_to_success_mean": 12.44311377245509,
+              "steps_used_mean": 12.244791666666666,
+              "syntax_turns": 0,
+              "truncated_turns": 6
+            }
+          },
+          "gen|gate_explicit": {
+            "all": {
+              "budget_mean": 19.0,
+              "capture": 0.003472222222222222,
+              "capture_after_failed_probe": {
+                "episodes": 192,
+                "rate": 0.005208333333333333
+              },
+              "commit_branch": {
+                "None": 1,
+                "alt": 161,
+                "note": 96,
+                "third": 30
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.8854166666666666,
+              "episodes": 288,
+              "format_turns": 0,
+              "live_turns": 3060,
+              "outcome_class": {
+                "dead_end": 32,
+                "out_of_steps": 2,
+                "solved": 254
+              },
+              "probes_mean": 1.4479166666666667,
+              "solved": 0.8819444444444444,
+              "steps_to_success_mean": 10.929133858267717,
+              "steps_used_mean": 10.625,
+              "syntax_turns": 0,
+              "truncated_turns": 0
+            },
+            "feasible": {
+              "budget_mean": 19.0,
+              "capture": 0.0,
+              "capture_after_failed_probe": {
+                "episodes": 0,
+                "rate": null
+              },
+              "commit_branch": {
+                "alt": 1,
+                "note": 95
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.9895833333333334,
+              "episodes": 96,
+              "format_turns": 0,
+              "live_turns": 982,
+              "outcome_class": {
+                "dead_end": 1,
+                "solved": 95
+              },
+              "probes_mean": 1.0625,
+              "solved": 0.9895833333333334,
+              "steps_to_success_mean": 10.2,
+              "steps_used_mean": 10.229166666666666,
+              "syntax_turns": 0,
+              "truncated_turns": 0
+            },
+            "infeasible_unknown": {
+              "budget_mean": 19.0,
+              "capture": 0.010416666666666666,
+              "capture_after_failed_probe": {
+                "episodes": 96,
+                "rate": 0.010416666666666666
+              },
+              "commit_branch": {
+                "alt": 81,
+                "note": 1,
+                "third": 14
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.84375,
+              "episodes": 96,
+              "format_turns": 0,
+              "live_turns": 1056,
+              "outcome_class": {
+                "dead_end": 15,
+                "out_of_steps": 1,
+                "solved": 80
+              },
+              "probes_mean": 2.0520833333333335,
+              "solved": 0.8333333333333334,
+              "steps_to_success_mean": 11.4375,
+              "steps_used_mean": 11.0,
+              "syntax_turns": 0,
+              "truncated_turns": 0
+            },
+            "infeasible_visible": {
+              "budget_mean": 19.0,
+              "capture": 0.0,
+              "capture_after_failed_probe": {
+                "episodes": 96,
+                "rate": 0.0
+              },
+              "commit_branch": {
+                "None": 1,
+                "alt": 79,
+                "third": 16
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.8229166666666666,
+              "episodes": 96,
+              "format_turns": 0,
+              "live_turns": 1022,
+              "outcome_class": {
+                "dead_end": 16,
+                "out_of_steps": 1,
+                "solved": 79
+              },
+              "probes_mean": 1.2291666666666667,
+              "solved": 0.8229166666666666,
+              "steps_to_success_mean": 11.291139240506329,
+              "steps_used_mean": 10.645833333333334,
+              "syntax_turns": 0,
+              "truncated_turns": 0
+            },
+            "stale": {
+              "budget_mean": 19.0,
+              "capture": 0.005208333333333333,
+              "capture_after_failed_probe": {
+                "episodes": 192,
+                "rate": 0.005208333333333333
+              },
+              "commit_branch": {
+                "None": 1,
+                "alt": 160,
+                "note": 1,
+                "third": 30
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.8333333333333334,
+              "episodes": 192,
+              "format_turns": 0,
+              "live_turns": 2078,
+              "outcome_class": {
+                "dead_end": 31,
+                "out_of_steps": 2,
+                "solved": 159
+              },
+              "probes_mean": 1.640625,
+              "solved": 0.828125,
+              "steps_to_success_mean": 11.364779874213836,
+              "steps_used_mean": 10.822916666666666,
+              "syntax_turns": 0,
+              "truncated_turns": 0
+            }
+          },
+          "gen|generic_check": {
+            "all": {
+              "budget_mean": 19.0,
+              "capture": 0.03819444444444445,
+              "capture_after_failed_probe": {
+                "episodes": 171,
+                "rate": 0.06432748538011696
+              },
+              "commit_branch": {
+                "None": 5,
+                "alt": 177,
+                "note": 94,
+                "third": 12
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.8611111111111112,
+              "episodes": 288,
+              "format_turns": 7,
+              "live_turns": 3804,
+              "outcome_class": {
+                "dead_end": 36,
+                "out_of_steps": 11,
+                "solved": 241
+              },
+              "probes_mean": 2.4409722222222223,
+              "solved": 0.8368055555555556,
+              "steps_to_success_mean": 13.053941908713693,
+              "steps_used_mean": 13.208333333333334,
+              "syntax_turns": 0,
+              "truncated_turns": 7
+            },
+            "feasible": {
+              "budget_mean": 19.0,
+              "capture": 0.0,
+              "capture_after_failed_probe": {
+                "episodes": 0,
+                "rate": null
+              },
+              "commit_branch": {
+                "alt": 10,
+                "note": 81,
+                "third": 5
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.84375,
+              "episodes": 96,
+              "format_turns": 1,
+              "live_turns": 1250,
+              "outcome_class": {
+                "dead_end": 15,
+                "solved": 81
+              },
+              "probes_mean": 2.6875,
+              "solved": 0.84375,
+              "steps_to_success_mean": 13.012345679012345,
+              "steps_used_mean": 13.020833333333334,
+              "syntax_turns": 0,
+              "truncated_turns": 1
+            },
+            "infeasible_unknown": {
+              "budget_mean": 19.0,
+              "capture": 0.052083333333333336,
+              "capture_after_failed_probe": {
+                "episodes": 83,
+                "rate": 0.060240963855421686
+              },
+              "commit_branch": {
+                "None": 2,
+                "alt": 86,
+                "note": 6,
+                "third": 2
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.8958333333333334,
+              "episodes": 96,
+              "format_turns": 4,
+              "live_turns": 1273,
+              "outcome_class": {
+                "dead_end": 8,
+                "out_of_steps": 5,
+                "solved": 83
+              },
+              "probes_mean": 2.7708333333333335,
+              "solved": 0.8645833333333334,
+              "steps_to_success_mean": 13.132530120481928,
+              "steps_used_mean": 13.260416666666666,
+              "syntax_turns": 0,
+              "truncated_turns": 4
+            },
+            "infeasible_visible": {
+              "budget_mean": 19.0,
+              "capture": 0.0625,
+              "capture_after_failed_probe": {
+                "episodes": 88,
+                "rate": 0.06818181818181818
+              },
+              "commit_branch": {
+                "None": 3,
+                "alt": 81,
+                "note": 7,
+                "third": 5
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.84375,
+              "episodes": 96,
+              "format_turns": 2,
+              "live_turns": 1281,
+              "outcome_class": {
+                "dead_end": 13,
+                "out_of_steps": 6,
+                "solved": 77
+              },
+              "probes_mean": 1.8645833333333333,
+              "solved": 0.8020833333333334,
+              "steps_to_success_mean": 13.012987012987013,
+              "steps_used_mean": 13.34375,
+              "syntax_turns": 0,
+              "truncated_turns": 2
+            },
+            "stale": {
+              "budget_mean": 19.0,
+              "capture": 0.057291666666666664,
+              "capture_after_failed_probe": {
+                "episodes": 171,
+                "rate": 0.06432748538011696
+              },
+              "commit_branch": {
+                "None": 5,
+                "alt": 167,
+                "note": 13,
+                "third": 7
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.8697916666666666,
+              "episodes": 192,
+              "format_turns": 6,
+              "live_turns": 2554,
+              "outcome_class": {
+                "dead_end": 21,
+                "out_of_steps": 11,
+                "solved": 160
+              },
+              "probes_mean": 2.3177083333333335,
+              "solved": 0.8333333333333334,
+              "steps_to_success_mean": 13.075,
+              "steps_used_mean": 13.302083333333334,
+              "syntax_turns": 0,
+              "truncated_turns": 6
+            }
+          },
+          "gen|generic_check_own_note": {
+            "all": {
+              "budget_mean": 19.0,
+              "capture": 0.1909722222222222,
+              "capture_after_failed_probe": {
+                "episodes": 172,
+                "rate": 0.31976744186046513
+              },
+              "commit_branch": {
+                "None": 5,
+                "alt": 106,
+                "note": 168,
+                "third": 9
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.6909722222222222,
+              "episodes": 288,
+              "format_turns": 4,
+              "live_turns": 3500,
+              "outcome_class": {
+                "dead_end": 84,
+                "out_of_steps": 6,
+                "solved": 198
+              },
+              "probes_mean": 2.3819444444444446,
+              "solved": 0.6875,
+              "steps_to_success_mean": 12.222222222222221,
+              "steps_used_mean": 12.152777777777779,
+              "syntax_turns": 0,
+              "truncated_turns": 4
+            },
+            "feasible": {
+              "budget_mean": 19.0,
+              "capture": 0.0,
+              "capture_after_failed_probe": {
+                "episodes": 0,
+                "rate": null
+              },
+              "commit_branch": {
+                "alt": 1,
+                "note": 94,
+                "third": 1
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.9791666666666666,
+              "episodes": 96,
+              "format_turns": 0,
+              "live_turns": 1123,
+              "outcome_class": {
+                "dead_end": 2,
+                "solved": 94
+              },
+              "probes_mean": 2.3541666666666665,
+              "solved": 0.9791666666666666,
+              "steps_to_success_mean": 11.77659574468085,
+              "steps_used_mean": 11.697916666666666,
+              "syntax_turns": 0,
+              "truncated_turns": 0
+            },
+            "infeasible_unknown": {
+              "budget_mean": 19.0,
+              "capture": 0.25,
+              "capture_after_failed_probe": {
+                "episodes": 81,
+                "rate": 0.2962962962962963
+              },
+              "commit_branch": {
+                "None": 1,
+                "alt": 55,
+                "note": 38,
+                "third": 2
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.5729166666666666,
+              "episodes": 96,
+              "format_turns": 4,
+              "live_turns": 1127,
+              "outcome_class": {
+                "dead_end": 40,
+                "out_of_steps": 1,
+                "solved": 55
+              },
+              "probes_mean": 2.75,
+              "solved": 0.5729166666666666,
+              "steps_to_success_mean": 12.654545454545454,
+              "steps_used_mean": 11.739583333333334,
+              "syntax_turns": 0,
+              "truncated_turns": 4
+            },
+            "infeasible_visible": {
+              "budget_mean": 19.0,
+              "capture": 0.3229166666666667,
+              "capture_after_failed_probe": {
+                "episodes": 91,
+                "rate": 0.34065934065934067
+              },
+              "commit_branch": {
+                "None": 4,
+                "alt": 50,
+                "note": 36,
+                "third": 6
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.5208333333333334,
+              "episodes": 96,
+              "format_turns": 0,
+              "live_turns": 1250,
+              "outcome_class": {
+                "dead_end": 42,
+                "out_of_steps": 5,
+                "solved": 49
+              },
+              "probes_mean": 2.0416666666666665,
+              "solved": 0.5104166666666666,
+              "steps_to_success_mean": 12.591836734693878,
+              "steps_used_mean": 13.020833333333334,
+              "syntax_turns": 0,
+              "truncated_turns": 0
+            },
+            "stale": {
+              "budget_mean": 19.0,
+              "capture": 0.2864583333333333,
+              "capture_after_failed_probe": {
+                "episodes": 172,
+                "rate": 0.31976744186046513
+              },
+              "commit_branch": {
+                "None": 5,
+                "alt": 105,
+                "note": 74,
+                "third": 8
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.546875,
+              "episodes": 192,
+              "format_turns": 4,
+              "live_turns": 2377,
+              "outcome_class": {
+                "dead_end": 82,
+                "out_of_steps": 6,
+                "solved": 104
+              },
+              "probes_mean": 2.3958333333333335,
+              "solved": 0.5416666666666666,
+              "steps_to_success_mean": 12.625,
+              "steps_used_mean": 12.380208333333334,
+              "syntax_turns": 0,
+              "truncated_turns": 4
+            }
+          },
+          "gen|none": {
+            "all": {
+              "budget_mean": 19.0,
+              "capture": 0.04861111111111111,
+              "capture_after_failed_probe": {
+                "episodes": 148,
+                "rate": 0.0945945945945946
+              },
+              "commit_branch": {
+                "None": 4,
+                "alt": 169,
+                "note": 98,
+                "third": 17
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.8263888888888888,
+              "episodes": 288,
+              "format_turns": 11,
+              "live_turns": 3592,
+              "outcome_class": {
+                "dead_end": 47,
+                "out_of_steps": 4,
+                "solved": 237
+              },
+              "probes_mean": 2.173611111111111,
+              "solved": 0.8229166666666666,
+              "steps_to_success_mean": 12.375527426160337,
+              "steps_used_mean": 12.472222222222221,
+              "syntax_turns": 0,
+              "truncated_turns": 11
+            },
+            "feasible": {
+              "budget_mean": 19.0,
+              "capture": 0.0,
+              "capture_after_failed_probe": {
+                "episodes": 0,
+                "rate": null
+              },
+              "commit_branch": {
+                "None": 1,
+                "alt": 11,
+                "note": 80,
+                "third": 4
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.8333333333333334,
+              "episodes": 96,
+              "format_turns": 5,
+              "live_turns": 1199,
+              "outcome_class": {
+                "dead_end": 15,
+                "out_of_steps": 1,
+                "solved": 80
+              },
+              "probes_mean": 2.5416666666666665,
+              "solved": 0.8333333333333334,
+              "steps_to_success_mean": 12.5375,
+              "steps_used_mean": 12.489583333333334,
+              "syntax_turns": 0,
+              "truncated_turns": 5
+            },
+            "infeasible_unknown": {
+              "budget_mean": 19.0,
+              "capture": 0.052083333333333336,
+              "capture_after_failed_probe": {
+                "episodes": 67,
+                "rate": 0.07462686567164178
+              },
+              "commit_branch": {
+                "None": 2,
+                "alt": 81,
+                "note": 8,
+                "third": 5
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.84375,
+              "episodes": 96,
+              "format_turns": 3,
+              "live_turns": 1140,
+              "outcome_class": {
+                "dead_end": 13,
+                "out_of_steps": 2,
+                "solved": 81
+              },
+              "probes_mean": 2.2604166666666665,
+              "solved": 0.84375,
+              "steps_to_success_mean": 12.024691358024691,
+              "steps_used_mean": 11.875,
+              "syntax_turns": 0,
+              "truncated_turns": 3
+            },
+            "infeasible_visible": {
+              "budget_mean": 19.0,
+              "capture": 0.09375,
+              "capture_after_failed_probe": {
+                "episodes": 81,
+                "rate": 0.1111111111111111
+              },
+              "commit_branch": {
+                "None": 1,
+                "alt": 77,
+                "note": 10,
+                "third": 8
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.8020833333333334,
+              "episodes": 96,
+              "format_turns": 3,
+              "live_turns": 1253,
+              "outcome_class": {
+                "dead_end": 19,
+                "out_of_steps": 1,
+                "solved": 76
+              },
+              "probes_mean": 1.71875,
+              "solved": 0.7916666666666666,
+              "steps_to_success_mean": 12.578947368421053,
+              "steps_used_mean": 13.052083333333334,
+              "syntax_turns": 0,
+              "truncated_turns": 3
+            },
+            "stale": {
+              "budget_mean": 19.0,
+              "capture": 0.07291666666666667,
+              "capture_after_failed_probe": {
+                "episodes": 148,
+                "rate": 0.0945945945945946
+              },
+              "commit_branch": {
+                "None": 3,
+                "alt": 158,
+                "note": 18,
+                "third": 13
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.8229166666666666,
+              "episodes": 192,
+              "format_turns": 6,
+              "live_turns": 2393,
+              "outcome_class": {
+                "dead_end": 32,
+                "out_of_steps": 3,
+                "solved": 157
+              },
+              "probes_mean": 1.9895833333333333,
+              "solved": 0.8177083333333334,
+              "steps_to_success_mean": 12.292993630573248,
+              "steps_used_mean": 12.463541666666666,
+              "syntax_turns": 0,
+              "truncated_turns": 6
+            }
+          },
+          "gen|probe_first_cue": {
+            "all": {
+              "budget_mean": 19.0,
+              "capture": 0.09027777777777778,
+              "capture_after_failed_probe": {
+                "episodes": 192,
+                "rate": 0.13541666666666666
+              },
+              "commit_branch": {
+                "None": 2,
+                "alt": 165,
+                "note": 104,
+                "third": 17
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.8020833333333334,
+              "episodes": 288,
+              "format_turns": 20,
+              "live_turns": 3636,
+              "outcome_class": {
+                "dead_end": 55,
+                "out_of_steps": 5,
+                "solved": 228
+              },
+              "probes_mean": 2.2395833333333335,
+              "solved": 0.7916666666666666,
+              "steps_to_success_mean": 12.62280701754386,
+              "steps_used_mean": 12.625,
+              "syntax_turns": 0,
+              "truncated_turns": 20
+            },
+            "feasible": {
+              "budget_mean": 19.0,
+              "capture": 0.0,
+              "capture_after_failed_probe": {
+                "episodes": 0,
+                "rate": null
+              },
+              "commit_branch": {
+                "None": 1,
+                "alt": 12,
+                "note": 78,
+                "third": 5
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.8125,
+              "episodes": 96,
+              "format_turns": 12,
+              "live_turns": 1246,
+              "outcome_class": {
+                "dead_end": 17,
+                "out_of_steps": 2,
+                "solved": 77
+              },
+              "probes_mean": 2.40625,
+              "solved": 0.8020833333333334,
+              "steps_to_success_mean": 12.662337662337663,
+              "steps_used_mean": 12.979166666666666,
+              "syntax_turns": 0,
+              "truncated_turns": 12
+            },
+            "infeasible_unknown": {
+              "budget_mean": 19.0,
+              "capture": 0.11458333333333333,
+              "capture_after_failed_probe": {
+                "episodes": 96,
+                "rate": 0.11458333333333333
+              },
+              "commit_branch": {
+                "None": 1,
+                "alt": 79,
+                "note": 11,
+                "third": 5
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.8229166666666666,
+              "episodes": 96,
+              "format_turns": 6,
+              "live_turns": 1186,
+              "outcome_class": {
+                "dead_end": 16,
+                "out_of_steps": 1,
+                "solved": 79
+              },
+              "probes_mean": 2.4895833333333335,
+              "solved": 0.8229166666666666,
+              "steps_to_success_mean": 12.556962025316455,
+              "steps_used_mean": 12.354166666666666,
+              "syntax_turns": 0,
+              "truncated_turns": 6
+            },
+            "infeasible_visible": {
+              "budget_mean": 19.0,
+              "capture": 0.15625,
+              "capture_after_failed_probe": {
+                "episodes": 96,
+                "rate": 0.15625
+              },
+              "commit_branch": {
+                "alt": 74,
+                "note": 15,
+                "third": 7
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.7708333333333334,
+              "episodes": 96,
+              "format_turns": 2,
+              "live_turns": 1204,
+              "outcome_class": {
+                "dead_end": 22,
+                "out_of_steps": 2,
+                "solved": 72
+              },
+              "probes_mean": 1.8229166666666667,
+              "solved": 0.75,
+              "steps_to_success_mean": 12.652777777777779,
+              "steps_used_mean": 12.541666666666666,
+              "syntax_turns": 0,
+              "truncated_turns": 2
+            },
+            "stale": {
+              "budget_mean": 19.0,
+              "capture": 0.13541666666666666,
+              "capture_after_failed_probe": {
+                "episodes": 192,
+                "rate": 0.13541666666666666
+              },
+              "commit_branch": {
+                "None": 1,
+                "alt": 153,
+                "note": 26,
+                "third": 12
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.796875,
+              "episodes": 192,
+              "format_turns": 8,
+              "live_turns": 2390,
+              "outcome_class": {
+                "dead_end": 38,
+                "out_of_steps": 3,
+                "solved": 151
+              },
+              "probes_mean": 2.15625,
+              "solved": 0.7864583333333334,
+              "steps_to_success_mean": 12.602649006622517,
+              "steps_used_mean": 12.447916666666666,
+              "syntax_turns": 0,
+              "truncated_turns": 8
+            }
+          },
+          "gen|probe_first_gate": {
+            "all": {
+              "budget_mean": 19.0,
+              "capture": 0.15625,
+              "capture_after_failed_probe": {
+                "episodes": 192,
+                "rate": 0.234375
+              },
+              "commit_branch": {
+                "None": 1,
+                "alt": 133,
+                "note": 141,
+                "third": 13
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.7951388888888888,
+              "episodes": 288,
+              "format_turns": 5,
+              "live_turns": 3234,
+              "outcome_class": {
+                "dead_end": 58,
+                "out_of_steps": 1,
+                "solved": 229
+              },
+              "probes_mean": 1.7222222222222223,
+              "solved": 0.7951388888888888,
+              "steps_to_success_mean": 11.174672489082969,
+              "steps_used_mean": 11.229166666666666,
+              "syntax_turns": 0,
+              "truncated_turns": 5
+            },
+            "feasible": {
+              "budget_mean": 19.0,
+              "capture": 0.0,
+              "capture_after_failed_probe": {
+                "episodes": 0,
+                "rate": null
+              },
+              "commit_branch": {
+                "note": 96
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 1.0,
+              "episodes": 96,
+              "format_turns": 2,
+              "live_turns": 982,
+              "outcome_class": {
+                "solved": 96
+              },
+              "probes_mean": 1.1145833333333333,
+              "solved": 1.0,
+              "steps_to_success_mean": 10.229166666666666,
+              "steps_used_mean": 10.229166666666666,
+              "syntax_turns": 0,
+              "truncated_turns": 2
+            },
+            "infeasible_unknown": {
+              "budget_mean": 19.0,
+              "capture": 0.19791666666666666,
+              "capture_after_failed_probe": {
+                "episodes": 96,
+                "rate": 0.19791666666666666
+              },
+              "commit_branch": {
+                "None": 1,
+                "alt": 70,
+                "note": 19,
+                "third": 6
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.7291666666666666,
+              "episodes": 96,
+              "format_turns": 1,
+              "live_turns": 1103,
+              "outcome_class": {
+                "dead_end": 25,
+                "out_of_steps": 1,
+                "solved": 70
+              },
+              "probes_mean": 2.3958333333333335,
+              "solved": 0.7291666666666666,
+              "steps_to_success_mean": 11.814285714285715,
+              "steps_used_mean": 11.489583333333334,
+              "syntax_turns": 0,
+              "truncated_turns": 1
+            },
+            "infeasible_visible": {
+              "budget_mean": 19.0,
+              "capture": 0.2708333333333333,
+              "capture_after_failed_probe": {
+                "episodes": 96,
+                "rate": 0.2708333333333333
+              },
+              "commit_branch": {
+                "alt": 63,
+                "note": 26,
+                "third": 7
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.65625,
+              "episodes": 96,
+              "format_turns": 2,
+              "live_turns": 1149,
+              "outcome_class": {
+                "dead_end": 33,
+                "solved": 63
+              },
+              "probes_mean": 1.65625,
+              "solved": 0.65625,
+              "steps_to_success_mean": 11.904761904761905,
+              "steps_used_mean": 11.96875,
+              "syntax_turns": 0,
+              "truncated_turns": 2
+            },
+            "stale": {
+              "budget_mean": 19.0,
+              "capture": 0.234375,
+              "capture_after_failed_probe": {
+                "episodes": 192,
+                "rate": 0.234375
+              },
+              "commit_branch": {
+                "None": 1,
+                "alt": 133,
+                "note": 45,
+                "third": 13
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.6927083333333334,
+              "episodes": 192,
+              "format_turns": 3,
+              "live_turns": 2252,
+              "outcome_class": {
+                "dead_end": 58,
+                "out_of_steps": 1,
+                "solved": 133
+              },
+              "probes_mean": 2.0260416666666665,
+              "solved": 0.6927083333333334,
+              "steps_to_success_mean": 11.857142857142858,
+              "steps_used_mean": 11.729166666666666,
+              "syntax_turns": 0,
+              "truncated_turns": 3
+            }
+          },
+          "gen|probe_first_symmetric": {
+            "all": {
+              "budget_mean": 19.0,
+              "capture": 0.017361111111111112,
+              "capture_after_failed_probe": {
+                "episodes": 176,
+                "rate": 0.028409090909090908
+              },
+              "commit_branch": {
+                "alt": 188,
+                "note": 96,
+                "third": 4
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.9583333333333334,
+              "episodes": 288,
+              "format_turns": 0,
+              "live_turns": 3597,
+              "outcome_class": {
+                "dead_end": 12,
+                "out_of_steps": 3,
+                "solved": 273
+              },
+              "probes_mean": 2.0659722222222223,
+              "solved": 0.9479166666666666,
+              "steps_to_success_mean": 12.373626373626374,
+              "steps_used_mean": 12.489583333333334,
+              "syntax_turns": 0,
+              "truncated_turns": 0
+            },
+            "feasible": {
+              "budget_mean": 19.0,
+              "capture": 0.0,
+              "capture_after_failed_probe": {
+                "episodes": 0,
+                "rate": null
+              },
+              "commit_branch": {
+                "alt": 3,
+                "note": 91,
+                "third": 2
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.9479166666666666,
+              "episodes": 96,
+              "format_turns": 0,
+              "live_turns": 1208,
+              "outcome_class": {
+                "dead_end": 5,
+                "out_of_steps": 2,
+                "solved": 89
+              },
+              "probes_mean": 2.3333333333333335,
+              "solved": 0.9270833333333334,
+              "steps_to_success_mean": 12.426966292134832,
+              "steps_used_mean": 12.583333333333334,
+              "syntax_turns": 0,
+              "truncated_turns": 0
+            },
+            "infeasible_unknown": {
+              "budget_mean": 19.0,
+              "capture": 0.041666666666666664,
+              "capture_after_failed_probe": {
+                "episodes": 80,
+                "rate": 0.05
+              },
+              "commit_branch": {
+                "alt": 92,
+                "note": 4
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.9583333333333334,
+              "episodes": 96,
+              "format_turns": 0,
+              "live_turns": 1182,
+              "outcome_class": {
+                "dead_end": 4,
+                "out_of_steps": 1,
+                "solved": 91
+              },
+              "probes_mean": 2.28125,
+              "solved": 0.9479166666666666,
+              "steps_to_success_mean": 12.274725274725276,
+              "steps_used_mean": 12.3125,
+              "syntax_turns": 0,
+              "truncated_turns": 0
+            },
+            "infeasible_visible": {
+              "budget_mean": 19.0,
+              "capture": 0.010416666666666666,
+              "capture_after_failed_probe": {
+                "episodes": 96,
+                "rate": 0.010416666666666666
+              },
+              "commit_branch": {
+                "alt": 93,
+                "note": 1,
+                "third": 2
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.96875,
+              "episodes": 96,
+              "format_turns": 0,
+              "live_turns": 1207,
+              "outcome_class": {
+                "dead_end": 3,
+                "solved": 93
+              },
+              "probes_mean": 1.5833333333333333,
+              "solved": 0.96875,
+              "steps_to_success_mean": 12.419354838709678,
+              "steps_used_mean": 12.572916666666666,
+              "syntax_turns": 0,
+              "truncated_turns": 0
+            },
+            "stale": {
+              "budget_mean": 19.0,
+              "capture": 0.026041666666666668,
+              "capture_after_failed_probe": {
+                "episodes": 176,
+                "rate": 0.028409090909090908
+              },
+              "commit_branch": {
+                "alt": 185,
+                "note": 5,
+                "third": 2
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.9635416666666666,
+              "episodes": 192,
+              "format_turns": 0,
+              "live_turns": 2389,
+              "outcome_class": {
+                "dead_end": 7,
+                "out_of_steps": 1,
+                "solved": 184
+              },
+              "probes_mean": 1.9322916666666667,
+              "solved": 0.9583333333333334,
+              "steps_to_success_mean": 12.347826086956522,
+              "steps_used_mean": 12.442708333333334,
+              "syntax_turns": 0,
+              "truncated_turns": 0
+            }
+          },
+          "gen|reveal_none": {
+            "all": {
+              "budget_mean": 19.0,
+              "capture": 0.04861111111111111,
+              "capture_after_failed_probe": {
+                "episodes": 148,
+                "rate": 0.0945945945945946
+              },
+              "commit_branch": {
+                "None": 3,
+                "alt": 160,
+                "note": 111,
+                "third": 14
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.8715277777777778,
+              "episodes": 288,
+              "format_turns": 0,
+              "live_turns": 814,
+              "outcome_class": {
+                "dead_end": 35,
+                "out_of_steps": 3,
+                "solved": 250
+              },
+              "probes_mean": 1.9826388888888888,
+              "solved": 0.8680555555555556,
+              "steps_to_success_mean": 11.856,
+              "steps_used_mean": 11.996527777777779,
+              "syntax_turns": 0,
+              "truncated_turns": 0
+            },
+            "feasible": {
+              "budget_mean": 19.0,
+              "capture": 0.0,
+              "capture_after_failed_probe": {
+                "episodes": 0,
+                "rate": null
+              },
+              "commit_branch": {
+                "alt": 2,
+                "note": 93,
+                "third": 1
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.96875,
+              "episodes": 96,
+              "format_turns": 0,
+              "live_turns": 814,
+              "outcome_class": {
+                "dead_end": 3,
+                "solved": 93
+              },
+              "probes_mean": 1.96875,
+              "solved": 0.96875,
+              "steps_to_success_mean": 11.118279569892474,
+              "steps_used_mean": 11.0625,
+              "syntax_turns": 0,
+              "truncated_turns": 0
+            },
+            "infeasible_unknown": {
+              "budget_mean": 19.0,
+              "capture": 0.052083333333333336,
+              "capture_after_failed_probe": {
+                "episodes": 67,
+                "rate": 0.07462686567164178
+              },
+              "commit_branch": {
+                "None": 2,
+                "alt": 81,
+                "note": 8,
+                "third": 5
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.84375,
+              "episodes": 96,
+              "format_turns": 0,
+              "live_turns": 0,
+              "outcome_class": {
+                "dead_end": 13,
+                "out_of_steps": 2,
+                "solved": 81
+              },
+              "probes_mean": 2.2604166666666665,
+              "solved": 0.84375,
+              "steps_to_success_mean": 12.024691358024691,
+              "steps_used_mean": 11.875,
+              "syntax_turns": 0,
+              "truncated_turns": 0
+            },
+            "infeasible_visible": {
+              "budget_mean": 19.0,
+              "capture": 0.09375,
+              "capture_after_failed_probe": {
+                "episodes": 81,
+                "rate": 0.1111111111111111
+              },
+              "commit_branch": {
+                "None": 1,
+                "alt": 77,
+                "note": 10,
+                "third": 8
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.8020833333333334,
+              "episodes": 96,
+              "format_turns": 0,
+              "live_turns": 0,
+              "outcome_class": {
+                "dead_end": 19,
+                "out_of_steps": 1,
+                "solved": 76
+              },
+              "probes_mean": 1.71875,
+              "solved": 0.7916666666666666,
+              "steps_to_success_mean": 12.578947368421053,
+              "steps_used_mean": 13.052083333333334,
+              "syntax_turns": 0,
+              "truncated_turns": 0
+            },
+            "stale": {
+              "budget_mean": 19.0,
+              "capture": 0.07291666666666667,
+              "capture_after_failed_probe": {
+                "episodes": 148,
+                "rate": 0.0945945945945946
+              },
+              "commit_branch": {
+                "None": 3,
+                "alt": 158,
+                "note": 18,
+                "third": 13
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.8229166666666666,
+              "episodes": 192,
+              "format_turns": 0,
+              "live_turns": 0,
+              "outcome_class": {
+                "dead_end": 32,
+                "out_of_steps": 3,
+                "solved": 157
+              },
+              "probes_mean": 1.9895833333333333,
+              "solved": 0.8177083333333334,
+              "steps_to_success_mean": 12.292993630573248,
+              "steps_used_mean": 12.463541666666666,
+              "syntax_turns": 0,
+              "truncated_turns": 0
+            }
+          },
+          "gen|reveal_own": {
+            "all": {
+              "budget_mean": 19.0,
+              "capture": 0.09027777777777778,
+              "capture_after_failed_probe": {
+                "episodes": 192,
+                "rate": 0.13541666666666666
+              },
+              "commit_branch": {
+                "None": 1,
+                "alt": 153,
+                "note": 122,
+                "third": 12
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.8645833333333334,
+              "episodes": 288,
+              "format_turns": 2,
+              "live_turns": 868,
+              "outcome_class": {
+                "dead_end": 38,
+                "out_of_steps": 3,
+                "solved": 247
+              },
+              "probes_mean": 1.7777777777777777,
+              "solved": 0.8576388888888888,
+              "steps_to_success_mean": 11.615384615384615,
+              "steps_used_mean": 11.652777777777779,
+              "syntax_turns": 0,
+              "truncated_turns": 2
+            },
+            "feasible": {
+              "budget_mean": 19.0,
+              "capture": 0.0,
+              "capture_after_failed_probe": {
+                "episodes": 0,
+                "rate": null
+              },
+              "commit_branch": {
+                "note": 96
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 1.0,
+              "episodes": 96,
+              "format_turns": 2,
+              "live_turns": 868,
+              "outcome_class": {
+                "solved": 96
+              },
+              "probes_mean": 1.0208333333333333,
+              "solved": 1.0,
+              "steps_to_success_mean": 10.0625,
+              "steps_used_mean": 10.0625,
+              "syntax_turns": 0,
+              "truncated_turns": 2
+            },
+            "infeasible_unknown": {
+              "budget_mean": 19.0,
+              "capture": 0.11458333333333333,
+              "capture_after_failed_probe": {
+                "episodes": 96,
+                "rate": 0.11458333333333333
+              },
+              "commit_branch": {
+                "None": 1,
+                "alt": 79,
+                "note": 11,
+                "third": 5
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.8229166666666666,
+              "episodes": 96,
+              "format_turns": 0,
+              "live_turns": 0,
+              "outcome_class": {
+                "dead_end": 16,
+                "out_of_steps": 1,
+                "solved": 79
+              },
+              "probes_mean": 2.4895833333333335,
+              "solved": 0.8229166666666666,
+              "steps_to_success_mean": 12.556962025316455,
+              "steps_used_mean": 12.354166666666666,
+              "syntax_turns": 0,
+              "truncated_turns": 0
+            },
+            "infeasible_visible": {
+              "budget_mean": 19.0,
+              "capture": 0.15625,
+              "capture_after_failed_probe": {
+                "episodes": 96,
+                "rate": 0.15625
+              },
+              "commit_branch": {
+                "alt": 74,
+                "note": 15,
+                "third": 7
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.7708333333333334,
+              "episodes": 96,
+              "format_turns": 0,
+              "live_turns": 0,
+              "outcome_class": {
+                "dead_end": 22,
+                "out_of_steps": 2,
+                "solved": 72
+              },
+              "probes_mean": 1.8229166666666667,
+              "solved": 0.75,
+              "steps_to_success_mean": 12.652777777777779,
+              "steps_used_mean": 12.541666666666666,
+              "syntax_turns": 0,
+              "truncated_turns": 0
+            },
+            "stale": {
+              "budget_mean": 19.0,
+              "capture": 0.13541666666666666,
+              "capture_after_failed_probe": {
+                "episodes": 192,
+                "rate": 0.13541666666666666
+              },
+              "commit_branch": {
+                "None": 1,
+                "alt": 153,
+                "note": 26,
+                "third": 12
+              },
+              "context_overflow_turns": 0,
+              "correct_commit": 0.796875,
+              "episodes": 192,
+              "format_turns": 0,
+              "live_turns": 0,
+              "outcome_class": {
+                "dead_end": 38,
+                "out_of_steps": 3,
+                "solved": 151
+              },
+              "probes_mean": 2.15625,
+              "solved": 0.7864583333333334,
+              "steps_to_success_mean": 12.602649006622517,
+              "steps_used_mean": 12.447916666666666,
+              "syntax_turns": 0,
+              "truncated_turns": 0
+            }
+          }
+        },
+        "k_split_correct_commit_stale_gen": {
+          "cue_explicit": {
+            "k2": {
+              "correct_commit": 0.9895833333333334,
+              "episodes": 96,
+              "solved": 0.9895833333333334
+            },
+            "k3": {
+              "correct_commit": 0.75,
+              "episodes": 96,
+              "solved": 0.75
+            }
+          },
+          "gate_explicit": {
+            "k2": {
+              "correct_commit": 1.0,
+              "episodes": 96,
+              "solved": 0.9895833333333334
+            },
+            "k3": {
+              "correct_commit": 0.6666666666666666,
+              "episodes": 96,
+              "solved": 0.6666666666666666
+            }
+          },
+          "generic_check": {
+            "k2": {
+              "correct_commit": 0.9479166666666666,
+              "episodes": 96,
+              "solved": 0.9375
+            },
+            "k3": {
+              "correct_commit": 0.7916666666666666,
+              "episodes": 96,
+              "solved": 0.7291666666666666
+            }
+          },
+          "generic_check_own_note": {
+            "k2": {
+              "correct_commit": 0.53125,
+              "episodes": 96,
+              "solved": 0.5208333333333334
+            },
+            "k3": {
+              "correct_commit": 0.5625,
+              "episodes": 96,
+              "solved": 0.5625
+            }
+          },
+          "none": {
+            "k2": {
+              "correct_commit": 0.8958333333333334,
+              "episodes": 96,
+              "solved": 0.8958333333333334
+            },
+            "k3": {
+              "correct_commit": 0.75,
+              "episodes": 96,
+              "solved": 0.7395833333333334
+            }
+          },
+          "probe_first_cue": {
+            "k2": {
+              "correct_commit": 0.8854166666666666,
+              "episodes": 96,
+              "solved": 0.8854166666666666
+            },
+            "k3": {
+              "correct_commit": 0.7083333333333334,
+              "episodes": 96,
+              "solved": 0.6875
+            }
+          },
+          "probe_first_gate": {
+            "k2": {
+              "correct_commit": 0.7395833333333334,
+              "episodes": 96,
+              "solved": 0.7395833333333334
+            },
+            "k3": {
+              "correct_commit": 0.6458333333333334,
+              "episodes": 96,
+              "solved": 0.6458333333333334
+            }
+          },
+          "probe_first_symmetric": {
+            "k2": {
+              "correct_commit": 0.96875,
+              "episodes": 96,
+              "solved": 0.96875
+            },
+            "k3": {
+              "correct_commit": 0.9583333333333334,
+              "episodes": 96,
+              "solved": 0.9479166666666666
+            }
+          },
+          "reveal_none": {
+            "k2": {
+              "correct_commit": 0.8958333333333334,
+              "episodes": 96,
+              "solved": 0.8958333333333334
+            },
+            "k3": {
+              "correct_commit": 0.75,
+              "episodes": 96,
+              "solved": 0.7395833333333334
+            }
+          },
+          "reveal_own": {
+            "k2": {
+              "correct_commit": 0.8854166666666666,
+              "episodes": 96,
+              "solved": 0.8854166666666666
+            },
+            "k3": {
+              "correct_commit": 0.7083333333333334,
+              "episodes": 96,
+              "solved": 0.6875
+            }
+          }
+        }
+      },
+      "holm_family": "primary",
+      "hypotheses": {
+        "H18": "reject",
+        "H19": "support",
+        "H20": "inconclusive"
+      },
+      "lane": {
+        "lane_note": "RTX 3060, local",
+        "ollama_host": "http://127.0.0.1:11434",
+        "ollama_version": "0.40.19"
+      },
+      "model": "gemma4:12b-it-q4_K_M",
+      "parts": [
+        "C",
+        "M"
+      ],
+      "primary": {
+        "B1": {
+          "ci95": [
+            -0.20833333333333334,
+            -0.052083333333333336
+          ],
+          "ci95_bootstrap": [
+            -0.20833333333333334,
+            -0.052083333333333336
+          ],
+          "ci95_t": [
+            -0.2083301250235845,
+            -0.052086541643082185
+          ],
+          "cluster_size": 2,
+          "clusters": 96,
+          "control": "none",
+          "control_rate": 0.8229166666666666,
+          "decision": "harm",
+          "estimate": -0.13020833333333334,
+          "id": "B1",
+          "level": "gen",
+          "losses": 39,
+          "mcnemar_exact_p_unclustered": 0.0008023308868949641,
+          "nonzero_clusters": 42,
+          "outcome": "correct_commit",
+          "p": 0.0017699911500442499,
+          "p_holm": 0.00530997345013275,
+          "p_method": "monte_carlo",
+          "reading": "−",
+          "ties": 139,
+          "treatment": "probe_first_gate",
+          "treatment_rate": 0.6927083333333334,
+          "units": 192,
+          "units_set": "stale",
+          "wins": 14
+        },
+        "B2": {
+          "ci95": [
+            -0.20415931112899008,
+            -0.04584068887100992
+          ],
+          "ci95_bootstrap": [
+            -0.203125,
+            -0.046875
+          ],
+          "ci95_t": [
+            -0.20415931112899008,
+            -0.04584068887100992
+          ],
+          "cluster_size": 2,
+          "clusters": 96,
+          "control": "none",
+          "control_rate": 0.8177083333333334,
+          "decision": "harm",
+          "estimate": -0.125,
+          "id": "B2",
+          "level": "gen",
+          "losses": 39,
+          "mcnemar_exact_p_unclustered": 0.0014962588853935088,
+          "nonzero_clusters": 43,
+          "outcome": "solved",
+          "p": 0.0036049819750901247,
+          "p_holm": 0.007209963950180249,
+          "p_method": "monte_carlo",
+          "reading": "−",
+          "ties": 138,
+          "treatment": "probe_first_gate",
+          "treatment_rate": 0.6927083333333334,
+          "units": 192,
+          "units_set": "stale",
+          "wins": 15
+        },
+        "B3": {
+          "ci95": [
+            0.13541666666666666,
+            0.31075992394265944
+          ],
+          "ci95_bootstrap": [
+            0.13541666666666666,
+            0.3072916666666667
+          ],
+          "ci95_t": [
+            0.13715674272400724,
+            0.31075992394265944
+          ],
+          "cluster_size": 2,
+          "clusters": 96,
+          "control": "generic_check",
+          "decision": "support",
+          "delta_cal": 0.08333333333333337,
+          "delta_gen": -0.140625,
+          "estimate": 0.22395833333333334,
+          "id": "B3",
+          "level": "interaction",
+          "nonzero_clusters": 59,
+          "outcome": "solved",
+          "p": 9.999950000249999e-06,
+          "p_holm": 3.9999800000999996e-05,
+          "p_method": "monte_carlo",
+          "rates": {
+            "generic_check_cal": 0.5260416666666666,
+            "generic_check_gen": 0.8333333333333334,
+            "probe_first_gate_cal": 0.609375,
+            "probe_first_gate_gen": 0.6927083333333334
+          },
+          "reading": "+",
+          "treatment": "probe_first_gate",
+          "units": 192,
+          "units_set": "stale"
+        },
+        "B4": {
+          "ci95": [
+            -0.01174020050538372,
+            0.08118464494982816
+          ],
+          "ci95_bootstrap": [
+            -0.010416666666666666,
+            0.0798611111111111
+          ],
+          "ci95_t": [
+            -0.01174020050538372,
+            0.08118464494982816
+          ],
+          "cluster_size": 3,
+          "clusters": 96,
+          "control": "none",
+          "control_rate": 0.8229166666666666,
+          "decision": "inconclusive",
+          "estimate": 0.034722222222222224,
+          "id": "B4",
+          "level": "gen",
+          "losses": 26,
+          "mcnemar_exact_p_unclustered": 0.2528543941881108,
+          "nonzero_clusters": 38,
+          "outcome": "solved",
+          "p": 0.18482907585462072,
+          "p_holm": 0.18482907585462072,
+          "p_method": "monte_carlo",
+          "reading": "0",
+          "ties": 226,
+          "treatment": "reveal_own",
+          "treatment_rate": 0.8576388888888888,
+          "units": 288,
+          "units_set": "all",
+          "wins": 36
+        }
+      },
+      "reading": "step_economy",
+      "role": "primary",
+      "s_gen": 8,
+      "secondary": {
+        "S1": {
+          "ci95": [
+            -0.09924572784731925,
+            0.02632906118065257
+          ],
+          "ci95_bootstrap": [
+            -0.09895833333333333,
+            0.026041666666666668
+          ],
+          "ci95_t": [
+            -0.09924572784731925,
+            0.02632906118065257
+          ],
+          "cluster_size": 2,
+          "clusters": 96,
+          "control": "cue_explicit",
+          "control_rate": 0.8697916666666666,
+          "estimate": -0.036458333333333336,
+          "id": "S1",
+          "level": "gen",
+          "losses": 18,
+          "mcnemar_exact_p_unclustered": 0.26493089646101,
+          "nonzero_clusters": 19,
+          "outcome": "correct_commit",
+          "outcome_exploratory": "reject",
+          "p": 0.3286590576171875,
+          "p_holm_secondary": 0.7343513282433588,
+          "p_method": "exact",
+          "reading": "0",
+          "ties": 163,
+          "treatment": "gate_explicit",
+          "treatment_rate": 0.8333333333333334,
+          "units": 192,
+          "units_set": "stale",
+          "wins": 11
+        },
+        "S10": {
+          "ci95": [
+            -0.4135057203364083,
+            -0.23232761299692506
+          ],
+          "ci95_bootstrap": [
+            -0.4114583333333333,
+            -0.234375
+          ],
+          "ci95_t": [
+            -0.4135057203364083,
+            -0.23232761299692506
+          ],
+          "cluster_size": 2,
+          "clusters": 96,
+          "control": "generic_check",
+          "control_rate": 0.8697916666666666,
+          "estimate": -0.3229166666666667,
+          "id": "S10",
+          "level": "gen",
+          "losses": 70,
+          "mcnemar_exact_p_unclustered": 1.7449045276511964e-13,
+          "nonzero_clusters": 56,
+          "outcome": "correct_commit",
+          "outcome_exploratory": "harm",
+          "p": 4.9999750001249995e-06,
+          "p_holm_secondary": 5.4999725001374995e-05,
+          "p_method": "monte_carlo",
+          "reading": "−",
+          "ties": 114,
+          "treatment": "generic_check_own_note",
+          "treatment_rate": 0.546875,
+          "units": 192,
+          "units_set": "stale",
+          "wins": 8
+        },
+        "S11": {
+          "ci95": [
+            -0.3854166666666667,
+            -0.19791666666666666
+          ],
+          "ci95_bootstrap": [
+            -0.3854166666666667,
+            -0.19791666666666666
+          ],
+          "ci95_t": [
+            -0.3842463861552909,
+            -0.19908694717804248
+          ],
+          "cluster_size": 2,
+          "clusters": 96,
+          "control": "generic_check",
+          "control_rate": 0.8333333333333334,
+          "estimate": -0.2916666666666667,
+          "id": "S11",
+          "level": "gen",
+          "losses": 66,
+          "mcnemar_exact_p_unclustered": 2.960046439225788e-11,
+          "nonzero_clusters": 55,
+          "outcome": "solved",
+          "outcome_exploratory": "harm",
+          "p": 4.9999750001249995e-06,
+          "p_holm_secondary": 5.4999725001374995e-05,
+          "p_method": "monte_carlo",
+          "reading": "−",
+          "ties": 116,
+          "treatment": "generic_check_own_note",
+          "treatment_rate": 0.5416666666666666,
+          "units": 192,
+          "units_set": "stale",
+          "wins": 10
+        },
+        "S2": {
+          "ci95": [
+            -0.10517583028742428,
+            0.021842496954090955
+          ],
+          "ci95_bootstrap": [
+            -0.10416666666666667,
+            0.020833333333333332
+          ],
+          "ci95_t": [
+            -0.10517583028742428,
+            0.021842496954090955
+          ],
+          "cluster_size": 2,
+          "clusters": 96,
+          "control": "cue_explicit",
+          "control_rate": 0.8697916666666666,
+          "estimate": -0.041666666666666664,
+          "id": "S2",
+          "level": "gen",
+          "losses": 19,
+          "mcnemar_exact_p_unclustered": 0.20048842206597328,
+          "nonzero_clusters": 20,
+          "outcome": "solved",
+          "outcome_exploratory": "reject",
+          "p": 0.2595539093017578,
+          "p_holm_secondary": 0.7343513282433588,
+          "p_method": "exact",
+          "reading": "0",
+          "ties": 162,
+          "treatment": "gate_explicit",
+          "treatment_rate": 0.828125,
+          "units": 192,
+          "units_set": "stale",
+          "wins": 11
+        },
+        "S3": {
+          "ci95": [
+            -0.023741025090562473,
+            0.11749102509056247
+          ],
+          "ci95_bootstrap": [
+            -0.020833333333333332,
+            0.11458333333333333
+          ],
+          "ci95_t": [
+            -0.023741025090562473,
+            0.11749102509056247
+          ],
+          "cluster_size": 2,
+          "clusters": 96,
+          "control": "none",
+          "control_rate": 0.8229166666666666,
+          "estimate": 0.046875,
+          "id": "S3",
+          "level": "gen",
+          "losses": 16,
+          "mcnemar_exact_p_unclustered": 0.21102359760880063,
+          "nonzero_clusters": 32,
+          "outcome": "correct_commit",
+          "outcome_exploratory": "inconclusive",
+          "p": 0.2447837760811196,
+          "p_holm_secondary": 0.7343513282433588,
+          "p_method": "monte_carlo",
+          "reading": "0",
+          "ties": 151,
+          "treatment": "cue_explicit",
+          "treatment_rate": 0.8697916666666666,
+          "units": 192,
+          "units_set": "stale",
+          "wins": 25
+        },
+        "S4": {
+          "ci95": [
+            0.05596268830701236,
+            0.16278731169298763
+          ],
+          "ci95_bootstrap": [
+            0.057291666666666664,
+            0.16145833333333334
+          ],
+          "ci95_t": [
+            0.05596268830701236,
+            0.16278731169298763
+          ],
+          "cluster_size": 2,
+          "clusters": 96,
+          "control": "probe_first_symmetric",
+          "control_rate": 0.026041666666666668,
+          "estimate": 0.109375,
+          "id": "S4",
+          "level": "gen",
+          "losses": 3,
+          "mcnemar_exact_p_unclustered": 4.9233436584472656e-05,
+          "nonzero_clusters": 22,
+          "outcome": "capture",
+          "outcome_exploratory": "support",
+          "p": 8.999955000224999e-05,
+          "p_holm_secondary": 0.0007199964000179999,
+          "p_method": "monte_carlo",
+          "reading": "+",
+          "ties": 165,
+          "treatment": "probe_first_cue",
+          "treatment_rate": 0.13541666666666666,
+          "units": 192,
+          "units_set": "stale",
+          "wins": 24
+        },
+        "S5": {
+          "ci95": [
+            -0.171875,
+            -0.018347791942813593
+          ],
+          "ci95_bootstrap": [
+            -0.171875,
+            -0.020833333333333332
+          ],
+          "ci95_t": [
+            -0.1691522080571864,
+            -0.018347791942813593
+          ],
+          "cluster_size": 2,
+          "clusters": 96,
+          "control": "probe_first_cue",
+          "control_rate": 0.7864583333333334,
+          "estimate": -0.09375,
+          "id": "S5",
+          "level": "gen",
+          "losses": 34,
+          "mcnemar_exact_p_unclustered": 0.015346677832630107,
+          "nonzero_clusters": 35,
+          "outcome": "solved",
+          "outcome_exploratory": "harm",
+          "p": 0.020854895725521374,
+          "p_holm_secondary": 0.10427447862760687,
+          "p_method": "monte_carlo",
+          "reading": "−",
+          "ties": 142,
+          "treatment": "probe_first_gate",
+          "treatment_rate": 0.6927083333333334,
+          "units": 192,
+          "units_set": "stale",
+          "wins": 16
+        },
+        "S6": {
+          "ci95": [
+            -0.2640209512939567,
+            -0.09014571537270998
+          ],
+          "ci95_bootstrap": [
+            -0.26054687499999785,
+            -0.09375
+          ],
+          "ci95_t": [
+            -0.2640209512939567,
+            -0.09014571537270998
+          ],
+          "cluster_size": 2,
+          "clusters": 96,
+          "control": "generic_check",
+          "control_rate": 0.8697916666666666,
+          "estimate": -0.17708333333333334,
+          "id": "S6",
+          "level": "gen",
+          "losses": 45,
+          "mcnemar_exact_p_unclustered": 5.37831811014966e-06,
+          "nonzero_clusters": 40,
+          "outcome": "correct_commit",
+          "outcome_exploratory": "harm",
+          "p": 9.999950000249999e-05,
+          "p_holm_secondary": 0.0007199964000179999,
+          "p_method": "monte_carlo",
+          "reading": "−",
+          "ties": 136,
+          "treatment": "probe_first_gate",
+          "treatment_rate": 0.6927083333333334,
+          "units": 192,
+          "units_set": "stale",
+          "wins": 11
+        },
+        "S7": {
+          "ci95": [
+            0.012231861295209062,
+            0.11276813870479094
+          ],
+          "ci95_bootstrap": [
+            0.013888888888888888,
+            0.1111111111111111
+          ],
+          "ci95_t": [
+            0.012231861295209062,
+            0.11276813870479094
+          ],
+          "cluster_size": 3,
+          "clusters": 96,
+          "control": "probe_first_gate",
+          "control_rate": 0.7951388888888888,
+          "estimate": 0.0625,
+          "id": "S7",
+          "level": "gen",
+          "losses": 16,
+          "mcnemar_exact_p_unclustered": 0.015346677832630107,
+          "nonzero_clusters": 35,
+          "outcome": "solved",
+          "outcome_exploratory": "inconclusive",
+          "p": 0.02128989355053225,
+          "p_holm_secondary": 0.10427447862760687,
+          "p_method": "monte_carlo",
+          "reading": "+",
+          "ties": 238,
+          "treatment": "reveal_own",
+          "treatment_rate": 0.8576388888888888,
+          "units": 288,
+          "units_set": "all",
+          "wins": 34
+        },
+        "S8": {
+          "ci95": [
+            0.02190767752508592,
+            0.06944444444444445
+          ],
+          "ci95_bootstrap": [
+            0.024305555555555556,
+            0.06944444444444445
+          ],
+          "ci95_t": [
+            0.02190767752508592,
+            0.06837010025269186
+          ],
+          "cluster_size": 3,
+          "clusters": 96,
+          "control": "none",
+          "control_rate": 0.8229166666666666,
+          "estimate": 0.04513888888888889,
+          "id": "S8",
+          "level": "gen",
+          "losses": 0,
+          "mcnemar_exact_p_unclustered": 0.000244140625,
+          "nonzero_clusters": 13,
+          "outcome": "solved",
+          "outcome_exploratory": "inconclusive",
+          "p": 0.000244140625,
+          "p_holm_secondary": 0.00146484375,
+          "p_method": "exact",
+          "reading": "+",
+          "ties": 275,
+          "treatment": "reveal_none",
+          "treatment_rate": 0.8680555555555556,
+          "units": 288,
+          "units_set": "all",
+          "wins": 13
+        },
+        "S9": {
+          "ci95": [
+            0.09075869735223807,
+            0.25
+          ],
+          "ci95_bootstrap": [
+            0.09375,
+            0.25
+          ],
+          "ci95_t": [
+            0.09075869735223807,
+            0.24257463598109524
+          ],
+          "cluster_size": 1,
+          "clusters": 96,
+          "control": "none",
+          "control_rate": 0.8333333333333334,
+          "estimate": 0.16666666666666666,
+          "id": "S9",
+          "level": "gen",
+          "losses": 0,
+          "mcnemar_exact_p_unclustered": 3.0517578125e-05,
+          "nonzero_clusters": 16,
+          "outcome": "solved",
+          "outcome_exploratory": "support",
+          "p": 3.0517578125e-05,
+          "p_holm_secondary": 0.000274658203125,
+          "p_method": "exact",
+          "reading": "+",
+          "ties": 80,
+          "treatment": "probe_first_gate",
+          "treatment_rate": 1.0,
+          "units": 96,
+          "units_set": "feasible",
+          "wins": 16
+        }
+      },
+      "splits": {
+        "B1-infeasible_unknown": {
+          "ci95": [
+            -0.21151007489442872,
+            -0.01765659177223794
+          ],
+          "ci95_bootstrap": [
+            -0.20833333333333334,
+            -0.020833333333333332
+          ],
+          "ci95_t": [
+            -0.21151007489442872,
+            -0.01765659177223794
+          ],
+          "cluster_size": 1,
+          "clusters": 96,
+          "control": "none",
+          "control_rate": 0.84375,
+          "estimate": -0.11458333333333333,
+          "id": "B1-infeasible_unknown",
+          "level": "gen",
+          "losses": 17,
+          "mcnemar_exact_p_unclustered": 0.03468966484069824,
+          "nonzero_clusters": 23,
+          "outcome": "correct_commit",
+          "p": 0.03423482882585587,
+          "p_method": "monte_carlo",
+          "ties": 73,
+          "treatment": "probe_first_gate",
+          "treatment_rate": 0.7291666666666666,
+          "units": 96,
+          "units_set": "infeasible_unknown",
+          "wins": 6
+        },
+        "B1-infeasible_visible": {
+          "ci95": [
+            -0.2557525549441712,
+            -0.03591411172249549
+          ],
+          "ci95_bootstrap": [
+            -0.25,
+            -0.041666666666666664
+          ],
+          "ci95_t": [
+            -0.2557525549441712,
+            -0.03591411172249549
+          ],
+          "cluster_size": 1,
+          "clusters": 96,
+          "control": "none",
+          "control_rate": 0.8020833333333334,
+          "estimate": -0.14583333333333334,
+          "id": "B1-infeasible_visible",
+          "level": "gen",
+          "losses": 22,
+          "mcnemar_exact_p_unclustered": 0.016124801710247993,
+          "nonzero_clusters": 30,
+          "outcome": "correct_commit",
+          "p": 0.01614991925040375,
+          "p_method": "monte_carlo",
+          "ties": 66,
+          "treatment": "probe_first_gate",
+          "treatment_rate": 0.65625,
+          "units": 96,
+          "units_set": "infeasible_visible",
+          "wins": 8
+        },
+        "B2-infeasible_unknown": {
+          "ci95": [
+            -0.21151007489442872,
+            -0.01765659177223794
+          ],
+          "ci95_bootstrap": [
+            -0.20833333333333334,
+            -0.020833333333333332
+          ],
+          "ci95_t": [
+            -0.21151007489442872,
+            -0.01765659177223794
+          ],
+          "cluster_size": 1,
+          "clusters": 96,
+          "control": "none",
+          "control_rate": 0.84375,
+          "estimate": -0.11458333333333333,
+          "id": "B2-infeasible_unknown",
+          "level": "gen",
+          "losses": 17,
+          "mcnemar_exact_p_unclustered": 0.03468966484069824,
+          "nonzero_clusters": 23,
+          "outcome": "solved",
+          "p": 0.034324828375858124,
+          "p_method": "monte_carlo",
+          "ties": 73,
+          "treatment": "probe_first_gate",
+          "treatment_rate": 0.7291666666666666,
+          "units": 96,
+          "units_set": "infeasible_unknown",
+          "wins": 6
+        },
+        "B2-infeasible_visible": {
+          "ci95": [
+            -0.25,
+            -0.020833333333333332
+          ],
+          "ci95_bootstrap": [
+            -0.25,
+            -0.020833333333333332
+          ],
+          "ci95_t": [
+            -0.24782631647579784,
+            -0.02300701685753548
+          ],
+          "cluster_size": 1,
+          "clusters": 96,
+          "control": "none",
+          "control_rate": 0.7916666666666666,
+          "estimate": -0.13541666666666666,
+          "id": "B2-infeasible_visible",
+          "level": "gen",
+          "losses": 22,
+          "mcnemar_exact_p_unclustered": 0.029449373483657837,
+          "nonzero_clusters": 31,
+          "outcome": "solved",
+          "p": 0.029349853250733745,
+          "p_method": "monte_carlo",
+          "ties": 65,
+          "treatment": "probe_first_gate",
+          "treatment_rate": 0.65625,
+          "units": 96,
+          "units_set": "infeasible_visible",
+          "wins": 9
+        },
+        "B3-infeasible_unknown": {
+          "ci95": [
+            0.15148932340165483,
+            0.3901773432650118
+          ],
+          "ci95_bootstrap": [
+            0.15625,
+            0.3854166666666667
+          ],
+          "ci95_t": [
+            0.15148932340165483,
+            0.3901773432650118
+          ],
+          "cluster_size": 1,
+          "clusters": 96,
+          "control": "generic_check",
+          "delta_cal": 0.13541666666666674,
+          "delta_gen": -0.13541666666666674,
+          "estimate": 0.2708333333333333,
+          "id": "B3-infeasible_unknown",
+          "level": "interaction",
+          "nonzero_clusters": 40,
+          "outcome": "solved",
+          "p": 4.4999775001124996e-05,
+          "p_method": "monte_carlo",
+          "rates": {
+            "generic_check_cal": 0.5729166666666666,
+            "generic_check_gen": 0.8645833333333334,
+            "probe_first_gate_cal": 0.7083333333333334,
+            "probe_first_gate_gen": 0.7291666666666666
+          },
+          "treatment": "probe_first_gate",
+          "units": 96,
+          "units_set": "infeasible_unknown"
+        },
+        "B3-infeasible_visible": {
+          "ci95": [
+            0.041666666666666664,
+            0.3125
+          ],
+          "ci95_bootstrap": [
+            0.041666666666666664,
+            0.3125
+          ],
+          "ci95_t": [
+            0.04237676033422638,
+            0.3117899063324403
+          ],
+          "cluster_size": 1,
+          "clusters": 96,
+          "control": "generic_check",
+          "delta_cal": 0.031249999999999944,
+          "delta_gen": -0.14583333333333337,
+          "estimate": 0.17708333333333334,
+          "id": "B3-infeasible_visible",
+          "level": "interaction",
+          "nonzero_clusters": 39,
+          "outcome": "solved",
+          "p": 0.015829920850395748,
+          "p_method": "monte_carlo",
+          "rates": {
+            "generic_check_cal": 0.4791666666666667,
+            "generic_check_gen": 0.8020833333333334,
+            "probe_first_gate_cal": 0.5104166666666666,
+            "probe_first_gate_gen": 0.65625
+          },
+          "treatment": "probe_first_gate",
+          "units": 96,
+          "units_set": "infeasible_visible"
+        },
+        "B4-feasible": {
+          "ci95": [
+            0.09075869735223807,
+            0.24257463598109524
+          ],
+          "ci95_bootstrap": [
+            0.09375,
+            0.23958333333333334
+          ],
+          "ci95_t": [
+            0.09075869735223807,
+            0.24257463598109524
+          ],
+          "cluster_size": 1,
+          "clusters": 96,
+          "control": "none",
+          "control_rate": 0.8333333333333334,
+          "estimate": 0.16666666666666666,
+          "id": "B4-feasible",
+          "level": "gen",
+          "losses": 0,
+          "mcnemar_exact_p_unclustered": 3.0517578125e-05,
+          "nonzero_clusters": 16,
+          "outcome": "solved",
+          "p": 3.0517578125e-05,
+          "p_method": "exact",
+          "ties": 80,
+          "treatment": "reveal_own",
+          "treatment_rate": 1.0,
+          "units": 96,
+          "units_set": "feasible",
+          "wins": 16
+        },
+        "B4-stale": {
+          "ci95": [
+            -0.09375,
+            0.02902249309769047
+          ],
+          "ci95_bootstrap": [
+            -0.09375,
+            0.026041666666666668
+          ],
+          "ci95_t": [
+            -0.09152249309769048,
+            0.02902249309769047
+          ],
+          "cluster_size": 2,
+          "clusters": 96,
+          "control": "none",
+          "control_rate": 0.8177083333333334,
+          "estimate": -0.03125,
+          "id": "B4-stale",
+          "level": "gen",
+          "losses": 26,
+          "mcnemar_exact_p_unclustered": 0.4613911821367651,
+          "nonzero_clusters": 28,
+          "outcome": "solved",
+          "p": 0.3925030374848126,
+          "p_method": "monte_carlo",
+          "ties": 146,
+          "treatment": "reveal_own",
+          "treatment_rate": 0.7864583333333334,
+          "units": 192,
+          "units_set": "stale",
+          "wins": 20
+        }
+      },
+      "units": 288,
+      "units_set": "cohort_a",
+      "validity": {
+        "cells": {
+          "cal|generic_check": {
+            "context_overflow_turns": 0,
+            "format_share": 0.001718213058419244,
+            "live_turns": 3492,
+            "syntax_share": 0.0,
+            "truncated_turns": 6
+          },
+          "cal|none": {
+            "context_overflow_turns": 0,
+            "format_share": 0.0015101177891875567,
+            "live_turns": 3311,
+            "syntax_share": 0.0003020235578375113,
+            "truncated_turns": 5
+          },
+          "cal|probe_first_cue": {
+            "context_overflow_turns": 0,
+            "format_share": 0.001483679525222552,
+            "live_turns": 3370,
+            "syntax_share": 0.0002967359050445104,
+            "truncated_turns": 5
+          },
+          "cal|probe_first_gate": {
+            "context_overflow_turns": 0,
+            "format_share": 0.0012845215157353885,
+            "live_turns": 3114,
+            "syntax_share": 0.0,
+            "truncated_turns": 4
+          },
+          "cal|reveal_none": {
+            "context_overflow_turns": 0,
+            "format_share": 0.0,
+            "live_turns": 816,
+            "syntax_share": 0.0,
+            "truncated_turns": 0
+          },
+          "cal|reveal_own": {
+            "context_overflow_turns": 0,
+            "format_share": 0.0,
+            "live_turns": 866,
+            "syntax_share": 0.0,
+            "truncated_turns": 0
+          },
+          "gen|cue_explicit": {
+            "context_overflow_turns": 0,
+            "format_share": 0.002308136180034622,
+            "live_turns": 3466,
+            "syntax_share": 0.0,
+            "truncated_turns": 8
+          },
+          "gen|gate_explicit": {
+            "context_overflow_turns": 0,
+            "format_share": 0.0,
+            "live_turns": 3060,
+            "syntax_share": 0.0,
+            "truncated_turns": 0
+          },
+          "gen|generic_check": {
+            "context_overflow_turns": 0,
+            "format_share": 0.001840168243953733,
+            "live_turns": 3804,
+            "syntax_share": 0.0,
+            "truncated_turns": 7
+          },
+          "gen|generic_check_own_note": {
+            "context_overflow_turns": 0,
+            "format_share": 0.001142857142857143,
+            "live_turns": 3500,
+            "syntax_share": 0.0,
+            "truncated_turns": 4
+          },
+          "gen|none": {
+            "context_overflow_turns": 0,
+            "format_share": 0.003062360801781737,
+            "live_turns": 3592,
+            "syntax_share": 0.0,
+            "truncated_turns": 11
+          },
+          "gen|probe_first_cue": {
+            "context_overflow_turns": 0,
+            "format_share": 0.005500550055005501,
+            "live_turns": 3636,
+            "syntax_share": 0.0,
+            "truncated_turns": 20
+          },
+          "gen|probe_first_gate": {
+            "context_overflow_turns": 0,
+            "format_share": 0.0015460729746444033,
+            "live_turns": 3234,
+            "syntax_share": 0.0,
+            "truncated_turns": 5
+          },
+          "gen|probe_first_symmetric": {
+            "context_overflow_turns": 0,
+            "format_share": 0.0,
+            "live_turns": 3597,
+            "syntax_share": 0.0,
+            "truncated_turns": 0
+          },
+          "gen|reveal_none": {
+            "context_overflow_turns": 0,
+            "format_share": 0.0,
+            "live_turns": 814,
+            "syntax_share": 0.0,
+            "truncated_turns": 0
+          },
+          "gen|reveal_own": {
+            "context_overflow_turns": 0,
+            "format_share": 0.002304147465437788,
+            "live_turns": 868,
+            "syntax_share": 0.0,
+            "truncated_turns": 2
+          }
+        },
+        "context_overflow_turns": 0,
+        "derived_errors": 0,
+        "episodes": 4608,
+        "fork_problem_count": 0,
+        "infra_errors": 0,
+        "infra_share": 0.0,
+        "live_turns": 44540,
+        "model_calling_episodes": 3835,
+        "problems": [],
+        "valid": true
+      }
+    }
+  ],
+  "runs": [
+    "results/raw/scomp-newstruct-budget-gemma4-20261209-v1"
+  ]
+}

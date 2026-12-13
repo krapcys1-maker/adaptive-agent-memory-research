@@ -1,0 +1,19 @@
+{
+  "repository": "https://github.com/krapcys1-maker/stale-notes-llm-agents",
+  "commit": "cbd9da5e4abf717ca714ab6d82222a60caf4ca69",
+  "doi": "10.5281/zenodo.25143782",
+  "licence": "CC-BY-4.0",
+  "note": "Unmodified copies of the files that claims.json names as its sources. The code, protocols, task files, registry and remaining aggregates are in the source repository.",
+  "sha256": {
+    "CITATION.cff": "b0c2571ea7ccdb18869880b0fd469f2ab4967fd8a51cce4073e63616580d38f5",
+    "claims.json": "a5813934ff1a2e0513dc0d3a632d0ab36b31197b6be5a2ed5716ff5c3ef6cdaa",
+    "docs/audits/why-symmetric-2026-12-13/ack_rates.csv": "f2d0fa6346747417e3bb8e4addf55b6c52ec5347cb6c7097820082bbe5617b16",
+    "docs/audits/why-symmetric-2026-12-13/failures_haiku.csv": "1c87e068040fe80ce30d6f1756ec00b207329f62415a2861c15f4f9b6373ae4a",
+    "results/analysis/list-order-20261212/list-order.json": "94a59a8b5fee9cf20306d586df96959dd3498459dd9e02c72373907c2abbbec4",
+    "results/analysis/newstruct-budget-gemma4-2026-12-09/newstruct-budget.json": "fa2f2cf55b13f508d6410b7bcc7969894f74bcc873c39286dd34652d1ee0840c",
+    "results/analysis/newstruct-budget-haiku-2026-12-10/newstruct-budget.json": "c4604e2ee098985a357abd1289f5b9ad9049f8cc356f164c5ecace570e4ec79b",
+    "results/analysis/newstruct-budget-qwen35-20261209/newstruct-budget.json": "0452557aba37988e4c23d55a916e75f858c0425298d17599c9c3f48f19b6ce43",
+    "results/analysis/newstruct-confirm-local-qwen35-20261210/newstruct-confirm-local.json": "6b1940d5bb7669016d6f75be49c2d0aa3aa51aaa1266d443f03c2f682ab77e49",
+    "results/analysis/newstruct-confirm-v2-haiku-20261213/newstruct-confirm-v2.json": "08df13c55f546fdbb35b9eb416ee4a544a14d50ad32ccf993b050ad1d8a10b83"
+  }
+}

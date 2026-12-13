@@ -19,7 +19,7 @@ Status (updated 22 November 2026; plan written 15 November 2026). Measured so fa
    - Check the action syntax of any bank first: 90–92% of trajectories in three public ALFWorld banks contain an action that does not match the current syntax templates.
    - CPU tools for both checks are in `tools/alfworld_cpu/`.
    - Possible directions, with their trade-offs, are in [docs/research-map/DIRECTIONS.md](docs/research-map/DIRECTIONS.md).
-6. Diagnostic overlays: polluted bank, stale entry, cold start, growing bank.
+6. Diagnostic overlays: polluted bank, stale entry, cold start, growing bank. Report valid and stale entries separately; the reason is in the [stale-notes study](data/lab/stale-notes-v1/README.md).
 
 ## Stage 1: the ladder (development data)
 
