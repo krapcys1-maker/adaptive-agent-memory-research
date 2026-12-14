@@ -200,7 +200,8 @@ def main():
         chosen += uniq[: a.per_type]
 
     jobs = [(os.path.join(root, *t.split("/"), "game.tw-pddl"), t) for t in chosen]
-    with Pool(a.workers) as p:
+    # a worker is restarted after 5 chunks of 4 games: TextWorld keeps a 34.7 MB library copy per loaded game until it exits
+    with Pool(a.workers, maxtasksperchild=5) as p:
         bank = p.map(replay, jobs, chunksize=4)
     bad = [b["task"] for b in bank if not (b["won"] and b["all_admissible"])]
     bank = [b for b in bank if b["won"] and b["all_admissible"]]

@@ -1,0 +1,67 @@
+{
+ "task": "autolab SYN-IC",
+ "published": [
+  {
+   "path": "README.md",
+   "target": "tests/fixtures/autolab-synthetic-instrument-check-audit/README.md",
+   "sha256": "f4bdeddb11f497af8590de5cab7ae97170c02d0e4e4ad1dfe267d08f10295bdb",
+   "sha256_source": "f4bdeddb11f497af8590de5cab7ae97170c02d0e4e4ad1dfe267d08f10295bdb",
+   "bytes": 5860,
+   "edits": [
+    "none"
+   ]
+  },
+  {
+   "path": "knowledge.jsonl",
+   "target": "tests/fixtures/autolab-synthetic-instrument-check-audit/knowledge.jsonl",
+   "sha256": "5435b9615384307a285f5306bf4405987d54a10ec0eb7b4285aa94b81edb40d1",
+   "sha256_source": "5435b9615384307a285f5306bf4405987d54a10ec0eb7b4285aa94b81edb40d1",
+   "bytes": 39714,
+   "edits": [
+    "none"
+   ]
+  },
+  {
+   "path": "PROVENANCE.json",
+   "target": "tests/fixtures/autolab-synthetic-instrument-check-audit/PROVENANCE.json",
+   "sha256": "77f2218bc1d0fb595efb92f3cdc6ae70e0668da1014520adb359b2b675cd0403",
+   "sha256_source": "77f2218bc1d0fb595efb92f3cdc6ae70e0668da1014520adb359b2b675cd0403",
+   "bytes": 2019,
+   "edits": [
+    "none"
+   ]
+  },
+  {
+   "path": "verify_provenance.py",
+   "target": "tests/fixtures/autolab-synthetic-instrument-check-audit/verify_provenance.py",
+   "sha256": "e5479cfbdc7bf8dc26894da0081a9f7b1887d256110e28eb746559ebcb847408",
+   "sha256_source": "e5479cfbdc7bf8dc26894da0081a9f7b1887d256110e28eb746559ebcb847408",
+   "bytes": 1500,
+   "edits": [
+    "none"
+   ]
+  },
+  {
+   "path": "per_unit.csv",
+   "target": "tests/fixtures/autolab-synthetic-instrument-check-audit/per_unit.csv",
+   "sha256": "71c23941b6291ed36001834a65708ca8d54cb933f9d1a1bf3d196073e1c2208c",
+   "sha256_source": "71c23941b6291ed36001834a65708ca8d54cb933f9d1a1bf3d196073e1c2208c",
+   "bytes": 11936,
+   "edits": [
+    "none"
+   ]
+  },
+  {
+   "path": "NV_BASELINE.json",
+   "target": "tests/fixtures/autolab-synthetic-instrument-check-audit/NV_BASELINE.json",
+   "sha256": "82305c3b7ff102bede5c007e42f6607b224f9b2265dda891ebeb83d34b7221f3",
+   "sha256_source": "82305c3b7ff102bede5c007e42f6607b224f9b2265dda891ebeb83d34b7221f3",
+   "bytes": 2165,
+   "edits": [
+    "none"
+   ]
+  }
+ ],
+ "private": [],
+ "paths_are_relative": true
+}

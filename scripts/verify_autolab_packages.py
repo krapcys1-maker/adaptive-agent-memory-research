@@ -134,6 +134,10 @@ LEVEL_EN = {"rozwojowy": "developmental", "zreplikowany": "replicated", "history
 # status unchanged and defer every forecast with this reason
 INSTRUMENT_CHECK = "instrument_check"
 INSTRUMENT_CHECK_DEFERRAL = "kontrola instrumentu: skuteczność opisowo"
+# result_audit.py (lab, 2026-12-14): the audit of a finished result by a model of another family, made from the raw records
+# after the program ended. It is an object of kind audit, but not the program's Auditor
+RESULT_AUDIT_BY = "refuter"
+RESULT_AUDIT_CAVEATS_MAX = 8
 # instrument_check.result: the primary measure of an instrument check (contrast names "a − b", bootstrap defaults, rule ops)
 IC_SEP = " − "
 IC_N_BOOT, IC_SEED = 10000, 20261201
@@ -185,6 +189,13 @@ def audit_problems(code: Optional[Dict[str, Any]], arm: Any) -> List[str]:
     for key in ("payload", "checks", "measurement_sensitivity", "per_arm", arm, "problems"):
         node = node.get(key) if isinstance(node, dict) else None
     return [x for x in node if isinstance(x, str)] if isinstance(node, list) else []
+
+
+def is_role_audit(o: Dict[str, Any]) -> bool:
+    """An audit by a model role of the program (Auditor, instrument reviewer): not the code audit, and not the later audit of
+    the finished result by another model, which no verdict of the program was computed from."""
+    by = str(o["payload"].get("by") or "")
+    return not by.startswith("code") and by != RESULT_AUDIT_BY
 
 
 def is_instrument_check(protocol: Any) -> bool:
@@ -716,30 +727,86 @@ def is_separator(cells: List[str]) -> bool:
     return all(re.fullmatch(r":?-{3,}:?", c) for c in cells)
 
 
+INTERVAL_HEAD = re.compile(r"\d+\.\d% interval \(z = \d+\.\d{3}\)")
 INTERVAL = re.compile(r"\[(" + NUMBER + r")[,;] (" + NUMBER + r")\]")
 PROCESS_EN = re.compile(r"process: (\S+) per step, arm \u2212 placebo (" + NUMBER + r") \[(" + NUMBER + r"), (" + NUMBER + r")\]")
 PROCESS_PL = re.compile(r"proces: (\S+)(?: na krok wariant \u2212 placebo)? (" + NUMBER + r") \[(" + NUMBER + r"); (" + NUMBER + r")\]")
 
 
+_PRE = r"( \(kryterium ustalone przed pomiarem\))?"
+_NUM = r"([+-]?[\d.]+)"
+
+
+def _pre(g: Optional[str]) -> str:
+    return " (pre-registered criterion)" if g else ""
+
+
+# sentences of experiment.process_problems on counters that some episodes do not report; the named groups are the figures of
+# the counter's coverage (pairs = compared pairs, variant / placebo = episodes of each arm with a reading)
+COVERAGE_PL = [re.compile(x) for x in (
+    r"proces: kryterium (?P<k>\S+)" + _PRE + r" niepoliczalne — licznik nieobecny w rekordach polecenia"
+    r"(?: \(zgłoszony w (?P<variant>\d+)/(?P<pairs>\d+) rekordach wariantu i (?P<placebo>\d+)/(?P<pairs2>\d+) placebo\))?; "
+    r"neutralność placebo niesprawdzona",
+    r"proces: kryterium (?P<k>\S+)" + _PRE + r" policzone tylko na (?P<complete_pairs>\d+)/(?P<pairs>\d+) parach z licznikiem w obu "
+    r"ramionach — brakujące odczyty mogą skrywać artefakt",
+    r"proces: licznik formatu (?P<k>\S+)" + _PRE + r" zgłaszany tylko przez jedno ramię \((?P<side>wariant|placebo): (?P<one>\d+)/"
+    r"(?P<pairs>\d+) rekordów, drugie ramię: 0\) — brak odczytu w drugim ramieniu może skrywać artefakt dekodowania; treść i format "
+    r"nie są rozdzielone",
+    r"proces: licznik formatu (?P<k>\S+) zgłaszany tylko czasem — (?P<complete_pairs>\d+)/(?P<pairs>\d+) par z odczytem w obu ramionach "
+    r"\(wariant (?P<variant>\d+)/(?P<pairs2>\d+), placebo (?P<placebo>\d+)/(?P<pairs3>\d+)\) — brakujące odczyty mogą skrywać artefakt "
+    r"dekodowania",
+)]
+
+# export.PROBLEM_EN: the English README wording of the lab's measurement problems
+PROBLEM_EN: List[Tuple[Any, Callable[[Any], str]]] = [
+    (re.compile(r"kontrakt ramienia (\S+): (\S+) (.+?) złamany w (\d+)/(\d+) rekordach \(np\. (.+)\)"),
+     lambda m: "arm contract of %s: %s %s broken in %s/%s records (e.g. %s) — the arm did not do what its pre-registered description "
+               "says" % m.groups()),
+    (re.compile(r"proces: (\S+) na krok wariant − placebo " + _NUM + r" \[" + _NUM + "; " + _NUM + r"\] > " + _NUM + _PRE +
+                r" — treść i format/proces nie są rozdzielone"),
+     lambda m: "process: %s per step, arm − placebo %s [%s, %s] > %s%s — content and format/process effects are not separated"
+               % (m[1], m[2], m[3], m[4], m[5], _pre(m[6]))),
+    (re.compile(r"proces: (\S+) na krok wariant − placebo " + _NUM + r" \[" + _NUM + "; " + _NUM + r"\] nierozstrzygnięty — przedział "
+                r"nie mieści się w ±" + _NUM + _PRE + r"; neutralność placebo niewykazana"),
+     lambda m: "process: %s per step, arm − placebo %s [%s, %s] unresolved — the interval is not within ±%s%s; placebo neutrality not "
+               "shown" % (m[1], m[2], m[3], m[4], m[5], _pre(m[6]))),
+    (COVERAGE_PL[0],
+     lambda m: "process: criterion %s%s cannot be computed — the counter is absent from the command's records%s; placebo neutrality not "
+               "checked" % (m["k"], _pre(m[2]), " (reported in %s/%s arm records and %s/%s placebo records)"
+                            % (m["variant"], m["pairs"], m["placebo"], m["pairs"]) if m["variant"] else "")),
+    (COVERAGE_PL[1],
+     lambda m: "process: criterion %s%s computed on %s/%s pairs only (the counter is missing in the other records) — missing readings may "
+               "hide an artefact" % (m["k"], _pre(m[2]), m["complete_pairs"], m["pairs"])),
+    (COVERAGE_PL[2],
+     lambda m: "process: format counter %s%s reported by one compared arm only (%s: %s/%s records, the other arm: 0) — the missing readings "
+               "may hide a decoding artefact; content and format are not separated"
+               % (m["k"], _pre(m[2]), "arm" if m["side"] == "wariant" else "placebo", m["one"], m["pairs"])),
+    (COVERAGE_PL[3],
+     lambda m: "process: format counter %s reported only sometimes — %s/%s pairs with a reading in both arms (arm %s/%s, placebo %s/%s) — the "
+               "missing readings may hide a decoding artefact"
+               % (m["k"], m["complete_pairs"], m["pairs"], m["variant"], m["pairs"], m["placebo"], m["pairs"])),
+]
+
+
+REVIEW_COVERAGE_PL = re.compile(r"recenzja instrumentu objęła (\d+) z (\d+) znaków kodu; tylko w części: (.+?)(?: i (\d+) in\.)?$")
+
+
+def review_coverage_en(text: Any) -> Optional[str]:
+    """experiment.coverage_caveat_en: the caveat on a partly read instrument in English, with bare file names (programs from before
+    2026-12-14 stored full paths and no English text). None = another caveat."""
+    m = REVIEW_COVERAGE_PL.match(str(text or ""))
+    if m is None:
+        return None
+    return ("Before the measurement the instrument reviewers saw %s of %s characters of the instrument code; seen only in part: %s%s"
+            % (m[1], m[2], ", ".join(re.split(r"[\\/]", f)[-1] for f in m[3].split(", ")), " and %s more" % m[4] if m[4] else ""))
+
+
 def problem_en(x: str) -> str:
-    """export._problem_en for the process problems (the English README wording of a Polish problem text)."""
-    pre = r"( \(kryterium ustalone przed pomiarem\))?"
-    num = r"([+-]?[\d.]+)"
-    m = re.fullmatch(r"proces: (\S+) na krok wariant \u2212 placebo " + num + r" \[" + num + "; " + num + r"\] > " + num + pre +
-                     r" \u2014 tre\u015b\u0107 i format/proces nie s\u0105 rozdzielone", x)
-    if m:
-        return ("process: %s per step, arm \u2212 placebo %s [%s, %s] > %s%s \u2014 content and format/process effects are not separated"
-                % (m[1], m[2], m[3], m[4], m[5], " (pre-registered criterion)" if m[6] else ""))
-    m = re.fullmatch(r"proces: (\S+) na krok wariant \u2212 placebo " + num + r" \[" + num + "; " + num + r"\] nierozstrzygni\u0119ty \u2014 przedzia\u0142 "
-                     r"nie mie\u015bci si\u0119 w \u00b1" + num + pre + r"; neutralno\u015b\u0107 placebo niewykazana", x)
-    if m:
-        return ("process: %s per step, arm \u2212 placebo %s [%s, %s] unresolved \u2014 the interval is not within \u00b1%s%s; placebo "
-                "neutrality not shown" % (m[1], m[2], m[3], m[4], m[5], " (pre-registered criterion)" if m[6] else ""))
-    m = re.fullmatch(r"proces: kryterium (\S+)" + pre + r" niepoliczalne \u2014 licznik nieobecny w rekordach polecenia; neutralno\u015b\u0107 "
-                     r"placebo niesprawdzona", x)
-    if m:
-        return ("process: criterion %s%s cannot be computed \u2014 the counter is absent from the command's records; placebo "
-                "neutrality not checked" % (m[1], " (pre-registered criterion)" if m[2] else ""))
+    """export._problem_en: the English README wording of a measurement problem; an unknown text stays as it is."""
+    for rx, english in PROBLEM_EN:
+        m = rx.fullmatch(x)
+        if m:
+            return english(m)
     return x
 
 
@@ -749,7 +816,7 @@ def problem_kind(text: str) -> Optional[Tuple[str, str]]:
         return ("coverage", "")
     if text.startswith("proces: kryteria "):
         return ("criteria_not_computed", "")
-    m = re.match(r"proces: kryterium (\S+)", text) or re.match(r"proces: (\S+)", text)
+    m = re.match(r"proces: (?:kryterium|licznik formatu) (\S+)", text) or re.match(r"proces: (\S+)", text)
     if m:
         return ("process", m.group(1))
     if text.startswith("skuteczno\u015b\u0107 placebo"):
@@ -1214,24 +1281,33 @@ class Verifier:
         return crit, behaviour, rule
 
     def balance(self, cycle: Any, seed0: int, treatments: List[str], crit: Dict[str, Any], behaviour: set, rule: str,
-                keys: List[str], pair_coverage: bool = False) -> Dict[str, Any]:
-        """experiment.process_balance over per_unit.csv (records of the first seed with numeric steps)."""
+                keys: List[str], pair_coverage: bool = False, per_episode: Optional[Set[str]] = None) -> Dict[str, Any]:
+        """experiment.process_balance over per_unit.csv (records of the first seed with numeric steps).
+
+        ``per_episode`` None = the lab's rule until 2026-12-14: every counter is divided by the steps, and in the rates an
+        episode without a reading counts as zero. A set = the rule since then: these metrics are means per episode, with a
+        tolerance relative to the placebo's mean, and only episodes with a reading count."""
         t = self.table
         analysed = self.run_units(cycle)
-        rows_seed0 = {k: v for k, v in t.rows.items() if k[0] == cycle and k[3] == seed0 and k[1] in analysed}
+        rows = {k: v for k, v in t.rows.items() if k[0] == cycle and k[3] == seed0 and k[1] in analysed}
         by: Dict[str, Dict[str, Dict[str, Any]]] = {}
-        for (cyc, unit, arm, seed), v in rows_seed0.items():
+        for (cyc, unit, arm, seed), v in rows.items():
             if t.is_number(v.get(STEPS)):
                 by.setdefault(arm, {})[unit] = v
         present = {c for c in t.columns if any(v.get(c) is not None for k, v in t.rows.items() if k[0] == cycle and k[1] in analysed)}
         missing = sorted(k for k in crit if k not in present)
         pl = by.get(self.placebo()) or {}
 
-        def rate(ms: Dict[str, Dict[str, Any]], units: Sequence[str], k: str) -> float:
-            st = sum(float(ms[u].get(STEPS) or 0) for u in units)
-            return sum(float(ms[u].get(k) or 0) for u in units) / st if st else 0.0
+        def ratio(ms: Dict[str, Dict[str, Any]], units: Sequence[str], k: str) -> float:
+            """Sum of the metric over the episodes divided by their steps, or by their number."""
+            if per_episode is not None:
+                units = [u for u in units if t.is_number(ms[u].get(k))]
+            den = float(len(units)) if k in (per_episode or ()) else sum(float(ms[u].get(STEPS) or 0) for u in units)
+            return sum(float(ms[u].get(k) or 0) for u in units) / den if den else 0.0
 
-        rates = {a: {k: rate(ms, list(ms), k) for k in keys} for a, ms in by.items()}
+        # since 2026-12-14 a counter that an arm never reports has no rate there (it was 0)
+        rates = {a: {k: ratio(ms, list(ms), k) for k in keys if per_episode is None or any(t.is_number(m.get(k)) for m in ms.values())}
+                 for a, ms in by.items()}
         rng = random.Random(LAB_BOOT_SEED)
         per_arm: Dict[str, Dict[str, Any]] = {}
         for a in treatments:
@@ -1244,6 +1320,7 @@ class Verifier:
             for k in keys:
                 tol = crit.get(k, LAB_PROCESS_TOL)
                 fmt = k in crit or (k not in behaviour and any(x in k.lower() for x in FORMAT_MARKERS))
+                cov = None
                 if pair_coverage:
                     cu = [u for u in units if t.is_number(ms[u].get(k)) and t.is_number(pl[u].get(k))]
                     cov = {
@@ -1271,26 +1348,30 @@ class Verifier:
                         out[k] = {"diff": None, "ci": None, "tolerance": tol, "preregistered": True, "format_counter": True,
                                   "imbalanced": False, "state": "not_computable"}
                         continue
-                    use, smp, cov = units, samples, None
-                d = rate(ms, use, k) - rate(pl, use, k)
-                bs = sorted(rate(ms, s, k) - rate(pl, s, k) for s in smp)
+                    use, smp = units, samples
+                base = ratio(pl, use, k)
+                per_ep = per_episode is not None and k in per_episode
+                if per_ep and base:
+                    tol = round(tol * abs(base), 4)
+                d = ratio(ms, use, k) - base
+                bs = sorted(ratio(ms, s, k) - ratio(pl, s, k) for s in smp)
                 lo, hi = bs[int(0.025 * LAB_BOOT_N)], bs[int(0.975 * LAB_BOOT_N) - 1]
                 imb = abs(d) > tol and not lo <= 0 <= hi
                 state = "imbalanced" if imb else "balanced" if (-tol <= lo and hi <= tol) else "unresolved"
                 entry: Dict[str, Any] = {"diff": d, "ci": (lo, hi), "tolerance": tol, "preregistered": k in crit,
                                          "format_counter": fmt, "imbalanced": imb, "state": state,
+                                         "per": "episode" if per_ep else None,
                                          "rule": rule if k in crit and rule != "equivalence" else None}
-                if pair_coverage and cov is not None and len(use) < len(units):
+                if cov is not None and len(use) < len(units):
                     entry["coverage"] = cov
                 out[k] = entry
             per_arm[a] = out
-        n_seed0 = len(rows_seed0)
         covered = sum(len(ms) for ms in by.values())
         not_comp = (sorted(set(missing) | {k for out_ in per_arm.values() for k, v in out_.items()
                                            if k in crit and v["state"] == "not_computable"})
                     if pair_coverage else missing)
         return {"rates": rates, "per_arm": per_arm, "missing": missing, "not_computable": not_comp,
-                "coverage": covered / n_seed0 if n_seed0 else None, "has_placebo": bool(pl), "by": by}
+                "coverage": covered / len(rows) if rows else None, "has_placebo": bool(pl), "by": by}
 
     @staticmethod
     def process_problem(v: Dict[str, Any]) -> bool:
@@ -1411,13 +1492,36 @@ class Verifier:
         # audit cannot switch the verifier back to the legacy computation by omitting its `coverage` keys (review I4)
         has_pair_coverage = (any("coverage" in b for per in (pb.get("per_arm") or {}).values() for b in per.values())
                              or PER_EPISODE_HEADING in self.readme_lines)
-        bal = self.balance(cycle, seed0, treatments, crit, behaviour, rule, keys, pair_coverage=has_pair_coverage)
+
+        def balance(per_episode: Optional[Set[str]], pairs: bool) -> Dict[str, Any]:
+            return self.balance(cycle, seed0, treatments, crit, behaviour, rule, keys, pair_coverage=pairs, per_episode=per_episode)
+
+        not_per_step = {k for k in declared_keys if not self.is_per_step_counter(k, pb)}
+        bal = None
+        if "per_episode" in pb:
+            bal = balance(not_per_step, True)
+        elif has_pair_coverage and not not_per_step:
+            # without a per-episode metric the audit does not say which rule counted its missing readings (see
+            # ``balance``): the newer rule is taken only when it gives every declared rate
+            newer = balance(set(), True)
+            if self.same_rates(pb, newer, keys):
+                bal = newer
+        current = bal is not None
+        if bal is None:
+            bal = balance(None, has_pair_coverage)
+        if "per_episode" in pb:
+            rep.check("%s: process_balance.per_episode = the metrics that are not events per step %s" % (tag, sorted(not_per_step)),
+                      pb.get("per_episode") == sorted(not_per_step), "declared %s" % pb.get("per_episode"))
+        if current:
+            rep.check("%s: process_balance.rates lists for each arm exactly the counters it reports" % tag, self.same_counters(pb, bal, keys),
+                      "a counter without a reading in an arm has no rate there, not zero")
         for arm, values in (pb.get("rates") or {}).items():
             for k, declared in values.items():
                 if k not in keys:
                     continue
                 got = bal["rates"].get(arm, {}).get(k)
-                rep.check("%s: process_balance.rates[%s][%s] = %s (step-weighted)" % (tag, arm, k, declared), agrees(got, declared, 4),
+                how = "mean per episode" if current and k in not_per_step else "step-weighted"
+                rep.check("%s: process_balance.rates[%s][%s] = %s (%s)" % (tag, arm, k, declared, how), agrees(got, declared, 4),
                           "recomputed %s" % (None if got is None else "%.4f" % got))
         rep.check("%s: process_balance.rates lists the arms with steps" % tag, sorted(pb.get("rates") or {}) == sorted(bal["rates"]),
                   "declared %s, recomputed %s" % (sorted(pb.get("rates") or {}), sorted(bal["rates"])))
@@ -1447,6 +1551,15 @@ class Verifier:
                     expected.setdefault(arm, []).append(("process", k))
         self.process.setdefault("_balance", {})[audit["id"]] = bal
 
+    @staticmethod
+    def same_counters(pb: Dict[str, Any], bal: Dict[str, Any], keys: List[str]) -> bool:
+        declared = {a: {k for k in v if k in keys} for a, v in (pb.get("rates") or {}).items()}
+        return declared == {a: set(v) for a, v in bal["rates"].items()}
+
+    def same_rates(self, pb: Dict[str, Any], bal: Dict[str, Any], keys: List[str]) -> bool:
+        return self.same_counters(pb, bal, keys) and all(
+            agrees(bal["rates"][a][k], x, 4) for a, v in (pb.get("rates") or {}).items() for k, x in v.items() if k in keys)
+
     def check_counter(self, field: str, body: Dict[str, Any], v: Dict[str, Any]) -> None:
         rep = self.rep
         boot = "lab default bootstrap: seed %d, %d replicates, units resampled with replacement; the package does not state them" % (LAB_BOOT_SEED, LAB_BOOT_N)
@@ -1454,7 +1567,8 @@ class Verifier:
             rep.check("%s.diff = %s (not computable)" % (field, body.get("diff")), body.get("diff") is None and body.get("ci") is None,
                       "the counter has no value in per_unit.csv")
         else:
-            rep.check("%s.diff = %s (variant - placebo, step-weighted)" % (field, body.get("diff")), agrees(v["diff"], body.get("diff"), 4), "recomputed %.4f" % v["diff"])
+            how = "mean per episode" if v.get("per") else "step-weighted"
+            rep.check("%s.diff = %s (variant - placebo, %s)" % (field, body.get("diff"), how), agrees(v["diff"], body.get("diff"), 4), "recomputed %.4f" % v["diff"])
             dci = body.get("ci") or [None, None]
             exact = agrees(v["ci"][0], dci[0], 4) and agrees(v["ci"][1], dci[1], 4)
             if exact:
@@ -1470,7 +1584,7 @@ class Verifier:
         for key in ("tolerance", "preregistered", "format_counter", "imbalanced", "state"):
             if key in body:
                 ok = agrees(float(v[key]), body[key], 4) if key == "tolerance" and isinstance(body[key], (int, float)) else body[key] == v[key]
-                why = {"tolerance": "the criterion's tolerance, else the lab default %s" % LAB_PROCESS_TOL,
+                why = {"tolerance": "the criterion's tolerance, else the lab default %s%s" % (LAB_PROCESS_TOL, " of the placebo's mean" if v.get("per") else ""),
                        "preregistered": "the counter is a format criterion of the program",
                        "format_counter": "criterion, or a name with a format marker %s and not a behaviour counter" % (FORMAT_MARKERS,),
                        "imbalanced": "|diff| > tolerance and the interval excludes 0",
@@ -1481,11 +1595,13 @@ class Verifier:
         if "coverage" in body or v.get("coverage"):
             rep.check("%s.coverage = %s" % (field, body.get("coverage")), body.get("coverage") == v.get("coverage"),
                       "recomputed %s" % (v.get("coverage"),))
+        if "per" in body or v.get("per"):
+            rep.check("%s.per = %s" % (field, body.get("per")), body.get("per") == v.get("per"), "recomputed %s" % v.get("per"))
         if "one_sided" in body or v.get("one_sided"):
             rep.check("%s.one_sided = %s" % (field, body.get("one_sided")), body.get("one_sided") == v.get("one_sided"),
                       "recomputed %s" % (v.get("one_sided"),))
         for key in sorted(set(body) - {"diff", "ci", "tolerance", "preregistered", "format_counter", "imbalanced",
-                                       "state", "rule", "coverage", "one_sided"}):
+                                       "state", "rule", "coverage", "one_sided", "per"}):
             rep.nv("%s.%s" % (field, key), "a field no lab rule mirrored here computes")
 
     def compare_problems(self, field: str, declared: List[str], expected: List[Tuple[str, str]], info: Dict[str, Any], arm: str,
@@ -1515,7 +1631,7 @@ class Verifier:
         """Check the '<counter> +d [lo, hi]' figures of a process sentence (Polish or English) against the recomputation."""
         m = PROCESS_PL.search(text) or PROCESS_EN.search(text)
         if not m:
-            return False
+            return self.claim_coverage(field, text, cycle, arm)
         counter, d, lo, hi = m.groups()
         bal = self.balance_for(cycle)
         v = (bal or {}).get("per_arm", {}).get(arm, {}).get(counter) if bal else None
@@ -1525,6 +1641,19 @@ class Verifier:
         # the lab formats the stored 4-place values (experiment.process_problems), so round to 4 places first
         self.rep.check("%s: %s %s [%s, %s]" % (field, counter, d, lo, hi), agrees(r4(v["diff"]), d) and agrees(r4(v["ci"][0]), lo) and agrees(r4(v["ci"][1]), hi),
                        "recomputed %.4f %s (lab default bootstrap)" % (v["diff"], show(v["ci"])))
+        return True
+
+    def claim_coverage(self, field: str, text: str, cycle: Any, arm: str) -> bool:
+        """The counts in a sentence on missing readings (Polish) against the recomputed coverage of the counter."""
+        m = next((x for x in (rx.fullmatch(text) for rx in COVERAGE_PL) if x), None)
+        v = ((self.balance_for(cycle) or {}).get("per_arm", {}).get(arm, {}).get(m["k"])) if m else None
+        if m is None or v is None:
+            return False
+        cov = v.get("coverage") or {}
+        one = "variant" if m.groupdict().get("side") == "wariant" else "placebo"
+        said = [(one if g == "one" else g.rstrip("23"), int(x)) for g, x in m.groupdict().items() if x and x.isdigit()]
+        ok = all(cov.get(g) == x for g, x in said) and ("side" not in m.groupdict() or v.get("one_sided") == one)
+        self.rep.check("%s: %s readings %s" % (field, m["k"], dict(said)), ok, "recomputed %s" % cov)
         return True
 
     def balance_for(self, cycle: Any) -> Optional[Dict[str, Any]]:
@@ -1669,7 +1798,7 @@ class Verifier:
             rep.check("%s (%s): predicted = hypothesis.predicted %s" % (tag, label, hp.get("predicted")), p.get("predicted") == hp.get("predicted"))
             rep.check("%s (%s): hypothesis = hypothesis.statement" % (tag, label), p.get("hypothesis") == hp.get("statement"))
             code = self.k.parent(f, "audit", lambda o: str(o["payload"].get("by", "")).startswith("code"))
-            role = self.k.parent(f, "audit", lambda o: not str(o["payload"].get("by", "")).startswith("code"))
+            role = self.k.parent(f, "audit", is_role_audit)
             audit_valid = bool(code) and code["payload"].get("verdict") == "valid"
             rp = role["payload"] if role else {}
             disputed_arms = {cl.get("arm") for cl in rp.get("claims") or [] if isinstance(cl, dict) and cl.get("arm")}
@@ -1679,6 +1808,10 @@ class Verifier:
                                hyp=hp if new_rule else None, ci=c["ci"], sesoi=float(rec["sesoi"] or 0.0))
             if new_rule:
                 rule = expected_state_verdict(hp, state, c["ci"], float(rec["sesoi"] or 0.0))[1] if audit_valid else "audyt kodu"
+                undermining = [x for x in audit_problems(code, p.get("arm")) if state not in SUPPORT or x.startswith(SUPPORT_UNDERMINING)]
+                # program._s_conclude since 2026-12-08: a measurement problem suspends the verdict; older findings name the plain rule
+                if undermining and want in ("supported", "refuted") and str(p.get("verdict_rule")).startswith("problem pomiaru"):
+                    want, rule = "inconclusive", "problem pomiaru (werdykt reguły: %s)" % want
                 rep.check("%s (%s): verdict = %s" % (tag, label, p.get("verdict")), p.get("verdict") == want,
                           "lab rule (program.hypothesis_verdict: code audit %s, role audit %s, predicted %s, expected_state %s, state %s) -> %s"
                           % (code["payload"].get("verdict") if code else None, rp.get("verdict"), hp.get("predicted"),
@@ -1785,7 +1918,8 @@ class Verifier:
             rep.check("report.findings %s = the finding object" % item.get("id"), ok)
         rep.check("report.findings lists every finding", sorted(x.get("id") for x in p.get("findings") or []) == sorted(fobj))
         order = [o["id"] for o in self.k.objects]
-        later = [d["id"] for d in self.k.kind("decision") if order.index(d["id"]) > order.index(obj["id"])]
+        first = self.replaced_report(obj)
+        later = [d["id"] for d in self.k.kind("decision") if order.index(d["id"]) > order.index(first["id"])]
         rep.check("report.decisions = every decision made before the report", sorted(p.get("decisions") or []) ==
                   sorted(d["id"] for d in self.k.kind("decision") if d["id"] not in later), "decisions after the report: %s" % later)
         for arm, body in (p.get("arms") or {}).items():
@@ -1817,6 +1951,82 @@ class Verifier:
                     "%d item(s), sha256 %s" % (len(value), hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()[:12]))
                 rep.nv("report: %s = %s" % (key, shown), "model-role activity and lab code provenance are not part of the published tables")
 
+    def replaced_report(self, obj: Dict[str, Any]) -> Dict[str, Any]:
+        """The program's own report. An audit of the finished result files a replacement report (result_audit._record) that may
+        only add caveats; every number, verdict and status must be the one of the report it replaces."""
+        rep = self.rep
+        own = {"caveats", "superseded_by_audit"}
+
+        def key(c: Dict[str, Any]) -> Tuple[Any, Any, Any]:
+            return c.get("cycle"), c.get("decision"), c.get("text")
+
+        while "superseded_by_audit" in obj["payload"]:
+            p, old = obj["payload"], self.k.parent(obj, "report")
+            audit = self.k.by_id.get(p["superseded_by_audit"] or "")
+            rep.check("%s: replaces a report because of %s, an audit of the result" % (obj["id"], p["superseded_by_audit"]),
+                      old is not None and audit is not None and audit["kind"] == "audit" and audit["payload"].get("by") == RESULT_AUDIT_BY)
+            if old is None:
+                break
+            q = old["payload"]
+            changed = sorted(k for k in (set(p) | set(q)) - own if k not in p or k not in q or p[k] != q[k])
+            rep.check("%s: only the caveats differ from %s" % (obj["id"], old["id"]), not changed, "changed: %s" % changed[:5] if changed else "")
+            kept = [key(c) for c in p.get("caveats") or []]
+            lost = [c for c in q.get("caveats") or [] if key(c) not in kept]
+            rep.check("%s: keeps every caveat of %s" % (obj["id"], old["id"]), not lost, "lost: %r" % short(str(lost[0].get("text"))) if lost else "")
+            obj = old
+        return obj
+
+    def result_audits(self) -> None:
+        """Audits of a finished result by another model (result_audit.py): the parts that per_unit.csv decides (the splits and
+        the causes of the failures must add up to the table), and that its objections reached the report. Its reasons stay a
+        model's opinion."""
+        rep = self.rep
+        report = self.k.one("report")
+        for a in self.k.kind("audit"):
+            p = a["payload"]
+            if p.get("by") != RESULT_AUDIT_BY:
+                continue
+            tag = "cycle %s %s (audit of the result)" % (a.get("cycle"), a["id"])
+            res = self.k.parent(a, "result")
+            if not rep.check("%s: audits a result of the package" % tag,
+                             res is not None and p.get("result") == res["id"] and res.get("cycle") == a.get("cycle"), "result %s" % p.get("result")):
+                continue
+            r = p.get("refutation") if isinstance(p.get("refutation"), dict) else {}
+            problems = [q for q in r.get("problems") or [] if isinstance(q, dict)]
+            critical = sum(1 for q in problems if q.get("severity") == "critical")
+            invalid = r.get("verdict") == "invalid"
+            rep.check("%s: verdict %s, %s" % (tag, p.get("verdict"), r.get("verdict")),
+                      r.get("verdict") in ("valid", "valid_with_caveats", "invalid") and (critical > 0) == invalid
+                      and p.get("verdict") == ("dispute" if invalid else "confirm") and bool(p.get("claims")) == invalid,
+                      "lab rule: invalid = dispute = at least one critical objection (%d)" % critical)
+            rows = {k: v for k, v in self.table.rows.items() if k[0] == a.get("cycle")}
+            solved: Dict[str, int] = {}
+            failed: Dict[str, int] = {}
+            for k, v in rows.items():
+                solved[k[2]] = solved.get(k[2], 0) + v[OUTCOME]
+                failed[k[2]] = failed.get(k[2], 0) + 1 - v[OUTCOME]
+            splits: Dict[str, Dict[str, int]] = {}
+            for g in r.get("where") or []:
+                s = splits.setdefault(str(g.get("split")), {"tasks": 0})
+                s["tasks"] += g.get("n") or 0
+                for arm, n in (g.get("solved") or {}).items():
+                    s[arm] = s.get(arm, 0) + n
+            want = {"tasks": len({k[1] for k in rows}), **solved}
+            for name, s in sorted(splits.items()):
+                rep.check("%s: the groups of split %r add up to the table" % (tag, short(name)), s == want, "groups %s, table %s" % (s, want))
+            for x in r.get("losses") or []:
+                n = sum(c.get("count") or 0 for c in x.get("causes") or [])
+                rep.check("%s: the causes cover %s unsolved episodes of %s" % (tag, n, x.get("arm")), n == failed.get(x.get("arm")),
+                          "per_unit.csv %s" % failed.get(x.get("arm")))
+            if report is None:
+                continue
+            mine = {c.get("text"): c for c in report["payload"].get("caveats") or [] if c.get("decision") == a["id"]}
+            texts = ["audyt wyniku (%s): %s" % (q.get("severity"), str(q.get("text") or "")[:500]) for q in problems if q.get("severity") != "minor"]
+            lost = [x for x in texts[:RESULT_AUDIT_CAVEATS_MAX] if x not in mine]
+            rep.check("%s: its objections are caveats of the last report, in English" % tag,
+                      bool(mine) and not lost and all(str(c.get("text_en") or "").startswith("Independent audit") for c in mine.values()),
+                      "missing %r" % short(lost[0]) if lost else "%d caveat(s) of this audit" % len(mine))
+
     def report_instrument_check(self, p: Dict[str, Any]) -> None:
         """program state instrument_check (copied into the report): one entry per instrument-check result, its audit
         verdict, status and decision derived from the package as the lab derives them (program._instrument_check_audit,
@@ -1839,7 +2049,7 @@ class Verifier:
             ic, cyc = rec["ic"], rec["result"].get("cycle")
             audits = [a for a in self.k.kind("audit") if a.get("cycle") == cyc]
             codes = [a for a in audits if str(a["payload"].get("by", "")).startswith("code") and (a["payload"].get("checks") or {}).get("measurement_sensitivity")]
-            roles = [a["payload"] for a in audits if not str(a["payload"].get("by", "")).startswith("code")]
+            roles = [a["payload"] for a in audits if is_role_audit(a)]
             code_valid = bool(codes) and codes[-1]["payload"].get("verdict") == "valid"      # the cycle's latest code audit
             disputed = bool(roles) and roles[-1].get("verdict") == "dispute" and bool(roles[-1].get("claims"))
             # _instrument_check_audit: invalid (code audit, or the lab's own recomputation differed), else disputed, else
@@ -2132,6 +2342,19 @@ class Verifier:
             rep.check("%s: solved table lists the arms of the result in order" % tag, seen == list(p.get("success_rate") or {}), "README %s" % seen)
         if rep.check("%s: comparison table present" % tag, comp_table is not None):
             header = [h.lower() for h in comp_table[0][1]]
+            # export.interval_head: packages since 2026-12 name the level of the cutoff really used; older ones say "95% interval"
+            col = next((h for h in header if h == "95% interval" or INTERVAL_HEAD.fullmatch(h)), "95% interval")
+            if col != "95% interval":
+                z, level = float(p.get("z") or 0), "%.1f" % (100 * (2 * NormalDist().cdf(float(p.get("z") or 0)) - 1))
+                rep.check("%s: interval column %r" % (tag, col), col == "%s%% interval (z = %.3f)" % (level, z),
+                          "z = %s of the result is a %s%% interval for one comparison" % (p.get("z"), level))
+                k = int(p.get("family_size") or len(p.get("primary") or {}))
+                self.expect_line("%s: the sentence on the interval level" % tag,
+                                 "Each interval is the difference \u00b1 %.3f standard errors, which is %s%% for one comparison. The cutoff is wider "
+                                 "than 1.96 so that the program's %d primary comparison%s together%s keep a 5%% error rate; secondary comparisons "
+                                 "use the same cutoff but are not part of that family."
+                                 % (z, level, k, "" if k == 1 else "s", " and every planned look at the data" if p.get("z_sequential") else ""),
+                                 rng[1], rng[2])
             listed = []
             for i, cells in comp_table:
                 self.use(i)
@@ -2148,8 +2371,8 @@ class Verifier:
                 if not rep.check("%s is a contrast of the result" % field, cc is not None):
                     continue
                 rep.check("%s difference %s" % (field, c.get("difference")), agrees(r6(cc["diff"]), c.get("difference", "")), "recomputed %.4f" % cc["diff"])
-                mi = INTERVAL.fullmatch(c.get("95% interval", ""))
-                rep.check("%s interval %s" % (field, c.get("95% interval")), bool(mi) and agrees(r6(cc["ci"][0]), mi.group(1)) and agrees(r6(cc["ci"][1]), mi.group(2)),
+                mi = INTERVAL.fullmatch(c.get(col, ""))
+                rep.check("%s interval %s" % (field, c.get(col)), bool(mi) and agrees(r6(cc["ci"][0]), mi.group(1)) and agrees(r6(cc["ci"][1]), mi.group(2)),
                           "recomputed [%.4f, %.4f]" % cc["ci"])
                 mg = re.fullmatch(r"(\d+) / (\d+)", c.get("gains / losses", ""))
                 rep.check("%s gains / losses %s" % (field, c.get("gains / losses")), bool(mg) and (int(mg.group(1)), int(mg.group(2))) == (cc["gains"], cc["losses"]),
@@ -2214,7 +2437,8 @@ class Verifier:
             return c["text_en"]
         d = self.k.by_id.get(c.get("decision") or "")
         act = ((d or {}).get("payload") or {}).get("action")
-        return CAVEAT_EN.get(act) or ((d or {}).get("payload") or {}).get("text_en") or c.get("text") or ""
+        return CAVEAT_EN.get(act) or ((d or {}).get("payload") or {}).get("text_en") \
+            or review_coverage_en(c.get("text")) or c.get("text") or ""
 
     def readme_caveats(self, rng: Tuple[int, int, int], caveats: List[Dict[str, Any]], probs: List[str], rule_notes: List[str]) -> None:
         rep, lines = self.rep, self.readme_lines
@@ -2223,7 +2447,12 @@ class Verifier:
         for c in caveats:
             text = self.caveat_text(c)
             i = self.expect_line("README Caveats: %r (report caveat)" % short(text), "- " + text, start, sub)
-            if i is not None and re.search(r"first chunk|early check", text, flags=re.I):
+            by = (self.k.by_id.get(c.get("decision") or "") or {}).get("payload", {}).get("by")
+            if i is not None and by == RESULT_AUDIT_BY:
+                if re.search(r"\d", text):
+                    rep.nv("README Caveats: figures of '%s'" % short(text).replace("'", "\u2019"),
+                           "an audit of the result by another model; its figures come from the private raw records")
+            elif i is not None and re.search(r"first chunk|early check", text, flags=re.I):
                 rep.nv("README Caveats: figures of %r" % short(text), "a check on the first chunk of the run; per_unit.csv does not record the chunks")
             elif i is not None and re.search(r"\d\.\d", text):
                 self.readme_sentence_numbers("README Caveats", text)
@@ -2232,7 +2461,8 @@ class Verifier:
             i = self.expect_line("README Caveats: measurement problem %r" % short(problem_en(x), 50), text, start, sub)
             if i is not None:
                 cycle, arm = self.problem_owner(x)
-                if not self.claim("README Caveats: measurement problem", problem_en(x), cycle, arm):
+                if not (self.claim("README Caveats: measurement problem", problem_en(x), cycle, arm)
+                        or self.claim("README Caveats: measurement problem", x, cycle, arm)):
                     rep.nv("README Caveats: figures of %r" % short(x), "a problem without per-step figures")
         for x in rule_notes:
             self.expect_line("README Caveats: rule note %r" % short(x, 50), "- " + x, start, sub)
@@ -2344,7 +2574,9 @@ class Verifier:
                 for col, value in zip(header[1:], cells[1:]):
                     field = "README Measurement checks: %s per step [%s] = %s" % (col, arm, value)
                     declared = (rates.get(arm) or {}).get(col, 0)
-                    if col not in self.table.columns:
+                    if value == "\u2014":
+                        rep.check(field + " (the arm does not report the counter)", col not in (rates.get(arm) or {}), "audit %s" % declared)
+                    elif col not in self.table.columns:
                         rep.check(field + " (= audit rate)", agrees(float(declared), value), "audit %s" % declared)
                         rep.nv("README Measurement checks: %s per step [%s]" % (col, arm), "%s is not a column of per_unit.csv" % col)
                     else:
@@ -2534,6 +2766,7 @@ class Verifier:
                   ("result objects (solved rates, contrasts, intervals, states)", self.results),
                   ("measurement sensitivity and process balance (lab rules)", self.sensitivity),
                   ("findings", self.findings_checks), ("audits: noise, completeness", self.noise_checks), ("report", self.report_checks),
+                  ("audits of the results by another model", self.result_audits),
                   ("README, line by line", self.readme)]
         for title, phase in phases:
             print("-- " + title)
