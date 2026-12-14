@@ -1,6 +1,6 @@
 # Issue #177 — preliminary audit of 20 published failed episodes
 
-**Status: both human review passes have been received. B03 has 0/10 disagreements; B07 has 8/10 rows aligned and two provisional `two_object_bookkeeping` disagreements (L45, L57) awaiting clarification. The 20-episode criterion is not yet resolved.**
+**Status: both independent human review passes are complete and reconciled. B03: 10/10 rows match (0 disagreements). B07: 8/10 rows match exactly; L57 is a documented failure missed by the current rule, and L45 is not verifiable from the published record. The tagger output is unchanged for both rows.**
 
 Date: 2026-12-13  
 Scope: the observable portions of the conservative failure tags merged in [PR #333](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/333).  
@@ -53,7 +53,7 @@ Counts below overlap because a failed episode can carry more than one observable
 | `format` | 20 | All 20 contain at least one `None` action and a positive `invalid_no_action_tag` metric. Out-of-list admissibility is not observable without per-step admissible lists. |
 | `skipped_transform` | 7 | Based on placement into the final goal receptacle before the required transform. B03's legacy `put ... in/on ...` and B07's `move ... to ...` forms are both represented. |
 | `search_exhausted` | 3 | Each has 50 recorded steps and no `take` action for the goal object. |
-| `two_object_bookkeeping` | 1 | Exactly one distinct target object is placed in the goal receptacle. |
+| `two_object_bookkeeping` | 1 | Exactly one distinct target instance has a placement command into the goal receptacle; this is command-based, not verified environment state. |
 | `loop` | 4 | At least five identical consecutive parsed actions (`LOOP_THRESHOLD = 5`). |
 | `desklamp_procedure` | Not assessable | No selected record has a desk-lamp goal; B03/B07 v4 pools do not validate this tag. |
 
@@ -63,7 +63,7 @@ The earlier AI-assisted exploratory pass counted eight `skipped_transform` posit
 
 ## 4. Explicit non-claims and requested independent check
 
-This report was prepared with AI assistance from the public action records and the published rule implementation. Both independent human review passes have now been received: @2018cx checked the ten B03 records, and @kangtegong checked the ten B07 records. The review is **not yet reconciled**: B07 has two provisional disagreements on `two_object_bookkeeping` (L45 and L57), described in section 7. The second acceptance item in [issue #177](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/177) therefore remains open pending clarification and a documented disposition of those rows.
+This report was prepared with AI assistance from the public action records and the published rule implementation. Both independent human review passes have now been received: @2018cx checked the ten B03 records, and @kangtegong checked the ten B07 records. The B07 observations are reconciled in section 6: L57 is a documented two-object failure that the current command-based rule does not capture, while L45 is not established by the public record and therefore does not justify changing the candidate tag. The bounded 20-record manual check is now recorded; it is not an estimate of tag precision, recall, agreement rates or causal performance.
 
 The independent reviewers were not authors of the tagger. This check is a bounded manual review of 20 selected records, not an estimate of tag precision, recall, agreement rates or causal performance.
 
@@ -80,13 +80,13 @@ Run from the repository root at source snapshot `0489724ce5b0c94fc70ae25ee372f25
 python scripts/research/reproduce_failure_tags_177_sample.py
 ```
 
-The script reads the two pinned `records.jsonl` files, filters `solved: false`, preserves source-file order when choosing the first failed record for each distinct `unit`, sorts those unit paths lexicographically, and selects the first ten per cell. It imports the merged `tag_failure` implementation, extracts the goal from the retained evidence string, and calls the tagger with `observations=None` because no per-step admissible-action list is present. It checks the resulting source line selections against this report and prints each row plus tag totals as JSON.
+The script reads the two pinned `records.jsonl` files, filters `solved: false`, preserves source-file order when choosing the first failed record for each distinct `unit`, sorts those unit paths lexicographically, and selects the first ten per cell. It imports the merged `tag_failure` implementation, extracts the goal from the retained evidence string, and calls the tagger with `observations=None` because no per-step admissible-action list is present. It checks both the selected source lines and the expected tags for all 20 rows against this report, then prints each row plus tag totals as JSON.
 
 The selection scan covers all failed records, not only the selected ten: B03 has 30 failed records across 13 distinct failed units; B07 has 22 across 11. **Neither cell contains a failed unit whose task prefix is `look_at_obj_in_light-` or `pick_and_place_simple-`**, so no such unit sorts ahead of the selected `pick_clean_then_place_in_recep-` units. The sorted failed-unit families present are the clean, cool, heat, and two-object placement families. The selected records remain a deterministic convenience sample, not a random sample.
 
 ## 6. Independent human check — B03 (13 December 2026)
 
-Reviewer [@2018cx independently checked the ten B03 records against the original action logs](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/370#issuecomment-7668023827). The reviewer agrees with all candidate labels on all ten records and reports no label changes. This is the first half of the 20-record check; the B07 half has not yet been independently recorded.
+Reviewer [@2018cx independently checked the ten B03 records against the original action logs](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/370#issuecomment-7668023827). The reviewer agrees with all candidate labels on all ten records and reports no label changes. This completes the B03 half of the 20-record check; the B07 half is recorded below.
 
 | Tag | B03 positives | Recorded disagreements |
 |---|---:|---:|
@@ -106,7 +106,7 @@ Two B03 records need explicit interpretation notes so a command tag is not mista
 - **B03 L45 (cloth):** the published record's short `evidence` tail includes `take cloth 1 from countertop 1 -> Nothing happens`, as @2018cx confirmed against the original action log. The archive still does not provide a full per-step observation trace. The current `search_exhausted` rule looks for the presence of a pickup command, not whether pickup succeeded. The absence of that tag therefore does not prove that the cloth was successfully picked up.
 - **B03 L46 (two alarm clocks):** the log contains placement commands for two distinct alarm clocks, but the available record does not establish that both placements succeeded. The `two_object_bookkeeping` rule is based on the recorded commands and distinct target instances, not verified post-action world state.
 
-B03 is independently checked with zero recorded disagreements. The B07 reviewer has now supplied a tag list for all ten records. Eight rows match the candidate tags exactly; the two differences are both about `two_object_bookkeeping`:
+B03 is independently checked with zero recorded disagreements. The B07 reviewer independently checked all ten records: eight rows match the candidate tags exactly; L57 is a known failure missed by the current rule, while L45 is not established by the public evidence. Their final dispositions follow:
 
 | B07 line | Reviewer tags | Candidate tags | Current disposition |
 |---|---|---|---|
@@ -117,14 +117,14 @@ B03 is independently checked with zero recorded disagreements. The B07 reviewer 
 | L53 | format, skipped_transform | same | match |
 | L47 | format, loop | same | match |
 | L28 | format | same | match |
-| L57 | format, two_object_bookkeeping | format | clarification requested |
-| L45 | format, two_object_bookkeeping | format | source evidence requested |
+| L57 | format, two_object_bookkeeping | format | Known rule miss: no placement command exists, so the current rule correctly emits no `two_object_bookkeeping` tag. |
+| L45 | format, two_object_bookkeeping | format | Not established by public record: no retained state trace proves the second placement failed; candidate `format` stands. |
 | L50 | format, two_object_bookkeeping | same | match |
 
-**B07 L57:** the public action sequence contains no placement command for an alarm clock into the goal desk. The reviewer also notes that neither alarm clock was placed. The implementation's `_two_object_failure` requires exactly one distinct target instance to have a placement command into the goal receptacle; on the recorded sequence, this condition is false. We asked the reviewer to confirm whether the tag in their “My tags” column was accidental.
+**B07 L57:** the public action sequence contains no placement command for an alarm clock into the goal desk. The reviewer confirms that neither alarm clock was placed. The implementation's `_two_object_failure` requires exactly one distinct target instance to have a placement command into the goal receptacle; on the recorded sequence, this condition is false. The reviewer’s additional `two_object_bookkeeping` label therefore identifies a real two-object failure that the current rule does not cover. This is a known rule-coverage miss, not an incorrect tag emitted by the implementation.
 
-**B07 L45:** the public action sequence contains two distinct placement commands, `move bread 1 to fridge 1` and `move bread 2 to fridge 1`. The current tagger counts those commands, not whether the environment accepted them, so it does not emit `two_object_bookkeeping`. The retained evidence tail contains only the subsequent `examine fridge` replies and does not preserve either move's result. The reviewer says only one bread ended up in the fridge; we asked for the original action-log or state-trace evidence supporting that outcome. Without it, the public record cannot establish the one-placement condition.
+**B07 L45:** the public action sequence contains two distinct placement commands, `move bread 1 to fridge 1` and `move bread 2 to fridge 1`. The current tagger counts those commands, not whether the environment accepted them, so it does not emit `two_object_bookkeeping`. The retained evidence tail contains only the subsequent `examine fridge` replies and does not preserve either move's result. The reviewer reported that only one bread ended up in the fridge, but no separate state trace or result log was available. The public record therefore cannot establish that the second move failed; the candidate `format`-only output stands, and this row is classified as not verifiable rather than a confirmed tagger disagreement.
 
-The reviewer reports 10/10 `format`, 4/10 `skipped_transform`, 3/10 `loop`, and 3/10 `two_object_bookkeeping` positives in B07. The first three counts match the candidate output. The B07 `two_object_bookkeeping` count is provisionally 3/10 versus the candidate's 1/10, pending resolution of L45 and L57. Across the candidate table, the reproducible counts remain 20 `format`, 7 `skipped_transform`, 3 `search_exhausted`, 4 `loop`, and 1 `two_object_bookkeeping`.
+The reviewer initially marked 10/10 `format`, 4/10 `skipped_transform`, 3/10 `loop`, and 3/10 `two_object_bookkeeping` positives in B07. The first three counts match the candidate output. The two extra reviewer markings for `two_object_bookkeeping` are now dispositioned: L57 is a confirmed two-object failure outside the current rule's placement-command condition (a known missed failure), while L45 is not verifiable from the public record. The implementation's reproducible B07 `two_object_bookkeeping` output therefore remains 1/10; the human review separately records one known rule miss and one unverified case. Across the candidate table, the reproducible counts remain 20 `format`, 7 `skipped_transform`, 3 `search_exhausted`, 4 `loop`, and 1 `two_object_bookkeeping`.
 
-The B03/B07 split was accepted by the project coordinator in [issue #177](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/177#issuecomment-7668052577). **PR #370 remains Draft and issue #177 remains open** until the two B07 disagreements are reconciled and the report records their final disposition.
+The B03/B07 split was accepted by NIA, the project's assistant bot, in [issue #177](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/177#issuecomment-7668052577). The 20-record manual-review component of #177 is now documented; the issue remains open for the separate exploratory arm analysis and other outstanding work. **PR #370 remains Draft pending review of this reconciled report update.**
