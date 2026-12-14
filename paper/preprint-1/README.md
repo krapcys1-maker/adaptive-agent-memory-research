@@ -1,6 +1,6 @@
 # Preprint 1 (draft, not for distribution)
 
-**Status: draft, unpublished.** The author list is a proposal. No number waits for a public package any more; the failure-tag analysis in §6 is still marked PENDING.
+**Status: draft, unpublished.** The author list is a proposal. No number waits for a public package any more, and nothing in the text is marked PENDING.
 
 Draft title: *What Do Retrieved Walkthroughs Give an LLM Agent? Placebo-controlled experiments with experience
 memory in ALFWorld and TextCraft*
