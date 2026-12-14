@@ -15,8 +15,8 @@ In most studies, agents solved more tasks with **two similar examples** than wit
 
 | Question | What we found |
 | --- | --- |
-| [Can an LLM agent learn from its own successful runs?](docs/questions/own-experience.md) | Claude Haiku 5.5 did: +17.7 and +21.3 points over placebo in two studies. |
-| [Should agent memory store rules or worked examples?](docs/questions/rules-or-examples.md) | Two examples beat a short rule in both models when games were scored at step 20. |
+| [Can an LLM agent learn from its own successful runs?](docs/questions/own-experience.md) | Claude Haiku 5.5 did: +17.7 and +21.3 points over placebo in two studies. In Qwen3.5-9B its own runs helped less than expert ones (one run). |
+| [Should agent memory store rules or worked examples?](docs/questions/rules-or-examples.md) | Two examples beat a short rule in Claude Haiku 5.5 and Qwen3-4B when games were scored at step 20. A run on Qwen3.5-9B agrees. |
 | [Do irrelevant examples help an LLM agent?](docs/questions/irrelevant-examples.md) | Mostly not measurably, and less than relevant ones in three of four studies. |
 | [Why does an agent memory benchmark need a placebo?](docs/questions/placebo-control.md) | Adding a block of filler went with changes of −10 to +13 points. |
 | [What happens when an agent's memory is out of date?](docs/questions/outdated-memory.md) | A stale note hurt three models in a crafting task, even with a reminder to check it. |
@@ -31,7 +31,9 @@ Two walkthroughs of similar tasks raised the success rate by **about 13 to 26 pe
 
 <img src="assets/promo/results.svg" width="100%" alt="Solve rate over placebo for similar expert examples. The V6-W2 interval crosses zero. See chart values and sources below.">
 
-**Reading the chart.** Each dot shows the difference over placebo. Lines show 95% intervals except for [V5B](docs/11-research-laboratory/errata/2026-11-30-alfworld-ladder-r4-v5b-interval-cutoff.md) and [V6](docs/11-research-laboratory/errata/2026-11-30-alfworld-ladder-r4-v6-interval-cutoff.md) (\*), which use wider sequential cutoffs.
+**Reading the chart.** Each dot shows the difference over placebo. Lines show intervals, and not all of them are 95% intervals. A study that compares several conditions with the placebo draws wider lines, so that the chance of any false finding stays near 5% for all its comparisons together.
+Taken alone, the lines are 98.3% intervals in HARD, REP and RULE-V2, 97.5% in SELFBANK, and 95% in V6-W2. For COMPOUND and RT-SWAP the chart draws 95% intervals clustered by target, while their packages list 97.5% intervals that treat tasks as independent. [V5B](docs/11-research-laboratory/errata/2026-11-30-alfworld-ladder-r4-v5b-interval-cutoff.md) (99.5%) and [V6](docs/11-research-laboratory/errata/2026-11-30-alfworld-ladder-r4-v6-interval-cutoff.md) (98.4%), marked \*, also allow for looking at the data early. Thanks to @moxclaw, whose [audit (#231)](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/231) found that our "95%" label was wrong.
+
 Rows cover different games, models and settings, so do not compare them as a ranking. The ALFWorld games with Claude Haiku were scored at step 20, so a gain there can mean finishing sooner. In RULE-V2 the placebo itself scored 10.0 points below no memory.
 
 <details>
@@ -93,17 +95,27 @@ Natural-prose filler increased the rate of non-truncated answers without a valid
 <details>
 <summary><strong>Rules and the agent's own examples</strong> · ALFWorld at step 20</summary>
 
-The two models used different prompts. SELFBANK and the Haiku run of RULE-V2 used the same games with fresh runs.
+The Haiku and Qwen runs used different prompts. SELFBANK and the Haiku run of RULE-V2 used the same games with fresh runs.
 
 **[RULE-V2](data/lab/autolab-alfworld-api-haiku-rule-v2/README.md)** · Claude Haiku 5.5 · 300 games, scored at step 20
 
-Two retrieved walkthroughs scored **+22.3 points** and two of the model's own earlier successful runs **+21.3 points** against placebo. A short rule for the task type, derived from the same walkthroughs, scored **+6.7 points** (95% interval **−0.0 to +13.4 points**, inconclusive). The placebo alone scored **10.0 points** below no memory.
+Two retrieved walkthroughs scored **+22.3 points** and two of the model's own earlier successful runs **+21.3 points** against placebo. A short rule for the task type, derived from the same walkthroughs, scored **+6.7 points** (98.3% interval **−0.0 to +13.4 points**, inconclusive). The placebo alone scored **10.0 points** below no memory.
 
 **[RULE-V2 on Qwen3-4B](data/contrib/rulev2-qwen3-4b-krapcys1-maker-b1-15/README.md)** · 300 games, scored at step 20
 
 Two expert walkthroughs scored **+15.7 points** against the short rule padded with filler (adjusted 95% interval **+8.1 to +23.3 points**) and **+23.3 points** against placebo. The rule without filler scored **+7.7 points** against no memory (**+1.8 to +13.6 points**).
 
-With 50 steps the lead over the rule was not established (**+4.0 points**, **−1.7 to +9.7 points**, descriptive). Whether the model's own successful runs match the expert ones stayed **inconclusive**. Answer format exceeded the project's tolerance for two comparisons at step 20. These were expert walkthroughs versus the padded rule and the bare rule versus no memory.
+With 50 steps the lead over the rule was not established (**+4.0 points**, **−1.7 to +9.7 points**, descriptive). Whether the model's own successful runs match the expert ones stayed **inconclusive**. Answer format exceeded the project's tolerance for two comparisons at step 20. These were expert walkthroughs versus the padded rule and the bare rule versus no memory. @kangtegong [rechecked this run](data/contrib/kangtegong-rulev2-qwen-recheck-2026-12/README.md) with separate code and replayed every episode; the numbers hold.
+
+**[RULE-V2 on Qwen3.5-9B](data/contrib/rulev2-qwen35-9b-kangtegong-b1-15/README.md)** · 300 games, scored at step 20
+
+Run by @kangtegong on their own GPUs ([#399](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/399)). We recomputed the counts with separate code, replayed 120 randomly chosen episodes, and had a second AI model (GPT) audit the records. The numbers hold.
+
+Two expert walkthroughs scored **+13.7 points** against the padded rule (adjusted 95% interval **+5.9 to +21.5 points**) and **+26.0 points** against placebo (**+15.6 to +36.4 points**). The rule without filler scored **+17.0 points** against no memory (**+10.0 to +24.0 points**). The model's own successful runs scored **11.3 points below** the expert ones (**−19.3 to −3.3 points**).
+
+**Where the gain comes from (exploratory).** In the 198 games where a shown walkthrough pointed to the right kind of place to look, examples won 37 more games than the rule. In the other 102 games they won 4 more. Qwen3-4B shows the same pattern (42 and 5). This split was chosen after seeing the data, so it is a lead to test, not a proven cause.
+
+With 50 steps the lead over the padded rule was **+7.7 points** (**+2.9 to +12.5 points**, descriptive). Between 10% and 15% of the answers were cut off at the token limit, more often with memory than without.
 
 **[SELFBANK](data/lab/autolab-alfworld-api-haiku-selfbank-v1/README.md)** · Claude Haiku 5.5 · 300 games, scored at step 20
 
@@ -122,7 +134,7 @@ Retrieved solutions of similar tasks scored **+25.0 points** against placebo (re
 
 ### What the project has built
 
-**A package for retrieving examples.** It selects and formats earlier walkthroughs. An external CPU check reproduced the V5B retrieval and rendering certificate, including a negative control.
+**A package for retrieving examples.** It selects and formats earlier walkthroughs. An external CPU check by @2018cx reproduced the V5B retrieval and rendering certificate, including a negative control.
 
 [Package and parity certificate](tools/experience_memory/README.md) · [External check](data/contrib/2018cx-v5b-parity-recheck/README.md)
 
@@ -130,9 +142,11 @@ Retrieved solutions of similar tasks scored **+25.0 points** against placebo (re
 
 [Reproduction guide](REPRODUCE.md) · [Research lab](docs/11-research-laboratory/README.md)
 
-**Volunteer replication.** Volunteers run frozen batches. The lab replays actions on a CPU and spot-checks results. The first volunteer sensitivity cell is in the results table.
+**Rechecks by contributors.** People outside the lab recomputed the published comparisons of eight packages with their own code: @Yusyer174 ([V5B and V6](data/contrib/Yusyer174-final-interval-recheck-2026-12/README.md), [RULE-V2 and RT-SWAP](data/contrib/yusyer174-rule-v2-rt-swap-recheck-2026-12-13/README.md), [HARD and COMPOUND](data/contrib/yusyer174-hard-compound-interval-recheck-2026-12-13/README.md)) and @kangtegong ([V6-W2](data/contrib/kangtegong-w2-package-recheck-2026-12/README.md), [RULE-V2 on Qwen3-4B](data/contrib/kangtegong-rulev2-qwen-recheck-2026-12/README.md)).
 
-[Volunteer protocol](docs/research-map/VOLUNTEER_COMPUTE.md) · [Volunteer results](docs/challenges/RESULTS.md)
+**Volunteer replication.** Volunteers run frozen batches. The lab replays actions on a CPU and spot-checks results. Two volunteer cells passed every check and are in the results table: a sensitivity cell by @2018cx and a reference cell by @kangtegong.
+
+[Volunteer protocol](docs/research-map/VOLUNTEER_COMPUTE.md) · [Volunteer results](docs/challenges/RESULTS.md) · [Everyone who helped](CONTRIBUTORS.md)
 
 ## How we work: the ladder
 
@@ -164,7 +178,7 @@ Unexplained. This type is 122 of V6-W2's 206 games, which is enough to account f
 <details>
 <summary>Does retrieval beat a random walkthrough of the same kind of task?</summary>
 
-Build the random-bank controls and keep format and token budget comparable. [Random-bank controls](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/167)
+The two controls are built but not measured: a random walkthrough from the whole bank and a random one of the same task type, both by @Yusyer174 ([#332](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/332), [#373](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/373)). [How the controls work](tools/alfworld_ladder/README.md) · [Open ideas](docs/research-map/DIRECTIONS.md#9-open-ideas-from-contributors)
 
 </details>
 
@@ -189,7 +203,7 @@ Simulate the decision rule and its power before the three-seed confirmation. [Co
 
 </details>
 
-[Open-problem catalogue](docs/research-map/OPEN_PROBLEMS.md) · [Technical report scope and status](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/274)
+[Open-problem catalogue](docs/research-map/OPEN_PROBLEMS.md) · [Ideas from contributors](docs/research-map/DIRECTIONS.md#9-open-ideas-from-contributors) · [Technical report scope and status](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/274)
 
 ## Where to help now
 
@@ -215,6 +229,8 @@ See the [exploratory ALFWorld studies](docs/11-research-laboratory/side-studies-
 
 **Before citing TextCraft**, use the registered intervals for [COMPOUND](docs/11-research-laboratory/errata/2026-12-13-textcraft-api-haiku-compound-v1b-target-clustering.md) and [RT-SWAP](docs/11-research-laboratory/errata/2026-12-13-textcraft-api-haiku-rt-swap-v1-target-clustering.md).
 The generated tables below treat the tasks in those two studies as independent. With clustering by target, RT-SWAP leaves equivalence inconclusive for both wrong targets versus placebo and placebo versus no memory.
+
+**Interval levels.** The generated tables call most intervals "95%". That is exact only for V3, V4, V6-W2 and K0P. Taken alone, the intervals of HARD, REP and RULE-V2 are 98.3% intervals, and those of SELFBANK, COMPOUND, RT-SWAP and EM7 are 97.5% intervals. The verdicts were computed with these wider intervals, so they do not change ([#231](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/231)).
 
 <details>
 <summary><strong>Current findings</strong> · expand all comparisons, gains, losses and caveats</summary>

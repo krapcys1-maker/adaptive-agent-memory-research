@@ -272,6 +272,17 @@ AMA-Bench (questions about one long trajectory), MemEvoBench (memory safety) and
 - bge-small-en-v1.5 (MIT, 512 tokens): the cheap upgrade.
 - Qwen3-Embedding-0.6B has the best published retrieval scores, but it belongs on the GPU, not our CPU.
 
+@Paramesh-Aennam measured four embedders on an RTX 3060 ([#173](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/173#issuecomment-6919233112), [#208](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/208)): FP16, one repeated sentence, 10 warm-up and 100 timed runs. The last three columns come from the maintainer's CPU check ([#173](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/173#issuecomment-6893502712)): how often each small model picks the same entries as the 4B one.
+
+| Embedder | Peak GPU memory | Time per query | Same first step as 4B | Overlap of the top 5 steps | Same first game |
+|---|---:|---:|---:|---:|---:|
+| Qwen3-Embedding-4B | 7.58 GB | 78.6 ms | – | – | – |
+| Qwen3-Embedding-0.6B | 1.13 GB | 49.6 ms | 41.9% | 63.5% | 71.6% |
+| bge-small-en-v1.5 | 0.07 GB | 11.4 ms | 28.2% | 62.9% | 72.7% |
+| all-MiniLM-L6-v2 | 0.05 GB | 11.1 ms | 46.6% | 59.9% | 72.0% |
+
+The 4B embedder does not fit next to the agent on a 12 GB card; the other three do. Agreement with the 4B model does not show which embedder helps the agent more. Nobody has measured that (section 9).
+
 ## 4c. Running directions in parallel with contributors
 
 The cost figures above assume one GPU. **With volunteers, cost turns into calendar time divided by the number of machines.** Every direction above splits into *cells*: the arms of one comparison on a block of 20 frozen tasks, one seed, one machine, about 2 hours on a 12 GB GPU. The protocol is in [VOLUNTEER_COMPUTE.md](VOLUNTEER_COMPUTE.md).
@@ -290,7 +301,7 @@ The cost figures above assume one GPU. **With volunteers, cost turns into calend
 
 **Cell counts are larger than one run per arm**, because each cell repeats its reference arm and every comparison a decision rule uses needs its own cells (VOLUNTEER_COMPUTE.md). That is why the D1 row exceeds the 2.5–3 days of section 4.
 
-**What volunteers without a GPU can do in parallel:** #167, #169, #170, #176–#178 and #183 (#166, #168, #171 and #173 are done). All of these are CPU work: the frozen list, failure tags, banks, the viewer, paper summaries.
+**What volunteers without a GPU can do in parallel:** #169, #170, #176–#178 and #183 (#166, #167, #168, #171 and #173 are done). All of these are CPU work: the frozen list, failure tags, banks, the viewer, paper summaries.
 
 ## 5. What we would not do now, and why
 
@@ -363,3 +374,22 @@ In our 20 episodes, stopping after 8 identical actions in a row would have cut n
 - a CPU embedding client;
 - per-task tables;
 - failure tags.
+
+## 9. Open ideas from contributors
+
+These ideas came from people outside the lab. **None of them has a result yet.** If one already has an open issue, plan and discuss it there. Otherwise open a [mechanism proposal](../../.github/ISSUE_TEMPLATE/06-mechanism-proposal.md) and name the person who had the idea.
+
+| Idea | From | What it would tell us | State |
+|---|---|---|---|
+| **Random walkthrough from the whole bank** | @Yusyer174 ([#332](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/332)) | whether retrieval beats any walkthrough of the same length | code ready: `placebo_check.py prepare --with-random-bank` |
+| **Random walkthrough of the same task type** | @Yusyer174 ([#373](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/373)) | whether the choice within a task type matters | code ready: arm `random_same_type` in [`agent.py`](../../tools/alfworld_ladder/agent.py) |
+| **Example with the format only**, matched in length | @2018cx ([#239](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/239)) | how much of the gain comes from showing the answer format | needs a design |
+| **Example from a changed environment**, right task type | @alexein-taha ([#84](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/84#issuecomment-7643864565)) | whether an example still helps when the details no longer fit | not built; [#357](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/357) tests a related case, a wrong or hidden place |
+| **Rule plus typical places** | @kangtegong ([#384](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/384)) | whether a rule that also says where objects usually are closes the gap to examples | not built; [#357](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/357) comes first |
+| **Embedder as an arm** | @Paramesh-Aennam ([#173](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/173)) | whether a better embedder helps the agent, not only the ranking | not built; a first CPU step is to count games where the choice changes |
+| **Raw runs against written procedures**, by rule and by model, same token budget | @doge-th ([#219](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/219)) | whether an abstract procedure beats a raw run or a random one of the same type | needs a design |
+| **Plain pool, graph and usefulness ranking, tested apart** | @doge-th ([#223](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/223)) | which part of a complex memory earns its cost; includes a random control and the compute used | needs a design |
+| **Second placebo with other text** | @moxclaw ([#231](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/231#issuecomment-7260225054)) | whether the harm seen with filler depends on that filler | needs a design |
+| **Noise limit per game from repeated runs** | @Yusyer174 ([#169](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/169)) | which wins and losses are only chance | rule and converter ready; needs the repeats of [#172](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/172) |
+
+Why "rule plus typical places": with Qwen3-4B, 63 games were won by walkthroughs and lost with the padded rule at step 20. In 46 of them the agent with the rule never picked up the target object ([analysis](../../data/contrib/kangtegong-failure-tags-2026-12/README.md)). That fits the idea that walkthroughs help the agent to search. It does not prove it.

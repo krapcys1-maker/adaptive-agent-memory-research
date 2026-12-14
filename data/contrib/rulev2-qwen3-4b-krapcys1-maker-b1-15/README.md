@@ -80,7 +80,8 @@ These counts are descriptive. On `pick_two_obj_and_place` no arm solved more tha
   (descriptive).
 - **One model, one environment, one sample per arm.** Games are from ALFWorld's `train` split; no `valid_seen` or
   `valid_unseen` game was used.
-- **Not independently reviewed yet.** A recheck by someone else is welcome, including one that finds a problem.
+- **Rechecked by @kangtegong** (#388) with separate code and a replay of all 2,244 episodes. The numbers agree
+  ([report](../kangtegong-rulev2-qwen-recheck-2026-12/README.md)).
 
 ## Setup
 
@@ -105,7 +106,9 @@ These counts are descriptive. On `pick_two_obj_and_place` no arm solved more tha
 - `recheck.py`: recomputes every result above from the records. Standard library only, a few seconds on a CPU.
 - `replay.py`: plays every recorded action sequence again in ALFWorld on a CPU (about 25
   minutes with 10 workers). On 12 December all 2,244 episodes (1,800 + 350 + 94) reproduced `won`, the winning step and
-  the number of steps.
+  the number of steps. It needs about 78 GB of free disk, because each finished episode holds 34.7 MB until its worker
+  exits. With less disk, use @kangtegong's
+  [`replay_recycled.py`](../kangtegong-rulev2-qwen-recheck-2026-12/replay_recycled.py), which stays under 1 GB per worker.
 
 ```bash
 python recheck.py
