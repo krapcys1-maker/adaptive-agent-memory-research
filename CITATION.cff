@@ -8,9 +8,22 @@ repository-code: "https://github.com/krapcys1-maker/adaptive-agent-memory-resear
 license: [Apache-2.0, CC-BY-4.0]
 version: 0.1.0
 date-released: 2026-08-22
-abstract: "Open research on local-first, model-agnostic long-term memory for LLM agents: a dependency-free reference engine plus a pre-registered, negative-result-preserving experiment ledger."
+abstract: "Controlled experiments on memory for LLM agents: when do examples from past tasks help an agent solve new ones? Paired studies in ALFWorld and TextCraft with no-memory and length-matched placebo controls, outcomes of every task, caveats, negative results and scripts that recompute the published numbers."
 keywords:
   - llm-agents
-  - long-term-memory
+  - agent-memory
+  - experience-memory
+  - in-context-learning
+  - placebo-control
+  - alfworld
   - benchmark
   - reproducibility
+references:
+  - type: article
+    title: "Tested, Empty, Built Anyway: Stale Notes and Verification Instructions in LLM Agents"
+    authors:
+      - family-names: "Teodorowski"
+        given-names: "Krzysztof"
+    year: 2026
+    doi: 10.5281/zenodo.25143782
+    notes: "Preprint of the stale-notes side study (data/lab/stale-notes-v1)"

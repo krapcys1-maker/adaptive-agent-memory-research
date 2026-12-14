@@ -1,6 +1,6 @@
 # Start here
 
-This repository studies **experience memory for LLM agents that act**. The question: does showing an agent the *right* pieces of its earlier successful runs make it solve more tasks, and is it the match that helps, or just showing any text? Every step is compared on the same tasks with no memory and with a token-matched placebo block of the same length. The method is the [ladder in the README](README.md#how-we-work-the-ladder). The published numbers and their caveats are in [Current findings](README.md#current-findings).
+This repository studies **experience memory for LLM agents that act**. The question: does showing an agent the *right* pieces of its earlier successful runs make it solve more tasks, and is it the match that helps, or just showing any text? Every step is compared on the same tasks with no memory and with a token-matched placebo block of the same length. For plain answers to common questions, see [Does memory help LLM agents?](docs/questions/README.md) The method is the [ladder in the README](README.md#how-we-work-the-ladder). The published numbers and their caveats are in [Current findings](README.md#current-findings).
 
 This page covers your first hour: three ways to start, concrete issues to take now, how credit works, and where things are. The repository changed course on 15 November 2026. Material from the earlier research lines is kept in the [archive section](#archive-earlier-research-lines) at the end of this page and in the [archive index](docs/ARCHIVE_INDEX.md).
 
