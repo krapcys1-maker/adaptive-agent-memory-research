@@ -25,8 +25,10 @@ REPO = "https://github.com/krapcys1-maker/adaptive-agent-memory-research"
 SITE = "https://krapcys1-maker.github.io/adaptive-agent-memory-research/"
 PREVIEW = ROOT / "assets" / "promo" / "social-preview.png"
 LINK = re.compile(r"\]\(([^)\s]+)\)")
-ROW = re.compile(r"^\| \[[^\]]+\]\((?P<href>[^)]+/README\.md)\) \| [^|]+ \| `(?P<arm>[\w-]+)`[^|]* \| (?P<diff>[+−]\d+\.\d) "
-                 r"\| (?P<lo>[+−]\d+\.\d) to (?P<hi>[+−]\d+\.\d)[^|]* \| (?P<n>\d+) \|$")
+CELLS = (r"\[[^\]]+\]\((?P<href>[^)]+/README\.md)\)", r"[^|]+", r"`(?P<arm>[\w-]+)`[^|]*", r"(?P<diff>[+−]\d+\.\d)",
+         r"(?P<lo>[+−]\d+\.\d) to (?P<hi>[+−]\d+\.\d)(?: [¹²³⁴])?", r"(?P<n>\d+)")
+HEAD = ["Study", "Agent and tasks", "What the agent saw", "Difference", "Interval", "Games"]
+MARK = ".built-by-build_site"
 RESULT = re.compile(r"^\| (?P<name>[\w-]+)(?: − placebo \(primary\))? \| (?P<diff>[+-]\d\.\d+) "
                     r"\| \[(?P<lo>[+-]\d\.\d+), (?P<hi>[+-]\d\.\d+)\] \| \d+ / \d+ \| \w+ \|$", re.M)
 
@@ -54,8 +56,30 @@ def parse(path: Path) -> tuple[dict, str]:
     return m.groupdict(), path.read_text(encoding="utf-8")[m.end():]
 
 
+def tables(body: str) -> list[list[list[str]]]:
+    """Every table of a page as rows of cells, read by the same parser that draws it."""
+    out, row = [], None
+    for t in _md().parse(body):
+        if t.type == "table_open":
+            out.append([])
+        elif t.type == "tr_open":
+            out[-1].append(row := [])
+        elif t.type == "inline" and row is not None:
+            row.append(t.content.strip())
+        elif t.type == "table_close":
+            row = None
+    return out
+
+
+def result_row(cells: list[str]) -> dict | None:
+    ms = [re.fullmatch(rx, c) for rx, c in zip(CELLS, cells)]
+    return {k: v for m in ms for k, v in m.groupdict().items()} if len(cells) == len(CELLS) and all(ms) else None
+
+
 def check() -> list[str]:
     bad = []
+    if not (PAGES / "README.md").exists() or len(list(PAGES.glob("*.md"))) < 2:
+        return [f"{PAGES}: the start page or the question pages are missing"]
     for path in sorted(PAGES.glob("*.md")):
         meta, body = parse(path)
         if len(meta["description"]) > 165:
@@ -63,19 +87,19 @@ def check() -> list[str]:
         for href in LINK.findall(body):
             if not href.startswith(("https://", "#")) and not (path.parent / href.split("#")[0]).exists():
                 bad.append(f"{path.name}: missing file {href}")
-        rows = expected = 0
-        for line in body.splitlines():
-            expected += line.startswith("| [") and "autolab-" in line
-            m = ROW.match(line)
-            if not m:
+        linked = len(re.findall(r"^\s*\|?\s*\[[^\]]+\]\([^)]*/autolab-[^)]*\)\s*\|", body, re.M))
+        rows = [r for t in tables(body) if t[0] == HEAD for r in t[1:]]
+        if len(rows) != linked:
+            bad.append(f"{path.name}: {linked} rows link to a lab package, {len(rows)} stand in a results table")
+        for row in rows:
+            m = result_row(row)
+            if m is None:
+                bad.append(f"{path.name}: a result row is not in the checked format: {row}")
                 continue
-            rows += 1
             text = (path.parent / m["href"]).read_text(encoding="utf-8")
             got = {(r["name"], pp(r["diff"]), pp(r["lo"]), pp(r["hi"])) for r in RESULT.finditer(text)}
             if (m["arm"], m["diff"], m["lo"], m["hi"]) not in got or f"n = {m['n']} units" not in text:
-                bad.append(f"{path.name}: row differs from its package: {line}")
-        if rows != expected:
-            bad.append(f"{path.name}: {expected - rows} result rows are not in the checked format")
+                bad.append(f"{path.name}: row differs from its package: {row}")
     return bad
 
 
@@ -93,11 +117,19 @@ def site_link(href: str) -> str:
     return f"{REPO}/blob/main/{target}" + (f"#{anchor}" if anchor else "")
 
 
-def build(out: Path) -> list[str]:
+def _md():
     from markdown_it import MarkdownIt
-    md = MarkdownIt("commonmark").enable("table")
-    shutil.rmtree(out, ignore_errors=True)
-    out.mkdir(parents=True)
+    return MarkdownIt("commonmark").enable("table")
+
+
+def build(out: Path) -> list[str]:
+    md = _md()
+    if out.exists() and any(out.iterdir()):
+        if not (out / MARK).exists():
+            raise SystemExit(f"{out} is not empty and was not made by this script; choose another --out")
+        shutil.rmtree(out)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / MARK).write_text("", encoding="utf-8")
     urls = []
     for path in sorted(PAGES.glob("*.md")):
         meta, body = parse(path)

@@ -4,14 +4,14 @@
 
 We test experience memory in [ALFWorld](https://github.com/alfworld/alfworld), where a language-model agent has to find, move, clean, heat or cool objects, and in TextCraft, where it has to craft items from recipes. The models are Qwen3-4B, run locally, and Claude Haiku 5.5, through its API. On the same games we compare an agent with no added examples, one given filler matched to the length of the memory block (in Qwen's tokens; in Claude Haiku's tokens the ALFWorld filler is about 14% longer), and one shown walkthroughs retrieved from earlier tasks. That lets us ask whether useful content helps beyond the extra text itself.
 
-**Short answer so far:** yes, when the examples match the kind of task. Two walkthroughs of similar tasks raised the success rate by about 13 to 26 percentage points over filler in most of our studies. One study with Qwen3-4B on fresh games showed no clear gain.
+**Short answer so far:** yes, when the examples match the kind of task. Two walkthroughs of similar tasks raised the success rate by about 13 to 26 percentage points over neutral filler in most of our studies. One study with Qwen3-4B on fresh games showed no clear gain.
 
 | Question | What we found |
 | --- | --- |
 | [Can an LLM agent learn from its own successful runs?](docs/questions/own-experience.md) | Claude Haiku 5.5 did: +17.7 and +21.3 points over placebo in two studies. |
-| [Should agent memory store rules or worked examples?](docs/questions/rules-or-examples.md) | With few steps, two examples beat a short rule in both models. |
-| [Do irrelevant examples help an LLM agent?](docs/questions/irrelevant-examples.md) | Less than relevant ones, and in some studies not measurably. |
-| [Why does an agent memory benchmark need a placebo?](docs/questions/placebo-control.md) | Extra text alone moved the success rate by −10 to +13 points. |
+| [Should agent memory store rules or worked examples?](docs/questions/rules-or-examples.md) | Two examples beat a short rule in both models when games were scored at step 20. |
+| [Do irrelevant examples help an LLM agent?](docs/questions/irrelevant-examples.md) | Mostly not measurably, and less than relevant ones in three of four studies. |
+| [Why does an agent memory benchmark need a placebo?](docs/questions/placebo-control.md) | Adding a block of filler went with changes of −10 to +13 points. |
 | [What happens when an agent's memory is out of date?](docs/questions/outdated-memory.md) | A stale note hurt three models in a crafting task, even with a reminder to check it. |
 
 [Results](#what-we-have-learned) · [Method](#how-we-work-the-ladder) · [Open problems](#open-problems) · [Get involved](#where-to-help-now)

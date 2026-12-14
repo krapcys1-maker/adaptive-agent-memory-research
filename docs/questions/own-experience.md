@@ -1,12 +1,13 @@
 ---
 title: "Can an LLM agent learn from its own successful runs?"
-description: "Claude Haiku 5.5 solved 18 to 21 points more ALFWorld games when shown two of its own earlier successes than with a placebo of the same length."
+description: "Claude Haiku 5.5 solved 18 to 21 points more ALFWorld games when shown two of its own earlier successes than when shown neutral filler text."
 ---
 # Can an LLM agent learn from its own successful runs?
 
 **Short answer: Claude Haiku 5.5 did, without any training.** We saved its successful runs and, before each step of a new
-game, showed it the two whose goals were most similar. It solved 17.7 and 21.3 percentage points more games than with
-filler text of the same length. That is close to what the expert walkthroughs supplied with the environment gave.
+game, showed it the two whose goals were most similar, trimmed to the length of two expert walkthroughs. It solved 17.7
+and 21.3 percentage points more games within 20 steps than with a block of neutral filler. The expert walkthroughs
+supplied with the environment gained about as much.
 
 ## The numbers
 
@@ -17,7 +18,8 @@ filler text of the same length. That is close to what the expert walkthroughs su
 | [RULE-V2](../../data/lab/autolab-alfworld-api-haiku-rule-v2/README.md) | Claude Haiku 5.5, ALFWorld | `retrieved_self`: two of its own successful runs | +21.3 | +14.0 to +28.7 | 300 |
 | [RULE-V2](../../data/lab/autolab-alfworld-api-haiku-rule-v2/README.md) | Claude Haiku 5.5, ALFWorld | `retrieved_task`: two expert walkthroughs | +22.3 | +15.5 to +29.2 | 300 |
 
-The difference is the share of games solved within 20 steps, in percentage points, against a placebo of the same length.
+The difference is the share of games solved within 20 steps, in percentage points, against the placebo.
+The filler was matched in length with Qwen's tokens; in Claude Haiku's tokens it is about 14% longer than the expert block.
 
 ## What about a small open model?
 
@@ -30,7 +32,8 @@ its own runs also beat the placebo, by 18.0 points (descriptive). Compared direc
 - Both Haiku studies use the same 300 games, with fresh runs of every condition. They repeat the measurement, not the
   sample of games.
 - The bank holds only runs that succeeded. The agent needs some successes before it has anything to reuse.
-- The limit was 20 steps. Part of a gain at a tight limit can be finishing sooner.
+- Games were scored at step 20. Part of a gain at an early cut-off can be finishing sooner.
+- The runs were shown trimmed: on average 13 of 30 steps, idle ones removed first. Two full runs are another prompt.
 - The tasks are simulated household chores in text. Nothing here measures chat memory or coding agents.
 
 **Next:** [Should agent memory store rules or worked examples?](rules-or-examples.md) ·

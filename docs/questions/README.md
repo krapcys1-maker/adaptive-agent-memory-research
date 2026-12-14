@@ -5,27 +5,28 @@ description: "Short answers from placebo-controlled experiments on memory for LL
 # Does memory help LLM agents?
 
 **Short answer: in our tests it did when the remembered examples matched the kind of task at hand.** Showing an agent two walkthroughs
-of similar tasks raised its success rate by about 13 to 26 percentage points over filler text of the same length in most
-of our studies. Unrelated walkthroughs did less, and an outdated note could do more harm than good.
+of similar tasks raised its success rate by about 13 to 26 percentage points over a block of neutral filler in most
+of our studies. Unrelated walkthroughs gained less, and an outdated note could do more harm than good.
 
 Adaptive Agent Memory Research (AAMR) is an open project that measures this with controlled experiments. The agents
 (Qwen3-4B on a consumer GPU and Claude Haiku 5.5 through its API) play the same games with no memory, with a placebo and
 with memory. The games come from ALFWorld, a simulated household, and TextCraft, a crafting environment. Every number
-links to a package with the outcome of each game and its caveats, and most can be recomputed on a CPU.
+links to a package with its caveats. The packages of the lab studies hold the outcome of each game, so you can recompute
+them on a CPU; the stale-notes study publishes totals only.
 
 ## Questions we can answer so far
 
 | Question | Short answer |
 | --- | --- |
 | [Can an LLM agent learn from its own successful runs?](own-experience.md) | In Claude Haiku 5.5, yes: +17.7 and +21.3 points over placebo in two studies. For Qwen3-4B we do not know yet whether its own runs are as good as expert ones. |
-| [Should agent memory store rules or worked examples?](rules-or-examples.md) | Worked examples. With few steps, two examples beat a short rule for the task type in both models. |
-| [Do irrelevant examples help an LLM agent?](irrelevant-examples.md) | Less than relevant ones, and in some studies not measurably. |
-| [Why does an agent memory benchmark need a placebo?](placebo-control.md) | Extra text alone moved the success rate by −10 to +13 points. |
+| [Should agent memory store rules or worked examples?](rules-or-examples.md) | Worked examples, when solving within 20 steps counts. Two examples beat a short rule for the task type in both models. |
+| [Do irrelevant examples help an LLM agent?](irrelevant-examples.md) | Mostly not measurably, and less than relevant ones in the three studies where the direct comparison was clear. |
+| [Why does an agent memory benchmark need a placebo?](placebo-control.md) | Adding a block of filler went with changes of −10 to +13 points. |
 | [What happens when an agent's memory is out of date?](outdated-memory.md) | In a crafting task a stale note hurt three models, even with a reminder to check it. |
 
 ## The main studies at a glance
 
-The table shows the main memory condition of each study. Differences are in percentage points of solved tasks, memory minus a placebo block of matched length.
+The table shows the main memory condition of each study. Differences are in percentage points of solved tasks, memory minus a placebo block of neutral filler (matched in Qwen tokens; in Claude Haiku tokens the ALFWorld filler is about 14% longer).
 
 | Study | Agent and tasks | What the agent saw | Difference | Interval | Games |
 | --- | --- | --- | ---: | --- | ---: |
@@ -40,11 +41,11 @@ The table shows the main memory condition of each study. Differences are in perc
 the registered interval is +15.5 to +36.6.
 ² Wider than a 95% interval, see the [erratum](../11-research-laboratory/errata/2026-11-30-alfworld-ladder-r4-v5b-interval-cutoff.md).
 
-V6-W2 is the exception and it matters: on that set of games the released memory package showed no clear gain. HARD and
-RULE-V2 use the same 300 games, so they are not independent confirmations. [All published results](../../README.md#current-findings)
+V6-W2 is the exception and it matters: on that set of games the released memory package showed no clear gain. The rows
+are not all independent: HARD and RULE-V2 use the same 300 games, and 180 of the 201 games of V5B are also in REP. [All published results](../../README.md#current-findings)
 
 ## Check it or take part
 
-Recompute the published tables on a laptop with `python scripts/verify_autolab_packages.py`, or lend a 12 GB GPU for about
+Recompute the lab tables on a laptop with `python scripts/verify_autolab_packages.py`, or lend a 12 GB GPU for about
 two hours. [Start here](../../START_HERE.md) · [Open problems](../research-map/OPEN_PROBLEMS.md) ·
 [How to cite](../../CITATION.cff)

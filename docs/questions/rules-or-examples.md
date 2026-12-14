@@ -1,31 +1,33 @@
 ---
 title: "Should agent memory store rules or worked examples?"
-description: "Two worked examples beat a short rule for the task type by about 16 points in both Claude Haiku 5.5 and Qwen3-4B when steps were limited."
+description: "Two worked examples beat a short rule for the task type by 12 to 16 points in Claude Haiku 5.5 and Qwen3-4B when games were scored at step 20."
 ---
 # Should agent memory store rules or worked examples?
 
-**Short answer: worked examples, at least when the agent has few steps.** We compared two full walkthroughs of similar
-tasks with a short rule for the task type, made from the same walkthroughs. The examples won by 15.7 percentage points in
-both models we tested.
+**Short answer: worked examples, at least when the agent has to finish early.** We compared two expert walkthroughs of
+similar tasks with a short rule: the steps shared by at least 80% of the expert walkthroughs of that task type. Within 20
+steps the examples won by 15.7 percentage points in both models we tested. That rule was padded with filler to the same
+length. Against the bare rule they won by 13.3 points in Qwen3-4B and 12.3 in Claude Haiku (descriptive).
 
 ## The numbers
 
-Gains over a placebo of the same length, in Claude Haiku 5.5:
+Gains over the placebo in Claude Haiku 5.5, both blocks with the same Qwen token count:
 
 | Study | Agent and tasks | What the agent saw | Difference | Interval | Games |
 | --- | --- | --- | ---: | --- | ---: |
 | [RULE-V2](../../data/lab/autolab-alfworld-api-haiku-rule-v2/README.md) | Claude Haiku 5.5, ALFWorld | `retrieved_task`: two expert walkthroughs | +22.3 | +15.5 to +29.2 | 300 |
-| [RULE-V2](../../data/lab/autolab-alfworld-api-haiku-rule-v2/README.md) | Claude Haiku 5.5, ALFWorld | `type_rule`: a rule for the task type | +6.7 | −0.0 to +13.4 | 300 |
+| [RULE-V2](../../data/lab/autolab-alfworld-api-haiku-rule-v2/README.md) | Claude Haiku 5.5, ALFWorld | `type_rule`: the rule, padded with filler | +6.7 | −0.0 to +13.4 | 300 |
 
-[Qwen3-4B on the same games](../../data/contrib/rulev2-qwen3-4b-krapcys1-maker-b1-15/README.md): walkthroughs beat the rule
-by 15.7 points (+8.1 to +23.3). The rule alone still helped this small model a little, by 7.7 points over no memory
-(+1.8 to +13.6).
+[Qwen3-4B on the same games](../../data/contrib/rulev2-qwen3-4b-krapcys1-maker-b1-15/README.md): walkthroughs beat the
+padded rule by 15.7 points (+8.1 to +23.3). The bare rule, without filler, still helped this small model a little: 7.7 points
+over no memory (+1.8 to +13.6). In Claude Haiku the bare rule added nothing.
 
-## The step limit matters
+## The scoring step matters
 
-Those results use a limit of 20 steps. When Qwen3-4B had 50 steps, the lead of the walkthroughs over the rule shrank to
-4.0 points (−1.7 to +9.7). In that model examples clearly helped the agent finish sooner. They did not clearly help it
-solve more games when time was not short.
+All games ran for up to 50 steps and were scored at step 20. Scoring the same Qwen3-4B games at step 50, the lead of the
+walkthroughs over the padded rule shrinks to 4.0 points (−1.7 to +9.7). So in that model examples helped the agent finish
+sooner than the rule did, and did not clearly help it solve more games in the end. Over the placebo the walkthroughs still
+led at step 50, by 12.0 points (+6.2 to +17.8).
 
 ## Does the example have to be complete?
 
@@ -44,9 +46,10 @@ The study compared each form with the placebo and not with the other forms. It d
 
 ## How far this goes
 
-- "Rule" here means one thing: the steps found in most expert walkthroughs of a task type. A better written rule
-  might do better.
-- The comparisons with the rule in Qwen3-4B also differ in answer format by more than our tolerance.
+- "Rule" here means one thing: the steps that code found in most expert walkthroughs of a task type. A better written
+  rule might do better.
+- In Qwen3-4B the padded rule and the walkthroughs also differ in answer format by more than our tolerance, and so do
+  the bare rule and no memory. Format may explain part of those two differences.
 - The two models ran with different prompts, so compare the pattern and not the levels.
 
 **Next:** [Do irrelevant examples help an LLM agent?](irrelevant-examples.md) · [All questions](README.md)
