@@ -6,11 +6,12 @@ calls, network access, GPU, private data or sealed data are needed.
 ## Requirements
 
 - Python 3.12 (the build was run with 3.12.10; other versions may differ in the last digit of float sums), with
-  `matplotlib` for the figures. Everything else is the standard library. `git` must be on the path (the instrument
+  `matplotlib==3.10.8` for the figures (the version named in the committed figure PDFs; other versions write
+  different figure files). Everything else is the standard library. `git` must be on the path (the instrument
   table hashes the tracked files).
 - A LaTeX distribution with `pdflatex` and `bibtex`, to typeset the PDF. The packages used are listed in
   `manuscript/main.tex`: geometry, fontenc, inputenc, lmodern, microtype, amsmath, amssymb, booktabs, graphicx,
-  xcolor, adjustbox, natbib, hyperref, enumitem. Tectonic also builds the PDF from the manuscript directory. The script `check_manuscript.py` catches undefined keys, citations, references and unescaped underscores.
+  xcolor, adjustbox (which also needs collectbox), natbib, hyperref, enumitem. Tectonic also builds the PDF from the manuscript directory. The script `check_manuscript.py` catches undefined keys, citations, references and unescaped underscores.
 
 ## Steps
 
