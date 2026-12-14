@@ -1,0 +1,127 @@
+== 1. Inputs
+HARD: 300 games, arms ['experience_memory', 'mismatched_type', 'none', 'placebo', 'retrieved_task']; heating 49; success at step 20 from won_step differs from `solved` in 0 rows; problems 0
+SELFBANK: 300 games, arms ['none', 'placebo', 'retrieved_self', 'retrieved_task']; heating 49; success at step 20 from won_step differs from `solved` in 0 rows; problems 0
+RULE-V2: 300 games, arms ['none', 'placebo', 'retrieved_self', 'retrieved_task', 'type_rule', 'type_rule_bare']; heating 49; success at step 20 from won_step differs from `solved` in 0 rows; problems 0
+REP: 300 games, arms ['entity_only', 'none', 'placebo', 'retrieved_task', 'type_only']; heating 50; success at step 20 from won_step differs from `solved` in 0 rows; problems 0
+overlap of game sets (rows and columns in the order above):
+  HARD      [300, 300, 300, 0]
+  SELFBANK  [300, 300, 300, 0]
+  RULE-V2   [300, 300, 300, 0]
+  REP       [0, 0, 0, 300]
+distinct games 600; by number of series that ran them: {1: 300, 3: 300}
+
+== 2. Each series on its own (success by step 20; gains / losses are games)
+HARD
+  placebo - none            all          n=300  plans=94  -0.030 [-0.088, +0.028]  gains/losses 31/40
+  placebo - none            heating      n=49   plans=21  -0.184 [-0.351, -0.017]  gains/losses 5/14
+  placebo - none            other types  n=251  plans=94  +0.000 [-0.059, +0.059]  gains/losses 26/26
+  retrieved_task - placebo         all          n=300  plans=94  +0.133 [+0.078, +0.189]  gains/losses 57/17
+  retrieved_task - placebo         heating      n=49   plans=21  +0.245 [+0.101, +0.388]  gains/losses 14/2
+  retrieved_task - placebo         other types  n=251  plans=94  +0.112 [+0.053, +0.170]  gains/losses 43/15
+  retrieved_task - none            all          n=300  plans=94  +0.103 [+0.042, +0.165]  gains/losses 58/27
+  retrieved_task - none            heating      n=49   plans=21  +0.061 [-0.127, +0.249]  gains/losses 14/11
+  retrieved_task - none            other types  n=251  plans=94  +0.112 [+0.054, +0.169]  gains/losses 44/16
+  heating games solved by step 20: {'none': 17, 'placebo': 8, 'retrieved_task': 20}
+SELFBANK
+  placebo - none            all          n=300  plans=94  +0.007 [-0.052, +0.065]  gains/losses 37/35
+  placebo - none            heating      n=49   plans=21  -0.265 [-0.406, -0.124]  gains/losses 2/15
+  placebo - none            other types  n=251  plans=94  +0.060 [+0.001, +0.119]  gains/losses 35/20
+  retrieved_task - placebo         all          n=300  plans=94  +0.143 [+0.084, +0.203]  gains/losses 62/19
+  retrieved_task - placebo         heating      n=49   plans=21  +0.408 [+0.265, +0.551]  gains/losses 21/1
+  retrieved_task - placebo         other types  n=251  plans=94  +0.092 [+0.035, +0.148]  gains/losses 41/18
+  retrieved_task - none            all          n=300  plans=94  +0.150 [+0.093, +0.207]  gains/losses 68/23
+  retrieved_task - none            heating      n=49   plans=21  +0.143 [+0.007, +0.279]  gains/losses 14/7
+  retrieved_task - none            other types  n=251  plans=94  +0.151 [+0.086, +0.217]  gains/losses 54/16
+  heating games solved by step 20: {'none': 17, 'placebo': 4, 'retrieved_task': 24}
+RULE-V2
+  placebo - none            all          n=300  plans=94  -0.100 [-0.146, -0.054]  gains/losses 17/47
+  placebo - none            heating      n=49   plans=21  -0.184 [-0.307, -0.060]  gains/losses 3/12
+  placebo - none            other types  n=251  plans=94  -0.084 [-0.131, -0.036]  gains/losses 14/35
+  retrieved_task - placebo         all          n=300  plans=94  +0.223 [+0.166, +0.280]  gains/losses 78/11
+  retrieved_task - placebo         heating      n=49   plans=21  +0.265 [+0.093, +0.438]  gains/losses 18/5
+  retrieved_task - placebo         other types  n=251  plans=94  +0.215 [+0.156, +0.275]  gains/losses 60/6
+  retrieved_task - none            all          n=300  plans=94  +0.123 [+0.069, +0.178]  gains/losses 56/19
+  retrieved_task - none            heating      n=49   plans=21  +0.082 [-0.078, +0.241]  gains/losses 13/9
+  retrieved_task - none            other types  n=251  plans=94  +0.131 [+0.079, +0.184]  gains/losses 43/10
+  heating games solved by step 20: {'none': 20, 'placebo': 11, 'retrieved_task': 24}
+REP
+  placebo - none            all          n=300  plans=96  -0.033 [-0.092, +0.026]  gains/losses 31/41
+  placebo - none            heating      n=50   plans=23  -0.280 [-0.426, -0.134]  gains/losses 5/19
+  placebo - none            other types  n=250  plans=96  +0.016 [-0.046, +0.078]  gains/losses 26/22
+  retrieved_task - placebo         all          n=300  plans=96  +0.140 [+0.079, +0.201]  gains/losses 66/24
+  retrieved_task - placebo         heating      n=50   plans=23  +0.200 [-0.007, +0.407]  gains/losses 15/5
+  retrieved_task - placebo         other types  n=250  plans=96  +0.128 [+0.065, +0.191]  gains/losses 51/19
+  retrieved_task - none            all          n=300  plans=96  +0.107 [+0.045, +0.168]  gains/losses 55/23
+  retrieved_task - none            heating      n=50   plans=23  -0.080 [-0.274, +0.114]  gains/losses 9/13
+  retrieved_task - none            other types  n=250  plans=96  +0.144 [+0.085, +0.203]  gains/losses 46/10
+  heating games solved by step 20: {'none': 23, 'placebo': 9, 'retrieved_task': 19}
+
+== 3. Pooled by distinct game (repeats averaged first, every game weighted equally)
+all four series
+  placebo - none
+  heating                      n=99   plans=26   -0.246 [-0.345, -0.147]
+  other types                  n=501  plans=105  +0.004 [-0.029, +0.037]
+  heating minus other types                    -0.250 [-0.345, -0.154]
+  retrieved_task - placebo
+  heating                      n=99   plans=26   +0.253 [+0.128, +0.377]
+  other types                  n=501  plans=105  +0.134 [+0.096, +0.172]
+  heating minus other types                    +0.119 [-0.007, +0.245]
+  retrieved_task - none
+  heating                      n=99   plans=26   +0.007 [-0.103, +0.117]
+  other types                  n=501  plans=105  +0.138 [+0.101, +0.175]
+  heating minus other types                    -0.131 [-0.246, -0.016]
+pool A only (HARD, SELFBANK, RULE-V2)
+  placebo - none
+  heating                      n=49   plans=21   -0.211 [-0.323, -0.099]
+  other types                  n=251  plans=94   -0.008 [-0.040, +0.024]
+  heating minus other types                    -0.203 [-0.315, -0.091]
+  retrieved_task - placebo
+  heating                      n=49   plans=21   +0.306 [+0.197, +0.415]
+  other types                  n=251  plans=94   +0.139 [+0.098, +0.181]
+  heating minus other types                    +0.167 [+0.058, +0.275]
+  retrieved_task - none
+  heating                      n=49   plans=21   +0.095 [-0.008, +0.199]
+  other types                  n=251  plans=94   +0.131 [+0.088, +0.175]
+  heating minus other types                    -0.036 [-0.146, +0.074]
+pool B only (REP)
+  placebo - none
+  heating                      n=50   plans=23   -0.280 [-0.426, -0.134]
+  other types                  n=250  plans=96   +0.016 [-0.046, +0.078]
+  heating minus other types                    -0.296 [-0.445, -0.147]
+  retrieved_task - placebo
+  heating                      n=50   plans=23   +0.200 [-0.007, +0.407]
+  other types                  n=250  plans=96   +0.128 [+0.065, +0.191]
+  heating minus other types                    +0.072 [-0.143, +0.287]
+  retrieved_task - none
+  heating                      n=50   plans=23   -0.080 [-0.274, +0.114]
+  other types                  n=250  plans=96   +0.144 [+0.085, +0.203]
+  heating minus other types                    -0.224 [-0.419, -0.029]
+
+== 3b. Pool A, leaving out one series at a time (heating games)
+  without HARD      placebo - none -0.224 [-0.333, -0.116] | retrieved_task - placebo +0.337 [+0.229, +0.445] | retrieved_task - none +0.112 [+0.022, +0.203]
+  without SELFBANK  placebo - none -0.184 [-0.295, -0.073] | retrieved_task - placebo +0.255 [+0.114, +0.396] | retrieved_task - none +0.071 [-0.076, +0.219]
+  without RULE-V2   placebo - none -0.224 [-0.366, -0.083] | retrieved_task - placebo +0.327 [+0.212, +0.441] | retrieved_task - none +0.102 [-0.016, +0.220]
+
+== 3c. Every task type against the rest, all four series pooled (heating was chosen after seeing these)
+   last column: the type-minus-rest interval with Bonferroni for all 18 rows (z = 2.991)
+  placebo - none
+    look_at_obj_in_light             n=100  -0.037 [-0.119, +0.046]   type minus rest +0.001 [-0.089, +0.091]   adjusted [-0.137, +0.138]
+    pick_and_place_simple            n=96   +0.014 [-0.034, +0.062]   type minus rest +0.061 [-0.000, +0.122]   adjusted [-0.033, +0.154]
+    pick_clean_then_place_in_recep   n=103  -0.026 [-0.081, +0.029]   type minus rest +0.014 [-0.047, +0.074]   adjusted [-0.079, +0.106]
+    pick_cool_then_place_in_recep    n=99   +0.091 [+0.008, +0.174]   type minus rest +0.153 [+0.065, +0.242]   adjusted [+0.018, +0.289]
+    pick_heat_then_place_in_recep    n=99   -0.246 [-0.345, -0.147]   type minus rest -0.250 [-0.345, -0.154]   adjusted [-0.396, -0.104]
+    pick_two_obj_and_place           n=103  -0.019 [-0.106, +0.067]   type minus rest +0.021 [-0.072, +0.115]   adjusted [-0.122, +0.165]
+  retrieved_task - placebo
+    look_at_obj_in_light             n=100  +0.293 [+0.206, +0.381]   type minus rest +0.168 [+0.072, +0.264]   adjusted [+0.021, +0.315]
+    pick_and_place_simple            n=96   +0.076 [+0.027, +0.126]   type minus rest -0.092 [-0.160, -0.023]   adjusted [-0.196, +0.012]
+    pick_clean_then_place_in_recep   n=103  +0.136 [+0.058, +0.214]   type minus rest -0.021 [-0.102, +0.060]   adjusted [-0.145, +0.102]
+    pick_cool_then_place_in_recep    n=99   +0.064 [-0.032, +0.160]   type minus rest -0.107 [-0.212, -0.002]   adjusted [-0.267, +0.053]
+    pick_heat_then_place_in_recep    n=99   +0.253 [+0.128, +0.377]   type minus rest +0.119 [-0.007, +0.245]   adjusted [-0.074, +0.311]
+    pick_two_obj_and_place           n=103  +0.097 [+0.009, +0.185]   type minus rest -0.068 [-0.166, +0.031]   adjusted [-0.218, +0.082]
+  retrieved_task - none
+    look_at_obj_in_light             n=100  +0.257 [+0.168, +0.346]   type minus rest +0.169 [+0.078, +0.260]   adjusted [+0.030, +0.307]
+    pick_and_place_simple            n=96   +0.090 [+0.032, +0.148]   type minus rest -0.031 [-0.096, +0.035]   adjusted [-0.131, +0.070]
+    pick_clean_then_place_in_recep   n=103  +0.110 [+0.036, +0.184]   type minus rest -0.007 [-0.093, +0.079]   adjusted [-0.139, +0.124]
+    pick_cool_then_place_in_recep    n=99   +0.155 [+0.067, +0.243]   type minus rest +0.046 [-0.053, +0.146]   adjusted [-0.105, +0.198]
+    pick_heat_then_place_in_recep    n=99   +0.007 [-0.103, +0.117]   type minus rest -0.131 [-0.246, -0.016]   adjusted [-0.307, +0.045]
+    pick_two_obj_and_place           n=103  +0.078 [+0.003, +0.152]   type minus rest -0.046 [-0.134, +0.041]   adjusted [-0.180, +0.087]
