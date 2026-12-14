@@ -57,7 +57,7 @@ N_JOBS = N_STREAM + N_HELDOUT * len(EVAL_CONDS)
 PRIMARY = ("grow@300", "grow@50")
 SECONDARY = (("grow@300", "none"), ("grow@300", "placebo"), ("grow@50", "none"), ("grow@50", "placebo"))
 FLAT = 0.08                          # the gain that we call worth 250 more games (PLAN.md)
-T975 = {1: 12.706, 2: 4.303, 3: 3.182, 4: 2.776, 5: 2.571, 6: 2.447, 7: 2.365}
+T975 = {1: 12.706, 2: 4.303, 3: 3.182, 4: 2.776, 5: 2.571, 6: 2.447, 7: 2.3646242515927844}
 T_STAR = 20
 LIMIT = {"stream": 50, "eval": T_STAR}      # steps per game
 EPISODES_PER_WORKER = 20
@@ -168,11 +168,13 @@ _REF_BANK: list = []
 
 
 def _chat(prompt: str, seed: int) -> tuple:
-    """A.chat, except that an answer that stays empty ends the episode instead of becoming a step. Counts answers
-    with more than one action (the parser plays the last one)."""
+    """A.chat, except that an answer that stays empty, or that the server broke off, ends the episode instead of
+    becoming a step. Counts answers with more than one action (the parser plays the last one)."""
     text, used, n_empty, finish = _CHAT(prompt, (seed + _NOW["seed_shift"]) % (2 ** 31))
     if not text.strip():
         raise EmptyAnswer(f"{n_empty} empty answers")
+    if finish not in ("stop", "length"):                     # the server broke off: not an answer of the model
+        raise RuntimeError(f"an answer ended with finish_reason {finish}")
     _NOW["multi"] += len(ACTION_TAG.findall(text)) > 1
     return text, used, n_empty, finish
 
@@ -408,8 +410,21 @@ def answers_directly() -> bool:
                                  data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=300) as r:
         c = json.load(r)["choices"][0]
-    text = (c["message"]["content"] or "").lower()
-    return c["finish_reason"] == "stop" and "ok" in text and "think" not in text
+    return c["finish_reason"] == "stop" and (c["message"]["content"] or "").strip().removesuffix(".") == "OK"
+
+
+def server_problem(srv: dict) -> str | None:
+    """Why the runner must not use this server, or None."""
+    if A.CFG["model"] not in srv["models"]:
+        return f"the server offers {srv['models']}, not {A.CFG['model']} (set LADDER_MODEL)"
+    if (srv["max_model_len"] or 0) < 16384:
+        return "start vLLM with --max-model-len 16384 or more"
+    if srv["root"] != A.CFG["model"]:
+        return f"the server loaded {srv['root']}. Start it with --model {A.CFG['model']}, so that --revision counts"
+    if not answers_directly():
+        return ("the server does not answer a simple question with OK. Is the model's thinking mode on? Start it with "
+                "--default-chat-template-kwargs '{\"enable_thinking\": false}'")
+    return None
 
 
 def versions() -> dict:
@@ -470,14 +485,21 @@ def ready(jobs: dict, records: dict, stream: list) -> list:
     return sorted((k for k in jobs if k not in records), key=lambda k: _key("eval-order", jobs[k]["chunk"], *k))
 
 
-def wait_for_server(minutes: int = 30) -> bool:
+def wait_for_server(cfg: dict, minutes: int = 30) -> str | None:
+    """After a failed episode: wait until the server answers, then check it like at the start, because it may have been
+    started again in another way. Returns why the run cannot go on, or None."""
     end = time.time() + 60 * minutes
-    while server() is None:
-        if time.time() > end:
-            return False
+    while time.time() < end:
+        srv = server()
+        try:
+            if srv:
+                changed = [f"{k} {srv[k]} instead of {cfg[k]}" for k in ("vllm", "max_model_len") if srv[k] != cfg[k]]
+                return server_problem(srv) or ("the server came back with " + ", ".join(changed) if changed else None)
+        except OSError:
+            pass                     # it went down again during the check
         print("the server does not answer, waiting", file=sys.stderr, flush=True)
         time.sleep(10)
-    return True
+    return "the server is down"
 
 
 def utc() -> str:
@@ -493,15 +515,8 @@ def cmd_run(a) -> int:
     srv = server()
     if srv is None:
         sys.exit(f"no vLLM server at {A.CFG['base_url']} (set LADDER_VLLM)")
-    if A.CFG["model"] not in srv["models"]:
-        sys.exit(f"the server offers {srv['models']}, not {A.CFG['model']} (set LADDER_MODEL)")
-    if (srv["max_model_len"] or 0) < 16384:
-        sys.exit("start vLLM with --max-model-len 16384 or more")
-    if srv["root"] != A.CFG["model"]:
-        sys.exit(f"the server loaded {srv['root']}. Start it with --model {A.CFG['model']}, so that --revision counts")
-    if not answers_directly():
-        sys.exit("the server does not answer a simple question. Is the model's thinking mode on? Start it with "
-                 "--default-chat-template-kwargs '{\"enable_thinking\": false}'")
+    if problem := server_problem(srv):
+        sys.exit(problem)
     with open(a.server_command, encoding="utf-8") as f:
         now = settings(a.chunk, srv, f.read())
     if deviations(now):
@@ -517,6 +532,11 @@ def cmd_run(a) -> int:
         if diff:
             sys.exit(f"{a.out} was started with other settings: {diff}")
     else:
+        old = [x for x in ("records.jsonl", "starts.jsonl", "errors.jsonl", "banks")
+               if os.path.exists(os.path.join(a.out, x))]
+        if old:
+            sys.exit(f"{a.out} holds {', '.join(old)} but no run.json, so nobody can tell with which settings they were "
+                     "made. Put run.json back, or start the chunk in a new folder")
         with open(cfg_path, "w", encoding="utf-8", newline="\n") as f:
             json.dump(now, f, indent=1)
     records = read_records(a.out, repair=True)
@@ -566,8 +586,8 @@ def cmd_run(a) -> int:
                 past["empty"][key] += "EmptyAnswer" in r["error"]
                 if past["failed"][key] >= MAX_TRIES:
                     gave_up = f"{MAX_TRIES} failures of {key}"
-            if failed and not gave_up and not wait_for_server():
-                gave_up = "the server is down"
+            if failed and not gave_up:
+                gave_up = wait_for_server(now)
     finally:
         crew.close()
         append(logs["sessions"], {"end": utc(), "hours": round((time.time() - t0) / 3600, 2),
@@ -612,11 +632,19 @@ def load_chunk(folder: str) -> dict:
 
 def measured(r: dict) -> bool:
     """Two own runs were shown, and the length of their block was measured against the target."""
-    return len(r["memory_sources"]) == A.CFG["k"] and r["metrics"].get("block_length_diff") is not None
+    return len(r["memory_sources"]) == A.CFG["k"] and bool(r["metrics"].get("matched_block_tokens"))
 
 
 def longest_gap(rs: list) -> float | None:
-    return max((abs(r["metrics"]["block_length_diff"]) for r in rs if measured(r)), default=None)
+    """From the token counts: RULE-V2 stores block_length_diff rounded."""
+    return max((abs(r["metrics"]["memory_tokens"] - r["metrics"]["matched_block_tokens"]) /
+                r["metrics"]["matched_block_tokens"] for r in rs if measured(r)), default=None)
+
+
+def off_length(r: dict) -> bool:
+    """More than 3% off, in whole tokens."""
+    have, target = r["metrics"]["memory_tokens"], r["metrics"]["matched_block_tokens"]
+    return 100 * abs(have - target) > 3 * target
 
 
 def same_solution(r: dict, records: dict) -> bool:
@@ -747,11 +775,10 @@ def decide(chunks: list) -> dict:
                for f in ("untagged_not_truncated", "truncated")}
         both = [r for c in PRIMARY for r in rs[c]]
         missing = sum(not measured(r) for r in both)
-        off = longest_gap(both)
         base = share(rs["none"])
         out["checks"] = {"untagged_not_truncated_gap_per_step": gap["untagged_not_truncated"],
                          "truncated_gap_per_step": gap["truncated"], "blocks_not_measured": missing,
-                         "block_length_diff_max_abs": off, "none_solved": base}
+                         "block_length_diff_max_abs": longest_gap(both), "none_solved": base}
         out["changed_games"] = dict(collections.Counter(g["won_with"] for _, s in use for g in s["changed_games"]))
         out["won_by_same_solution"] = {c: sum(s["heldout"][c]["won_by_same_solution"] for _, s in use) for c in PRIMARY}
         out["repeats"] = {c: {k: sum(s["repeats"][c][k] for _, s in use) for k in n}
@@ -760,7 +787,7 @@ def decide(chunks: list) -> dict:
             problems.append("the two compared conditions differ in answer format by more than 0.03 per step")
         if missing:
             problems.append(f"{missing} compared games without two shown runs of measured length")
-        elif off > 0.03:
+        if any(off_length(r) for r in both if measured(r)):
             problems.append("a compared memory block is off its length by more than 3%")
         if not 0.15 <= base <= 0.85:
             problems.append("the share solved without memory is outside 0.15-0.85")
@@ -832,6 +859,10 @@ def check(folder: str, data_root=None, workers: int = 4) -> list:
         limit = LIMIT[k[0]]
         if m["max_steps"] != limit or not len(r["actions"]) == m["steps"] == (m["won_step"] if m["won"] else limit):
             bad.append(f"{k}: {m['steps']} steps, but a game ends with the win or after {limit} steps")
+        other = [f for f in ("model", "prompt", "t_star", "temperature", "max_tokens", "min_tokens", "history_length")
+                 if m.get(f) != cfg.get(f)]
+        if other:
+            bad.append(f"{k}: played with another {', '.join(other)} than run.json says")
         if m["attempt"] != starts[k]:
             bad.append(f"{k}: start {m['attempt']} was recorded, but starts.jsonl has {starts[k]}")
         if k[0] == "stream" and m["won"] != ("trajectory" in r):

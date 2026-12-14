@@ -10,33 +10,38 @@ episodes, about 6 hours on two RTX 3090 (estimate). Take one chunk or several. E
 
 ## What you need
 
-- Linux or WSL and a GPU for `Qwen/Qwen3.5-9B` in BF16. The earlier run used two RTX 3090 (24 GB each).
+- Linux or WSL with Python 3.12 (the earlier run used 3.12.11) and a GPU for `Qwen/Qwen3.5-9B` in BF16. The earlier run used two RTX 3090 (24 GB each).
 - About 22 GB of free space in the temporary folder with 32 parallel episodes (34.7 MB per loaded game, freed every 20
   games).
 
-**1. The games.** The runner itself needs only these two packages:
+The server and the games get separate environments, because their packages can conflict.
+
+**1. The games and the code.** The runner itself needs only these two packages:
 
 ```bash
-python3 -m venv ~/growing-bank && source ~/growing-bank/bin/activate
+python3.12 -m venv ~/growing-bank && source ~/growing-bank/bin/activate
 pip install alfworld==0.4.2 textworld==1.7.0
-export ALFWORLD_DATA=~/alfworld_data        # the same folder in every shell you use
+export ALFWORLD_DATA="$HOME/alfworld_data"  # the same folder in every shell you use
 alfworld-download                           # creates $ALFWORLD_DATA/json_2.1.1
+git clone https://github.com/krapcys1-maker/adaptive-agent-memory-research ~/adaptive-agent-memory-research
 ```
 
 The runner compares the games of your chunk with our copy before it starts.
 
-**2. The server.** vLLM can live in another environment (the earlier run used 0.33.0). Write the command to a file,
-because the runner stores it with your results. Keep keys and private paths out of it.
+**2. The server,** in its own shell. Write the command to a file, because the runner stores it with your results. Keep
+keys and private paths out of it.
 
 ```bash
-cat > serve.sh <<'EOF'
+python3.12 -m venv ~/vllm-server && source ~/vllm-server/bin/activate
+pip install vllm==0.33.0
+cat > ~/serve.sh <<'EOF'
 VLLM_ATTENTION_BACKEND=FLASH_ATTN VLLM_USE_FLASHINFER_SAMPLER=0 \
 python -m vllm.entrypoints.openai.api_server --model Qwen/Qwen3.5-9B \
   --revision c202236235762e1c871ad0ccb60c8ee5ba337b9a --dtype bfloat16 --host 127.0.0.1 --port 8001 \
   --tensor-parallel-size 2 --max-model-len 16384 --gpu-memory-utilization 0.85 --seed 0 \
   --language-model-only --default-chat-template-kwargs '{"enable_thinking": false}'
 EOF
-bash serve.sh
+bash ~/serve.sh
 ```
 
 On one card, leave out `--tensor-parallel-size 2`. You may change the memory share, the port and the context length
@@ -48,16 +53,17 @@ For example chunk 3, in a second shell:
 
 ```bash
 source ~/growing-bank/bin/activate
-export ALFWORLD_DATA=~/alfworld_data LADDER_VLLM=http://127.0.0.1:8001 LADDER_MODEL=Qwen/Qwen3.5-9B
-cd tools/alfworld_ladder/growing_bank
-python src/growing_agent.py run --chunk 3 --out runs/chunk-3 --server-command <path to>/serve.sh \
+export ALFWORLD_DATA="$HOME/alfworld_data" LADDER_VLLM=http://127.0.0.1:8001 LADDER_MODEL=Qwen/Qwen3.5-9B
+cd ~/adaptive-agent-memory-research/tools/alfworld_ladder/growing_bank
+python src/growing_agent.py run --chunk 3 --out runs/chunk-3 --server-command "$HOME/serve.sh" \
   --data-root "$ALFWORLD_DATA/json_2.1.1" --parallel 32
 ```
 
 **Stopped?** Run the same command again. Finished episodes are kept, and the bank is built again from them. Do not edit
 the files of a run. Episodes that fail (server error, empty answer, dead process) are written to `errors.jsonl` and
 played again. They never count as lost games. If one episode fails five times while the server is up, the chunk ends
-there; write in the issue.
+there; write in the issue. If the server comes back with another vLLM version, context length or thinking setting, the
+run stops; start the server as before and continue.
 
 When the chunk is complete:
 
@@ -69,22 +75,22 @@ python src/growing_agent.py summary runs/chunk-3
 `check` must end with `0 problems`.
 
 **Another model** is welcome as a separate set of chunks, for example Qwen3-4B on a 12 GB card (about 15 hours per
-chunk on an RTX 3060, estimate). Name its `--revision` in `serve.sh`. It does not enter the registered test. Our
+chunk on an RTX 3060, estimate). Name its `--revision` in `~/serve.sh`. It does not enter the registered test. Our
 forecast for it is small, so eight chunks may not settle it.
 
 ## Hand it in
 
 1. Say in the issue which chunk you take.
-2. Open a pull request that adds `data/contrib/growing-bank-<model>-<your login>-c<chunk>/` with everything from the
-   chunk's folder except `run.lock`, and a short `README.md`: GPU, anything unusual. Use relative paths only. Hand in
+2. Open a pull request that adds a folder like `data/contrib/growing-bank-qwen35-9b-yourlogin-c3/` with everything from
+   the chunk's folder except `run.lock`, and a short `README.md`: GPU, anything unusual. Use relative paths only. Hand in
    every chunk you started, also an unfinished one.
 3. We run `check` with the games on our side. A chunk with 0 problems is accepted. If there are problems, we say which,
    and the chunk stays listed without entering the test.
 
-With all eight chunks, this gives the answer by the fixed rule:
+With all eight chunks in `runs/`, this gives the answer by the fixed rule:
 
 ```bash
-python src/growing_agent.py decide <the eight folders> --data-root "$ALFWORLD_DATA/json_2.1.1"
+python src/growing_agent.py decide runs/chunk-{1..8} --data-root "$ALFWORLD_DATA/json_2.1.1"
 ```
 
 It checks and replays every chunk first. It gives no answer for fewer chunks, for a chunk with problems or for other

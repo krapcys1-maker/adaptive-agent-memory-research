@@ -102,6 +102,12 @@ def test_readings():
     assert read(-0.1, -0.2, -0.01) == (less, "not worth it")
     assert read(0.0, -0.07, 0.07) == ("less than 8 points either way", "not worth it")
     assert read(0.04, -0.01, 0.09) == read(-0.04, -0.09, 0.01) == ("open", "not settled")
+    # two intervals that end next to a limit: with the t quantile rounded to 2.365 both would read "open"
+    iv = G.interval([x / 120 for x in (-7, -7, 10, 10, 14, 14, 14, 14)])
+    assert iv["ci95"] == pytest.approx([0.00000234, 0.12916432], abs=1e-7) and read(iv["mean"], *iv["ci95"]) == (more, "not settled")
+    iv = G.interval([x / 120 for x in (-12, -12, -9, -8, 7, 10, 11, 14)])
+    assert iv["ci95"][1] == pytest.approx(0.07998883, abs=1e-7)
+    assert read(iv["mean"], *iv["ci95"]) == ("less than 8 points either way", "not worth it")
     # a small but certain gain (one or two games of 120) is seen, and is not called worth 250 more games
     iv = G.interval([x / 120 for x in (1, 1, 1, 1, 2, 2, 2, 2)])
     assert iv["ci95"] == pytest.approx([0.0088, 0.0162], abs=1e-4) and read(iv["mean"], *iv["ci95"]) == (more, "not worth it")
@@ -170,7 +176,8 @@ TOY_ALFRED = "class AlfredDemangler:\n    pass\nAlfredInfos = None\n"
 
 class Model(BaseHTTPRequestHandler):
     """Plays at random, but deterministically for a (prompt, seed). A shown run helps it to use the right shelf."""
-    START = {"empty": None, "always": False, "seeds": None, "probe": ("OK", "stop"), "root": None}
+    START = {"empty": None, "always": False, "seeds": None, "probe": ("OK", "stop"), "root": None,
+             "vllm": "toy", "context": 16384, "then": None}
     state = dict(START)
     wbufsize = -1                                              # one packet per answer
 
@@ -185,8 +192,8 @@ class Model(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self):
-        self.reply({"version": "toy"} if self.path == "/version"
-                   else {"data": [{"id": G.MODEL, "max_model_len": 16384, "root": Model.state["root"] or G.MODEL}]})
+        self.reply({"version": Model.state["vllm"]} if self.path == "/version"
+                   else {"data": [{"id": G.MODEL, "max_model_len": Model.state["context"], "root": Model.state["root"] or G.MODEL}]})
 
     def do_POST(self):
         q = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
@@ -209,6 +216,10 @@ class Model(BaseHTTPRequestHandler):
             first = Model.state["seeds"] or [q["seed"] + i * 7919 for i in range(4)]
             Model.state["seeds"] = first
             text = "" if q["seed"] in first or Model.state["always"] else text
+        if Model.state["then"]:                                # the server breaks off one answer and comes back changed
+            Model.state.update(Model.state["then"], then=None)
+            return self.reply({"choices": [{"message": {"content": "server error"}, "finish_reason": "error"}],
+                               "usage": {"prompt_tokens": 1, "completion_tokens": 1}})
         self.reply({"choices": [{"message": {"content": text}, "finish_reason": "stop"}],
                     "usage": {"prompt_tokens": len(prompt.split()), "completion_tokens": 3}})
 
@@ -353,6 +364,11 @@ def test_a_stopped_run_gives_the_same_banks_and_games(toy):
     assert "was not over after 1 steps" in G.replay((root, lost))
     rewrite(b, cut)
     assert any("1 steps, but a game ends" in x for x in G.check(str(b)))
+    # ... an episode that was played with other settings than run.json says
+    odd = json.loads(json.dumps(good))
+    odd[-1]["metrics"].update(temperature=0.0, prompt="hard")
+    rewrite(b, odd)
+    assert [x.split(": ", 1)[1] for x in G.check(str(b))] == ["played with another prompt, temperature than run.json says"]
     # ... a missing episode, one that was started more often than it says, and another time limit
     rewrite(b, good[:-1])
     assert "1 of 36 episodes are missing" in G.check(str(b))
@@ -391,6 +407,7 @@ def test_the_number_of_tries_survives_a_new_start(toy, capsys):
     Model.state["always"] = True
     d, key = toy["tmp"] / "d", ["stream", "grow", task]
     d.mkdir()
+    (d / "run.json").write_text(json.dumps(G.settings(1, G.server(), SERVE)))
     for kind in ["failed"] * 4 + ["server_down"] * 9:
         G.append(str(d / "starts.jsonl"), {"key": key})
         G.append(str(d / "errors.jsonl"), {"key": key, "kind": kind, "error": "x"})
@@ -398,6 +415,39 @@ def test_the_number_of_tries_survives_a_new_start(toy, capsys):
     assert sum(x["key"] == key for x in rows(d, "starts")) == 14
     n = len(rows(d, "starts"))
     assert run(toy, "d") == 3 and len(rows(d, "starts")) == n            # no new tries by starting it once more
+
+
+def test_an_answer_that_the_server_broke_off_is_no_step(toy):
+    Model.state["then"] = {"vllm": "toy"}                      # it comes back as it was
+    assert run(toy, "f") == 0
+    errors = [e for e in rows(toy["tmp"] / "f", "errors") if "finish_reason error" in e["error"]]
+    assert len(errors) == 1 and errors[0]["kind"] == "failed"
+    recs = G.read_records(str(toy["tmp"] / "f"))
+    assert len(recs) == 36 and not any("None" in r["actions"] for r in recs.values())
+
+
+@pytest.mark.parametrize("change, why", [({"vllm": "toy 2"}, "vllm toy 2 instead of toy"), ({"context": 8192}, "16384 or more"),
+                                         ({"context": 32768}, "max_model_len 32768 instead of 16384"),
+                                         ({"probe": ("Thinking", "length")}, "thinking mode")])
+def test_a_server_that_comes_back_changed_stops_the_run(toy, capsys, change, why):
+    Model.state["then"] = change
+    assert run(toy, "g") == 3
+    out = capsys.readouterr().out
+    assert why in out and "The same command continues the run" in out
+    assert len(G.read_records(str(toy["tmp"] / "g"))) < 36
+    Model.state.update(Model.START)
+    assert run(toy, "g") == 0                                  # with the old server it goes on
+
+
+def test_old_files_without_run_json_are_refused(toy):
+    h = toy["tmp"] / "h"
+    for name in ("records.jsonl", "starts.jsonl", "errors.jsonl", "banks"):
+        h.mkdir()
+        (h / name).mkdir() if name == "banks" else (h / name).write_text("")
+        with pytest.raises(SystemExit, match=f"holds {name} but no run.json"):
+            run(toy, "h")
+        assert not (h / "run.json").exists()
+        shutil.rmtree(h)
 
 
 def test_a_server_failure_is_an_error_not_a_loss(toy, monkeypatch):
@@ -412,10 +462,13 @@ def test_a_server_failure_is_an_error_not_a_loss(toy, monkeypatch):
 
 
 def test_a_wrong_setup_is_refused(toy, monkeypatch):
-    for probe in (("OK", "length"), ("", "stop"), ("<think>", "stop")):
+    for probe in (("OK", "length"), ("", "stop"), ("<think>", "stop"), ("broken", "stop"), ("not OK", "stop"), ("token", "stop")):
         Model.state["probe"] = probe
         with pytest.raises(SystemExit, match="thinking mode"):
             run(toy, "e")
+    for probe in (("OK", "stop"), (" \n\nOK.\n", "stop")):
+        Model.state["probe"] = probe
+        assert G.answers_directly()
     Model.state.update(Model.START, root="/models/copy")
     with pytest.raises(SystemExit, match="--revision counts"):
         run(toy, "e")
@@ -445,7 +498,7 @@ def fake_chunk(pool, c, rates, bad=(), **cfg):
     for k, j in G.jobs_of(c, pool).items():
         ok = k[0] == "stream" or place[k[2]] < rates.get(k[1], 60)
         m = {"won": ok, "won_step": 9 if ok else None, "steps": 9 if ok else 20, "untagged_not_truncated": 0,
-             "truncated": 0, "invalid_actions": 0, "block_length_diff": 0.01, "multi_action_answers": 0,
+             "truncated": 0, "invalid_actions": 0, "memory_tokens": 841, "matched_block_tokens": 833, "multi_action_answers": 0,
              "empty_retries": 0, "bank_size": 5, "shown_same_type": 2}
         recs[k] = {"phase": k[0], "cond": k[1], "task": k[2], "metrics": m, "solved": ok, "actions": ["look"] * 9,
                    "memory_sources": p["stream"][:2] if "@" in k[1] else [],
@@ -506,13 +559,17 @@ def test_decide_compares_like_with_like(eight):
     assert d["problems"] == [] and d["checks"]["truncated_gap_per_step"] > 0.1
     one = eight(lambda c: 0, 0)[2]["records"]
     task = next(k[2] for k in one if k[:2] == ("eval", "grow@300"))
-    d = G.decide(broken(lambda c, k, r: c["cfg"]["chunk"] == 3 and k[2] == task, block_length_diff=None))
+    d = G.decide(broken(lambda c, k, r: c["cfg"]["chunk"] == 3 and k[2] == task, matched_block_tokens=None))
     assert d["reading"] == "no registered answer" and d["problems"] == ["1 compared games without two shown runs of measured length"]
     up = eight(lambda c: 66 + c % 2, 55)
     up[0]["records"][("eval", "grow@50", G.plan(1)["heldout"][0])]["memory_sources"].pop()
     assert G.decide(up)["checks"]["blocks_not_measured"] >= 1
-    d = G.decide(broken(lambda *x: True, block_length_diff=-0.05))
-    assert "off its length" in d["problems"][0]
+    # 858 of 833 tokens are 3.0012% too many, which RULE-V2 stores as 0.03; 857 are within the limit
+    d = G.decide(broken(lambda c, k, r: c["cfg"]["chunk"] == 3 and k[2] == task, memory_tokens=858, block_length_diff=0.03))
+    assert d["reading"] == "no registered answer" and "off its length" in d["problems"][0]
+    assert d["checks"]["block_length_diff_max_abs"] == pytest.approx(25 / 833)
+    assert G.decide(broken(lambda *x: True, memory_tokens=857))["problems"] == []
+    assert "off its length" in G.decide(broken(lambda *x: True, memory_tokens=790))["problems"][0]
 
 
 def test_decide_does_not_round_first(eight):

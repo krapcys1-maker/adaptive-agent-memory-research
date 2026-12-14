@@ -105,9 +105,10 @@ That makes 300 + 480 = **780 episodes per chunk** and 6,240 in all.
   limits, ALFWorld 0.4.2, TextWorld 1.7.0, the time limit and the files of the runner. The runner refuses anything else.
   **May differ between chunks:** GPU, number of parallel episodes, vLLM version, context length (16,384 or more) and
   other server flags. Every comparison is made inside a chunk. Inside a chunk, vLLM version and context length must stay.
+  After a failed episode the runner checks the server again and stops if it came back changed.
 
-**Episodes that are played again.** An episode that ends in a server error, an empty answer or a dead process is never
-counted as lost. It is played again from the start. The time limit of 6 hours per episode only catches a hang: in the
+**Episodes that are played again.** An episode that ends in a server error, an empty answer, an answer that the server
+broke off, or a dead process is never counted as lost. It is played again from the start. The time limit of 6 hours per episode only catches a hang: in the
 earlier run all 25 episodes over 30 minutes were lost games, so a tight limit would remove losses. An episode that fails
 five times by itself ends the chunk, also over several starts of the runner. A repeat can end differently, and in the
 stream it can therefore change the later bank. So every start is logged, and failed and interrupted starts are reported
