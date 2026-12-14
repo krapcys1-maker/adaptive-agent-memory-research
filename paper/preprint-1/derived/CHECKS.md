@@ -1,6 +1,6 @@
 # Reproduction checks (generated)
 
-133 of 133 checks passed.
+137 of 137 checks passed.
 
 | ok | check | detail |
 |---|---|---|
@@ -119,6 +119,10 @@
 | yes | haiku: paired change agrees with marginal counts | expert vs bare, steps 20 and 50 |
 | yes | qwen: paired change agrees with marginal counts | expert vs bare, steps 20 and 50 |
 | yes | RT-SWAP: re-scored early transitions agree with binary outcomes | both directions at ceiling of 1.25 times expert steps |
+| yes | Appendix B2, two places: every listed game is in the pool, once | 17 of 600 games |
+| yes | Appendix B2, two places: placebo-none, kept and dropped games add up to the main analysis | heating and remaining types |
+| yes | Appendix B2, two places: retrieved_task-placebo, kept and dropped games add up to the main analysis | heating and remaining types |
+| yes | Appendix B2, two places: retrieved_task-none, kept and dropped games add up to the main analysis | heating and remaining types |
 | yes | failure tags within 20 steps: lost games, games without a take of the target and skipped transforms equal the contributor's output in every arm | 300 games, data/contrib/kangtegong-failure-tags-2026-12/output.txt |
 | yes | failure tags within 20 steps: the difference in games without a take splits into discordant and shared losses | (46-4)+(87-77) = 52 |
 | yes | failure tags within 50 steps: lost games, games without a take of the target and skipped transforms equal the contributor's output in every arm | 300 games, data/contrib/kangtegong-failure-tags-2026-12/output.txt |

@@ -11401,7 +11401,8 @@
   "data/contrib/rulev2-qwen3-4b-krapcys1-maker-b1-15/hard_aborted_build_records.jsonl": "bd3bd822117c1d3f9238ba2734b0cc70e55bd9b0f8fa7b1cf614761ce3d858fa",
   "paper/preprint-1/data/textcraft_unit_targets.csv": "729e471cddc0338c730668ff725db9abc4e131d390f18de5cc3764a314589a02",
   "tools/alfworld_cpu/failure_tags.py": "fa09470763f06d5b726ee26f09bc1e0aa8eb7cca03fcfcfcec684b664eda0d45",
-  "data/contrib/kangtegong-failure-tags-2026-12/output.txt": "24adda8eac9e1c556b6f810ec632eee3f195785b3bd0aa150e65f030f6109afc"
+  "data/contrib/kangtegong-failure-tags-2026-12/output.txt": "24adda8eac9e1c556b6f810ec632eee3f195785b3bd0aa150e65f030f6109afc",
+  "paper/preprint-1/data/double_placement_games.csv": "8caed0bd86e29c6ffdbf5070d6b1f12091567330386ba1272e371d1c3af26b75"
  },
  "extra": {
   "pooledQwen/placebo-none/diff": "-0.058",
@@ -11593,6 +11594,20 @@
   "swap/retrieved_task/only": "74",
   "swap/retrieved_task/caught": "66",
   "swap/retrieved_task/still_missing": "8",
+  "double/n": "17",
+  "double/heat/n": "5",
+  "pooled/gap-without-double/placebo-none/diff": "-0.250",
+  "pooled/gap-without-double/placebo-none/ci": "[-0.344, -0.156]",
+  "pooled/gap-without-double/placebo-none/n": "583",
+  "pooled/gap-without-double/placebo-none/floors": "105",
+  "pooled/gap-without-double/retrieved_task-placebo/diff": "+0.135",
+  "pooled/gap-without-double/retrieved_task-placebo/ci": "[+0.008, +0.262]",
+  "pooled/gap-without-double/retrieved_task-placebo/n": "583",
+  "pooled/gap-without-double/retrieved_task-placebo/floors": "105",
+  "pooled/gap-without-double/retrieved_task-none/diff": "-0.115",
+  "pooled/gap-without-double/retrieved_task-none/ci": "[-0.231, +0.002]",
+  "pooled/gap-without-double/retrieved_task-none/n": "583",
+  "pooled/gap-without-double/retrieved_task-none/floors": "105",
   "fail/20/none/lost": "221",
   "fail/20/none/search": "149",
   "fail/20/none/skipped": "17",
@@ -12074,8 +12089,8 @@
   "TCS/noleak/mismatched_target-placebo/ci": "[-0.032, +0.113]",
   "TCS/noleak/mismatched_target-placebo/wl": "39/30",
   "checks/intervals": "65",
-  "checks/all": "133",
-  "checks/other": "68"
+  "checks/all": "137",
+  "checks/other": "72"
  },
  "unit_overlap": {
   "VthreeQ|VthreeQ": 100,
@@ -12823,6 +12838,26 @@
    "check": "RT-SWAP: re-scored early transitions agree with binary outcomes",
    "ok": true,
    "detail": "both directions at ceiling of 1.25 times expert steps"
+  },
+  {
+   "check": "Appendix B2, two places: every listed game is in the pool, once",
+   "ok": true,
+   "detail": "17 of 600 games"
+  },
+  {
+   "check": "Appendix B2, two places: placebo-none, kept and dropped games add up to the main analysis",
+   "ok": true,
+   "detail": "heating and remaining types"
+  },
+  {
+   "check": "Appendix B2, two places: retrieved_task-placebo, kept and dropped games add up to the main analysis",
+   "ok": true,
+   "detail": "heating and remaining types"
+  },
+  {
+   "check": "Appendix B2, two places: retrieved_task-none, kept and dropped games add up to the main analysis",
+   "ok": true,
+   "detail": "heating and remaining types"
   },
   {
    "check": "failure tags within 20 steps: lost games, games without a take of the target and skipped transforms equal the contributor's output in every arm",

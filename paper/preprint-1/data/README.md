@@ -32,3 +32,29 @@ python paper/preprint-1/scripts/textcraft_cluster.py
 ```
 
 It writes `derived/textcraft_cluster.json`. `scripts/build_evidence.py` runs the same code.
+
+# ALFWorld games whose target object starts in two places
+
+`double_placement_games.csv` lists 17 of the 600 games of Appendix B2. They are left out in one sensitivity check.
+
+| Column | Meaning |
+|---|---|
+| `game` | game id, equal to the `unit` column of the packages' `per_unit.csv` without its `<hash>~` prefix |
+| `object` | type of the object that starts in two or more places |
+| `receptacles` | types of these places |
+| `game_sha256` | SHA-256 of the game's `game.tw-pddl` |
+
+Rule: in the initial state of the game file, an object of the goal's type has an `inReceptacle` fact for two or more
+receptacles, and at least one of them is of the goal's receptacle type. Picking the object up removes only one of these
+facts. The agent can then clean, heat or cool the object in its hand, and the goal is already satisfied. By the rules
+of the game this is a correct win. In all 17 games the reference solution in the game file ends with the clean, heat
+or cool command and never puts the object down. The list says nothing about how often the evaluated models won this way.
+
+Source: the `train` game files that `alfworld-download` installs in the folder `json_2.1.1` (archive
+`json_2.1.2_tw-pddl.zip`). To rebuild the list (standard library only):
+
+```bash
+python paper/preprint-1/scripts/double_placement.py --find "$ALFWORLD_DATA/json_2.1.1"
+```
+
+Without `--find` the script prints the three contrasts of Appendix B2 without these games.

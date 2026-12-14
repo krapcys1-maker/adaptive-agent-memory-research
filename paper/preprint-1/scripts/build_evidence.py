@@ -8,7 +8,8 @@ Run from the repository root:
 Inputs (read-only): data/lab/autolab-*/{per_unit.csv,knowledge.jsonl,registered_analysis.json},
 data/lab/side-runs-2026-11/*.csv, data/contrib/placebo-v4-*/per_unit.csv,
 data/contrib/rulev2-*/{records.jsonl,hard_aborted_build_records.jsonl,card.json,README.md},
-tools/alfworld_ladder/{v5b,v6}/data/{bank.jsonl,unit_goals.json}, paper/preprint-1/data/textcraft_unit_targets.csv.
+tools/alfworld_ladder/{v5b,v6}/data/{bank.jsonl,unit_goals.json},
+paper/preprint-1/data/{textcraft_unit_targets,double_placement_games}.csv.
 Outputs (overwritten): paper/preprint-1/derived/, tables/, figures/, manuscript/generated/.
 
 Nothing is typed in by hand: a program whose package is absent is reported as PENDING.
@@ -1049,6 +1050,9 @@ def main():
     import budget_supplement
     extra.update(budget_supplement.run(sys.modules[__name__], progs))
 
+    import double_placement  # Appendix B2 without the games whose target object starts in two places
+    extra.update(double_placement.run(sys.modules[__name__], progs))
+
     import audit_supplement  # analyses added after the second audit of the draft
     extra.update(audit_supplement.run(sys.modules[__name__], progs))
 
@@ -1079,7 +1083,8 @@ def main():
                 "programs": [strip(p) for p in progs], "side_runs": sides, "cells": [strip(c) for c in cells],
                 "contrib_runs": runs, "textcraft_cluster": cluster,
                 "other_inputs": {f: sha256(os.path.join(REPO, f)) for f in
-                                 consistency_analyses.input_files() + audit_supplement.input_files()},
+                                 consistency_analyses.input_files() + audit_supplement.input_files()
+                                 + double_placement.input_files()},
                 "extra": extra, "unit_overlap": dep_matrix, "checks": CHECKS}
     write(os.path.join(OUT_DERIVED, "evidence.json"), json.dumps(evidence, indent=1, ensure_ascii=False, sort_keys=False))
     failed = [c for c in CHECKS if not c["ok"]]

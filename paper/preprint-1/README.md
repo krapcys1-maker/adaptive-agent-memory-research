@@ -11,7 +11,8 @@ memory in ALFWorld and TextCraft*
 | `scripts/programs.py` | Inventory of the programs, side runs, volunteer cells and repeat runs used in the paper |
 | `scripts/build_evidence.py` | Recomputes every number, table and figure from `data/lab/` and `data/contrib/` |
 | `scripts/textcraft_cluster.py` | Registered bootstrap clustered by target for the two compound TextCraft programs |
-| `data/` | Anonymised unit-to-target map of those programs, with a description |
+| `scripts/double_placement.py` | Appendix B2 without the games whose target object starts in two places; also rebuilds the list of these games |
+| `data/` | Anonymised unit-to-target map of those programs and the list of those games, with descriptions |
 | `scripts/check_manuscript.py` | Static checks on the sources |
 | `derived/` | `evidence.json` (all estimates) and `CHECKS.md` (cross-checks against the lab's result objects) |
 | `registers/claims_evidence.md` | Each claim, its evidence and its status, and the claims not made |

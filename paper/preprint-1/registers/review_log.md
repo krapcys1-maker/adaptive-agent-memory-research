@@ -215,6 +215,7 @@ change was made. No co-author has reviewed these changes yet.
 | Y12 | "Byte-identical" arms in Haiku A: only the construction is identical; after different actions the prompts differ. The transform split names no arm. | Accepted. | 05 | fixed |
 | Y13 | The instrument table counts distinct contents, not files. | Accepted. | 10, `tab_instruments` | fixed |
 | Y14 | §6, hand check of the failure tags: the sentence on the two B07 games said more than the public record shows (@Yusyer174, #342). | Accepted. Both action lists were run again in ALFWorld; the environment rejected the second placement in L45 and every take of a second object in L57. The sentence now says where this comes from. | `scripts/replay_two_object_games.py`, `derived/replay_two_object_games.txt`; 06 | fixed |
+| Y15 | Appendix B2: in 17 of the 600 games the target object starts in two places, so the engine can count the goal as reached while the agent still holds the object. Found in a check of ALFWorld's game files after the results were seen. | Accepted as a sensitivity check. The engine's result is correct and the games stay in the main analysis. Without them the filler-minus-none difference between heating and the other types hardly changes. The interval of expert minus filler then excludes zero and that of expert minus none includes it, so the text calls these two not stable. | `scripts/double_placement.py`, `data/double_placement_games.csv`, `pooled/gap-without-double/*`; 07, 11 | fixed |
 
 ## Summary
 
@@ -233,7 +234,7 @@ H5–H8, from the review of §5 in #344, resolved).
 
 Comparison with the released data: 21 rows (D1–D21), 20 fixed and 1 partly (D19).
 
-Second audit: 13 rows (Y1–Y13), all fixed.
+Second audit: 15 rows (Y1–Y15), all fixed. Y14 and Y15 were added later.
 
 After the merge of #391 (@kangtegong, issue #376), Appendix B2 gained the difference between heating and the other types
 (`pooled/gap/*`), marked as added after the results were seen. The numbers were computed twice, by the contributor's

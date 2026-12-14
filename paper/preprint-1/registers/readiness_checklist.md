@@ -6,10 +6,11 @@ Legend: [x] done · [ ] open · [~] partly done · **(O)** needs the owner's dec
 
 - [x] Every empirical number in the text comes from `\ev{}`, built from public packages. The static check flags
   hand-typed decimals.
-- [x] All 133/133 checks pass in `derived/CHECKS.md`. They include 65 Wald intervals, 3 EM7 bootstrap intervals
+- [x] All 137/137 checks pass in `derived/CHECKS.md`. They include 65 Wald intervals, 3 EM7 bootstrap intervals
   reproduced to 1e-9, a published example for Newcombe's method 10, 5 checks of the second audit's supplement, 12 checks of the Qwen3-4B repeat of RULE-V2 against its package, and protocol timing
   against the end and, where recorded, the start of measurement. The three appendix checks compare paired
-  changes with win totals in both RULE-V2 runs and confirm early RT-SWAP outcomes from winning steps.
+  changes with win totals in both RULE-V2 runs and confirm early RT-SWAP outcomes from winning steps. Four more check Appendix B2 without the games of
+  `data/double_placement_games.csv`.
 - [ ] **(O)** The hash-only instrument files of HARD-V1, EM7 and COMPOUND-V1B are published (M13, `tab_instruments`).
 - [x] Programs without a public package print PENDING. Since 2026-12-09 REP-T20-V1B, SELFBANK-V1 and RULE-V2 are
   published; RULE-V2 is in the text (C16, C17), and since 2026-12-13 so are REP-T20-V1B (C20) and SELFBANK-V1 (C21).

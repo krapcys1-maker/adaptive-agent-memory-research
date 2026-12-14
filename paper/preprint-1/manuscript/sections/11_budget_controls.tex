@@ -85,6 +85,17 @@ the pattern is consistent with harm from the placebo, but the data cannot establ
 Filler length, game mix and model variability could all contribute.
 We invite independent checks in \rec{356}, \rec{376} and \rec{377}.
 
+In \ev{double/n} of the \ev{pooled/gap/placebo-none/n} games, \ev{double/heat/n} of them heating games, the target
+object starts in more than one receptacle, so the engine can find the goal satisfied while the agent still holds the
+object; the engine's result is correct, and these games stay in the main analysis.
+Without them, in an analysis added after the results were seen, the differences in the last column are
+\ev{pooled/gap-without-double/placebo-none/diff} \ev{pooled/gap-without-double/placebo-none/ci} for filler minus none,
+\ev{pooled/gap-without-double/retrieved_task-placebo/diff} \ev{pooled/gap-without-double/retrieved_task-placebo/ci}
+for expert minus filler and
+\ev{pooled/gap-without-double/retrieved_task-none/diff} \ev{pooled/gap-without-double/retrieved_task-none/ci} for
+expert minus none: the first hardly changes, but the other two are not stable, because one interval now excludes zero
+and the other now includes it.
+
 \paragraph{Follow-up questions.}
 MetaDecomp revises a plan in response to feedback \citep{wang2026metadecomp}.
 B-MEM checks skills against an inferred state \citep{kim2026bmem}. SPEM measures the token and
