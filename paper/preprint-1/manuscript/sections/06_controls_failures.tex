@@ -1,8 +1,8 @@
 \section{Control studies: the placebo is not neutral}
 \label{sec:placebo}
 
-The placebo was meant to be inert relative to no text. For Qwen3-4B it was not: it lowered the solve rate slightly and
-changed the format of the answers. The format change may explain the drop, but no arm tested this [C5]. For Claude
+The placebo was meant to be inert relative to no text. For Qwen3-4B it was not: in ALFWorld it lowered the solve rate slightly
+and changed the format of the answers. The format change may explain the drop, but no arm tested this [C5]. For Claude
 Haiku 5.5 it was neutral in Haiku~A but harmful when RULE-V2 played the same games again [C17].
 
 \subsection{Placebo against no memory}
@@ -40,9 +40,9 @@ Haiku 5.5 it was neutral in Haiku~A but harmful when RULE-V2 played the same gam
   \item \textbf{Claude Haiku 5.5, TextCraft.} Close to no memory in both programs (\ev{TCB/placebo-none/diff} and
   \ev{TCS/placebo-none/diff}); clustered by target the intervals are wide (\ev{TCB/cl/placebo-none/ci} and
   \ev{TCS/cl/placebo-none/ci}).
-  \item \textbf{Qwen3-4B, TextCraft (EM7, invalid program).} The placebo scored above no memory
-  (\ev{EMseven/placebo-none/diff}, \ev{EMseven/placebo-none/ci}); EM7 is a measurement problem, so this value is
-  descriptive.
+  \item \textbf{Qwen3-4B, TextCraft.} The placebo scored above no memory in EM7
+  (\ev{EMseven/placebo-none/diff}, \ev{EMseven/placebo-none/ci}; descriptive, as EM7 is a measurement problem) and again
+  in LOOP-V1 on the same tasks (\ev{LoopV/placebo-none/diff}, \ev{LoopV/placebo-none/ci}).
   \item \textbf{V3 decoder artefact.} In the first program the placebo appeared to help strongly
   (\ev{VthreeQ/placebo-none/diff}) because the decoder returned empty answers in most no-memory episodes; this was found
   by the laboratory's own audit, corrected in V4 by \texttt{min\_tokens}=8 (erratum CORR-V3), and later seen again

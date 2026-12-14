@@ -203,6 +203,18 @@ registered label would have been ``examples help, content unknown'': package $-$
 (\ev{EMseven/registered/content/ci}, not met). The laboratory's automatic analysis, which reported EM7 as positive,
 did not execute the registered script (audit finding A14-C1); we follow the registered verdict [C8].
 
+\paragraph{Qwen3-4B, second run on EM7's tasks (LOOP-V1).} \textbf{The package scored above the placebo again, but no
+arm separates remembered content from command syntax.} In LOOP-V1 \rec{405} the package gained
+\ev{LoopV/experience_memory-placebo/diff} over the placebo (\ev{LoopV/planned/experience_memory-placebo/ci} at
+$z=2.2414$, \ev{LoopV/experience_memory-placebo/wl} tasks gained/lost). Averaged over both runs, post hoc and without
+changing EM7's verdict, the gain was \ev{repeat/qwen/experience_memory-placebo/diff}
+(\ev{repeat/qwen/experience_memory-placebo/ci}; Table~\ref{tab:repeats}) [C24].
+A public audit page \rec{417} sorts EM7's 57 games lost with the package: 19 had the right recipe in a wrong quantity, 12
+a misspelt item name. Under a lenient quantity rule the lead over the placebo shrinks by more than a third in both runs
+\rec{405}, \rec{417}, so part of it is probably command syntax. On that page the package beat unrelated examples only
+where an example makes an intermediate item the task needs. This split was made after the results and was weaker with
+LOOP-V1's sample: it is a hypothesis.
+
 \paragraph{Claude Haiku 5.5, compound tasks (COMPOUND-V1B).} \textbf{The package raised Haiku's solve rate by
 \ev{TCB/experience_memory-placebo/diff}, and walkthroughs of the right targets beat walkthroughs of other targets.} With two targets per
 unit and a step budget of 1.25 times the expert path, the solve rate rose from \ev{TCB/solve/placebo} (placebo) to
@@ -406,6 +418,15 @@ goal's objects or places in \ev{RepB/goalwords/with/n} games, for example in a r
 successes gained \ev{SelfC/retrieved_self-placebo/diff} (\ev{SelfC/retrieved_self-placebo/cilab}) and the expert
 walkthroughs \ev{SelfC/retrieved_task-placebo/diff} (\ev{SelfC/retrieved_task-placebo/cilab}) over the placebo; own
 $-$ expert was \ev{SelfC/retrieved_self-retrieved_task/diff} (\ev{SelfC/retrieved_self-retrieved_task/cilab}) [C21].
+Averaged over all samples on these games, post hoc, own $-$ expert was \ev{repeat/haiku/pooled/own-expert/diff}
+(\ev{repeat/haiku/pooled/own-expert/ci}) and own $-$ none \ev{repeat/haiku/pooled/own-none/diff}
+(\ev{repeat/haiku/pooled/own-none/ci}; Table~\ref{tab:repeats}): an advantage over expert walkthroughs is not shown
+[C25]. \ev{repeat/selfbank/cut} of the \ev{repeat/selfbank/shown} own examples were cut to fit the expert block's length,
+so this does not show that a bank can be built without expert data. Heating gives \ev{repeat/selfbank/heat/net} of the
+\ev{repeat/selfbank/all/net} net games over the placebo, which solved \ev{repeat/selfbank/heat/placebo} of
+\ev{repeat/selfbank/heat/n} heating games against \ev{repeat/selfbank/heat/none} without memory. A public audit page
+\rec{410} suggests, from splits made after the results, that own examples show how to heat an object while holding it,
+where Haiku often gets stuck, and point to a right kind of furniture. No arm tests this.
 
 \subsection{Time budget}
 \textbf{For Haiku the gain over the placebo was \ev{HardA/retrieved_task-placebo/diff} within $T^\ast=20$ steps and

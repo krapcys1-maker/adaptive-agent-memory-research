@@ -82,6 +82,20 @@ shown bank walkthrough contains a target's full solution (RT-SWAP-V1 only; COMPO
 \end{table}
 \begin{table}[h]
 \centering\scriptsize
+\caption{Repeated runs on the same tasks (post hoc, descriptive 95\% intervals, not adjusted). The last column averages
+each arm's samples per task before taking the difference; Haiku~A adds samples of the expert block, the placebo and no
+memory, but has no own-episode arm. Pooling adds samples of the model, not new tasks. ALFWorld intervals are clustered by
+floor plan ($n=\ev{repeat/haiku/n}$ games); TextCraft intervals are paired Wald intervals ($n=\ev{LoopV/n}$ tasks). EM7
+stays a measurement problem. LOOP-V1's fourth arm, the placebo plus a warning after a repeated useless action, gave
+\ev{LoopV/placebo_loop_note-placebo/diff} (\ev{LoopV/planned/placebo_loop_note-placebo/ci} at $z=2.2414$) over the
+placebo. That is not shown to be an effect of the warning: \ev{LoopV/note/unseen} of the \ev{LoopV/note/only} tasks won
+only in that arm never showed it, and its format failures per step were \ev{LoopV/format/placebo_loop_note-placebo}
+above the placebo, more than the tolerance of 0.03 (package: \ev{LoopV/format/experience_memory-placebo}).}
+\label{tab:repeats}
+\begin{adjustbox}{max width=\textwidth}\input{generated/tab_repeats.tex}\end{adjustbox}
+\end{table}
+\begin{table}[h]
+\centering\scriptsize
 \caption{Volunteer placebo-check cells (V4 pool, 20 games each; B03 and B07 ran Qwen3-4B-Instruct-2507-FP8, B01 ran
 the different model Qwen3-4B; descriptive, reported
 separately as the volunteer plan requires). Each cell's model, hardware, vLLM version and \texttt{min\_tokens} are on its
@@ -148,7 +162,8 @@ that the three registered EM7 bootstrap intervals for the solve rate are reprodu
 script draws from the laboratory's own unit order, which is not public, and we use the sorted identifiers); that
 Newcombe's method~10 gives the interval published for an example in his paper; that the failure tags of
 Section~\ref{sec:failures} agree with the contributor's output; that our numbers for the Qwen3-4B and Qwen3.5-9B repeats of RULE-V2
-(planned comparisons, solve rates, games) match their package READMEs, and that the place hints of the exploratory split
+(planned comparisons, solve rates, games) match their package READMEs, that LOOP-V1's solve counts match its README, that
+the repeated runs of Table~\ref{tab:repeats} used the same tasks, and that the place hints of the exploratory split
 belong to the walkthroughs that both models were shown. Three checks in
 Appendix~\ref{app:budgetcontrols} compare paired changes with win totals and RT-SWAP transitions with recorded outcomes.
 The build also stops on duplicate unit--arm rows or a mismatch between the target map and the per-unit tables.
@@ -160,8 +175,8 @@ similarities.
 
 \section{Project records cited}
 \label{app:records}
-The manuscript states each finding it uses; records give its provenance. A record \rec{231} is issue or pull
-request 231 of the public repository \texttt{krapcys1-maker/adaptive-agent-memory-research}; each tag links to
+The manuscript states each finding it uses; records give its provenance. A record \rec{231} is issue, pull
+request or discussion 231 of the public repository \texttt{krapcys1-maker/adaptive-agent-memory-research}; each tag links to
 its permanent address on GitHub.
 \begin{description}[leftmargin=3.2em,labelwidth=2.8em,itemsep=0pt,font=\normalfont\small]\small
   \item[\rec{32}] Pull request by @henderson-01: Code of conduct and contributing guide.
@@ -213,4 +228,7 @@ its permanent address on GitHub.
   \item[\rec{390}] Pull request by @kangtegong: Walkthrough arms with a hidden or changed place, with tests (merged, not yet run).
   \item[\rec{391}] Pull request by @kangtegong: Independent CPU check of heating and the baseline in four Haiku series; proposed the difference between heating and the other types (merged).
   \item[\rec{399}] Pull request by @kangtegong: RULE-V2 on Qwen3.5-9B, all 300 games and six arms (merged).
+  \item[\rec{405}] Pull request by maintainer: Per-task results of TEXTCRAFT-LOOP-V1, the second run on EM7's tasks (merged).
+  \item[\rec{410}] Discussion by project bot: Audit page of SELFBANK-V1, with all runs on the same games.
+  \item[\rec{417}] Pull request by maintainer: Audit page of EM7, with the causes of the lost games (open).
 \end{description}

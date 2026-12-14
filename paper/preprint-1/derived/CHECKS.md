@@ -1,6 +1,6 @@
 # Reproduction checks (generated)
 
-154 of 154 checks passed.
+157 of 157 checks passed.
 
 | ok | check | detail |
 |---|---|---|
@@ -140,6 +140,9 @@
 | yes | split by place hint: the table lists the two walkthroughs that each model was shown in every game | 300 games, 2 models |
 | yes | split by place: the two groups add up to all games | 198 + 102 games |
 | yes | split by pair: the two groups add up to all games | 233 + 67 games |
+| yes | repeated runs: SELFBANK-V1, RULE-V2 and Haiku A have the same games | 300 games |
+| yes | LOOP-V1: solved tasks per arm match the package README | {'experience_memory': 246, 'placebo_loop_note': 218, 'placebo': 200, 'none': 183} |
+| yes | repeated runs: LOOP-V1 and EM7 have the same tasks | 300 tasks |
 | yes | failure tags within 20 steps: lost games, games without a take of the target and skipped transforms equal the contributor's output in every arm | 300 games, data/contrib/kangtegong-failure-tags-2026-12/output.txt |
 | yes | failure tags within 20 steps: the difference in games without a take splits into discordant and shared losses | (46-4)+(87-77) = 52 |
 | yes | failure tags within 50 steps: lost games, games without a take of the target and skipped transforms equal the contributor's output in every arm | 300 games, data/contrib/kangtegong-failure-tags-2026-12/output.txt |
