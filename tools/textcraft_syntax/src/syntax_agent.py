@@ -23,9 +23,11 @@ import json
 import math
 import os
 import re
+import shlex
 import sys
 import threading
 import time
+import urllib.parse
 import urllib.request
 import zlib
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
@@ -343,22 +345,28 @@ def read_records(folder: Path, repair: bool = False) -> dict:
     return out
 
 
-def repair_answers(path: Path) -> None:
-    """Cut off a last entry of answers.jsonl.gz torn by a crash. Every entry is a gzip member of its own."""
-    raw, good = path.read_bytes() if path.exists() else b"", 0
+def repair_answers(path: Path, records: dict) -> None:
+    """Cut off a last entry of answers.jsonl.gz torn by a crash. Every entry is a gzip member of its own. Damage in the
+    middle stops the run and changes nothing. Says which finished episodes have no stored answers."""
+    raw, good, kept = path.read_bytes() if path.exists() else b"", 0, set()
     while good < len(raw):
         member = zlib.decompressobj(wbits=31)
         try:
-            member.decompress(raw[good:])
-        except zlib.error:
-            break
+            row = member.decompress(raw[good:])
+        except zlib.error as e:
+            raise SystemExit(f"{path} is damaged at byte {good} ({e}). Nothing was changed. Ask in the issue") from None
         if not member.eof:
             break
+        row = json.loads(row)
+        kept.add((*row["key"], row["attempt"]))
         good = len(raw) - len(member.unused_data)
     if good < len(raw):
         print(f"cutting {len(raw) - good} bytes of an unfinished entry from {path.name}", file=sys.stderr, flush=True)
         with open(path, "r+b") as f:
             f.truncate(good)
+    if lost := [k for k, r in records.items() if (*k, r["attempt"]) not in kept]:
+        print(f"note: no stored answers for {len(lost)} finished episodes, the first is {lost[0]}. The results are "
+              "complete. Please mention it when you hand the chunk in", file=sys.stderr, flush=True)
 
 
 def append(path: Path, row: dict) -> None:
@@ -395,17 +403,25 @@ FLAGS = ("model", "revision", "quantization", "dtype", "default-chat-template-kw
 
 
 def flag_values(command: str, name: str) -> list:
-    """Every value that the server command gives for a flag, without commented lines. vLLM also takes _ for -."""
-    command = re.sub(r"(?m)^\s*#.*$", "", command)
-    names = rf"--{name.replace('-', '[-_]')}" + ("|-q" if name == "quantization" else "")
-    return [v.strip("'\"") for v in re.findall(rf"(?<!\S)(?:{names})(?:=|\s+)(\S+)", command)]
+    """Every value that the server command gives for a flag, read like the shell does: without comments and quotes.
+    vLLM also takes _ for -."""
+    try:
+        words = shlex.split(re.sub(r"\\\r?\n", " ", command), comments=True)
+    except ValueError as e:
+        raise SystemExit(f"cannot read the server command: {e}") from None
+    out = []
+    for i, word in enumerate(words):
+        flag, has_value, value = word.partition("=")
+        if flag.replace("_", "-") == f"--{name}" or (name == "quantization" and flag == "-q"):
+            out.append(value if has_value else words[i + 1] if i + 1 < len(words) else "")
+    return out
 
 
 def server_flags(command: str) -> dict:
     """What the command that started vLLM says about the weights. The server itself does not report these."""
     def flag(name):
         return next(iter(flag_values(command, name)), None)
-    thinking = set(re.findall(r'"enable_thinking"\s*:\s*(\w+)', re.sub(r"(?m)^\s*#.*$", "", command)))
+    thinking = set(re.findall(r'"enable_thinking"\s*:\s*(\w+)', " ".join(flag_values(command, "default-chat-template-kwargs"))))
     return {"revision": flag("revision"), "precision": flag("quantization") or flag("dtype"),
             "thinking": "off" if thinking == {"false"} else None}
 
@@ -433,9 +449,20 @@ def deviations(cfg: dict) -> list:
             if len(flag_values(cfg.get("server_command", ""), f)) > 1]
     if (cfg.get("max_model_len") or 0) < MIN_CONTEXT:
         out.append(f"max_model_len is {cfg.get('max_model_len')}, less than {MIN_CONTEXT}")
-    if cfg["model"] in TUNE_FIRST and cfg["chunk"] and not cfg.get("tune_result"):
+    out += [f"{k} is not what the stored server command says" for k, v in
+            server_flags(cfg.get("server_command", "")).items() if cfg.get(k) != v]
+    if cfg["model"] in TUNE_FIRST and cfg["chunk"] and not good_tune(cfg.get("tune_result") or ""):
         out.append("this model needs --tune-result: the folder of a good `tune` run, or the link to its posted result")
     return out + ([] if cfg.get("revision") else ["the server command names no --revision"])
+
+
+def good_tune(text: str) -> bool:
+    """A link with a host, or a share of solved games inside the band."""
+    if m := re.fullmatch(r"(\d+) of (\d+) tuning games solved", text):
+        games = N_TUNING * TUNING_REPEATS
+        return int(m[2]) == games and BAND[0] <= int(m[1]) / games <= BAND[1]
+    url = urllib.parse.urlsplit(text)
+    return url.scheme == "https" and "." in (url.hostname or "") and len(url.path) > 1
 
 
 def tune_result(study: Study, model: str, where: str) -> str:
@@ -521,7 +548,7 @@ def run_chunk(a, chunk: int, study: Study, server: Server, cfg: dict, out: Path)
     failed = collections.Counter(tuple(x["key"]) for x in errors if x["kind"] == "failed")
     empties = collections.Counter(tuple(x["key"]) for x in errors if x["error"].startswith("EmptyAnswer"))
     read_rows(out, "sessions", repair=True)
-    repair_answers(out / "answers.jsonl.gz")
+    repair_answers(out / "answers.jsonl.gz", records)
     print(f"{len(records)} of {len(jobs)} episodes done", flush=True)
     print("building the memory blocks", flush=True)           # a block that cannot get its length stops the run here
     for c, cond, target in ([(c, "syntax_hint", t) for c in range(1, PARTS + 1) for t in study.measured(c)]
@@ -798,6 +825,9 @@ def check(study: Study, folder: Path) -> tuple:
             bad.append(f"{key}: a lost game ends after {MAX_STEPS} steps, not {n}")
         if not 1 <= r["steps"] <= MAX_STEPS:
             bad.append(f"{key}: {r['steps']} steps, allowed are 1 to {MAX_STEPS}")
+        counts = [r["cut_off"], r["untagged_not_cut_off"]]
+        if any(type(x) is not int or x < 0 for x in counts) or sum(counts) > r["steps"]:
+            bad.append(f"{key}: {counts} answers without a command in {r['steps']} steps")
         if r["program"] != PROGRAM or r["chunk"] != cfg["chunk"] or r["depth"] != study.world.depth[target]:
             bad.append(f"{key}: the labels do not fit the chunk")
         if r["attempt"] != starts[key]:

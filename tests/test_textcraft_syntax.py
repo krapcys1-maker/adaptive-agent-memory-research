@@ -299,6 +299,10 @@ def test_failures_interruption_and_replay(study, recipes, fake, tmp_path, monkey
     bad = S.check(study, whole)[2]
     assert len(bad) == 4 and sum("replay" in x for x in bad) == 1 and sum("not the one of the plan" in x for x in bad) == 2
 
+    odd = {**next(r for r in rows if r["solved"]), "cut_off": 49, "untagged_not_cut_off": 2}              # impossible counts
+    (whole / "records.jsonl").write_text(json.dumps(odd) + "\n")
+    assert any("answers without a command" in x for x in S.check(study, whole)[2])
+
     late = next(r for r in rows if r["solved"])                                  # a game won after the limit of 50 steps
     late["actions"], late["steps"] = ["inventory"] * (51 - late["steps"]) + late["actions"], 51
     (whole / "records.jsonl").write_text(json.dumps(late) + "\n")
@@ -324,6 +328,22 @@ def test_torn_answers_are_repaired(recipes, fake, tmp_path, monkeypatch):
     assert kept == {(k, r["attempt"]) for k, r in S.read_records(out).items()}
 
 
+def test_damaged_or_missing_answers_are_never_thrown_away(tmp_path, capsys):
+    path, rows = tmp_path / "answers.jsonl.gz", [{"key": ["none", f"g{i}", 0], "attempt": 1} for i in range(4)]
+    parts = [gzip.compress(json.dumps(x).encode() + b"\n") for x in rows]
+    records = {tuple(x["key"]): x for x in rows}
+    path.write_bytes(b"".join(parts))
+    S.repair_answers(path, records)
+    assert path.read_bytes() == b"".join(parts) and capsys.readouterr().err == ""
+    S.repair_answers(path, {**records, ("none", "g9", 0): {"attempt": 1}})              # a record without its answers
+    assert "no stored answers for 1 finished" in capsys.readouterr().err
+    broken = parts[0][:-8] + bytes(4) + parts[0][-4:] + b"".join(parts[1:])              # damage in the middle
+    path.write_bytes(broken)
+    with pytest.raises(SystemExit, match="Nothing was changed"):
+        S.repair_answers(path, records)
+    assert path.read_bytes() == broken
+
+
 def test_cut_off_answer_is_a_step_and_not_a_failure(study, fake, monkeypatch):
     """The only test over real HTTP."""
     monkeypatch.setattr(S.Server, "ask", REAL_ASK)
@@ -346,7 +366,9 @@ def test_wrong_server_or_settings_are_refused(recipes, fake, tmp_path):
                          (COMMAND.replace('false}', 'false, "enable_thinking": true}'), "thinking"),
                          (COMMAND + " --dtype float16", "--dtype more than once"),
                          (COMMAND + " --max_model_len=8192 --max-model-len 16384", "--max-model-len more than once"),
-                         (COMMAND.replace("--revision", "\n# --revision"), "revision")):
+                         (COMMAND.replace("--revision", "\n# --revision"), "revision"),
+                         (COMMAND.replace(S.MODELS[MODEL]["revision"], "main") + f" # --revision {S.MODELS[MODEL]['revision']}",
+                          "revision")):
         with pytest.raises(SystemExit, match=why):
             run(fake, recipes, tmp_path / "x", command=command)
     fake.answer = lambda body: "Let me think"
@@ -354,7 +376,12 @@ def test_wrong_server_or_settings_are_refused(recipes, fake, tmp_path):
         run(fake, recipes, tmp_path / "x")
     assert not (tmp_path / "x").exists()
     info = {"vllm": "0.33.0", "max_model_len": 16384}
-    good = {**S.settings(1, MODEL, info, COMMAND), "tune_result": "x"}
+    good = {**S.settings(1, MODEL, info, COMMAND), "tune_result": TUNED[1]}
+    assert S.deviations(good) == [] == S.deviations({**good, "server_command": COMMAND + " # --dtype float16"})
+    assert "stored server command" in S.deviations({**good, "server_command": COMMAND.replace("bfloat16", "float16")})[0]
+    for text, ok in (("https://", False), ("https://example.org", False), ("0 of 80 tuning games solved", False),
+                     ("12 of 80 tuning games solved", True), ("69 of 80 tuning games solved", False), ("6 of 8 tuning games solved", False)):
+        assert (S.deviations({**good, "tune_result": text}) == []) == ok, text
     assert S.deviations(good) == [] and "less than 16384" in S.deviations({**good, "max_model_len": 8192})[0]
     assert "--tune-result" in S.deviations({**good, "tune_result": None})[0]
     small = "Qwen/Qwen3-4B-Instruct-2507-FP8"
