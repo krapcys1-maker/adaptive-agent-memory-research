@@ -214,6 +214,7 @@ change was made. No co-author has reviewed these changes yet.
 | Y11 | §6 ranks the invalid programs' effects without naming the comparator. | Accepted. Both comparators are given for V3 and V4. | 06 | fixed |
 | Y12 | "Byte-identical" arms in Haiku A: only the construction is identical; after different actions the prompts differ. The transform split names no arm. | Accepted. | 05 | fixed |
 | Y13 | The instrument table counts distinct contents, not files. | Accepted. | 10, `tab_instruments` | fixed |
+| Y14 | §6, hand check of the failure tags: the sentence on the two B07 games said more than the public record shows (@Yusyer174, #342). | Accepted. Both action lists were run again in ALFWorld; the environment rejected the second placement in L45 and every take of a second object in L57. The sentence now says where this comes from. | `scripts/replay_two_object_games.py`, `derived/replay_two_object_games.txt`; 06 | fixed |
 
 ## Summary
 

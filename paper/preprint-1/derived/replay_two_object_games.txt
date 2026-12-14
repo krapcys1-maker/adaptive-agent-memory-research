@@ -1,0 +1,32 @@
+B07 L45 pick_two_obj_and_place-Bread-None-Fridge-7 (recorded solved: False)
+   1  inventory  ->  You are not carrying anything.
+  36  take bread 1 from diningtable 1  ->  You pick up the bread 1 from the diningtable 1.
+  40  take bread 2 from diningtable 1  ->  Nothing happens.
+  43  move bread 1 to fridge 1  ->  You move the bread 1 to the fridge 1.
+  45  take bread 2 from diningtable 1  ->  You pick up the bread 2 from the diningtable 1.
+  46  move bread 2 to fridge 1  ->  Nothing happens.
+  47  examine fridge 1  ->  Nothing happens.
+  48  examine fridge 1  ->  Nothing happens.
+  49  examine fridge 1  ->  Nothing happens.
+  50  examine fridge 1  ->  Nothing happens.
+  replayed solved: False
+B07 L57 pick_two_obj_and_place-AlarmClock-None-Desk-307 (recorded solved: False)
+   2  take alarmclock 2 from sidetable 1  ->  You pick up the alarmclock 2 from the sidetable 1.
+   3  take alarmclock 3 from sidetable 1  ->  Nothing happens.
+   5  inventory  ->  You are carrying: a alarmclock 2.
+   6  inventory  ->  You are carrying: a alarmclock 2.
+   7  examine sidetable 1  ->  On the sidetable 1, you see a alarmclock 4, a alarmclock 3, a cd 2, a creditcard 3, a creditcard 2, a desklamp 1, a keychain 1, and a remotecontrol 3.
+   8  take alarmclock 3 from sidetable 1  ->  Nothing happens.
+  15  take alarmclock 1 from shelf 1  ->  Nothing happens.
+  24  inventory  ->  You are carrying: a alarmclock 2.
+  26  inventory  ->  You are carrying: a alarmclock 2.
+  27  examine sidetable 1  ->  Nothing happens.
+  29  take alarmclock 3 from sidetable 1  ->  Nothing happens.
+  31  examine sidetable 1  ->  Nothing happens.
+  33  take alarmclock 3 from sidetable 1  ->  Nothing happens.
+  36  take alarmclock 3 from sidetable 1  ->  Nothing happens.
+  41  examine sidetable 1  ->  Nothing happens.
+  42  take alarmclock 1 from shelf 1  ->  Nothing happens.
+  47  take alarmclock 3 from sidetable 1  ->  Nothing happens.
+  48  take alarmclock 1 from shelf 1  ->  Nothing happens.
+  replayed solved: False

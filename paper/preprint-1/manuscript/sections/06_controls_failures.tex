@@ -110,8 +110,9 @@ and all Claude Haiku 5.5 runs, contain no action logs, so this paragraph says no
 We applied the rule-based failure tags of \rec{333} to every failed episode (\rec{384}). The analysis is descriptive and
 was not registered. The tags read the commands in the log, not what the environment did with them. In a hand check of 20
 failed cell episodes, chosen among the failures \rec{370}, 18 agreed; this is not an estimate of the rules' accuracy.
-Both disagreements are two-object games of B07. Replaying their logs shows why: in one the environment rejected the second
-placement, in the other it rejected taking a second object, and neither shows in the commands alone.
+Both disagreements are two-object games of B07. The public record does not show how the environment answered these moves, so we
+ran both action lists again in ALFWorld. In one game it rejected the second placement. In the other it rejected every attempt
+to take a second object while the agent held the first; nothing was placed, a case the rule does not cover.
 
 Within 20 steps the walkthroughs lost fewer games than the padded procedure card (\ev{fail/20/retrieved_task/lost}
 against \ev{fail/20/type_rule/lost} of \ev{RuleQ/n}; a format-confounded contrast, Section~\ref{sec:placebofmt}). They also

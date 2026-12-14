@@ -48,6 +48,7 @@ pdflatex main && bibtex main && pdflatex main && pdflatex main
 | the failure numbers of section 6, the split of C20 by goal words and the stricter leakage analysis | `scripts/audit_supplement.py`, called by `build_evidence.py` | `data/contrib/` (episode records of the Qwen3-4B repeat and of B03 and B07), `tools/alfworld_cpu/failure_tags.py`, the TextCraft and REP-T20-V1B tables |
 | numbers added after the comparison with the released data (`registers/review_log.md`, rows D) | `scripts/consistency_analyses.py`, called by `build_evidence.py` | same inputs, plus the public banks and goals in `tools/alfworld_ladder/{v5b,v6}/data/` |
 | `derived/CHECKS.md` | `build_evidence.py` | our estimates compared with the laboratory's frozen result objects; EM7 bootstrap recomputation; protocol timing; the Qwen3-4B repeat of RULE-V2 compared with its package README |
+| `derived/replay_two_object_games.txt` | `scripts/replay_two_object_games.py` (needs `alfworld` and its train games) | the recorded actions of B07 L45 and L57, run again in the environment |
 | additional analyses requested by the reviewers (`registers/review_log.md`) | `scripts/review_analyses.py`, called by `build_evidence.py` | same inputs |
 
 `scripts/programs.py` is the inventory of programs and their package paths:
