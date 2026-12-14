@@ -1,10 +1,28 @@
 # Contributing
 
-Contributions are welcome at three depths, and only the last one needs a background in memory research.
+[Project home](README.md) · [Questions](docs/questions/README.md) · [Start here](START_HERE.md)
 
-**How your work is credited:** any one of these, contributed before the report's cut-off (announced in [#84](../../issues/84)), makes you a co-author of the next report: a validated cell included in its results, a merged substantive pull request it relies on, or a written review or independent replication of a result in it. Smaller contributions are thanked by name. The exact rules are in [AUTHORSHIP.md](AUTHORSHIP.md).
+**First contribution?** [Find a task](START_HERE.md#where-to-help-now) or follow the [walkthrough from fork to review](docs/00-project/first-contribution-walkthrough.md).
+
+[Ways to help](#three-ways-in) · [Lend a GPU](#lend-a-gpu-run-a-cell) · [How to submit](#fork-and-pull-request)
+
+<details>
+<summary>How your work is credited</summary>
+
+Any one of these contributions before the report's cut-off makes you a co-author of the next report.
+
+- A validated cell included in its results.
+- A merged substantive pull request it relies on.
+- A written review or independent replication of a result in it.
+
+The project announces the cut-off in [#84](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/84). Smaller contributions are thanked by name. The exact rules are in [AUTHORSHIP.md](AUTHORSHIP.md).
+
+</details>
 
 ## Quick start
+
+Use a full clone. One audit test reads an old commit with `git show`.
+On Windows, if Git reports "Filename too long", run `git config --global core.longpaths true` first.
 
 ```bash
 git clone https://github.com/krapcys1-maker/adaptive-agent-memory-research
@@ -13,17 +31,25 @@ python -m pip install -r requirements-dev.txt
 python tasks.py check
 ```
 
-`python tasks.py check` runs four of CI's jobs (Tests, Project-memory integrity, Repository claim audit and
-Autolab package verification), in the order CI runs them, and exits non-zero if any of them fails. It is the
-answer to *"did I break anything?"* and the one command to run before you open a pull request; the pull request
-must also pass CI. It takes about five to six minutes (321 s measured once on one Windows machine, when the suite had 2,661 tests with 21 skipped; the suite has grown since, and the CI run shows the current count), almost all of it the test suite, once the one-time install (about 230 MB, mostly `transformers`, which is needed only to import one frozen audit script) is done. CI also runs jobs that `check` does not: the memory module's tests on Python 3.14, the kernel mutation checks, the LifeSim suites on Windows and macOS, and a guard against rewrites of `memory/events.jsonl`. Use a full clone (no `--depth`), because one audit test reads an old commit with `git show`; on Windows, if git prints "Filename too long", run `git config --global core.longpaths true` first.
+Run `python tasks.py check` before opening a pull request. It runs four CI jobs in order and stops on failure.
+They cover tests, project memory integrity, the repository claim audit and verification of the lab packages.
+Your pull request must also pass CI.
+
+<details>
+<summary>Timing, expected skips and checks that run only in CI</summary>
+
+The full local check takes about five to six minutes (321 s measured once on one Windows machine, when the suite had 2,661 tests with 21 skipped; the suite has grown since, and the CI run shows the current count), almost all of it the test suite, once the one-time install (about 230 MB, mostly `transformers`, which is needed only to import one frozen audit script) is done. CI also runs jobs that `check` does not: the memory module's tests on Python 3.14, the kernel mutation checks, the LifeSim suites on Windows and macOS, and a guard against rewrites of `memory/events.jsonl`.
 
 The test suite should pass with no failures. A green run still reports some
 skipped tests. Most need optional local inputs that a fresh clone does not have
 (a Mem0 virtualenv, a CUPMem checkout, `ripgrep`); skipping them is expected.
 
-The other targets, for when you do not want to wait for the whole thing
-(timings measured on one laptop):
+</details>
+
+<details>
+<summary>Faster checks for individual changes</summary>
+
+Timings below were measured on one laptop.
 
 ```bash
 python tasks.py fast      # ~0.2s -- memory integrity + source pipeline; fine in a pre-commit hook
@@ -38,9 +64,9 @@ For the newer parts of the repository, run only what you touched:
 python -m pytest -q tests/test_wmb_memory_kernel.py tests/test_wmb_kernel_v2.py   # the memory module: 116 tests, about 25 s, needs only pytest
 python -m pytest -q tests/test_wmb_*.py               # the writer-memory benchmark and the module: 450 tests, about a minute
 python -m pytest -q tests/test_lifesim_*.py           # LifeSim: 867 tests, about 2 minutes
+```
 
 Counts measured on 19 November 2026 at `c5087a4`: WMB 450, kernel 116 and LifeSim 867 tests passed, with no skipped tests.
-```
 
 Each gate is still an ordinary script, so you can always run one directly —
 `python scripts/verify_memory_integrity.py` and friends — and `tasks.py` prints
@@ -50,6 +76,8 @@ Two of these tell you what the project checks about itself and are worth reading
 the output of even when they pass: `verify_memory_integrity.py` covers the
 invariants of the append-only memory log, and `audit_repository_claims.py`
 covers declared hashes, registry paths and cross-references.
+
+</details>
 
 If any of this fails on your machine, open an issue saying so. Setup that only
 works for the maintainer is a real defect and reporting it is a real
@@ -101,12 +129,49 @@ Areas have their own labels: [`kernel`](../../labels/kernel) (the memory module)
 
 Since November 2026 part of the work is a memory for an agent that writes, and the instruments to test it. Where things are and how to run them:
 
-| Area | Where | Run | Worth knowing |
-|---|---|---|---|
-| The memory module | live line: `scripts/wmb/kernel/memory_kernel.py` (0.2.0), `tests/test_wmb_kernel_v2.py`; frozen: `scripts/wmb/memory_kernel.py` (0.1.0), `tests/test_wmb_memory_kernel.py` | `python -m pytest -q tests/test_wmb_memory_kernel.py tests/test_wmb_kernel_v2.py` (116 tests, about 25 s, pytest only; CI runs them on Python 3.14 too) | One standard-library file with no effects on import. Version 0.1.0 is frozen as the instrument of WMB-R1: its digest is declared in that study's `config.json`, so the file is not edited (see "Frozen files" below). Version 0.2.0 is now pinned by nine experiment manifests as well, so it is not edited either: the next kernel version is a new versioned module next to it, with its own `VERSION`, CHANGELOG and tests (the owner's decision of 2026-11-13; see `scripts/wmb/kernel/README.md`) |
-| The writer-memory benchmark (WMB) | `scripts/wmb/`, `data/lab/wmb-v0/`, `data/lab/wmb-r1-retrieval/`, [specification](docs/11-research-laboratory/memory-benchmark-spec-v0.md) | `python -m pytest -q tests/test_wmb_*.py` (450 tests, about a minute; needs `requirements-dev.txt`) | The judge battery, the small-sample statistics, the record contract and R1. Experiments on a live account's texts publish aggregates only, so some pipelines cannot be re-run outside the maintainers' machine; their tests run on invented fixtures |
-| AAM experiments | `data/lab/aam-*/` (each README is the preregistration and the results) | see the README of the experiment (most have a "Files" section) | Not entered in `data/lab/experiment-registry.csv`. Anything that calls a hosted model needs an issue and a decision first (see below) |
-| LifeSim | `scripts/corpus/lifesim/`, `scripts/lifesim/`, `data/lab/aam-lifesim/` | `python -m pytest -q tests/test_lifesim_*.py` (867 tests, about 2 minutes; ten of the twelve files need only pytest) | A deterministic generator of synthetic lives. Use development seeds 0 to 999 only |
+<details>
+<summary>The memory module</summary>
+
+**Files** · live line: `scripts/wmb/kernel/memory_kernel.py` (0.2.0), `tests/test_wmb_kernel_v2.py`; frozen: `scripts/wmb/memory_kernel.py` (0.1.0), `tests/test_wmb_memory_kernel.py`
+
+**Run** · `python -m pytest -q tests/test_wmb_memory_kernel.py tests/test_wmb_kernel_v2.py` (116 tests, about 25 s, pytest only; CI runs them on Python 3.14 too)
+
+One standard-library file with no effects on import. Version 0.1.0 is frozen as the instrument of WMB-R1: its digest is declared in that study's `config.json`, so the file is not edited (see "Frozen files" below). Version 0.2.0 is now pinned by nine experiment manifests as well, so it is not edited either: the next kernel version is a new versioned module next to it, with its own `VERSION`, CHANGELOG and tests (the owner's decision of 2026-11-13; see `scripts/wmb/kernel/README.md`)
+
+</details>
+
+<details>
+<summary>The writer-memory benchmark (WMB)</summary>
+
+**Files** · `scripts/wmb/`, `data/lab/wmb-v0/`, `data/lab/wmb-r1-retrieval/`, [specification](docs/11-research-laboratory/memory-benchmark-spec-v0.md)
+
+**Run** · `python -m pytest -q tests/test_wmb_*.py` (450 tests, about a minute; needs `requirements-dev.txt`)
+
+The judge battery, the small-sample statistics, the record contract and R1. Experiments on a live account's texts publish aggregates only, so some pipelines cannot be re-run outside the maintainers' machine; their tests run on invented fixtures
+
+</details>
+
+<details>
+<summary>AAM experiments</summary>
+
+**Files** · `data/lab/aam-*/` (each README is the preregistration and the results)
+
+**Run** · see the README of the experiment (most have a "Files" section)
+
+Not entered in `data/lab/experiment-registry.csv`. Anything that calls a hosted model needs an issue and a decision first (see below)
+
+</details>
+
+<details>
+<summary>LifeSim</summary>
+
+**Files** · `scripts/corpus/lifesim/`, `scripts/lifesim/`, `data/lab/aam-lifesim/`
+
+**Run** · `python -m pytest -q tests/test_lifesim_*.py` (867 tests, about 2 minutes; ten of the twelve files need only pytest)
+
+A deterministic generator of synthetic lives. Use development seeds 0 to 999 only
+
+</details>
 
 ## Research principles
 

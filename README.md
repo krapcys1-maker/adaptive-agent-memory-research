@@ -1,77 +1,216 @@
 # Adaptive Agent Memory Research
 
-**Do examples from past tasks help an AI agent solve new ones?**
+**Can an agent use past examples to solve a new task?** We test language models on household chores in ALFWorld and crafting tasks in TextCraft.
 
-We test experience memory in [ALFWorld](https://github.com/alfworld/alfworld), where a language-model agent has to find, move, clean, heat or cool objects, and in TextCraft, where it has to craft items from recipes. The models are Qwen3-4B, run locally, and Claude Haiku 5.5, through its API. On the same games we compare an agent with no added examples, one given filler matched to the length of the memory block (in Qwen's tokens; in Claude Haiku's tokens the ALFWorld filler is about 14% longer), and one shown walkthroughs retrieved from earlier tasks. That lets us ask whether useful content helps beyond the extra text itself.
+In most studies, agents solved more tasks with **two similar examples** than with neutral filler (placebo). On fresh ALFWorld games, Qwen3-4B showed **no clear gain**.
 
-**Short answer so far:** yes, when the examples match the kind of task. Two walkthroughs of similar tasks raised the success rate by about 13 to 26 percentage points over neutral filler in most of our studies. One study with Qwen3-4B on fresh games showed no clear gain.
+- **New readers** · [Explore five questions](docs/questions/README.md)
+- **Researchers** · [Results and uncertainty](#what-we-have-learned)
+- **Contributors** · [Check a result on a laptop](START_HERE.md#three-ways-to-start)
+- **Reviewers** · [Tools and external checks](#what-the-project-has-built)
 
-| Question | What we found |
-| --- | --- |
-| [Can an LLM agent learn from its own successful runs?](docs/questions/own-experience.md) | Claude Haiku 5.5 did: +17.7 and +21.3 points over placebo in two studies. |
-| [Should agent memory store rules or worked examples?](docs/questions/rules-or-examples.md) | Two examples beat a short rule in both models when games were scored at step 20. |
-| [Do irrelevant examples help an LLM agent?](docs/questions/irrelevant-examples.md) | Mostly not measurably, and less than relevant ones in three of four studies. |
-| [Why does an agent memory benchmark need a placebo?](docs/questions/placebo-control.md) | Adding a block of filler went with changes of −10 to +13 points. |
-| [What happens when an agent's memory is out of date?](docs/questions/outdated-memory.md) | A stale note hurt three models in a crafting task, even with a reminder to check it. |
+![The same model plays the same games with no examples, neutral filler or earlier walkthroughs. We compare how often it solves them.](assets/promo/experiment-design.svg)
 
-[Results](#what-we-have-learned) · [Method](#how-we-work-the-ladder) · [Open problems](#open-problems) · [Get involved](#where-to-help-now)
-
-![Three ALFWorld conditions on the same games: no memory, a token-matched placebo, and retrieved walkthroughs.](assets/promo/experiment-design.svg)
+[Method](#how-we-work-the-ladder) · [Open problems](#open-problems) · [All results](#lab-tables)
 
 ## What we have learned
 
-Early runs showed why the controls matter. In [V3](data/lab/autolab-alfworld-ladder-r4-v3/README.md), adding filler changed how often the model returned an empty answer. Later experiments tracked action-format failures alongside task success.
+Two walkthroughs of similar tasks raised the success rate by **about 13 to 26 percentage points over placebo** in most studies.
 
-| Study | Key result |
+**One exception was V6-W2.** On fresh games, the released memory package scored **+4.4 points over placebo**. Its 95% interval **−2.5 to +11.3** includes zero and stays within the registered equivalence margin of 12 points in either direction.
+
+We matched the filler to the examples in Qwen tokens. In Claude Haiku tokens the ALFWorld filler is about 14% longer. The prompts also differ in format.
+
+![Solve rate over placebo for similar expert examples. The V6-W2 interval crosses zero. See chart values and sources below.](assets/promo/results.svg)
+
+**Reading the chart.** Each dot shows the difference over placebo. Lines show 95% intervals except for [V5B](docs/11-research-laboratory/errata/2026-11-30-alfworld-ladder-r4-v5b-interval-cutoff.md) and [V6](docs/11-research-laboratory/errata/2026-11-30-alfworld-ladder-r4-v6-interval-cutoff.md) (\*), which use wider sequential cutoffs.
+Rows cover different games, models and settings, so do not compare them as a ranking. HARD, SELFBANK and RULE-V2 share 300 games. REP includes 180 of the 201 games from V5B.
+
+**ALFWorld.** The chart shows expert examples. The Haiku studies scored games at step 20. A gain can mean finishing sooner. In RULE-V2 the placebo itself scored 10.0 points below no memory.
+
+**TextCraft.** The chart uses the registered intervals clustered by target for [COMPOUND](docs/11-research-laboratory/errata/2026-12-13-textcraft-api-haiku-compound-v1b-target-clustering.md) and [RT-SWAP](docs/11-research-laboratory/errata/2026-12-13-textcraft-api-haiku-rt-swap-v1-target-clustering.md).
+In 16 of 240 RT-SWAP tasks an example contained the full solution for one target. Excluding them, the lead over placebo was +23.2 points (+11.0 to +35.1). The full sample's lower bound only just clears the registered threshold and is sensitive to the bootstrap seed.
+
+<details>
+<summary><strong>Chart values and sources</strong> · percentage points over placebo</summary>
+
+| Study | Difference and interval |
 | --- | --- |
-| [V5B](data/lab/autolab-alfworld-ladder-r4-v5b/README.md) · 201 games | Retrieved walkthroughs scored **+16.9 percentage points** against token-matched placebo. Walkthroughs from unrelated task types scored **+1.5 points** against placebo. That second contrast met the study's equivalence rule. |
-| [V6](data/lab/autolab-alfworld-ladder-r4-v6/README.md) · 300 games | Full walkthroughs scored **+13.0 points** and actions alone **+13.7 points** against placebo. Abstract plans also scored **+13.0 points**, with a flagged action-format imbalance. The study compared each form with placebo. |
-| [V6-W2](data/lab/autolab-alfworld-ladder-r4-v6-w2/README.md) · 206 games | The released memory package scored **+4.4 points** against placebo on fresh games (95% interval **−2.5 to +11.3 points**). The interval stayed inside the registered equivalence margin of 12 points in either direction. |
-| [K0P](data/lab/autolab-alfworld-ladder-r4-k0p/README.md#instrument-check-cycle-1-primary-measure) · 36 games | Natural-prose filler increased the rate of non-truncated answers without a valid action tag by **0.055 per step** versus the old filler. The preregistered instrument decision was **not better**. Solve rate was descriptive. |
-| [RULE-V2](data/lab/autolab-alfworld-api-haiku-rule-v2/README.md) · Claude Haiku 5.5 · 300 games, 20-step limit | Two retrieved walkthroughs scored **+22.3 points** and two of the model's own earlier successful runs **+21.3 points** against placebo. A short rule for the task type, derived from the same walkthroughs, scored **+6.7 points** (95% interval **−0.0 to +13.4 points**, inconclusive). The placebo alone scored **10.0 points** below no memory. |
-| [RULE-V2 on Qwen3-4B](data/contrib/rulev2-qwen3-4b-krapcys1-maker-b1-15/README.md) · 300 games, 20-step limit | Two expert walkthroughs scored **+15.7 points** against the short rule for the task type (adjusted 95% interval **+8.1 to +23.3 points**) and **+23.3 points** against placebo. The rule without filler scored **+7.7 points** against no memory (**+1.8 to +13.6 points**). With 50 steps the lead over the rule was not established (**+4.0 points**, **−1.7 to +9.7 points**, descriptive). Whether the model's own successful runs match the expert ones stayed **inconclusive**. Both comparisons with the rule also differ in answer format by more than the project's tolerance. |
-| [SELFBANK](data/lab/autolab-alfworld-api-haiku-selfbank-v1/README.md) · Claude Haiku 5.5 · 300 games, 20-step limit | The model's own successful runs scored **+17.7 points** and expert walkthroughs **+14.3 points** against placebo. |
-| [RT-SWAP](data/lab/autolab-textcraft-api-haiku-rt-swap-v1/README.md) · Claude Haiku 5.5 · 240 TextCraft tasks | Retrieved solutions of similar tasks scored **+25.0 points** against placebo (registered 95% interval, clustered by target: **+12.1 to +38.1 points**). Solutions for the wrong targets scored **+2.9 points**. That met the equivalence rule when tasks are treated as independent, but not when they are clustered by target (**−11.4 to +17.1 points**, [addendum](docs/11-research-laboratory/errata/2026-12-13-textcraft-api-haiku-rt-swap-v1-target-clustering.md)). |
+| [V5B](data/lab/autolab-alfworld-ladder-r4-v5b/README.md) | +16.9 (+5.3 to +28.5), sequential |
+| [V6](data/lab/autolab-alfworld-ladder-r4-v6/README.md) | +13.0 (+4.9 to +21.1), sequential |
+| [V6-W2](data/lab/autolab-alfworld-ladder-r4-v6-w2/README.md) | +4.4 (−2.5 to +11.3) |
+| [HARD](data/lab/autolab-alfworld-api-haiku-hard-v1/README.md) | +13.3 (+6.7 to +19.9) |
+| [REP](data/lab/autolab-alfworld-api-haiku-rep-t20-v1b/README.md) | +14.0 (+6.7 to +21.3) |
+| [SELFBANK](data/lab/autolab-alfworld-api-haiku-selfbank-v1/README.md) | +14.3 (+7.9 to +20.8) |
+| [RULE-V2](data/lab/autolab-alfworld-api-haiku-rule-v2/README.md) | +22.3 (+15.5 to +29.2) |
+| [COMPOUND](data/lab/autolab-textcraft-api-haiku-compound-v1b/README.md) | +26.0 (+15.5 to +36.6), clustered |
+| [RT-SWAP](data/lab/autolab-textcraft-api-haiku-rt-swap-v1/README.md) | +25.0 (+12.1 to +38.1), clustered |
 
-Each row covers its own games, model and settings. V5B, V6, V6-W2 and K0P used Qwen3-4B. RULE-V2 ran on both models, with different prompts. The V5B and V6 bounds use their sequential stopping cutoffs. The [full results](#current-findings) link each comparison to its uncertainty, caveats and errata.
+SELFBANK and RULE-V2 show expert examples here. The next sections also cover the agent's own examples.
+
+[Chart generator](scripts/make_readme_figures.py) · [Reproduce the results](REPRODUCE.md)
+
+</details>
+
+<details>
+<summary><strong>ALFWorld with Qwen3-4B</strong> · walkthroughs, actions and controls</summary>
+
+In [V3](data/lab/autolab-alfworld-ladder-r4-v3/README.md), adding filler changed how often the model returned an empty answer. Later experiments tracked action-format failures alongside task success.
+
+**[V5B](data/lab/autolab-alfworld-ladder-r4-v5b/README.md)** · 201 games
+
+Retrieved walkthroughs scored **+16.9 percentage points** against token-matched placebo. Walkthroughs from unrelated task types scored **+1.5 points** against placebo. That second contrast met the study's equivalence rule.
+
+**[V6](data/lab/autolab-alfworld-ladder-r4-v6/README.md)** · 300 games
+
+Full walkthroughs scored **+13.0 points** and actions alone **+13.7 points** against placebo. Abstract plans also scored **+13.0 points**, with a flagged action-format imbalance. The study compared each form with placebo.
+
+**[V6-W2](data/lab/autolab-alfworld-ladder-r4-v6-w2/README.md)** · 206 games
+
+The released memory package scored **+4.4 points** against placebo on fresh games (95% interval **−2.5 to +11.3 points**). The interval stayed inside the registered equivalence margin of 12 points in either direction.
+
+**[K0P](data/lab/autolab-alfworld-ladder-r4-k0p/README.md#instrument-check-cycle-1-primary-measure)** · 36 games
+
+Natural-prose filler increased the rate of non-truncated answers without a valid action tag by **0.055 per step** versus the old filler. The preregistered instrument decision was **not better**. Solve rate was descriptive.
+
+</details>
+
+<details>
+<summary><strong>Rules and the agent's own examples</strong> · ALFWorld at step 20</summary>
+
+The two models used different prompts. SELFBANK and the Haiku run of RULE-V2 used the same games with fresh runs.
+
+**[RULE-V2](data/lab/autolab-alfworld-api-haiku-rule-v2/README.md)** · Claude Haiku 5.5 · 300 games, scored at step 20
+
+Two retrieved walkthroughs scored **+22.3 points** and two of the model's own earlier successful runs **+21.3 points** against placebo. A short rule for the task type, derived from the same walkthroughs, scored **+6.7 points** (95% interval **−0.0 to +13.4 points**, inconclusive). The placebo alone scored **10.0 points** below no memory.
+
+**[RULE-V2 on Qwen3-4B](data/contrib/rulev2-qwen3-4b-krapcys1-maker-b1-15/README.md)** · 300 games, scored at step 20
+
+Two expert walkthroughs scored **+15.7 points** against the short rule padded with filler (adjusted 95% interval **+8.1 to +23.3 points**) and **+23.3 points** against placebo. The rule without filler scored **+7.7 points** against no memory (**+1.8 to +13.6 points**).
+
+With 50 steps the lead over the rule was not established (**+4.0 points**, **−1.7 to +9.7 points**, descriptive). Whether the model's own successful runs match the expert ones stayed **inconclusive**. Answer format exceeded the project's tolerance for two comparisons at step 20. These were expert walkthroughs versus the padded rule and the bare rule versus no memory.
+
+**[SELFBANK](data/lab/autolab-alfworld-api-haiku-selfbank-v1/README.md)** · Claude Haiku 5.5 · 300 games, scored at step 20
+
+The model's own successful runs scored **+17.7 points** and expert walkthroughs **+14.3 points** against placebo.
+
+</details>
+
+<details>
+<summary><strong>TextCraft</strong> · what happens with the wrong targets?</summary>
+
+**[RT-SWAP](data/lab/autolab-textcraft-api-haiku-rt-swap-v1/README.md)** · Claude Haiku 5.5 · 240 TextCraft tasks
+
+Retrieved solutions of similar tasks scored **+25.0 points** against placebo (registered 95% interval, clustered by target: **+12.1 to +38.1 points**). Solutions for the wrong targets scored **+2.9 points**. That met the equivalence rule when tasks are treated as independent, but not when they are clustered by target (**−11.4 to +17.1 points**, [addendum](docs/11-research-laboratory/errata/2026-12-13-textcraft-api-haiku-rt-swap-v1-target-clustering.md)).
+
+</details>
+
+### Questions about memory
+
+- [Can an agent reuse its own successes?](docs/questions/own-experience.md)
+- [When do examples beat a short rule?](docs/questions/rules-or-examples.md)
+- [Do irrelevant examples help?](docs/questions/irrelevant-examples.md)
+- [Why compare with a placebo?](docs/questions/placebo-control.md)
+- [What if the note is out of date?](docs/questions/outdated-memory.md)
 
 ### What the project has built
 
-- **An experience-memory package** that retrieves and formats earlier walkthroughs. An external CPU check reproduced the V5B retrieval and rendering certificate, including a negative control. [Package and parity certificate](tools/experience_memory/README.md) · [External check](data/contrib/2018cx-v5b-parity-recheck/README.md)
-- **Recomputable result packages** with per-game tables, provenance, decisions and errata. The verifier runs on a CPU from the public files. [Reproduction guide](REPRODUCE.md) · [Research lab](docs/11-research-laboratory/README.md)
-- **A volunteer replication workflow** with frozen batches, CPU action replay and lab spot-checks. The first volunteer sensitivity cell is in the results table. [Volunteer protocol](docs/research-map/VOLUNTEER_COMPUTE.md) · [Volunteer results](docs/challenges/RESULTS.md)
+**A package for retrieving examples.** It selects and formats earlier walkthroughs. An external CPU check reproduced the V5B retrieval and rendering certificate, including a negative control.
+
+[Package and parity certificate](tools/experience_memory/README.md) · [External check](data/contrib/2018cx-v5b-parity-recheck/README.md)
+
+**Results you can check.** Lab packages include per-game tables, sources, decisions and errata. The verifier runs on a CPU from the public files.
+
+[Reproduction guide](REPRODUCE.md) · [Research lab](docs/11-research-laboratory/README.md)
+
+**Volunteer replication.** Volunteers run frozen batches. The lab replays actions on a CPU and spot-checks results. The first volunteer sensitivity cell is in the results table.
+
+[Volunteer protocol](docs/research-map/VOLUNTEER_COMPUTE.md) · [Volunteer results](docs/challenges/RESULTS.md)
 
 ## How we work: the ladder
 
-The ladder starts without memory, then adds fixed examples, random examples, random examples from the same task type, retrieval by task and finally retrieval by the agent's current state. The published memory experiments focus on **task-based retrieval**. The other rungs tell us how much value comes from selecting information well. See the [roadmap](ROADMAP.md) and [research map](docs/research-map/README.md).
+In [ALFWorld](https://github.com/alfworld/alfworld) the agent finds, moves, cleans, heats or cools objects. In TextCraft it makes items from recipes. We run Qwen3-4B locally and Claude Haiku 5.5 through its API.
 
-We write decision rules before measuring, retain run fingerprints and keep ALFWorld's `valid_unseen` split for a final confirmation. Public packages carry the research question, per-game outputs, caveats and the decisions made from them. For what can be checked directly from those files, see [Reproduce the results](REPRODUCE.md#the-autolab-result-packages-recompute-the-published-numbers-from-the-package-alone).
+We change how the agent gets examples while keeping the games, model and budget fixed within each comparison. Most published memory experiments select examples **by task**.
+
+<details>
+<summary>See each step from no memory to retrieval by current state</summary>
+
+![The ladder starts with no memory, then adds fixed examples, random examples, random examples of the same type, retrieval by task and retrieval by current state.](assets/promo/ladder.svg)
+
+[Roadmap](ROADMAP.md) · [Research map](docs/research-map/README.md)
+
+</details>
+
+We write decision rules before measuring, retain run fingerprints and keep ALFWorld's `valid_unseen` split for a final confirmation.
+[See what the public files let you verify](REPRODUCE.md#the-autolab-result-packages-recompute-the-published-numbers-from-the-package-alone).
 
 ## Open problems
 
-| Question | Where to start |
-| --- | --- |
-| Why do retrieved walkthroughs show no clear net gain for Qwen3-4B in `pick_two` games? | Unexplained. This type is 122 of V6-W2's 206 games, which is enough to account for its smaller effect. Compare gained and lost games, then check the episode records. [Task-type note](docs/11-research-laboratory/2026-12-13-w2-task-type-mix.md) · [W2 per-game table](data/lab/autolab-alfworld-ladder-r4-v6-w2/per_unit.csv) · [process-balance erratum](docs/11-research-laboratory/errata/2026-12-01-alfworld-ladder-r4-v6-w2-process-balance.md) · [recheck (#289)](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/289) |
-| Does retrieval beat a random walkthrough of the same kind of task? | Build the random-bank controls and keep format and token budget comparable. [Random-bank controls](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/167) |
-| Can the same V6 setup work with a model from a different family? | Keep games and instrument fixed, then check whether the positive control works on the second model. [Second-model check](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/255) |
-| When does an outdated memory cost more than it gives, and can a check at the moment of action prevent it? | Read the stale-notes results, then take P9 or P10 from the catalogue or help plan the ALFWorld version. [Stale notes](data/lab/stale-notes-v1/README.md) · [Plan for stale experience (#357)](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/357) |
-| Can the best method hold up on reserved tasks? | Simulate the decision rule and its power before the three-seed confirmation. [Confirmation design](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/276) |
+<details>
+<summary>Why do retrieved walkthroughs show no clear net gain for Qwen3-4B in <code>pick_two</code> games?</summary>
+
+Unexplained. This type is 122 of V6-W2's 206 games, which is enough to account for its smaller effect. Compare gained and lost games, then check the episode records. [Task-type note](docs/11-research-laboratory/2026-12-13-w2-task-type-mix.md) · [W2 per-game table](data/lab/autolab-alfworld-ladder-r4-v6-w2/per_unit.csv) · [process-balance erratum](docs/11-research-laboratory/errata/2026-12-01-alfworld-ladder-r4-v6-w2-process-balance.md) · [recheck (#289)](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/289)
+
+</details>
+
+<details>
+<summary>Does retrieval beat a random walkthrough of the same kind of task?</summary>
+
+Build the random-bank controls and keep format and token budget comparable. [Random-bank controls](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/167)
+
+</details>
+
+<details>
+<summary>Can the same V6 setup work with a model from a different family?</summary>
+
+Keep games and instrument fixed, then check whether the positive control works on the second model. [Second-model check](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/255)
+
+</details>
+
+<details>
+<summary>When does an outdated memory cost more than it gives, and can a check at the moment of action prevent it?</summary>
+
+Read the stale-notes results, then take P9 or P10 from the catalogue or help plan the ALFWorld version. [Stale notes](data/lab/stale-notes-v1/README.md) · [Plan for stale experience (#357)](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/357)
+
+</details>
+
+<details>
+<summary>Can the best method hold up on reserved tasks?</summary>
+
+Simulate the decision rule and its power before the three-seed confirmation. [Confirmation design](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/276)
+
+</details>
 
 [Open-problem catalogue](docs/research-map/OPEN_PROBLEMS.md) · [Technical report scope and status](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/274)
 
 ## Where to help now
 
-- **A few minutes:** read the [W2 per-game table](data/lab/autolab-alfworld-ladder-r4-v6-w2/per_unit.csv) and [its caveats](data/lab/autolab-alfworld-ladder-r4-v6-w2/README.md#caveats).
-- **Laptop or browser:** open the [CPU-only Codespace](https://codespaces.new/krapcys1-maker/adaptive-agent-memory-research?quickstart=1) or follow [Start here](START_HERE.md). Run `python scripts/verify_autolab_packages.py` to recheck the published results. For a first contribution, try [the stratified development split](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/176), [subgoal grouping](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/183) or the [fresh-clone walkthrough check](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/113).
-- **A GPU with about 12 GB:** ask for a [placebo-check cell](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/179); it is assigned to you at random. A cell covers 20 frozen games across three conditions and typically takes about two hours.
+- **A few minutes.** Read the [W2 per-game table](data/lab/autolab-alfworld-ladder-r4-v6-w2/per_unit.csv) and [its caveats](data/lab/autolab-alfworld-ladder-r4-v6-w2/README.md#caveats).
+- **Laptop or browser.** Open a [CPU-only Codespace](https://codespaces.new/krapcys1-maker/adaptive-agent-memory-research?quickstart=1) or follow [Start here](START_HERE.md). Run `python scripts/verify_autolab_packages.py` to recheck the published results.
+- **GPU with about 12 GB.** To volunteer, ask for a [placebo-check cell](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/179). Assignment is random. A cell covers 20 frozen games across three conditions and typically takes about two hours.
+
+For a first contribution, try [the stratified development split](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/176), [subgoal grouping](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/183) or the [fresh-clone walkthrough check](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/113).
 
 [Contribution guide](CONTRIBUTING.md) · [Contributors](CONTRIBUTORS.md) · [Credit and authorship](AUTHORSHIP.md) · [How to cite](CITATION.cff)
 
 ## Side studies (outside the lab pipeline)
 
-**When memory is out of date:** in a [controlled study of stale notes](data/lab/stale-notes-v1/README.md) an outdated note lowered correct first choices in the three models of its confirmation runs, even next to a reminder to check. An instruction that named the note's weak spot repaired this in Claude Haiku and only partly or not at all in two small models. The small models tested that spot, wrote that the item was missing and in about one of five stale tasks still took the step that needs it. One synthetic task family; preprint, not peer reviewed ([doi:10.5281/zenodo.25143782](https://doi.org/10.5281/zenodo.25143782)).
+In a [controlled study of stale notes](data/lab/stale-notes-v1/README.md), an outdated note lowered correct first choices in the three models of its confirmation runs, even with a reminder to check.
+
+An instruction that named the note's weak spot repaired this in Claude Haiku and only partly or not at all in two small models. The small models tested that spot, wrote that the item was missing and in about one of five stale tasks still took the step that needs it.
+
+The study covers one synthetic task family. The [preprint, doi:10.5281/zenodo.25143782](https://doi.org/10.5281/zenodo.25143782) has not been peer reviewed.
 
 See the [exploratory ALFWorld studies](docs/11-research-laboratory/side-studies-2026-11.md) and their [evidence summary](docs/11-research-laboratory/evidence-summary-2026-11.md) for early tests across models, modes and seeds. The earlier preregistered [K1 study](data/lab/aamr-k1/README.md) used BFCL tool-use tasks. [Earlier research and negative results](docs/ARCHIVE_INDEX.md) remain available in the archive.
+
+## Lab tables
+
+**Before citing TextCraft**, use the registered intervals for [COMPOUND](docs/11-research-laboratory/errata/2026-12-13-textcraft-api-haiku-compound-v1b-target-clustering.md) and [RT-SWAP](docs/11-research-laboratory/errata/2026-12-13-textcraft-api-haiku-rt-swap-v1-target-clustering.md).
+The generated tables below treat the tasks in those two studies as independent. With clustering by target, RT-SWAP leaves equivalence inconclusive for both wrong targets versus placebo and placebo versus no memory.
+
+<details>
+<summary><strong>Current findings</strong> · expand all comparisons, gains, losses and caveats</summary>
 
 <!-- aamr-findings:start (generated by the lab's code from the published packages in data/lab/autolab-*; manual edits here are replaced on the next update) -->
 ## Current findings
@@ -139,6 +278,8 @@ Related: [the preregistered placebo study K1](data/lab/aamr-k1/README.md); [the 
 
 <sub>Updated 2026-12-13 from `main` at 6797759.</sub>
 <!-- aamr-findings:end -->
+
+</details>
 
 ## License
 

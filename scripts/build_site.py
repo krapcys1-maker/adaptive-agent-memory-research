@@ -5,7 +5,7 @@
     python scripts/build_site.py --out _site    verify, then write the HTML files and sitemap.xml
 
 The pages are ordinary Markdown that also reads well on GitHub. Each starts with a title and a description between two
-`---` lines. `check` compares every row of a "Difference" table with the results table of the package it links to, so a
+`---` lines. `check` compares every row of a "Change" table with the results table of the package it links to, so a
 number on the site cannot drift away from the published result. Relative links must point to existing files; on the site
 links between pages become .html links and all others open the file on GitHub.
 """
@@ -25,9 +25,9 @@ REPO = "https://github.com/krapcys1-maker/adaptive-agent-memory-research"
 SITE = "https://krapcys1-maker.github.io/adaptive-agent-memory-research/"
 PREVIEW = ROOT / "assets" / "promo" / "social-preview.png"
 LINK = re.compile(r"\]\(([^)\s]+)\)")
-CELLS = (r"\[[^\]]+\]\((?P<href>[^)]+/README\.md)\)", r"[^|]+", r"`(?P<arm>[\w-]+)`[^|]*", r"(?P<diff>[+−]\d+\.\d)",
-         r"(?P<lo>[+−]\d+\.\d) to (?P<hi>[+−]\d+\.\d)(?: [¹²³⁴])?", r"(?P<n>\d+)")
-HEAD = ["Study", "Agent and tasks", "What the agent saw", "Difference", "Interval", "Games"]
+CELLS = (r"\[[^\]]+\]\((?P<href>[^)]+/README\.md)\) · [^|]+ · (?P<n>\d+) games · `(?P<arm>[\w-]+)`[^|]*",
+         r"(?P<diff>[+−]\d+\.\d)", r"(?P<lo>[+−]\d+\.\d) to (?P<hi>[+−]\d+\.\d)(?: [¹²³⁴])?")
+HEAD = ["Study and examples", "Change", "Interval"]
 MARK = ".built-by-build_site"
 RESULT = re.compile(r"^\| (?P<name>[\w-]+)(?: − placebo \(primary\))? \| (?P<diff>[+-]\d\.\d+) "
                     r"\| \[(?P<lo>[+-]\d\.\d+), (?P<hi>[+-]\d\.\d+)\] \| \d+ / \d+ \| \w+ \|$", re.M)
@@ -40,7 +40,8 @@ main,header,footer{max-width:46rem;margin:0 auto;padding:0 1.2rem}
 header{padding-top:1.2rem;font-size:.95rem}footer{padding:2rem 1.2rem;color:var(--soft);font-size:.9rem}
 h1{font-size:1.9rem;line-height:1.25}h2{margin-top:2.2rem;font-size:1.3rem}a{color:var(--link)}
 .t{overflow-x:auto}table{border-collapse:collapse;font-size:.92rem;width:100%}
-th,td{padding:.45rem .6rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}code{font-size:.9em}
+th,td{padding:.45rem .6rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}code{font-size:.9em;overflow-wrap:anywhere}
+@media(max-width:32rem){th,td{padding:.45rem .3rem}table{font-size:.9rem}}
 """
 
 
@@ -87,7 +88,7 @@ def check() -> list[str]:
         for href in LINK.findall(body):
             if not href.startswith(("https://", "#")) and not (path.parent / href.split("#")[0]).exists():
                 bad.append(f"{path.name}: missing file {href}")
-        linked = len(re.findall(r"^\s*\|?\s*\[[^\]]+\]\([^)]*/autolab-[^)]*\)\s*\|", body, re.M))
+        linked = len(re.findall(r"^\s*\|?\s*\[[^\]]+\]\([^)]*/autolab-[^)]*\)", body, re.M))
         rows = [r for t in tables(body) if t[0] == HEAD for r in t[1:]]
         if len(rows) != linked:
             bad.append(f"{path.name}: {linked} rows link to a lab package, {len(rows)} stand in a results table")

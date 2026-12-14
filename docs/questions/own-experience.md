@@ -4,6 +4,8 @@ description: "Claude Haiku 5.5 solved 18 to 21 points more ALFWorld games when s
 ---
 # Can an LLM agent learn from its own successful runs?
 
+[Project home](../../README.md) · [All questions](README.md) · [Start here](../../START_HERE.md)
+
 **Short answer: Claude Haiku 5.5 did, without any training.** We saved its successful runs and, before each step of a new
 game, showed it the two whose goals were most similar, trimmed to the length of two expert walkthroughs. It solved 17.7
 and 21.3 percentage points more games within 20 steps than with a block of neutral filler. The expert walkthroughs
@@ -11,12 +13,12 @@ supplied with the environment gained about as much.
 
 ## The numbers
 
-| Study | Agent and tasks | What the agent saw | Difference | Interval | Games |
-| --- | --- | --- | ---: | --- | ---: |
-| [SELFBANK](../../data/lab/autolab-alfworld-api-haiku-selfbank-v1/README.md) | Claude Haiku 5.5, ALFWorld | `retrieved_self`: two of its own successful runs | +17.7 | +11.1 to +24.2 | 300 |
-| [SELFBANK](../../data/lab/autolab-alfworld-api-haiku-selfbank-v1/README.md) | Claude Haiku 5.5, ALFWorld | `retrieved_task`: two expert walkthroughs | +14.3 | +7.9 to +20.8 | 300 |
-| [RULE-V2](../../data/lab/autolab-alfworld-api-haiku-rule-v2/README.md) | Claude Haiku 5.5, ALFWorld | `retrieved_self`: two of its own successful runs | +21.3 | +14.0 to +28.7 | 300 |
-| [RULE-V2](../../data/lab/autolab-alfworld-api-haiku-rule-v2/README.md) | Claude Haiku 5.5, ALFWorld | `retrieved_task`: two expert walkthroughs | +22.3 | +15.5 to +29.2 | 300 |
+| Study and examples | Change | Interval |
+| --- | ---: | --- |
+| [SELFBANK](../../data/lab/autolab-alfworld-api-haiku-selfbank-v1/README.md) · Claude Haiku 5.5, ALFWorld · 300 games · `retrieved_self`: two of its own successful runs | +17.7 | +11.1 to +24.2 |
+| [SELFBANK](../../data/lab/autolab-alfworld-api-haiku-selfbank-v1/README.md) · Claude Haiku 5.5, ALFWorld · 300 games · `retrieved_task`: two expert walkthroughs | +14.3 | +7.9 to +20.8 |
+| [RULE-V2](../../data/lab/autolab-alfworld-api-haiku-rule-v2/README.md) · Claude Haiku 5.5, ALFWorld · 300 games · `retrieved_self`: two of its own successful runs | +21.3 | +14.0 to +28.7 |
+| [RULE-V2](../../data/lab/autolab-alfworld-api-haiku-rule-v2/README.md) · Claude Haiku 5.5, ALFWorld · 300 games · `retrieved_task`: two expert walkthroughs | +22.3 | +15.5 to +29.2 |
 
 The difference is the share of games solved within 20 steps, in percentage points, against the placebo.
 The filler was matched in length with Qwen's tokens; in Claude Haiku's tokens it is about 14% longer than the expert block.
