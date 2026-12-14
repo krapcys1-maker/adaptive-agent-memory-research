@@ -284,7 +284,8 @@ $k=3$; state from the plan interval and SESOI $0.12$.}
 a little above no memory, but both contrasts are format-confounded; own against expert experience was inconclusive,
 with a lower bound just outside the equivalence margin.} A repeat of RULE-V2's six arms with Qwen3-4B on the same
 \ev{RuleQ/n} games (\repo{data/contrib/rulev2-qwen3-4b-krapcys1-maker-b1-15/}) had four planned comparisons; their
-intervals are clustered by floor plan (\ev{RuleQ/floorplans} plans) and adjusted for the four. As for Haiku, the
+intervals are clustered by floor plan (\ev{RuleQ/floorplans} plans) and adjusted for the four. An independent re-check
+by a co-author, with separate code and a replay of every episode, changed none of the four readings \rec{388}. As for Haiku, the
 walkthroughs scored above the padded card, by \ev{RuleQ/retrieved_task-type_rule/diff}
 (\ev{RuleQ/retrieved_task-type_rule/ci}, \ev{RuleQ/retrieved_task-type_rule/wl} games gained/lost), and beat the
 placebo, by \ev{RuleQ/retrieved_task-placebo/diff} (\ev{RuleQ/retrieved_task-placebo/ci}). Unlike for Haiku
@@ -303,7 +304,8 @@ step (\ev{RuleQ/untagged/type_rule}) than the walkthroughs (\ev{RuleQ/untagged/r
 (\ev{RuleQ/untagged/type_rule_bare}) more than no memory (\ev{RuleQ/untagged/none}); both gaps exceed the 0.03
 tolerance, so these two contrasts are format-confounded (Section~\ref{sec:placebofmt}). Walkthroughs $-$ bare card stays
 within it and was \ev{RuleQ/retrieved_task-type_rule_bare/diff} (\ev{RuleQ/retrieved_task-type_rule_bare/ci},
-descriptive) within 20 steps. The two runs can be compared in pattern, not in level: with the HARD prompt Qwen won
+descriptive) within 20 steps. Section~\ref{sec:failures} splits these losses by failure tag: within 20 steps most of the
+lead over the padded card lies in games lost without any \texttt{take} of the target \rec{384}. The two runs can be compared in pattern, not in level: with the HARD prompt Qwen won
 \ev{RuleQ/hard/won} of \ev{RuleQ/hard/n} games before that attempt was stopped, so this run used V6's prompt with the
 admissible-action list and reasoning. The comparisons were written down before the run in a private note and were not
 registered publicly (Section~\ref{sec:limitations}).

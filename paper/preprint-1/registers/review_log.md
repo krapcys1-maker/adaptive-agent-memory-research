@@ -154,7 +154,7 @@ Status codes:
 | H5 | Minchul Kang (@kangtegong), [#344 comment](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/344#issuecomment-7677000637), 2026-12-13 17:36 UTC, review of §5 at `4c47d49`, point 1: in RQ6 the 238 games with the same outcome are not the reason why walkthroughs − bare card equals walkthroughs − none for Haiku. | Accepted. Recomputed from `per_unit.csv`: `none` and the bare card each solved 201 games and agree in 238; `retrieved_task` also solved 238, a coincidence. The per-game differences disagree in the other 62 games. The text now gives the equal solve counts as the reason. | `RuleD/solved/none`, `RuleD/bare_eq_none`; 05 RQ6 | resolved |
 | H6 | The same review, point 2: own − expert experience for Qwen, −0.053 [−0.125, +0.018], misses the margin of −0.12 by 0.005, and the heading reads like a difference between the models. | Accepted. Recomputed from `records.jsonl`: adjusted lower bound −0.1247. Two one-sided tests at the same family-wise level would give equivalence (our bootstrap over floor plans: [−0.116, +0.009]; the reviewer's: [−0.117, +0.007]). That test was not planned, so the label stays inconclusive. The heading and the text now say that the bound is just outside the margin and that the labels do not show a difference between the models. | `RuleQ/retrieved_self-retrieved_task/*`; 05 RQ6; C19 | resolved |
 | H7 | The same review, point 3: "W2 does not differ clearly from V6 overall (difference +0.086)" follows the re-weighted −0.023, so the reader cannot see which two values are compared. | Accepted. The +0.086 is V6's +0.130 minus W2's +0.044. The sentence now names both. | `V6minusW2/*`, `VsixQ/retrieved_task-placebo/diff`, `WtwoQ/experience_memory-placebo/diff`; 05 RQ4 | resolved |
-| H8 | The same review, point 4 (suggestion): one sentence in RQ6 that points to the failure tags of #384 as a reason for "sooner". The reviewer notes that #384 is their own pull request. | Accepted in principle. #384 is merged. The sentence can only point to §6 once its failure-tag paragraph is written. | #384; 05 RQ6, 06 | open |
+| H8 | The same review, point 4 (suggestion): one sentence in RQ6 that points to the failure tags of #384 as a reason for "sooner". The reviewer notes that #384 is their own pull request. | Accepted. The failure-tag paragraph of §6 is in (#389, written by the reviewer; every number checked against `output.txt` and the public `per_unit.csv` files). RQ6 now points to it. The sentence says where the lead lies, not why, because the tags read commands only. | #384, #389; 05 RQ6, 06 | resolved |
 
 ## Additions after review
 
@@ -206,7 +206,7 @@ Counts by status across 88 objections:
 | rejected | 1 |
 
 Co-author comments: 8 (H1, resolved in `d479bd6`; H2, resolved in `b200231`; H3, resolved in `3aa09cb`; H4, resolved in `5e5a03a`;
-H5–H7, from the review of §5 in #344, resolved; H8, open until the failure-tag paragraph of §6 is written).
+H5–H8, from the review of §5 in #344, resolved).
 
 Comparison with the released data: 21 rows (D1–D21), 20 fixed and 1 partly (D19).
 
