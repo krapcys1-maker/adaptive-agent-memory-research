@@ -124,7 +124,11 @@ The model's own successful runs scored **+17.7 points** and expert walkthroughs 
 </details>
 
 <details>
-<summary><strong>TextCraft</strong> · what happens with the wrong targets?</summary>
+<summary><strong>TextCraft</strong> · examples, a loop warning and wrong targets</summary>
+
+**[LOOP](data/lab/textcraft-loop-v1/README.md)** · Qwen3-4B · 300 TextCraft tasks
+
+Two solved examples scored **+15.3 points** against filler text (97.5% interval **+9.7 to +21.0 points**): 246 against 200 solved tasks. One line warning the agent that its last action changed nothing scored **+6.0 points** (**+0.8 to +11.2 points**), but in 18 of the 34 games won only with the line it was never shown. The examples seem to teach mostly how to write a valid command.
 
 **[RT-SWAP](data/lab/autolab-textcraft-api-haiku-rt-swap-v1/README.md)** · Claude Haiku 5.5 · 240 TextCraft tasks
 
