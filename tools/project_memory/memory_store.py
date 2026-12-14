@@ -668,16 +668,62 @@ class MemoryStore:
             rows = connection.execute(sql, parameters).fetchall()
         finally:
             connection.close()
-        return [
-            {
+        notices = self._correction_notices() if any(r["kind"] == "document" for r in rows) else {}
+        results: list[dict[str, Any]] = []
+        for row in rows:
+            result = {
                 "kind": row["kind"],
                 "id_or_path": row["key"],
                 "title": row["title"],
                 "excerpt": row["excerpt"],
                 "rank": round(float(row["rank"]), 6),
             }
-            for row in rows
-        ]
+            if row["kind"] == "document":
+                result["notices"] = notices.get(row["key"], [])
+            results.append(result)
+        return results
+
+    def _correction_notices(self) -> dict[str, list[dict[str, Any]]]:
+        """Map each cited source path to the current records that supersede a claim citing it.
+
+        A document such as a report is returned by search even after a claim built
+        on it was retracted or updated. The notice tells the reader, without a
+        second query, which current record replaced which claim and with what
+        status. The document itself is kept for provenance, and records that
+        merely cite the same source are not affected. A claim corrected more than
+        once keeps its notice on a report that only an earlier version cited: the
+        ``supersedes`` chain is followed back to the first version and the
+        ``source_refs`` of every version on the way are collected.
+        """
+        records, superseded, _ = self.current_records()
+        notices: dict[str, list[dict[str, Any]]] = {}
+        for memory_id, event in records.items():
+            target = event.get("supersedes")
+            if not target or memory_id in superseded:
+                continue
+            previous = records.get(str(target), {})
+            sources = list(event.get("source_refs", []))
+            seen = {memory_id}
+            ancestor_id: Any = target
+            while ancestor_id and str(ancestor_id) not in seen:
+                seen.add(str(ancestor_id))
+                ancestor = records.get(str(ancestor_id))
+                if ancestor is None:
+                    break
+                sources += ancestor.get("source_refs", [])
+                ancestor_id = ancestor.get("supersedes")
+            notice = {
+                "id": memory_id,
+                "status": event.get("status"),
+                "supersession_kind": event.get("supersession_kind"),
+                "supersedes": str(target),
+                "scope": previous.get("title", ""),
+                "title": event.get("title", ""),
+                "reason": event.get("supersession_reason", ""),
+            }
+            for path in dict.fromkeys(sources):
+                notices.setdefault(path, []).append(notice)
+        return notices
 
     @staticmethod
     def _fair_shares(lengths: list[int], budget: int) -> list[int]:
