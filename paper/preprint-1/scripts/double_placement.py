@@ -2,10 +2,12 @@
 
     python paper/preprint-1/scripts/double_placement.py                  # the three contrasts, as JSON
     python paper/preprint-1/scripts/double_placement.py --find <folder>  # rebuild the list from ALFWorld's game files
+    python paper/preprint-1/scripts/double_placement.py --find-all <folder>  # the same for every ALFWorld program
 
 The list is paper/preprint-1/data/double_placement_games.csv; the rule is described in data/README.md.
-<folder> is the `json_2.1.1` folder that `alfworld-download` installs. Only the 600 train games of the four Haiku
-runs in Appendix B2 are opened. Written after the results were seen. It does not change the main analysis.
+<folder> is the `json_2.1.1` folder that `alfworld-download` installs. --find opens only the 600 train games of the
+four Haiku runs in Appendix B2. --find-all opens the train games of every ALFWorld program of the paper and writes
+paper/preprint-1/data/double_placement_all_programs.csv; V3's `valid_seen` games are not opened. Written after the results were seen. It does not change the main analysis.
 """
 import argparse
 import csv
@@ -17,19 +19,35 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import audit_budget_controls as audit  # noqa: E402
+from programs import PROGRAMS  # noqa: E402
 
 LIST = "paper/preprint-1/data/double_placement_games.csv"
+LIST_ALL = "paper/preprint-1/data/double_placement_all_programs.csv"
 FIELDS = ["game", "object", "receptacles", "game_sha256"]
 RUNS = (audit.A, audit.B, audit.C, audit.D)
 
 
 def input_files():
-    return [LIST]
+    return [LIST, LIST_ALL]
 
 
-def read_list():
-    with (ROOT / LIST).open(encoding="utf-8", newline="") as f:
+def train_games():
+    """Every train game of the paper's ALFWorld programs, with the programs that use it."""
+    out = {}
+    for p in PROGRAMS:
+        if p["env"] != "ALFWorld":
+            continue
+        with (ROOT / "data/lab" / p["package"] / "per_unit.csv").open(encoding="utf-8", newline="") as f:
+            for game in {r["unit"].split("~", 1)[1] for r in csv.DictReader(f)}:
+                if game.startswith("train/"):
+                    out.setdefault(game, set()).add(p["program"])
+    return out
+
+
+def read_list(path=LIST):
+    with (ROOT / path).open(encoding="utf-8", newline="") as f:
         return list(csv.DictReader(f))
 
 
@@ -74,7 +92,41 @@ def find(folder, games):
     return rows
 
 
-def run(be, _programs):
+def all_programs(be, progs):
+    """Every memory-minus-placebo difference of the ALFWorld programs, with and without the games of LIST_ALL."""
+    pool, rows = train_games(), read_list(LIST_ALL)
+    games = {r["game"] for r in rows}
+    be.check("Two places, all programs: the list names each game once, with the programs that use it",
+             len(rows) == len(games) and all(set(r["programs"].split("+")) == pool.get(r["game"]) for r in rows),
+             f"{len(games)} of {len(pool)} train games")
+    be.check("Two places, all programs: the list contains the games of Appendix B2",
+             {r["game"] for r in read_list()} == games & {g for r in load_runs().values() for g in r}, "")
+    out = {"double/all/n": str(len(games)), "double/all/train": str(len(pool))}
+    changed, compared = [], 0
+    for p in progs:
+        if p["env"] != "ALFWorld" or p.get("status") == be.PENDING:
+            continue
+        units, _ = be.load_units(str(ROOT / "data/lab" / p["package"] / "per_unit.csv"), seed="0")
+        kept = {u: arms for u, arms in units.items() if u.split("~", 1)[1] not in games}
+        if len(kept) == len(units):
+            continue
+        for arm in p["memory_arms"]:
+            full, part = be.contrast(units, arm, p["placebo"]), be.contrast(kept, arm, p["placebo"])
+            compared += 1
+            side = [(c["diff"] > 0, c["ci95"][0] > 0, c["ci95"][1] < 0) for c in (full, part)]
+            if side[0] != side[1]:
+                changed.append(f"{p['key']} {arm}")
+        if p["key"] == "VsixQ":
+            part = be.contrast(kept, "retrieved_task", "none")
+            out["double/all/VsixQ/retrieved_task-none/diff"] = be.f3(part["diff"])
+            out["double/all/VsixQ/retrieved_task-none/ci"] = be.ci3(part["ci95"])
+    be.check("Two places, all programs: no memory-minus-placebo difference changes its sign or whether its 95% interval "
+             "contains zero", not changed, f"{compared} differences" + "".join(f"; {c}" for c in changed))
+    out["double/all/compared"] = str(compared)
+    return out
+
+
+def run(be, progs):
     """Macro values and checks for build_evidence.py."""
     runs, listed = load_runs(), [r["game"] for r in read_list()]
     games = set(listed)
@@ -96,14 +148,22 @@ def run(be, _programs):
         out[f"pooled/gap-without-double/{name}/ci"] = be.ci3([gap["low"], gap["high"]])
         out[f"pooled/gap-without-double/{name}/n"] = str(gap["n"])
         out[f"pooled/gap-without-double/{name}/floors"] = str(gap["floors"])
+    out.update(all_programs(be, progs))
     return out
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--find", metavar="FOLDER", help="print the list, rebuilt from the game files, as CSV")
+    parser.add_argument("--find-all", metavar="FOLDER", help="the same for every ALFWorld program of the paper")
     args = parser.parse_args()
     panels = load_runs()
+    if args.find_all:
+        pool = train_games()
+        writer = csv.DictWriter(sys.stdout, FIELDS + ["programs"], lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(dict(r, programs="+".join(sorted(pool[r["game"]]))) for r in find(args.find_all, pool))
+        sys.exit()
     if args.find:
         writer = csv.DictWriter(sys.stdout, FIELDS, lineterminator="\n")
         writer.writeheader()

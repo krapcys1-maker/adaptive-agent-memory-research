@@ -6,11 +6,12 @@ Legend: [x] done · [ ] open · [~] partly done · **(O)** needs the owner's dec
 
 - [x] Every empirical number in the text comes from `\ev{}`, built from public packages. The static check flags
   hand-typed decimals.
-- [x] All 137/137 checks pass in `derived/CHECKS.md`. They include 65 Wald intervals, 3 EM7 bootstrap intervals
+- [x] All 140/140 checks pass in `derived/CHECKS.md`. They include 65 Wald intervals, 3 EM7 bootstrap intervals
   reproduced to 1e-9, a published example for Newcombe's method 10, 5 checks of the second audit's supplement, 12 checks of the Qwen3-4B repeat of RULE-V2 against its package, and protocol timing
   against the end and, where recorded, the start of measurement. The three appendix checks compare paired
   changes with win totals in both RULE-V2 runs and confirm early RT-SWAP outcomes from winning steps. Four more check Appendix B2 without the games of
-  `data/double_placement_games.csv`.
+  `data/double_placement_games.csv`, and three more check all ALFWorld programs without the 32 games of
+  `data/double_placement_all_programs.csv`.
 - [ ] **(O)** The hash-only instrument files of HARD-V1, EM7 and COMPOUND-V1B are published (M13, `tab_instruments`).
 - [x] Programs without a public package print PENDING. Since 2026-12-09 REP-T20-V1B, SELFBANK-V1 and RULE-V2 are
   published; RULE-V2 is in the text (C16, C17), and since 2026-12-13 so are REP-T20-V1B (C20) and SELFBANK-V1 (C21).
@@ -22,9 +23,11 @@ Legend: [x] done · [ ] open · [~] partly done · **(O)** needs the owner's dec
 - [x] The REP-T20-V1B and SELFBANK-V1 packages are published (M1, M2).
 - [x] The rule test is published as RULE-V2 (M3, PR #351) and described in §5 RQ6.
 - [x] The Qwen3-4B repeat of RULE-V2 (`data/contrib/`) is described in §5 RQ6 (C19), with its limits in §7.
-- [ ] The Qwen3-4B repeat has an independent review.
+- [x] The Qwen3-4B repeat has an independent re-check with a replay of every episode (#388).
 - [x] RT-SWAP-V1 (PR #353) is described in §5 RQ5 (C18), with the B1 no-leak analysis.
 - [x] The TextCraft unit-to-target map is released with this draft, with anonymised targets (M4).
+- [ ] @Yusyer174, @2018cx and @kangtegong have confirmed the lines added to §9 on 2026-12-14 (#370, #374, #375), and
+  @Yusyer174 has said whether the Software role for #333 is wanted.
 - [ ] The co-authors have checked the changes of 2026-12-13 (review log, D1–D21).
 - [ ] **(O)** Whether to disclose the unpublished predecessor programs that measured zero units (§4, `\ownerdecision`).
 

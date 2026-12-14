@@ -23,7 +23,7 @@ Run from the repository root.
 # 1. Recompute every number, table and figure from the published packages, and cross-check them against the
 #    laboratory's own result objects. Takes about 40 s on an idle machine.
 python paper/preprint-1/scripts/build_evidence.py
-#    Expected last line: "137/137 checks passed; outputs in paper/preprint-1"
+#    Expected last line: "140/140 checks passed; outputs in paper/preprint-1"
 
 # 2. Static checks on the LaTeX sources: undefined evidence keys, missing citations, unbalanced braces, stray
 #    control characters, unescaped underscores, references to undefined labels, and decimals typed by hand
@@ -48,6 +48,7 @@ pdflatex main && bibtex main && pdflatex main && pdflatex main
 | the failure numbers of section 6, the split of C20 by goal words and the stricter leakage analysis | `scripts/audit_supplement.py`, called by `build_evidence.py` | `data/contrib/` (episode records of the Qwen3-4B repeat and of B03 and B07), `tools/alfworld_cpu/failure_tags.py`, the TextCraft and REP-T20-V1B tables |
 | numbers added after the comparison with the released data (`registers/review_log.md`, rows D) | `scripts/consistency_analyses.py`, called by `build_evidence.py` | same inputs, plus the public banks and goals in `tools/alfworld_ladder/{v5b,v6}/data/` |
 | `pooled/gap-without-double/*` and `double/*` (Appendix B2 without 17 games) | `scripts/double_placement.py`, called by `build_evidence.py` | the four Haiku ALFWorld tables and `paper/preprint-1/data/double_placement_games.csv`; `--find` rebuilds this list from ALFWorld's game files |
+| `double/all/*` (all ALFWorld programs without 32 games, section 7) | `scripts/double_placement.py`, called by `build_evidence.py` | the ALFWorld packages and `paper/preprint-1/data/double_placement_all_programs.csv`; `--find-all` rebuilds this list |
 | `derived/CHECKS.md` | `build_evidence.py` | our estimates compared with the laboratory's frozen result objects; EM7 bootstrap recomputation; protocol timing; the Qwen3-4B repeat of RULE-V2 compared with its package README |
 | `derived/replay_two_object_games.txt` | `scripts/replay_two_object_games.py` (needs `alfworld` and its train games) | the recorded actions of B07 L45 and L57, run again in the environment |
 | additional analyses requested by the reviewers (`registers/review_log.md`) | `scripts/review_analyses.py`, called by `build_evidence.py` | same inputs |

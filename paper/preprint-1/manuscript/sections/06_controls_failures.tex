@@ -73,7 +73,7 @@ block of this length in this wrapper?''; for full walkthroughs it is format-bala
 The no-memory contrast
 answers ``does adding this block help?''; for Qwen it is format-confounded. The two differ in size, and we report both. Comparable observations exist elsewhere: a same-length placebo moved a ReAct agent up in ALFWorld and
 ScienceWorld and down in WebShop \citep{yu2026skillrsi}. A whole-bank random-walkthrough control (contributed and merged \rec{332}, not yet
-run) would separate ``any real walkthrough'' from ``a retrieved walkthrough'' without the filler problem.
+run; a same-type one is ready too, \rec{373}) would separate ``any real walkthrough'' from ``a retrieved walkthrough'' without the filler problem.
 
 \section{Failure analysis}
 \label{sec:failures}
@@ -101,15 +101,16 @@ tell an answer with two complete action tags from an answer with one \rec{240} (
 often this happened, so its effect on V5B's format comparison is unknown). The
 floor-plan-clustered intervals used here were proposed in the same audit and re-computed independently for V5B and V6
 \rec{303}; a contributor documented which sequential interim-look contrasts can and cannot be reconstructed from the
-public tables \rec{316}. No published headline number was
-found to be wrong.
+public tables \rec{316}. For four Haiku packages (HARD-V1 and COMPOUND-V1B \rec{375}, RULE-V2 and RT-SWAP-V1 \rec{374}) a
+contributor recomputed all 24 published comparisons from the public tables with separate code, and all 24 agreed. No
+published headline number was found to be wrong.
 
 \paragraph{What the agents fail at.} We tagged failures only in runs whose action logs are public and complete: RULE-V2 on
 Qwen3-4B and the two 20-game volunteer cells B03 and B07. The public packages of the laboratory, among them V5B, V6, W2
 and all Claude Haiku 5.5 runs, contain no action logs, so this paragraph says nothing about how their episodes failed.
-We applied the rule-based failure tags of \rec{333} to every failed episode (\rec{384}). The analysis is descriptive and
+We applied the rule-based failure tags contributed in \rec{333} to every failed episode (\rec{384}). The analysis is descriptive and
 was not registered. The tags read the commands in the log, not what the environment did with them. In a hand check of 20
-failed cell episodes, chosen among the failures \rec{370}, 18 agreed; this is not an estimate of the rules' accuracy.
+failed cell episodes by two contributors, chosen among the failures \rec{370}, 18 agreed (10 of 10 in B03, 8 of 10 in B07); this is not an estimate of the rules' accuracy.
 Both disagreements are two-object games of B07. The public record does not show how the environment answered these moves, so we
 ran both action lists again in ALFWorld. In one game it rejected the second placement. In the other it rejected every attempt
 to take a second object while the agent held the first; nothing was placed, a case the rule does not cover.

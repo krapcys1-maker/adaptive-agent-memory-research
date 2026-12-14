@@ -11402,7 +11402,8 @@
   "paper/preprint-1/data/textcraft_unit_targets.csv": "729e471cddc0338c730668ff725db9abc4e131d390f18de5cc3764a314589a02",
   "tools/alfworld_cpu/failure_tags.py": "fa09470763f06d5b726ee26f09bc1e0aa8eb7cca03fcfcfcec684b664eda0d45",
   "data/contrib/kangtegong-failure-tags-2026-12/output.txt": "24adda8eac9e1c556b6f810ec632eee3f195785b3bd0aa150e65f030f6109afc",
-  "paper/preprint-1/data/double_placement_games.csv": "8caed0bd86e29c6ffdbf5070d6b1f12091567330386ba1272e371d1c3af26b75"
+  "paper/preprint-1/data/double_placement_games.csv": "8caed0bd86e29c6ffdbf5070d6b1f12091567330386ba1272e371d1c3af26b75",
+  "paper/preprint-1/data/double_placement_all_programs.csv": "09247d61e74c6d17f553a7d81cb40cee2c5fc1be4c15164d8c6046a5d798fa88"
  },
  "extra": {
   "pooledQwen/placebo-none/diff": "-0.058",
@@ -11608,6 +11609,11 @@
   "pooled/gap-without-double/retrieved_task-none/ci": "[-0.231, +0.002]",
   "pooled/gap-without-double/retrieved_task-none/n": "583",
   "pooled/gap-without-double/retrieved_task-none/floors": "105",
+  "double/all/n": "32",
+  "double/all/train": "1163",
+  "double/all/VsixQ/retrieved_task-none/diff": "+0.065",
+  "double/all/VsixQ/retrieved_task-none/ci": "[-0.003, +0.132]",
+  "double/all/compared": "19",
   "fail/20/none/lost": "221",
   "fail/20/none/search": "149",
   "fail/20/none/skipped": "17",
@@ -12089,8 +12095,8 @@
   "TCS/noleak/mismatched_target-placebo/ci": "[-0.032, +0.113]",
   "TCS/noleak/mismatched_target-placebo/wl": "39/30",
   "checks/intervals": "65",
-  "checks/all": "137",
-  "checks/other": "72"
+  "checks/all": "140",
+  "checks/other": "75"
  },
  "unit_overlap": {
   "VthreeQ|VthreeQ": 100,
@@ -12858,6 +12864,21 @@
    "check": "Appendix B2, two places: retrieved_task-none, kept and dropped games add up to the main analysis",
    "ok": true,
    "detail": "heating and remaining types"
+  },
+  {
+   "check": "Two places, all programs: the list names each game once, with the programs that use it",
+   "ok": true,
+   "detail": "32 of 1163 train games"
+  },
+  {
+   "check": "Two places, all programs: the list contains the games of Appendix B2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Two places, all programs: no memory-minus-placebo difference changes its sign or whether its 95% interval contains zero",
+   "ok": true,
+   "detail": "19 differences"
   },
   {
    "check": "failure tags within 20 steps: lost games, games without a take of the target and skipped transforms equal the contributor's output in every arm",

@@ -58,3 +58,7 @@ python paper/preprint-1/scripts/double_placement.py --find "$ALFWORLD_DATA/json_
 ```
 
 Without `--find` the script prints the three contrasts of Appendix B2 without these games.
+
+`double_placement_all_programs.csv` applies the same rule to all 1,163 `train` games of the paper's ALFWorld programs.
+It lists 32 games: the 17 above, 12 from V4, 2 from W2 and 1 from K0P. The extra column `programs` names the programs
+that use each game. `--find-all` rebuilds it. The 100 `valid_seen` games of V3 were not checked.

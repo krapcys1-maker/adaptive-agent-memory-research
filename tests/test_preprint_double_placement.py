@@ -52,8 +52,19 @@ def test_contrasts_without_the_listed_games(runs):
     assert full[en]["high"] < 0 < kept[en]["high"]
 
 
-def test_list_agrees_with_the_game_names():
-    for row in dp.read_list():
+def test_list_for_all_programs():
+    rows = dp.read_list(dp.LIST_ALL)
+    assert len(rows) == len({r["game"] for r in rows}) == 32 and len(dp.train_games()) == 1163
+    short = {r["game"]: {k: r[k] for k in dp.FIELDS} for r in rows}
+    assert all(short[r["game"]] == r for r in dp.read_list())
+    others = [r["programs"] for r in rows if r["game"] not in {x["game"] for x in dp.read_list()}]
+    assert {p: others.count(p) for p in set(others)} == {
+        "ALFWORLD-LADDER-R4-V4": 12, "ALFWORLD-LADDER-R4-V6-W2": 2, "ALFWORLD-LADDER-R4-K0P": 1}
+
+
+@pytest.mark.parametrize("path", [dp.LIST, dp.LIST_ALL])
+def test_list_agrees_with_the_game_names(path):
+    for row in dp.read_list(path):
         _, obj, _, receptacle, _ = row["game"].split("/")[1].split("-")
         types = row["receptacles"].split("+")
         assert row["object"] == obj and receptacle in types and len(types) > 1

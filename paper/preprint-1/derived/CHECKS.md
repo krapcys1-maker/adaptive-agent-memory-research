@@ -1,6 +1,6 @@
 # Reproduction checks (generated)
 
-137 of 137 checks passed.
+140 of 140 checks passed.
 
 | ok | check | detail |
 |---|---|---|
@@ -123,6 +123,9 @@
 | yes | Appendix B2, two places: placebo-none, kept and dropped games add up to the main analysis | heating and remaining types |
 | yes | Appendix B2, two places: retrieved_task-placebo, kept and dropped games add up to the main analysis | heating and remaining types |
 | yes | Appendix B2, two places: retrieved_task-none, kept and dropped games add up to the main analysis | heating and remaining types |
+| yes | Two places, all programs: the list names each game once, with the programs that use it | 32 of 1163 train games |
+| yes | Two places, all programs: the list contains the games of Appendix B2 |  |
+| yes | Two places, all programs: no memory-minus-placebo difference changes its sign or whether its 95% interval contains zero | 19 differences |
 | yes | failure tags within 20 steps: lost games, games without a take of the target and skipped transforms equal the contributor's output in every arm | 300 games, data/contrib/kangtegong-failure-tags-2026-12/output.txt |
 | yes | failure tags within 20 steps: the difference in games without a take splits into discordant and shared losses | (46-4)+(87-77) = 52 |
 | yes | failure tags within 50 steps: lost games, games without a take of the target and skipped transforms equal the contributor's output in every arm | 300 games, data/contrib/kangtegong-failure-tags-2026-12/output.txt |

@@ -75,7 +75,8 @@ two kinds of control disagreed for Haiku); and per-type results with a pre-speci
   registered publicly. It used V6's prompt instead of the HARD one, so only the pattern can be compared with Haiku. It
   has one sample per game and arm, and it reuses V6's games and expert bank. The run was interrupted during its last block;
   the four planned readings are the same on the \ev{RuleQ/nbeforepause} games finished before that. The maintainer ran it
-  on their own hardware, and nobody has reviewed it independently. Two models cannot show whether model capability
+  on their own hardware. A co-author recomputed its numbers and replayed every episode \rec{388}, but nobody has repeated
+  the model runs. Two models cannot show whether model capability
   decides if a rule helps. The other Qwen3-4B evidence is across-run D8 comparisons that disagree in size.
   \item \textbf{One seed per program and arm.} Model sampling is stochastic: in Haiku~A two byte-identical arms
   differed by up to \ev{HardA/aa/maxtype/diff} within one task type, and the laboratory's addendum finds that
@@ -97,6 +98,11 @@ two kinds of control disagreed for Haiku); and per-type results with a pre-speci
   released package has not been tested on a representative pool. In \ev{double/n} games of Appendix~B2 the engine
   can find the goal satisfied while the object is still in the agent's hand, and the two weaker differences between
   heating and the other types are not stable when these games are left out, a check made after the results were seen.
+  Across all our ALFWorld programs this holds for \ev{double/all/n} of \ev{double/all/train} \texttt{train} games
+  (\repo{paper/preprint-1/data/double_placement_all_programs.csv}). Without them none of the
+  \ev{double/all/compared} memory-minus-placebo differences changes its sign or whether its 95\% interval contains zero, but V6's
+  gain of whole walkthroughs over no memory falls to \ev{double/all/VsixQ/retrieved_task-none/diff}
+  (\ev{double/all/VsixQ/retrieved_task-none/ci}). The \texttt{valid\_seen} games of V3 were not checked.
   \item \textbf{TextCraft.} Units share targets (\ev{TCB/cl/targets} in COMPOUND-V1B, \ev{TCS/cl/targets} in
   RT-SWAP-V1, up to 10 units each), so the labels rest on intervals clustered by target. In RT-SWAP-V1 the clustered
   lower bound is only just above the SESOI: with \ev{TCS/cl/seeds/n} other random seeds of the same bootstrap it lies
@@ -119,5 +125,6 @@ two kinds of control disagreed for Haiku); and per-type results with a pre-speci
   programs that stopped before measuring anything (\ownerdecision{disclosure of the zero-unit programs}).
   \item \textbf{Same vendor and AI-heavy verification.} One subject model (Claude Haiku 5.5) and the models that drafted
   and reviewed this text come from the same company. Our cross-checks recompute the laboratory's numbers from the same
-  public tables; the human re-analyses by outside contributors are the only independent checks.
+  public tables; the re-analyses by outside contributors, some of them made with AI help (Section~\ref{sec:ethics}), are
+  the only independent checks.
 \end{enumerate}
