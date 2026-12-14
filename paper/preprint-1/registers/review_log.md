@@ -218,6 +218,7 @@ change was made. No co-author has reviewed these changes yet.
 | Y15 | Appendix B2: in 17 of the 600 games the target object starts in two places, so the engine can count the goal as reached while the agent still holds the object. Found in a check of ALFWorld's game files after the results were seen. | Accepted as a sensitivity check. The engine's result is correct and the games stay in the main analysis. Without them the filler-minus-none difference between heating and the other types hardly changes. The interval of expert minus filler then excludes zero and that of expert minus none includes it, so the text calls these two not stable. | `scripts/double_placement.py`, `data/double_placement_games.csv`, `pooled/gap-without-double/*`; 07, 11 | fixed |
 | Y16 | The list of Y15 covers only the games of Appendix B2. The same rule was applied to all 1,163 `train` games of the ALFWorld programs after the results were seen: 32 games, among them 12 of V4, 2 of W2 and 1 of K0P. | Accepted as a limitation. Without them no memory-minus-placebo difference changes its sign or whether its 95% interval contains zero. The 95% interval of V6's whole walkthroughs minus no memory then includes zero, and the text says so. V3's `valid_seen` games were not checked. | `scripts/double_placement.py`, `data/double_placement_all_programs.csv`, `double/all/*`; 07 | fixed |
 | Y17 | Contributions merged since the contributor audit were missing: #374 and #375 (24 of 24 comparisons), the hand check in #370, the use of #333, the idea of @alexein-taha (#84). §7 said that nobody had checked the Qwen3-4B repeat, although #388 did. | Accepted. A Software role for @Yusyer174 is left as an open question to the contributor. | 06, 07, 09, 10; `authorship/contributor_audit.md` | fixed |
+| Y18 | The Qwen3.5-9B repeat of RULE-V2 (#399) was merged after the last draft. | Added to §5 RQ6 with a table of both Qwen repeats (C22) and an exploratory split by place hint and by object-goal pair (C23). §2, §3, §4, §6 and §7 no longer speak of one open model or two models; the abstract says Qwen3-4B where it said Qwen. Not claimed: why the walkthroughs help, that expert episodes are better as such, or that the two Qwen models differ within 50 steps. The package README says that a cut-off answer contains no action; some do, so the text only reports the rates. | `scripts/programs.py`, `scripts/hint_split.py`, `tab_qwen_rule`, `tab_hint_split`; 02–10 | fixed |
 
 ## Summary
 
@@ -236,7 +237,7 @@ H5–H8, from the review of §5 in #344, resolved).
 
 Comparison with the released data: 21 rows (D1–D21), 20 fixed and 1 partly (D19).
 
-Second audit: 17 rows (Y1–Y17), all fixed. Y14 to Y17 were added later.
+Second audit: 18 rows (Y1–Y18), all fixed. Y14 to Y18 were added later.
 
 After the merge of #391 (@kangtegong, issue #376), Appendix B2 gained the difference between heating and the other types
 (`pooled/gap/*`), marked as added after the results were seen. The numbers were computed twice, by the contributor's

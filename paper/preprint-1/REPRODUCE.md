@@ -23,7 +23,7 @@ Run from the repository root.
 # 1. Recompute every number, table and figure from the published packages, and cross-check them against the
 #    laboratory's own result objects. Takes about 40 s on an idle machine.
 python paper/preprint-1/scripts/build_evidence.py
-#    Expected last line: "140/140 checks passed; outputs in paper/preprint-1"
+#    Expected last line: "154/154 checks passed; outputs in paper/preprint-1"
 
 # 2. Static checks on the LaTeX sources: undefined evidence keys, missing citations, unbalanced braces, stray
 #    control characters, unescaped underscores, references to undefined labels, and decimals typed by hand
@@ -40,7 +40,7 @@ pdflatex main && bibtex main && pdflatex main && pdflatex main
 
 | Output | Built by | From |
 |---|---|---|
-| `manuscript/generated/macros.tex` (every `\ev{...}` number in the text) | `build_evidence.py` | `data/lab/<package>/per_unit.csv`, `knowledge.jsonl` (protocol, run, result and finding objects), `registered_analysis.json` (EM7); `data/lab/side-runs-2026-11/*.csv`; `data/contrib/placebo-v4-*/`; `data/contrib/rulev2-qwen3-4b-krapcys1-maker-b1-15/` |
+| `manuscript/generated/macros.tex` (every `\ev{...}` number in the text) | `build_evidence.py` | `data/lab/<package>/per_unit.csv`, `knowledge.jsonl` (protocol, run, result and finding objects), `registered_analysis.json` (EM7); `data/lab/side-runs-2026-11/*.csv`; `data/contrib/placebo-v4-*/`; `data/contrib/rulev2-qwen3-4b-krapcys1-maker-b1-15/`; `data/contrib/rulev2-qwen35-9b-kangtegong-b1-15/` |
 | `manuscript/generated/tab_*.tex` | `build_evidence.py` | same |
 | `manuscript/figures/fig_*.pdf` | `build_evidence.py` | same |
 | `derived/evidence.json` | `build_evidence.py` | same; all intervals, including those not printed |
@@ -49,7 +49,8 @@ pdflatex main && bibtex main && pdflatex main && pdflatex main
 | numbers added after the comparison with the released data (`registers/review_log.md`, rows D) | `scripts/consistency_analyses.py`, called by `build_evidence.py` | same inputs, plus the public banks and goals in `tools/alfworld_ladder/{v5b,v6}/data/` |
 | `pooled/gap-without-double/*` and `double/*` (Appendix B2 without 17 games) | `scripts/double_placement.py`, called by `build_evidence.py` | the four Haiku ALFWorld tables and `paper/preprint-1/data/double_placement_games.csv`; `--find` rebuilds this list from ALFWorld's game files |
 | `double/all/*` (all ALFWorld programs without 32 games, section 7) | `scripts/double_placement.py`, called by `build_evidence.py` | the ALFWorld packages and `paper/preprint-1/data/double_placement_all_programs.csv`; `--find-all` rebuilds this list |
-| `derived/CHECKS.md` | `build_evidence.py` | our estimates compared with the laboratory's frozen result objects; EM7 bootstrap recomputation; protocol timing; the Qwen3-4B repeat of RULE-V2 compared with its package README |
+| `split/*`, `models/*`, `bank/*`, `tab_qwen_rule.tex`, `tab_hint_split.tex` (section 5, RQ6) | `scripts/hint_split.py`, called by `build_evidence.py` | episode records and own banks of the two Qwen repeats, `tools/alfworld_ladder/v6/data/bank.jsonl`, `tools/alfworld_ladder/rule_v2/data/stale_pr_table.csv` |
+| `derived/CHECKS.md` | `build_evidence.py` | our estimates compared with the laboratory's frozen result objects; EM7 bootstrap recomputation; protocol timing; the two Qwen repeats of RULE-V2 compared with their package READMEs |
 | `derived/replay_two_object_games.txt` | `scripts/replay_two_object_games.py` (needs `alfworld` and its train games) | the recorded actions of B07 L45 and L57, run again in the environment |
 | additional analyses requested by the reviewers (`registers/review_log.md`) | `scripts/review_analyses.py`, called by `build_evidence.py` | same inputs |
 
@@ -62,7 +63,7 @@ pdflatex main && bibtex main && pdflatex main && pdflatex main
 ### Deadline and subgroup supplement
 
 From the repository root run `python scripts/audit_budget_controls.py` for JSON or add `--svg` for
-a plot of all 50 steps. The input panels are public HARD, REP, SELFBANK, both RULE-V2 runs and
+a plot of all 50 steps. The input panels are public HARD, REP, SELFBANK, RULE-V2 on Haiku and Qwen3-4B, and
 RT-SWAP. The supplement uses only the original unit records. Run
 `python -m pytest -q tests/test_audit_budget_controls.py` for the pairing and endpoint tests.
 The evidence builder imports `scripts/budget_supplement.py` in the paper directory.
@@ -78,8 +79,8 @@ Primary intervals:
   differences, dividing by n.
 - The laboratory's own intervals use its sequential or Bonferroni critical values. They are printed separately and
   labelled.
-- The Qwen3-4B repeat of RULE-V2 uses the method of its package's `recheck.py`: intervals clustered by floor plan, with
-  a Bonferroni z for its four planned comparisons.
+- The two Qwen repeats of RULE-V2 use the method of their packages' `recheck.py`: intervals clustered by floor plan, with
+  a Bonferroni z for their four planned comparisons.
 
 Sensitivity checks:
 

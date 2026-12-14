@@ -16,7 +16,8 @@ Haiku 5.5 it was neutral in Haiku~A but harmful when RULE-V2 played the same gam
   The effect does not follow the transform split (V6: transform \ev{VsixQ/plnone/transform/diff}, other
   \ev{VsixQ/plnone/other/diff}, $p=\ev{VsixQ/plnone/trminusot/p}$), but in V6 it differs between the six types
   (Cochran's $Q=\ev{VsixQ/plnone/cochranQ}$, $p=\ev{VsixQ/plnone/cochranQ/p}$), with the largest harm in the
-  two-object task (\ev{VsixQ/type/two/placebo-none/diff}).
+  two-object task (\ev{VsixQ/type/two/placebo-none/diff}). Qwen3.5-9B showed no such harm on V6's games
+  (\ev{RuleNine/placebo-none/diff}, \ev{RuleNine/placebo-none/ci}, descriptive; Section~\ref{sec:pending}).
   \item \textbf{Claude Haiku 5.5, ALFWorld: neutral in A, harmful in RULE-V2.} In Haiku~A the placebo matched no memory (\ev{HardA/placebo-none/diff},
   \ev{HardA/placebo-none/ci}) with no difference between task types (Cochran's $Q=\ev{HardA/plnone/cochranQ}$,
   $df=\ev{HardA/plnone/cochranQ/df}$, $p=\ev{HardA/plnone/cochranQ/p}$). The largest single-type value, in heating
@@ -106,7 +107,8 @@ contributor recomputed all 24 published comparisons from the public tables with 
 published headline number was found to be wrong.
 
 \paragraph{What the agents fail at.} We tagged failures only in runs whose action logs are public and complete: RULE-V2 on
-Qwen3-4B and the two 20-game volunteer cells B03 and B07. The public packages of the laboratory, among them V5B, V6, W2
+Qwen3-4B and the two 20-game volunteer cells B03 and B07. The later Qwen3.5-9B repeat also has public logs, but it has not been
+tagged with these rules. The public packages of the laboratory, among them V5B, V6, W2
 and all Claude Haiku 5.5 runs, contain no action logs, so this paragraph says nothing about how their episodes failed.
 We applied the rule-based failure tags contributed in \rec{333} to every failed episode (\rec{384}). The analysis is descriptive and
 was not registered. The tags read the commands in the log, not what the environment did with them. In a hand check of 20

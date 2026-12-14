@@ -310,10 +310,74 @@ step (\ev{RuleQ/untagged/type_rule}) than the walkthroughs (\ev{RuleQ/untagged/r
 tolerance, so these two contrasts are format-confounded (Section~\ref{sec:placebofmt}). Walkthroughs $-$ bare card stays
 within it and was \ev{RuleQ/retrieved_task-type_rule_bare/diff} (\ev{RuleQ/retrieved_task-type_rule_bare/ci},
 descriptive) within 20 steps. Section~\ref{sec:failures} splits these losses by failure tag: within 20 steps most of the
-lead over the padded card lies in games lost without any \texttt{take} of the target \rec{384}. The two runs can be compared in pattern, not in level: with the HARD prompt Qwen won
+lead over the padded card lies in games lost without any \texttt{take} of the target \rec{384}. Haiku's run and this
+one can be compared in pattern, not in level: with the HARD prompt Qwen won
 \ev{RuleQ/hard/won} of \ev{RuleQ/hard/n} games before that attempt was stopped, so this run used V6's prompt with the
 admissible-action list and reasoning. The comparisons were written down before the run in a private note and were not
 registered publicly (Section~\ref{sec:limitations}).
+
+\textbf{On Qwen3.5-9B the walkthroughs again scored above the padded card, the bare card scored above no memory, and the
+model's own episodes did worse than the expert walkthroughs.} A co-author ran the same six arms on the same \ev{RuleNine/n} games with
+this larger and newer model on their own hardware (\rec{399}, \repo{data/contrib/rulev2-qwen35-9b-kangtegong-b1-15/}).
+Design, prompt rule and three of the four comparisons were public in \rec{359} before the run; the fourth, against the
+placebo, follows the Qwen3-4B repeat. Table~\ref{tab:qwenrule} shows both repeats, analysed in the same way. The
+walkthroughs led the padded card by \ev{RuleNine/retrieved_task-type_rule/diff}
+(\ev{RuleNine/retrieved_task-type_rule/ci}, \ev{RuleNine/retrieved_task-type_rule/wl} games gained/lost) within 20 steps
+and by \ev{RuleNine/T50/retrieved_task-type_rule/diff} (\ev{RuleNine/T50/retrieved_task-type_rule/ci}, descriptive)
+within 50 [C22]. The later lead is established here and not for Qwen3-4B, but the difference between the two models is not
+established either (\ev{models/T50/retrieved_task-type_rule/diff}, \ev{models/T50/retrieved_task-type_rule/ci}).
+
+Three points limit this reading. First, own against expert episodes compares two whole banks, not only who produced the
+episodes: the model's own bank holds \ev{bank/RuleNine/n} wins, \ev{bank/RuleNine/heatcool} of them heating or cooling
+games, against \ev{bank/expert/heatcool} of \ev{bank/expert/n} in the expert bank, and most own episodes were shortened to
+fit the block length. Second, untagged answers were almost absent (\ev{RuleNine/untaggedtotal} in all arms together), but
+answers cut off at the token limit were more common than with Qwen3-4B (\ev{RuleNine/cut/min} to \ev{RuleNine/cut/max} per
+step against \ev{RuleQ/cut/min} to \ev{RuleQ/cut/max}) and least common without memory (\ev{RuleNine/cut/none}). We do not
+know how this affects the contrasts. Third, as in the first repeat, the HARD prompt left too little room
+(\ev{RuleNine/hard/wontwenty} of
+\ev{RuleNine/hard/n} games won within 20 steps), so V6's prompt was used.
+
+\begin{table}[t]
+\centering\small
+\caption{RULE-V2 repeated on two Qwen models (the 300 games of V6, V6 prompt, one sample per game and arm). Intervals are
+clustered by floor plan. The four contrasts within 20 steps are adjusted for four comparisons; those within 50 steps are
+descriptive 95\% intervals. Both card contrasts of Qwen3-4B within 20 steps are format-confounded.}
+\label{tab:qwenrule}
+\begin{adjustbox}{max width=\textwidth}\input{generated/tab_qwen_rule.tex}\end{adjustbox}
+\end{table}
+
+\textbf{Exploratory: in both Qwen repeats the lead over the padded card lies mostly in games where a shown walkthrough
+points to a right kind of place.} We chose this split after seeing the results. For each shown walkthrough we took the kind
+of receptacle from which it takes its own object, and asked whether such a receptacle holds the object of the tested game
+at the start. This is so for at least one of the two walkthroughs in \ev{split/place/yes/n} games. There the
+walkthroughs won \ev{split/RuleNine/place/yes/net} games net against the card with Qwen3.5-9B and
+\ev{split/RuleQ/place/yes/net} with Qwen3-4B; in the other \ev{split/place/no/n} games the net gain was
+\ev{split/RuleNine/place/no/net} and \ev{split/RuleQ/place/no/net} (Table~\ref{tab:hintsplit}). The lead was
+larger in the first group by \ev{split/RuleNine/place/gap/diff} (\ev{split/RuleNine/place/gap/ci}) and
+\ev{split/RuleQ/place/gap/diff} (\ev{split/RuleQ/place/gap/ci}), unadjusted [C23]. One possible reading is that
+an example shows the agent where to look first, which fits the failure tags of the Qwen3-4B run in Section~\ref{sec:failures}. The split cannot
+show this: the groups are not randomised, and a correct hint may go together with a game that is easier in other ways.
+The direct test keeps the walkthroughs and hides or changes only the place. It is planned in \rec{357}, with the arms built in
+\rec{390}, and has no result yet.
+
+A second split, also chosen after the results, asks how much the lead depends on familiar goals. In \ev{split/pair/no/n}
+games the expert bank has no walkthrough with the same pair of object and goal receptacle. There the walkthroughs and
+the card solved \ev{split/RuleNine/pair/no/retrieved_task} and \ev{split/RuleNine/pair/no/type_rule} games with
+Qwen3.5-9B, and \ev{split/RuleQ/pair/no/retrieved_task} and \ev{split/RuleQ/pair/no/type_rule} with Qwen3-4B. This group is
+small and has another mix of tasks (\ev{split/pair/no/heatcool} heating or cooling games, against
+\ev{split/pair/yes/heatcool} of the other \ev{split/pair/yes/n}). The lead was smaller in it by
+\ev{split/RuleNine/pair/gap/diff} (\ev{split/RuleNine/pair/gap/ci}) with Qwen3.5-9B, but by only
+\ev{split/RuleQ/pair/gap/diff} (\ev{split/RuleQ/pair/gap/ci}) with Qwen3-4B. These data therefore do not settle whether the
+lead carries over to new pairs.
+
+\begin{table}[t]
+\centering\small
+\caption{Exploratory splits of the two Qwen repeats, chosen after the results: games solved within 20 steps with the padded
+card and with two walkthroughs (walk.), and their difference with a descriptive 95\% interval clustered by floor plan, not
+adjusted.}
+\label{tab:hintsplit}
+\begin{adjustbox}{max width=\textwidth}\input{generated/tab_hint_split.tex}\end{adjustbox}
+\end{table}
 
 \textbf{For Qwen3-4B, in exploratory across-run comparisons, a one-sentence convention did not replace the walkthroughs
 either.} The laboratory ran a \emph{D8} arm, the \arm{none} prompt plus one sentence stating the ALFWorld convention
@@ -323,7 +387,8 @@ arms (rules written before the data, published with an addendum). On V6's transf
 sentence by \ev{DeightVsix/tr/retrieved_task-d8/diff} (\ev{DeightVsix/tr/retrieved_task-d8/ci},
 $p=\ev{DeightVsix/tr/retrieved_task-d8/p}$). In the first pilot on V5B's transform games the sentence gained more
 (\ev{DeightVfive/tr/d8-none/diff}, \ev{DeightVfive/tr/d8-none/ci}) and the walkthroughs' margin over it was
-\ev{DeightVfive/tr/retrieved_task-d8/diff} (\ev{DeightVfive/tr/retrieved_task-d8/ci}). Both models therefore agree with
+\ev{DeightVfive/tr/retrieved_task-d8/diff} (\ev{DeightVfive/tr/retrieved_task-d8/ci}). Haiku's card result and these
+runs therefore agree with
 prior work finding raw trajectories at least as good as a compiled per-type procedure in ALFWorld
 \citep{yu2026skillrsi} [C15].
 

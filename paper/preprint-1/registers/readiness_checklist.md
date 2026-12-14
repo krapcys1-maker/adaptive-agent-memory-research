@@ -6,8 +6,8 @@ Legend: [x] done · [ ] open · [~] partly done · **(O)** needs the owner's dec
 
 - [x] Every empirical number in the text comes from `\ev{}`, built from public packages. The static check flags
   hand-typed decimals.
-- [x] All 140/140 checks pass in `derived/CHECKS.md`. They include 65 Wald intervals, 3 EM7 bootstrap intervals
-  reproduced to 1e-9, a published example for Newcombe's method 10, 5 checks of the second audit's supplement, 12 checks of the Qwen3-4B repeat of RULE-V2 against its package, and protocol timing
+- [x] All 154/154 checks pass in `derived/CHECKS.md`. They include 65 Wald intervals, 3 EM7 bootstrap intervals
+  reproduced to 1e-9, a published example for Newcombe's method 10, 5 checks of the second audit's supplement, 12 checks of the Qwen3-4B repeat of RULE-V2 against its package, 11 of the Qwen3.5-9B repeat, 3 of the exploratory split, and protocol timing
   against the end and, where recorded, the start of measurement. The three appendix checks compare paired
   changes with win totals in both RULE-V2 runs and confirm early RT-SWAP outcomes from winning steps. Four more check Appendix B2 without the games of
   `data/double_placement_games.csv`, and three more check all ALFWorld programs without the 32 games of
@@ -24,6 +24,8 @@ Legend: [x] done · [ ] open · [~] partly done · **(O)** needs the owner's dec
 - [x] The rule test is published as RULE-V2 (M3, PR #351) and described in §5 RQ6.
 - [x] The Qwen3-4B repeat of RULE-V2 (`data/contrib/`) is described in §5 RQ6 (C19), with its limits in §7.
 - [x] The Qwen3-4B repeat has an independent re-check with a replay of every episode (#388).
+- [x] The Qwen3.5-9B repeat of RULE-V2 (#399) is described in §5 RQ6 (C22), with the exploratory split (C23) and limits in §7.
+- [ ] @kangtegong has confirmed the Investigation entry for #399 in §9.
 - [x] RT-SWAP-V1 (PR #353) is described in §5 RQ5 (C18), with the B1 no-leak analysis.
 - [x] The TextCraft unit-to-target map is released with this draft, with anonymised targets (M4).
 - [ ] @Yusyer174, @2018cx and @kangtegong have confirmed the lines added to §9 on 2026-12-14 (#370, #374, #375), and

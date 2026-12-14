@@ -7,7 +7,8 @@ Run from the repository root:
 
 Inputs (read-only): data/lab/autolab-*/{per_unit.csv,knowledge.jsonl,registered_analysis.json},
 data/lab/side-runs-2026-11/*.csv, data/contrib/placebo-v4-*/per_unit.csv,
-data/contrib/rulev2-*/{records.jsonl,hard_aborted_build_records.jsonl,card.json,README.md},
+data/contrib/rulev2-*/{records.jsonl,hard_*_records.jsonl,self_bank.jsonl,card.json,README.md},
+tools/alfworld_ladder/rule_v2/data/stale_pr_table.csv,
 tools/alfworld_ladder/{v5b,v6}/data/{bank.jsonl,unit_goals.json},
 paper/preprint-1/data/{textcraft_unit_targets,double_placement_games}.csv.
 Outputs (overwritten): paper/preprint-1/derived/, tables/, figures/, manuscript/generated/.
@@ -503,14 +504,15 @@ def analyse_contrib_run(c: dict, progs: list[dict]) -> dict:
     out["solve"] = {a: dict(k=sum(x[a] for x in u20.values()), n=len(u20), k50=sum(x[a] for x in u50.values()))
                     for a in arms}
 
-    before = outcomes(recs[:c["records_before_pause"]], card["t_star"])
-    out["n_before_pause"] = len(before)
-    early = {f"{a}-{b}": clustered(before, a, b, z) for a, b in c["planned"]}
-    out["contrasts_before_pause"] = early
-    check(f"{name}: planned readings unchanged on the games finished before the interruption",
-          all(len(x) == len(arms) for x in before.values())
-          and all(v["reading"] == out["contrasts"][k]["reading"] for k, v in early.items()),
-          f"{len(before)} games; " + "; ".join(f"{k} {ci3(v['ci'])} {v['reading']}" for k, v in early.items()))
+    if c["records_before_pause"]:
+        before = outcomes(recs[:c["records_before_pause"]], card["t_star"])
+        out["n_before_pause"] = len(before)
+        early = {f"{a}-{b}": clustered(before, a, b, z) for a, b in c["planned"]}
+        out["contrasts_before_pause"] = early
+        check(f"{name}: planned readings unchanged on the games finished before the interruption",
+              all(len(x) == len(arms) for x in before.values())
+              and all(v["reading"] == out["contrasts"][k]["reading"] for k, v in early.items()),
+              f"{len(before)} games; " + "; ".join(f"{k} {ci3(v['ci'])} {v['reading']}" for k, v in early.items()))
 
     # untagged, non-truncated answers per step (pooled over steps), as for the Qwen programs in review_analyses.py
     steps, untagged = collections.Counter(), collections.Counter()
@@ -519,8 +521,9 @@ def analyse_contrib_run(c: dict, progs: list[dict]) -> dict:
         untagged[r["arm"]] += r["metrics"]["untagged_not_truncated"]
     out["untagged_per_step"] = {a: untagged[a] / steps[a] for a in arms}
 
-    hard = jsonl("hard_aborted_build_records.jsonl")
-    out["hard_attempt"] = dict(n=len(hard), won=sum(bool(r["metrics"]["won"]) for r in hard))
+    hard = jsonl(c["hard_file"])
+    out["hard_attempt"] = dict(n=len(hard), won=sum(bool(r["metrics"]["won"]) for r in hard),
+                               won20=sum(bool(r["metrics"]["won"] and r["metrics"]["won_step"] <= card["t_star"]) for r in hard))
 
     # the package README against our numbers
     text = readme.replace("\u2212", "-")
@@ -541,7 +544,7 @@ def analyse_contrib_run(c: dict, progs: list[dict]) -> dict:
           "; ".join(f"{a} {s['k']}/{s['n']}, {s['k50'] / s['n']:.3f}" for a, s in out["solve"].items()))
     h = out["hard_attempt"]
     check(f"{name}: number of floor plans and the stopped first attempt match the README",
-          f"({out['floorplans']} plans)" in text and f"won {h['won']} of {h['n']} " in text,
+          f"({out['floorplans']} plans)" in text and c["hard_readme"].format(**h) in text,
           f"{out['floorplans']} floor plans; first attempt won {h['won']} of {h['n']}")
     return out
 
@@ -887,8 +890,10 @@ def macros(progs, sides, cells, runs, extra):
         k = r["key"]
         put(f"{k}/n", str(r["n_units"]))
         put(f"{k}/floorplans", str(r["floorplans"]))
-        put(f"{k}/nbeforepause", str(r["n_before_pause"]))
+        if "n_before_pause" in r:
+            put(f"{k}/nbeforepause", str(r["n_before_pause"]))
         put(f"{k}/hard/won", str(r["hard_attempt"]["won"]))
+        put(f"{k}/hard/wontwenty", str(r["hard_attempt"]["won20"]))
         put(f"{k}/hard/n", str(r["hard_attempt"]["n"]))
         for a, s in r["solve"].items():
             put(f"{k}/solve/{a}", f"{s['k'] / s['n']:.3f}")
@@ -1053,6 +1058,10 @@ def main():
     import double_placement  # Appendix B2 without the games whose target object starts in two places
     extra.update(double_placement.run(sys.modules[__name__], progs))
 
+    import hint_split  # exploratory split of the two Qwen repeats of RULE-V2
+    split = hint_split.run(sys.modules[__name__], runs)
+    extra.update(split)
+
     import audit_supplement  # analyses added after the second audit of the draft
     extra.update(audit_supplement.run(sys.modules[__name__], progs))
 
@@ -1072,6 +1081,8 @@ def main():
     write(os.path.join(OUT_TABLES, "tab_t50.tex"), table_t50(progs))
     write(os.path.join(OUT_TABLES, "tab_findings.tex"), findings_tex)
     write(os.path.join(OUT_TABLES, "tab_cluster.tex"), table_cluster(cluster))
+    write(os.path.join(OUT_TABLES, "tab_qwen_rule.tex"), hint_split.table_models(sys.modules[__name__], runs))
+    write(os.path.join(OUT_TABLES, "tab_hint_split.tex"), hint_split.table_split(split))
     write(os.path.join(OUT_TABLES, "macros.tex"), macros(progs, sides, cells, runs, extra))
     figures(progs)
 
@@ -1084,7 +1095,7 @@ def main():
                 "contrib_runs": runs, "textcraft_cluster": cluster,
                 "other_inputs": {f: sha256(os.path.join(REPO, f)) for f in
                                  consistency_analyses.input_files() + audit_supplement.input_files()
-                                 + double_placement.input_files()},
+                                 + double_placement.input_files() + hint_split.input_files()},
                 "extra": extra, "unit_overlap": dep_matrix, "checks": CHECKS}
     write(os.path.join(OUT_DERIVED, "evidence.json"), json.dumps(evidence, indent=1, ensure_ascii=False, sort_keys=False))
     failed = [c for c in CHECKS if not c["ok"]]

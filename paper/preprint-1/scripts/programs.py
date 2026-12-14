@@ -121,7 +121,18 @@ CONTRIB_RUNS = [
                   ("retrieved_task", "placebo")],
          descriptive=[("retrieved_task", "type_rule_bare"), ("type_rule", "none"), ("retrieved_self", "placebo"),
                       ("placebo", "none")],
-         records_before_pause=1680),  # blocks 1-14, complete before the interruption (package README)
+         records_before_pause=1680,  # blocks 1-14, complete before the interruption (package README)
+         hard_file="hard_aborted_build_records.jsonl", hard_readme="won {won} of {n} "),
+    dict(key="RuleNine", dir="rulev2-qwen35-9b-kangtegong-b1-15", repeats="ALFWORLD-API-HAIKU-RULE-V2",
+         same_games_as=["RuleD", "VsixQ"], env="ALFWorld", model="Qwen3.5-9B", mode="normal (V6 prompt), T*=20",
+         role="repeat by a co-author, plan public in issue #359",
+         # issue #359 names the first three; the fourth is taken over from the Qwen3-4B repeat
+         planned=[("retrieved_task", "type_rule"), ("type_rule_bare", "none"), ("retrieved_self", "retrieved_task"),
+                  ("retrieved_task", "placebo")],
+         descriptive=[("retrieved_task", "type_rule_bare"), ("type_rule", "none"), ("retrieved_self", "placebo"),
+                      ("placebo", "none")],
+         records_before_pause=None,  # no interruption (package README)
+         hard_file="hard_block1_records.jsonl", hard_readme="{n} games; won {won}, "),
 ]
 
 ALFWORLD_TYPES = [

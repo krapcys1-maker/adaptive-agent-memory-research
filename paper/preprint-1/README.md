@@ -12,6 +12,7 @@ memory in ALFWorld and TextCraft*
 | `scripts/build_evidence.py` | Recomputes every number, table and figure from `data/lab/` and `data/contrib/` |
 | `scripts/textcraft_cluster.py` | Registered bootstrap clustered by target for the two compound TextCraft programs |
 | `scripts/double_placement.py` | Appendix B2 without the games whose target object starts in two places; also rebuilds the list of these games |
+| `scripts/hint_split.py` | Exploratory split of the two Qwen repeats of RULE-V2, and the table that compares them |
 | `data/` | Anonymised unit-to-target map of those programs and two lists of those games (Appendix B2; all ALFWorld programs), with descriptions |
 | `scripts/check_manuscript.py` | Static checks on the sources |
 | `derived/` | `evidence.json` (all estimates) and `CHECKS.md` (cross-checks against the lab's result objects) |

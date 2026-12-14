@@ -15,11 +15,15 @@ target, the second only just.
 \paragraph{Demonstrations, not rules.} For Qwen, in an exploratory split, the gain was larger in the transform task
 types, where a goal implies an appliance step, as expected
 if walkthroughs transmit a procedural convention \citep{kohar2025procedural,wang2025awm}.
-Five results show that the walkthroughs are more than a carrier for a rule. In the registered RULE-V2 program a
+Six results show that the walkthroughs are more than a carrier for a rule. In the registered RULE-V2 program a
 type-level procedure card, padded or bare, was equivalent to no memory for Haiku, and walkthroughs beat it by
 \ev{RuleD/rr/retrieved_task-type_rule/diff}. In a repeat on Qwen3-4B they scored above the padded card by
 \ev{RuleQ/retrieved_task-type_rule/diff} within 20 steps, although there the bare card scored a little above no
-memory, both contrasts are format-confounded, and the lead was not established within 50 steps. The type pattern
+memory, both contrasts are format-confounded, and the lead was not established within 50 steps. In a co-author's
+repeat on Qwen3.5-9B the lead was
+\ev{RuleNine/retrieved_task-type_rule/diff} within 20 steps and above zero within 50, although there the bare card helped
+as well. In both Qwen repeats the lead lies mostly in games where an example points to a right kind of place; this split
+is exploratory and does not show why the examples help. The type pattern
 itself is not consistent across the Haiku runs.
 In the laboratory's D8 runs a one-sentence statement of the convention did not match the walkthroughs on V6's transform
 games, and a system study found raw trajectories at least as good as a compiled per-type procedure
@@ -28,7 +32,8 @@ family, while abstractions transfer better across families \citep{hu2026experien
 similarity and mostly, but not always, returns walkthroughs of the same type. ``Memory'' in our results therefore
 means ``two demonstrations with similar goals'', and for Haiku the
 demonstrations can be the agent's own successes: in RULE-V2 they did as well as expert walkthroughs, in a descriptive
-contrast. For Qwen3-4B that comparison was inconclusive. In REP-T20-V1B, for Haiku, same-type walkthroughs without
+contrast. For Qwen3-4B that comparison was inconclusive, and for Qwen3.5-9B the own bank did worse, but there the two
+banks also differ in their mix of tasks. In REP-T20-V1B, for Haiku, same-type walkthroughs without
 shared objects scored above other-type walkthroughs with shared objects, but the difference is not established.
 
 \paragraph{The released package.} W2 ran on the pool left after V4--V6, and the laboratory's registered hypothesis
@@ -49,8 +54,9 @@ two kinds of control disagreed for Haiku); and per-type results with a pre-speci
   \item \textbf{Not confirmatory.} Protocols are pre-registered inside the laboratory, by language-model roles, with
   internal timestamps and hashes, not in an external registry. V5B and V6 were designed after V3/V4 on related pools,
   and the sealed confirmation set has not been used. The laboratory rates all findings as developmental.
-  \item \textbf{Generalisation.} The results cover two environments, one open model (Qwen3-4B), one small closed model
-  (Claude Haiku 5.5), 200--300 \texttt{train} games per program and one retrieval rule. They do not establish the
+  \item \textbf{Generalisation.} The results cover two environments, one open model (Qwen3-4B) in most programs and a second one
+  (Qwen3.5-9B) in a single repeat of RULE-V2 on V6's games, one small closed model (Claude Haiku 5.5), 200--300
+  \texttt{train} games per program and one retrieval rule. They do not establish the
   benefit for other environments, other open models or other retrieval rules, and we did not compare with published
   memory systems under the same harness.
   \item \textbf{Instrument changes.} The format rule changed after V4 failed; the Haiku end point was set by a pilot
@@ -76,8 +82,13 @@ two kinds of control disagreed for Haiku); and per-type results with a pre-speci
   has one sample per game and arm, and it reuses V6's games and expert bank. The run was interrupted during its last block;
   the four planned readings are the same on the \ev{RuleQ/nbeforepause} games finished before that. The maintainer ran it
   on their own hardware. A co-author recomputed its numbers and replayed every episode \rec{388}, but nobody has repeated
-  the model runs. Two models cannot show whether model capability
-  decides if a rule helps. The other Qwen3-4B evidence is across-run D8 comparisons that disagree in size.
+  the model runs. The Qwen3.5-9B repeat had a public plan, but it too has one sample per game and arm on the same games and
+  bank, and nobody has repeated its model runs. The three models cannot show whether model capability decides if a rule helps
+  or how long the lead lasts: they also differ in vendor or generation, precision, prompt and own bank. How the
+  walkthroughs help is not tested by an arm; the split by place hints was chosen after the results. In
+  \ev{split/pair/yes/n} of the \ev{RuleNine/n} games the expert bank holds the same pair of object and goal receptacle, so the
+  lead over the card on new pairs is not established for Qwen3.5-9B. The other Qwen3-4B evidence is across-run D8
+  comparisons that disagree in size.
   \item \textbf{One seed per program and arm.} Model sampling is stochastic: in Haiku~A two byte-identical arms
   differed by up to \ev{HardA/aa/maxtype/diff} within one task type, and the laboratory's addendum finds that
   per-game differences correlate only weakly between Qwen seeds, which makes per-type rows weak evidence. RULE-V2 re-sampled
@@ -115,7 +126,7 @@ two kinds of control disagreed for Haiku); and per-type results with a pre-speci
   \emph{\ev{TCS/cl/label}}.
   \item \textbf{Time budget.} The Haiku end point $T^\ast=20$ rewards speed; at $T=50$ the point estimate is smaller.
   In the Qwen3-4B repeat of RULE-V2, which has the same end point, the walkthroughs' lead over the cards is not
-  established at $T=50$.
+  established at $T=50$; in the Qwen3.5-9B repeat it is smaller at $T=50$ but still above zero.
   \item \textbf{Closed instruments.} For several programs, notably the Haiku and TextCraft ones, the agent and
   environment code, banks, unit lists and placebo texts are pinned by hash but not public
   (Table~\ref{tab:instruments}); model outputs and server logs are private. The analyses can be rebuilt from the

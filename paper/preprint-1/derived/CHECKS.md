@@ -1,6 +1,6 @@
 # Reproduction checks (generated)
 
-140 of 140 checks passed.
+154 of 154 checks passed.
 
 | ok | check | detail |
 |---|---|---|
@@ -95,6 +95,17 @@
 | yes | rulev2-qwen3-4b-krapcys1-maker-b1-15: retrieved_task-placebo difference, adjusted clustered interval and gains/losses match the README | ours +0.233 [+0.174, +0.293] 77/7 vs README +0.233 [+0.174, +0.293] 77/7 |
 | yes | rulev2-qwen3-4b-krapcys1-maker-b1-15: solve counts within 20 steps and rates within 50 steps match the README | none 79/300, 0.513; placebo 72/300, 0.503; retrieved_self 126/300, 0.560; retrieved_task 142/300, 0.623; type_rule 95/300, 0.583; type_rule_bare 102/300, 0.617 |
 | yes | rulev2-qwen3-4b-krapcys1-maker-b1-15: number of floor plans and the stopped first attempt match the README | 94 floor plans; first attempt won 0 of 94 |
+| yes | rulev2-qwen35-9b-kangtegong-b1-15: records.jsonl has the SHA-256 on its card |  |
+| yes | rulev2-qwen35-9b-kangtegong-b1-15: every game was played in every arm | 1800 records = 300 games x 6 arms |
+| yes | rulev2-qwen35-9b-kangtegong-b1-15: same games as ALFWORLD-LADDER-R4-V6 | 300 games |
+| yes | rulev2-qwen35-9b-kangtegong-b1-15: same games as ALFWORLD-API-HAIKU-RULE-V2 | 300 games |
+| yes | rulev2-qwen35-9b-kangtegong-b1-15: the README lists exactly the planned comparisons | retrieved_task-type_rule, type_rule_bare-none, retrieved_self-retrieved_task, retrieved_task-placebo |
+| yes | rulev2-qwen35-9b-kangtegong-b1-15: retrieved_task-type_rule difference, adjusted clustered interval and gains/losses match the README | ours +0.137 [+0.059, +0.215] 63/22 vs README +0.137 [+0.059, +0.215] 63/22 |
+| yes | rulev2-qwen35-9b-kangtegong-b1-15: type_rule_bare-none difference, adjusted clustered interval and gains/losses match the README | ours +0.170 [+0.100, +0.240] 66/15 vs README +0.170 [+0.100, +0.240] 66/15 |
+| yes | rulev2-qwen35-9b-kangtegong-b1-15: retrieved_self-retrieved_task difference, adjusted clustered interval and gains/losses match the README | ours -0.113 [-0.193, -0.033] 29/63 vs README -0.113 [-0.193, -0.033] 29/63 |
+| yes | rulev2-qwen35-9b-kangtegong-b1-15: retrieved_task-placebo difference, adjusted clustered interval and gains/losses match the README | ours +0.260 [+0.156, +0.364] 94/16 vs README +0.260 [+0.156, +0.364] 94/16 |
+| yes | rulev2-qwen35-9b-kangtegong-b1-15: solve counts within 20 steps and rates within 50 steps match the README | none 109/300, 0.553; placebo 121/300, 0.557; retrieved_self 165/300, 0.713; retrieved_task 199/300, 0.803; type_rule 158/300, 0.727; type_rule_bare 160/300, 0.727 |
+| yes | rulev2-qwen35-9b-kangtegong-b1-15: number of floor plans and the stopped first attempt match the README | 94 floor plans; first attempt won 2 of 20 |
 | yes | TEXTCRAFT-API-HAIKU-COMPOUND-V1B: the SHA-256 of the target map's source file is pinned in the package | 618050ac8f5321d1600b4d34b590473a9e616e5a7481f6e2246d51f95efbe585 |
 | yes | TEXTCRAFT-API-HAIKU-COMPOUND-V1B: experience_memory - placebo point estimate of the clustered analysis equals the unit-level one | +0.260000 |
 | yes | TEXTCRAFT-API-HAIKU-COMPOUND-V1B: experience_memory - none point estimate of the clustered analysis equals the unit-level one | +0.263333 |
@@ -126,6 +137,9 @@
 | yes | Two places, all programs: the list names each game once, with the programs that use it | 32 of 1163 train games |
 | yes | Two places, all programs: the list contains the games of Appendix B2 |  |
 | yes | Two places, all programs: no memory-minus-placebo difference changes its sign or whether its 95% interval contains zero | 19 differences |
+| yes | split by place hint: the table lists the two walkthroughs that each model was shown in every game | 300 games, 2 models |
+| yes | split by place: the two groups add up to all games | 198 + 102 games |
+| yes | split by pair: the two groups add up to all games | 233 + 67 games |
 | yes | failure tags within 20 steps: lost games, games without a take of the target and skipped transforms equal the contributor's output in every arm | 300 games, data/contrib/kangtegong-failure-tags-2026-12/output.txt |
 | yes | failure tags within 20 steps: the difference in games without a take splits into discordant and shared losses | (46-4)+(87-77) = 52 |
 | yes | failure tags within 50 steps: lost games, games without a take of the target and skipped transforms equal the contributor's output in every arm | 300 games, data/contrib/kangtegong-failure-tags-2026-12/output.txt |

@@ -28,12 +28,13 @@ Priority scale:
 | M8 | Second sampling seed for HARD-V1 (at least the `none`, `placebo`, `retrieved_task` arms) | All API programs use one seed; temperature noise is estimated only by `experience_memory` − `retrieved_task` (+0.017) | P2 | about 4.8 USD (3 arms × 300) | A direct seed-to-seed reliability estimate | not registered |
 | M9 | Confirmation on `valid_unseen` (issue #276, stage 2) | No result is confirmatory; every cohort is from `train` | P2 | lab only (sealed data, outside this work) | The first confirmatory result | decision rule in design (#276) |
 | M10 | Rule-based failure tags on the action logs (PR #333) | The failure analysis (§6) is descriptive | P2 | 0 USD (CPU) | Mechanism evidence: which failure modes memory removes | done: rules merged (#333), hand check 18 of 20 (#370), applied to the runs with public action logs (#384), described in §6 (#389) |
-| M11 | Community replication on another GPU/model family (ladder M8) | Only the lab and two volunteer cells ran Qwen | P2 | volunteer hardware | Outside replication | open call (#179) |
+| M11 | Community replication on another GPU/model family (ladder M8) | One co-author repeated RULE-V2 on Qwen3.5-9B with their own GPUs (#399, C22). Still missing: another open model family, new games, and an outside repeat of V5B or V6 | P2 | volunteer hardware | Outside replication | partly done (#399); open call (#179, #359) |
 | M12 | Publish the B03 empty-response retry rates next to its paired counts | Promised in #274 (2026-12-04) for the B03 appendix | P0 | 0 USD (from the public cell package) | Keeps a public commitment | done (appendix, generated macros) |
 | M13 | Publish the hash-only instrument files of HARD-V1, EM7 and COMPOUND-V1B (agent, environment, prompts, banks, unit lists, placebo texts) | Reproducibility review R1: those experiments cannot be re-run by outsiders (`tab_instruments`) | P0 | 0 USD | Turns analytic reproducibility into experimental reproducibility | owner decision |
 | M14 | Within-run randomised one-sentence-rule arm on Qwen3-4B (D8 as a registered arm with `none`, `placebo`, `retrieved_task` on fresh games) | D8 evidence is across runs and the two pilots disagree in size (§5 RQ6) | P2 | 0 USD API; about 1 lab GPU day | Settles the rule-versus-demonstration question for the open model alongside RULE-V1 for Haiku | not registered; partly covered by the Qwen3-4B repeat of RULE-V2 (C19: a procedure card, not the D8 sentence; not registered publicly; not fresh games) |
 | M15 | Exposure-matched wrong-type control (sample other-type walkthroughs uniformly instead of the least similar ones) | Methodology review M11: `mismatched_type` repeats a few walkthroughs | P2 | 0 USD API on Qwen; about 1.6 USD per 300-game arm on Haiku | Separates relevance from exposure in RQ3 | not registered |
 | M16 | Format-balanced placebo for Qwen against `none` (a placebo whose untagged-answer rate matches `none`, or a format-repair step applied to all arms) | Every Qwen contrast against `none` is format-confounded (§6) | P1 | 0 USD API; about 1 lab GPU day | Makes a benefit over no memory testable for Qwen | not registered |
+| M17 | Walkthroughs with the place of the object hidden or changed, everything else the same (#357, @kangtegong; arms merged in #390) | C23 is a post hoc split: place hints and easy games may go together | P1 | volunteer hardware | Tests directly whether examples help by showing where to look | planned by the contributor; not run |
 
 ## What the paper says while these are missing
 
@@ -41,3 +42,4 @@ Priority scale:
 - M4: the paper quotes the registered interval clustered by target, recomputed from the released map, and shows the
   unit-level interval next to it.
 - M5–M11: listed as limitations in §7.
+- M17: §5 RQ6 and §7 say that the split by place hints is exploratory and that #357 is the direct test.
