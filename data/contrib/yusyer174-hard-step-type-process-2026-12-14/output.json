@@ -947,7 +947,7 @@
   },
   "limitations": [
     "Task-type slices are descriptive subgroup analyses; no multiplicity correction was registered for the six groups.",
-    "Process checks are measurements, not causal explanations. invalid_actions is reported per API answer; it is not the registered invalid_no_action_tag format criterion.",
+    "invalid_actions is reported per API answer and is not the registered invalid_no_action_tag format criterion.",
     "For mismatched_type, 11/300 rows exceed |block_length_diff| 0.05 (3.67%), within the declared 5% share allowance; the maximum absolute difference is still reported."
   ]
 }
