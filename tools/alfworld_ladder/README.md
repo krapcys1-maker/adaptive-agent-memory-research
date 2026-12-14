@@ -24,8 +24,8 @@ Bank, families and the separation from the test games: `instrument/memory_build.
 ALFWORLD-API-HAIKU-RULE-V2 (task-type rule versus expert walkthroughs versus the model's own successes) with an open
 model on your own GPU, on top of the V6 runner.
 
-**Growing bank:** [`growing_bank/`](growing_bank/README.md) tests whether an agent keeps getting better while it
-collects its own wins: 8 independent chunks of 1,320 episodes, ready to run.
+**Growing bank:** [`growing_bank/`](growing_bank/README.md) tests whether an agent's own wins from 300 games
+help it more than its wins from 50: 8 independent chunks of 780 episodes, ready to run.
 
 Prompts: `instrument/prompt_template.txt`. Since V5 every arm ends with the same one-line format reminder (`LADDER_FORMAT_REMINDER=0` turns it off and reproduces the V3/V4 prompts).
 
