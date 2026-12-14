@@ -7,7 +7,8 @@ These are research questions, not chores. Each one has:
 
 They come from our first measurements (V3, V4, V5B and V6; updated 22 November 2026) and from a survey of related work, done on
 17 November 2026. The sources are in [corpus.json](corpus.json), and the longer-term directions are in
-[DIRECTIONS.md](DIRECTIONS.md).
+[DIRECTIONS.md](DIRECTIONS.md). Ideas from contributors that nobody has measured yet are in its
+[section 9](DIRECTIONS.md#9-open-ideas-from-contributors).
 
 Pick one and say so in its issue, or open a new issue with the
 [mechanism proposal](../../.github/ISSUE_TEMPLATE/06-mechanism-proposal.md) template. You can use your own model, your own
