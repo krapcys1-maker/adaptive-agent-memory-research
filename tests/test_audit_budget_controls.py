@@ -21,6 +21,16 @@ def test_pooled_unique_games_and_comparator_identity(result):
     assert row["heat/retrieved_task-none"]["diff"] == pytest.approx((3/3 + 7/3 + 4/3 - 4) / 99)
 
 
+def test_heating_gap_equals_the_contributed_check(result):
+    """Same numbers as data/contrib/kangtegong-heating-baseline-2026-12, written separately."""
+    want = {"placebo-none": (-.250, -.345, -.154), "retrieved_task-placebo": (.119, -.007, .245),
+            "retrieved_task-none": (-.131, -.246, -.016)}
+    for name, values in want.items():
+        row = result["pooled"]["gap/" + name]
+        assert (row["diff"], row["low"], row["high"]) == pytest.approx(values, abs=6e-4)
+        assert row["n"] == 600
+
+
 def test_late_wins_are_not_early_failures_forever(result):
     h = result["haiku"]
     assert h["transitions"]["retrieved_task"] == dict(only=56, caught=33, still_missing=23)

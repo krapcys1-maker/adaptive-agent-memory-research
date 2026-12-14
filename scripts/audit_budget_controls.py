@@ -87,6 +87,19 @@ def cluster(ds):
     return dict(n=len(ds), floors=g, diff=m, low=m - 1.96 * se, high=m + 1.96 * se)
 
 
+def cluster_gap(first, rest):
+    """Mean of one group minus the mean of the rest, CR1 by floor plan; a plan may hold games of both groups."""
+    sums = defaultdict(float)
+    means = []
+    for sign, ds in ((1, first), (-1, rest)):
+        means.append(statistics.mean(ds.values()))
+        for game, d in ds.items():
+            sums[int(game.split("/")[-2].rsplit("-", 1)[1])] += sign * (d - means[-1]) / len(ds)
+    g, m = len(sums), means[0] - means[1]
+    se = math.sqrt(g / (g - 1) * sum(v * v for v in sums.values()))
+    return dict(n=len(first) + len(rest), floors=g, diff=m, low=m - 1.96 * se, high=m + 1.96 * se)
+
+
 def heat(game):
     return game.split("/")[-2].startswith("pick_heat_then_place_in_recep-")
 
@@ -94,7 +107,7 @@ def heat(game):
 def pool(runs):
     if not (runs[A].keys() == runs[C].keys() == runs[D].keys() and runs[A].keys().isdisjoint(runs[B])):
         raise ValueError("unexpected game overlap")
-    pooled = {}
+    pooled, means = {}, {}
     for group, flag in (("heat", True), ("other", False)):
         for left, right in ((P, N), (R, P), (R, N)):
             ds = defaultdict(list)
@@ -102,7 +115,10 @@ def pool(runs):
                 for game, arms in runs[run].items():
                     if heat(game) == flag:
                         ds[game].append(solved(arms, left, 20) - solved(arms, right, 20))
-            pooled[f"{group}/{left}-{right}"] = cluster({k: statistics.mean(v) for k, v in ds.items()})
+            means[group, left, right] = {k: statistics.mean(v) for k, v in ds.items()}
+            pooled[f"{group}/{left}-{right}"] = cluster(means[group, left, right])
+    for left, right in ((P, N), (R, P), (R, N)):
+        pooled[f"gap/{left}-{right}"] = cluster_gap(means["heat", left, right], means["other", left, right])
     return pooled
 
 

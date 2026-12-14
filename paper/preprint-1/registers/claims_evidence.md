@@ -41,7 +41,7 @@ all still in the text, in one of those two places.
 | ID | Claim | Evidence | Macro keys | Scope |
 |---|---|---|---|---|
 | B1 | Expert advantage over the bare rule narrows from 20 to 50. Many RT-SWAP early losses become late wins. | Both RULE-V2 runs and RT-SWAP, `scripts/audit_budget_controls.py` | `budget/*`, `swap/*`, `discordant/*`, `common/*`, `early/*` | Descriptive rescoring. Timing alone cannot establish plan quality. |
-| B2 | Heating estimates depend on which control is used. | HARD, REP, SELFBANK and RULE-V2, same script | `pooled/*` | Selected post hoc after screening six types. Weight each unique game once. |
+| B2 | Heating estimates depend on which control is used. | HARD, REP, SELFBANK and RULE-V2, same script | `pooled/*` | Selected post hoc after screening six types. Weight each unique game once. The heating-minus-rest column (#391) was added later; the expert-minus-none gap comes mostly from REP, so do not call it a property of heating. |
 
 ## Claims deliberately NOT made
 - That retrieving trajectories for agents is new (it is not: Synapse, ExpeL, RAP, AdaMEM, …).

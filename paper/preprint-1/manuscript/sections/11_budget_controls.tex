@@ -61,23 +61,26 @@ including the disjoint REP games. This gives \ev{pooled/heat/placebo-none/n} hea
 
 \begin{table}[htbp]
 \centering\small
-\caption{Exploratory Haiku comparisons by step 20, after averaging repeats. All intervals are
-descriptive. They omit selection, multiplicity and sampling across model runs.}
+\caption{Exploratory Haiku comparisons by step 20, after averaging repeats. The last column was added
+after the other two had been seen. All intervals are descriptive. They omit selection, multiplicity and sampling across model runs.}
 \label{tab:heatcontrol}
-\begin{tabular}{@{}lll@{}}
+\begin{tabular}{@{}llll@{}}
 \toprule
-Contrast & Heating (exploratory) & Remaining types (exploratory) \\
+Contrast & Heating & Remaining types & Heating minus remaining (post hoc) \\
 \midrule
-Filler minus none & \ev{pooled/heat/placebo-none/diff} \ev{pooled/heat/placebo-none/ci} & \ev{pooled/other/placebo-none/diff} \ev{pooled/other/placebo-none/ci} \\
-Expert minus filler & \ev{pooled/heat/retrieved_task-placebo/diff} \ev{pooled/heat/retrieved_task-placebo/ci} & \ev{pooled/other/retrieved_task-placebo/diff} \ev{pooled/other/retrieved_task-placebo/ci} \\
-Expert minus none & \ev{pooled/heat/retrieved_task-none/diff} \ev{pooled/heat/retrieved_task-none/ci} & \ev{pooled/other/retrieved_task-none/diff} \ev{pooled/other/retrieved_task-none/ci} \\
+Filler minus none & \ev{pooled/heat/placebo-none/diff} \ev{pooled/heat/placebo-none/ci} & \ev{pooled/other/placebo-none/diff} \ev{pooled/other/placebo-none/ci} & \ev{pooled/gap/placebo-none/diff} \ev{pooled/gap/placebo-none/ci} \\
+Expert minus filler & \ev{pooled/heat/retrieved_task-placebo/diff} \ev{pooled/heat/retrieved_task-placebo/ci} & \ev{pooled/other/retrieved_task-placebo/diff} \ev{pooled/other/retrieved_task-placebo/ci} & \ev{pooled/gap/retrieved_task-placebo/diff} \ev{pooled/gap/retrieved_task-placebo/ci} \\
+Expert minus none & \ev{pooled/heat/retrieved_task-none/diff} \ev{pooled/heat/retrieved_task-none/ci} & \ev{pooled/other/retrieved_task-none/diff} \ev{pooled/other/retrieved_task-none/ci} & \ev{pooled/gap/retrieved_task-none/diff} \ev{pooled/gap/retrieved_task-none/ci} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 For both ALFWorld analyses above, let $s_g$ sum the centred game differences on floor plan $g$.
 We report the mean plus or minus $1.96\sqrt{G\sum_g s_g^2/(G-1)}/N$ for $N$ games on $G$ plans.
-This does not test a between-group interaction. On these \ev{pooled/heat/placebo-none/n} heating games
+The last column uses the same clustering for the difference between the two group means. @kangtegong
+proposed it and computed it independently \rec{391}. The weak expert-minus-none result on heating comes mostly from
+the REP games: in the pool shared by the other three runs the contributor's check gives a difference between the groups
+close to zero. We therefore do not read it as a property of heating. On these \ev{pooled/heat/placebo-none/n} heating games
 the pattern is consistent with harm from the placebo, but the data cannot establish the cause.
 Filler length, game mix and model variability could all contribute.
 We invite independent checks in \rec{356}, \rec{376} and \rec{377}.

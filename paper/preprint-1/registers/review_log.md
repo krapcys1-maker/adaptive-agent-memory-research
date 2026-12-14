@@ -234,6 +234,10 @@ Comparison with the released data: 21 rows (D1–D21), 20 fixed and 1 partly (D1
 
 Second audit: 13 rows (Y1–Y13), all fixed.
 
+After the merge of #391 (@kangtegong, issue #376), Appendix B2 gained the difference between heating and the other types
+(`pooled/gap/*`), marked as added after the results were seen. The numbers were computed twice, by the contributor's
+script and by `scripts/audit_budget_controls.py`, and agree to three decimals (`tests/test_audit_budget_controls.py`).
+
 Some partly items also carry an owner decision. The decisions are collected in
 `registers/readiness_checklist.md` and in the owner report. A second review round should be run on the revised text
 before any public posting of the PDF.
