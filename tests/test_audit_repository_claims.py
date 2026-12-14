@@ -147,7 +147,7 @@ def crlf_only_declarations(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> d
             "manifest": "data/lab/pmlab-foundation-v0/delayed-reveal-v0/reveal-freeze-v0/completion-receipt.json",
             "target": "data/lab/pmlab-foundation-v0/delayed-reveal-v0/reveal-freeze-v0/leakage-audit-report.json",
             "note": "data/lab/pmlab-foundation-v0/delayed-reveal-v0/reveal-freeze-v0/README-amendment-2026-12-06.md",
-            "blob": b'{"delayed_reveal": "frozen"}\\n',
+            "blob": b'{"delayed_reveal": "frozen"}\n',
         },
     ]
     for case in cases:
@@ -556,7 +556,7 @@ def test_a_crlf_note_does_not_cover_a_report_changed_in_the_working_tree(crlf_on
 def test_a_crlf_note_does_not_cover_a_report_changed_in_git_history(crlf_only_declarations) -> None:
     case = crlf_only_declarations["cases"][0]
     target = crlf_only_declarations["root"] / case["target"]
-    target.write_bytes(b'{"construction": "changed"}\\n')
+    target.write_bytes(b'{"construction": "changed"}\n')
     commit_all(crlf_only_declarations["root"], "change the frozen report")
     findings, _ = run_audit()
     assert ("declared-hash", "critical") in verdicts(findings)
