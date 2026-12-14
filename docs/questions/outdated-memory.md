@@ -1,0 +1,49 @@
+---
+title: "What happens when an LLM agent's memory is out of date?"
+description: "A stale note lowered correct first choices in three models by 12 to 66 points, even next to a reminder to check it. A targeted instruction repaired it in one model."
+---
+# What happens when an LLM agent's memory is out of date?
+
+**Short answer: in our test it hurt, and "please check first" was not enough.** Agents got a note with a procedure that
+used to work. When the note no longer fitted the world, all three models made fewer correct first choices than without it,
+although they were also told to make sure that everything the plan needs is available.
+
+## The numbers
+
+Tasks whose note was stale. Correct first choice, reminder without the note minus reminder with the note:
+
+| Model | Lost with the stale note | 95% interval |
+| --- | ---: | --- |
+| Claude Haiku | 66.0 points | 57.1 to 74.6 |
+| Gemma 4 12B | 47.4 points | 38.5 to 56.3 |
+| Qwen3.5 9B | 11.5 points | 4.3 to 18.8 |
+
+All numbers on this page are from runs with ample steps, unless it says otherwise. Claude Haiku ran harder tasks than the
+other two, so compare conditions within a model and not models with each other.
+
+## Can an instruction repair it?
+
+We named the item that decides whether the note still works and told the agent to test it first.
+
+- **Claude Haiku:** repaired. It completed 152 of 156 stale tasks, against 124 of 156 with no help at all.
+- **Gemma 4 12B and Qwen3.5 9B:** both still completed fewer stale tasks than with no help at all. Both showed it in a
+  first run. The repeat confirmed it for Gemma; for Qwen the repeat failed a check on malformed replies and is descriptive.
+- **The step limit can turn the sign.** In the two small models the note with the targeted check led the plain reminder
+  when steps were scarce and fell behind it when they were ample. A test at one limit can mislead.
+- **The small models acted against their own test.** In about one of five stale tasks they tested the item, wrote that it
+  was missing and then took the step that needs it. (This observation was exploratory.)
+
+With a valid note all three models completed more tasks than with the reminder alone. The cost appears when notes go out
+of date, so test valid and stale notes separately: an average hides the loss.
+
+## How far this goes
+
+- It is one synthetic crafting task family with three models, one run per task and condition.
+- In the test two thirds of the notes were stale. That share was fixed by design and says nothing about real use.
+- The study is a preprint and has not been peer reviewed. Totals are public, single runs are not.
+
+**Sources:** [results and data in this project](../../data/lab/stale-notes-v1/README.md) ·
+[preprint, doi:10.5281/zenodo.25143782](https://doi.org/10.5281/zenodo.25143782) ·
+[code and protocols](https://github.com/krapcys1-maker/stale-notes-llm-agents)
+
+[All questions](README.md)

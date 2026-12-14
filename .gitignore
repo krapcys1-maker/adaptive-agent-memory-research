@@ -25,6 +25,9 @@ venv/
 /data/lab/pmlab-v0-dev/artifacts/rg-docs/
 /data/lab/pmlab-v0-dev/artifacts/fts5.sqlite
 
+# Website built by scripts/build_site.py
+/_site/
+
 # Editors and operating systems
 .DS_Store
 Thumbs.db
