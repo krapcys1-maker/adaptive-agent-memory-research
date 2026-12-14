@@ -1,5 +1,7 @@
 # Adaptive Agent Memory Research
 
+[![Spark](https://spark.entire.vc/badges/krapcys1-maker-adaptive-agent-memory-research/spark.svg?style=flat&theme=orange&metric=none)](https://spark.entire.vc/tools/krapcys1-maker-adaptive-agent-memory-research?utm_source=github&utm_medium=readme&utm_campaign=badge&utm_content=flat-orange-none)
+
 **Can an agent use past examples to solve a new task?** We test language models on household chores in ALFWorld and crafting tasks in TextCraft.
 
 In most studies, agents solved more tasks with **two similar examples** than with neutral filler (placebo). On fresh ALFWorld games, Qwen3-4B showed **no clear gain**.
