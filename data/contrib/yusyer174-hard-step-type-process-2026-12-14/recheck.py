@@ -196,7 +196,7 @@ def process_checks(units):
 
 def write_csv(path,columns,rows):
     with path.open("w",newline="",encoding="utf-8") as handle:
-        writer=csv.DictWriter(handle,fieldnames=columns,lineterminator="\\n")
+        writer=csv.DictWriter(handle,fieldnames=columns,lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
