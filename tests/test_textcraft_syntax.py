@@ -23,7 +23,7 @@ import syntax_agent as S  # noqa: E402
 import textcraft as T  # noqa: E402
 
 MODEL = "Qwen/Qwen3.5-9B"
-REAL_WORLD = T.WORLD_SHA256
+REAL_WORLD, REAL_ASK = T.WORLD_SHA256, S.Server.ask
 COMMAND = ("python -m vllm.entrypoints.openai.api_server --model Qwen/Qwen3.5-9B --revision "
            "c202236235762e1c871ad0ccb60c8ee5ba337b9a --dtype bfloat16 "
            "--default-chat-template-kwargs '{\"enable_thinking\": false}'")
@@ -170,7 +170,7 @@ class Fake:
     """Plays the expert's next step, and a wrong one with a chance that depends on the prompt. Of the first 500 requests every 37th fails."""
 
     def __init__(self, world):
-        self.world, self.n, self.trouble, self.lock = world, 0, True, threading.Lock()
+        self.world, self.n, self.trouble, self.finish, self.lock = world, 0, True, "stop", threading.Lock()
         fake = self
 
         class Handler(BaseHTTPRequestHandler):
@@ -185,28 +185,37 @@ class Fake:
                 self.wfile.write(body)
 
             def do_GET(self):
-                self.reply({"version": "0.33.0"} if self.path == "/version" else
-                           {"data": [{"id": MODEL, "root": MODEL, "max_model_len": 16384}]})
+                self.reply(*fake.handle(self.path))
 
             def do_POST(self):
-                body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
-                if self.path == "/tokenize":
-                    return self.reply({"count": count(body["prompt"])})
-                with fake.lock:
-                    fake.n += 1
-                    bad = fake.trouble and "seed" in body and fake.n < 500 and fake.n % 37 == 0 and fake.n // 37 % 4
-                if bad == 1:
-                    return self.reply({"error": "broken"}, 500)
-                text, finish = fake.answer(body), "stop"
-                if bad == 2:
-                    text = " "
-                if bad == 3:
-                    finish = "abort"
-                self.reply({"id": "x", "choices": [{"message": {"content": text}, "finish_reason": finish}],
-                            "usage": {"prompt_tokens": 10, "completion_tokens": 5}})
+                self.reply(*fake.handle(self.path, json.loads(self.rfile.read(int(self.headers["Content-Length"])))))
         self.http = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
         self.url = f"http://127.0.0.1:{self.http.server_port}"
         threading.Thread(target=self.http.serve_forever, daemon=True).start()
+
+    def handle(self, path, body=None) -> tuple:
+        """(reply, HTTP status)"""
+        if path == "/version":
+            return {"version": "0.33.0"}, 200
+        if path == "/v1/models":
+            return {"data": [{"id": MODEL, "root": MODEL, "max_model_len": 16384}]}, 200
+        if path == "/tokenize":
+            return {"count": count(body["prompt"])}, 200
+        with self.lock:
+            self.n += 1
+            bad = self.trouble and self.n < 500 and "seed" in body and self.n % 37 == 0 and self.n // 37 % 4
+        if bad == 1:
+            return {"error": "broken"}, 500
+        text, finish = " " if bad == 2 else self.answer(body), "abort" if bad == 3 else self.finish
+        return {"id": "x", "choices": [{"message": {"content": text}, "finish_reason": finish}],
+                "usage": {"prompt_tokens": 10, "completion_tokens": 5}}, 200
+
+    def ask(self, path, body=None, timeout=30):
+        """In place of Server.ask: thousands of connections would use up the ports of the machine."""
+        data, code = self.handle(path, body)
+        if code != 200:
+            raise OSError(f"HTTP {code}")
+        return data
 
     def answer(self, body: dict) -> str:
         text = body["messages"][0]["content"]
@@ -227,14 +236,18 @@ class Fake:
 def fake(study, monkeypatch):
     monkeypatch.setattr(S.time, "sleep", lambda s: None)
     f = Fake(study.world)
+    monkeypatch.setattr(S.Server, "ask", lambda self, *a, **k: f.ask(*a, **k))
     yield f
     f.http.shutdown()
 
 
-def run(fake, recipes, out, chunk=1, command=COMMAND, name="run"):
+TUNED = ("--tune-result", "https://example.org/tune")
+
+
+def run(fake, recipes, out, chunk=1, command=COMMAND, name="run", tuned=TUNED):
     (path := out.parent / "serve.sh").write_text(command)
     return S.main([name, "--recipes", str(recipes), "--out", str(out), "--server-command", str(path), "--server", fake.url,
-                   "--parallel", "8"] + (["--chunk", str(chunk)] if name == "run" else []))
+                   "--parallel", "8"] + (["--chunk", str(chunk), *tuned] if name == "run" else []))
 
 
 def results(folder):
@@ -272,6 +285,7 @@ def test_failures_interruption_and_replay(study, recipes, fake, tmp_path, monkey
     assert S.main(["summary", "--recipes", str(recipes), str(whole)]) == 0
     summary = json.loads((whole / "summary.json").read_text())
     lost = sum(not r["solved"] for r in records.values())
+    assert summary["cut_off_per_step"] == {**dict.fromkeys(S.CONDS, 0), **{f"{x} - {y}": 0 for x, y in S.PAIRS}}
     assert len(summary["lost_games"]) == lost and all(g["useless_steps"] for g in summary["lost_games"])
     with pytest.raises(SystemExit, match="another chunk|other settings"):
         run(fake, recipes, whole, chunk=2)
@@ -285,16 +299,66 @@ def test_failures_interruption_and_replay(study, recipes, fake, tmp_path, monkey
     bad = S.check(study, whole)[2]
     assert len(bad) == 4 and sum("replay" in x for x in bad) == 1 and sum("not the one of the plan" in x for x in bad) == 2
 
+    late = next(r for r in rows if r["solved"])                                  # a game won after the limit of 50 steps
+    late["actions"], late["steps"] = ["inventory"] * (51 - late["steps"]) + late["actions"], 51
+    (whole / "records.jsonl").write_text(json.dumps(late) + "\n")
+    assert any("51 steps, allowed are 1 to 50" in x for x in S.check(study, whole)[2])
+
+
+def test_torn_answers_are_repaired(recipes, fake, tmp_path, monkeypatch):
+    """A crash while an entry of answers.jsonl.gz is written: its record is missing and the next start comes after it."""
+    append, out = S.append, tmp_path / "c"
+
+    def stop_at_ten(path, row):
+        append(path, row)
+        if path.name == "records.jsonl" and len(S.read_records(out)) == 10:
+            raise KeyboardInterrupt
+    monkeypatch.setattr(S, "append", stop_at_ten)
+    assert run(fake, recipes, out) == 3
+    monkeypatch.setattr(S, "append", append)
+    with open(out / "answers.jsonl.gz", "ab") as f:
+        f.write(gzip.compress(b'{"key": ["none", "x", 0]}\n')[:-4])
+    assert run(fake, recipes, out) == 0
+    with gzip.open(out / "answers.jsonl.gz", "rt") as f:
+        kept = {(tuple(x["key"]), x["attempt"]) for x in map(json.loads, f)}
+    assert kept == {(k, r["attempt"]) for k, r in S.read_records(out).items()}
+
+
+def test_cut_off_answer_is_a_step_and_not_a_failure(study, fake, monkeypatch):
+    """The only test over real HTTP."""
+    monkeypatch.setattr(S.Server, "ask", REAL_ASK)
+    server, game = S.Server(fake.url, MODEL), ("none", study.measured(1)[0], 0)
+    assert server.info()["max_model_len"] == 16384 and server.count("two words") == 2 and server.problem(server.info()) is None
+    fake.trouble, fake.answer, fake.finish = False, lambda body: "<think>2 + 2", "length"
+    record, _answers = S.play(study, server, 1, game)
+    assert (record["solved"], record["steps"], record["cut_off"], record["untagged_not_cut_off"]) == (False, 50, 50, 0)
+    fake.finish = "abort"                                                          # the server broke off: no result at all
+    with pytest.raises(RuntimeError, match="abort"):
+        S.play(study, server, 1, game)
+    fake.handle = lambda path, body=None: ({"error": "broken"}, 500)
+    with pytest.raises(OSError):
+        S.play(study, server, 1, game)
+
 
 def test_wrong_server_or_settings_are_refused(recipes, fake, tmp_path):
     for command, why in ((COMMAND.replace("c2022", "d2022"), "revision"), (COMMAND.replace("bfloat16", "float16"), "precision"),
-                         (COMMAND.replace("false", "true"), "thinking")):
+                         (COMMAND.replace("false", "true"), "thinking"),
+                         (COMMAND.replace('false}', 'false, "enable_thinking": true}'), "thinking"),
+                         (COMMAND + " --dtype float16", "--dtype more than once"),
+                         (COMMAND + " --max_model_len=8192 --max-model-len 16384", "--max-model-len more than once"),
+                         (COMMAND.replace("--revision", "\n# --revision"), "revision")):
         with pytest.raises(SystemExit, match=why):
             run(fake, recipes, tmp_path / "x", command=command)
     fake.answer = lambda body: "Let me think"
     with pytest.raises(SystemExit, match="thinking mode"):
         run(fake, recipes, tmp_path / "x")
     assert not (tmp_path / "x").exists()
+    info = {"vllm": "0.33.0", "max_model_len": 16384}
+    good = {**S.settings(1, MODEL, info, COMMAND), "tune_result": "x"}
+    assert S.deviations(good) == [] and "less than 16384" in S.deviations({**good, "max_model_len": 8192})[0]
+    assert "--tune-result" in S.deviations({**good, "tune_result": None})[0]
+    small = "Qwen/Qwen3-4B-Instruct-2507-FP8"
+    assert S.deviations(S.settings(1, small, info, f"--revision {S.MODELS[small]['revision']}")) == []
 
 
 def test_tuning(recipes, study, fake, tmp_path, capsys):
@@ -302,6 +366,23 @@ def test_tuning(recipes, study, fake, tmp_path, capsys):
     assert run(fake, recipes, tmp_path / "t", name="tune") == 4
     assert "too hard" in capsys.readouterr().out and len(S.read_records(tmp_path / "t")) == 80
     assert {k[1] for k in S.read_records(tmp_path / "t")} == set(study.tuning)
+    with pytest.raises(SystemExit, match="0 of 80 tuning games"):                        # too hard: no chunk of the 9B model
+        run(fake, recipes, tmp_path / "x", tuned=("--tune-result", str(tmp_path / "t")))
+    with pytest.raises(SystemExit, match="--tune-result"):
+        run(fake, recipes, tmp_path / "x", tuned=())
+    with pytest.raises(SystemExit, match="neither the folder"):
+        run(fake, recipes, tmp_path / "x", tuned=("--tune-result", "nowhere"))
+    assert not (tmp_path / "x").exists()
+
+
+def test_a_good_tuning_run_opens_the_chunks(recipes, study, fake, tmp_path, monkeypatch):
+    expert, hard = fake.answer, {f"Goal: craft {t}." for t in study.tuning[::2]}
+    fake.trouble = False
+    fake.answer = lambda body: "no tag" if any(x in str(body) for x in hard) else expert(body)
+    assert run(fake, recipes, tmp_path / "t", name="tune") == 0
+    monkeypatch.setattr(S, "run_chunk", lambda a, chunk, study, server, cfg, out: cfg["tune_result"])
+    assert re.fullmatch(r"\d\d of 80 tuning games solved",
+                        run(fake, recipes, tmp_path / "x", tuned=("--tune-result", str(tmp_path / "t"))))
 
 
 # --- the one test ----------------------------------------------------------------------------------------------------
@@ -315,12 +396,15 @@ def test_interval_counts_games_of_one_group_as_dependent():
     assert twice["ci95"] == pytest.approx(single["ci95"]) and twice["games"] == 480
 
 
-@pytest.mark.parametrize("mean, lo, hi, start", [
-    (0.00, -0.03, 0.03, "the hint is enough"), (0.02, 0.01, 0.049, "the hint is enough"), (-0.05, -0.09, -0.01, "the hint is"),
-    (0.08, 0.04, 0.12, "memory carries"), (0.05, 0.01, 0.09, "memory carries"), (0.04, 0.01, 0.07, "memory adds"),
-    (0.04, -0.01, 0.09, "not settled"), (0.02, -0.01, 0.05, "not settled")])
-def test_decision_table(mean, lo, hi, start):
-    assert S.reading(mean, lo, hi).startswith(start)
+@pytest.mark.parametrize("mean, lo, hi, start, chosen", [
+    (0.00, -0.03, 0.03, "the hint is enough", "syntax_hint"), (0.02, 0.01, 0.049, "the hint is enough", "syntax_hint"),
+    (-0.05, -0.09, -0.01, "the hint is enough", "syntax_hint"), (0.08, 0.04, 0.12, "memory beats this", "experience_memory"),
+    (0.05, 0.01, 0.09, "memory beats this hint", "experience_memory"), (0.04, 0.01, 0.07, "memory adds", "syntax_hint"),
+    (0.04, 0.03, 0.05, "memory adds", "syntax_hint"), (0.04, -0.01, 0.09, "not settled", None),
+    (0.02, -0.01, 0.05, "not settled", None)])
+def test_decision_table(mean, lo, hi, start, chosen):
+    answer, _decision, recommended = S.reading(mean, lo, hi)
+    assert answer.startswith(start) and recommended == chosen
 
 
 def made_up(study, rates):
@@ -339,7 +423,7 @@ def test_decide(study):
     out = S.decide(study, good)
     assert out["answer"].startswith("the hint is enough") and out["control"] == "the hint beats the filler", out
     content = S.decide(study, made_up(study, {"none": 0.4, "placebo": 0.5, "syntax_hint": 0.5, "experience_memory": 0.8}))
-    assert content["answer"].startswith("memory carries") and "not shown" in content["control"]
+    assert content["answer"] == "memory beats this hint" and "not shown" in content["control"]
     for chunks, why in ((good[:7], "needed 1-8"), (good[:7] + [(good[7][0], good[7][1], ["x"])], "failed the check"),
                         (good[:7] + [({**good[7][0], "revision": "other"}, *good[7][1:])], "different settings"),
                         ([({**c, "model": "other"}, r, b) for c, r, b in good], "not a registered model"),
@@ -350,6 +434,46 @@ def test_decide(study):
     for r in good[0][1].values():
         r["untagged_not_cut_off"] = 1 if r["cond"] == "syntax_hint" else 0
     assert any("answer format" in p for p in S.decide(study, good)["problems"])
+
+
+def test_an_addition_worse_than_no_help_is_not_recommended(study):
+    for rates, answer, chosen in (((0.8, 0.2, 0.3, 0.5), "memory beats this hint", "experience_memory"),
+                                  ((0.8, 0.2, 0.5, 0.5), "the hint is enough", "syntax_hint")):
+        out = S.decide(study, made_up(study, dict(zip(S.CONDS, rates))))
+        assert out["answer"].startswith(answer) and out["decision"].startswith(f"{chosen} is not recommended")
+    out = S.decide(study, made_up(study, dict(zip(S.CONDS, (0.4, 0.5, 0.5, 0.8)))))
+    assert out["decision"].startswith("keep the memory")
+
+
+def test_cut_offs_are_reported_and_noted_but_block_nothing(study):
+    chunks = made_up(study, dict(zip(S.CONDS, (0.4, 0.5, 0.5, 0.8))))
+    plain = S.decide(study, chunks)
+    assert plain["answer"] == "memory beats this hint" and plain["cut_off_per_step"]["none"] == 0
+    for _cfg, records, _bad in chunks:
+        for r in records.values():
+            r["steps"], r["cut_off"] = 100, {"syntax_hint": 10, "experience_memory": 7}.get(r["cond"], 0)
+    shown = S.decide(study, chunks)                                                       # exactly 0.03 is not more than 0.03
+    assert shown["answer"] == plain["answer"]
+    assert shown["cut_off_per_step"]["experience_memory - syntax_hint"] == pytest.approx(-0.03)
+    next(r for r in chunks[0][1].values() if r["cond"] == "syntax_hint")["cut_off"] += 1
+    noted = S.decide(study, chunks)
+    assert noted["answer"] == plain["answer"] + S.CUT_NOTE and noted["decision"] == plain["decision"]
+    assert noted["problems"] == []
+
+
+def test_format_gap_of_exactly_3_per_100_is_allowed():
+    few, many = ([{"steps": 14000, "untagged_not_cut_off": n}] for n in (280, 700))
+    assert 700 / 14000 - 280 / 14000 > 0.03                                                # the trap of floating point
+    assert not S.differ_by_more(few, many, "untagged_not_cut_off", S.FORMAT_GAP)
+    many[0]["untagged_not_cut_off"] += 1
+    assert S.differ_by_more(few, many, "untagged_not_cut_off", S.FORMAT_GAP)
+
+
+def test_different_models_or_files_are_not_put_together(study):
+    good = made_up(study, dict(zip(S.CONDS, (0.4, 0.5, 0.8, 0.8))))
+    for change in ({"model": "Qwen/Qwen3-4B-Instruct-2507-FP8"}, {"files_sha256": {"syntax_agent.py": "other"}}):
+        with pytest.raises(SystemExit, match="not put together"):
+            S.decide(study, good[:7] + [({**good[7][0], **change}, *good[7][1:])])
 
 
 def test_causes_of_a_lost_game(study):
@@ -383,4 +507,4 @@ def test_forecast(monkeypatch):
     import syntax_forecast
     monkeypatch.setattr(T, "WORLD_SHA256", REAL_WORLD)
     out = syntax_forecast.main(["--recipes", os.environ["TEXTCRAFT_RECIPES"]])
-    assert out[1, 0]["the hint is enough"] > 0.8 and out[1, 0.127]["memory carries more than the form of commands"] > 0.99
+    assert out[1, 0]["the hint is enough"] > 0.8 and out[1, 0.127]["memory beats this hint"] > 0.99

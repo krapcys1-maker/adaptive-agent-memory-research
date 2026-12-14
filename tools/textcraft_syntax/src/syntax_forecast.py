@@ -44,7 +44,7 @@ def chances(true: float, se: float) -> dict:
     for i in range(-1200, 1200):
         est = true + i * step
         p = below(est + step, true, se) - below(est, true, se)
-        out[S.reading(est + step / 2, est + step / 2 - half, est + step / 2 + half).split(":")[0]] += p
+        out[S.reading(est + step / 2, est + step / 2 - half, est + step / 2 + half)[0].split(":")[0]] += p
     return out
 
 

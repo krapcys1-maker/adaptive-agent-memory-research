@@ -1,4 +1,4 @@
-# Plan: do remembered wins teach more than the form of a command?
+# Plan: do remembered wins beat one sentence and two invented examples?
 
 Program `textcraft-syntax-v1`. Fixed on 14 December 2026, before any episode. Changes after the first episode get a new
 program name.
@@ -10,7 +10,8 @@ of 300 games. With filler text of the same length it won 200. An audit of the re
 showed how to write a command that the game accepts. Every game already lists all the recipes it needs.
 
 **Does one sentence of instruction plus two invented examples of commands help as much as a memory of real wins?** If it
-does, nobody needs to build a memory for this kind of environment. If it does not, the memory carries something more.
+does, nobody needs to build a memory for this kind of environment. If it does not, this memory beats this hint, and the
+reason is the next question. We compare two concrete additions to a prompt, not "content" with "form".
 
 **What we do with the answer.** The number is the share of games solved with memory minus the share solved with the hint,
 with its 95% interval.
@@ -18,9 +19,12 @@ with its 95% interval.
 | Interval of memory − hint | Answer | Decision |
 |---|---|---|
 | ends below +5 points | the hint is enough | We build no memory for this environment and write the rule into the prompt. Memory is studied where knowledge is missing, not the form of a command. |
-| all above 0, mean at least +5 | memory carries more | We keep the memory. Next question: which content helps. First candidate: a shown step that the new game also needs. |
-| all above 0, mean below +5, ends above +5 | memory adds something, size not settled | The hint is the default. A memory that is there anyway may stay. We build none for this gain. |
-| contains 0, ends above +5 | not settled | We report the interval and change nothing. No extra chunks. |
+| all above 0, mean at least +5 | memory beats this hint | We keep the memory. Next question: which content helps. First candidate: a shown step that the new game also needs. |
+| all above 0, mean below +5, ends at +5 or above | memory adds something, size not settled | The hint is the default. A memory that is there anyway may stay. We build none for this gain. |
+| contains 0, ends at +5 or above | not settled | We report the interval and change nothing. No extra chunks. |
+
+**Not worse than no help.** The addition that a row recommends (memory in the second row, the hint in the first and third)
+is also compared with `none`. If the whole 95% interval of that difference is below 0, we do not recommend it.
 
 **Why 5 points?** It is our choice: one more solved game in 20. The whole gain of the memory over filler was 12.7
 points in two runs. A lead below 5 means that a sentence gives more than half of it for free.
@@ -67,10 +71,14 @@ are new. The hint was never tried on any of them.
   `Qwen/Qwen3-4B-Instruct-2507-FP8` for a 12 GB card. Both have eight chunks. Model revisions are pinned.
 - Every comparison is made inside a chunk, on one machine. So the GPU, the number of parallel episodes, the vLLM version
   and the context length (16,384 or more) may differ between chunks.
+- **An answer that reaches 2,048 tokens is not a server error.** The limit is part of the agent's budget and the same in
+  every condition. Such a cut-off answer stays as it is. If it holds no command, it is a wasted step. It is counted in
+  `cut_off`.
 - A server error, an empty answer or an answer that the server broke off is never a lost game. The episode is played again
   from the start and the failure is logged. An episode that fails five times by itself leaves its chunk incomplete.
 - **Difficulty first.** The 4B model solved 61–63% of the earlier games without help. Nobody has tried the 9B model here.
-  So the first person with it runs `tune`: 40 games twice, without help. Outside 15–85% no chunk is started.
+  So the first person with it runs `tune`: 40 games twice, without help. Outside 15–85% no chunk is started. `run` refuses
+  the 9B model without the result of `tune`.
 
 ## The one test
 
@@ -78,8 +86,14 @@ are new. The hint was never tried on any of them.
 that are made from the same raw materials as one group, so also the two plays of an item. There are 255 groups, the
 largest has 19 items. Then the table above is read. One analysis per model, after all eight chunks.
 
-**Control:** `syntax_hint` − `placebo`, the same kind of interval. It cannot change the decision. It says whether we may
-also claim the reason: only if the hint beats the filler is the form of commands shown to matter.
+**Control:** `syntax_hint` − `placebo`, the same kind of interval. It cannot change the decision. It says whether the hint
+helps at all here.
+
+**Cut-off answers are reported and block nothing.** `summary` and `decide` give their share per step in every condition,
+and the differences. If memory and hint differ by more than 0.03 per step, in either direction, the answer gets a fixed
+note: a part of the difference may come from the cut-offs, and it must not be explained by content or by the form of
+commands. This is no reason to refuse an answer, because running out of tokens is part of how an agent plays. In an earlier
+run the share was 0.072 with memory and 0.107 with unrelated examples.
 
 **No answer is given** if
 
@@ -87,6 +101,8 @@ also claim the reason: only if the hint beats the filler is the form of commands
 - `experience_memory` − `placebo` is not clearly above 0, because then there is no gain to explain;
 - `none` solves less than 15% or more than 85% of the games;
 - answers without an action tag that were not cut off differ by more than 0.03 per step between memory and hint.
+
+Chunks of different models or of different versions of the runner's files are not put together at all.
 
 **Partial results change nothing.** Nobody stops, extends or changes the study because of the first chunks. Every started
 chunk is reported. With fewer than eight, the numbers are published without an answer.
@@ -127,7 +143,7 @@ should solve this game more often than the filler.
 The published runs give a standard error of **1.6 points** for eight chunks, so the interval is about ±3.2 points. The
 error is scaled from 300 to 508 items and grouped by raw materials. Chance of each answer:
 
-| True lead of memory | hint is enough | adds something, size open | carries more | not settled |
+| True lead of memory | hint is enough | adds something, size open | beats this hint | not settled |
 |---:|---:|---:|---:|---:|
 | 0 | 0.86 | 0.02 | 0 | 0.12 |
 | +2 | 0.44 | 0.19 | 0.03 | 0.33 |
@@ -153,6 +169,10 @@ on one RTX 3090 we guess 6 to 10 hours per chunk, from its speed in another game
 
 - Whether memory is useless in general. The game lists every recipe, so there is little to remember. The answer holds for
   environments where the agent has the knowledge and fails on the form of commands.
+- **Why** one addition beats the other. The hint is not pure syntax: its second example also shows how to plan amounts (10
+  *lorp* for 4 *mup*). It states the rule openly, while the memory only shows games. And its block ends with filler lines
+  that say "no information here", which the memory block does not have. A lead of memory is a lead over this hint, not
+  proof that content matters. A tie does not prove that only form matters.
 - Which part of the hint works: the sentence and the examples are tested together.
 - Whether the hint is better as a plain instruction. Here it stands under the heading for retrieved examples, so that the
   conditions stay comparable.

@@ -43,27 +43,20 @@ cd ~/adaptive-agent-memory-research/tools/textcraft_syntax
 python3 src/syntax_agent.py show --recipes ~/mc-1.16.5/data/minecraft --chunk 1
 ```
 
-**3. The server,** in its own shell and its own environment. Write the command to a file, because the runner stores it with
-your results. Keep keys and private paths out of it.
+**3. vLLM,** in its own shell and its own environment.
 
 ```bash
 python3.12 -m venv ~/vllm-server && source ~/vllm-server/bin/activate
 pip install vllm==0.33.0
 ```
 
-For a 12 GB card:
+Both sections below write the server command to `~/serve.sh`, because the runner stores it with your results. Keep keys and
+private paths out of that file, and give every flag only once. You may change the memory share, the port and the context
+length (16,384 or more). The model, `--revision`, `--dtype` and the thinking setting must stay.
 
-```bash
-cat > ~/serve.sh <<'END'
-VLLM_ATTENTION_BACKEND=FLASH_ATTN VLLM_USE_FLASHINFER_SAMPLER=0 \
-python -m vllm.entrypoints.openai.api_server --model Qwen/Qwen3-4B-Instruct-2507-FP8 \
-  --revision 8591804019c8b22094c3b5b4454e0edc05dffc98 --host 127.0.0.1 --port 8001 \
-  --max-model-len 16384 --gpu-memory-utilization 0.80 --enforce-eager --seed 0
-END
-bash ~/serve.sh
-```
+## 24 GB card: Qwen3.5-9B
 
-For a 24 GB card:
+**1. Start the server** in the shell with vLLM. For one card:
 
 ```bash
 cat > ~/serve.sh <<'END'
@@ -76,34 +69,65 @@ END
 bash ~/serve.sh
 ```
 
-You may change the memory share, the port and the context length (16,384 or more), and add `--tensor-parallel-size 2` for
-two cards. The model, `--revision`, `--dtype` and the thinking setting must stay. We have run the 9B model on two 24 GB
-cards but not on one. If it runs out of memory, lower `--parallel` below and tell us in the issue.
+We have not tried this on one card. If it runs out of memory, lower `--parallel` below and tell us in the issue.
 
-## Run one chunk
+**Two 24 GB cards** are the tested variant. It ran 1,800 episodes of [another study](../../data/contrib/rulev2-qwen35-9b-kangtegong-b1-15/README.md).
+Use `--gpu-memory-utilization 0.85 --tensor-parallel-size 2` in the file above, and `--parallel 32` below.
 
-In a second shell, for example chunk 3 with the 4B model:
+**2. Check the difficulty,** in a second shell. Nobody has tried this model on these games. If the issue already links a good
+result, skip this step.
 
 ```bash
 cd ~/adaptive-agent-memory-research/tools/textcraft_syntax
-export RECIPES=~/mc-1.16.5/data/minecraft MODEL=Qwen/Qwen3-4B-Instruct-2507-FP8        # or MODEL=Qwen/Qwen3.5-9B
-python3 src/syntax_agent.py run --chunk 3 --recipes $RECIPES --model $MODEL --out runs/4b-chunk-3 \
+python3 src/syntax_agent.py tune --recipes ~/mc-1.16.5/data/minecraft --model Qwen/Qwen3.5-9B --out runs/9b-tune \
   --server-command ~/serve.sh --parallel 24
 ```
 
-**The first person with the 9B model** starts with the check of difficulty (80 short episodes, about an hour) and posts its
-last line in the issue. If it says "Go on with a chunk", go on. Otherwise take a 4B chunk.
+These are 80 short episodes, about an hour (a guess). Post the last line in the issue. If it says "Go on with a chunk", go
+on. Otherwise stop here: the 9B set does not start.
+
+**3. Run a chunk,** for example chunk 3:
 
 ```bash
-python3 src/syntax_agent.py tune --recipes $RECIPES --model $MODEL --out runs/9b-tune --server-command ~/serve.sh
+python3 src/syntax_agent.py run --chunk 3 --recipes ~/mc-1.16.5/data/minecraft --model Qwen/Qwen3.5-9B \
+  --out runs/9b-chunk-3 --server-command ~/serve.sh --parallel 24 --tune-result runs/9b-tune
 ```
 
+`run` refuses this model without `--tune-result`. It is the folder from step 2, or the `https://` link to the posted result
+of somebody else. The runner checks a folder. It only writes down a link, so read the result first.
+
+## 12 GB card: Qwen3-4B
+
+**1. Start the server** in the shell with vLLM:
+
+```bash
+cat > ~/serve.sh <<'END'
+VLLM_ATTENTION_BACKEND=FLASH_ATTN VLLM_USE_FLASHINFER_SAMPLER=0 \
+python -m vllm.entrypoints.openai.api_server --model Qwen/Qwen3-4B-Instruct-2507-FP8 \
+  --revision 8591804019c8b22094c3b5b4454e0edc05dffc98 --host 127.0.0.1 --port 8001 \
+  --max-model-len 16384 --gpu-memory-utilization 0.80 --enforce-eager --seed 0
+END
+bash ~/serve.sh
+```
+
+**2. Run a chunk,** in a second shell, for example chunk 3. This model needs no `tune`.
+
+```bash
+cd ~/adaptive-agent-memory-research/tools/textcraft_syntax
+python3 src/syntax_agent.py run --chunk 3 --recipes ~/mc-1.16.5/data/minecraft \
+  --model Qwen/Qwen3-4B-Instruct-2507-FP8 --out runs/4b-chunk-3 --server-command ~/serve.sh --parallel 24
+```
+
+## Stopped, finished, checked
+
 **Stopped?** Run the same command again. Finished episodes are kept. Episodes that fail (server error, empty answer) are
-written to `errors.jsonl` and played again. They never count as lost games. Do not edit the files of a run.
+written to `errors.jsonl` and played again. They never count as lost games. An answer that reaches 2,048 tokens is not an
+error: it counts as the agent's step. Do not edit the files of a run.
 
 When the chunk is complete (CPU, under a minute):
 
 ```bash
+export RECIPES=~/mc-1.16.5/data/minecraft
 python3 src/syntax_agent.py check --recipes $RECIPES runs/4b-chunk-3       # must end with 0 problems
 python3 src/syntax_agent.py summary --recipes $RECIPES runs/4b-chunk-3     # results, and the cause of every lost game
 ```
@@ -115,7 +139,7 @@ python3 src/syntax_agent.py summary --recipes $RECIPES runs/4b-chunk-3     # res
 1. Say in the issue which model and chunk you take. Then start, no need to wait for us.
 2. Open a pull request that adds a folder like `data/contrib/textcraft-syntax-qwen3-4b-yourlogin-c3/` with everything from
    the chunk's folder except `run.lock` and `answers.jsonl.gz`, and a short `README.md`: GPU, anything unusual. Use
-   relative paths only. Hand in every chunk you started, also an unfinished one.
+   relative paths only. If you ran `tune`, add its folder too. Hand in every chunk you started, also an unfinished one.
 3. Keep `answers.jsonl.gz` until the study is closed. It holds every answer of the model, in case we need to look at one.
 4. We run `check` on our side. A chunk with 0 problems is accepted.
 
@@ -126,7 +150,17 @@ python3 src/syntax_agent.py decide --recipes $RECIPES runs/4b-chunk-{1..8}
 ```
 
 It checks and replays every chunk first. For fewer chunks, for a chunk with problems or for other settings it prints the
-numbers without an answer.
+numbers without an answer. Chunks of different models or versions of the runner's files are refused.
+
+## What the server confirms and what you declare
+
+| Confirmed by the running server | Only declared, in `~/serve.sh` |
+|---|---|
+| name of the loaded model, vLLM version, context length | `--revision` and precision (`--dtype`) of the weights |
+| it answers a simple question at once, so thinking is off | all other flags |
+
+The runner reads the declared settings from your file and refuses wrong or repeated flags. It cannot see whether the server
+was really started with that file. So start it with `bash ~/serve.sh`, and restart it after every change of the file.
 
 ## Files
 
@@ -141,7 +175,7 @@ A chunk's folder holds:
 
 | File | Content |
 |---|---|
-| `run.json` | model, revision, precision, all settings, vLLM version, the server command, digests of the runner's files |
+| `run.json` | model, revision, precision, all settings, vLLM version, the server command, the result of `tune` (9B), digests of the runner's files |
 | `records.jsonl` | one line per episode: solved, all commands, the two stored games shown, block length, refused commands, cut-off answers, tokens |
 | `starts.jsonl`, `errors.jsonl` | every start and every failed start of an episode |
 | `sessions.jsonl` | start and end of each call, GPU, server command |

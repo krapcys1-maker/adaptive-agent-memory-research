@@ -1,8 +1,9 @@
-"""Do remembered wins teach more than the form of a command? See ../PLAN.md for the question and the one test.
+r"""Do remembered wins beat one sentence and two invented examples? See ../PLAN.md for the question and the one test.
 
     python syntax_agent.py show    --recipes DIR --chunk 1                # read the four prompts of one game, no server
     python syntax_agent.py tune    --recipes DIR --out runs/tune --server-command serve.sh
-    python syntax_agent.py run     --recipes DIR --out runs/chunk-3 --server-command serve.sh --chunk 3
+    python syntax_agent.py run     --recipes DIR --out runs/chunk-3 --server-command serve.sh --chunk 3 \
+                                   --tune-result runs/tune          # the 9B model only: the folder, or a link to the post
     python syntax_agent.py check   --recipes DIR runs/chunk-3             # CPU: replays every game
     python syntax_agent.py summary --recipes DIR runs/chunk-3             # one chunk, with the cause of every lost game
     python syntax_agent.py decide  --recipes DIR runs/chunk-*             # checks all 8 chunks, then the one test
@@ -26,6 +27,7 @@ import sys
 import threading
 import time
 import urllib.request
+import zlib
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from pathlib import Path
 
@@ -39,11 +41,13 @@ PROGRAM = "textcraft-syntax-v1"
 CONDS = ("none", "placebo", "syntax_hint", "experience_memory")
 PRIMARY, CONTROL = ("experience_memory", "syntax_hint"), ("syntax_hint", "placebo")
 MEMORY_WORKS = ("experience_memory", "placebo")
+PAIRS = (PRIMARY, CONTROL, MEMORY_WORKS, ("syntax_hint", "none"), ("experience_memory", "none"), ("placebo", "none"))
 CHUNKS, PARTS, N_TUNING, TUNING_REPEATS = 8, 4, 40, 2
 MARGIN = 0.05                        # a lead of memory below this is not worth building a memory for (PLAN.md)
 BAND = (0.15, 0.85)                  # games solved without help: outside, the games are too hard or too easy
-FORMAT_GAP, LENGTH_GAP, LENGTH_SLACK = 0.03, 0.03, 12      # a block may be 3% or 12 tokens off its length
-MAX_STEPS, K, MAX_TRIES = 50, 2, 5
+FORMAT_GAP, CUT_GAP = 3, 3           # in steps per 100, between memory and hint
+LENGTH_GAP, LENGTH_SLACK = 0.03, 12  # a block may be 3% or 12 tokens off its length
+MAX_STEPS, K, MAX_TRIES, MIN_CONTEXT = 50, 2, 5, 16384
 SAMPLING = {"temperature": 0.7, "max_tokens": 2048, "min_tokens": 8}
 REQUEST_TIMEOUT = 1800               # seconds. Long answers are usually lost games, so this only catches a hang
 # The two registered models. Each gives its own answer. The two sets are never pooled.
@@ -51,7 +55,8 @@ MODELS = {"Qwen/Qwen3.5-9B": {"revision": "c202236235762e1c871ad0ccb60c8ee5ba337
                               "thinking": "off"},
           "Qwen/Qwen3-4B-Instruct-2507-FP8": {"revision": "8591804019c8b22094c3b5b4454e0edc05dffc98",
                                               "precision": None, "thinking": None}}
-FREE = ("chunk", "vllm", "max_model_len", "server_command")        # may differ between chunks
+TUNE_FIRST = ("Qwen/Qwen3.5-9B",)     # nobody has tried it on these games, so a chunk needs the result of `tune`
+FREE = ("chunk", "vllm", "max_model_len", "server_command", "tune_result")        # may differ between chunks
 FILES = [HERE / "syntax_agent.py", HERE / "textcraft.py"] + sorted((PACKAGE / "experience_memory").glob("*.py"))
 
 
@@ -249,8 +254,8 @@ class Server:
             return f"the server offers {info['models']}, not {self.model} (see --model)"
         if info["root"] != self.model:
             return f"the server loaded {info['root']}. Start it with --model {self.model}, so that --revision counts"
-        if (info["max_model_len"] or 0) < 16384:
-            return "start vLLM with --max-model-len 16384 or more"
+        if (info["max_model_len"] or 0) < MIN_CONTEXT:
+            return f"start vLLM with --max-model-len {MIN_CONTEXT} or more"
         c = self.ask("/v1/chat/completions", {"model": self.model, "temperature": 0, "max_tokens": 32, "messages": [
             {"role": "user", "content": "Reply with the single word OK."}]}, 300)["choices"][0]
         if c["finish_reason"] != "stop" or (c["message"]["content"] or "").strip().removesuffix(".") != "OK":
@@ -276,7 +281,9 @@ class Server:
         c, use = j["choices"][0], j["usage"]
         out = {"text": c["message"]["content"] or "", "finish": c["finish_reason"], "id": j.get("id"),
                "prompt_tokens": use["prompt_tokens"], "answer_tokens": use["completion_tokens"]}
-        if out["finish"] not in ("stop", "length"):          # the server broke off: not an answer of the model
+        # "length" = the answer used up its 2,048 tokens. That is the agent's own doing and a step like any other, counted
+        # in `cut_off`. Any other reason than "stop" means that the server broke off: not an answer of the model.
+        if out["finish"] not in ("stop", "length"):
             raise RuntimeError(f"an answer ended with finish_reason {out['finish']}")
         if not out["text"].strip():
             raise EmptyAnswer("empty answer")
@@ -336,9 +343,28 @@ def read_records(folder: Path, repair: bool = False) -> dict:
     return out
 
 
+def repair_answers(path: Path) -> None:
+    """Cut off a last entry of answers.jsonl.gz torn by a crash. Every entry is a gzip member of its own."""
+    raw, good = path.read_bytes() if path.exists() else b"", 0
+    while good < len(raw):
+        member = zlib.decompressobj(wbits=31)
+        try:
+            member.decompress(raw[good:])
+        except zlib.error:
+            break
+        if not member.eof:
+            break
+        good = len(raw) - len(member.unused_data)
+    if good < len(raw):
+        print(f"cutting {len(raw) - good} bytes of an unfinished entry from {path.name}", file=sys.stderr, flush=True)
+        with open(path, "r+b") as f:
+            f.truncate(good)
+
+
 def append(path: Path, row: dict) -> None:
-    with open(path, "a", encoding="utf-8", newline="\n") as f:
-        f.write(json.dumps(row) + "\n")
+    line = (json.dumps(row) + "\n").encode()
+    with open(path, "ab") as f:
+        f.write(gzip.compress(line) if path.suffix == ".gz" else line)
         f.flush()
         os.fsync(f.fileno())
 
@@ -365,13 +391,23 @@ def utc() -> str:
 
 
 # --- settings --------------------------------------------------------------------------------------------------------
+FLAGS = ("model", "revision", "quantization", "dtype", "default-chat-template-kwargs", "max-model-len")
+
+
+def flag_values(command: str, name: str) -> list:
+    """Every value that the server command gives for a flag, without commented lines. vLLM also takes _ for -."""
+    command = re.sub(r"(?m)^\s*#.*$", "", command)
+    names = rf"--{name.replace('-', '[-_]')}" + ("|-q" if name == "quantization" else "")
+    return [v.strip("'\"") for v in re.findall(rf"(?<!\S)(?:{names})(?:=|\s+)(\S+)", command)]
+
+
 def server_flags(command: str) -> dict:
     """What the command that started vLLM says about the weights. The server itself does not report these."""
     def flag(name):
-        m = re.search(rf"--{name}[ =]+(\S+)", command)
-        return m and m.group(1).strip("'\"")
+        return next(iter(flag_values(command, name)), None)
+    thinking = set(re.findall(r'"enable_thinking"\s*:\s*(\w+)', re.sub(r"(?m)^\s*#.*$", "", command)))
     return {"revision": flag("revision"), "precision": flag("quantization") or flag("dtype"),
-            "thinking": "off" if re.search(r'"enable_thinking"\s*:\s*false', command) else None}
+            "thinking": "off" if thinking == {"false"} else None}
 
 
 @functools.lru_cache(maxsize=None)
@@ -393,7 +429,28 @@ def deviations(cfg: dict) -> list:
             **MODELS.get(cfg["model"], {})}
     out = [f"{k} is {cfg.get(k)}, not {v}" for k, v in want.items() if cfg.get(k) != v]
     out += [f"{name} is another version" for name, sha in files_sha256() if cfg["files_sha256"].get(name) != sha]
+    out += [f"the server command gives --{f} more than once" for f in FLAGS
+            if len(flag_values(cfg.get("server_command", ""), f)) > 1]
+    if (cfg.get("max_model_len") or 0) < MIN_CONTEXT:
+        out.append(f"max_model_len is {cfg.get('max_model_len')}, less than {MIN_CONTEXT}")
+    if cfg["model"] in TUNE_FIRST and cfg["chunk"] and not cfg.get("tune_result"):
+        out.append("this model needs --tune-result: the folder of a good `tune` run, or the link to its posted result")
     return out + ([] if cfg.get("revision") else ["the server command names no --revision"])
+
+
+def tune_result(study: Study, model: str, where: str) -> str:
+    """What run.json says about the tuning run. A folder is replayed and its share is checked, a link is only noted."""
+    if where.startswith("https://"):
+        return where
+    if not (Path(where) / "run.json").exists():
+        raise SystemExit(f"--tune-result {where} is neither the folder of a `tune` run nor a https:// link")
+    cfg, records, bad = check(study, Path(where))
+    if cfg["model"] != model or cfg["chunk"] != 0 or bad:
+        raise SystemExit(f"{where} is not a complete `tune` run of {model}: " + "; ".join(bad[:5]))
+    won = sum(r["solved"] for r in records.values())
+    if not BAND[0] <= won / len(records) <= BAND[1]:
+        raise SystemExit(f"{won} of {len(records)} tuning games solved, outside {BAND[0]}-{BAND[1]}: start no chunk")
+    return f"{won} of {len(records)} tuning games solved"
 
 
 # --- run -------------------------------------------------------------------------------------------------------------
@@ -432,6 +489,8 @@ def cmd_run(a) -> int:
     if problem := server.problem(info):
         raise SystemExit(problem)
     cfg = settings(chunk, a.model, info, Path(a.server_command).read_text(encoding="utf-8"))
+    if chunk and a.tune_result:
+        cfg["tune_result"] = tune_result(study, a.model, a.tune_result)
     if bad := deviations(cfg):
         raise SystemExit("not the settings of the plan: " + "; ".join(bad))
     if a.model not in MODELS:
@@ -448,7 +507,7 @@ def run_chunk(a, chunk: int, study: Study, server: Server, cfg: dict, out: Path)
     path = out / "run.json"
     if path.exists():
         old = json.loads(path.read_text(encoding="utf-8"))
-        if diff := [k for k in cfg if cfg[k] != old.get(k) and k != "server_command"]:       # e.g. another memory share
+        if diff := [k for k in cfg if cfg[k] != old.get(k) and k not in ("server_command", "tune_result")]:
             raise SystemExit(f"{out} was started with other settings: {diff}")
     elif (out / "records.jsonl").exists():
         raise SystemExit(f"{out} holds records but no run.json. Put run.json back, or start in a new folder")
@@ -462,6 +521,7 @@ def run_chunk(a, chunk: int, study: Study, server: Server, cfg: dict, out: Path)
     failed = collections.Counter(tuple(x["key"]) for x in errors if x["kind"] == "failed")
     empties = collections.Counter(tuple(x["key"]) for x in errors if x["error"].startswith("EmptyAnswer"))
     read_rows(out, "sessions", repair=True)
+    repair_answers(out / "answers.jsonl.gz")
     print(f"{len(records)} of {len(jobs)} episodes done", flush=True)
     print("building the memory blocks", flush=True)           # a block that cannot get its length stops the run here
     for c, cond, target in ([(c, "syntax_hint", t) for c in range(1, PARTS + 1) for t in study.measured(c)]
@@ -494,8 +554,7 @@ def run_chunk(a, chunk: int, study: Study, server: Server, cfg: dict, out: Path)
                     empties[key] += isinstance(e, EmptyAnswer)
                     broken = True
                     continue
-                with gzip.open(out / "answers.jsonl.gz", "ab") as g:          # first the answers, then the record
-                    g.write((json.dumps({"key": key, "attempt": record["attempt"], "answers": answers}) + "\n").encode())
+                append(out / "answers.jsonl.gz", {"key": key, "attempt": record["attempt"], "answers": answers})
                 append(out / "records.jsonl", record)
                 records[key] = record
                 if len(records) % 20 == 0:
@@ -576,6 +635,19 @@ def per_step(rs: list, field: str) -> float:
     return sum(r[field] for r in rs) / max(1, sum(r["steps"] for r in rs))
 
 
+def differ_by_more(a: list, b: list, field: str, per_100: int) -> bool:
+    """Whether the shares per step differ by more than per_100 / 100. In whole numbers, so 3 is not above 3."""
+    (x, n), (y, m) = ((sum(r[field] for r in rs), sum(r["steps"] for r in rs)) for rs in (a, b))
+    return 100 * abs(x * m - y * n) > per_100 * n * m
+
+
+def cut_offs(records: list) -> dict:
+    """The share of answers that used up their 2,048 tokens, per condition, and the differences."""
+    by = {c: [r for r in records if r["cond"] == c] for c in CONDS}
+    share = {c: per_step(rs, "cut_off") for c, rs in by.items() if rs}
+    return {**share, **{f"{x} - {y}": share[x] - share[y] for x, y in PAIRS if x in share and y in share}}
+
+
 def shows_needed_step(study: Study, r: dict) -> bool:
     """A shown run crafts an intermediate item that this game needs."""
     need = {i for i in study.world.parts_of(r["target"]) if i in study.world.recipes}
@@ -637,22 +709,30 @@ def interval(diffs: list) -> dict:
             "won_only_by_first": sum(d > 0 for _g, d in diffs), "won_only_by_second": sum(d < 0 for _g, d in diffs)}
 
 
-def reading(mean: float, lo: float, hi: float) -> str:
-    """The decision table of PLAN.md, for experience_memory - syntax_hint."""
+def reading(mean: float, lo: float, hi: float) -> tuple:
+    """(answer, decision, the addition it recommends): the table of PLAN.md, for experience_memory - syntax_hint."""
     if hi < MARGIN:
-        return ("the hint is enough: memory leads by less than 5 points" + (" and is even behind" if hi < 0 else "") +
-                ". We build no memory for this environment")
+        return ("the hint is enough: memory leads by less than 5 points" + (" and is even behind" if hi < 0 else ""),
+                "build no memory for this environment, write the rule into the prompt", "syntax_hint")
     if lo > 0 and mean >= MARGIN:
-        return "memory carries more than the form of commands: we keep it and test next which content helps"
+        return "memory beats this hint", "keep the memory, test next which content helps", "experience_memory"
     if lo > 0:
-        return "memory adds something, its size is not settled: the hint is the default, no memory is built for this gain"
-    return "not settled: we report the interval and change nothing, no extra chunks"
+        return ("memory adds something, its size is not settled",
+                "the hint is the default, build no memory for this gain", "syntax_hint")
+    return "not settled", "report the interval and change nothing, no extra chunks", None
+
+
+CUT_NOTE = (". NOTE: the shares of cut-off answers differ by more than 0.03 per step between memory and hint. A part of the "
+            "difference may come from the cut-offs. It must not be explained by content or by the form of commands")
 
 
 def decide(study: Study, chunks: list) -> dict:
     """`chunks` = [(run.json, records, problems found by check)]. Without eight good chunks of one registered model there
-    are numbers and no answer."""
+    are numbers and no answer. Chunks of different models or versions of the files are not put together at all."""
     cfgs = [cfg for cfg, _r, _b in chunks]
+    for field, what in (("model", "models"), ("files_sha256", "versions of the runner's files")):
+        if any(c.get(field) != cfgs[0].get(field) for c in cfgs):
+            raise SystemExit(f"these chunks were run with different {what}, so they are not put together")
     problems = [f"chunk {cfg['chunk']} failed the check ({len(bad)} problems)" for cfg, _r, bad in chunks if bad]
     if sorted(c["chunk"] for c in cfgs) != list(range(1, CHUNKS + 1)):
         problems.append(f"chunks {sorted(c['chunk'] for c in cfgs)}, needed 1-{CHUNKS} once each")
@@ -666,25 +746,28 @@ def decide(study: Study, chunks: list) -> dict:
     def diffs(x: str, y: str) -> list:
         return [(study.world.materials(t), won[c, t, x] - won[c, t, y])
                 for c, t, cond in sorted(won) if cond == x and (c, t, y) in won]
-    pairs = (PRIMARY, CONTROL, MEMORY_WORKS, ("syntax_hint", "none"), ("experience_memory", "none"), ("placebo", "none"))
-    found = {f"{x} - {y}": diffs(x, y) for x, y in pairs}
+    found = {f"{x} - {y}": diffs(x, y) for x, y in PAIRS}
     out = {"program": PROGRAM, "model": cfgs[0]["model"], "chunks": sorted(c["chunk"] for c in cfgs),
            "differences": {name: interval(d) for name, d in found.items() if len({g for g, _d in d}) > 1}}
     main, control, works = (out["differences"].get(" - ".join(p)) for p in (PRIMARY, CONTROL, MEMORY_WORKS))
     by = {c: [r for r in records if r["cond"] == c] for c in CONDS}
-    gap = abs(per_step(by[PRIMARY[0]], "untagged_not_cut_off") - per_step(by[PRIMARY[1]], "untagged_not_cut_off"))
-    if gap > FORMAT_GAP:
-        problems.append(f"the two compared conditions differ in answer format by {gap:.3f} per step")
+    if differ_by_more(by[PRIMARY[0]], by[PRIMARY[1]], "untagged_not_cut_off", FORMAT_GAP):
+        problems.append(f"the two compared conditions differ in answer format by more than {FORMAT_GAP} per 100 steps")
     base = sum(r["solved"] for r in by["none"]) / max(1, len(by["none"]))
     if not BAND[0] <= base <= BAND[1]:
         problems.append(f"without help {base:.2f} of the games are solved, outside {BAND[0]}-{BAND[1]}")
     if works and works["ci95"][0] <= 0:
         problems.append("memory is not shown to beat the filler here, so there is no gain to explain")
     out["problems"] = problems
-    out["answer"] = "no registered answer" if problems or not main else reading(main["mean"], *main["ci95"])
+    out["cut_off_per_step"] = cut_offs(records)
+    out["answer"] = "no registered answer"
     if main and control and not problems:
-        out["control"] = ("the hint beats the filler" if control["ci95"][0] > 0 else
-                          "the hint is not shown to beat the filler, so the form of commands is not shown to be the reason")
+        out["answer"], out["decision"], chosen = reading(main["mean"], *main["ci95"])
+        if chosen and out["differences"][f"{chosen} - none"]["ci95"][1] < 0:
+            out["decision"] = f"{chosen} is not recommended: the agent solves fewer games with it than without help"
+        if differ_by_more(by[PRIMARY[0]], by[PRIMARY[1]], "cut_off", CUT_GAP):
+            out["answer"] += CUT_NOTE
+        out["control"] = "the hint " + ("beats" if control["ci95"][0] > 0 else "is not shown to beat") + " the filler"
     out["description"] = describe(study, records)
     return out
 
@@ -713,6 +796,8 @@ def check(study: Study, folder: Path) -> tuple:
             bad.append(f"{key}: the replay gives won={env.won} after {n} steps with {refused} refused")
         elif not env.won and n != MAX_STEPS:
             bad.append(f"{key}: a lost game ends after {MAX_STEPS} steps, not {n}")
+        if not 1 <= r["steps"] <= MAX_STEPS:
+            bad.append(f"{key}: {r['steps']} steps, allowed are 1 to {MAX_STEPS}")
         if r["program"] != PROGRAM or r["chunk"] != cfg["chunk"] or r["depth"] != study.world.depth[target]:
             bad.append(f"{key}: the labels do not fit the chunk")
         if r["attempt"] != starts[key]:
@@ -746,6 +831,7 @@ def cmd_summary(a) -> int:
     study, folder = Study(T.load_world(a.recipes)), Path(a.folders[0])
     records, errors = read_records(folder), read_rows(folder, "errors")
     out = {"episodes": len(records), "conditions": describe(study, list(records.values())),
+           "cut_off_per_step": cut_offs(list(records.values())),
            "failed_starts": dict(collections.Counter(f"{x['key'][0]}: {x['kind']}" for x in errors)),
            "interrupted_starts": len(read_rows(folder, "starts")) - len(errors) - len(records),
            "lost_games": [{"cond": c, "target": t, "useless_steps": dict(causes(study.world, r).most_common())}
@@ -792,6 +878,9 @@ def main(argv=None) -> int:
             s.add_argument("--server", default="http://127.0.0.1:8001")
             s.add_argument("--model", default="Qwen/Qwen3.5-9B")
             s.add_argument("--parallel", type=int, default=24)
+        if name == "run":
+            s.add_argument("--tune-result", help="needed for Qwen3.5-9B: the folder of the `tune` run, or a https:// link "
+                           "to its posted result")
         if name in ("check", "summary", "decide"):
             s.add_argument("folders", nargs=1 if name == "summary" else "+")
     a = p.parse_args(argv)
