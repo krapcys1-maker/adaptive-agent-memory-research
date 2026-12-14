@@ -478,6 +478,40 @@ class EvidenceProvenanceTests(unittest.TestCase):
         self.assertEqual([update["id"]], [n["id"] for n in hit["notices"]])
         self.assertEqual("active", hit["notices"][0]["status"])
 
+    def test_a_twice_corrected_claim_keeps_its_notice_on_the_first_versions_report(self) -> None:
+        (self.root / "reports").mkdir()
+        for name in ("first", "later"):
+            (self.root / "reports" / f"{name}.md").write_text(
+                f"# {name} report\nThe quasar bridge was measured.", encoding="utf-8"
+            )
+        first = self.store.add(
+            kind="finding",
+            title="Quasar bridge",
+            summary="The quasar bridge helps.",
+            source_refs=["reports/first.md"],
+        )
+        second = self.store.supersede(
+            memory_id=first["id"],
+            reason="First correction.",
+            summary="The quasar bridge helps less.",
+            source_refs=["reports/later.md"],
+        )
+        third = self.store.supersede(
+            memory_id=second["id"],
+            reason="Second correction.",
+            summary="The quasar bridge does not help.",
+            status="retracted",
+            supersession_kind="correction",
+        )
+        hit = next(
+            h for h in self.store.search("quasar bridge measured", limit=50)
+            if h["id_or_path"] == "reports/first.md"
+        )
+        self.assertEqual([third["id"]], [n["id"] for n in hit["notices"]])
+        # The notice still describes the directly replaced claim.
+        self.assertEqual(second["id"], hit["notices"][0]["supersedes"])
+        self.assertEqual("Quasar bridge", hit["notices"][0]["scope"])
+
     def test_a_report_without_a_correction_has_no_notices(self) -> None:
         self._report_with_claims()
         hit = next(
