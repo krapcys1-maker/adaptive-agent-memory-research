@@ -38,11 +38,18 @@ class Server:
 
     def __init__(self):
         self.replies, self.requests = [], 0
+        self.healthy, self.version, self.root = True, "0.33.0", "some/model"
         outer = self
 
         class H(http.server.BaseHTTPRequestHandler):
             def log_message(self, *a):
                 pass
+
+            def do_GET(self):
+                if self.path == "/health":
+                    return self.reply(200 if outer.healthy else 500, {})
+                self.reply(200, {"version": outer.version} if self.path == "/version" else
+                           {"data": [{"id": "m", "root": outer.root}]})
 
             def do_POST(self):
                 body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
@@ -241,10 +248,42 @@ def test_batch_interleaves_arms_and_mixes_types():
         M.check_jobs([{**jobs[0], "task": "valid_seen/x/y", "unit": "rel1~valid_seen/x/y"}])
 
 
-def fake_episode(fail=()):
+class InProcessPool:
+    """Stand-in for the process pool (no fork on Windows): runs the real runner and the real V6 loop in this process."""
+    made: dict = {}
+
+    def __init__(self, n, **kw):
+        InProcessPool.made = dict(kw, n=n)
+        kw["initializer"](*kw["initargs"])
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        pass
+
+    def apply_async(self, f, args, callback, error_callback):
+        callback(f(*args))
+
+
+@pytest.fixture()
+def run(lab, tmp_path, monkeypatch):
+    """run(*extra) plays a batch of two games through the command line and returns the exit code."""
+    monkeypatch.setattr(M, "get_context", lambda kind: types.SimpleNamespace(Pool=InProcessPool))
+    batch, card = ["--batch", str(tmp_path / "b.jsonl")], str(tmp_path / "card.json")
+    M.main(["batch", "--games", "2", "--out", batch[1]])
+    assert M.main(["card", *batch, "--out", card]) == 0
+
+    def play(*extra):
+        return M.main(["run", *batch, "--card", card, "--out", str(tmp_path / "r.jsonl"), "--data-root", "x", *extra])
+    play.out = str(tmp_path / "r.jsonl")
+    return play
+
+
+def fake_episode(fail=(), kind="episode"):
     def submit(j, callback):
         ident = {k: j[k] for k in ("unit", "arm", "seed")}
-        callback({**ident, "error": "ServerError('down')"} if M.key(j) in fail
+        callback({**ident, "error": "ServerError('down')", "kind": kind} if M.key(j) in fail
                  else {**ident, "solved": True, "metrics": {"attempt": j["attempt"]}})
     return submit
 
@@ -257,6 +296,7 @@ def test_interrupted_run_resumes_without_repeating_or_losing_jobs(tmp_path):
     assert reason == "STOP file" and errors == 1 and written == len(M.read_jsonl(out)) < 11
     with open(out, "a", encoding="utf-8") as f:
         f.write('{"unit": "cut off by a cra')                                     # a crash in the middle of a line
+    M.repair_tail(out)
     have = {M.key(r) for r in M.read_jsonl(out)}
     assert M.run_jobs(fake_episode(), [j for j in jobs if M.key(j) not in have], out, 2)[1:] == (0, None)
     recs = M.read_jsonl(out)
@@ -271,41 +311,109 @@ def test_a_dead_server_stops_the_run_instead_of_using_up_the_jobs(tmp_path):
     assert (written, reason) == (0, "server") and errors < 10
 
 
-def test_records_made_with_other_settings_or_code_are_refused(tmp_path):
-    M.main(["batch", "--games", "1", "--out", str(tmp_path / "b.jsonl")])
-    (tmp_path / "r.jsonl").write_text(json.dumps({"unit": "u", "arm": "placebo", "seed": 0, "metrics": {}}) + "\n")
+@pytest.mark.parametrize("suffix", ["", ".started.jsonl", ".errors.jsonl"])
+@pytest.mark.parametrize("tail, kept", [('{"a": 2}', True), ('{"a": 2', False), ('{"a": "\\u00', False), ("2", False)])
+def test_the_end_of_every_file_is_repaired(tmp_path, suffix, tail, kept):
+    path = str(tmp_path / "r.jsonl") + suffix
+    pathlib.Path(path).write_bytes(b'{"a": 1}\n' + tail.encode())
+    M.repair_tail(path)
+    M.repair_tail(path)                                                             # a second time changes nothing
+    assert pathlib.Path(path).read_bytes() == b'{"a": 1}\n' + (b'{"a": 2}\n' if kept else b"")
+
+
+def test_resuming_keeps_a_complete_last_record_and_repairs_both_logs(run):
+    """The case of the plan review: the last record lost only its newline. It used to be read as done and then cut off."""
+    assert run("--limit", "5") == 6
+    before = M.read_jsonl(run.out)
+    for suffix, tail in (("", ""), (".started.jsonl", '{"unit": "cut o'), (".errors.jsonl", '{"unit": "cut o')):
+        path = pathlib.Path(run.out + suffix)
+        path.write_bytes(path.read_bytes().rstrip(b"\n") + (b"\n" if tail and path.stat().st_size else b"") + tail.encode())
+    assert run() == 0
+    recs = M.read_jsonl(run.out)
+    assert len(recs) == 8 == len({M.key(r) for r in recs}) and recs[:5] == before
+    assert len(M.read_jsonl(run.out + ".started.jsonl")) == 8 and M.read_jsonl(run.out + ".errors.jsonl") == []
+
+
+def test_records_made_with_other_settings_or_code_are_refused(run):
+    pathlib.Path(run.out).write_text(json.dumps({"unit": "u", "arm": "placebo", "seed": 0, "metrics": {}}) + "\n")
     with pytest.raises(SystemExit, match="other settings or code"):
-        M.main(["run", "--batch", str(tmp_path / "b.jsonl"), "--out", str(tmp_path / "r.jsonl"), "--data-root", "x"])
+        run()
 
 
-def test_workers_are_replaced_after_20_episodes_and_every_record_has_the_counters(lab, tmp_path, monkeypatch):
-    """The pool is a stand-in that runs in this process (no fork on Windows), with the real runner and V6 loop."""
-    seen = {}
+def test_a_resumed_run_needs_the_same_server_version_weights_and_step_limit(lab, tmp_path, monkeypatch):
+    weights = tmp_path / "model"
+    meta = weights / ".cache" / "huggingface" / "download"
+    meta.mkdir(parents=True)
+    (weights / "model.safetensors").write_bytes(b"weights")
+    (meta / "model.safetensors.metadata").write_text("8591804\netag\n1\n")
+    lab.root = str(weights)
+    monkeypatch.setattr(M, "get_context", lambda kind: types.SimpleNamespace(Pool=InProcessPool))
+    b, c, o = (str(tmp_path / x) for x in ("b.jsonl", "c.json", "r.jsonl"))
+    M.main(["batch", "--games", "1", "--out", b])
+    M.main(["card", "--batch", b, "--out", c])
+    card = json.loads(pathlib.Path(c).read_text())
+    assert card["vllm_version"] == "0.33.0" and card["weights"]["revision"] == ["8591804"]
+    assert card["settings"]["max_steps"] == 20                                      # the plan's limit is the default
+    go = ["run", "--batch", b, "--card", c, "--out", o, "--data-root", "x"]
+    assert M.main(go + ["--limit", "1"]) == 6
+    lab.version = "0.34.0"
+    with pytest.raises(SystemExit, match="vllm_version differs"):
+        M.main(go)
+    lab.version = "0.33.0"
+    (weights / "model.safetensors").write_bytes(b"changed")
+    with pytest.raises(SystemExit, match="weights differs"):
+        M.main(go)
+    (weights / "model.safetensors").write_bytes(b"weights")
+    with pytest.raises(SystemExit, match="settings differs"):
+        M.main(go + ["--max-steps", "50"])
+    assert M.main(go) == 0
 
-    class Pool:
-        def __init__(self, n, **kw):
-            seen.update(kw, n=n)
 
-        def __enter__(self):
-            return self
+def test_no_card_without_a_server(tmp_path, monkeypatch):
+    monkeypatch.setitem(A.CFG, "base_url", "http://127.0.0.1:9")
+    M.main(["batch", "--games", "1", "--out", str(tmp_path / "b.jsonl")])
+    assert M.main(["card", "--batch", str(tmp_path / "b.jsonl"), "--out", str(tmp_path / "c.json")]) == 1
+    assert not (tmp_path / "c.json").exists()
 
-        def __exit__(self, *exc):
-            pass
 
-        def apply_async(self, f, args, callback, error_callback):
-            callback(f(*args))
-
-    monkeypatch.setattr(M, "get_context", lambda kind: types.SimpleNamespace(Pool=Pool))
-    M.main(["batch", "--games", "2", "--out", str(tmp_path / "b.jsonl")])
-    run = ["run", "--batch", str(tmp_path / "b.jsonl"), "--out", str(tmp_path / "r.jsonl"), "--data-root", "x"]
+def test_workers_are_replaced_after_20_episodes_and_every_record_has_the_counters(run, lab):
     lab.replies = ["", 500, "", 500]                      # the first answer fails for good: that episode is an error
-    assert M.main(run) == 6 and seen["maxtasksperchild"] == 20
-    recs = M.read_jsonl(str(tmp_path / "r.jsonl"))
+    assert run() == 6 and InProcessPool.made["maxtasksperchild"] == 20
+    recs = M.read_jsonl(run.out)
     assert len(recs) == 7 and all({"multi_action_answers", "empty_retries"} <= r["metrics"].keys() for r in recs)
-    assert M.main(run) == 0                                # the same command plays only the failed episode again
-    recs = M.read_jsonl(str(tmp_path / "r.jsonl"))
+    assert run() == 0                                      # the same command plays only the failed episode again
+    recs = M.read_jsonl(run.out)
     assert len(recs) == 8 and [r["metrics"]["attempt"] for r in recs] == [1] * 7 + [2]
-    assert sum(X.errors_by_arm(str(tmp_path / "r.jsonl")).values()) == 1
+    assert sum(v["episode errors"] for v in X.tries_by_arm(run.out).values()) == 1
+
+
+def test_an_episode_that_fails_three_times_is_given_up(run, lab):
+    for code in (6, 6, 7, 7):
+        lab.replies = [""] * 4                             # always the same job: the only one left after the first pass
+        assert run() == code
+        last = lab.requests
+    assert len(M.read_jsonl(run.out)) == 7 and len(M.read_jsonl(run.out + ".errors.jsonl")) == 3
+    assert run() == 7 and lab.requests == last             # nothing is played a fourth time
+
+
+def test_a_dead_server_uses_up_no_try(run, lab):
+    lab.healthy = False
+    for _ in range(4):
+        lab.replies = [500] * 4
+        assert run("--limit", "1") == 3                    # restart the server, then run again
+    assert {e["kind"] for e in M.read_jsonl(run.out + ".errors.jsonl")} == {"infrastructure"} and not M.used_up(run.out)
+    lab.healthy = True
+    assert run() == 0 and len(M.read_jsonl(run.out)) == 8
+    assert sum(v["infrastructure errors"] for v in X.tries_by_arm(run.out).values()) == 4
+
+
+def test_an_interrupted_start_is_counted_apart_and_uses_up_no_try(run):
+    job1 = M.read_jsonl(run.out.replace("r.jsonl", "b.jsonl"))[0]
+    line = json.dumps({**{k: job1[k] for k in ("unit", "arm", "seed")}, "attempt": 1}) + "\n"
+    pathlib.Path(run.out + ".started.jsonl").write_text(line * 5, encoding="utf-8")
+    assert run() == 0
+    n = X.tries_by_arm(run.out)
+    assert n[job1["arm"]] == {"episode errors": 0, "infrastructure errors": 0, "interrupted": 5}
 
 
 def test_status_shows_no_results(tmp_path, capsys):
@@ -318,7 +426,7 @@ def test_status_shows_no_results(tmp_path, capsys):
 
 
 # --- analysis --------------------------------------------------------------------------------------------------------
-def synthetic(rates, early=None, seed=7, by_hint=None):
+def synthetic(rates, early=None, seed=7, by_hint=None, max_steps=20):
     """Full set of records; every arm wins a game if the game's own draw is below the arm's rate (nested wins)."""
     rng, tab, recs = random.Random(seed), M.load_table(), []
     for t in UNITS:
@@ -331,6 +439,7 @@ def synthetic(rates, early=None, seed=7, by_hint=None):
             recs.append({"unit": f"rel1~{t}", "arm": a, "seed": 0, "solved": won, "actions": [first] + ["look"] * 9,
                          "memory_sources": [] if a == "placebo" else [row["source_1"], row["source_2"]],
                          "metrics": {"won": won, "won_step": 10 if won else None, "steps": 10, "attempt": 1,
+                                     "max_steps": max_steps,
                                      "untagged_not_truncated": 0, "truncated": 0, "multi_action_answers": 0,
                                      "multi_action_conflicts": 0, "invalid_actions": 0, "empty_retries": 0}})
     return recs
@@ -350,23 +459,140 @@ def test_the_where_to_look_world_is_read_as_such():
              "random_other_type": {True: .27, False: .27}}
     o = X.analyse(synthetic({a: .24 for a in M.ARMS}, by_hint=hints, early={
         "placebo": .2, "random_other_type": .22, "random_same_type": .28, "retrieved_task": .45}))
-    assert o["checks"]["problems"] == [] and o["reading_of_the_explanation"] == "supported: where to look"
+    assert o["checks"]["problems"] == [] and o["reading_of_the_explanation"] == "consistent with the place explanation"
+    assert o["practical_answer"].startswith("advantage (") and o["decision"].startswith("row 2")
     assert sum(c["n"] for c in o["by_place_hint_of_both_arms"]["retrieved_task - random_same_type"].values()) == 300
-    assert sum(v["share"] for v in o["shares_of_the_gain"].values()) == pytest.approx(1, abs=0.002)
+    assert sum(v["share"] for v in o["decomposition"]["steps"].values()) == pytest.approx(1, abs=0.002)
     d = [c["diff"] for c in o["primary"].values()]
     assert sum(d) == pytest.approx(o["checks"]["retrieved_task - placebo"]["diff"], abs=0.001)
 
 
-def test_the_syntax_and_plan_world_rejects_the_explanation():
+def test_the_syntax_and_plan_world():
     r = {"placebo": .24, "random_other_type": .30, "random_same_type": .47, "retrieved_task": .47}
     o = X.analyse(synthetic(r))
-    assert o["reading_of_the_explanation"].startswith("rejected")
-    assert o["primary"]["random_same_type - random_other_type"]["reading"].startswith("positive")
+    assert o["reading_of_the_explanation"] == "inconsistent with the place explanation"
+    assert o["practical_answer"].startswith("tuning not worth it") and o["decision"].startswith("row 4")
+    assert o["primary"]["random_same_type - random_other_type"]["reading"] == "positive"
 
 
 def test_a_run_without_the_known_effect_is_not_read():
     o = X.analyse(synthetic({a: .3 for a in M.ARMS}))
-    assert o["reading_of_the_explanation"].startswith("not read")
+    assert all(o[k].startswith("not read") for k in ("reading_of_the_explanation", "practical_answer"))
+    assert o["decision"].startswith("row 0")
+
+
+def test_the_practical_answer_names_what_is_excluded():
+    assert X.practical([0.01, 0.18]) == "advantage (excluded: an advantage above +0.180)"
+    assert X.practical([-0.06, 0.099]).startswith("tuning not worth it") and X.practical([-0.06, 0.1]).startswith("open")
+    assert X.practical([-0.11, 0.119]) == "open (excluded: an advantage above +0.119)"      # used to be "equivalent"
+    assert X.reading([-0.11, 0.119]).startswith("open") and X.reading(None) == X.practical(None) == "cannot be computed"
+
+
+def test_the_explanation_is_inconsistent_only_if_a_large_early_difference_is_excluded():
+    c, early = {"ci": [-0.07, 0.08]}, lambda lo, hi: {"ci": [lo, hi], "diff": (lo + hi) / 2}
+    assert X.explanation(c, early(-0.04, 0.09), 0.0).startswith("inconsistent")
+    assert X.explanation(c, early(-0.06, 0.12), 0.0) == "open"               # the point estimate, +0.03, is not enough
+    assert X.explanation({"ci": [-0.03, 0.11]}, early(-0.04, 0.09), 0.0) == "open"
+    assert X.explanation({"ci": [0.01, 0.2]}, early(0.01, 0.2), 0.07) == "open"
+    assert X.explanation({"ci": [0.01, 0.2]}, early(0.01, 0.2), None) == "open"
+
+
+def test_every_combination_of_readings_has_one_decision():
+    words = ("positive", "negative", "open (x)")
+    for c1 in words:
+        for c2 in words:
+            for c3 in words:
+                for practical in ("tuning not worth it (x)", "open (x)"):
+                    for problems in ([], ["x"]):
+                        o = {"primary": {f"{x} - {y}": {"reading": w} for (x, y), w in zip(X.PRIMARY, (c1, c2, c3))},
+                             "checks": {"problems": problems}, "reading_of_the_explanation": "open",
+                             "practical_answer": "advantage (x)" if c1 == "positive" else practical}
+                        row = X.decision(o).split(":")[0][4:]
+                        want = "0" if problems else "1" if c1 == "negative" else "3" if c1 == "positive" else \
+                            "default" if practical[0] == "o" or "positive" not in (c2, c3) else \
+                            "4" if c2 == "positive" else "5"
+                        assert row == want
+
+
+def test_a_gain_that_comes_from_the_object_alone_is_visible_as_such():
+    """The counterexample of the plan review: nothing here depends on the place. All arms win the first 96 games; in
+    heating games an arm also wins, and takes early, if a shown walkthrough has the right object. The rule for the
+    explanation passes, so it must not claim a cause, and the table by place and object must show where the gain is."""
+    tab, recs = M.load_table(), synthetic({a: 0 for a in M.ARMS})
+    for r in recs:
+        t = r["unit"].split("~")[1]
+        same = r["arm"] != "placebo" and int(tab[(t, r["arm"])]["same_object"]) > 0
+        won = t in UNITS[:96] or (same and "pick_heat" in t)
+        r.update(solved=won, actions=[f"take {M.parts(t)['object']} 1 from desk 1" if won else "look"] + ["look"] * 9)
+        r["metrics"].update(won=won, won_step=10 if won else None)
+    o = X.analyse(recs)
+    assert [o["solved_20"][a][0] for a in ("retrieved_task", "random_same_type", "placebo")] == [142, 114, 96]
+    assert o["place_hint_test"]["difference"] == 0.0969
+    assert o["reading_of_the_explanation"] == "consistent with the place explanation"
+    name = "retrieved_task - random_same_type"
+    cells = {k: v["contrasts"][name] for k, v in o["by_place_and_object_of_retrieved_task"].items()}
+    assert {k: c["n"] for k, c in cells.items()} == {
+        "right place, same object": 175, "right place, other object": 23,
+        "wrong place, same object": 84, "wrong place, other object": 18}
+    assert cells["right place, same object"]["diff"] > 0.1 and cells["right place, other object"]["diff"] <= 0
+
+
+def test_only_measured_step_limits_are_reported(capsys):
+    r = {"placebo": .24, "random_other_type": .3, "random_same_type": .36, "retrieved_task": .47}
+    o = X.analyse(synthetic(r))
+    assert o["solved_50"] == "not measured" and {c["at_50"] for c in o["primary"].values()} == {"not measured"}
+    X.show(o)
+    assert "solved within 50 steps: not measured" in capsys.readouterr().out
+    assert X.analyse(synthetic(r, max_steps=50))["solved_50"]["placebo"][1] == 300
+    with pytest.raises(ValueError, match="one step limit"):
+        X.analyse(synthetic(r)[:600] + synthetic(r, max_steps=50)[600:])
+
+
+def test_a_take_the_game_refused_is_no_pickup(capsys):
+    recs = synthetic({"placebo": .24, "random_other_type": .3, "random_same_type": .36, "retrieved_task": .47})
+    o = X.analyse(recs)
+    assert o["object_picked_up_20"] == "not measured"                      # actions alone do not tell
+    replay = [{"unit": r["unit"], "arm": r["arm"], "ok": True, "target_pickup_step": 4 if r["solved"] else None}
+              for r in recs]
+    o = X.analyse(recs, replay)
+    X.show(o)
+    k = o["solved_20"]["retrieved_task"][0]
+    assert o["object_picked_up_20"]["won_if_picked_up"]["retrieved_task"] == [k, k]
+    assert o["object_tried_by_step_5"]["tried"]["retrieved_task"][0] != k
+    assert o["checks"]["replay"]["take_sent_but_object_not_picked_up"] > 0 and not o["checks"]["problems"]
+    assert X.analyse(recs, replay[:-1])["checks"]["problems"] == ["the CPU replay does not reproduce every episode"]
+
+
+def test_empty_subsets_cannot_be_computed(capsys):
+    recs = synthetic({"placebo": .24, "random_other_type": .3, "random_same_type": .36, "retrieved_task": .47})
+    for r in recs:
+        r["metrics"]["attempt"] = 2                        # every game was restarted: the subset without them is empty
+    o = X.analyse(recs)
+    assert o["sensitivity"]["no restarted episode"]["retrieved_task - placebo"]["diff"] is None
+    X.show(o)
+    assert "cannot be computed" in capsys.readouterr().out
+
+
+def test_the_parts_of_the_gain_add_up_when_an_episode_is_missing(capsys):
+    recs = synthetic({"placebo": .24, "random_other_type": .3, "random_same_type": .36, "retrieved_task": .47})
+    lost = next(i for i, r in enumerate(recs) if r["arm"] == "random_same_type" and not r["solved"] and
+                recs[i + 1 - i % 4]["solved"])
+    o = X.analyse(recs[:lost] + recs[lost + 1:])
+    d = o["decomposition"]
+    assert d["common_games"] == 299 and sum(v["games"] for v in d["steps"].values()) == d["total_games"]
+    X.show(o)
+    text = capsys.readouterr().out
+    assert "with every missing episode counted against / for" in text and "on the 299 games" in text
+
+
+def test_simulated_games_behave_like_the_measured_ones():
+    games, rng = UNITS, random.Random(5)
+    win = early = same = 0.0
+    for _ in range(60):
+        w, e = X.simulate(games, lambda t: ((.1, .28, .36), (.1, .30, .28)), rng)
+        dw, share, _ratio = X.spread(*w)
+        win, same, early = win + sum(dw.values()) / 300 / 60, same + share / 60, early + X.corr(dw, X.spread(*e)[0]) / 60
+    assert win == pytest.approx(.1, abs=.02) and same == pytest.approx(.28, abs=.02) and early == pytest.approx(.41, abs=.04)
 
 
 def test_missing_episodes_are_reported_and_an_unfinished_run_is_refused(tmp_path):

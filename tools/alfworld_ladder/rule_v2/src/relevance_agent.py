@@ -23,11 +23,16 @@ What `run` does differently from `rule_agent.py run`, without editing any earlie
   last pair (found by @2018cx, #240). `multi_action_conflicts` counts those whose pairs differ;
 - every start of a job is logged, so an episode that was started again after an interruption can be recognised;
 - a STOP file or `--max-hours` stops new episodes and lets the running ones finish, so long episodes are not cut off;
-- if many episodes fail in a row, the run stops with exit code 3 instead of using up the job list.
+- an episode that ended in an error is played at most three times. A failure of the infrastructure (the server does
+  not answer its health check, a worker process died) is logged apart and uses up none of the three;
+- if many episodes fail in a row, or the server died, the run stops with exit code 3: restart the server, run again;
+- `run` compares the live server with `card.json`: another vLLM version or other weights are refused.
 
     python relevance_agent.py blocks --tokenizer <model folder>/tokenizer.json     # rebuilds the table, CPU only
     python relevance_agent.py batch --out batch.jsonl
-    python relevance_agent.py run --batch batch.jsonl --out records.jsonl --data-root $ALFWORLD_DATA/json_2.1.1
+    python relevance_agent.py card --batch batch.jsonl --out card.json             # once, with the server running
+    python relevance_agent.py run --batch batch.jsonl --card card.json --out records.jsonl \\
+        --data-root $ALFWORLD_DATA/json_2.1.1                                      # the same command resumes
     python relevance_agent.py status --batch batch.jsonl --records records.jsonl   # progress and format, no results
     python relevance_agent.py replay --records records.jsonl --data-root $ALFWORLD_DATA/json_2.1.1   # CPU
 """
@@ -46,6 +51,7 @@ import random
 import re
 import sys
 import time
+import urllib.request
 from multiprocessing import get_context
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -90,6 +96,8 @@ PINS = {
     "rule_v2/data/relevance_blocks.csv": TABLE_SHA256,
 }
 EPISODES_PER_WORKER = 20          # TextWorld keeps a 34.7 MB library copy per loaded game until the process exits
+MAX_TRIES = 3                     # plays of a job that end in an error of the episode itself
+LOGS = ("", ".started.jsonl", ".errors.jsonl")
 _PAIR = re.compile(r"<action>(.*?)</action>", re.S)
 
 
@@ -236,6 +244,17 @@ R.select = select                 # rule_agent.episode looks both up at call tim
 A.chat = chat
 
 
+def server_alive() -> bool:
+    """vLLM's health check: False when the server is gone or its engine died."""
+    for wait in (10, 30):
+        try:
+            with urllib.request.urlopen(A.CFG["base_url"] + "/health", timeout=wait) as r:
+                return r.status == 200
+        except Exception:  # noqa: BLE001  any failure of the check counts as "not alive"
+            continue
+    return False
+
+
 def episode(job: dict) -> dict:
     STEP.update(multi=0, conflict=0, samples=[], answers=[])
     rec = R.episode({k: job[k] for k in ("unit", "task", "arm", "seed")})
@@ -246,6 +265,8 @@ def episode(job: dict) -> dict:
             name = hashlib.sha256(f"{rec['unit']}|{rec['arm']}".encode()).hexdigest()[:16] + ".json"
             with open(os.path.join(job["answers_dir"], name), "w", encoding="utf-8") as f:
                 json.dump({"unit": rec["unit"], "arm": rec["arm"], "answers": STEP["answers"]}, f)
+    else:
+        rec["kind"] = "episode" if server_alive() else "infrastructure"
     return rec
 
 
@@ -309,22 +330,40 @@ def read_jsonl(path: str) -> list:
     return out
 
 
-def cut_partial_line(path: str) -> None:
-    """Remove a last line without its newline, so that the next record does not get glued to it."""
-    if os.path.exists(path):
-        with open(path, "rb+") as f:
-            data = f.read()
-            if data and not data.endswith(b"\n"):
-                f.truncate(data.rfind(b"\n") + 1)
+def repair_tail(path: str) -> None:
+    """Make the file end with a newline before anything is read or added. A last line that is a complete JSON object
+    only lost its newline and is kept; anything else there was cut off by a crash and is removed."""
+    if not os.path.exists(path):
+        return
+    with open(path, "rb+") as f:
+        data = f.read()
+        if not data or data.endswith(b"\n"):
+            return
+        start = data.rfind(b"\n") + 1
+        try:
+            whole = isinstance(json.loads(data[start:]), dict)
+        except ValueError:
+            whole = False
+        if whole:
+            f.write(b"\n")
+        else:
+            f.truncate(start)
+
+
+def used_up(out: str) -> set:
+    """Jobs that ended in an error of the episode itself three times. They are not played again."""
+    n = collections.Counter(key(e) for e in read_jsonl(out + ".errors.jsonl") if e.get("kind") != "infrastructure")
+    return {k for k, v in n.items() if v >= MAX_TRIES}
 
 
 def run_jobs(submit, todo: list, out: str, parallel: int, should_stop=lambda: None, wait_s: float = 7200) -> tuple:
     """Keep `parallel` episodes in flight until the list is used up or a reason to stop appears; then let the running
-    ones finish. `submit(job, callback)` starts one job. Returns (written, errors, reason)."""
+    ones finish. `submit(job, callback)` starts one job. Returns (written, errors, reason); the reason is "server" if
+    the infrastructure failed or many episodes failed in a row."""
     done: queue.Queue = queue.Queue()
     starts = collections.Counter(key(x) for x in read_jsonl(out + ".started.jsonl"))
     pending, busy, written, errors, streak, reason = list(reversed(todo)), 0, 0, 0, 0, None
-    cut_partial_line(out)
+    infra = 0
     with open(out, "a", encoding="utf-8", newline="\n") as f, \
             open(out + ".errors.jsonl", "a", encoding="utf-8", newline="\n") as fe, \
             open(out + ".started.jsonl", "a", encoding="utf-8", newline="\n") as fs:
@@ -352,13 +391,14 @@ def run_jobs(submit, todo: list, out: str, parallel: int, should_stop=lambda: No
             r["finished_utc"] = _now()
             if "error" in r:
                 errors, streak = errors + 1, streak + 1
+                infra += r.get("kind") == "infrastructure"
                 put(fe, r)
                 if streak >= parallel:
                     reason = reason or "server"
             else:
                 written, streak = written + 1, 0
                 put(f, r)
-    return written, errors, reason
+    return written, errors, reason or ("server" if infra else None)
 
 
 def _now() -> str:
@@ -370,13 +410,58 @@ def settings(a) -> dict:
             "temperature": A.CFG["temperature"], "max_tokens": A.CFG["max_tokens"], "min_tokens": A.CFG["min_tokens"]}
 
 
+def served_weights() -> dict | None:
+    """What the server loaded: for a local model folder the Hugging Face revision and the SHA-256 of each weight file,
+    read from the files themselves; for any other name only the name."""
+    try:
+        with urllib.request.urlopen(A.CFG["base_url"] + "/v1/models", timeout=30) as r:
+            root = json.load(r)["data"][0].get("root")
+    except Exception:  # noqa: BLE001  no server: the caller refuses to go on
+        return None
+    out = {"root": root}
+    if root and os.path.isdir(root):
+        files = sorted(x for x in os.listdir(root) if x.endswith(".safetensors"))
+        out["sha256"] = {x: _sha256_big(os.path.join(root, x)) for x in files}
+        meta = [os.path.join(root, ".cache", "huggingface", "download", x + ".metadata") for x in files]
+        out["revision"] = sorted({open(m, encoding="utf-8").readline().strip() for m in meta if os.path.exists(m)})
+    return out
+
+
+def _sha256_big(path: str) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        while chunk := f.read(1 << 24):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def make_card(a, runner: str) -> dict:
+    return {"program": PROGRAM, "runner_sha256": R.sha256(os.path.join(HERE, "relevance_agent.py")), "runner": runner,
+            "instrument_sha256": PINS, "settings": settings(a), "parallel": a.parallel,
+            "batch_sha256": R.sha256(a.batch), **R.server_info(), "weights": served_weights(), "written": _now()}
+
+
+def check_card(a, runner: str) -> None:
+    """A resumed run must have the batch, settings, vLLM version and weights of the run that was started."""
+    with open(a.card, encoding="utf-8") as f:
+        card = json.load(f)
+    now = make_card(a, runner)
+    for k in ("runner", "settings", "batch_sha256", "vllm_version", "weights"):
+        if not now[k] or card.get(k) != now[k]:
+            raise ValueError(f"{k} differs from {a.card}: it has {card.get(k)}, now {now[k]}")
+
+
 def cmd_run(a) -> int:
-    """Exit code: 0 every job has a record; 3 many failures in a row (restart the server, run again); 5 stopped on
-    request; 6 the list was played but some jobs ended in errors (run again)."""
+    """Exit code: 0 every job has a record; 3 the server died or many episodes failed in a row (restart the server, run
+    again); 5 stopped on request; 6 some jobs have no record yet (run again); 7 the only jobs without a record failed
+    three times, so the run is over."""
     try:
         runner = check_instrument()
         jobs = read_jsonl(a.batch)
         check_jobs(jobs)
+        check_card(a, runner)
+        for suffix in LOGS:
+            repair_tail(a.out + suffix)
         want = {**settings(a), "runner": runner}
         have = set()
         for r in read_jsonl(a.out):
@@ -387,12 +472,14 @@ def cmd_run(a) -> int:
             have.add(key(r))
     except (ValueError, KeyError, OSError) as e:
         sys.exit(f"config error: {e}")
-    todo = [j for j in jobs if key(j) not in have]
+    given_up = used_up(a.out) - have
+    todo = [j for j in jobs if key(j) not in have | given_up]
     if a.limit:
         todo = todo[: a.limit]
-    print(f"{_now()} {len(jobs)} jobs, {len(have)} recorded, running {len(todo)} with {a.parallel} in parallel", flush=True)
+    print(f"{_now()} {len(jobs)} jobs, {len(have)} recorded, {len(given_up)} given up after {MAX_TRIES} tries, "
+          f"running {len(todo)} with {a.parallel} in parallel", flush=True)
     if not todo:
-        return 0
+        return 7 if given_up else 0
     if a.answers_dir:
         os.makedirs(a.answers_dir, exist_ok=True)
     stop_file, t0 = a.out + ".STOP", time.time()
@@ -409,12 +496,14 @@ def cmd_run(a) -> int:
             job = {**job, "runner": runner, "answers_dir": a.answers_dir}
             ident = {k: job[k] for k in ("unit", "arm", "seed")}
             p.apply_async(episode, (job,), callback=callback,
-                          error_callback=lambda e: callback({**ident, "error": f"worker: {e!r}"[:300]}))
+                          error_callback=lambda e: callback({**ident, "error": f"worker: {e!r}"[:300],
+                                                                  "kind": "infrastructure"}))
         written, errors, reason = run_jobs(submit, todo, a.out, a.parallel, should_stop)
     print(f"{_now()} wrote {written}, errors {errors}, stopped by: {reason}", flush=True)
     if reason:
         return 5 if reason in ("STOP file", "--max-hours") else 3
-    return 6 if errors else 0
+    left = {key(j) for j in jobs} - {key(r) for r in read_jsonl(a.out)}
+    return 0 if not left else 7 if left <= used_up(a.out) else 6
 
 
 def cmd_batch(a) -> int:
@@ -454,9 +543,11 @@ def cmd_status(a) -> int:
     jobs, recs = read_jsonl(a.batch), read_jsonl(a.records)
     starts, errs = read_jsonl(a.records + ".started.jsonl"), read_jsonl(a.records + ".errors.jsonl")
     have = {key(r) for r in recs}
-    print(f"{len(have)}/{len(jobs)} records; {len(starts)} starts, {len(errs)} errors")
-    for e, n in collections.Counter(x["error"][:60] for x in errs).most_common(5):
-        print(f"  error x{n}: {e}")
+    print(f"{len(have)}/{len(jobs)} records; {len(starts)} starts, {len(errs)} errors, "
+          f"{len(starts) - len(recs) - len(errs)} starts without an end (running or interrupted); "
+          f"{len(used_up(a.records) - have)} jobs given up after {MAX_TRIES} tries")
+    for (kind, e), n in collections.Counter((x.get("kind"), x["error"][:60]) for x in errs).most_common(5):
+        print(f"  {kind} error x{n}: {e}")
     for arm in ALL_ARMS:
         ms = [r["metrics"] for r in recs if r["arm"] == arm]
         if ms:
@@ -468,14 +559,15 @@ def cmd_status(a) -> int:
 
 
 def cmd_card(a) -> int:
-    """The card of the run, written when it starts: instrument digests, settings, server and GPU."""
-    card = {"program": PROGRAM, "runner_sha256": R.sha256(os.path.join(HERE, "relevance_agent.py")),
-            "runner": check_instrument(), "instrument_sha256": PINS, "settings": settings(a), "parallel": a.parallel,
-            "batch_sha256": R.sha256(a.batch), **R.server_info(), "written": _now()}
+    """The card of the run, written when it starts: instrument digests, settings, server, weights and GPU."""
+    card = make_card(a, check_instrument())
+    if not card["vllm_version"] or not card["weights"]:
+        print("no card written: the vLLM server does not answer")
+        return 1
     with open(a.out, "w", encoding="utf-8", newline="\n") as f:
         json.dump(card, f, indent=1)
-    print(f"card -> {a.out}; vLLM {card['vllm_version']}, {card['gpu']}")
-    return 0 if card["vllm_version"] else 1
+    print(f"card -> {a.out}; vLLM {card['vllm_version']}, {card['gpu']}, weights {card['weights']}")
+    return 0
 
 
 # --- CPU replay ------------------------------------------------------------------------------------------------------
@@ -539,9 +631,10 @@ def main(argv=None) -> int:
         s.add_argument("--out", required=True)
         s.add_argument("--prompt", choices=R.PROMPTS, default="v6")
         s.add_argument("--t-star", type=int, default=20)
-        s.add_argument("--max-steps", type=int, default=50)
+        s.add_argument("--max-steps", type=int, default=20)
         s.add_argument("--parallel", type=int, default=16)
         if name == "run":
+            s.add_argument("--card", required=True, help="written by `card`; the server must still match it")
             s.add_argument("--data-root", required=True, help="the json_2.1.1 folder alfworld-download created")
             s.add_argument("--max-hours", type=float, help="start no new episode after this many hours")
             s.add_argument("--limit", type=int, help="play at most N jobs now")

@@ -25,7 +25,9 @@ OLD_4B = os.path.join(REPO, "data", "contrib", "rulev2-qwen3-4b-krapcys1-maker-b
 OLD_V6 = os.path.join(REPO, "data", "lab", "autolab-alfworld-ladder-r4-v6", "per_unit.csv")
 
 T_STAR, T_LONG, T_EARLY = 20, 50, 5
-SESOI = 0.12                       # the project's margin in RULE-V2 and #357
+NOT_MEASURED = "not measured"
+TUNE = 0.10                        # an advantage of retrieval below this does not pay for tuning it
+EARLY, PLACE = 0.10, 0.08          # limits of the rule for the explanation (RELEVANCE_PLAN.md)
 TOL_LENGTH, TOL_FORMAT, TOL_MISSING = 0.03, 0.03, 0.02
 ARMS = ("placebo", "random_other_type", "random_same_type", "retrieved_task")
 PRIMARY = (("retrieved_task", "random_same_type"), ("random_same_type", "random_other_type"),
@@ -94,6 +96,9 @@ def contrast(x: dict, y: dict, z: float) -> dict:
     """x, y: game -> 0/1. The interval used for decisions is the wider one, on each side, of Newcombe's paired interval
     and the floor-plan-clustered interval, both at the same z."""
     games = sorted(x.keys() & y.keys())
+    if not games:                  # an empty subset has no result, not a result of 0
+        return {"n": 0, "diff": None, "ci": None, "ci_newcombe": None, "ci_clustered": None, "gains": 0, "losses": 0,
+                "mcnemar_p": None}
     d = {t: x[t] - y[t] for t in games}
     n, gains, losses = len(d), sum(v == 1 for v in d.values()), sum(v == -1 for v in d.values())
     both = sum(x[t] and y[t] for t in games)
@@ -105,12 +110,21 @@ def contrast(x: dict, y: dict, z: float) -> dict:
             "ci_clustered": r(cl), "gains": gains, "losses": losses, "mcnemar_p": mcnemar(gains, losses)}
 
 
-def reading(ci: list) -> str:
+def reading(ci: list | None) -> str:
+    """positive / negative if the interval excludes 0; otherwise open, with what the interval does exclude."""
+    if ci is None:
+        return "cannot be computed"
     lo, hi = ci
-    inside = -SESOI < lo and hi < SESOI
-    if lo > 0 or hi < 0:
-        return ("positive" if lo > 0 else "negative") + (", smaller than the margin" if inside else "")
-    return "equivalent" if inside else "inconclusive"
+    return "positive" if lo > 0 else "negative" if hi < 0 else f"open (excluded: above {hi:+.3f} and below {lo:+.3f})"
+
+
+def practical(ci: list | None) -> str:
+    """Comparison 1 as a decision: is it worth improving the choice of walkthroughs by goal similarity?"""
+    if ci is None:
+        return "cannot be computed"
+    lo, hi = ci
+    word = "advantage" if lo > 0 else "tuning not worth it" if hi < TUNE else "open"
+    return f"{word} (excluded: an advantage above {hi:+.3f})"
 
 
 # --- data ----------------------------------------------------------------------------------------------------------
@@ -129,10 +143,16 @@ def wins(recs: list, limit: int) -> dict:
     return out
 
 
-def picked_up(rec: dict, limit: int) -> int:
-    """1 if the agent sent a `take` for an object of the goal's type within `limit` steps (the definition used in #384)."""
+def tried(rec: dict, limit: int) -> int:
+    """1 if the agent sent a `take` for an object of the goal's type within `limit` steps (the definition used in #384).
+    The game may have refused it; whether the object was really picked up is known from the replay only."""
     target = rec["unit"].split("/")[1].split("-")[1].lower()
     return int(any(re.match(rf"take {target} \d+ from ", a.strip().lower()) for a in rec["actions"][:limit]))
+
+
+def got(replayed: dict, limit: int) -> int:
+    """1 if the game confirmed, in the replay, that an object of the goal's type was picked up within `limit` steps."""
+    return int(replayed["target_pickup_step"] is not None and replayed["target_pickup_step"] <= limit)
 
 
 def old_runs(limit: int) -> dict:
@@ -161,23 +181,27 @@ def place_hint_test(win: dict, hint: dict, draws: int = 4000) -> dict:
         c[h + 1] += 1
 
     def stat(cs):
-        s = [sum(c) for c in zip(*cs)]
+        s = [sum(c) for c in zip(*cs)] or [0] * 4
         return s[0] / s[1] - s[2] / s[3] if s[1] and s[3] else None
     cs, rng = [plans[k] for k in sorted(plans)], random.Random(20261215)
-    v = sorted(z for z in (stat([cs[rng.randrange(len(cs))] for _ in cs]) for _ in range(draws)) if z is not None)
-    if stat(cs) is None or not v:
+    d = stat(cs)
+    if d is None:
         return {"difference": None, "ci95": None}
-    return {"difference": round(stat(cs), 4),
-            "ci95": [round(v[int(.025 * len(v))], 4), round(v[int(.975 * len(v)) - 1], 4)]}
+    v = sorted(z for z in (stat([cs[rng.randrange(len(cs))] for _ in cs]) for _ in range(draws)) if z is not None)
+    return {"difference": round(d, 4),
+            "ci95": [round(v[int(.025 * len(v))], 4), round(v[int(.975 * len(v)) - 1], 4)] if v else None}
 
 
 def only(win: dict, keep) -> dict:
     return {a: {t: v for t, v in d.items() if keep(t)} for a, d in win.items()}
 
 
-def shares(win: dict, draws: int = 4000) -> dict:
-    """The three steps add up exactly to retrieved_task - placebo. Share of each, with a floor-plan bootstrap."""
+def decomposition(win: dict, draws: int = 4000) -> dict:
+    """The gain of retrieved_task over placebo as the sum of the three comparisons. Exact only if all of them use the
+    same games, so it is computed on the games that have a record in every arm. Floor-plan bootstrap for the shares."""
     games = sorted(set.intersection(*(set(win[a]) for a in ARMS)))
+    if not games:
+        return {"common_games": 0, "total": None, "total_games": None, "steps": {}}
     by_plan = collections.defaultdict(list)
     for t in games:
         by_plan[floor_plan(t)].append([win[x][t] - win[y][t] for x, y in PRIMARY])
@@ -191,14 +215,19 @@ def shares(win: dict, draws: int = 4000) -> dict:
     res = {}
     for i, (x, y) in enumerate(PRIMARY):
         v = sorted(o[i] for o in out)
-        res[f"{x} - {y}"] = {"share": round(total[i] / sum(total), 3) if sum(total) > 0 else None,
+        res[f"{x} - {y}"] = {"games": total[i], "diff": round(total[i] / len(games), 4),
+                             "share": round(total[i] / sum(total), 3) if sum(total) > 0 else None,
                              "ci95": [round(v[int(.025 * len(v))], 3), round(v[int(.975 * len(v)) - 1], 3)] if v else None}
-    return res
+    return {"common_games": len(games), "total": round(sum(total) / len(games), 4), "total_games": sum(total), "steps": res}
 
 
 # --- report --------------------------------------------------------------------------------------------------------
 def analyse(recs: list, replay: list | None = None) -> dict:
-    win, long = wins(recs, T_STAR), wins(recs, T_LONG)
+    limits = {r["metrics"]["max_steps"] for r in recs}
+    if len(limits) != 1 or min(limits) < T_STAR:
+        raise ValueError(f"the records need one step limit of at least {T_STAR}, found {sorted(limits)}")
+    win = wins(recs, T_STAR)
+    long = wins(recs, T_LONG) if min(limits) >= T_LONG else None      # a shorter run did not measure 50 steps
     missing_arms = [a for a in ARMS if a not in win]
     if missing_arms:
         raise ValueError(f"no records for {missing_arms}")
@@ -206,9 +235,11 @@ def analyse(recs: list, replay: list | None = None) -> dict:
     by = {(r["arm"], task_of(r["unit"])): r for r in recs}
     tab = table()
     hint = {a: {t: int(tab[(t, a)]["place_right"]) > 0 if (t, a) in tab else False for t in games} for a in ARMS}
+    same_object = {a: {t: int(tab[(t, a)]["same_object"]) > 0 if (t, a) in tab else False for t in games} for a in ARMS}
     known_pair = {t: tab[(t, "retrieved_task")]["pair_in_bank"] == "1" for t in games}
     out: dict = {"solved_20": {a: [sum(win[a].values()), len(win[a])] for a in win},
-                 "solved_50": {a: [sum(long[a].values()), len(long[a])] for a in long}}
+                 "solved_50": {a: [sum(long[a].values()), len(long[a])] for a in long} if long else NOT_MEASURED}
+    rp = {(x["arm"], task_of(x["unit"])): x for x in replay or []}
 
     # 1. can the run be read at all?
     chk: dict = {"missing": {a: len(games - win[a].keys()) for a in ARMS}}
@@ -218,8 +249,10 @@ def analyse(recs: list, replay: list | None = None) -> dict:
     for name, old in old_runs(T_STAR).items():
         for a in ("placebo", "retrieved_task"):
             c = contrast(win[a], old[a], Z95)
+            if not c["n"]:
+                continue
             chk["repeat"][f"{a}, this run - {name}"] = {**c, "games_changed": round((c["gains"] + c["losses"]) / c["n"], 3),
-                                                       "differs": reading(c["ci"])[:8] in ("positive", "negative")}
+                                                       "differs": reading(c["ci"]) in ("positive", "negative")}
     steps = {a: sum(r["metrics"]["steps"] for r in recs if r["arm"] == a) for a in win}
     chk["format"] = {a: {**{k: round(sum(r["metrics"][k] for r in recs if r["arm"] == a) / max(1, steps[a]), 4)
                             for k in ("untagged_not_truncated", "truncated", "multi_action_answers",
@@ -232,19 +265,17 @@ def analyse(recs: list, replay: list | None = None) -> dict:
         r["memory_sources"] == [tab[(t, a)]["source_1"], tab[(t, a)]["source_2"]]
         for (a, t), r in by.items() if (t, a) in tab)
     if replay is not None:
-        rp = {(x["arm"], task_of(x["unit"])): x for x in replay}
         chk["replay"] = {"episodes": len(rp), "reproduced": sum(x["ok"] for x in rp.values()),
-                         "pickup_disagrees": sum(
-                             (x["target_pickup_step"] is not None and x["target_pickup_step"] <= T_STAR)
-                             != bool(picked_up(by[k], T_STAR)) for k, x in rp.items() if k in by)}
+                         "take_sent_but_object_not_picked_up": sum(
+                             tried(by[k], T_STAR) and not got(x, T_STAR) for k, x in rp.items() if k in by)}
     problems = []
-    if not base["ci"][0] > 0:
+    if base["ci"] is None or not base["ci"][0] > 0:
         problems.append("retrieved_task does not beat placebo in this run: the three comparisons are not interpreted")
     if max(chk["missing"].values()) > TOL_MISSING * len(games):
         problems.append("more than 2% of the episodes of an arm are missing")
     if not chk["sources_match_table"]:
         problems.append("a record shows other walkthroughs than the frozen table")
-    if replay is not None and chk["replay"]["reproduced"] != len(recs):
+    if replay is not None and (chk["replay"]["reproduced"] != len(recs) or rp.keys() != by.keys()):
         problems.append("the CPU replay does not reproduce every episode")
     chk["problems"] = problems
     out["checks"] = chk
@@ -256,16 +287,16 @@ def analyse(recs: list, replay: list | None = None) -> dict:
         c["reading"] = reading(c["ci"])
         gap = abs(chk["format"][x]["untagged_not_truncated"] - chk["format"][y]["untagged_not_truncated"])
         c["format_gap"], c["format_confounded"] = round(gap, 4), gap > TOL_FORMAT
-        c["at_50"] = contrast(long[x], long[y], Z95)
+        c["at_50"] = contrast(long[x], long[y], Z95) if long else NOT_MEASURED
         # an arm's missing games counted against x, then against y
         fx, fy = ({**dict.fromkeys(games, v), **win[a]} for a, v in ((x, 0), (y, 1)))
         gx, gy = ({**dict.fromkeys(games, v), **win[a]} for a, v in ((x, 1), (y, 0)))
         c["missing_bounds"] = [contrast(fx, fy, Z95)["diff"], contrast(gx, gy, Z95)["diff"]]
         prim[f"{x} - {y}"] = c
-    for c, p in zip(prim.values(), holm([c["mcnemar_p"] for c in prim.values()])):
+    for c, p in zip(prim.values(), holm([1.0 if c["mcnemar_p"] is None else c["mcnemar_p"] for c in prim.values()])):
         c["mcnemar_p_holm"] = p
     out["primary"] = prim
-    out["shares_of_the_gain"] = shares(win)
+    out["decomposition"] = decomposition(win)
 
     # 3. where and why (descriptive, 95%, not adjusted)
     def all_contrasts(w):
@@ -296,10 +327,21 @@ def analyse(recs: list, replay: list | None = None) -> dict:
         for name, hx, hy in (("only the first arm", True, False), ("both arms", True, True),
                              ("neither arm", False, False), ("only the second arm", False, True)):
             w = only(win, lambda t: hint[x][t] == hx and hint[y][t] == hy)
-            if w[x]:
-                cells[name] = contrast(w[x], w[y], Z95)
+            cells[name] = contrast(w[x], w[y], Z95)
         out["by_place_hint_of_both_arms"][f"{x} - {y}"] = cells
     out["place_hint_test"] = place_hint_test(win, hint)
+
+    # the right place and the right object usually come together, so they are shown side by side
+    def cell(p, o):
+        return f"{'right' if p else 'wrong'} place, {'same' if o else 'other'} object"
+    four = [(p, o) for p in (True, False) for o in (True, False)]
+    out["by_place_and_object_of_retrieved_task"] = {
+        cell(p, o): {"solved": rates(w), "contrasts": all_contrasts(w)} for p, o in four
+        for w in [only(win, lambda t: hint["retrieved_task"][t] == p and same_object["retrieved_task"][t] == o)]}
+    out["solved_by_own_place_and_object"] = {
+        a: {cell(p, o): [sum(win[a][t] for t in g), len(g)] for p, o in four
+            for g in [[t for t in win[a] if hint[a][t] == p and same_object[a][t] == o]]}
+        for a in ARMS if a != "placebo"}
     off = {t for (t, a), r in tab.items() if a in ARMS and abs(float(r["length_diff"])) > TOL_LENGTH}
     impure = {t for (t, a), r in tab.items() if a == "retrieved_task" and int(r["same_type"]) < 2}
     room = {t for (t, a), r in tab.items() if a in ARMS and int(r["same_floor_plan"]) > 0}
@@ -312,93 +354,157 @@ def analyse(recs: list, replay: list | None = None) -> dict:
     pick: dict = collections.defaultdict(dict)
     early: dict = collections.defaultdict(dict)
     for (a, t), r in by.items():
-        pick[a][t], early[a][t] = picked_up(r, T_STAR), picked_up(r, T_EARLY)
+        early[a][t] = tried(r, T_EARLY)
+        if (a, t) in rp:
+            pick[a][t] = got(rp[(a, t)], T_STAR)
     out["object_tried_by_step_5"] = {"tried": rates(early), "contrasts": all_contrasts(early)}
-    out["object_found_20"] = {
+    out["object_picked_up_20"] = {
         "picked_up": rates(pick), "contrasts": all_contrasts(pick),
-        "won_if_picked_up": {a: round(sum(win[a][t] for t in win[a] if pick[a][t]) / max(1, sum(pick[a].values())), 3)
-                             for a in ARMS}}
+        "won_if_picked_up": {a: [sum(win[a][t] for t, v in pick[a].items() if v), sum(pick[a].values())] for a in ARMS},
+    } if rp else NOT_MEASURED
     common = set.intersection(*(set(win[a]) for a in ARMS))
     out["won_by_one_arm_only"] = {a: sorted(t for t in common if win[a][t] and sum(win[b][t] for b in ARMS) == 1)
                                   for a in ARMS}
     out["lost_by_one_arm_only"] = {a: sorted(t for t in common if not win[a][t] and sum(win[b][t] for b in ARMS) == 3)
                                    for a in ARMS}
     out["discordant_games"] = {
-        f"{x} - {y}": {w: [{"game": t, "type": task_type(t), "loser_picked_up_object": bool(pick[lose][t]),
+        f"{x} - {y}": {w: [{"game": t, "type": task_type(t), "loser_picked_up_object": pick[lose].get(t),
                             "same_object_shown": [int(tab[(t, a)]["same_object"]) if (t, a) in tab else None for a in (x, y)]}
                            for t in sorted(common) if win[best][t] > win[lose][t]]
                        for w, best, lose in (("gains", x, y), ("losses", y, x))} for x, y in PRIMARY}
-    out["reading_of_the_explanation"] = explanation(out)
+    first = f"{PRIMARY[0][0]} - {PRIMARY[0][1]}"
+    out["practical_answer"] = practical(prim[first]["ci"])
+    out["reading_of_the_explanation"] = explanation(
+        prim[first], out["object_tried_by_step_5"]["contrasts"][first], out["place_hint_test"]["difference"])
+    if problems:
+        out["practical_answer"] = out["reading_of_the_explanation"] = "not read: " + "; ".join(problems)
+    out["decision"] = decision(out)
     return out
 
 
-def explanation(o: dict) -> str:
-    """The rule of RELEVANCE_PLAN.md for "the example tells where to look" against "syntax and plan are enough"."""
-    name = f"{PRIMARY[0][0]} - {PRIMARY[0][1]}"
-    c, early = o["primary"][name], o["object_tried_by_step_5"]["contrasts"][name]
+def explanation(c: dict, early: dict, place: float | None) -> str:
+    """The rule of RELEVANCE_PLAN.md for "the example tells where to look". It can only say whether the results agree
+    with that explanation: a walkthrough with the right place usually also has the right object. c: comparison 1;
+    early: the same two arms, `take` of the right object tried by step 5 (95%); place: the place hint test."""
+    if c["ci"] is None or early["ci"] is None:
+        return "cannot be computed"
+    if c["ci"][0] > 0 and early["ci"][0] > 0 and place is not None and place >= PLACE:
+        return "consistent with the place explanation"
+    if c["ci"][1] < TUNE and early["ci"][1] < EARLY:
+        return "inconsistent with the place explanation"
+    return "open"
+
+
+DECISIONS = {
+    "0": "the run cannot be read: no comparison is interpreted, find the cause first",
+    "1": "retrieval did worse than a random example of the same type: check the instrument, then the wrong place hints",
+    "2": "look at the four cells of place and object first; next study: choose by the place where the object was found, "
+         "against goal similarity; #357 tests the cause",
+    "3": "read the games on which the two arms differ, wins and losses, before planning anything",
+    "4": "stop tuning goal similarity for this model and step limit; candidate for the next test: one fixed pair per type",
+    "5": "stop tuning goal similarity for this model and step limit; candidate for the next test: an example with format "
+         "only",
+    "default": "report the intervals; apart from the practical answer nothing follows from this run",
+}
+
+
+def decision(o: dict) -> str:
+    """The first row of the decision table in RELEVANCE_PLAN.md that applies."""
+    c1, c2, c3 = (o["primary"][f"{x} - {y}"]["reading"] for x, y in PRIMARY)
     if o["checks"]["problems"]:
-        return "not read: " + "; ".join(o["checks"]["problems"])
-    if c["reading"].startswith("positive") and early["ci"][0] > 0 and (o["place_hint_test"]["difference"] or 0) >= 0.08:
-        return "supported: where to look"
-    if c["reading"] == "equivalent" and early["diff"] <= 0.05:
-        return "rejected: syntax and the plan of the task type are enough"
-    return "open: neither explanation passes its rule"
+        row = "0"
+    elif c1 == "negative":
+        row = "1"
+    elif c1 == "positive":
+        row = "2" if o["reading_of_the_explanation"].startswith("consistent") else "3"
+    elif o["practical_answer"].startswith("tuning not worth it") and "positive" in (c2, c3):
+        row = "4" if c2 == "positive" else "5"
+    else:
+        row = "default"
+    return f"row {row}: {DECISIONS[row]}"
 
 
 def show(o: dict) -> None:
-    f = lambda c: (f"{c['diff']:+.3f} [{c['ci'][0]:+.3f}, {c['ci'][1]:+.3f}] gains/losses {c['gains']}/{c['losses']}")
-    print("solved within 20 / 50 steps")
-    for a in o["solved_20"]:
-        (k, n), (k5, _) = o["solved_20"][a], o["solved_50"][a]
-        print(f"  {a}: {k}/{n} = {k / n:.3f} / {k5 / n:.3f}")
+    def f(c):
+        if isinstance(c, str):
+            return c
+        return (f"{c['diff']:+.3f} [{c['ci'][0]:+.3f}, {c['ci'][1]:+.3f}] gains/losses {c['gains']}/{c['losses']}"
+                if c["n"] else "cannot be computed (no games)")
+
+    def counts(v):
+        return v if isinstance(v, str) else ", ".join(f"{a} {s}/{n}" for a, (s, n) in v.items())
+    print("solved within 20 steps:", ", ".join(f"{a} {k}/{n} = {k / n:.3f}" for a, (k, n) in o["solved_20"].items()))
+    print("solved within 50 steps:", counts(o["solved_50"]))
     c = o["checks"]
     print("checks\n  problems:", c["problems"] or "none")
     print("  retrieved_task - placebo:", f(c["retrieved_task - placebo"]))
     for k, v in c["repeat"].items():
         print(f"  {k}: {f(v)}, games changed {v['games_changed']}{'  DIFFERS' if v['differs'] else ''}")
     for k in ("missing", "games_with_a_restarted_episode", "sources_match_table", "replay"):
-        print(f"  {k}: {c.get(k)}")
+        print(f"  {k}: {c.get(k, 'not run')}")
     for a, v in c["format"].items():
         print(f"  format {a}: {v}")
     print("the three comparisons (wider of Newcombe and floor-plan clustered, Bonferroni for three)")
     for k, v in o["primary"].items():
-        print(f"  {k}: {f(v)}; Holm p {v['mcnemar_p_holm']:.2g}; {v['reading']}; share of the gain "
-              f"{o['shares_of_the_gain'][k]}; within 50 steps {f(v['at_50'])}"
+        print(f"  {k} (n={v['n']}): {f(v)}; Holm p {v['mcnemar_p_holm']:.2g}; {v['reading']}; "
+              f"within 50 steps: {f(v['at_50'])}"
               f"{'; FORMAT GAP ' + str(v['format_gap']) if v['format_confounded'] else ''}")
-    print("reading of the explanation:", o["reading_of_the_explanation"])
+        print(f"    with every missing episode counted against / for the first arm: "
+              f"{v['missing_bounds'][0]:+.3f} / {v['missing_bounds'][1]:+.3f}")
+    d = o["decomposition"]
+    print(f"parts of the whole gain on the {d['common_games']} games with a record in every arm:",
+          "cannot be computed" if d["total"] is None else f"{d['total']:+.3f} ({d['total_games']} games)")
+    for k, v in d["steps"].items():
+        print(f"  {k}: {v['diff']:+.3f} ({v['games']} games), share {v['share']} {v['ci95']}")
+    print("PRACTICAL ANSWER, is it worth improving the choice by goal similarity:", o["practical_answer"])
+    print("THE EXPLANATION:", o["reading_of_the_explanation"])
+    print("DECISION:", o["decision"])
     print("place hint test (gain with a right place minus gain without):", o["place_hint_test"])
-    print("solved by the arm's own place hint:", o["solved_by_own_place_hint"])
+    for part in ("solved_by_own_place_hint", "solved_by_own_place_and_object"):
+        print(part)
+        for a, v in o[part].items():
+            print(f"  {a}: {counts(v)}")
     for k, cells in o["by_place_hint_of_both_arms"].items():
         print(f"  {k}, right place shown by")
         for name, cc in cells.items():
             print(f"    {name} (n={cc['n']}): {f(cc)}")
     e = o["object_tried_by_step_5"]
-    print("take of the right object tried by step 5:", e["tried"])
+    print("take of the right object tried by step 5:", counts(e["tried"]))
     for k, v in e["contrasts"].items():
         print(f"  {k}: {f(v)}")
-    for part in ("by_type", "by_place_hint_of_retrieved_task", "by_pair_in_bank"):
+    for part in ("by_type", "by_place_hint_of_retrieved_task", "by_place_and_object_of_retrieved_task", "by_pair_in_bank"):
         print(part)
         for k, v in o[part].items():
-            print(f"  {k}: " + ", ".join(f"{a} {s}/{n}" for a, (s, n) in v["solved"].items()))
+            print(f"  {k}: {counts(v['solved'])}")
             for kk, cc in v["contrasts"].items():
                 print(f"    {kk}: {f(cc)}")
     print("sensitivity")
     for k, v in o["sensitivity"].items():
         print(f"  {k} (left out {v['games_left_out']}): " + "; ".join(f"{kk} {f(cc)}" for kk, cc in v.items()
                                                                       if isinstance(cc, dict)))
-    p = o["object_found_20"]
-    print("object picked up within 20 steps:", p["picked_up"], "won if picked up:", p["won_if_picked_up"])
-    for k, v in p["contrasts"].items():
-        print(f"  {k}: {f(v)}")
+    p = o["object_picked_up_20"]
+    if isinstance(p, str):
+        print("object really picked up within 20 steps:", p, "(needs --replay)")
+    else:
+        print("object really picked up within 20 steps:", counts(p["picked_up"]),
+              "| won if picked up:", counts(p["won_if_picked_up"]))
+        for k, v in p["contrasts"].items():
+            print(f"  {k}: {f(v)}")
     print("won by one arm only:", {a: len(v) for a, v in o["won_by_one_arm_only"].items()},
           "lost by one arm only:", {a: len(v) for a, v in o["lost_by_one_arm_only"].items()})
 
 
-def errors_by_arm(records: str) -> dict:
-    """Episodes that ended as an error and were played again, per arm (`<records>.errors.jsonl` of the runner)."""
-    path = records + ".errors.jsonl"
-    n = collections.Counter(r["arm"] for r in rows(path)) if os.path.exists(path) else {}
-    return {a: n.get(a, 0) for a in ARMS}
+def tries_by_arm(records: str) -> dict:
+    """Plays without a result, per arm, from the runner's logs: errors of the episode, failures of the infrastructure,
+    and starts that never ended (an interrupted process)."""
+    def log(suffix):
+        return [r for r in rows(records + suffix) if r["arm"] in ARMS] if os.path.exists(records + suffix) else []
+    started, errors = log(".started.jsonl"), log(".errors.jsonl")
+    n = collections.Counter((r["arm"], r.get("kind", "episode")) for r in errors)
+    ended = collections.Counter(r["arm"] for r in log("") + errors)
+    starts = collections.Counter(r["arm"] for r in started)
+    return {a: {"episode errors": n[a, "episode"], "infrastructure errors": n[a, "infrastructure"],
+                "interrupted": starts[a] - ended[a] if started else None} for a in ARMS}
 
 
 def cmd_report(a) -> int:
@@ -412,9 +518,9 @@ def cmd_report(a) -> int:
     if a.incomplete:
         o["incomplete"] = a.incomplete
         print(f"INCOMPLETE RUN, {have} of {n}: {a.incomplete}")
-    o["episodes_repeated_after_an_error"] = errors_by_arm(a.records)
+    o["plays_without_a_result"] = tries_by_arm(a.records)
     show(o)
-    print("episodes repeated after an error:", o["episodes_repeated_after_an_error"])
+    print("plays without a result:", o["plays_without_a_result"])
     if a.json:
         with open(a.json, "w", encoding="utf-8", newline="\n") as fh:
             json.dump(o, fh, indent=1)
@@ -422,24 +528,46 @@ def cmd_report(a) -> int:
 
 
 # --- power ---------------------------------------------------------------------------------------------------------
-def power(n: int, base: float, diff: float, discordant: float, cluster: float, sims: int, rng) -> tuple:
-    """(share of simulated runs with an interval above 0, share with an `equivalent` reading). Same interval as the
-    decision: the wider of Newcombe's and a clustered one; `cluster` = clustered / plain standard error."""
-    up, down = (discordant + diff) / 2, (discordant - diff) / 2
-    both = base - down
-    pos = eq = 0
-    for _ in range(sims):
-        c = collections.Counter()
-        for _ in range(n):
-            u = rng.random()
-            c["g" if u < up else "l" if u < up + down else "b" if u < up + down + both else "n"] += 1
-        d = (c["g"] - c["l"]) / n
-        lo, hi = newcombe(c["b"], c["g"], c["l"], c["n"], Z_ADJ)
-        se = cluster * math.sqrt(max(0.0, (c["g"] + c["l"]) / n - d * d) / n)
-        r = reading([min(lo, d - Z_ADJ * se), max(hi, d + Z_ADJ * se)])
-        pos += r.startswith("positive")
-        eq += r == "equivalent"
-    return pos / sims, eq / sims
+RHO, ROOM = 0.58, 0.09             # set so that simulated games behave like measured ones; `power` prints both
+
+
+def simulate(games: list, effect, rng) -> tuple:
+    """One simulated pair of arms on the real games with their real floor plans: (x wins, y wins), (x, y early takes).
+    effect(game) -> (difference, share of games that differ, rate of y) for wins, and the same for early takes. The two
+    measures are correlated within a game (RHO), and games in one room are a little alike (ROOM)."""
+    def two():
+        u, v = rng.gauss(0, 1), rng.gauss(0, 1)
+        return u, RHO * u + math.sqrt(1 - RHO * RHO) * v
+    inv, rooms, out = NormalDist().inv_cdf, {}, (({}, {}), ({}, {}))
+    for t in games:
+        if floor_plan(t) not in rooms:
+            rooms[floor_plan(t)] = two()
+        room, own = rooms[floor_plan(t)], two()
+        for i, (d, disc, base) in enumerate(effect(t)):
+            up, down = (disc + d) / 2, (disc - d) / 2
+            z = math.sqrt(ROOM) * room[i] + math.sqrt(1 - ROOM) * own[i]
+            if up > 0 and z > inv(1 - up):
+                x, y = 1, 0
+            elif down > 0 and z < inv(down):
+                x, y = 0, 1
+            else:
+                x = y = int(rng.random() < (base - down) / (1 - disc))
+            out[i][0][t], out[i][1][t] = x, y
+    return out
+
+
+def spread(x: dict, y: dict) -> tuple:
+    """Paired differences, share of games that differ, clustered / plain standard error."""
+    d = {t: x[t] - y[t] for t in x}
+    m = sum(d.values()) / len(d)
+    plain = math.sqrt(sum((v - m) ** 2 for v in d.values()) / (len(d) - 1) / len(d))
+    return d, sum(v != 0 for v in d.values()) / len(d), clustered_se(d) / plain
+
+
+def corr(u: dict, v: dict) -> float:
+    mu, mv = sum(u.values()) / len(u), sum(v.values()) / len(v)
+    return sum((u[t] - mu) * (v[t] - mv) for t in u) / math.sqrt(
+        sum((w - mu) ** 2 for w in u.values()) * sum((w - mv) ** 2 for w in v.values()))
 
 
 def cmd_power(a) -> int:
@@ -454,48 +582,53 @@ def cmd_power(a) -> int:
         ("V6", v6, "retrieved_task", "placebo"), ("V6", v6, "retrieved_steps", "retrieved_task"),
         ("V6", v6, "retrieved_plan", "retrieved_task"), ("V6", v6, "retrieved_plan", "placebo"))]
     for name, x, y in pairs:
-        d = {t: x[t] - y[t] for t in x}
-        m = sum(d.values()) / len(d)
-        plain = math.sqrt(sum((v - m) ** 2 for v in d.values()) / (len(d) - 1) / len(d))
-        print(f"{name} | {m:+.3f} | {sum(v != 0 for v in d.values()) / len(d):.3f} | {clustered_se(d) / plain:.2f}")
-    rng = random.Random(1)
-    print(f"\npower of one comparison with {a.games} games (Bonferroni for three), clustered / plain = {a.cluster}")
-    print("comparison | games that differ | power for +0.05 / +0.08 / +0.10 / +0.12 / +0.15 | P(equivalent) if 0")
-    for name, base, disc in (("retrieved_task - random_same_type", 0.37, 0.28),
-                             ("random_same_type - random_other_type", 0.28, 0.25),
-                             ("random_other_type - placebo", 0.24, 0.15)):
-        ps = [power(a.games, base, d, max(disc, d), a.cluster, a.sims, rng)[0] for d in (.05, .08, .10, .12, .15)]
-        print(f"{name} | {disc} | " + " / ".join(f"{p:.2f}" for p in ps)
-              + f" | {power(a.games, base, 0.0, disc, a.cluster, a.sims, rng)[1]:.2f}")
-    hinted = sum(int(r["place_right"]) > 0 for (_t, arm), r in table().items() if arm == "retrieved_task")
-    print(f"\nthe rule for the explanation, {hinted} games with a right place in the retrieved pair and "
-          f"{a.games - hinted} without (games that differ: 0.30, 0.22; step 5: 0.30)")
-    print("world | comparison 1 with / without a right place, step-5 difference | supported | rejected")
-    for name, with_, without, early in (("our explanation", .16, .01, .17), ("syntax and plan", .01, .01, .02),
-                                        ("half of our effect", .08, .005, .085)):
-        sup, rej = rule_power(hinted, a.games - hinted, with_, without, early, a.cluster, a.sims, rng)
-        print(f"{name} | {with_:+.3f} / {without:+.3f}, {early:+.3f} | {sup:.2f} | {rej:.2f}")
+        d, disc, ratio = spread(x, y)
+        print(f"{name} | {sum(d.values()) / len(d):+.3f} | {disc:.3f} | {ratio:.2f}")
+    early: dict = collections.defaultdict(dict)
+    for r in rows(OLD_4B):
+        early[r["arm"]][task_of(r["unit"])] = tried(r, T_EARLY)
+    for y in ("type_rule", "placebo"):
+        u, v = spread(rv["retrieved_task"], rv[y])[0], spread(early["retrieved_task"], early[y])
+        print(f"retrieved_task - {y} (RULE-V2): correlation of the win and the early-take difference {corr(u, v[0]):.2f}; "
+              f"early takes differ in {v[1]:.2f} of games")
+
+    tab, rng = table(), random.Random(1)
+    games = sorted(rv["placebo"])
+    place = {t: int(tab[(t, "retrieved_task")]["place_right"]) > 0 for t in games}
+    early_null = (0.0, 0.30, 0.28)
+    print(f"\nsimulated {a.sims} times on the 300 games, with the interval function of `report`")
+    print("comparison | games that differ | P(positive) for +0.05 / +0.08 / +0.10 / +0.12 / +0.15")
+    for (x, y), base, disc in zip(PRIMARY, (0.37, 0.28, 0.24), (0.28, 0.25, 0.15)):
+        ps = []
+        for d in (.05, .08, .10, .12, .15):
+            hit = 0
+            for _ in range(a.sims):
+                w, _early = simulate(games, lambda t: ((d, max(disc, d), base), early_null), rng)
+                hit += reading(contrast(*w, Z_ADJ)["ci"]) == "positive"
+            ps.append(hit / a.sims)
+        print(f"{x} - {y} | {disc} | " + " / ".join(f"{p:.2f}" for p in ps))
+
+    print("\ncomparison 1 in different worlds (games that differ: 0.30 with a right place, 0.22 without; step 5: 0.30)")
+    print("world: true difference with / without a right place, at step 5 | practical answer: advantage / not worth "
+          "tuning / open | explanation: consistent / inconsistent / open | correlation, clustered / plain")
+    for name, d1, d2, e in (("our prediction", .16, .01, .17), ("half of it", .08, .005, .085),
+                            ("the rival's prediction", .01, .01, .02), ("no difference at all", 0., 0., 0.),
+                            ("+0.05 in all games", .05, .05, .05), ("+0.10 in all games", .10, .10, .10)):
+        n: collections.Counter = collections.Counter()
+        cs = rs = 0.0
+        for _ in range(a.sims):
+            w, takes = simulate(
+                games, lambda t: ((d1, .30, .36) if place[t] else (d2, .22, .36), (e, .30, .28)), rng)
+            c = contrast(*w, Z_ADJ)
+            gain = place_hint_test(dict(zip(PRIMARY[0], w)), {PRIMARY[0][0]: place}, 0)["difference"]
+            n["practical", practical(c["ci"]).split(" (")[0]] += 1
+            n["explanation", explanation(c, contrast(*takes, Z95), gain).split()[0]] += 1
+            dw, _share, ratio = spread(*w)
+            cs, rs = cs + corr(dw, spread(*takes)[0]), rs + ratio
+        show_ = lambda what, words: " / ".join(f"{n[what, k] / a.sims:.2f}" for k in words)
+        print(f"{name}: {d1:+.3f} / {d2:+.3f}, {e:+.3f} | {show_('practical', ('advantage', 'tuning not worth it', 'open'))}"
+              f" | {show_('explanation', ('consistent', 'inconsistent', 'open'))} | {cs / a.sims:.2f}, {rs / a.sims:.2f}")
     return 0
-
-
-def rule_power(n1: int, n2: int, d1: float, d2: float, early: float, cluster: float, sims: int, rng) -> tuple:
-    """How often the rule in `explanation` says supported / rejected. Wins and early takes are drawn independently."""
-    def draw(n, d, disc):
-        u = [rng.random() for _ in range(n)]
-        return sum(x < (disc + d) / 2 for x in u), sum((disc + d) / 2 <= x < disc for x in u)
-
-    def interval(g, b, n, z):
-        d = (g - b) / n
-        se = cluster * math.sqrt(((g + b) / n - d * d) / n)
-        return d, [d - z * se, d + z * se]
-    sup = rej = 0
-    for _ in range(sims):
-        (g1, b1), (g2, b2), (g3, b3) = draw(n1, d1, .30), draw(n2, d2, .22), draw(n1 + n2, early, .30)
-        r = reading(interval(g1 + g2, b1 + b2, n1 + n2, Z_ADJ)[1])
-        e, ci = interval(g3, b3, n1 + n2, Z95)
-        sup += r.startswith("positive") and ci[0] > 0 and (g1 - b1) / n1 - (g2 - b2) / n2 >= 0.08
-        rej += r == "equivalent" and e <= 0.05
-    return sup / sims, rej / sims
 
 
 def main(argv=None) -> int:
@@ -509,8 +642,6 @@ def main(argv=None) -> int:
     s.set_defaults(f=cmd_report)
     s = sub.add_parser("power")
     s.add_argument("--sims", type=int, default=1000)
-    s.add_argument("--games", type=int, default=300)
-    s.add_argument("--cluster", type=float, default=1.1)
     s.set_defaults(f=cmd_power)
     a = ap.parse_args(argv)
     return a.f(a)
