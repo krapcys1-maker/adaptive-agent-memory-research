@@ -25,7 +25,14 @@ walkthroughs; and the filler itself cost 10 points against no memory. That is on
 **What we found with Qwen3-4B** (`--prompt v6`, the same 300 games, one sample per arm): walkthroughs again beat the
 rule, and here the bare rule helped a little. The numbers, the caveats and all records are in
 [`data/contrib/rulev2-qwen3-4b-krapcys1-maker-b1-15/`](../../../data/contrib/rulev2-qwen3-4b-krapcys1-maker-b1-15/README.md).
-With `--prompt hard` this model won 0 of 94 games. Other open models are still to be tested.
+With `--prompt hard` this model won 0 of 94 games.
+
+**What @kangtegong found with Qwen3.5-9B** (`--prompt v6`, thinking off, the same 300 games; preliminary until an
+independent audit is done): walkthroughs beat the padded rule again (+0.137 [+0.059, +0.215]), the bare rule helped more
+than in Qwen3-4B (+0.170 [+0.100, +0.240] over no memory), and the model's own episodes helped less than expert
+walkthroughs (−0.113 [−0.193, −0.033]). Numbers, caveats and all records:
+[`data/contrib/rulev2-qwen35-9b-kangtegong-b1-15/`](../../../data/contrib/rulev2-qwen35-9b-kangtegong-b1-15/README.md).
+Models other than these two are still to be tested.
 
 ## The arms
 

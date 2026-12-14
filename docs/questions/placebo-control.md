@@ -33,6 +33,15 @@ Solved tasks, placebo minus no memory, in percentage points:
 ¹ These two studies failed our check of answer format, so part of the change can be a fault of the test.
 ² The interval of the lab's standard table. The analysis registered for EM7 gives +3.0 to +13.0.
 
+Taken alone, the intervals of HARD and RULE-V2 are 98.3% intervals, those of EM7 and SELFBANK 97.5%, and those of V3 and V6-W2 95%.
+
+Two contributors looked closer at this control. @moxclaw found that filler went with 5.8 points fewer solved games over the 501
+games of V5B and V6 together (−10.0 to −1.6, chosen after seeing the results, [#231](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/231)).
+@kangtegong found that in four Claude Haiku studies the harm sits mostly in
+[heating tasks](../../data/contrib/kangtegong-heating-baseline-2026-12/README.md): −24.6 points there (−34.5 to −14.7) and +0.4 in
+the other tasks (−2.9 to +3.7). In Qwen3.5-9B the filler did no harm: +4.0 points (+0.1 to +7.9, preliminary,
+[#399](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/399)).
+
 The [full list](../../README.md#current-findings) has every study. In most of them the interval includes zero. HARD and
 RULE-V2 show how far repeats can differ: the same model played the same 300 games.
 

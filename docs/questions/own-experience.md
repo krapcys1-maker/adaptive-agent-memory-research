@@ -22,12 +22,17 @@ supplied with the environment gained about as much.
 
 The difference is the share of games solved within 20 steps, in percentage points, against the placebo.
 The filler was matched in length with Qwen's tokens; in Claude Haiku's tokens it is about 14% longer than the expert block.
+Taken alone, the SELFBANK intervals are 97.5% intervals and the RULE-V2 ones 98.3%, because each study made several comparisons.
 
-## What about a small open model?
+## What about small open models?
 
 For Qwen3-4B the question is open. In [the same test](../../data/contrib/rulev2-qwen3-4b-krapcys1-maker-b1-15/README.md)
 its own runs also beat the placebo, by 18.0 points (descriptive). Compared directly with expert walkthroughs they scored
 5.3 points lower, with an interval from −12.5 to +1.8. That shows neither a difference nor equality.
+
+For Qwen3.5-9B there is a first, **preliminary** answer from [a run by @kangtegong](../../data/contrib/rulev2-qwen35-9b-kangtegong-b1-15/README.md)
+([#399](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/399)). Its own runs beat the placebo by 14.7 points (+8.5 to +20.9, descriptive). They scored
+11.3 points lower than expert walkthroughs (−19.3 to −3.3). An independent audit is still to come.
 
 ## How far this goes
 

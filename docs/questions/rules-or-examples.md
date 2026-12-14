@@ -8,7 +8,7 @@ description: "Two worked examples beat a short rule for the task type by 12 to 1
 
 **Short answer: worked examples, at least when the agent has to finish early.** We compared two expert walkthroughs of
 similar tasks with a short rule: the steps shared by at least 80% of the expert walkthroughs of that task type. Within 20
-steps the examples won by 15.7 percentage points in both models we tested. That rule was padded with filler to the same
+steps the examples won by 15.7 percentage points in both Claude Haiku 5.5 and Qwen3-4B. That rule was padded with filler to the same
 length. Against the bare rule they won by 13.3 points in Qwen3-4B and 12.3 in Claude Haiku (descriptive).
 
 ## The numbers
@@ -23,6 +23,20 @@ Gains over the placebo in Claude Haiku 5.5, both blocks matched in Qwen tokens. 
 [Qwen3-4B on the same games](../../data/contrib/rulev2-qwen3-4b-krapcys1-maker-b1-15/README.md): walkthroughs beat the
 padded rule by 15.7 points (+8.1 to +23.3). The bare rule, without filler, still helped this small model a little: 7.7 points
 over no memory (+1.8 to +13.6). In Claude Haiku the bare rule added nothing.
+
+Each RULE-V2 interval in the table is a 98.3% interval when taken alone, because the study made three comparisons with the placebo.
+
+## A third model: Qwen3.5-9B (preliminary)
+
+@kangtegong ran the same 300 games on [Qwen3.5-9B](../../data/contrib/rulev2-qwen35-9b-kangtegong-b1-15/README.md)
+([#399](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/399)). An independent audit is still to come, so these numbers may change.
+
+- **Examples beat the rule again.** Walkthroughs led the padded rule by 13.7 points (+5.9 to +21.5) and the placebo by 26.0
+  points (+15.6 to +36.4).
+- **The bare rule helped more here:** 17.0 points over no memory (+10.0 to +24.0).
+- **The lead did not fade away.** At step 50 the walkthroughs were still 7.7 points ahead of the padded rule (+2.9 to +12.5,
+  descriptive).
+- **Caveat.** Between 10% and 15% of the answers were cut off at the token limit, more often with memory than without.
 
 ## The scoring step matters
 
@@ -53,6 +67,6 @@ The study compared each form with the placebo and not with the other forms. It d
   rule might do better.
 - In Qwen3-4B the padded rule and the walkthroughs also differ in answer format by more than our tolerance, and so do
   the bare rule and no memory. Format may explain part of those two differences.
-- The two models ran with different prompts, so compare the pattern and not the levels.
+- Claude Haiku and the Qwen models ran with different prompts, so compare the pattern and not the levels.
 
 **Next:** [Do irrelevant examples help an LLM agent?](irrelevant-examples.md) · [All questions](README.md)

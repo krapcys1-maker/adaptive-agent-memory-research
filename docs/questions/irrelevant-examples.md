@@ -36,6 +36,9 @@ so these studies do not show that wrong examples equal the placebo.
 For similar goals, the registered intervals are +15.5 to +36.6 in COMPOUND and +12.1 to +38.1 in RT-SWAP.
 In RT-SWAP an example contained the full solution for one target in 16 of 240 tasks. See the [sensitivity check](../11-research-laboratory/errata/2026-12-13-textcraft-api-haiku-rt-swap-v1-target-clustering.md#without-the-units-that-show-a-full-solution).
 
+Taken alone, the HARD and REP intervals on this page are 98.3% intervals and the COMPOUND and RT-SWAP ones in the table above 97.5%,
+because each study made several comparisons.
+
 ## Relevant against irrelevant, directly
 
 | Study | Relevant minus irrelevant | Interval |
@@ -68,7 +71,8 @@ These rows compare each condition with the placebo, not with each other.
 - 180 of the 201 games of V5B are also in REP, with another model. They are not two separate samples of games.
 - A fifth study, [TextCraft with Qwen3-4B](../../data/lab/autolab-textcraft-m5-em7/README.md), failed its registered
   check of answer format. We make no claim about content from it and leave it out of the table.
-- Whether careful retrieval beats a random example of the same type is
-  [still open](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/167).
+- Whether careful retrieval beats a random example of the same type is still open. @Yusyer174 built both random controls
+  ([#332](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/332),
+  [#373](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/373)); nobody has run them yet.
 
 **Next:** [Why does an agent memory benchmark need a placebo?](placebo-control.md) · [All questions](README.md)
