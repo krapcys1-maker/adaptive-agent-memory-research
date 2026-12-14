@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import subprocess
 import sys
 from collections import Counter
@@ -140,7 +141,7 @@ def crlf_only_declarations(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> d
             "manifest": "data/lab/pmlab-foundation-v0/construction-v0/construction-completion-receipt.json",
             "target": "data/lab/pmlab-foundation-v0/construction-v0/construction-validation-report.json",
             "note": "data/lab/pmlab-foundation-v0/construction-v0/README-amendment-2026-12-06.md",
-            "blob": b'{"construction": "frozen"}\\n',
+            "blob": b'{"construction": "frozen"}\n',
         },
         {
             "manifest": "data/lab/pmlab-foundation-v0/delayed-reveal-v0/reveal-freeze-v0/completion-receipt.json",
@@ -544,7 +545,7 @@ def test_wrong_crlf_note_identity_or_hash_never_downgrades_the_finding(
 def test_a_crlf_note_does_not_cover_a_report_changed_in_the_working_tree(crlf_only_declarations) -> None:
     case = crlf_only_declarations["cases"][0]
     target = crlf_only_declarations["root"] / case["target"]
-    target.write_bytes(b'{"construction": "changed"}\\n')
+    target.write_bytes(b'{"construction": "changed"}\n')
     findings, _ = run_audit()
     assert ("declared-hash", "high") in verdicts(findings)
     assert not any(item.check == "explained-crlf-only-declaration" and item.path == case["target"]
