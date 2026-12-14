@@ -4,6 +4,8 @@ description: "Walkthroughs of unrelated tasks gained 2 to 8 points over a placeb
 ---
 # Do irrelevant examples help an LLM agent?
 
+[Project home](../../README.md) · [All questions](README.md) · [Start here](../../START_HERE.md)
+
 **Short answer: mostly not measurably, and less than relevant ones in three of four studies.** If any example helped
 equally, an agent would not need a memory that searches for the right one. So we also gave agents walkthroughs of the wrong
 kind of task, in the same format and with nearly the same length. In the fourth study (HARD) unrelated examples beat the
@@ -11,24 +13,28 @@ placebo too, and the lead of the relevant ones was not clear.
 
 ## The numbers
 
-| Study | Agent and tasks | What the agent saw | Difference | Interval | Games |
-| --- | --- | --- | ---: | --- | ---: |
-| [V5B](../../data/lab/autolab-alfworld-ladder-r4-v5b/README.md) | Qwen3-4B, ALFWorld | `retrieved_task`: similar tasks | +16.9 | +5.3 to +28.5 ¹ | 201 |
-| [V5B](../../data/lab/autolab-alfworld-ladder-r4-v5b/README.md) | Qwen3-4B, ALFWorld | `mismatched_type`: another type of task | +1.5 | −6.7 to +9.7 ¹ | 201 |
-| [HARD](../../data/lab/autolab-alfworld-api-haiku-hard-v1/README.md) | Claude Haiku 5.5, ALFWorld | `retrieved_task`: similar tasks | +13.3 | +6.7 to +19.9 | 300 |
-| [HARD](../../data/lab/autolab-alfworld-api-haiku-hard-v1/README.md) | Claude Haiku 5.5, ALFWorld | `mismatched_type`: another type of task | +8.3 | +1.7 to +15.0 | 300 |
-| [COMPOUND](../../data/lab/autolab-textcraft-api-haiku-compound-v1b/README.md) | Claude Haiku 5.5, TextCraft | `experience_memory`: similar goals | +26.0 | +18.7 to +33.3 ² | 300 |
-| [COMPOUND](../../data/lab/autolab-textcraft-api-haiku-compound-v1b/README.md) | Claude Haiku 5.5, TextCraft | `mismatched_target`: wrong goals | +6.0 | −1.7 to +13.7 ² | 300 |
-| [RT-SWAP](../../data/lab/autolab-textcraft-api-haiku-rt-swap-v1/README.md) | Claude Haiku 5.5, TextCraft | `retrieved_task`: similar goals | +25.0 | +17.0 to +33.0 ² | 240 |
-| [RT-SWAP](../../data/lab/autolab-textcraft-api-haiku-rt-swap-v1/README.md) | Claude Haiku 5.5, TextCraft | `mismatched_target`: wrong goals | +2.9 | −5.2 to +11.0 ² | 240 |
-
 Differences are in percentage points of solved tasks against a placebo block of neutral filler.
+In Claude Haiku tokens the ALFWorld filler is about 14% longer than the examples. The blocks were matched in Qwen tokens.
+
+| Study and examples | Change | Interval |
+| --- | ---: | --- |
+| [V5B](../../data/lab/autolab-alfworld-ladder-r4-v5b/README.md) · Qwen3-4B, ALFWorld · 201 games · `retrieved_task`: similar tasks | +16.9 | +5.3 to +28.5 ¹ |
+| [V5B](../../data/lab/autolab-alfworld-ladder-r4-v5b/README.md) · Qwen3-4B, ALFWorld · 201 games · `mismatched_type`: another type of task | +1.5 | −6.7 to +9.7 ¹ |
+| [HARD](../../data/lab/autolab-alfworld-api-haiku-hard-v1/README.md) · Claude Haiku 5.5, ALFWorld · 300 games · `retrieved_task`: similar tasks | +13.3 | +6.7 to +19.9 |
+| [HARD](../../data/lab/autolab-alfworld-api-haiku-hard-v1/README.md) · Claude Haiku 5.5, ALFWorld · 300 games · `mismatched_type`: another type of task | +8.3 | +1.7 to +15.0 |
+| [COMPOUND](../../data/lab/autolab-textcraft-api-haiku-compound-v1b/README.md) · Claude Haiku 5.5, TextCraft · 300 games · `experience_memory`: similar goals | +26.0 | +18.7 to +33.3 ² |
+| [COMPOUND](../../data/lab/autolab-textcraft-api-haiku-compound-v1b/README.md) · Claude Haiku 5.5, TextCraft · 300 games · `mismatched_target`: wrong goals | +6.0 | −1.7 to +13.7 ² |
+| [RT-SWAP](../../data/lab/autolab-textcraft-api-haiku-rt-swap-v1/README.md) · Claude Haiku 5.5, TextCraft · 240 games · `retrieved_task`: similar goals | +25.0 | +17.0 to +33.0 ² |
+| [RT-SWAP](../../data/lab/autolab-textcraft-api-haiku-rt-swap-v1/README.md) · Claude Haiku 5.5, TextCraft · 240 games · `mismatched_target`: wrong goals | +2.9 | −5.2 to +11.0 ² |
 
 ¹ Wider than a 95% interval, see the [erratum](../11-research-laboratory/errata/2026-11-30-alfworld-ladder-r4-v5b-interval-cutoff.md).
+
 ² Treats tasks as independent. The registered intervals, clustered by target item, are wider. For the wrong goals they are
 −5.0 to +17.3 in [COMPOUND](../11-research-laboratory/errata/2026-12-13-textcraft-api-haiku-compound-v1b-target-clustering.md)
 and −11.4 to +17.1 in [RT-SWAP](../11-research-laboratory/errata/2026-12-13-textcraft-api-haiku-rt-swap-v1-target-clustering.md),
 so these studies do not show that wrong examples equal the placebo.
+For similar goals, the registered intervals are +15.5 to +36.6 in COMPOUND and +12.1 to +38.1 in RT-SWAP.
+In RT-SWAP an example contained the full solution for one target in 16 of 240 tasks. See the [sensitivity check](../11-research-laboratory/errata/2026-12-13-textcraft-api-haiku-rt-swap-v1-target-clustering.md#without-the-units-that-show-a-full-solution).
 
 ## Relevant against irrelevant, directly
 
@@ -48,11 +54,11 @@ One study pulled the two apart in Claude Haiku 5.5. Examples of the same type of
 object and another destination, gained 13.7 points. Examples of other types, chosen from goals that share as many of the
 two as possible, gained 7.0. The match was not perfect: in 5 of 300 games the second kind shared neither. The text of an example can still mention the same objects along the way.
 
-| Study | Agent and tasks | What the agent saw | Difference | Interval | Games |
-| --- | --- | --- | ---: | --- | ---: |
-| [REP](../../data/lab/autolab-alfworld-api-haiku-rep-t20-v1b/README.md) | Claude Haiku 5.5, ALFWorld | `retrieved_task`: similar tasks | +14.0 | +6.7 to +21.3 | 300 |
-| [REP](../../data/lab/autolab-alfworld-api-haiku-rep-t20-v1b/README.md) | Claude Haiku 5.5, ALFWorld | `type_only`: same type, other goal objects | +13.7 | +6.8 to +20.5 | 300 |
-| [REP](../../data/lab/autolab-alfworld-api-haiku-rep-t20-v1b/README.md) | Claude Haiku 5.5, ALFWorld | `entity_only`: other types, most shared objects | +7.0 | +0.3 to +13.7 | 300 |
+| Study and examples | Change | Interval |
+| --- | ---: | --- |
+| [REP](../../data/lab/autolab-alfworld-api-haiku-rep-t20-v1b/README.md) · Claude Haiku 5.5, ALFWorld · 300 games · `retrieved_task`: similar tasks | +14.0 | +6.7 to +21.3 |
+| [REP](../../data/lab/autolab-alfworld-api-haiku-rep-t20-v1b/README.md) · Claude Haiku 5.5, ALFWorld · 300 games · `type_only`: same type, other goal objects | +13.7 | +6.8 to +20.5 |
+| [REP](../../data/lab/autolab-alfworld-api-haiku-rep-t20-v1b/README.md) · Claude Haiku 5.5, ALFWorld · 300 games · `entity_only`: other types, most shared objects | +7.0 | +0.3 to +13.7 |
 
 These rows compare each condition with the placebo, not with each other.
 

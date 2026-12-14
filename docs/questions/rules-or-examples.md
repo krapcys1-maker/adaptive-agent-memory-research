@@ -4,6 +4,8 @@ description: "Two worked examples beat a short rule for the task type by 12 to 1
 ---
 # Should agent memory store rules or worked examples?
 
+[Project home](../../README.md) · [All questions](README.md) · [Start here](../../START_HERE.md)
+
 **Short answer: worked examples, at least when the agent has to finish early.** We compared two expert walkthroughs of
 similar tasks with a short rule: the steps shared by at least 80% of the expert walkthroughs of that task type. Within 20
 steps the examples won by 15.7 percentage points in both models we tested. That rule was padded with filler to the same
@@ -11,12 +13,12 @@ length. Against the bare rule they won by 13.3 points in Qwen3-4B and 12.3 in Cl
 
 ## The numbers
 
-Gains over the placebo in Claude Haiku 5.5, both blocks matched in Qwen tokens:
+Gains over the placebo in Claude Haiku 5.5, both blocks matched in Qwen tokens. In Haiku tokens the ALFWorld filler is about 14% longer. The rule's result is inconclusive.
 
-| Study | Agent and tasks | What the agent saw | Difference | Interval | Games |
-| --- | --- | --- | ---: | --- | ---: |
-| [RULE-V2](../../data/lab/autolab-alfworld-api-haiku-rule-v2/README.md) | Claude Haiku 5.5, ALFWorld | `retrieved_task`: two expert walkthroughs | +22.3 | +15.5 to +29.2 | 300 |
-| [RULE-V2](../../data/lab/autolab-alfworld-api-haiku-rule-v2/README.md) | Claude Haiku 5.5, ALFWorld | `type_rule`: the rule, padded with filler | +6.7 | −0.0 to +13.4 | 300 |
+| Study and examples | Change | Interval |
+| --- | ---: | --- |
+| [RULE-V2](../../data/lab/autolab-alfworld-api-haiku-rule-v2/README.md) · Claude Haiku 5.5, ALFWorld · 300 games · `retrieved_task`: two expert walkthroughs | +22.3 | +15.5 to +29.2 |
+| [RULE-V2](../../data/lab/autolab-alfworld-api-haiku-rule-v2/README.md) · Claude Haiku 5.5, ALFWorld · 300 games · `type_rule`: the rule, padded with filler | +6.7 | −0.0 to +13.4 |
 
 [Qwen3-4B on the same games](../../data/contrib/rulev2-qwen3-4b-krapcys1-maker-b1-15/README.md): walkthroughs beat the
 padded rule by 15.7 points (+8.1 to +23.3). The bare rule, without filler, still helped this small model a little: 7.7 points
@@ -33,13 +35,14 @@ led at step 50, by 12.0 points (+6.2 to +17.8).
 
 In an earlier study Qwen3-4B got the same walkthroughs in three forms:
 
-| Study | Agent and tasks | What the agent saw | Difference | Interval | Games |
-| --- | --- | --- | ---: | --- | ---: |
-| [V6](../../data/lab/autolab-alfworld-ladder-r4-v6/README.md) | Qwen3-4B, ALFWorld | `retrieved_task`: the full walkthrough | +13.0 | +4.9 to +21.1 ¹ | 300 |
-| [V6](../../data/lab/autolab-alfworld-ladder-r4-v6/README.md) | Qwen3-4B, ALFWorld | `retrieved_steps`: only its actions | +13.7 | +5.5 to +21.9 ¹ | 300 |
-| [V6](../../data/lab/autolab-alfworld-ladder-r4-v6/README.md) | Qwen3-4B, ALFWorld | `retrieved_plan`: an abstract plan ² | +13.0 | +6.0 to +20.0 ¹ | 300 |
+| Study and examples | Change | Interval |
+| --- | ---: | --- |
+| [V6](../../data/lab/autolab-alfworld-ladder-r4-v6/README.md) · Qwen3-4B, ALFWorld · 300 games · `retrieved_task`: the full walkthrough | +13.0 | +4.9 to +21.1 ¹ |
+| [V6](../../data/lab/autolab-alfworld-ladder-r4-v6/README.md) · Qwen3-4B, ALFWorld · 300 games · `retrieved_steps`: only its actions | +13.7 | +5.5 to +21.9 ¹ |
+| [V6](../../data/lab/autolab-alfworld-ladder-r4-v6/README.md) · Qwen3-4B, ALFWorld · 300 games · `retrieved_plan`: an abstract plan ² | +13.0 | +6.0 to +20.0 ¹ |
 
 ¹ Wider than a 95% interval, see the [erratum](../11-research-laboratory/errata/2026-11-30-alfworld-ladder-r4-v6-interval-cutoff.md).
+
 ² This condition also changed the format of the answers, so its gain cannot be put down to the content alone.
 
 The study compared each form with the placebo and not with the other forms. It does not show that they are equally good.

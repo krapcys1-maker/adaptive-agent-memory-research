@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="756" viewBox="0 0 740 756" role="img" aria-labelledby="title desc">
+  <title id="title">Difference in solve rate over placebo</title>
+  <desc id="desc">Solve rate minus placebo in percentage points. Asterisks mark wider sequential intervals. Other intervals are 95%. TextCraft intervals cluster by target. Games overlap across studies. ALFWorld, Qwen3-4B. V5B* +16.9 (+5.3 to +28.5). V6* +13.0 (+4.9 to +21.1). V6-W2 +4.4 (-2.5 to +11.3). ALFWorld, Claude Haiku 5.5. HARD +13.3 (+6.7 to +19.9). REP +14.0 (+6.7 to +21.3). SELFBANK +14.3 (+7.9 to +20.8). RULE-V2 +22.3 (+15.5 to +29.2). TextCraft, Claude Haiku 5.5. COMPOUND +26.0 (+15.5 to +36.6). RT-SWAP +25.0 (+12.1 to +38.1).</desc>
+  <rect width="740" height="756" rx="24" fill="#0f172a"/>
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="28" fill="#f8fafc">
+    <text x="26" y="48" font-weight="700" font-size="32">Solve rate over placebo</text>
+    <text x="716" y="48" text-anchor="end" fill="#cbd5e1">Percentage points</text>
+    <rect y="74" width="740" height="50" fill="#1e3049"/>
+    <text x="26" y="110" fill="#b9dfff" font-weight="600">ALFWorld · Qwen3-4B</text>
+    <path d="M266.0 124V280" stroke="#cbd5e1" stroke-width="2"/>
+    <path d="M356.0 124V280" stroke="#42546c" stroke-width="2"/>
+    <path d="M446.0 124V280" stroke="#42546c" stroke-width="2"/>
+    <path d="M536.0 124V280" stroke="#42546c" stroke-width="2"/>
+    <path d="M626.0 124V280" stroke="#42546c" stroke-width="2"/>
+    <text x="26" y="160">V5B*</text>
+    <path d="M313.7 150H522.5 M313.7 140v20 M522.5 140v20" stroke="#93c5fd" stroke-width="5"/>
+    <circle cx="418.1" cy="150" r="11" fill="#fbbf24" stroke="#0f172a" stroke-width="3"/>
+    <text x="716" y="160" text-anchor="end" font-weight="600">+16.9</text>
+    <text x="26" y="212">V6*</text>
+    <path d="M310.1 202H455.9 M310.1 192v20 M455.9 192v20" stroke="#93c5fd" stroke-width="5"/>
+    <circle cx="383.0" cy="202" r="11" fill="#fbbf24" stroke="#0f172a" stroke-width="3"/>
+    <text x="716" y="212" text-anchor="end" font-weight="600">+13.0</text>
+    <text x="26" y="264">V6-W2</text>
+    <path d="M243.5 254H367.7 M243.5 244v20 M367.7 244v20" stroke="#93c5fd" stroke-width="5"/>
+    <circle cx="305.6" cy="254" r="11" fill="#fbbf24" stroke="#0f172a" stroke-width="3"/>
+    <text x="716" y="264" text-anchor="end" font-weight="600">+4.4</text>
+    <rect y="280" width="740" height="50" fill="#1e3049"/>
+    <text x="26" y="316" fill="#b9dfff" font-weight="600">ALFWorld · Claude Haiku 5.5</text>
+    <path d="M266.0 330V538" stroke="#cbd5e1" stroke-width="2"/>
+    <path d="M356.0 330V538" stroke="#42546c" stroke-width="2"/>
+    <path d="M446.0 330V538" stroke="#42546c" stroke-width="2"/>
+    <path d="M536.0 330V538" stroke="#42546c" stroke-width="2"/>
+    <path d="M626.0 330V538" stroke="#42546c" stroke-width="2"/>
+    <text x="26" y="366">HARD</text>
+    <path d="M326.3 356H445.1 M326.3 346v20 M445.1 346v20" stroke="#93c5fd" stroke-width="5"/>
+    <circle cx="385.7" cy="356" r="11" fill="#fbbf24" stroke="#0f172a" stroke-width="3"/>
+    <text x="716" y="366" text-anchor="end" font-weight="600">+13.3</text>
+    <text x="26" y="418">REP</text>
+    <path d="M326.3 408H457.7 M326.3 398v20 M457.7 398v20" stroke="#93c5fd" stroke-width="5"/>
+    <circle cx="392.0" cy="408" r="11" fill="#fbbf24" stroke="#0f172a" stroke-width="3"/>
+    <text x="716" y="418" text-anchor="end" font-weight="600">+14.0</text>
+    <text x="26" y="470">SELFBANK</text>
+    <path d="M337.1 460H453.2 M337.1 450v20 M453.2 450v20" stroke="#93c5fd" stroke-width="5"/>
+    <circle cx="394.7" cy="460" r="11" fill="#fbbf24" stroke="#0f172a" stroke-width="3"/>
+    <text x="716" y="470" text-anchor="end" font-weight="600">+14.3</text>
+    <text x="26" y="522">RULE-V2</text>
+    <path d="M405.5 512H528.8 M405.5 502v20 M528.8 502v20" stroke="#93c5fd" stroke-width="5"/>
+    <circle cx="466.7" cy="512" r="11" fill="#fbbf24" stroke="#0f172a" stroke-width="3"/>
+    <text x="716" y="522" text-anchor="end" font-weight="600">+22.3</text>
+    <rect y="538" width="740" height="50" fill="#1e3049"/>
+    <text x="26" y="574" fill="#b9dfff" font-weight="600">TextCraft · Claude Haiku 5.5</text>
+    <path d="M266.0 588V692" stroke="#cbd5e1" stroke-width="2"/>
+    <path d="M356.0 588V692" stroke="#42546c" stroke-width="2"/>
+    <path d="M446.0 588V692" stroke="#42546c" stroke-width="2"/>
+    <path d="M536.0 588V692" stroke="#42546c" stroke-width="2"/>
+    <path d="M626.0 588V692" stroke="#42546c" stroke-width="2"/>
+    <text x="26" y="624">COMPOUND</text>
+    <path d="M405.5 614H595.4 M405.5 604v20 M595.4 604v20" stroke="#93c5fd" stroke-width="5"/>
+    <circle cx="500.0" cy="614" r="11" fill="#fbbf24" stroke="#0f172a" stroke-width="3"/>
+    <text x="716" y="624" text-anchor="end" font-weight="600">+26.0</text>
+    <text x="26" y="676">RT-SWAP</text>
+    <path d="M374.9 666H608.9 M374.9 656v20 M608.9 656v20" stroke="#93c5fd" stroke-width="5"/>
+    <circle cx="491.0" cy="666" r="11" fill="#fbbf24" stroke="#0f172a" stroke-width="3"/>
+    <text x="716" y="676" text-anchor="end" font-weight="600">+25.0</text>
+    <text x="266.0" y="728" text-anchor="middle">0</text>
+    <text x="356.0" y="728" text-anchor="middle">+10</text>
+    <text x="446.0" y="728" text-anchor="middle">+20</text>
+    <text x="536.0" y="728" text-anchor="middle">+30</text>
+    <text x="626.0" y="728" text-anchor="middle">+40</text>
+    <text x="26" y="728" fill="#cbd5e1">* Sequential</text>
+  </g>
+</svg>

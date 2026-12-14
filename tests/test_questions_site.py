@@ -17,7 +17,7 @@ def test_pages_agree_with_the_packages_and_link_to_existing_files():
     assert B.check() == []
 
 
-@pytest.mark.parametrize("old, new", [("+22.3", "+32.3"), ("+15.5 to", "+16.5 to"), ("| 300 |", "| 301 |"),
+@pytest.mark.parametrize("old, new", [("+22.3", "+32.3"), ("+15.5 to", "+16.5 to"), ("· 300 games", "· 301 games"),
                                       ("`retrieved_task`", "`retrieved_self`"), ("| +22.3 |", "| 22.3 |"),
                                       ("own-experience.md", "missing.md")])
 def test_check_reports_a_wrong_number_or_link(tmp_path, monkeypatch, old, new):

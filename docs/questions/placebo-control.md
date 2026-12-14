@@ -4,6 +4,8 @@ description: "Adding neutral filler text changed an agent's success rate by -10 
 ---
 # Why does an agent memory benchmark need a placebo control?
 
+[Project home](../../README.md) · [All questions](README.md) · [Start here](../../START_HERE.md)
+
 **Short answer: because adding a block to the prompt can change an agent's results even when the block says nothing
 useful.** In our studies, adding neutral filler went with anything from −10.0 to +13.0 percentage points of solved tasks. A test that
 compares "with memory" only with "without memory" mixes that effect with the value of the memory.
@@ -19,14 +21,14 @@ each number below as the difference between two exact prompts.
 
 Solved tasks, placebo minus no memory, in percentage points:
 
-| Study | Agent and tasks | What the agent saw | Difference | Interval | Games |
-| --- | --- | --- | ---: | --- | ---: |
-| [V3](../../data/lab/autolab-alfworld-ladder-r4-v3/README.md) | Qwen3-4B, ALFWorld | `placebo-none`: filler ¹ | +13.0 | +4.0 to +22.0 | 100 |
-| [EM7](../../data/lab/autolab-textcraft-m5-em7/README.md) | Qwen3-4B, TextCraft | `placebo-none`: filler ¹ | +8.0 | +2.4 to +13.6 ² | 300 |
-| [SELFBANK](../../data/lab/autolab-alfworld-api-haiku-selfbank-v1/README.md) | Claude Haiku 5.5, ALFWorld | `placebo-none`: filler | +0.7 | −5.7 to +7.0 | 300 |
-| [HARD](../../data/lab/autolab-alfworld-api-haiku-hard-v1/README.md) | Claude Haiku 5.5, ALFWorld | `placebo-none`: filler | −3.0 | −9.7 to +3.7 | 300 |
-| [V6-W2](../../data/lab/autolab-alfworld-ladder-r4-v6-w2/README.md) | Qwen3-4B, ALFWorld | `placebo-none`: filler | −6.3 | −13.1 to +0.4 | 206 |
-| [RULE-V2](../../data/lab/autolab-alfworld-api-haiku-rule-v2/README.md) | Claude Haiku 5.5, ALFWorld | `placebo-none`: filler | −10.0 | −16.2 to −3.8 | 300 |
+| Study and examples | Change | Interval |
+| --- | ---: | --- |
+| [V3](../../data/lab/autolab-alfworld-ladder-r4-v3/README.md) · Qwen3-4B, ALFWorld · 100 games · `placebo-none`: filler ¹ | +13.0 | +4.0 to +22.0 |
+| [EM7](../../data/lab/autolab-textcraft-m5-em7/README.md) · Qwen3-4B, TextCraft · 300 games · `placebo-none`: filler ¹ | +8.0 | +2.4 to +13.6 ² |
+| [SELFBANK](../../data/lab/autolab-alfworld-api-haiku-selfbank-v1/README.md) · Claude Haiku 5.5, ALFWorld · 300 games · `placebo-none`: filler | +0.7 | −5.7 to +7.0 |
+| [HARD](../../data/lab/autolab-alfworld-api-haiku-hard-v1/README.md) · Claude Haiku 5.5, ALFWorld · 300 games · `placebo-none`: filler | −3.0 | −9.7 to +3.7 |
+| [V6-W2](../../data/lab/autolab-alfworld-ladder-r4-v6-w2/README.md) · Qwen3-4B, ALFWorld · 206 games · `placebo-none`: filler | −6.3 | −13.1 to +0.4 |
+| [RULE-V2](../../data/lab/autolab-alfworld-api-haiku-rule-v2/README.md) · Claude Haiku 5.5, ALFWorld · 300 games · `placebo-none`: filler | −10.0 | −16.2 to −3.8 |
 
 ¹ These two studies failed our check of answer format, so part of the change can be a fault of the test.
 ² The interval of the lab's standard table. The analysis registered for EM7 gives +3.0 to +13.0.

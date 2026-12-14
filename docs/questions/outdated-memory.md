@@ -4,6 +4,8 @@ description: "A stale note lowered correct first choices in three models by 12 t
 ---
 # What happens when an LLM agent's memory is out of date?
 
+[Project home](../../README.md) · [All questions](README.md) · [Start here](../../START_HERE.md)
+
 **Short answer: in our test it hurt, and "please check first" was not enough.** Agents got a note with a procedure that
 used to work. When the note no longer fitted the world, all three models made fewer correct first choices than without it,
 although they were also told to make sure that everything the plan needs is available.

@@ -1,18 +1,19 @@
 # Start here
 
-This repository studies **experience memory for LLM agents that act**. The question: does showing an agent the *right* pieces of its earlier successful runs make it solve more tasks, and is it the match that helps, or just showing any text? Every step is compared on the same tasks with no memory and with a token-matched placebo block of the same length. For plain answers to common questions, see [Does memory help LLM agents?](docs/questions/README.md) The method is the [ladder in the README](README.md#how-we-work-the-ladder). The published numbers and their caveats are in [Current findings](README.md#current-findings).
+[Project home](README.md) · [Questions](docs/questions/README.md) · [Contributing](CONTRIBUTING.md)
 
-This page covers your first hour: three ways to start, concrete issues to take now, how credit works, and where things are. The repository changed course on 15 November 2026. Material from the earlier research lines is kept in the [archive section](#archive-earlier-research-lines) at the end of this page and in the [archive index](docs/ARCHIVE_INDEX.md).
+Does a useful example help more than extra text? We compare agents on the same tasks with no memory, neutral filler and examples from earlier runs.
 
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/krapcys1-maker/adaptive-agent-memory-research?quickstart=1)
-
-The Codespace is CPU only. It installs `requirements-dev.txt` when it is created, so in it you can skip the clone and install steps of path 1 and run `python scripts/verify_autolab_packages.py` or `python tasks.py check` directly. GPU cells (path 3) need your own machine.
-
-![Three ways to start: 15 minutes on a CPU to re-check a published result, an evening without a GPU to summarise a paper or take an issue, about 2 hours on a 12 GB GPU to run a cell or the placebo check](assets/promo/start-paths.svg)
+[Method](README.md#how-we-work-the-ladder) · [Results](README.md#current-findings) · [Open tasks](#where-to-help-now) · [Credit](#how-credit-works)
 
 ## Three ways to start
 
+![Check a result in 15 minutes on a CPU, spend an evening on a paper or issue without a GPU, or run a cell in about two hours on a 12 GB GPU.](assets/promo/start-paths.svg)
+
 ### 1. Fifteen minutes on a CPU: check a published result
+
+**In a browser**, [open a CPU-only Codespace](https://codespaces.new/krapcys1-maker/adaptive-agent-memory-research?quickstart=1).
+It installs `requirements-dev.txt` for you. Skip the clone and install steps below and run `python scripts/verify_autolab_packages.py` or `python tasks.py check` directly. GPU cells need your own machine.
 
 Start with [ALFWORLD-LADDER-R4-V6-W2](data/lab/autolab-alfworld-ladder-r4-v6-w2/README.md), the acceptance run for the released memory package (206 games). For the latest lab result, see [Current findings](README.md#current-findings).
 
@@ -84,7 +85,7 @@ The exact rules are in [AUTHORSHIP.md](AUTHORSHIP.md). In short: any one of thes
 
 ## Archive: earlier research lines
 
-Everything below describes the direction before 15 November 2026. It is kept unchanged in substance, with its results and negative findings. The current direction is the [ladder](README.md#how-we-work-the-ladder).
+The [archive index](docs/ARCHIVE_INDEX.md) and this section cover the direction before 15 November 2026. It is kept unchanged in substance, with its results and negative findings. The current direction is the [ladder](README.md#how-we-work-the-ladder).
 
 ### What we were building toward
 

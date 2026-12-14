@@ -1,33 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="210" viewBox="0 0 760 210" role="img" aria-labelledby="title desc">
-  <title id="title">Three ways to start</title>
-  <desc id="desc">Three boxes. 15 minutes on a CPU: re-check a published result with the package verifier. An evening without a GPU: summarise a paper or take a good-first or no-gpu-needed issue. About 2 hours on a 12 GB GPU: run a cell or the placebo check on your own model. Credit rules for all three are in AUTHORSHIP.md.</desc>
-  <rect x="0" y="0" width="760" height="210" fill="#ffffff"/>
-  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" fill="#1f2328">
-    <text x="380" y="26" font-size="17" font-weight="600" text-anchor="middle">Three ways to start</text>
-    <g>
-      <rect x="20" y="42" width="230" height="126" rx="8" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
-      <text x="135" y="68" font-size="14" font-weight="600" text-anchor="middle">15 minutes &#183; CPU</text>
-      <text x="135" y="96" font-size="13" text-anchor="middle">Re-check a published</text>
-      <text x="135" y="114" font-size="13" text-anchor="middle">result: run the package</text>
-      <text x="135" y="132" font-size="13" text-anchor="middle">verifier, read the</text>
-      <text x="135" y="150" font-size="13" text-anchor="middle">per-unit table</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="330" viewBox="0 0 740 330" role="img" aria-labelledby="title desc">
+  <title id="title">Three ways to contribute</title>
+  <desc id="desc">Check a published result on a CPU in 15 minutes. Spend an evening without a GPU reading a paper or taking an issue. A cell takes about two hours on a 12 GB GPU.</desc>
+  <rect width="740" height="330" rx="24" fill="#0f172a"/>
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="28" fill="#f8fafc">
+    <path d="M26 112h688M26 218h688" stroke="#475569" stroke-width="2"/>
+    <g fill="none" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <g stroke="#93c5fd" transform="translate(65 59)">
+        <rect x="-28" y="-22" width="56" height="38" rx="5"/>
+        <path d="M-35 25h70M-12-3l8 8 16-16"/>
+      </g>
+      <g stroke="#fbbf24" transform="translate(65 165)">
+        <path d="M-21-28H8l14 14v42h-43zM8-28v15h14M-10-2h20m-20 11h20m-20 11h10"/>
+      </g>
+      <g stroke="#86efac" transform="translate(65 271)">
+        <rect x="-23" y="-23" width="46" height="46" rx="5"/>
+        <rect x="-10" y="-10" width="20" height="20" rx="2"/>
+        <path d="M-12-32v9M0-32v9M12-32v9M-12 23v9M0 23v9M12 23v9M-32-12h9M-32 0h9M-32 12h9M23-12h9M23 0h9M23 12h9"/>
+      </g>
     </g>
-    <g>
-      <rect x="265" y="42" width="230" height="126" rx="8" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
-      <text x="380" y="68" font-size="14" font-weight="600" text-anchor="middle">An evening &#183; no GPU</text>
-      <text x="380" y="96" font-size="13" text-anchor="middle">Summarise a paper, or</text>
-      <text x="380" y="114" font-size="13" text-anchor="middle">take a good first issue</text>
-      <text x="380" y="132" font-size="13" text-anchor="middle">or no-gpu-needed issue</text>
-      <text x="380" y="150" font-size="13" text-anchor="middle">(code, tests, analysis)</text>
+    <g font-weight="700" font-size="32">
+      <text x="128" y="52" fill="#a5d6ff">15 minutes · CPU</text>
+      <text x="128" y="158" fill="#fcd46d">An evening · No GPU needed</text>
+      <text x="128" y="264" fill="#86efac">About 2 hours · 12 GB GPU</text>
     </g>
-    <g>
-      <rect x="510" y="42" width="230" height="126" rx="8" fill="#fff8c5" stroke="#9a6700" stroke-width="1.5"/>
-      <text x="625" y="68" font-size="14" font-weight="600" text-anchor="middle">About 2 h &#183; 12 GB GPU</text>
-      <text x="625" y="96" font-size="13" text-anchor="middle">Run a cell: two arms,</text>
-      <text x="625" y="114" font-size="13" text-anchor="middle">20 frozen tasks, one seed;</text>
-      <text x="625" y="132" font-size="13" text-anchor="middle">or the placebo check</text>
-      <text x="625" y="150" font-size="13" text-anchor="middle">on your own model</text>
-    </g>
-    <text x="380" y="194" font-size="12" fill="#59636e" text-anchor="middle">Credit rules for all three paths: AUTHORSHIP.md</text>
+    <text x="128" y="89">Check a published result</text>
+    <text x="128" y="195">Summarise a paper or take an issue</text>
+    <text x="128" y="301">Run an assigned cell</text>
   </g>
 </svg>

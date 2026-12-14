@@ -1,23 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="213" viewBox="0 0 900 213" role="img" aria-labelledby="title description">
-  <title id="title">Three conditions on the same ALFWorld games</title>
-  <desc id="description">No memory supplies the baseline, a placebo adds token-matched filler, and experience memory adds retrieved walkthroughs. All three use the same games, model and evaluation rules.</desc>
-  <rect width="900" height="213" rx="18" fill="#101b2c"/>
-  <g font-family="Inter, Segoe UI, system-ui, sans-serif" text-anchor="middle">
-    <text x="450" y="46" font-size="24" font-weight="650" fill="#e2e8f0">Same games, model and evaluation rules</text>
-    <g>
-      <rect x="22" y="74" width="268" height="113" rx="12" fill="#19283c" stroke="#71839e" stroke-width="2"/>
-      <text x="156" y="120" font-size="30" font-weight="700" fill="#f1f5f9">No memory</text>
-      <text x="156" y="156" font-size="27" fill="#cbd5e1">Baseline</text>
-    </g>
-    <g>
-      <rect x="316" y="74" width="268" height="113" rx="12" fill="#2c271f" stroke="#d7a646" stroke-width="2"/>
-      <text x="450" y="120" font-size="30" font-weight="700" fill="#fff3d4">Placebo</text>
-      <text x="450" y="156" font-size="27" fill="#f3d9a1">Length-matched filler</text>
-    </g>
-    <g>
-      <rect x="610" y="74" width="268" height="113" rx="12" fill="#172d43" stroke="#70b7ff" stroke-width="2"/>
-      <text x="744" y="120" font-size="30" font-weight="700" fill="#ecf7ff">Memory</text>
-      <text x="744" y="156" font-size="27" fill="#bbddff">Past walkthroughs</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="318" viewBox="0 0 740 318" role="img" aria-labelledby="title desc">
+  <title id="title">What changes between runs?</title>
+  <desc id="desc">We keep the games and the model fixed. Compare the share solved with no extra examples, a placebo of neutral filler, or earlier walkthroughs.</desc>
+  <rect width="740" height="318" rx="24" fill="#0f172a"/>
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="28" fill="#f8fafc">
+    <g text-anchor="middle">
+      <text x="370" y="52" font-weight="700" font-size="35">Same games · Same model</text>
+      <path d="M136 217v12q0 12 12 12h444q12 0 12-12v-12 M370 217v40" fill="none" stroke="#94a3b8" stroke-width="3"/>
+      <circle cx="370" cy="241" r="6" fill="#f8fafc"/>
+      <g transform="translate(136 75)">
+        <rect x="-111" width="222" height="142" rx="16" stroke="#a8b8ce" stroke-width="2" fill="#1e293b"/>
+        <path d="M-39 30H39" stroke="#cbd5e1" stroke-width="6" stroke-dasharray="10 7"/>
+        <text y="81" font-weight="700" fill="#e2e8f0" font-size="31">No memory</text>
+        <text y="117">Baseline</text>
+      </g>
+      <g transform="translate(370 75)">
+        <rect x="-111" width="222" height="142" rx="16" stroke="#fbbf24" stroke-width="2" fill="#32291e"/>
+        <path d="M-36 20h72m-72 10h72m-72 10h72" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/>
+        <text y="81" font-weight="700" fill="#fcd46d" font-size="31">Placebo</text>
+        <text y="117">Neutral filler</text>
+      </g>
+      <g transform="translate(604 75)">
+        <rect x="-111" width="222" height="142" rx="16" stroke="#7dc4ff" stroke-width="2" fill="#142e49"/>
+        <path d="M-38 40h26l24-20h26" fill="none" stroke="#93c5fd" stroke-width="4"/>
+        <g fill="#93c5fd"><circle cx="-38" cy="40" r="7"/><circle cy="30" r="7"/><circle cx="38" cy="20" r="7"/></g>
+        <text y="81" font-weight="700" fill="#a5d6ff" font-size="31">Memory</text>
+        <text y="117">Past examples</text>
+      </g>
+      <text x="370" y="292" font-size="32" font-weight="600">Compare solve rates</text>
     </g>
   </g>
 </svg>
