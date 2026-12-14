@@ -193,6 +193,28 @@ during the check. The wording agreed with the co-authors in H1–H4 was kept. No
 | D20 | Found while checking D1: in RT-SWAP-V1 "wrong-target walkthroughs were equivalent to the placebo" does not hold when clustered by target. | The clustered interval is [−0.114, +0.171], wider than the margin of 0.12. The registered label rule covers only the memory contrasts, but the dependence is the same. Abstract, contributions, §5 and §7 now say that walkthroughs of other targets showed no established gain; H4 of that program is marked in the verdict table. | `TCS/cl/mismatched_target-placebo/ci`; C18 | fixed |
 | D21 | Found while re-reading §6: the Qwen placebo harm was called similar across task types next to a test with p = 0.027. | Corrected: in V6 it differs between the six types, with the largest harm in the two-object task, but not along the transform split. The same test is now reported for REP-T20-V1B and SELFBANK-V1. | `*/plnone/*`; 06; C5 | fixed |
 
+### Second audit of the draft (Y)
+
+2026-12-14. Source: a full recount of the draft at `4ddf057` (reported first at `5fa28db`) with separate code, requested
+by the maintainer. The audit was assisted by a language model. Every point below was checked against the data before a
+change was made. No co-author has reviewed these changes yet.
+
+| ID | Objection | Response | Evidence | Status |
+|---|---|---|---|---|
+| Y1 | The paired score intervals are called Newcombe's method 10 but use the correlation term of method 8. | Accepted. The code now uses method 10 and is checked against a published example, (20, 12, 2, 16) → [0.0562, 0.3292]; the old code gave [0.0618, 0.3242]. The quoted score intervals (per type, volunteer cells, the D8 side run) change by at most 0.018 at one end. None changes its sign or its reading. In `fig_types` one lower bound, SELFBANK-V1 own − placebo in lamp inspection, moves from just above zero to just below. The re-check of #283 already used the right formula. The main Wald and target-clustered intervals are not affected. | `build_evidence.py` `newcombe10` | fixed |
+| Y2 | §6 says that #240 and #241 had no effect on published data. | Accepted. The path of #241 leaves a trace, and V5B's table has none. For #240 the number of answers with two complete tags was not recorded, so the effect is unknown. | V5B `per_unit.csv`; 06 | fixed |
+| Y3 | §6 says that W2 kept no action logs. | Accepted. The laboratory stored them (618 episodes); they are not in the public package. The text now speaks of public logs. | 06 | fixed |
+| Y4 | The numbers of the failure paragraph were typed by hand, and "52 fewer failed searches" can be read as 52 rescued games. | Accepted. They are computed from the episode records and compared with the output of #384. The text splits the 52: 46 − 4 from games that one arm won, 87 − 77 from games both lost. | `scripts/audit_supplement.py`, `fail/*` | fixed |
+| Y5 | The hand check in #370 differs from the rules in two B07 games because the environment rejected a command. | Accepted. The text says which command was rejected, and that 18 of 20 is not an estimate of accuracy. | 06; #370 | fixed |
+| Y6 | C20: "share no object or place with the goal" holds for the goals of the sources, not for the whole block. | Accepted. The block contains a goal word in 169 of 300 games. Without those games the contrast against the placebo is still positive. | `RepB/goalwords/*`; 05, C20 | fixed |
+| Y7 | C13: V5B seed 1 had no placebo. B01 ran another model than the table says. | Accepted. | `tab_side`, B01 `card.json`; 10, C13 | fixed |
+| Y8 | EM7: the registered script interpolates between order statistics and uses its own unit order, so "exactly" is too strong. | Accepted. The build now interpolates. The text says what is reproduced and what differs. | `review_analyses.py`; 10, `REPRODUCE.md` | fixed |
+| Y9 | Compound TextCraft without both kinds of similarity (twin recipes and target sub-plans). | Added as a post hoc analysis: the direction stays, the lower bounds fall below 0.12 in both programs. The registered labels do not change. | `*/strict/*`; 05 | fixed |
+| Y10 | §4 does not give the order of the labels, and V3 registered a SESOI of 0.18. | Accepted. | 04 | fixed |
+| Y11 | §6 ranks the invalid programs' effects without naming the comparator. | Accepted. Both comparators are given for V3 and V4. | 06 | fixed |
+| Y12 | "Byte-identical" arms in Haiku A: only the construction is identical; after different actions the prompts differ. The transform split names no arm. | Accepted. | 05 | fixed |
+| Y13 | The instrument table counts distinct contents, not files. | Accepted. | 10, `tab_instruments` | fixed |
+
 ## Summary
 
 Counts by status across 88 objections:
@@ -209,6 +231,8 @@ Co-author comments: 8 (H1, resolved in `d479bd6`; H2, resolved in `b200231`; H3,
 H5–H8, from the review of §5 in #344, resolved).
 
 Comparison with the released data: 21 rows (D1–D21), 20 fixed and 1 partly (D19).
+
+Second audit: 13 rows (Y1–Y13), all fixed.
 
 Some partly items also carry an owner decision. The decisions are collected in
 `registers/readiness_checklist.md` and in the owner report. A second review round should be run on the revised text

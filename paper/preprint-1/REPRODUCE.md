@@ -1,6 +1,8 @@
 # Reproducing preprint 1
 
-Everything in the manuscript can be rebuilt from public files in this repository, using the CPU only. No model
+The tables, figures and `\ev{...}` numbers of the manuscript can be rebuilt from public files in this repository, using
+the CPU only. A few numbers are quoted from package READMEs and are listed as warnings by step 2; see also the known
+limits below. No model
 calls, network access, GPU, private data or sealed data are needed.
 
 ## Requirements
@@ -21,7 +23,7 @@ Run from the repository root.
 # 1. Recompute every number, table and figure from the published packages, and cross-check them against the
 #    laboratory's own result objects. Takes about 40 s on an idle machine.
 python paper/preprint-1/scripts/build_evidence.py
-#    Expected last line: "127/127 checks passed; outputs in paper/preprint-1"
+#    Expected last line: "133/133 checks passed; outputs in paper/preprint-1"
 
 # 2. Static checks on the LaTeX sources: undefined evidence keys, missing citations, unbalanced braces, stray
 #    control characters, unescaped underscores, references to undefined labels, and decimals typed by hand
@@ -43,6 +45,7 @@ pdflatex main && bibtex main && pdflatex main && pdflatex main
 | `manuscript/figures/fig_*.pdf` | `build_evidence.py` | same |
 | `derived/evidence.json` | `build_evidence.py` | same; all intervals, including those not printed |
 | `derived/textcraft_cluster.json`, `manuscript/generated/tab_cluster.tex` | `scripts/textcraft_cluster.py`, called by `build_evidence.py` | `data/lab/autolab-textcraft-api-haiku-{compound-v1b,rt-swap-v1}/per_unit.csv` and `paper/preprint-1/data/textcraft_unit_targets.csv` |
+| the failure numbers of section 6, the split of C20 by goal words and the stricter leakage analysis | `scripts/audit_supplement.py`, called by `build_evidence.py` | `data/contrib/` (episode records of the Qwen3-4B repeat and of B03 and B07), `tools/alfworld_cpu/failure_tags.py`, the TextCraft and REP-T20-V1B tables |
 | numbers added after the comparison with the released data (`registers/review_log.md`, rows D) | `scripts/consistency_analyses.py`, called by `build_evidence.py` | same inputs, plus the public banks and goals in `tools/alfworld_ladder/{v5b,v6}/data/` |
 | `derived/CHECKS.md` | `build_evidence.py` | our estimates compared with the laboratory's frozen result objects; EM7 bootstrap recomputation; protocol timing; the Qwen3-4B repeat of RULE-V2 compared with its package README |
 | additional analyses requested by the reviewers (`registers/review_log.md`) | `scripts/review_analyses.py`, called by `build_evidence.py` | same inputs |
@@ -78,7 +81,7 @@ Primary intervals:
 Sensitivity checks:
 
 - The floor-plan-clustered standard error, with the small-sample factor sqrt(G/(G−1)).
-- The paired Newcombe score interval (method 10).
+- The paired Newcombe score interval (method 10, checked against a published example).
 - The exact McNemar test.
 - A unit bootstrap: 10,000 resamples, seed 20261209.
 
@@ -89,8 +92,10 @@ Sensitivity checks:
   contrast, 2000 resamples, product weights, percentile interval). The frozen packages contain neither the
   unit-to-target map nor the intervals. The map is in `data/textcraft_unit_targets.csv`, with anonymised targets; the
   unit files it was made from are pinned by SHA-256 in the packages but are not public (`data/README.md`).
-- **TEXTCRAFT-M5-EM7.** Its registered binding bootstrap is recomputed exactly (Python `random.Random(20261202)`, a
-  fresh generator per contrast, `randrange` draws, 10,000 resamples, order statistics 250 and 9749).
+- **TEXTCRAFT-M5-EM7.** The three registered bootstrap intervals for the solve rate are reproduced to 1e-9 (Python
+  `random.Random(20261202)`, a fresh generator per contrast, `randrange` draws, 10,000 resamples, linear interpolation
+  at the 2.5% and 97.5% points). The registered script draws from the laboratory's own unit order, which is not public;
+  we use the sorted unit identifiers. The registered format interval is taken from the package.
 - **Instrument code.** Several programs pin agent and environment files by SHA-256 without publishing them
   (`manuscript/generated/tab_instruments.tex`). The analyses can be rebuilt; those experiments cannot be re-run.
 - **ALFWORLD-LADDER-R4-V3.** Its `per_unit.csv` was added to the package after the package's

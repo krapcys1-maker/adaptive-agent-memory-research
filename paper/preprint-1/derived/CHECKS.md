@@ -1,9 +1,10 @@
 # Reproduction checks (generated)
 
-127 of 127 checks passed.
+133 of 133 checks passed.
 
 | ok | check | detail |
 |---|---|---|
+| yes | Newcombe method 10 reproduces the published case (20, 12, 2, 16) of his Table III | [0.0562, 0.3292] against [0.0562, 0.3292] |
 | yes | ALFWORLD-LADDER-R4-V3: protocol object precedes end of measurement | 2026-11-16T05:29:58.210512+00:00 < 2026-11-16T12:49:21.304116+00:00 |
 | yes | ALFWORLD-LADDER-R4-V3: retrieved_task-placebo diff and lab interval reproduced | ours +0.070000 [-0.041752, +0.181752] vs published +0.070000 [-0.041752, +0.181752] (z=1.959964) |
 | yes | ALFWORLD-LADDER-R4-V3: placebo-none diff and lab interval reproduced | ours +0.130000 [+0.039523, +0.220477] vs published +0.130000 [+0.039523, +0.220477] (z=1.959964) |
@@ -118,9 +119,14 @@
 | yes | haiku: paired change agrees with marginal counts | expert vs bare, steps 20 and 50 |
 | yes | qwen: paired change agrees with marginal counts | expert vs bare, steps 20 and 50 |
 | yes | RT-SWAP: re-scored early transitions agree with binary outcomes | both directions at ceiling of 1.25 times expert steps |
-| yes | TEXTCRAFT-M5-EM7: registered bootstrap interval for experience_memory - none recomputed (random.Random(20261202), 10000 resamples, indices 250/9749) | ours [+0.126667, +0.233333] vs registered [+0.126667, +0.233333] |
-| yes | TEXTCRAFT-M5-EM7: registered bootstrap interval for experience_memory - mismatched_target recomputed (random.Random(20261202), 10000 resamples, indices 250/9749) | ours [-0.010000, +0.093333] vs registered [-0.010000, +0.093333] |
-| yes | TEXTCRAFT-M5-EM7: registered bootstrap interval for experience_memory - placebo recomputed (random.Random(20261202), 10000 resamples, indices 250/9749) | ours [+0.050000, +0.150000] vs registered [+0.050000, +0.150000] |
+| yes | failure tags within 20 steps: lost games, games without a take of the target and skipped transforms equal the contributor's output in every arm | 300 games, data/contrib/kangtegong-failure-tags-2026-12/output.txt |
+| yes | failure tags within 20 steps: the difference in games without a take splits into discordant and shared losses | (46-4)+(87-77) = 52 |
+| yes | failure tags within 50 steps: lost games, games without a take of the target and skipped transforms equal the contributor's output in every arm | 300 games, data/contrib/kangtegong-failure-tags-2026-12/output.txt |
+| yes | failure tags within 50 steps: the difference in games without a take splits into discordant and shared losses | (31-5)+(36-26) = 36 |
+| yes | REP-T20-V1B: no type_only source shares an object or place with the goal | 300 games |
+| yes | TEXTCRAFT-M5-EM7: registered bootstrap interval for experience_memory - none recomputed (random.Random(20261202), 10000 resamples, percentile interval; units in our order) | ours [+0.126667, +0.233333] vs registered [+0.126667, +0.233333] |
+| yes | TEXTCRAFT-M5-EM7: registered bootstrap interval for experience_memory - mismatched_target recomputed (random.Random(20261202), 10000 resamples, percentile interval; units in our order) | ours [-0.010000, +0.093333] vs registered [-0.010000, +0.093333] |
+| yes | TEXTCRAFT-M5-EM7: registered bootstrap interval for experience_memory - placebo recomputed (random.Random(20261202), 10000 resamples, percentile interval; units in our order) | ours [+0.050000, +0.150000] vs registered [+0.050000, +0.150000] |
 | yes | ALFWORLD-LADDER-R4-K0P: protocol object precedes the estimated START of measurement (finished_at - work_s) | protocol 11 min before the estimated start |
 | yes | ALFWORLD-LADDER-R4-V6: protocol object precedes the estimated START of measurement (finished_at - work_s) | protocol 18 min before the estimated start |
 | yes | ALFWORLD-LADDER-R4-V6-W2: protocol object precedes the estimated START of measurement (finished_at - work_s) | protocol 11 min before the estimated start |

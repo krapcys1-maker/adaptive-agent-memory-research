@@ -107,8 +107,10 @@ rule; the sequential schedule it actually executed was not calibrated before mea
 stopped early at its second of three looks because both primary contrasts were decided, so its point estimate is
 biased upwards and its unadjusted 95\% interval does not have nominal coverage; V6 ran to its final look, and we use
 V6 as the main Qwen estimate. An external statistical audit pointed out that intervals computed at sequential critical values had been
-labelled as 95\% intervals \rec{231}; the laboratory's intervals are now labelled by their critical value in errata rather than as ``95\%'' intervals. A contrast is \emph{positive} if the interval
-excludes 0, \emph{practical} if its lower bound reaches the SESOI, \emph{equivalent} if it lies within $\pm$SESOI.
+labelled as 95\% intervals \rec{231}; the laboratory's intervals are now labelled by their critical value in errata rather than as ``95\%'' intervals. A contrast is \emph{practical} if its lower bound reaches the SESOI; otherwise \emph{positive} if the
+lower bound is above 0, \emph{negative} if the upper bound is below 0, and \emph{equivalent} if the interval contains 0 and
+lies within $\pm$SESOI; the rest is \emph{inconclusive}. The rules are applied in this order. The SESOI is 0.12 in every
+program except V3, which registered 0.18.
 With a SESOI of 0.12, close to the main effects themselves, ``equivalent'' cannot exclude effects about half the size
 of the headline ones.
 
@@ -133,7 +135,8 @@ against the placebo. Applied to contrasts against \arm{none} they would fail for
 claims rest on the laboratory's family-wise or sequential intervals for the registered primary contrasts, and
 everything else, including all per-type results, is descriptive. EM7 has a separately registered binding analysis
 (paired bootstrap with a pooled process criterion), fixed during its measurement but before any result was seen, with
-a unit-identifier adapter applied after the data; we recompute it exactly from the public table. In COMPOUND-V1B and
+a unit-identifier adapter applied after the data; we reproduce its intervals from the public table
+(Appendix~\ref{app:checks}). In COMPOUND-V1B and
 RT-SWAP-V1 each unit has two targets and a target recurs in up to 10 units. Both programs registered, as binding for
 every label, a bootstrap clustered by target: the targets are resampled, a unit's weight is the product of the draw
 counts of its two targets, and the interval is the percentile interval of 2000 resamples. \emph{Practical} then needs

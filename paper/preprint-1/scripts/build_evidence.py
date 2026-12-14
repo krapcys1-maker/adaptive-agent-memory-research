@@ -137,13 +137,24 @@ def newcombe_paired(units, a, b, z=Z95):
     for x in units.values():
         if a in x and b in x:
             cells[(x[a], x[b])] += 1
-    A, B, C, D = cells[(1, 1)], cells[(1, 0)], cells[(0, 1)], cells[(0, 0)]
+    return newcombe10(cells[(1, 1)], cells[(1, 0)], cells[(0, 1)], cells[(0, 0)], z)
+
+
+def newcombe10(A, B, C, D, z=Z95):
+    """Method 10 from the paired 2x2 table: both solved, only a, only b, neither.
+
+    Newcombe, Statistics in Medicine 17:2635-2650 (1998), p. 2639. Method 10 differs from method 8 only in phi: a
+    positive AD - BC is reduced by n/2, but not below zero. The case (20, 12, 2, 16) of his Table III is checked in main().
+    """
     n = A + B + C + D
     p1, p2 = (A + B) / n, (A + C) / n
     l1, u1 = wilson(A + B, n, z)
     l2, u2 = wilson(A + C, n, z)
     den = (A + B) * (C + D) * (A + C) * (B + D)
-    phi = (A * D - B * C) / math.sqrt(den) if den > 0 else 0.0
+    num = A * D - B * C
+    if num > 0:
+        num = max(num - n / 2, 0.0)
+    phi = num / math.sqrt(den) if den > 0 else 0.0
     d = p1 - p2
     lo = d - math.sqrt(max(0.0, (p1 - l1) ** 2 - 2 * phi * (p1 - l1) * (u2 - p2) + (u2 - p2) ** 2))
     hi = d + math.sqrt(max(0.0, (u1 - p1) ** 2 - 2 * phi * (u1 - p1) * (p2 - l2) + (p2 - l2) ** 2))
@@ -984,6 +995,10 @@ def figures(progs):
 # ----------------------------------------------------------------------------- main
 
 def main():
+    table3 = newcombe10(20, 12, 2, 16)
+    check("Newcombe method 10 reproduces the published case (20, 12, 2, 16) of his Table III",
+          abs(table3[0] - 0.0562) < 5e-5 and abs(table3[1] - 0.3292) < 5e-5,
+          f"[{table3[0]:.4f}, {table3[1]:.4f}] against [0.0562, 0.3292]")
     progs = [analyse_program(p) for p in PROGRAMS]
     sides = [analyse_side_run(s) for s in SIDE_RUNS]
     cells = [analyse_cell(c) for c in CELLS]
@@ -1034,6 +1049,9 @@ def main():
     import budget_supplement
     extra.update(budget_supplement.run(sys.modules[__name__], progs))
 
+    import audit_supplement  # analyses added after the second audit of the draft
+    extra.update(audit_supplement.run(sys.modules[__name__], progs))
+
     import review_analyses  # analyses added in response to the reviewer roles
     extra.update(review_analyses.run(sys.modules[__name__], progs, cells))
 
@@ -1060,7 +1078,8 @@ def main():
                 "bootstrap": {"reps": BOOT_REPS, "seed": BOOT_SEED},
                 "programs": [strip(p) for p in progs], "side_runs": sides, "cells": [strip(c) for c in cells],
                 "contrib_runs": runs, "textcraft_cluster": cluster,
-                "other_inputs": {f: sha256(os.path.join(REPO, f)) for f in consistency_analyses.input_files()},
+                "other_inputs": {f: sha256(os.path.join(REPO, f)) for f in
+                                 consistency_analyses.input_files() + audit_supplement.input_files()},
                 "extra": extra, "unit_overlap": dep_matrix, "checks": CHECKS}
     write(os.path.join(OUT_DERIVED, "evidence.json"), json.dumps(evidence, indent=1, ensure_ascii=False, sort_keys=False))
     failed = [c for c in CHECKS if not c["ok"]]

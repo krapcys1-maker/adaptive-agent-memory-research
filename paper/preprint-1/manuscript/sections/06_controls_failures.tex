@@ -80,8 +80,9 @@ run) would separate ``any real walkthrough'' from ``a retrieved walkthrough'' wi
 
 \paragraph{Invalid programs.} V3 (empty-answer artefact) and V4 (its registered format criterion was exceeded:
 answers without a valid action tag per step differed between memory and placebo by more than the tolerance of 0.03;
-see the V4 package README) produced the largest effects of the series (\ev{VfourQ/retrieved_task-placebo/diff} in V4)
-and are excluded from every claim. The rule that invalidated V4 was then changed for later programs
+see the V4 package README) produced large effects (V3: \ev{VthreeQ/retrieved_task-none/diff} against no memory, but only
+\ev{VthreeQ/retrieved_task-placebo/diff} against the placebo; V4: \ev{VfourQ/retrieved_task-none/diff} and
+\ev{VfourQ/retrieved_task-placebo/diff}) and are excluded from every claim. The rule that invalidated V4 was then changed for later programs
 (Section~\ref{sec:methods}); we show what the old rule would have said about V6. The pattern of the invalid programs
 -- a large effect that shrank once the instrument was fixed -- is the reason we distrust uncontrolled estimates,
 including our own exploratory runs.
@@ -94,31 +95,48 @@ report the binding verdict.
 \paragraph{Errors found by others.} Outside checks found: interval labels that were not 95\% intervals, and the
 placebo-harm question (V5B, V6; the external statistical audit \rec{231}, corrected by errata); two rounding errors
 in a V6 addendum \rec{283}; a third per-step artefact in W2's process table, since added to the erratum by addendum
-\rec{311}; a scoring path in which a transport failure after an empty completion becomes an ordinary unsolved game,
-and a counter that did not count doubled action tags (\rec{240}, \rec{241}; no effect on published data). The
+\rec{311}; a scoring path in which a transport failure after an empty completion becomes an ordinary unsolved game \rec{241}
+(V5B's published table has no empty-response retry and no error, so it did not occur there); and a counter that does not
+tell an answer with two complete action tags from an answer with one \rec{240} (the published tables do not record how
+often this happened, so its effect on V5B's format comparison is unknown). The
 floor-plan-clustered intervals used here were proposed in the same audit and re-computed independently for V5B and V6
 \rec{303}; a contributor documented which sequential interim-look contrasts can and cannot be reconstructed from the
 public tables \rec{316}. No published headline number was
 found to be wrong.
 
-\paragraph{What the agents fail at.} Of the runs in this report, only RULE-V2 on Qwen3-4B and the two 20-game
-volunteer cells B03 and B07 keep their action logs. The laboratory's packages, among them V5B, V6, W2 and all Claude
-Haiku 5.5 runs, publish none, so this paragraph says nothing about how their episodes failed. On these runs we applied
-the rule-based failure tags (\rec{333}; a hand check of 20 failed cell episodes in \rec{370} agreed on 18, and both
-disagreements concern two-object bookkeeping) to every failed episode (\rec{384}). The analysis is descriptive and was
-not registered. The tags read the commands in the log, not what the environment did with them, so they show where
-failures moved between arms, not why. Within 20 steps, most of the walkthroughs' lead over the padded procedure card
-(a format-confounded contrast, Section~\ref{sec:placebofmt}) lies in games lost without any \texttt{take} of the
-target. Those fell by 0.173 (clustered 95\% interval 0.113 to 0.233), more than the 0.157 fall in lost games, and in
-46 of the 63 games that the walkthroughs won and the card lost, the card's episode never took the target. The card
-instead nearly removed skipped transforms (1 game against 17 with no memory) and reduced failed searches only a little
-(133 against 149 games). Within 50 steps the walkthroughs' lead over the card in lost games is not established
-($-$0.040, $-$0.097 to $+$0.017; Section~\ref{sec:pending}). There the two effects pull in opposite directions: the
-walkthroughs still halve failed searches (31 against 67 games), while the card leaves fewer skipped transforms (3
-against 14). In the two volunteer cells (50 steps) the counts are too small to compare arms; the walkthroughs lost 8
-and 5 of 20 games, against 11 and 8 with no memory. The two-object tasks resisted every arm of RULE-V2 (45 to 52 of 53
-games lost within 20 steps). For Qwen, whole walkthroughs scored below the placebo in the two-object task in V5B, V6
-and W2, with intervals spanning zero; the V6 arm with the actions only scored above it, also with an interval spanning
-zero. In V6 both the walkthroughs and the placebo lowered the solve rate there against \arm{none}. The laboratory's
-registered W2 hypothesis attributes this to longer context and copying of the object order from the walkthrough. W2
-kept no action logs, so we have no episode-level evidence for that mechanism.
+\paragraph{What the agents fail at.} We tagged failures only in runs whose action logs are public and complete: RULE-V2 on
+Qwen3-4B and the two 20-game volunteer cells B03 and B07. The public packages of the laboratory, among them V5B, V6, W2
+and all Claude Haiku 5.5 runs, contain no action logs, so this paragraph says nothing about how their episodes failed.
+We applied the rule-based failure tags of \rec{333} to every failed episode (\rec{384}). The analysis is descriptive and
+was not registered. The tags read the commands in the log, not what the environment did with them. In a hand check of 20
+failed cell episodes, chosen among the failures \rec{370}, 18 agreed; this is not an estimate of the rules' accuracy.
+Both disagreements are two-object games of B07. Replaying their logs shows why: in one the environment rejected the second
+placement, in the other it rejected taking a second object, and neither shows in the commands alone.
+
+Within 20 steps the walkthroughs lost fewer games than the padded procedure card (\ev{fail/20/retrieved_task/lost}
+against \ev{fail/20/type_rule/lost} of \ev{RuleQ/n}; a format-confounded contrast, Section~\ref{sec:placebofmt}). They also
+had fewer lost games without any \texttt{take} of the target (\ev{fail/20/retrieved_task/search} against
+\ev{fail/20/type_rule/search}; difference \ev{fail/20/search/diff}, clustered 95\% interval \ev{fail/20/search/ci}). These
+\ev{fail/20/split/gap} games are not \ev{fail/20/split/gap} rescued games. In \ev{fail/20/split/won/search} of the
+\ev{fail/20/split/won} games that only the walkthroughs won, the card's episode never took the target; the same holds for
+the walkthroughs in \ev{fail/20/split/lostonly/search} of the \ev{fail/20/split/lostonly} games that only the card won.
+The remaining \ev{fail/20/split/both/gap} come from the \ev{fail/20/split/both} games that both lost, where only the tag
+changed (\ev{fail/20/split/both/search_card} against \ev{fail/20/split/both/search_walk}). The card nearly removed skipped
+transforms (\ev{fail/20/type_rule/skipped} game against \ev{fail/20/none/skipped} with no memory) and reduced failed
+searches only a little (\ev{fail/20/type_rule/search} against \ev{fail/20/none/search} games).
+
+Within 50 steps the walkthroughs' lead over the card in lost games is not established (\ev{fail/50/lost/diff},
+\ev{fail/50/lost/ci}; Section~\ref{sec:pending}). There the two tags point in opposite directions: the walkthroughs still
+have about half as many failed searches (\ev{fail/50/retrieved_task/search} against \ev{fail/50/type_rule/search} games),
+while the card leaves fewer skipped transforms (\ev{fail/50/type_rule/skipped} against
+\ev{fail/50/retrieved_task/skipped}). In the two volunteer cells (50 steps) the counts are too small to compare arms: the
+walkthroughs lost \ev{fail/BzeroThree/retrieved_task/lost} (B03) and \ev{fail/BzeroSeven/retrieved_task/lost} (B07) of
+\ev{fail/BzeroSeven/n} games, against \ev{fail/BzeroThree/none/lost} and \ev{fail/BzeroSeven/none/lost} with no memory.
+
+The two-object tasks resisted every arm of RULE-V2 on Qwen3-4B (\ev{fail/20/two/min} to \ev{fail/20/two/max} of
+\ev{fail/20/two/n} games lost within 20 steps). In V5B, V6 and W2, whole walkthroughs scored below the placebo in the
+two-object task, with intervals spanning zero; the V6 arm with the actions only scored above it, also with an interval
+spanning zero. In V6 both the walkthroughs and the placebo lowered the solve rate there against \arm{none}. The
+laboratory's registered W2 hypothesis attributes this to longer context and copying of the object order from the
+walkthrough. We have not tested that mechanism at the level of episodes: the laboratory stored the actions of W2, but they
+are not in the public package.

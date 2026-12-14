@@ -12,7 +12,7 @@ script.
 This paper is built by \repo{paper/preprint-1/scripts/build_evidence.py}: it reads only the files above, computes
 every number, table and figure, writes \texttt{derived/evidence.json} with the SHA-256 of each input, and fails if
 any solve-rate contrast interval published by the laboratory cannot be reproduced. Instructions are in
-\repo{paper/preprint-1/REPRODUCE.md}. The script also recomputes the three registered EM7 bootstrap intervals exactly,
+\repo{paper/preprint-1/REPRODUCE.md}. The script also reproduces the three registered EM7 bootstrap intervals,
 and the registered bootstrap clustered by target of the two compound TextCraft programs. The latter needs to know
 which units share a target; the packages do not say, so this paper releases that map with anonymised targets
 (\repo{paper/preprint-1/data/textcraft_unit_targets.csv}).

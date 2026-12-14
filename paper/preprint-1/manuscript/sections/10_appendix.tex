@@ -30,7 +30,7 @@ For a contrast $A-B$ over $n$ paired units with differences $d_u\in\{-1,0,1\}$, 
 $\bar d$ and the Wald standard error is $\sqrt{\tfrac1n\sum(d_u-\bar d)^2/n}$ (variance divided by $n$, as in the
 laboratory and the community re-checks). The floor-plan-clustered standard error sums the centred differences by floor
 plan $g$ and uses $\sqrt{G/(G-1)\sum_g(\sum_{u\in g}(d_u-\bar d))^2}/n$. The score interval is Newcombe's method~10 for
-paired proportions; the exact McNemar test is two-sided on the discordant pairs. The unit bootstrap uses 10{,}000
+paired proportions (its correlation term uses $\max(AD-BC-n/2,\,0)$ when $AD>BC$); the exact McNemar test is two-sided on the discordant pairs. The unit bootstrap uses 10{,}000
 resamples with seed 20261209. The analysis clustered by target is described in Appendix~\ref{app:cluster}. The
 laboratory's family-wise $z$ is $\Phi^{-1}(1-0.025/k)$ for $k$ treatment arms.
 
@@ -82,8 +82,9 @@ shown bank walkthrough contains a target's full solution (RT-SWAP-V1 only; COMPO
 \end{table}
 \begin{table}[h]
 \centering\scriptsize
-\caption{Volunteer placebo-check cells (Qwen3-4B-Instruct-2507-FP8, V4 pool, 20 games each; descriptive, reported
-separately as the volunteer plan requires). Each cell's hardware, vLLM version and \texttt{min\_tokens} are on its
+\caption{Volunteer placebo-check cells (V4 pool, 20 games each; B03 and B07 ran Qwen3-4B-Instruct-2507-FP8, B01 ran
+the different model Qwen3-4B; descriptive, reported
+separately as the volunteer plan requires). Each cell's model, hardware, vLLM version and \texttt{min\_tokens} are on its
 card in \texttt{data/contrib/}. B01 is incomplete: its solve counts are per arm (each over the games that arm
 played), and each paired contrast uses the games played in both of its arms ($n=13$ for retrieved\_task $-$ placebo,
 $n=15$ for placebo $-$ none). On the 13 games played in all three arms the counts are 10/13, 12/13 and 13/13.}
@@ -110,8 +111,8 @@ statistics re-computed independently by a contributor, \rec{283} and \rec{288}).
 \section{Instrument files: public or pinned by hash only}
 \begin{table}[h]
 \centering\scriptsize
-\caption{Files pinned by SHA-256 in each program's run objects, and how many of them are present in the public
-repository (matched by content hash against every tracked file). Hash-only files can be verified if released but not
+\caption{Distinct file contents pinned by SHA-256 in each program's run objects, and how many of them are present in
+the public repository (matched by content hash against every tracked file; two files with the same content count once). Hash-only files can be verified if released but not
 inspected now.}
 \label{tab:instruments}
 \begin{adjustbox}{max width=\textwidth}\input{generated/tab_instruments.tex}\end{adjustbox}
@@ -142,8 +143,11 @@ These runs are public but are not used as evidence for the research questions:
 The build script's checks are listed in \texttt{paper/preprint-1/derived/CHECKS.md}: \ev{checks/all} checks, of which
 \ev{checks/intervals} reproduce every published difference and Wald interval to $10^{-5}$, and the others verify that
 each protocol object precedes the end of its measurement and, where the run records its work time, its estimated start;
-that the three registered EM7 bootstrap intervals are recomputed exactly (Python \texttt{random.Random(20261202)}, a
-fresh generator per contrast, 10{,}000 resamples, order statistics 250 and 9749); that our numbers for the Qwen3-4B repeat of RULE-V2
+that the three registered EM7 bootstrap intervals for the solve rate are reproduced to $10^{-9}$ (Python
+\texttt{random.Random(20261202)}, a fresh generator per contrast, 10{,}000 resamples, percentile interval; the registered
+script draws from the laboratory's own unit order, which is not public, and we use the sorted identifiers); that
+Newcombe's method~10 gives the interval published for an example in his paper; that the failure tags of
+Section~\ref{sec:failures} agree with the contributor's output; that our numbers for the Qwen3-4B repeat of RULE-V2
 (planned comparisons, solve rates, games) match its package README. Three checks in
 Appendix~\ref{app:budgetcontrols} compare paired changes with win totals and RT-SWAP transitions with recorded outcomes.
 The build also stops on duplicate unit--arm rows or a mismatch between the target map and the per-unit tables.

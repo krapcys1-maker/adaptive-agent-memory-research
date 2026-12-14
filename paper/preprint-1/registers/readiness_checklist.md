@@ -6,8 +6,8 @@ Legend: [x] done · [ ] open · [~] partly done · **(O)** needs the owner's dec
 
 - [x] Every empirical number in the text comes from `\ev{}`, built from public packages. The static check flags
   hand-typed decimals.
-- [x] All 127/127 checks pass in `derived/CHECKS.md`. The 124 base checks include 65 Wald intervals, 3 EM7 bootstrap
-  intervals recomputed exactly, 12 checks of the Qwen3-4B repeat of RULE-V2 against its package, and protocol timing
+- [x] All 133/133 checks pass in `derived/CHECKS.md`. They include 65 Wald intervals, 3 EM7 bootstrap intervals
+  reproduced to 1e-9, a published example for Newcombe's method 10, 5 checks of the second audit's supplement, 12 checks of the Qwen3-4B repeat of RULE-V2 against its package, and protocol timing
   against the end and, where recorded, the start of measurement. The three appendix checks compare paired
   changes with win totals in both RULE-V2 runs and confirm early RT-SWAP outcomes from winning steps.
 - [ ] **(O)** The hash-only instrument files of HARD-V1, EM7 and COMPOUND-V1B are published (M13, `tab_instruments`).

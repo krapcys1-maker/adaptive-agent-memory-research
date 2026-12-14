@@ -297,10 +297,15 @@ def run(be, progs, cells) -> dict:
             rng = random.Random(20261202)
             n = len(ds)
             means = sorted(sum(ds[rng.randrange(n)] for _ in range(n)) / n for _ in range(10000))
-            lo, hi = means[250], means[9749]
+            # the registered script's percentile: linear interpolation between order statistics
+            def pct(q):
+                i = q * (len(means) - 1)
+                j = int(i)
+                return means[j] + (means[min(j + 1, len(means) - 1)] - means[j]) * (i - j)
+            lo, hi = pct(0.025), pct(0.975)
             ok = abs(lo - r["ci"][0]) < 1e-9 and abs(hi - r["ci"][1]) < 1e-9
             be.check(f"TEXTCRAFT-M5-EM7: registered bootstrap interval for {a} - {b} recomputed "
-                     f"(random.Random(20261202), 10000 resamples, indices 250/9749)", ok,
+                     f"(random.Random(20261202), 10000 resamples, percentile interval; units in our order)", ok,
                      f"ours [{lo:+.6f}, {hi:+.6f}] vs registered [{r['ci'][0]:+.6f}, {r['ci'][1]:+.6f}]")
 
     # ---------------------------------------------------------------- 10b. protocol versus START of measurement
@@ -353,7 +358,7 @@ def run(be, progs, cells) -> dict:
             for v in obj:
                 pins(v, acc)
     lines = [be.HEADER, r"\begin{tabular}{@{}lrrl@{}}", r"\toprule",
-             r"Program & Files pinned by SHA-256 & of which public & Examples of hash-only files \\", r"\midrule"]
+             r"Program & Distinct contents pinned by SHA-256 & of which public & Examples of hash-only files \\", r"\midrule"]
     for p in progs:
         if p["status"] == be.PENDING:
             continue

@@ -121,7 +121,8 @@ two-object task the estimated memory $-$ placebo effects were negative in both p
 \textbf{The Haiku runs disagree on this split.} The transform-minus-other difference was
 \ev{HardA/main/trminusot/diff} (\ev{HardA/main/trminusot/ci}) in Haiku~A, \ev{RepB/main/trminusot/diff}
 (\ev{RepB/main/trminusot/ci}) in REP-T20-V1B, \ev{SelfC/main/trminusot/diff} (\ev{SelfC/main/trminusot/ci}) in
-SELFBANK-V1 and \ev{RuleD/main/trminusot/diff} (\ev{RuleD/main/trminusot/ci}) in RULE-V2; Haiku~A, SELFBANK-V1 and
+SELFBANK-V1 and \ev{RuleD/main/trminusot/diff} (\ev{RuleD/main/trminusot/ci}) in RULE-V2, always for the expert
+walkthroughs; Haiku~A, SELFBANK-V1 and
 RULE-V2 used the same games. In Haiku~A effects differ between types (Cochran's
 $Q=\ev{HardA/main/cochranQ}$, $df=\ev{HardA/main/cochranQ/df}$, $p=\ev{HardA/main/cochranQ/p}$): transform
 \ev{HardA/main/transform/diff}, other \ev{HardA/main/other/diff}. The largest gains there were in lamp inspection
@@ -186,10 +187,10 @@ lies within that interval. W2's overall \ev{WtwoQ/experience_memory-placebo/diff
 overall \ev{VsixQ/retrieved_task-placebo/diff} (V6 $-$ W2 \ev{V6minusW2/diff}, $p=\ev{V6minusW2/p}$). W2 thus shows that a positive effect was not established on the residual W2 pool, which is dominated by two-object
 games (the observed package $-$ placebo difference was positive, but its interval includes zero); it does
 not test the package on a representative pool (Section~\ref{sec:limitations}). In Haiku~A, where all six types are
-present, the package arm -- byte-identical to \arm{retrieved\_task} -- gave \ev{HardA/experience_memory-placebo/diff}
-(\ev{HardA/experience_memory-placebo/ci}); the difference between the two identical prompts,
-\ev{HardA/experience_memory-retrieved_task/diff} (\ev{HardA/experience_memory-retrieved_task/ci}), measures the sampling
-noise of the API model. An independent CPU re-check of the W2 package by a contributor \rec{311} reproduced its contrast and format
+present, the package arm -- built to be byte-identical to \arm{retrieved\_task} in the same state -- gave \ev{HardA/experience_memory-placebo/diff}
+(\ev{HardA/experience_memory-placebo/ci}); the difference between the two arms,
+\ev{HardA/experience_memory-retrieved_task/diff} (\ev{HardA/experience_memory-retrieved_task/ci}), reflects repeated sampling of the
+API model and the different states that follow once the first actions differ. An independent CPU re-check of the W2 package by a contributor \rec{311} reproduced its contrast and format
 counters and found a third process artefact, since added to the laboratory's erratum.
 
 \subsection{RQ5: TextCraft}
@@ -215,7 +216,9 @@ gives \ev{TCB/cl/experience_memory-placebo/ci} against the placebo, \ev{TCB/cl/e
 memory and \ev{TCB/cl/experience_memory-mismatched_target/ci} against wrong-target walkthroughs
 (Table~\ref{tab:cluster}); the binding label is \emph{\ev{TCB/cl/label}}.
 \ev{TCB/leak/twin_recipe/n} of \ev{TCB/n} units
-showed a walkthrough with a ``twin'' recipe, and the gain is present without such leakage (Table~\ref{tab:leakage}).
+showed a walkthrough with a ``twin'' recipe. Without them the gain stays positive, but clustered by target its lower
+bound falls below the SESOI (\ev{TCB/strict/placebo/diff}, \ev{TCB/strict/placebo/ci}, \ev{TCB/strict/n} units; an added
+analysis that does not change the registered label; unit-level strata in Table~\ref{tab:leakage}).
 The calibration of this instrument is discussed in Section~\ref{sec:limitations}.
 
 \paragraph{Claude Haiku 5.5, swapped bank and test (RT-SWAP-V1).} \textbf{With the roles of bank and test swapped,
@@ -243,7 +246,9 @@ sub-plan, shown in \ev{TCS/leak/n} of \ev{TCS/n} units, and registered that the 
 clustered lower bound reaches zero without those units. It does not: walkthroughs $-$ placebo is then
 \ev{TCS/noleak/retrieved_task-placebo/diff} (\ev{TCS/clnoleak/retrieved_task-placebo/ci}) and walkthroughs $-$ wrong
 target \ev{TCS/noleak/retrieved_task-mismatched_target/diff} (\ev{TCS/clnoleak/retrieved_task-mismatched_target/ci}).
-Without those units the label is \emph{\ev{TCS/clnoleak/label}}, not \emph{\ev{TCS/cl/label}}.
+Without those units the label is \emph{\ev{TCS/clnoleak/label}}, not \emph{\ev{TCS/cl/label}}. Also leaving out the
+units with a ``twin'' recipe, as an added analysis, keeps the direction (\ev{TCS/strict/placebo/diff},
+\ev{TCS/strict/placebo/ci}, \ev{TCS/strict/n} units).
 The pilot and the main run used the same target set but never the same target
 pair, and pilot units are not in the analysis.
 
@@ -324,10 +329,15 @@ prior work finding raw trajectories at least as good as a compiled per-type proc
 
 \textbf{Two further Haiku programs ask which walkthroughs are enough.} REP-T20-V1B (\ev{RepB/n} games,
 \ev{RepB/shared/VfiveB} of them from V5B) compared two same-type walkthroughs that share no object or place with the
-goal against two other-type walkthroughs with the largest overlap. At the laboratory's cutoff both beat the placebo,
+goal against two other-type walkthroughs with the largest overlap (the overlap compares the goals of the source and
+the current game, not every word of the walkthrough). At the laboratory's cutoff both beat the placebo,
 by \ev{RepB/type_only-placebo/diff} (\ev{RepB/type_only-placebo/cilab}) and \ev{RepB/entity_only-placebo/diff}
 (\ev{RepB/entity_only-placebo/cilab}); the direct difference, \ev{RepB/type_only-entity_only/diff}
-(\ev{RepB/type_only-entity_only/cilab}), is not established [C20]. In SELFBANK-V1, on A's games, the agent's own
+(\ev{RepB/type_only-entity_only/cilab}), is not established [C20]. The same-type block still contained a word of the
+goal's objects or places in \ev{RepB/goalwords/with/n} games, for example in a room description. In the
+\ev{RepB/goalwords/without/n} games without any such word, same-type walkthroughs were also ahead of the placebo
+(\ev{RepB/goalwords/without/diff}, clustered 95\% interval \ev{RepB/goalwords/without/ci},
+\ev{RepB/goalwords/without/wl} games gained/lost); this split was chosen after the results. In SELFBANK-V1, on A's games, the agent's own
 successes gained \ev{SelfC/retrieved_self-placebo/diff} (\ev{SelfC/retrieved_self-placebo/cilab}) and the expert
 walkthroughs \ev{SelfC/retrieved_task-placebo/diff} (\ev{SelfC/retrieved_task-placebo/cilab}) over the placebo; own
 $-$ expert was \ev{SelfC/retrieved_self-retrieved_task/diff} (\ev{SelfC/retrieved_self-retrieved_task/cilab}) [C21].
