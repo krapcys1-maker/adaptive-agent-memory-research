@@ -7,11 +7,21 @@ In most studies, agents solved more tasks with **two similar examples** than wit
 - **New readers** · [Explore five questions](docs/questions/README.md)
 - **Researchers** · [Results and uncertainty](#what-we-have-learned)
 - **Contributors** · [Check a result on a laptop](START_HERE.md#three-ways-to-start)
-- **Reviewers** · [Tools and external checks](#what-the-project-has-built)
+- **Reviewers and funders** · [What we built and how it was checked](#what-the-project-has-built)
 
-![The same model plays the same games with no examples, neutral filler or earlier walkthroughs. We compare how often it solves them.](assets/promo/experiment-design.svg)
+<img src="assets/promo/experiment-design.svg" width="100%" alt="The same model plays the same games with no examples, neutral filler or earlier walkthroughs. We compare how often it solves them.">
 
-[Method](#how-we-work-the-ladder) · [Open problems](#open-problems) · [All results](#lab-tables)
+## Five questions, five short answers
+
+| Question | What we found |
+| --- | --- |
+| [Can an LLM agent learn from its own successful runs?](docs/questions/own-experience.md) | Claude Haiku 5.5 did: +17.7 and +21.3 points over placebo in two studies. |
+| [Should agent memory store rules or worked examples?](docs/questions/rules-or-examples.md) | Two examples beat a short rule in both models when games were scored at step 20. |
+| [Do irrelevant examples help an LLM agent?](docs/questions/irrelevant-examples.md) | Mostly not measurably, and less than relevant ones in three of four studies. |
+| [Why does an agent memory benchmark need a placebo?](docs/questions/placebo-control.md) | Adding a block of filler went with changes of −10 to +13 points. |
+| [What happens when an agent's memory is out of date?](docs/questions/outdated-memory.md) | A stale note hurt three models in a crafting task, even with a reminder to check it. |
+
+[Method](#how-we-work-the-ladder) · [Open problems](#open-problems) · [All results](#lab-tables) · [How to help](#where-to-help-now)
 
 ## What we have learned
 
@@ -19,17 +29,22 @@ Two walkthroughs of similar tasks raised the success rate by **about 13 to 26 pe
 
 **One exception was V6-W2.** On fresh games, the released memory package scored **+4.4 points over placebo**. Its 95% interval **−2.5 to +11.3** includes zero and stays within the registered equivalence margin of 12 points in either direction.
 
-We matched the filler to the examples in Qwen tokens. In Claude Haiku tokens the ALFWorld filler is about 14% longer. The prompts also differ in format.
-
-![Solve rate over placebo for similar expert examples. The V6-W2 interval crosses zero. See chart values and sources below.](assets/promo/results.svg)
+<img src="assets/promo/results.svg" width="100%" alt="Solve rate over placebo for similar expert examples. The V6-W2 interval crosses zero. See chart values and sources below.">
 
 **Reading the chart.** Each dot shows the difference over placebo. Lines show 95% intervals except for [V5B](docs/11-research-laboratory/errata/2026-11-30-alfworld-ladder-r4-v5b-interval-cutoff.md) and [V6](docs/11-research-laboratory/errata/2026-11-30-alfworld-ladder-r4-v6-interval-cutoff.md) (\*), which use wider sequential cutoffs.
-Rows cover different games, models and settings, so do not compare them as a ranking. HARD, SELFBANK and RULE-V2 share 300 games. REP includes 180 of the 201 games from V5B.
+Rows cover different games, models and settings, so do not compare them as a ranking. The ALFWorld games with Claude Haiku were scored at step 20, so a gain there can mean finishing sooner. In RULE-V2 the placebo itself scored 10.0 points below no memory.
 
-**ALFWorld.** The chart shows expert examples. The Haiku studies scored games at step 20. A gain can mean finishing sooner. In RULE-V2 the placebo itself scored 10.0 points below no memory.
+<details>
+<summary><strong>Before you cite the chart</strong> · shared games, filler length, TextCraft intervals</summary>
+
+**Shared games.** HARD, SELFBANK and RULE-V2 share 300 games. REP includes 180 of the 201 games from V5B.
+
+**Filler.** We matched it to the examples in Qwen tokens. In Claude Haiku tokens the ALFWorld filler is about 14% longer.
 
 **TextCraft.** The chart uses the registered intervals clustered by target for [COMPOUND](docs/11-research-laboratory/errata/2026-12-13-textcraft-api-haiku-compound-v1b-target-clustering.md) and [RT-SWAP](docs/11-research-laboratory/errata/2026-12-13-textcraft-api-haiku-rt-swap-v1-target-clustering.md).
 In 16 of 240 RT-SWAP tasks an example contained the full solution for one target. Excluding them, the lead over placebo was +23.2 points (+11.0 to +35.1). The full sample's lower bound only just clears the registered threshold and is sensitive to the bootstrap seed.
+
+</details>
 
 <details>
 <summary><strong>Chart values and sources</strong> · percentage points over placebo</summary>
@@ -104,14 +119,6 @@ The model's own successful runs scored **+17.7 points** and expert walkthroughs 
 Retrieved solutions of similar tasks scored **+25.0 points** against placebo (registered 95% interval, clustered by target: **+12.1 to +38.1 points**). Solutions for the wrong targets scored **+2.9 points**. That met the equivalence rule when tasks are treated as independent, but not when they are clustered by target (**−11.4 to +17.1 points**, [addendum](docs/11-research-laboratory/errata/2026-12-13-textcraft-api-haiku-rt-swap-v1-target-clustering.md)).
 
 </details>
-
-### Questions about memory
-
-- [Can an agent reuse its own successes?](docs/questions/own-experience.md)
-- [When do examples beat a short rule?](docs/questions/rules-or-examples.md)
-- [Do irrelevant examples help?](docs/questions/irrelevant-examples.md)
-- [Why compare with a placebo?](docs/questions/placebo-control.md)
-- [What if the note is out of date?](docs/questions/outdated-memory.md)
 
 ### What the project has built
 

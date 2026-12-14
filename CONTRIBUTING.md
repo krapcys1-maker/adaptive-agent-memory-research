@@ -7,7 +7,7 @@
 [Ways to help](#three-ways-in) · [Lend a GPU](#lend-a-gpu-run-a-cell) · [How to submit](#fork-and-pull-request)
 
 <details>
-<summary>How your work is credited</summary>
+<summary><strong>How your work is credited</strong> · one contribution can make you a co-author of the next report</summary>
 
 Any one of these contributions before the report's cut-off makes you a co-author of the next report.
 
