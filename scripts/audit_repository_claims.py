@@ -468,7 +468,7 @@ def crlf_note_values(note: Path) -> dict[str, str] | None:
     values: dict[str, str] = {}
     for field, label in CRLF_NOTE_FIELDS.items():
         matches = re.findall(
-            rf"(?m)^\\s*[-*]\\s*{re.escape(label)}:\\s*`([^`]+)`\\s*$",
+            rf"(?m)^\s*[-*]\s*{re.escape(label)}:\s*`([^`]+)`\s*$",
             content,
         )
         if len(matches) != 1:
