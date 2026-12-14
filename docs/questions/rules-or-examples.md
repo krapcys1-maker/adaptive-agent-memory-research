@@ -26,16 +26,19 @@ over no memory (+1.8 to +13.6). In Claude Haiku the bare rule added nothing.
 
 Each RULE-V2 interval in the table is a 98.3% interval when taken alone, because the study made three comparisons with the placebo.
 
-## A third model: Qwen3.5-9B (preliminary)
+## A third model: Qwen3.5-9B
 
 @kangtegong ran the same 300 games on [Qwen3.5-9B](../../data/contrib/rulev2-qwen35-9b-kangtegong-b1-15/README.md)
-([#399](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/399)). An independent audit is still to come, so these numbers may change.
+([#399](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/399)). We recomputed the counts, replayed 120 random episodes and had a second AI model audit the records. The numbers hold.
 
 - **Examples beat the rule again.** Walkthroughs led the padded rule by 13.7 points (+5.9 to +21.5) and the placebo by 26.0
   points (+15.6 to +36.4).
 - **The bare rule helped more here:** 17.0 points over no memory (+10.0 to +24.0).
 - **The lead did not fade away.** At step 50 the walkthroughs were still 7.7 points ahead of the padded rule (+2.9 to +12.5,
   descriptive).
+- **Examples seem to help by showing where to look** (exploratory, chosen after seeing the data). In 198 games a shown
+  walkthrough pointed to the right kind of place; there examples won 37 more games than the rule. In the other 102 games
+  they won 4 more. Qwen3-4B shows the same pattern (42 and 5). [#357](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/357) can test this directly.
 - **Caveat.** Between 10% and 15% of the answers were cut off at the token limit, more often with memory than without.
 
 ## The scoring step matters

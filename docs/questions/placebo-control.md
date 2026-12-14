@@ -39,7 +39,7 @@ Two contributors looked closer at this control. @moxclaw found that filler went 
 games of V5B and V6 together (−10.0 to −1.6, chosen after seeing the results, [#231](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/231)).
 @kangtegong found that in four Claude Haiku studies the harm sits mostly in
 [heating tasks](../../data/contrib/kangtegong-heating-baseline-2026-12/README.md): −24.6 points there (−34.5 to −14.7) and +0.4 in
-the other tasks (−2.9 to +3.7). In Qwen3.5-9B the filler did no harm: +4.0 points (+0.1 to +7.9, preliminary,
+the other tasks (−2.9 to +3.7). In Qwen3.5-9B the filler did no harm: +4.0 points (+0.1 to +7.9,
 [#399](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/399)).
 
 The [full list](../../README.md#current-findings) has every study. In most of them the interval includes zero. HARD and
