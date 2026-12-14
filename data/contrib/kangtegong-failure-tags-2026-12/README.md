@@ -118,3 +118,6 @@ Too few games for a comparison; the skipped transforms point the same way as in 
   README (65 games for `none`, 191 for `type_rule`), so it is not read here as a separate failure type.
 - One model, one seed, descriptive intervals. This shows where the failures moved between arms, not why. Whether the
   walkthroughs help the search because they name typical places for objects of that kind is not tested here.
+- The hand check (#177, #370) did not validate `desklamp_procedure` or the out-of-list part of `format`, and it found
+  a two-object failure in which nothing was placed that no tag catches (B07 L57). `output.txt` prints these columns,
+  but no conclusion here rests on them.

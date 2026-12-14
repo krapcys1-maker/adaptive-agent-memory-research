@@ -419,6 +419,107 @@ class EvidenceProvenanceTests(unittest.TestCase):
         self.assertEqual(["paper:x"], new["source_refs"])
 
 
+    def _report_with_claims(self) -> tuple[dict, dict]:
+        (self.root / "reports").mkdir()
+        (self.root / "reports" / "pilot.md").write_text(
+            "# Pilot report\nThe zephyr graph benefit was measured.", encoding="utf-8"
+        )
+        claim = self.store.add(
+            kind="finding",
+            title="Zephyr graph benefit",
+            summary="The zephyr graph gives a retrieval benefit.",
+            source_refs=["reports/pilot.md"],
+        )
+        other = self.store.add(
+            kind="finding",
+            title="Zephyr latency",
+            summary="The zephyr index builds in two seconds.",
+            source_refs=["reports/pilot.md"],
+        )
+        return claim, other
+
+    def test_a_retracted_claim_surfaces_its_notice_on_the_cited_report(self) -> None:
+        claim, other = self._report_with_claims()
+        notice = self.store.supersede(
+            memory_id=claim["id"],
+            reason="The leakage control was insufficient.",
+            title="Zephyr benefit was an artifact",
+            summary="The zephyr graph benefit disappears without the leak.",
+            status="retracted",
+            supersession_kind="correction",
+        )
+        hits = self.store.search("measured", limit=1)
+        self.assertEqual(["reports/pilot.md"], [h["id_or_path"] for h in hits])
+        shown = hits[0]["notices"][0]
+        self.assertEqual(notice["id"], shown["id"])
+        self.assertEqual("retracted", shown["status"])
+        self.assertEqual(claim["id"], shown["supersedes"])
+        self.assertEqual("Zephyr graph benefit", shown["scope"])
+        self.assertEqual("correction", shown["supersession_kind"])
+        # An unrelated claim citing the same report is untouched.
+        unrelated = [h for h in self.store.search("zephyr latency", limit=50) if h["id_or_path"] == other["id"]]
+        self.assertEqual(1, len(unrelated))
+        self.assertEqual([], unrelated[0].get("notices", []))
+        # Direct lookups still show the history.
+        self.assertFalse(self.store.get(claim["id"])["is_active"])
+        self.assertEqual(claim["id"], self.store.get(notice["id"])["event"]["supersedes"])
+
+    def test_an_ordinary_update_also_surfaces_on_the_cited_report(self) -> None:
+        claim, _ = self._report_with_claims()
+        update = self.store.supersede(
+            memory_id=claim["id"],
+            reason="Refined after a rerun.",
+            summary="The zephyr graph benefit is smaller after a rerun.",
+        )
+        hit = next(
+            h for h in self.store.search("zephyr pilot report", limit=50)
+            if h["id_or_path"] == "reports/pilot.md"
+        )
+        self.assertEqual([update["id"]], [n["id"] for n in hit["notices"]])
+        self.assertEqual("active", hit["notices"][0]["status"])
+
+    def test_a_twice_corrected_claim_keeps_its_notice_on_the_first_versions_report(self) -> None:
+        (self.root / "reports").mkdir()
+        for name in ("first", "later"):
+            (self.root / "reports" / f"{name}.md").write_text(
+                f"# {name} report\nThe quasar bridge was measured.", encoding="utf-8"
+            )
+        first = self.store.add(
+            kind="finding",
+            title="Quasar bridge",
+            summary="The quasar bridge helps.",
+            source_refs=["reports/first.md"],
+        )
+        second = self.store.supersede(
+            memory_id=first["id"],
+            reason="First correction.",
+            summary="The quasar bridge helps less.",
+            source_refs=["reports/later.md"],
+        )
+        third = self.store.supersede(
+            memory_id=second["id"],
+            reason="Second correction.",
+            summary="The quasar bridge does not help.",
+            status="retracted",
+            supersession_kind="correction",
+        )
+        hit = next(
+            h for h in self.store.search("quasar bridge measured", limit=50)
+            if h["id_or_path"] == "reports/first.md"
+        )
+        self.assertEqual([third["id"]], [n["id"] for n in hit["notices"]])
+        # The notice still describes the directly replaced claim.
+        self.assertEqual(second["id"], hit["notices"][0]["supersedes"])
+        self.assertEqual("Quasar bridge", hit["notices"][0]["scope"])
+
+    def test_a_report_without_a_correction_has_no_notices(self) -> None:
+        self._report_with_claims()
+        hit = next(
+            h for h in self.store.search("zephyr pilot report", limit=50)
+            if h["id_or_path"] == "reports/pilot.md"
+        )
+        self.assertEqual([], hit["notices"])
+
 
 if __name__ == "__main__":
     unittest.main()

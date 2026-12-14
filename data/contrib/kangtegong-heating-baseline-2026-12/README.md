@@ -69,8 +69,9 @@ Heating minus other types, for each pool on its own:
     REP (−0.080; gap −0.224).
   - With the 18-row adjustment, its gap includes zero ([−0.307, +0.045]).
 - **Cooling goes the other way.** There the filler is above no memory: +0.091, with a gap to the other types of
-  +0.153 (adjusted [+0.018, +0.289]). So "the filler hurts the transform tasks" would be wrong. In these runs the
-  harm is specific to heating.
+  +0.153 (adjusted [+0.018, +0.289]). So "the filler hurts the transform tasks" would be wrong. Across the four
+  series the harm is largest and most consistent on heating. In RULE-V2 alone, though, the filler is also below no
+  memory on the other types (−0.084 [−0.131, −0.036]), and there the gap to heating is −0.100 [−0.228, +0.027].
 
 What these tables cannot settle:
 - **Selection.** Heating was chosen after the types had been compared. The adjusted intervals cover the scan in this
