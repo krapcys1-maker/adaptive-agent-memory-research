@@ -186,3 +186,10 @@ R, and whether their types hold an object of the tested game's target type at th
 from the games' PDDL problems and are in `data/stale_initial_states.json`. `python stale_agent.py pr-table` and
 `python stale_agent.py initial-states` rebuild both. `tests/test_alfworld_ladder_stale_357.py` (CPU only) checks the
 rewrite, the rule for R, the table, the length match and the decision rule.
+
+## Relevant, same type or any walkthrough?
+
+`src/relevance_agent.py` plays the two random controls of @Yusyer174 (#332, #373) next to `placebo` and `retrieved_task`
+on the same 300 games. The question, the predictions, the decision table and the commands are in
+[`RELEVANCE_PLAN.md`](RELEVANCE_PLAN.md). There is no result yet. `tests/test_alfworld_ladder_relevance.py` (CPU only)
+checks the frozen pairs, the handling of missing and double answers, resuming, and the analysis.
