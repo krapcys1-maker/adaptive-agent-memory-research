@@ -10,8 +10,8 @@ compares "with memory" only with "without memory" mixes that effect with the val
 
 ## What a placebo is here
 
-The agent gets a block of neutral text in the same place as the memory block, under the same heading, with the same number
-of Qwen tokens. If memory beats it, a longer prompt alone is not enough to explain the gain. The two blocks still differ in
+The agent gets a block of neutral text in the same place as the memory block, under the same heading, matched in
+Qwen tokens to within 3%. If memory beats it, a longer prompt alone is not enough to explain the gain. The two blocks still differ in
 more than their message: filler has another form, and in Claude Haiku's tokens it is about 14% longer in ALFWorld. So read
 each number below as the difference between two exact prompts.
 
@@ -37,7 +37,8 @@ RULE-V2 show how far repeats can differ: the same model played the same 300 game
 ## What to do with it
 
 - **Report both comparisons.** In RULE-V2 expert walkthroughs gained 22.3 points over the placebo and 12.3 over no memory.
-  The second is what a user would gain. The first shows how much of it a mere longer prompt would not have given.
+  The second is the gain we saw over an agent without memory. The first is the lead over this particular filler, which here
+  also did harm. Neither isolates the effect of the content alone.
 - **Count format failures.** Empty, cut-off or untagged answers can create or hide an effect.
 - **Match the length in the tokens of the model you test.** We did not for Claude Haiku, and it weakens those rows.
 - **Add a content control.** [Examples of the wrong task](irrelevant-examples.md) tell whether relevance matters, which a

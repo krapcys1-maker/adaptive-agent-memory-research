@@ -11,7 +11,7 @@ length. Against the bare rule they won by 13.3 points in Qwen3-4B and 12.3 in Cl
 
 ## The numbers
 
-Gains over the placebo in Claude Haiku 5.5, both blocks with the same Qwen token count:
+Gains over the placebo in Claude Haiku 5.5, both blocks matched in Qwen tokens:
 
 | Study | Agent and tasks | What the agent saw | Difference | Interval | Games |
 | --- | --- | --- | ---: | --- | ---: |

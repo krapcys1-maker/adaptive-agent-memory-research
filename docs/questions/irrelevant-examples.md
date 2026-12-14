@@ -39,19 +39,19 @@ so these studies do not show that wrong examples equal the placebo.
 | RT-SWAP ³ | +22.1 | +10.0 to +34.3, clustered |
 | HARD ⁴ | +5.0 | −0.3 to +10.3 |
 
-³ In 16 of the 240 tasks a shown solution solved the whole task. Without them the lead is +19.2 (+8.0 to +30.1).
+³ Each task has two targets. In 16 of the 240 tasks a shown walkthrough contained the full solution of one. Without them the lead is +19.2 (+8.0 to +30.1).
 ⁴ Calculated for this page from the published game table, not adjusted for the number of comparisons.
 
 ## Is it the procedure or the objects that must match?
 
-One study pulled the two apart in Claude Haiku 5.5. Examples of the same type of task, chosen so that they share none of
-the objects named in the goal, gained 13.7 points. Examples of other types, chosen to share as many of those objects as
-possible, gained 7.0. The match was not perfect: in 5 of 300 games they shared no object.
+One study pulled the two apart in Claude Haiku 5.5. Examples of the same type of task, chosen from goals with another
+object and another destination, gained 13.7 points. Examples of other types, chosen from goals that share as many of the
+two as possible, gained 7.0. The match was not perfect: in 5 of 300 games the second kind shared neither. The text of an example can still mention the same objects along the way.
 
 | Study | Agent and tasks | What the agent saw | Difference | Interval | Games |
 | --- | --- | --- | ---: | --- | ---: |
 | [REP](../../data/lab/autolab-alfworld-api-haiku-rep-t20-v1b/README.md) | Claude Haiku 5.5, ALFWorld | `retrieved_task`: similar tasks | +14.0 | +6.7 to +21.3 | 300 |
-| [REP](../../data/lab/autolab-alfworld-api-haiku-rep-t20-v1b/README.md) | Claude Haiku 5.5, ALFWorld | `type_only`: same type, no shared goal object | +13.7 | +6.8 to +20.5 | 300 |
+| [REP](../../data/lab/autolab-alfworld-api-haiku-rep-t20-v1b/README.md) | Claude Haiku 5.5, ALFWorld | `type_only`: same type, other goal objects | +13.7 | +6.8 to +20.5 | 300 |
 | [REP](../../data/lab/autolab-alfworld-api-haiku-rep-t20-v1b/README.md) | Claude Haiku 5.5, ALFWorld | `entity_only`: other types, most shared objects | +7.0 | +0.3 to +13.7 | 300 |
 
 These rows compare each condition with the placebo, not with each other.

@@ -86,14 +86,19 @@ def test_numbers_calculated_for_the_pages():
         half = 1.96 * (sum((x - m) ** 2 for x in v) / (len(v) - 1) / len(v)) ** .5
         return [f"{x * 100:+.1f}" for x in (m, m - half, m + half)]
     hard, rule, rep, v5b = (solved(x) for x in ("api-haiku-hard-v1", "api-haiku-rule-v2", "api-haiku-rep-t20-v1b", "ladder-r4-v5b"))
-    assert diff(hard, "retrieved_task", "mismatched_type") == ["+5.0", "-0.3", "+10.3"]
+    page = lambda n: re.sub(r"\s+", " ", (B.PAGES / f"{n}.md").read_text(encoding="utf-8").replace("−", "-"))
+    d, lo, hi = diff(hard, "retrieved_task", "mismatched_type")
+    assert f"| HARD ⁴ | {d} | {lo} to {hi} |" in page("irrelevant-examples")
+    assert "180 of the 201 games of V5B" in page("irrelevant-examples") and "180 of the 201 games of V5B" in page("README")
+    assert "12.3 in Claude Haiku" in page("rules-or-examples") and "in 5 of 300 games" in page("irrelevant-examples")
     assert diff(rule, "retrieved_task", "type_rule_bare")[0] == "+12.3" and diff(rule, "type_rule_bare", "none")[0] == "+0.0"
     assert set(hard["none"]) == set(rule["none"]) and len(set(v5b["none"]) & set(rep["none"])) == 180 and len(v5b["none"]) == 201
     assert sum(r["goal_entity_overlap"] == "0" for r in rep["entity_only"].values()) == 5
     assert {r["goal_entity_overlap"] for r in rep["type_only"].values()} == {"0"}
 
 
-@pytest.mark.parametrize("old, new", [("| [RULE-V2]", "|[RULE-V2]"), ("| [RULE-V2]", "[RULE-V2]"), ("+29.2", "+29.29")])
+@pytest.mark.parametrize("old, new", [("| [RULE-V2]", "|[RULE-V2]"), ("| [RULE-V2]", "[RULE-V2]"), ("+29.2", "+29.29"), ("`retrieved_task`: two similar expert walkthroughs | +22.3 | +15.5 to +29.2",
+                                                           "`retrieved_task-none`: walkthroughs | +12.3 | +5.6 to +19.0")])
 def test_another_table_layout_does_not_escape_the_check(tmp_path, monkeypatch, old, new):
     pages = tmp_path / "questions"
     shutil.copytree(B.PAGES, pages)
@@ -114,8 +119,13 @@ def test_build_never_deletes_a_folder_it_did_not_make(tmp_path):
     with pytest.raises(SystemExit):
         B.build(mine)
     assert (mine / "notes.md").read_text(encoding="utf-8") == "keep"
-    B.build(tmp_path / "site")
-    assert B.build(tmp_path / "site")
+    site = tmp_path / "site"
+    B.build(site)
+    assert B.build(site)
+    (site / "CNAME").write_text("mine", encoding="utf-8")
+    with pytest.raises(SystemExit):
+        B.build(site)
+    assert (site / "CNAME").exists() and (site / "index.html").exists()
 
 
 def test_site_has_one_described_page_per_question_and_no_dead_relative_link(tmp_path):

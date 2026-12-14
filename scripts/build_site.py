@@ -96,6 +96,8 @@ def check() -> list[str]:
             if m is None:
                 bad.append(f"{path.name}: a result row is not in the checked format: {row}")
                 continue
+            if m["arm"].endswith("-none") != (path.name == "placebo-control.md"):
+                bad.append(f"{path.name}: the row compares with another baseline than the page says: {row}")
             text = (path.parent / m["href"]).read_text(encoding="utf-8")
             got = {(r["name"], pp(r["diff"]), pp(r["lo"]), pp(r["hi"])) for r in RESULT.finditer(text)}
             if (m["arm"], m["diff"], m["lo"], m["hi"]) not in got or f"n = {m['n']} units" not in text:
@@ -124,12 +126,13 @@ def _md():
 
 def build(out: Path) -> list[str]:
     md = _md()
-    if out.exists() and any(out.iterdir()):
-        if not (out / MARK).exists():
-            raise SystemExit(f"{out} is not empty and was not made by this script; choose another --out")
-        shutil.rmtree(out)
+    old = (out / MARK).read_text(encoding="utf-8").split("\n") if (out / MARK).exists() else []
+    foreign = [p.name for p in out.iterdir() if p.name not in {*old, MARK}] if out.exists() else []
+    if foreign:
+        raise SystemExit(f"{out} holds files this script did not make ({', '.join(foreign[:3])}); choose another --out")
     out.mkdir(parents=True, exist_ok=True)
-    (out / MARK).write_text("", encoding="utf-8")
+    for name in filter(None, old):
+        (out / name).unlink(missing_ok=True)
     urls = []
     for path in sorted(PAGES.glob("*.md")):
         meta, body = parse(path)
@@ -155,6 +158,7 @@ def build(out: Path) -> list[str]:
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8", newline="\n")
     (out / ".nojekyll").write_text("", encoding="utf-8")
+    (out / MARK).write_text("\n".join(sorted(p.name for p in out.iterdir())), encoding="utf-8")
     return urls
 
 
