@@ -44,6 +44,25 @@ At the registered 20-step limit this reproduces the package README. The
 advantage remains positive at 50 steps, so it is not only a speed-up.
 The 50-step comparison is secondary, not the registered primary endpoint.
 
+
+## Cross-check against nearby analyses
+
+The registered 20-step HARD-V1 contrasts reproduce the independent per-series HARD
+rows in [#391](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/391):
+- Retrieved − placebo: +13.3 pp, 57 gains / 17 losses.
+- Retrieved − none: +10.3 pp, 58 gains / 27 losses.
+- On the 49 heating games, placebo − none is −18.4 pp (5 / 14), retrieved − placebo
+  is +24.5 pp (14 / 2), and retrieved − none is +6.1 pp (14 / 11).
+No discrepancy was found in the overlapping HARD-V1 results.
+
+The deadline analysis in [#381](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/381)
+and its preprint appendix in [#378](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/378)
+use the Haiku **RULE-V2** series, including a 137-game common-success subset. They are
+methodologically related but are not the HARD-V1 rows analysed here. This PR adds
+HARD-V1-specific deadline curves and the six-type paired breakdown rather than
+repeating the RULE-V2 analysis. The four-series heating synthesis in #391 is the
+pooled baseline context; this PR's heating line is only the HARD component.
+
 ## 3. Task-type paired gains/losses
 
 The CSV includes all seven registered arm contrasts for each of the six
