@@ -101,9 +101,24 @@ floor-plan-clustered intervals used here were proposed in the same audit and re-
 public tables \rec{316}. No published headline number was
 found to be wrong.
 
-\paragraph{What the agents fail at.} \pending{rule-based failure tags (contributed and merged \rec{333}) have not yet been applied to these runs, and the
-anatomy of failed episodes is not yet published; a qualitative failure taxonomy is deferred.} From the published counters we can say
-only that for Qwen the estimated memory $-$ placebo effects in the two-object task were negative, with intervals
-spanning zero, and that in V6 both the walkthroughs and the placebo lowered the solve rate there against \arm{none}.
-The laboratory's registered W2 hypothesis attributes this to longer context and copying of the object
-order from the walkthrough; we have no episode-level evidence for that or for any other mechanism.
+\paragraph{What the agents fail at.} Of the runs in this report, only RULE-V2 on Qwen3-4B and the two 20-game
+volunteer cells B03 and B07 keep their action logs. The laboratory's packages, among them V5B, V6, W2 and all Claude
+Haiku 5.5 runs, publish none, so this paragraph says nothing about how their episodes failed. On these runs we applied
+the rule-based failure tags (\rec{333}; a hand check of 20 failed cell episodes in \rec{370} agreed on 18, and both
+disagreements concern two-object bookkeeping) to every failed episode (\rec{384}). The analysis is descriptive and was
+not registered. The tags read the commands in the log, not what the environment did with them, so they show where
+failures moved between arms, not why. Within 20 steps, most of the walkthroughs' lead over the padded procedure card
+(a format-confounded contrast, Section~\ref{sec:placebofmt}) lies in games lost without any \texttt{take} of the
+target. Those fell by 0.173 (clustered 95\% interval 0.113 to 0.233), more than the 0.157 fall in lost games, and in
+46 of the 63 games that the walkthroughs won and the card lost, the card's episode never took the target. The card
+instead nearly removed skipped transforms (1 game against 17 with no memory) and reduced failed searches only a little
+(133 against 149 games). Within 50 steps the walkthroughs' lead over the card in lost games is not established
+($-$0.040, $-$0.097 to $+$0.017; Section~\ref{sec:pending}). There the two effects pull in opposite directions: the
+walkthroughs still halve failed searches (31 against 67 games), while the card leaves fewer skipped transforms (3
+against 14). In the two volunteer cells (50 steps) the counts are too small to compare arms; the walkthroughs lost 8
+and 5 of 20 games, against 11 and 8 with no memory. The two-object tasks resisted every arm of RULE-V2 (45 to 52 of 53
+games lost within 20 steps). For Qwen, whole walkthroughs scored below the placebo in the two-object task in V5B, V6
+and W2, with intervals spanning zero; the V6 arm with the actions only scored above it, also with an interval spanning
+zero. In V6 both the walkthroughs and the placebo lowered the solve rate there against \arm{none}. The laboratory's
+registered W2 hypothesis attributes this to longer context and copying of the object order from the walkthrough. W2
+kept no action logs, so we have no episode-level evidence for that mechanism.
