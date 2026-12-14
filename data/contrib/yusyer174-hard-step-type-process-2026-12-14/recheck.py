@@ -225,7 +225,7 @@ def run(source,outdir):
         ]
     }
     outdir.mkdir(parents=True,exist_ok=True)
-    (outdir/"output.json").write_text(json.dumps(result,indent=2,sort_keys=True)+"\\n",encoding="utf-8")
+    (outdir/"output.json").write_text(json.dumps(result,indent=2,sort_keys=True)+"\n",encoding="utf-8")
     write_csv(outdir/"step_limit_curves.csv",(
         "arm_a","arm_b","step_limit","n","a_solved","b_solved","gains","losses","ties",
         "difference","a_rate","b_rate","ci95_low","ci95_high","clusters","bootstrap_replicates","bootstrap_seed"
