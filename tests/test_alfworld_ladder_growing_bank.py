@@ -152,7 +152,7 @@ TOY_ALFRED = "class AlfredDemangler:\n    pass\nAlfredInfos = None\n"
 
 class Model(BaseHTTPRequestHandler):
     """Plays at random, but deterministically for a (prompt, seed). A shown run helps it to use the right shelf."""
-    state = {"empty": None, "calls": 0, "probe": "stop"}
+    state = {"empty": None, "seeds": None, "probe": "stop"}
     wbufsize = -1                                              # one packet per answer
 
     def log_message(self, *a):
@@ -184,9 +184,11 @@ class Model(BaseHTTPRequestHandler):
         text = f"<think>t</think><action>{rng.choice(best if best and rng.random() < .02 else acts)}</action>"
         if rng.random() < .05:
             text = "<action>look</action>" + text
-        if Model.state["empty"] and Model.state["empty"] in prompt and Model.state["calls"] < 5:
-            Model.state["calls"] += 1
-            text = ""
+        # one model call of the chosen game, with the seeds of its four attempts, gets nothing back
+        if Model.state["empty"] and Model.state["empty"] in prompt:
+            first = Model.state["seeds"] or [q["seed"] + i * 7919 for i in range(4)]
+            Model.state["seeds"] = first
+            text = "" if q["seed"] in first else text
         self.reply({"choices": [{"message": {"content": text}, "finish_reason": "stop"}],
                     "usage": {"prompt_tokens": len(prompt.split()), "completion_tokens": 3}})
 
@@ -225,7 +227,7 @@ def toy(tmp_path, monkeypatch):
     monkeypatch.setitem(A.CFG, "model", G.MODEL)
     monkeypatch.setenv("LADDER_VLLM", url)                     # the worker processes read these
     monkeypatch.setenv("LADDER_MODEL", G.MODEL)
-    Model.state.update(empty=None, calls=0, probe="stop")
+    Model.state.update(empty=None, seeds=None, probe="stop")
     yield {"root": root, "tmp": tmp_path, "games": toys}
     srv.shutdown()
     srv.server_close()
