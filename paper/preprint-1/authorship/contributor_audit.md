@@ -64,7 +64,10 @@ The order follows AUTHORSHIP.md §3:
    - Minchul Kang (kangtegong): **accepted** on 2026-12-09 and confirmed the proposed CRediT roles
      ([#274 comment](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/274#issuecomment-7554588903))
    - Yus-Builds (Yusyer174): **accepted** on 2026-12-10, credited name "Yus-Builds", no affiliation, and confirmed the
-     proposed roles ([#274 comment](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/274#issuecomment-7586602156))
+     proposed roles ([#274 comment](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/274#issuecomment-7586602156)).
+     On 2026-12-14 they confirmed the entries for #370, #374 and #375 and declined the role Software (supporting) for #333
+     ([#274 comment](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/274#issuecomment-7712756468)).
+     The confirmation does not cover the full text, the author list or publication
 
 Borderline: Paramesh-Aennam. Invited on 2026-12-09 through path 2, because the draft shows the counts of the merged
 cell B01 as an unvalidated sensitivity cell (`community/posted/INV-P.md`, comment in #268); path 1 applies only if the
