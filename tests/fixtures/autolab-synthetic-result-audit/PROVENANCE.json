@@ -1,0 +1,72 @@
+{
+ "program": "SYN-AUDIT",
+ "goal": "Czy treść pamięci epizodów poprawia agenta ponad samą obecność bloku?",
+ "domain": "synthetic-memory",
+ "objects": 28,
+ "knowledge_sha256": "69d86c5e6c1a8c8cbd971291b97ef64cb08a520f4f5ea38b4cc168f03f52b0cd",
+ "integrity_problems": [],
+ "raw": [
+  {
+   "run": "run:ce3bf586bf8b3368",
+   "raw_sha256": "263c8c52139b44527846a0f9b7aa3df7f7f9ba1cd3aba2455c6833fea011e541",
+   "records": 750,
+   "file": "raw.jsonl",
+   "location": "private/autolab/SYN-AUDIT/raw/c1/raw.jsonl"
+  }
+ ],
+ "per_unit": {
+  "written": true,
+  "rows": 750,
+  "columns": [
+   "cycle",
+   "unit",
+   "arm",
+   "seed",
+   "solved",
+   "steps",
+   "empty_retries",
+   "invalid_no_action_tag",
+   "invalid_actions",
+   "memory_tokens",
+   "truncated",
+   "untagged_not_truncated",
+   "top1_similarity",
+   "memory_similarity",
+   "mismatched_length_diff",
+   "overlap_with_retrieved",
+   "tokens",
+   "loop_escapes",
+   "matched_block_tokens",
+   "tag_variant_spanish",
+   "n_memory_sources",
+   "error"
+  ],
+  "protocol_counters": [],
+  "coverage": {
+   "solved": "750/750",
+   "steps": "750/750",
+   "empty_retries": "700/750",
+   "invalid_no_action_tag": "750/750",
+   "invalid_actions": "0/750",
+   "memory_tokens": "750/750",
+   "truncated": "0/750",
+   "untagged_not_truncated": "750/750",
+   "top1_similarity": "0/750",
+   "memory_similarity": "0/750",
+   "mismatched_length_diff": "0/750",
+   "overlap_with_retrieved": "0/750",
+   "tokens": "0/750",
+   "loop_escapes": "600/750",
+   "matched_block_tokens": "700/750",
+   "tag_variant_spanish": "750/750"
+  },
+  "empty_cell": "not reported in the record (not zero)",
+  "check": {
+   "comparisons_checked": 3,
+   "mismatches": []
+  }
+ },
+ "generated_by": "AAMR coordinator lab (export)",
+ "exported_at": "2026-12-14T19:01:01.110470+00:00",
+ "note": "Every object has a sha256 of its canonical JSON (kind, program, payload, parents); check: python verify_provenance.py knowledge.jsonl"
+}

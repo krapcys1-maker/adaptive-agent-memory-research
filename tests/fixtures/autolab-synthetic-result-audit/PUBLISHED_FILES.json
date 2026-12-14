@@ -1,0 +1,67 @@
+{
+ "task": "autolab SYN-AUDIT",
+ "published": [
+  {
+   "path": "README.md",
+   "target": "tests/fixtures/autolab-synthetic-result-audit/README.md",
+   "sha256": "07a4e2f009d50c167aadcdf8ceb93a91da254dba8a6e83537f44ab0e104d1fa7",
+   "sha256_source": "07a4e2f009d50c167aadcdf8ceb93a91da254dba8a6e83537f44ab0e104d1fa7",
+   "bytes": 4774,
+   "edits": [
+    "none"
+   ]
+  },
+  {
+   "path": "knowledge.jsonl",
+   "target": "tests/fixtures/autolab-synthetic-result-audit/knowledge.jsonl",
+   "sha256": "69d86c5e6c1a8c8cbd971291b97ef64cb08a520f4f5ea38b4cc168f03f52b0cd",
+   "sha256_source": "69d86c5e6c1a8c8cbd971291b97ef64cb08a520f4f5ea38b4cc168f03f52b0cd",
+   "bytes": 40991,
+   "edits": [
+    "none"
+   ]
+  },
+  {
+   "path": "PROVENANCE.json",
+   "target": "tests/fixtures/autolab-synthetic-result-audit/PROVENANCE.json",
+   "sha256": "e8a58cae3c20389c837c4ee119bdf5f91630dd4d35fe5334e91105626c028d4b",
+   "sha256_source": "e8a58cae3c20389c837c4ee119bdf5f91630dd4d35fe5334e91105626c028d4b",
+   "bytes": 2025,
+   "edits": [
+    "none"
+   ]
+  },
+  {
+   "path": "verify_provenance.py",
+   "target": "tests/fixtures/autolab-synthetic-result-audit/verify_provenance.py",
+   "sha256": "e5479cfbdc7bf8dc26894da0081a9f7b1887d256110e28eb746559ebcb847408",
+   "sha256_source": "e5479cfbdc7bf8dc26894da0081a9f7b1887d256110e28eb746559ebcb847408",
+   "bytes": 1500,
+   "edits": [
+    "none"
+   ]
+  },
+  {
+   "path": "per_unit.csv",
+   "target": "tests/fixtures/autolab-synthetic-result-audit/per_unit.csv",
+   "sha256": "290694d48179778807399b7e39d9a919d03e9b6ae12c0e55424ed91a8441b5d9",
+   "sha256_source": "290694d48179778807399b7e39d9a919d03e9b6ae12c0e55424ed91a8441b5d9",
+   "bytes": 43746,
+   "edits": [
+    "none"
+   ]
+  },
+  {
+   "path": "NV_BASELINE.json",
+   "target": "tests/fixtures/autolab-synthetic-result-audit/NV_BASELINE.json",
+   "sha256": "c5c0bfa3a20ad548c95d428a2b01119c77aaf77b1a43a3507dc9cd4508281014",
+   "sha256_source": "c5c0bfa3a20ad548c95d428a2b01119c77aaf77b1a43a3507dc9cd4508281014",
+   "bytes": 2298,
+   "edits": [
+    "none"
+   ]
+  }
+ ],
+ "private": [],
+ "paths_are_relative": true
+}
