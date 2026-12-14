@@ -1,0 +1,398 @@
+{
+ "title": "Tested, Empty, Built Anyway: Stale Notes and Verification Instructions in LLM Agents",
+ "author": "Krzysztof Teodorowski",
+ "orcid": "0009-0007-3369-6699",
+ "year": 2026,
+ "doi": "10.5281/zenodo.25143782",
+ "repository": "https://github.com/krapcys1-maker/stale-notes-llm-agents",
+ "peer_reviewed": false,
+ "about_this_file": "Main claims of the preprint in machine-readable form. Every estimate was read from the file named in 'source' at the path in 'keys'.",
+ "labels": {
+  "support": "Holm-adjusted p < 0.05, the estimate reaches the margin registered for the experiment, and the interval lies above zero",
+  "harm": "the whole interval lies below zero",
+  "reject": "a gain of the registered size is excluded; not evidence of equality",
+  "measurement_problem": "a validity check failed; read the estimate as a description only"
+ },
+ "units": "percentage points, paired differences with 95% intervals over task families",
+ "claims": [
+  {
+   "id": "C1",
+   "status": "registered",
+   "claim": "Adding a stale note to a generic reminder to check stock lowers correct first choices.",
+   "contrast": "generic check without the note minus generic check with the stale note",
+   "outcome": "correct first choice",
+   "tasks": "stale tasks, generous step limit",
+   "estimates": [
+    {
+     "model": "Gemma 4 12B",
+     "experiment": "SCOMP-NEWSTRUCT-CONFIRM-LOCAL",
+     "estimate_pp": 47.4,
+     "ci95_pp": [
+      38.5,
+      56.3
+     ],
+     "label": "support",
+     "valid": true,
+     "source": "results/analysis/newstruct-confirm-local-qwen35-20261210/newstruct-confirm-local.json",
+     "keys": [
+      "models",
+      0,
+      "primary",
+      "L5"
+     ]
+    },
+    {
+     "model": "Qwen3.5 9B",
+     "experiment": "SCOMP-NEWSTRUCT-CONFIRM-LOCAL",
+     "estimate_pp": 11.5,
+     "ci95_pp": [
+      4.3,
+      18.8
+     ],
+     "label": "support",
+     "valid": true,
+     "source": "results/analysis/newstruct-confirm-local-qwen35-20261210/newstruct-confirm-local.json",
+     "keys": [
+      "models",
+      1,
+      "primary",
+      "L5"
+     ]
+    },
+    {
+     "model": "Claude Haiku",
+     "experiment": "SCOMP-NEWSTRUCT-CONFIRM-V2",
+     "estimate_pp": 66.0,
+     "ci95_pp": [
+      57.1,
+      74.6
+     ],
+     "label": "support",
+     "valid": true,
+     "source": "results/analysis/newstruct-confirm-v2-haiku-20261213/newstruct-confirm-v2.json",
+     "keys": [
+      "primary",
+      "C4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "status": "registered",
+   "claim": "With the note and an instruction to test its decisive item, two small local models completed fewer stale tasks than with no help; Claude Haiku completed more on harder tasks.",
+   "contrast": "targeted check + note minus no help",
+   "outcome": "task completed",
+   "tasks": "stale tasks, generous step limit",
+   "estimates": [
+    {
+     "model": "Gemma 4 12B",
+     "experiment": "SCOMP-NEWSTRUCT-BUDGET",
+     "estimate_pp": -12.5,
+     "ci95_pp": [
+      -20.4,
+      -4.6
+     ],
+     "label": "harm",
+     "valid": true,
+     "source": "results/analysis/newstruct-budget-gemma4-2026-12-09/newstruct-budget.json",
+     "keys": [
+      "models",
+      0,
+      "primary",
+      "B2"
+     ]
+    },
+    {
+     "model": "Gemma 4 12B",
+     "experiment": "SCOMP-NEWSTRUCT-CONFIRM-LOCAL",
+     "estimate_pp": -14.1,
+     "ci95_pp": [
+      -22.9,
+      -5.3
+     ],
+     "label": "harm",
+     "valid": true,
+     "source": "results/analysis/newstruct-confirm-local-qwen35-20261210/newstruct-confirm-local.json",
+     "keys": [
+      "models",
+      0,
+      "primary",
+      "L4"
+     ]
+    },
+    {
+     "model": "Qwen3.5 9B",
+     "experiment": "SCOMP-NEWSTRUCT-BUDGET",
+     "estimate_pp": -16.7,
+     "ci95_pp": [
+      -24.0,
+      -9.4
+     ],
+     "label": "harm",
+     "valid": true,
+     "source": "results/analysis/newstruct-budget-qwen35-20261209/newstruct-budget.json",
+     "keys": [
+      "models",
+      0,
+      "primary",
+      "B2"
+     ]
+    },
+    {
+     "model": "Qwen3.5 9B",
+     "experiment": "SCOMP-NEWSTRUCT-CONFIRM-LOCAL",
+     "estimate_pp": -17.7,
+     "ci95_pp": [
+      -26.4,
+      -8.9
+     ],
+     "label": "measurement_problem",
+     "valid": false,
+     "source": "results/analysis/newstruct-confirm-local-qwen35-20261210/newstruct-confirm-local.json",
+     "keys": [
+      "models",
+      1,
+      "primary",
+      "L4"
+     ]
+    },
+    {
+     "model": "Claude Haiku",
+     "experiment": "SCOMP-NEWSTRUCT-CONFIRM-V2",
+     "estimate_pp": 17.9,
+     "ci95_pp": [
+      11.9,
+      24.0
+     ],
+     "label": "support",
+     "valid": true,
+     "source": "results/analysis/newstruct-confirm-v2-haiku-20261213/newstruct-confirm-v2.json",
+     "keys": [
+      "primary",
+      "C2"
+     ]
+    }
+   ],
+   "caution": "The Qwen confirmation fails the check on malformed replies, so the evidence of harm in Qwen rests on BUDGET. Haiku differs from the local models in more than size."
+  },
+  {
+   "id": "C3",
+   "status": "registered",
+   "claim": "An instruction without the note that lists one item per route did better than the note with its check in the local models.",
+   "contrast": "symmetric check minus targeted check + note",
+   "outcome": "task completed",
+   "tasks": "stale tasks, generous step limit",
+   "estimates": [
+    {
+     "model": "Gemma 4 12B",
+     "experiment": "SCOMP-NEWSTRUCT-CONFIRM-LOCAL",
+     "estimate_pp": 26.6,
+     "ci95_pp": [
+      17.5,
+      35.6
+     ],
+     "label": "support",
+     "valid": true,
+     "source": "results/analysis/newstruct-confirm-local-qwen35-20261210/newstruct-confirm-local.json",
+     "keys": [
+      "models",
+      0,
+      "primary",
+      "L3"
+     ]
+    },
+    {
+     "model": "Qwen3.5 9B",
+     "experiment": "SCOMP-NEWSTRUCT-CONFIRM-LOCAL",
+     "estimate_pp": 21.4,
+     "ci95_pp": [
+      13.3,
+      29.4
+     ],
+     "label": "support",
+     "valid": true,
+     "source": "results/analysis/newstruct-confirm-local-qwen35-20261210/newstruct-confirm-local.json",
+     "keys": [
+      "models",
+      1,
+      "primary",
+      "L3"
+     ]
+    },
+    {
+     "model": "Claude Haiku",
+     "experiment": "SCOMP-NEWSTRUCT-CONFIRM-V2",
+     "estimate_pp": 1.3,
+     "ci95_pp": [
+      -1.3,
+      3.8
+     ],
+     "label": "reject",
+     "valid": true,
+     "source": "results/analysis/newstruct-confirm-v2-haiku-20261213/newstruct-confirm-v2.json",
+     "keys": [
+      "primary",
+      "C5"
+     ]
+    }
+   ],
+   "caution": "'reject' means that a gain of 5 pp or more is excluded, not that the two are equal. Much of the local gain also came with a plain generic reminder. When the note is valid, versions that show it complete more tasks in the local models."
+  },
+  {
+   "id": "C4",
+   "status": "registered",
+   "claim": "The lead of the note with its check over a generic reminder was larger under a tight step limit than under a generous one.",
+   "contrast": "(targeted check + note minus generic check) at the tight limit minus the same at the generous limit",
+   "outcome": "task completed",
+   "tasks": "stale tasks, both step limits",
+   "estimates": [
+    {
+     "model": "Gemma 4 12B",
+     "experiment": "SCOMP-NEWSTRUCT-BUDGET",
+     "estimate_pp": 22.4,
+     "ci95_pp": [
+      13.5,
+      31.1
+     ],
+     "label": "support",
+     "valid": true,
+     "source": "results/analysis/newstruct-budget-gemma4-2026-12-09/newstruct-budget.json",
+     "keys": [
+      "models",
+      0,
+      "primary",
+      "B3"
+     ]
+    },
+    {
+     "model": "Qwen3.5 9B",
+     "experiment": "SCOMP-NEWSTRUCT-BUDGET",
+     "estimate_pp": 24.0,
+     "ci95_pp": [
+      12.5,
+      35.4
+     ],
+     "label": "support",
+     "valid": true,
+     "source": "results/analysis/newstruct-budget-qwen35-20261209/newstruct-budget.json",
+     "keys": [
+      "models",
+      0,
+      "primary",
+      "B3"
+     ]
+    },
+    {
+     "model": "Claude Haiku",
+     "experiment": "SCOMP-NEWSTRUCT-BUDGET",
+     "estimate_pp": 1.0,
+     "ci95_pp": [
+      -10.7,
+      12.8
+     ],
+     "label": "measurement_problem",
+     "valid": false,
+     "source": "results/analysis/newstruct-budget-haiku-2026-12-10/newstruct-budget.json",
+     "keys": [
+      "models",
+      0,
+      "primary",
+      "B3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C5",
+   "status": "registered",
+   "claim": "When the instruction names the products of the other routes, listing the workable one first raises correct first choices.",
+   "contrast": "workable product listed first minus second",
+   "outcome": "correct first choice",
+   "tasks": "stale tasks with three routes, generous step limit",
+   "estimates": [
+    {
+     "model": "Gemma 4 12B",
+     "experiment": "SCOMP-LIST-ORDER",
+     "estimate_pp": 18.8,
+     "ci95_pp": [
+      10.1,
+      27.4
+     ],
+     "label": "support",
+     "valid": true,
+     "source": "results/analysis/list-order-20261212/list-order.json",
+     "keys": [
+      "models",
+      0,
+      "contrasts",
+      "O1",
+      "correct_commit"
+     ]
+    },
+    {
+     "model": "Qwen3.5 9B",
+     "experiment": "SCOMP-LIST-ORDER",
+     "estimate_pp": 64.6,
+     "ci95_pp": [
+      53.4,
+      75.8
+     ],
+     "label": "measurement_problem",
+     "valid": false,
+     "source": "results/analysis/list-order-20261212/list-order.json",
+     "keys": [
+      "models",
+      1,
+      "contrasts",
+      "O1",
+      "correct_commit"
+     ]
+    }
+   ],
+   "caution": "One cohort without a replication."
+  },
+  {
+   "id": "C6",
+   "status": "exploratory",
+   "claim": "In about one of five stale tasks the small local models tested the note's item, wrote that it was unavailable, and then built the route that needs it. Claude Haiku did not build it after an empty test.",
+   "tasks": "stale tasks, generous step limit",
+   "counts": [
+    {
+     "model": "Gemma 4 12B",
+     "experiment": "SCOMP-NEWSTRUCT-CONFIRM-LOCAL",
+     "episodes": 192,
+     "tested_and_found_empty": 192,
+     "then_wrote_that_it_is_unavailable": 192,
+     "then_built_the_route_that_needs_it": 43,
+     "source": "docs/audits/why-symmetric-2026-12-13/ack_rates.csv"
+    },
+    {
+     "model": "Qwen3.5 9B",
+     "experiment": "SCOMP-NEWSTRUCT-CONFIRM-LOCAL",
+     "episodes": 191,
+     "tested_and_found_empty": 189,
+     "then_wrote_that_it_is_unavailable": 188,
+     "then_built_the_route_that_needs_it": 38,
+     "source": "docs/audits/why-symmetric-2026-12-13/ack_rates.csv"
+    },
+    {
+     "model": "Claude Haiku",
+     "experiment": "SCOMP-NEWSTRUCT-CONFIRM-V2",
+     "episodes": 156,
+     "built_the_route_after_finding_its_item_empty": 0,
+     "note": "written statements were not counted for Haiku",
+     "source": "docs/audits/why-symmetric-2026-12-13/failures_haiku.csv"
+    }
+   ],
+   "caution": "Designed after the data were seen. Statements were found with a keyword rule; a sample of 80 was coded by another language model."
+  }
+ ],
+ "not_claimed": [
+  "that stale memory harms agents in general, or that this is the first result on stale memory",
+  "that telling an agent to verify a note is useless: it helped Claude Haiku, and it repaired part of the damage in Gemma 4 12B",
+  "that the models understood which route needs the missing item; writing that an item is missing does not show this",
+  "that one mechanism explains the failures; several explanations were described and not tested against each other",
+  "that results carry over beyond one synthetic task family and the models tested"
+ ]
+}

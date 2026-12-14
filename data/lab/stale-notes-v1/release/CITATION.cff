@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this material, please cite the preprint."
+title: "Tested, Empty, Built Anyway: Stale Notes and Verification Instructions in LLM Agents (code, protocols and results)"
+type: software
+authors:
+  - family-names: Teodorowski
+    given-names: Krzysztof
+    affiliation: Independent Researcher
+    orcid: "https://orcid.org/0009-0007-3369-6699"
+date-released: "2026-12-13"
+repository-code: "https://github.com/krapcys1-maker/stale-notes-llm-agents"
+license: Apache-2.0
+keywords: [LLM agents, procedural memory, stale memory, verification, irreversible actions]
+preferred-citation:
+  type: article
+  title: "Tested, Empty, Built Anyway: Stale Notes and Verification Instructions in LLM Agents"
+  authors:
+    - family-names: Teodorowski
+      given-names: Krzysztof
+      affiliation: Independent Researcher
+      orcid: "https://orcid.org/0009-0007-3369-6699"
+  year: 2026
+  month: 12
+  doi: 10.5281/zenodo.25143782
+  publisher:
+    name: Zenodo
+  notes: Preprint, not peer reviewed

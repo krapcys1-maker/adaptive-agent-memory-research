@@ -219,7 +219,7 @@ def test_sentence_rules_respect_negation_assignment_and_file_names(rules):
         "runs only on the block assigned to you on #172 (all 3 of its replicates on one machine); run nothing for it before that assignment.",
         "No volunteer can run rung 0 now without an assignment on #172.",
         "The lab cannot run placebo_check.py to re-run games on its own GPU.",
-        "A check that needs a GPU re-run on the lab's GPU waits until the lab can run it.",
+        "A check that needs a GPU re-run on the lab's GPU waits in a queue behind running measurements.",
         "The open GPU jobs are building the bank (#181) and rung 0 (pool valid_seen in pools.json), which runs only "
         "on the block assigned to you on #172 (all 3 of its replicates on one machine).",
         "Open GPU jobs include rung 0 (e.g., the 140 valid_seen games), which is assigned on #172.",
@@ -254,7 +254,7 @@ def test_sentence_rules_respect_negation_assignment_and_file_names(rules):
         ("rung0_run_now", "Jobs that can be run now (see pools.json):\n- rung 0 (#172)"),
         # a closing mark after the full stop ends the sentence: a negation in the previous sentence does not hide the
         # wording, and the check for "paused" / "assigned" does not run on into the next sentence
-        ("lab_gpu_rerun", "**The lab runs no GPU measurements at present.** The lab re-runs a random sample of your "
+        ("lab_gpu_rerun", "**The lab gives no date for a re-run.** The lab re-runs a random sample of your "
                           "games on its own GPU."),
         ("rung0_run_now", 'The contributor asked "can we not wait?" You can run rung 0 now.'),
         ("lab_gpu_rerun", "**The lab re-runs your games on its own GPU.** Spot-checks are paused."),
@@ -263,7 +263,7 @@ def test_sentence_rules_respect_negation_assignment_and_file_names(rules):
         ("lab_gpu_rerun", "The lab re-runs 0.5 of your games on its own GPU."),
         ("rung0_run_now", "Well... you can run rung 0 now."),
         # italics with underscores end the sentence the same way as "** "; "e.g.," and "./" stay inside it
-        ("lab_gpu_rerun", "_The lab runs no GPU measurements at present._ The lab re-runs a random sample of your "
+        ("lab_gpu_rerun", "_The lab gives no date for a re-run._ The lab re-runs a random sample of your "
                           "games on its own GPU."),
         ("rung0_run_now", "_Can we not wait?_ You can run rung 0 now."),
         ("lab_gpu_rerun", "_The lab re-runs your games on its own GPU._ Spot-checks are paused."),

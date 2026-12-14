@@ -153,3 +153,29 @@ them on the CPU and recompute `won`, `won_step` and the retrieved entries, as fo
 `tests/test_alfworld_ladder_rule_v2.py` (CPU only, faked token counts) checks the pinned digests, the byte-identical
 re-derivation of the rules, the game list, the block of every arm in both prompt modes, the self-bank trimming,
 the job checks and the summary.
+
+## Stale experience (#357)
+
+`src/stale_agent.py` runs the #357 test on the same 300 games: `none`, `placebo` and `retrieved_task` as above,
+plus two arms that change only the place where the shown walkthrough found its target object (P):
+
+- `loc_masked` writes the symbol `P` instead of the name, and the block starts with one line that defines it;
+- `loc_stale` writes another receptacle of the same room (R) that the bank never shows holding that object type.
+
+The rules for P and R are in the docstring of `src/stale_blocks.py`. Both arms are padded with the V6 filler to the
+`retrieved_task` length. `stale_agent.py` imports `rule_agent.py` unchanged. Its `run` restarts each worker after 20
+episodes, because TextWorld keeps a 34.7 MB library copy for every loaded game until the process exits. It also
+writes interrupted episodes to `<records>.errors.jsonl`.
+
+```bash
+cd tools/alfworld_ladder/rule_v2/src
+python stale_agent.py batch --out batch.jsonl                    # 300 games x 5 arms, in blocks of 20 games
+python stale_agent.py run --batch batch.jsonl --out records.jsonl --data-root "$ALFWORLD_DATA/json_2.1.1" --prompt v6
+python stale_agent.py summary --records records.jsonl            # add --model-4b for the drift check
+```
+
+`data/stale_pr_table.csv` lists, before any episode, one row per game, shown walkthrough and P. Each row gives P and
+R, and whether their types hold an object of the tested game's target type at the start. Those start states come
+from the games' PDDL problems and are in `data/stale_initial_states.json`. `python stale_agent.py pr-table` and
+`python stale_agent.py initial-states` rebuild both. `tests/test_alfworld_ladder_stale_357.py` (CPU only) checks the
+rewrite, the rule for R, the table, the length match and the decision rule.

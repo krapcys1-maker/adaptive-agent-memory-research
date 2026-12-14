@@ -599,14 +599,24 @@ def paired_ci(gains: int, losses: int, n: int, z: float) -> Tuple[float, float]:
     return d - z * se, d + z * se
 
 
-def interval_state(lo: float, hi: float, sesoi: float) -> str:
-    """rulecheck.Rule.label, kind ci_states, in the lab's order."""
-    if lo >= sesoi:
-        return "practical"
-    if lo > 0:
-        return "positive"
-    if hi < 0:
-        return "negative"
+def exact_confirms(gains: int, losses: int, z: float) -> bool:
+    """rulecheck.exact_confirms: the exact two-sided McNemar p is at most the level of the interval (0.05 / k for
+    z = family_z(k))."""
+    m = gains + losses
+    p = min(1.0, 2.0 * sum(math.comb(m, i) for i in range(max(gains, losses), m + 1)) / 2 ** m)
+    return p <= math.erfc(z / math.sqrt(2)) * (1 + 1e-9)
+
+
+def interval_state(lo: float, hi: float, sesoi: float, sure: bool = True) -> str:
+    """rulecheck.Rule.label, kind ci_states, in the lab's order. ``sure`` is False when the protocol has
+    ``state_rule`` >= 2 and the exact McNemar test does not confirm the sign: then no decisive state is declared."""
+    if sure:
+        if lo >= sesoi:
+            return "practical"
+        if lo > 0:
+            return "positive"
+        if hi < 0:
+            return "negative"
     if lo > -sesoi and hi < sesoi:
         return "equivalent"
     return "inconclusive"
@@ -1055,6 +1065,7 @@ class Verifier:
                 rep.check("%s: %s contrasts = %s" % (tag, group, sorted(want)), sorted(body) == sorted(want), "declared %s" % sorted(body))
                 for name, (a, b) in want.items():
                     c = self.contrast(cycle, units, seed0, a, b, z)
+                    c["sure"] = int(proto.get("state_rule") or 0) < 2 or exact_confirms(c["gains"], c["losses"], z)
                     rec["contrasts"][(group, name)] = c
                     if name in body:
                         self.check_contrast("%s: %s.%s (%s - %s)" % (tag, group, name, a, b), c, body[name], sesoi)
@@ -1168,17 +1179,17 @@ class Verifier:
         ci = body.get("ci") or [None, None]
         rep.check("%s ci = %s (paired Wald)" % (where, ci), agrees(c["ci"][0], ci[0], 6) and agrees(c["ci"][1], ci[1], 6),
                   "recomputed [%.6f, %.6f]" % c["ci"])
-        self.check_state("%s state" % where, c["ci"], sesoi, body.get("state"))
+        self.check_state("%s state" % where, c["ci"], sesoi, body.get("state"), c["sure"])
         for key in sorted(set(body) - {"n", "gains", "losses", "diff", "discordance", "ci", "state"}):
             rep.nv("%s %s" % (where, key), "a field no lab rule mirrored here computes")
 
-    def check_state(self, field: str, ci: Sequence[float], sesoi: float, declared: Any) -> None:
+    def check_state(self, field: str, ci: Sequence[float], sesoi: float, declared: Any, sure: bool = True) -> None:
         near = [b for b in (sesoi, -sesoi, 0.0) for x in ci if abs(x - b) < 1e-6]
         if near:
             self.rep.nv(field, "an interval end lies within rounding of a state boundary (%s), so the state depends on digits the "
                         "package does not publish" % near)
             return
-        want = interval_state(ci[0], ci[1], sesoi)
+        want = interval_state(ci[0], ci[1], sesoi, sure)
         self.rep.check("%s = %s" % (field, declared), declared == want, "lab rule (practical, positive, negative, equivalent, else "
                        "inconclusive) gives %s at SESOI %s for [%.6f, %.6f]" % (want, sesoi, ci[0], ci[1]))
 
@@ -1650,7 +1661,7 @@ class Verifier:
             rep.check("%s (%s): ci = %s" % (tag, label, ci), agrees(c["ci"][0], ci[0], 6) and agrees(c["ci"][1], ci[1], 6), "recomputed [%.6f, %.6f]" % c["ci"])
             rep.check("%s (%s): k = %s" % (tag, label, p.get("k")), p.get("k") == rec["k"], "family %d" % rec["k"])
             state = p.get("state")
-            self.check_state("%s (%s): state" % (tag, label), c["ci"], rec["sesoi"], state)
+            self.check_state("%s (%s): state" % (tag, label), c["ci"], rec["sesoi"], state, c["sure"])
             if hyp is None:
                 rep.nv("%s: verdict, predicted, brier" % tag, "the finding has no hypothesis parent")
                 self.findings.append({"obj": f, "index": i, "label": label, "c": c})
@@ -1739,8 +1750,12 @@ class Verifier:
                     for r in self.k.kind("run"))
         rep.check("report: units_used = %s" % p.get("units_used"), p.get("units_used") == units,
                   "units the runs consumed (planned units of an early-stopped run): %d" % units)
-        rep.check("report: cycles = %s" % p.get("cycles"), p.get("cycles") == max([c for c in self.cycles if isinstance(c, int)] or [0]),
-                  "result cycles %s" % sorted(self.cycles))
+        # a program may stop in a cycle that measured nothing: no number of units passed the calibration of the rule
+        measured = max([c for c in self.cycles if isinstance(c, int)] or [0])
+        refused = {d.get("cycle") for d in self.k.kind("decision") if d["payload"].get("action") == "no_decisive_test"}
+        rep.check("report: cycles = %s" % p.get("cycles"),
+                  p.get("cycles") == measured or p.get("cycles") == measured + 1 and measured + 1 in refused,
+                  "result cycles %s, cycles without a decisive test %s" % (sorted(self.cycles), sorted(refused, key=str)))
         rep.check("report: program and goal", p.get("program") == self.program().get("id") and p.get("goal") == self.program().get("goal"))
         briers: List[float] = []
         excluded = 0
@@ -1910,7 +1925,7 @@ class Verifier:
             stop_run = next((r for r in self.k.kind("run") if (r["payload"].get("sequential") or {}).get("decision") == d["id"]), None)
             rec = self.cycles.get(d.get("cycle"))
             if stop_run is not None and rec is not None:
-                states = {name: interval_state(c["ci"][0], c["ci"][1], rec["sesoi"]) for (g, name), c in rec["contrasts"].items() if g == "primary"}
+                states = {name: interval_state(c["ci"][0], c["ci"][1], rec["sesoi"], c["sure"]) for (g, name), c in rec["contrasts"].items() if g == "primary"}
                 rep.check("%s: states of the stop look = recomputed primary states" % d["id"], d["payload"].get("states") == states, "recomputed %s" % states)
                 rep.check("%s: stop = every primary contrast decided" % d["id"], d["payload"].get("stop") is True and "inconclusive" not in states.values())
             else:
@@ -2139,7 +2154,7 @@ class Verifier:
                 mg = re.fullmatch(r"(\d+) / (\d+)", c.get("gains / losses", ""))
                 rep.check("%s gains / losses %s" % (field, c.get("gains / losses")), bool(mg) and (int(mg.group(1)), int(mg.group(2))) == (cc["gains"], cc["losses"]),
                           "recomputed %d / %d" % (cc["gains"], cc["losses"]))
-                self.check_state("%s state" % field, cc["ci"], rec["sesoi"], c.get("state"))
+                self.check_state("%s state" % field, cc["ci"], rec["sesoi"], c.get("state"), cc["sure"])
             # export.render_readme_en: primary, then secondary contrasts, in the key order of the stored result object
             want = [("primary", a) for a in (p.get("primary") or {})] + [("secondary", x) for x in (p.get("secondary") or {})]
             rep.check("%s: comparison table lists every contrast of the result in order" % tag, listed == want, "README %s" % [x[1] for x in listed])

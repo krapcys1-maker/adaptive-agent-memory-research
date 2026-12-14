@@ -50,12 +50,12 @@ def contrast(win, x, y, z):
     return f"{mean:+.3f} | {f(se, 1.959964)} | {f(cse, 1.959964)} | {f(cse, z)} | {v.count(1)} / {v.count(-1)} | {k}"
 
 
-def report(recs, title):
+def report(recs, title, limit=T_STAR):
     win = {a: {} for a in ARMS}
     for r in recs:
         m = r["metrics"]
         assert r["unit"] not in win[r["arm"]], "duplicate record"
-        win[r["arm"]][r["unit"]] = int(m["won"] and m["won_step"] <= T_STAR)
+        win[r["arm"]][r["unit"]] = int(m["won"] and m["won_step"] <= limit)
     assert len({frozenset(w) for w in win.values()}) == 1, "arms do not share the same games"
     print(f"\n== {title}: {len(recs)} records, {len(win['none'])} games per arm")
     for a in ARMS:
@@ -63,7 +63,7 @@ def report(recs, title):
     z = NormalDist().inv_cdf(1 - 0.05 / 2 / len(REGISTERED))
     print("comparison | diff | 95% plain | 95% clustered | 95% clustered, adjusted (4) | gains / losses | floor plans")
     for x, y in REGISTERED + OTHER:
-        tag = "" if (x, y) in REGISTERED else " (descriptive)"
+        tag = "" if (x, y) in REGISTERED and limit == T_STAR else " (descriptive)"
         print(f"{x} - {y}{tag} | {contrast(win, x, y, z)}")
     return win
 
@@ -72,6 +72,11 @@ def main():
     recs = rows("records.jsonl")
     win = report(recs, "all 15 blocks")
     report(recs[:BLOCKS_BEFORE_PAUSE], "blocks 1-14 only")
+    report(recs, "all 15 blocks, won within 50 steps", limit=50)
+    print("\n== answers per step without an action tag, not cut off by the token limit")
+    for a in ARMS:
+        ms = [r["metrics"] for r in recs if r["arm"] == a]
+        print(f"{a}: {sum(m['untagged_not_truncated'] for m in ms) / sum(m['steps'] for m in ms):.3f}")
     print("\n== solved by task type")
     types = collections.Counter(task_type(u) for u in win["none"])
     print("type | games | " + " | ".join(ARMS))

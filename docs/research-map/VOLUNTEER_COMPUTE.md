@@ -226,7 +226,7 @@ reports the cell complete, it is checked like any other cell, under the same cel
 4. **A cell is *validated* when steps 1 and 2 pass.** Whether a cell is drawn for step 3 never decides its
    contributor's credit. The cell keeps its class, primary or sensitivity, whatever steps 2 and 3 show.
 
-**Steps 2 and 3 at present.** The lab runs no GPU measurements at present; volunteers run on their own hardware, and a check that needs a GPU re-run by the lab waits until the lab can run it. Until then a merged cell that passed step 1 is listed as awaiting its lab spot-check in the [results table](../challenges/RESULTS.md).
+**When steps 2 and 3 run.** Volunteers run on their own hardware. The lab has one GPU and runs one measurement at a time, so a check that needs a GPU re-run by the lab waits in a queue behind running measurements, and we give no date for it. Until it has run, a merged cell that passed step 1 is listed as awaiting its lab spot-check in the [results table](../challenges/RESULTS.md).
 
 **Outliers.** A cell is compared with other runs of the same block, never with other blocks. The threshold for "far from the others" is set in advance. Outlying cells are reported, not silently dropped.
 

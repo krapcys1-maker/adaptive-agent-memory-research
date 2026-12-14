@@ -13,10 +13,10 @@ one of the following. The three paths are independent: any one of them is enough
    - Validated means that the cell passed the lab's code checks and the CPU replay of all its action sequences, and
      that its spot-check, a re-run of a small random sample of its games by the lab, flagged no gross deviation.
    - Whether a cell is also drawn for the fuller replication of at least 10% of cells never decides credit.
-   - The lab runs no GPU measurements at present; volunteers run on their own hardware, and a check that needs a GPU
-     re-run by the lab waits until the lab can run it. Until then a merged cell is listed as awaiting its lab
-     spot-check in [the results table](docs/challenges/RESULTS.md); it counts through path 2 if the report relies on
-     its data.
+   - Volunteers run on their own hardware. The lab has one GPU and runs one measurement at a time, so a check that
+     needs a GPU re-run by the lab waits in a queue behind running measurements, and we give no date for it. Until it
+     has run, a merged cell is listed as awaiting its lab spot-check in
+     [the results table](docs/challenges/RESULTS.md); it counts through path 2 if the report relies on its data.
    - See [the rule](docs/research-map/VOLUNTEER_COMPUTE.md#how-results-are-checked).
 2. **A merged, substantive pull request** that the report relies on: code, analysis, data or documentation.
    - A merged data pull request, such as a submitted cell, counts through this path if the report relies on its data,

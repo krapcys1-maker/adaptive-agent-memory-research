@@ -7,9 +7,11 @@ For the November AAM, persona, WMB, memory-kernel and LifeSim work, use the
 executed test command and measured time. The historical campaign protocols below
 remain preserved; the map is the entry point for the newer tracks.
 
-What the ALFWorld results support so far, graded, is in [evidence-summary-2026-11.md](evidence-summary-2026-11.md).
+What the ALFWorld results support so far, graded, is in [evidence-summary-2026-11.md](evidence-summary-2026-11.md). Why the V6-W2 effect was smaller: [task-type note](2026-12-13-w2-task-type-mix.md).
 Exploratory side studies outside the lab pipeline (DS-HARD-1, DS-HARD-2, NEMO-FLOOR and the DeepSeek and Mistral pilots,
-November 2026) are summarised in [side-studies-2026-11.md](side-studies-2026-11.md). The seed-1 re-runs are in the
+November 2026) are summarised in [side-studies-2026-11.md](side-studies-2026-11.md). The study of stale notes
+and verification instructions (December 2026, preprint) is in
+[`data/lab/stale-notes-v1/`](../../data/lab/stale-notes-v1/README.md). The seed-1 re-runs are in the
 [V6 addendum](errata/2026-11-23-alfworld-ladder-r4-v6-seed1-and-d8-addendum.md) (with the D8 instruction arm on the V6
 games) and the [V5B addendum](errata/2026-11-23-alfworld-ladder-r4-v5b-seed1-addendum.md). The per-game outcomes of
 all these runs are in [`data/lab/side-runs-2026-11/`](../../data/lab/side-runs-2026-11/README.md). Two values of the V6
