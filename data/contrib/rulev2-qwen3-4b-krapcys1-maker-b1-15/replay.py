@@ -5,12 +5,14 @@
 
 Plays the actions of records.jsonl, build_records.jsonl and hard_aborted_build_records.jsonl again in ALFWorld 0.4.2 /
 TextWorld 1.7.0 and compares `won`, the winning step and the number of steps with the record. Exit 1 on any mismatch.
+Each worker process is restarted after 20 episodes: TextWorld keeps a 34.7 MB library copy per loaded game until the
+process exits, so the first version of this file needed about 78 GB of free disk (found by @kangtegong, #388).
 """
 import argparse
 import json
 import os
 import sys
-from concurrent.futures import ProcessPoolExecutor
+from multiprocessing import Pool
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FILES = ("records.jsonl", "build_records.jsonl", "hard_aborted_build_records.jsonl")
@@ -51,8 +53,8 @@ def main():
     jobs = [(a.data_root, f, i, json.loads(line)) for f in FILES
             for i, line in enumerate(open(os.path.join(HERE, f), encoding="utf-8"))]
     tot, bad = {}, []
-    with ProcessPoolExecutor(a.workers) as ex:
-        for name, i, ok, info in ex.map(play, jobs, chunksize=8):
+    with Pool(a.workers, maxtasksperchild=20) as pool:
+        for name, i, ok, info in pool.imap(play, jobs):
             t = tot.setdefault(name, [0, 0])
             t[0] += 1
             t[1] += ok

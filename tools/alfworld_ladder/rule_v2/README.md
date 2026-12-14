@@ -114,7 +114,9 @@ python src/rule_agent.py summary --records records.jsonl
 
 `run` appends to `records.jsonl` and skips jobs that already have a record, so an interrupted run is resumed with
 the same command. An episode that fails (server error, timeout) is printed to stderr and not written. Run the same
-command again to retry it.
+command again to retry it. For a new run, start the same command through `../guarded_run.py rule_v2 run …`: it also treats a server
+outage after an empty answer as a failure, counts answers with several actions and restarts the workers
+([why and how](../README.md#new-runs-start-the-runner-through-guarded_runpy)).
 
 **`retrieved_self` (optional, two stages).**
 
