@@ -19,7 +19,7 @@ benchmark,A,yes,mohammadtavakoli78/BEAM,million-token stress test,Keep evaluatio
 benchmark,A,yes,HUST-AI-HYZ/MemoryAgentBench,incremental agent-memory evaluation,Inspect accurate retrieval test-time learning and long-range understanding
 benchmark,A,yes,mem0ai/memory-benchmarks,cross-system evaluation harness,Audit prompts judges versions and any system-specific exceptions before use
 benchmark,A,yes,MemTensor/OmniMemEval,user and agent memory evaluation,Compare benchmark adapters and end-to-end evaluation
-benchmark,A,yes,zjunlp/MemBase,cross-memory-layer benchmarking,Modern LongMemEval and LoCoMo harness linked by LightMem; audit comparability
+comparison-harness,A,yes,zjunlp/MemBase,cross-memory-layer benchmarking,Modern LongMemEval and LoCoMo harness linked by LightMem; audit comparability
 coding-trajectories,A,yes,choucisan/mimo-claude-code-traces-1k,failures recovery and effort labels,Inspect data provenance license and suitability for outcome-derived labels
 foundational-agent,B,yes,joonspk-research/generative_agents,recency importance relevance reflection,Foundational memory-stream baseline and reflection behavior
 foundational-agent,B,yes,noahshinn/reflexion,verbal reinforcement and reflection,Study episodic feedback and downstream reuse

@@ -27,11 +27,11 @@ What the runs are, how to read them, and their limits:
 | `ds-pilot-normal.csv` | 20 V6 games, `none` and `retrieved_task` | DeepSeek V4.1 Flash, normal | 40 | `18bcc698f4bd9e85b2155f89bab94c223cb530a93b978d76f51bfdce4bbea88b` |
 | `ds-pilot-hard.csv` | the same 20 games | DeepSeek V4.1 Flash, HARD | 40 | `17ecb333566776a9ec8899a84af32fec86a6c26ed32800372fb70fa1b59f1a72` |
 | `ds-hard-1.csv` | 195 V6 games with records (200 planned), 4 arms (775 episodes recorded) | DeepSeek V4.1 Flash, HARD | 775 | `a4965221b41516490816eb549318e24d2f0b448ec5b7cb986506d2837ee88df3` |
-| `ds-hard-2.csv` | 100 of those games, 4 arms | DeepSeek V4.1 Flash, HARD | 400 | `54163d3dd0e9b224e5eeb0995ede997f0edfc33ce478c807db1069303e712c2c` |
+| `ds-hard-2.csv` | 100 of the 200 games planned for DS-HARD-1, 4 arms; 99 of them have records in `ds-hard-1.csv` (noted by @Yusyer174 in #288) | DeepSeek V4.1 Flash, HARD | 400 | `54163d3dd0e9b224e5eeb0995ede997f0edfc33ce478c807db1069303e712c2c` |
 | `nemo-floor.csv` | 100 of the DS-HARD-1 games, 3 arms | Mistral Nemo 12B, HARD | 300 | `039fd49eb0fcacd804f9c6df57148aa86446596ee7624991e85692659cfdd446` |
 | `nemo-pilot.csv` | NEMO-1 qualification pilot, revision r2, 4 arms (65 of 80 episodes recorded) | Mistral Nemo 12B, HARD | 65 | `a3c0112f6cfd42215138d0e2082541abec9e1ee0ba8951a02f0d5b058c2590ad` |
 | `nemo-1-pilot-r3.csv` | NEMO-1 qualification pilot, revision r3: the same 20 games, 4 arms | Mistral Nemo 12B, normal | 80 | `a907bd3130e9ae29f9e500af56e8e7595136af0f8b98e3ef8285ca0e021ffa68` |
-| `nemo-1.csv` | NEMO-1 main run: the 200 DS-HARD-1 games, 4 arms | Mistral Nemo 12B, normal | 800 | `c52a077ce0b927260f5279930649332ed85bd7abb1c2a0bfbb0e4316c6addd7f` |
+| `nemo-1.csv` | NEMO-1 main run: the 200 games planned for DS-HARD-1, 4 arms; 195 of them have records in `ds-hard-1.csv` | Mistral Nemo 12B, normal | 800 | `c52a077ce0b927260f5279930649332ed85bd7abb1c2a0bfbb0e4316c6addd7f` |
 
 `tests/test_v6_seed1_d8_addendum.py` recomputes the headline contrasts of the addenda and the note from these tables
 and from the packages' `per_unit.csv`.

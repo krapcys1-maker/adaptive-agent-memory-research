@@ -57,7 +57,6 @@ See [Where to help now](README.md#where-to-help-now) for open CPU tasks and the 
 
 | Issue | Task | Size |
 |---|---|---|
-| [#167](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/167) | Ladder: random-bank control arms (rungs 2 and 3) | small; no GPU |
 | [#176](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/176) | Ladder: freeze a stratified 60-task development list (task type × goal phrasing) | small; no GPU |
 | [#183](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/183) | Ladder D11: rule-based subgoal grouping of retrieved entries | small; no GPU |
 | [#113](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/113) | Fresh-clone onboarding test: follow the README from zero and log every friction point | small |

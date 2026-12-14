@@ -60,7 +60,8 @@ def x(value):
 def generate():
     lines = []
     description = ["Solve rate minus placebo in percentage points. Asterisks mark wider sequential intervals.",
-                   "Other intervals are 95%. TextCraft intervals cluster by target. Games overlap across studies."]
+                   "Taken alone, the other intervals are 98.3% in HARD, REP and RULE-V2, 97.5% in SELFBANK and 95% in V6-W2 "
+                   "and TextCraft. TextCraft intervals cluster by target. Games overlap across studies."]
     y = 110
     for domain, model, studies in GROUPS:
         description.append(f"{domain}, {model}.")
