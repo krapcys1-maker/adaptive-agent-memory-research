@@ -73,7 +73,7 @@ OTHER_MODEL = ("model", "revision", "precision", "thinking")
 # These may differ between chunks, because every comparison is made inside a chunk.
 FREE = ("chunk", "vllm", "max_model_len", "server_command")
 GAMES_FILE = os.path.join(BASE, "data", "games.json")
-GAMES_SHA256 = "630ed47dbb284a1cd69581c15aafc5a2f20fd82ddb1a470bbb107d78f09bd56a"
+GAMES_SHA256 = "7f98aaa8d3a2b603e4dfb98021364817a47821ba59fcde7e95c9b8931173f19b"
 INSTRUMENT = [R.V6_AGENT, R.V6_BANK, os.path.join(R.LADDER, "v6", "instrument", "placebo.txt"),
               os.path.join(R.HERE, "rule_agent.py"), os.path.join(R.HERE, "rule_derive.py"), R.RULES_FILE,
               GAMES_FILE, os.path.join(HERE, "growing_agent.py")]

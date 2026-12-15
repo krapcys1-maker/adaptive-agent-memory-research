@@ -191,6 +191,29 @@ def test_table_matches_the_initial_states_file():
         assert int(r["R_holds_target"]) == (r["R_type"] in st["holding"])
 
 
+PDDL = """(define (problem plan) (:init
+  (receptacleType CoffeeTable_1 CoffeeTableType) (receptacleType Sofa_1 SofaType)
+  (objectType Box_1 BoxType) (objectType Pillow_1 PillowType)
+  (inReceptacle Box_1 CoffeeTable_1) (inReceptacle Pillow_1 Sofa_1))
+ (:goal (and (exists (?r - receptacle) (exists (?o - object)
+  (and (inReceptacle ?o ?r) (objectType ?o BoxType) (receptacleType ?r SofaType)))))))"""
+
+
+def test_initial_state_does_not_read_the_goal():
+    """The goal "a box in a sofa" is not a start place of the box."""
+    assert S.initial_state(PDDL, "box") == {"target": "box", "holding": ["coffeetable"]}
+    with pytest.raises(ValueError):
+        S.initial_state(PDDL.replace("(:init", "(:other"), "box")
+
+
+def test_known_games_do_not_start_at_their_destination():
+    states = SA.load_initial_states()
+    for family, dest in (("pick_and_place_simple-Box-None-Sofa-220", "sofa"),
+                         ("pick_clean_then_place_in_recep-Cloth-None-Toilet-408", "toilet")):
+        games = [t for t in states if family in t]
+        assert games and all(dest not in states[t]["holding"] for t in games)
+
+
 @pytest.mark.skipif(not os.environ.get("ALFWORLD_DATA"), reason="needs ALFWORLD_DATA with json_2.1.1")
 def test_initial_states_file_equals_the_game_files():
     root = pathlib.Path(os.environ["ALFWORLD_DATA"]) / "json_2.1.1"
