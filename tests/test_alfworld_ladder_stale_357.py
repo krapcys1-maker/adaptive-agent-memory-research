@@ -63,7 +63,8 @@ def name_re(name):
 
 
 def test_the_new_arms_are_known_to_rule_agent():
-    assert set(S.ARMS) <= set(R.ARMS) and R.select is SA.select
+    # R.select may be wrapped again by another runner's test module (places_agent); each wrapper passes other arms on
+    assert set(S.ARMS) <= set(R.ARMS) and SA._RULE_V2_SELECT is not SA.select
     jobs = [{"unit": f"rv2~{t}", "task": t, "arm": arm, "seed": 0} for t in R.units()[:3] for arm in SA.ARMS]
     R.check_jobs(jobs, None)
 
