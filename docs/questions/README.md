@@ -8,7 +8,8 @@ description: "Short answers from placebo-controlled experiments on memory for LL
 
 **Short answer: in our tests it did when the remembered examples matched the kind of task at hand.** Showing an agent two walkthroughs
 of similar tasks raised its success rate by about 13 to 26 percentage points over a block of neutral filler in most
-of our studies. On fresh games, V6-W2 showed no clear gain for Qwen3-4B.
+of our studies. Against [no memory at all](../../README.md#the-same-games-against-no-memory) the gain was smaller in most ALFWorld studies: 5 to 7 points
+for Claude Haiku 5.5 when it could play the whole game. On fresh games, V6-W2 showed no clear gain for Qwen3-4B.
 
 Unrelated walkthroughs gained less, and an outdated note could do more harm than good.
 
