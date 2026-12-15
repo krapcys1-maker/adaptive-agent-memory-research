@@ -9,6 +9,7 @@ from math import sqrt
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+BLOCKS = HERE.parents[2] / "tools" / "alfworld_ladder" / "rule_v2" / "data" / "relevance_blocks.csv"
 EARLIER = HERE.parent / "autolab-alfworld-ladder-r4-v6" / "per_unit.csv"
 Z1, Z3 = 1.959964, 2.393980
 FILLER, OTHER, SAME, FOUND = ARMS = ("placebo", "random_other_type", "random_same_type", "retrieved_task")
@@ -132,6 +133,10 @@ def main():
         print(f"  {name}: {len(part)} games {wins(part)}")
         row(f"    {FOUND} - {SAME}", part, col(FOUND, part), col(SAME, part), Z1)
 
+    with open(BLOCKS, encoding="utf-8", newline="") as f:
+        uneven = {r["task"] for r in csv.DictReader(f) if r["arm"] in (OTHER, SAME) and abs(float(r["length_diff"])) > 0.03}
+    even = [t for t in tasks if t not in uneven]
+    row(f"{FOUND} - {SAME}, without {len(uneven)} games of uneven length", even, col(FOUND, even), col(SAME, even), Z1, wide=True)
     print("  planned check, first lead minus second: {:+.1f} pp [{:+.1f}, {:+.1f}]".format(
         *(100 * v for v in gain_gap(tasks, col(FOUND), col(SAME), set(yes)))))
     item = lambda t: t.split("/")[1].rsplit("-", 4)[1]
@@ -156,6 +161,8 @@ def main():
           {a: sum(first(t, a) in places(t, FOUND, "shown_places") for t in no) for a in (FILLER, FOUND)}, "of", len(no))
     early = {a: sum(0 < int(new[t][a]["take_tried_step"] or 0) <= 5 for t in tasks) for a in ARMS}
     print("Tried to take the right object by step 5:", early)
+    tried = lambda a: [int(0 < int(new[t][a]["take_tried_step"] or 0) <= 5) for t in tasks]
+    row(f"  {FOUND} - {SAME}", tasks, tried(FOUND), tried(SAME), Z1, wide=True)
     print("Held the object within 20 steps:", {a: sum(bool(new[t][a]["object_held_step"]) for t in tasks) for a in ARMS})
 
     print("\nWhy games were lost")

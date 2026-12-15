@@ -20,8 +20,8 @@ In Claude Haiku tokens the ALFWorld filler is about 14% longer than the examples
 | --- | ---: | --- |
 | [V5B](../../data/lab/autolab-alfworld-ladder-r4-v5b/README.md) · Qwen3-4B, ALFWorld · 201 games · `retrieved_task`: similar tasks | +16.9 | +5.3 to +28.5 ¹ |
 | [V5B](../../data/lab/autolab-alfworld-ladder-r4-v5b/README.md) · Qwen3-4B, ALFWorld · 201 games · `mismatched_type`: another type of task | +1.5 | −6.7 to +9.7 ¹ |
-| [RELEVANCE-4B](../../data/lab/alfworld-relevance-v1/README.md) · Qwen3-4B, ALFWorld · 300 games · `retrieved_task`: similar goals | +21.3 | +15.3 to +27.1 ⁵ |
-| [RELEVANCE-4B](../../data/lab/alfworld-relevance-v1/README.md) · Qwen3-4B, ALFWorld · 300 games · `random_other_type`: random, another type of task | −1.0 | −5.7 to +3.7 |
+| [RELEVANCE-4B](../../data/lab/alfworld-relevance-v1/README.md) · Qwen3-4B, ALFWorld, 20 steps · 300 games · `retrieved_task`: similar goals | +21.3 | +15.3 to +27.1 ⁵ |
+| [RELEVANCE-4B](../../data/lab/alfworld-relevance-v1/README.md) · Qwen3-4B, ALFWorld, 20 steps · 300 games · `random_other_type`: random, another type of task | −1.0 | −5.7 to +3.7 |
 | [HARD](../../data/lab/autolab-alfworld-api-haiku-hard-v1/README.md) · Claude Haiku 5.5, ALFWorld · 300 games · `retrieved_task`: similar tasks | +13.3 | +6.7 to +19.9 |
 | [HARD](../../data/lab/autolab-alfworld-api-haiku-hard-v1/README.md) · Claude Haiku 5.5, ALFWorld · 300 games · `mismatched_type`: another type of task | +8.3 | +1.7 to +15.0 |
 | [COMPOUND](../../data/lab/autolab-textcraft-api-haiku-compound-v1b/README.md) · Claude Haiku 5.5, TextCraft · 300 games · `experience_memory`: similar goals | +26.0 | +18.7 to +33.3 ² |
@@ -72,7 +72,7 @@ These rows compare each condition with the placebo, not with each other.
 
 ## Is a random example of the right type enough?
 
-Not in Qwen3-4B. In [RELEVANCE-4B](../../data/lab/alfworld-relevance-v1/README.md) two random examples of the same task type won 102 of 300 games and two with
+Not in Qwen3-4B with a limit of 20 steps. In [RELEVANCE-4B](../../data/lab/alfworld-relevance-v1/README.md) two random examples of the same task type won 102 of 300 games and two with
 the most similar goal 138: **+12.0 points** (98.3% interval +5.1 to +18.7). Most of that lead comes from games where a matching
 example pointed to the right kind of place to look. In Claude Haiku 5.5 (REP, above) examples of the same type with other
 objects did about as well as the most similar ones. They were not random, so the two results are not a direct comparison.

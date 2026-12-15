@@ -15,7 +15,7 @@ Measured on the night of 14–15 December 2026. Model: Qwen3-4B-Instruct-2507 (F
 
 All examples are expert solutions from the same bank of 350 solved games. No tested game is in the bank. The [plan](../../../tools/alfworld_ladder/rule_v2/RELEVANCE_PLAN.md) was fixed before the first game.
 
-The random examples never include the two matching ones. For each game 400 random pairs were drawn, and the one closest in length to the matching pair was shown. In 57 games the length still differed by more than 3%; without them the lead over the same type is +11.9 points. "Matching" means the most similar goal text. In 41 games at least one of the two is of another task type, in 5 of them both.
+The random examples never include the two matching ones. For each game 400 random pairs were drawn. The 8 closest to the matching pair in characters were compared in tokens, and the closest one was shown. In 57 games the length still differed by more than 3% (column `length_diff` of the [frozen table](../../../tools/alfworld_ladder/rule_v2/data/relevance_blocks.csv)). Without them the lead over the same type is +11.9 points. "Matching" means the most similar goal text. In 41 games at least one of the two is of another task type, in 5 of them both.
 
 ## Results
 
@@ -78,11 +78,13 @@ These groups have about 50 games each. Only the overall comparison was planned a
 | wrong place, same object | 96 | 25 | 19 | 28 | 31 |
 | wrong place, other object | 20 | 5 | 4 | 6 | 6 |
 
+Place and object are read from the pair. In 18 of the 163 games they come from different examples.
+
 **A wrong hint is followed too.** In the 116 games without a right place, the agent still started at a shown kind of place 57 times (12 with filler). In one game the agent had to heat a potato. One example had found a potato in the garbage can, and the agent went to the garbage can three times without success. With random examples of the same type, the agent found a potato on the counter and won.
 
-**Why games were lost** (each lost game replayed and sorted by a script):
+**How far the lost games got** (each one replayed and sorted by a script). This is the state at the end of the game, not a proven cause:
 
-| Cause | Filler | Other type | Same type | Matching goal |
+| State at step 20 | Filler | Other type | Same type | Matching goal |
 |---|---:|---:|---:|---:|
 | never saw the object | 128 | 113 | 104 | **69** |
 | held the object, did not deliver it | 23 | 27 | 42 | 32 |
@@ -93,7 +95,7 @@ These groups have about 50 games each. Only the overall comparison was planned a
 | delivered, but the goal was not met | 2 | 1 | 1 | 4 |
 | **All lost games** | **226** | **229** | **198** | **162** |
 
-In both conditions with mostly the right task type, 13 games were lost because the object was not heated, cooled or cleaned, against 26 with filler. Matching examples also leave fewer games in which the object was never seen.
+In both conditions with mostly the right task type, 13 lost games ended with the object in hand but not heated, cooled or cleaned, against 26 with filler. Some of these agents picked the object up in the last steps. Matching examples also leave fewer games in which the object was never seen.
 
 ## Read this before you cite it
 
@@ -105,6 +107,19 @@ A second AI model (GPT) audited the raw records and tried to refute the result. 
 4. **The environment accepts a few odd wins.** In four episodes the game reported a win although the prepared object was never put down. Without those two games the lead is +11.7 points.
 5. **One model, one draw of random examples, one play per condition.** The same 300 games were used in earlier runs.
 
+## Other planned checks
+
+| Check | Result |
+|---|---|
+| Exact paired tests (McNemar, Holm-corrected) of the three comparisons | p = 0.00013, 0.00018 and 0.73 |
+| Tried to take the right object by step 5, matching goal − same type | +18.0 points (95% interval +11.0 to +25.0) |
+| Matching goal − same type without the 41 games where a matching example has another task type | +11.6 points (+5.6 to +17.4) |
+| The same without the 37 games where a shown example comes from the game's own room | +11.8 points (+6.0 to +17.5) |
+| Answers without an action tag, per step | 0.033 to 0.046 in the four conditions, all gaps below the limit of 0.03 |
+| Same conditions in an earlier run (filler, matching goal) | no clear difference: 0.0 and −0.7 points |
+
+`check.py` recomputes the second row. The others come from `tools/alfworld_ladder/rule_v2/src/relevance_analysis.py` and the raw records.
+
 ## What we would test next
 
 If the place is what helps, a short list could replace long examples: "this object was found on a counter 6 times, on a stove 5 times". The idea of a place list comes from @kangtegong, who will test it on a larger model in [#404](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/404). For the same comparison as here on Qwen3.5-9B, see [#409](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/409).
@@ -115,7 +130,7 @@ Both random controls were proposed and written by @Yusyer174 ([#332](https://git
 
 ## Files
 
-- `per_unit.csv`: one row per game and condition, with the shown examples, the places and the cause of a loss. An empty cell means "none" or "did not happen".
+- `per_unit.csv`: one row per game and condition, with the shown examples, the places and the state of a lost game. An empty cell means "none" or "did not happen".
 - `check.py`: recomputes the tables above. Run `python data/lab/alfworld-relevance-v1/check.py`; it needs only Python.
 
-The figures in point 4 and the potato example come from the raw game logs, which are not public yet. All 1,200 episodes finished without an error or a restart. All were replayed from their recorded actions, and every result was reproduced.
+The figures in point 4, the potato example and most of the other planned checks come from the raw game logs, which are not public yet. All 1,200 episodes finished without an error or a restart. All were replayed from their recorded actions, and every result was reproduced.

@@ -133,6 +133,8 @@ def test_relevance_package_numbers_come_from_its_data():
         return m, min(lo, r[0]), max(hi, r[1])
     for arm, z in ((C.FOUND, C.Z1), (C.SAME, C.Z1), (C.OTHER, C.Z3)):
         assert "| {} | {:+.3f} | [{:+.3f}, {:+.3f}] |".format(arm, *interval(arm, C.FILLER, z)) in text
+    table = (B.PAGES / "irrelevant-examples.md").read_text(encoding="utf-8")       # only the first row is a 95% interval
+    assert "+15.3 to +27.1 ⁵ |" in table and "−5.7 to +3.7 |" in table
     direct = "| RELEVANCE-4B ⁴ | {:+.1f} | {:+.1f} to {:+.1f} |".format(*(100 * v for v in interval(C.FOUND, C.OTHER, C.Z1)))
     assert direct in (B.PAGES / "irrelevant-examples.md").read_text(encoding="utf-8")
 
