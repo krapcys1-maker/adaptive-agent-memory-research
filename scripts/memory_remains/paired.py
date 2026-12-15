@@ -1,6 +1,6 @@
 """Reproduce the live reader contrasts from a de-identified signed panel. Python 3.10+, no network.
 This intentionally enumerates binary completions rather than importing a study estimator.
-The scores quantify the displays sent to the readers. The unit is a question, not a call.
+The scores quantify the displays sent to the readers. We pair answers by question.
 """
 from pathlib import Path
 from collections import Counter, defaultdict
@@ -64,7 +64,7 @@ def load(file,panel):
         data[k]=x
         q=x['q'];s=x['slot'];v=x['first']+x['second']
         assert votes.setdefault((q,s),v)==v
-        assert int(s)>0 and int(x['units'])>=0 and int(x['alone'])>0
+        assert int(s)>0
         assert int(x['lost']) in (0,1) and (not int(x['lost']) or v=='??' and x['broken']=='1')
         slots[q].add(int(s))
         meta=tuple(x[name] for name in ('group','category','risk','broken','period','later'))
@@ -96,8 +96,7 @@ def compute(file,panel):
     raw,ids,data,votes,classes=load(file,panel)
     known=sum(x['first']==x['second']!='?' for x in raw)
     totals=[dict(rows=len(raw),known=known,distinct=len(votes),known_distinct=sum(v in ('++','--') for v in votes.values()),
-        units=sum(int(x['units']) for x in raw),alone=sum(int(x['alone']) for x in raw),
-        gaps=sum(int(x['lost']) for x in raw),physical_gaps=sum(int(x['lost']) and int(x['units'])>0 for x in raw))]
+        gaps=sum(int(x['lost']) for x in raw))]
     keys=ARMS[panel]
     effects=([('Q8','D8','Q2','D2'),('J8','K8','J2','K2'),('F8','K8','F2','K2')] if panel=='room'
              else [('D','U','Q','V')])
@@ -110,8 +109,7 @@ def compute(file,panel):
             rows=[by[q,k] for q in ids]
             signs=Counter(x['first'] if x['first']==x['second'] else '?' for x in rows)
             arms.append(dict(reader=p,arm=k,n=len(rows),low=signs['+'],high=len(rows)-signs['-'],unknown=signs['?'],
-                missing=sum(int(x['lost']) for x in rows),units=sum(int(x['units']) for x in rows),
-                alone=sum(int(x['alone']) for x in rows),median_memory=median(int(x['memory']) for x in rows)))
+                missing=sum(int(x['lost']) for x in rows),median_memory=median(int(x['memory']) for x in rows)))
         for tag,subset in sorted(classes.items()):
             for mode in READINGS:
                 if tag!='all' and mode in ('first','second'):continue

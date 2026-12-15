@@ -8,8 +8,8 @@ import paired
 
 D = Path(__file__).resolve().parent / "observations"
 PINS = {
-    "room-120": "7ce48cbcea9ee33732369d6daeee19b0f6992b3598f580bdc98e9c56cd7c3cc7",
-    "day-target": "38d946eab33b0efabe0675401b4d71d370695bc5a8606ade56a98745b1725a79",
+    "room-120": "8161f1de54e8919e798b326fb81dfcb5b5e9cd178e6b05c6df2b9e8568c0dc56",
+    "day-target": "1c170933e4c5a0d2bd80b7cfa8ee3267ab0baab8b952c9076836807b12802502",
     "published-room-120": "61df67ad37eed5ce7759a6b2ce3da0bf7eb80e82118905109e9a96f6c1fba662",
     "published-day-target": "2f1b716e463d5fe5baa791852b7c3fc9a85299a70d420a5e3bad7a43a75f4476",
     "clarification-day-target": "3f53d6d502c87f3e534a855ad76c390d25c3f792cb19c50ef6257f6d546a0f03",
@@ -136,6 +136,14 @@ def run(label, panel):
             for group in ("clear", "multiday", "singleday", "multi-session"):
                 for a in ("JD", "JB", "JK", "DU", "QV"):
                     line(group, by, groups[group], a, alt)
+            assistant = groups["single-session-assistant"]
+            assert len(assistant) == 34
+            lack = {q for q in assistant if by[q, "D"]["complete"] == "0"}
+            assert len(lack) == 11 and all(by[q, "Q"]["complete"] == "1" for q in assistant)
+            for tag, members in (("assistant", assistant), ("other", set(qs)-assistant),
+                                 ("assistant-lack", lack), ("assistant-covered", assistant-lack)):
+                for a in ("JD", "JB"):
+                    line(tag, by, members, a, alt)
             def same(q):
                 u, v = [int(by[q, a]["memory"]) for a in "JD"]
                 return 20 * min(u, v) >= 19 * max(u, v)
