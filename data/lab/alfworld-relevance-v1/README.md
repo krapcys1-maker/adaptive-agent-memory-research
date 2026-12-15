@@ -15,7 +15,7 @@ Measured on the night of 14–15 December 2026. Model: Qwen3-4B-Instruct-2507 (F
 
 All examples are expert solutions from the same bank of 350 solved games. No tested game is in the bank. The [plan](../../../tools/alfworld_ladder/rule_v2/RELEVANCE_PLAN.md) was fixed before the first game.
 
-The random examples never include the two matching ones. For each game 400 random pairs were drawn, and the one closest in length to the matching pair was shown. In 57 games the length still differed by more than 3%; without them the lead over the same type is +11.9 points. "Matching" means the most similar goal text. In 41 games one of the two is of another task type, in 5 of them both.
+The random examples never include the two matching ones. For each game 400 random pairs were drawn, and the one closest in length to the matching pair was shown. In 57 games the length still differed by more than 3%; without them the lead over the same type is +11.9 points. "Matching" means the most similar goal text. In 41 games at least one of the two is of another task type, in 5 of them both.
 
 ## Results
 
