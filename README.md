@@ -25,7 +25,7 @@ In most studies, agents solved more tasks with **two similar examples** than wit
 
 ## What we have learned
 
-Two walkthroughs of similar tasks raised the success rate by **about 13 to 26 percentage points over placebo** in most studies. That number alone flatters memory. In several ALFWorld studies the filler scored below no memory (clearly so in RULE-V2), and all studies with Claude Haiku were scored before a full game was over. [Against no memory at all, with the whole game to play](#the-same-games-against-no-memory), the gain is much smaller.
+Two walkthroughs of similar tasks raised the success rate by **about 13 to 26 percentage points over placebo** in most studies. That number alone flatters memory. In several ALFWorld studies the filler scored below no memory (clearly so in RULE-V2), and the studies with Claude Haiku were scored, or in COMPOUND ended, at an early step. [Against no memory at all, with the whole game to play](#the-same-games-against-no-memory), the gain is much smaller.
 
 **One exception was V6-W2.** On fresh games, the released memory package scored **+4.4 points over placebo**. Its 95% interval **−2.5 to +11.3** includes zero and stays within the registered equivalence margin of 12 points in either direction.
 
@@ -50,7 +50,7 @@ Rows cover different games, models and settings, so do not compare them as a ran
 | COMPOUND | +26.0 | +26.3 (+19.7 to +32.9) | not measured |
 | RT-SWAP | +25.0 | +23.3 (+16.2 to +30.5) | +2.5 (+0.2 to +4.8) |
 
-Studies of the chart above, in percentage points, with plain paired 95% intervals that treat games as independent. They are descriptive: not corrected for several comparisons, for interim looks (V5B, V6) or for shared targets (COMPOUND, RT-SWAP). The scoring step was fixed before each run: step 20 in HARD, REP, SELFBANK and RULE-V2, and 1.25 times the length of the expert solution in COMPOUND and RT-SWAP. The last column counts every win up to and including the last allowed step: 50 in ALFWorld (30 in REP), twice the length of the expert solution in RT-SWAP. COMPOUND games ended at the scoring step, so we do not know how a longer game would have gone. Recompute it with `python scripts/memory_vs_no_memory.py`.
+Studies of the chart above, in percentage points, with plain paired 95% intervals that treat games as independent. They are descriptive: not corrected for several comparisons, for interim looks (V5B, V6) or for shared targets (COMPOUND, RT-SWAP). The scoring step was fixed before each run: step 20 in HARD, REP, SELFBANK and RULE-V2, and 1.25 times the length of the expert solution, rounded up, in COMPOUND and RT-SWAP. The last column counts every win up to and including the last allowed step: 50 in ALFWorld (30 in REP), twice the length of the expert solution in RT-SWAP. COMPOUND games ended at the scoring step, so we do not know how a longer game would have gone. Recompute it with `python scripts/memory_vs_no_memory.py`.
 
 ### The checks we ask of others, applied to us
 
@@ -60,7 +60,7 @@ Studies of the chart above, in percentage points, with plain paired 95% interval
 | Same information? | **No, on purpose.** Examples carry facts that filler does not. Wrong-task examples and short rules test which part helps. Most examples come from an expert script, not from the agent. |
 | Same model, step limit and scoring? | Yes, within each study. The limits themselves were tight for Claude Haiku, which favours anything that saves steps. See the last column above. |
 | Strong baseline? | **Partly.** A short rule is our strongest simple rival. With the whole game to play, the lead of examples over it was not established for Qwen3-4B. We have not tested our package against other memory systems. |
-| Every attempt reported? | Every study of our automated lab that reached its planned analysis is on this page, also those without a gain. Small pilots used to set up studies have no package here. V5B stopped at 201 games as its rule allowed; 95 runs of 24 further games had already started and are not in its table. In our unpublished logs of those runs, memory solved 16 of 24 and placebo 11 of 24. |
+| Every attempt reported? | Every study of our automated lab that reached its planned analysis is on this page, also those without a gain. Small pilots used to set up studies have no package here. V5B stopped at 201 games as its rule allowed; 95 runs of 24 further games had already started and are not in its table. In our unpublished logs of those runs, memory solved 16 of 24, placebo 11 of 24, wrong-task examples 13 of 24 and no memory 11 of 23 (one game was never played). |
 | Other models and tasks? | **Partly.** Three models and two game environments. Several studies share games, and only one full study was run by someone else on their own computer. |
 
 <details>

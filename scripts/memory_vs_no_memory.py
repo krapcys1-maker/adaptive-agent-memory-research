@@ -26,9 +26,9 @@ STUDIES = [
     ("RT-SWAP", "autolab-textcraft-api-haiku-rt-swap-v1", "retrieved_task"),
 ]
 # Scored before the game was over: `solved` = by the scoring step (step 20 in ALFWorld, 1.25 times the length of the
-# expert solution in RT-SWAP); `won_step` = the step of a win at any time up to the last allowed step.
+# expert solution, rounded up, in RT-SWAP); `won_step` = the step of a win at any time up to the last allowed step.
 SCORED_EARLY = {"HARD", "REP", "SELFBANK", "RULE-V2", "RT-SWAP"}
-CUT_SHORT = {"COMPOUND"}  # the game itself ended at 1.25 times the length of the expert solution
+CUT_SHORT = {"COMPOUND"}  # the game itself ended at 1.25 times the length of the expert solution, rounded up
 
 
 def outcomes(folder: str, early: bool) -> dict[str, dict[str, dict[str, bool]]]:
@@ -41,6 +41,8 @@ def outcomes(folder: str, early: bool) -> dict[str, dict[str, dict[str, bool]]]:
                 raise ValueError(f"{folder}: has winning steps; list the study in SCORED_EARLY")
             if solved and not won:
                 raise ValueError(f"{folder}: solved without a winning step: {row['unit']} {row['arm']}")
+            if (row["cycle"], row["seed"]) != ("1", "0") or row["arm"] in games[row["unit"]]:
+                raise ValueError(f"{folder}: expected one row per game and arm: {row['unit']} {row['arm']}")
             games[row["unit"]][row["arm"]] = {"solved": solved, "won": won}
     return games
 
