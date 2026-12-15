@@ -7,7 +7,8 @@
 > (instead of 198 and 102); the four cells hold 163, 21, 96 and 20 games (instead of 175, 23, 84 and 18). On RULE-V2,
 > `retrieved_task` beats `type_rule` by 40 (4B) and 39 (9B) games with a right place, and by 7 and 2 elsewhere. In V6,
 > steps minus plan is +0.196 [+0.112, +0.279] and −0.086 [−0.156, −0.016]. The invented case of the plan review, where only the object in heating games counts, no longer passes the rule; the same
-> case in cooling games does, so the warning stays. Found by the audit of the first result.
+> case in cooling games does, so the warning stays. In the pan example below, the pans start only on a
+> stove burner, not on a table. Found by the audit of the first result.
 
 **Status:** plan and code, written on 14 December 2026, before any measured episode.
 The result on Qwen3-4B (14–15 December) is in [RELEVANCE-4B](../../../data/lab/alfworld-relevance-v1/README.md).

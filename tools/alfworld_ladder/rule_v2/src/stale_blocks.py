@@ -183,8 +183,8 @@ def initial_state(pddl_problem: str, target: str) -> dict:
     if start < 0 or goal < start:
         raise ValueError("the PDDL problem has no (:init ...) section before its (:goal ...) section")
     init = pddl_problem[start:goal]
-    ot = dict(re.findall(r"\(objectType (\S+) (\S+)Type\)", init))
-    rt = dict(re.findall(r"\(receptacleType (\S+) (\S+)Type\)", init))
-    hold = {rt[r].lower() for o, r in re.findall(r"\(inReceptacle (\S+) (\S+)\)", init)
+    ot = dict(re.findall(r"\(objectType\s+([^\s()]+)\s+([^\s()]+)Type\s*\)", init))
+    rt = dict(re.findall(r"\(receptacleType\s+([^\s()]+)\s+([^\s()]+)Type\s*\)", init))
+    hold = {rt[r].lower() for o, r in re.findall(r"\(inReceptacle\s+([^\s()]+)\s+([^\s()]+)\s*\)", init)
             if ot.get(o, "").lower() == target and r in rt}
     return {"target": target, "holding": sorted(hold)}
