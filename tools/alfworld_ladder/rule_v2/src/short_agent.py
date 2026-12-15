@@ -112,7 +112,8 @@ def check_instrument() -> str:
 
 SETTINGS = {"prompt": "v6", "max_steps": 50, "t_star": 20, "model": "Qwen/Qwen3-4B-Instruct-2507-FP8", "temperature": 0.7,
             "max_tokens": 2048, "min_tokens": 8}
-_SETTINGS, _CARD, _RUN, _REPLAY = M.settings, M.make_card, M.cmd_run, M.cmd_replay
+CARD = {"sha256": None}
+_SETTINGS, _CARD, _RUN, _EPISODE, _REPLAY_ONE = M.settings, M.make_card, M.cmd_run, M.episode, M.replay_one
 
 
 def settings(a) -> dict:
@@ -127,25 +128,35 @@ def make_card(a, runner: str) -> dict:
 
 
 def cmd_run(a) -> int:
-    a.answers_dir = a.answers_dir or a.out + ".answers"
+    """The run of relevance_agent. Every record names the card it was made under, so two runs cannot be mixed. The full
+    answers go next to the records, so two runs cannot overwrite each other's."""
+    if a.answers_dir:
+        sys.exit("--answers-dir is fixed here: the answers are kept in <out>.answers")
+    a.answers_dir, CARD["sha256"] = a.out + ".answers", R.sha256(a.card)
+    if any(r["metrics"].get("card_sha256") != CARD["sha256"] for r in M.read_jsonl(a.out)):
+        sys.exit(f"config error: {a.out} holds records made under another card; use a new file")
     return _RUN(a)
+
+
+def episode(job: dict) -> dict:
+    rec = _EPISODE(job)
+    if "error" not in rec:
+        rec["metrics"]["card_sha256"] = CARD["sha256"]      # set before the workers are forked
+    return rec
 
 
 def record_sha(record: dict) -> str:
     return hashlib.sha256(json.dumps(record, sort_keys=True).encode()).hexdigest()
 
 
-def cmd_replay(a) -> int:
-    """The replay of relevance_agent; each line also names the record it was made from."""
-    code = _REPLAY(a)
-    path = a.records + ".replay.jsonl"
-    lines = [{**x, "record_sha256": record_sha(r)} for x, r in zip(M.read_jsonl(path), M.read_jsonl(a.records), strict=True)]
-    with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.writelines(json.dumps(x) + "\n" for x in lines)
-    return code
+def replay_one(job: tuple) -> dict:
+    """The replay of one record, which names the record it was made from."""
+    return {**_REPLAY_ONE(job), "record_sha256": record_sha(job[1])}
 
 
-M.settings, M.make_card, M.cmd_run, M.cmd_replay = settings, make_card, cmd_run, cmd_replay
+for f in (episode, replay_one):
+    f.__module__ = M.__name__         # the pool looks them up there
+M.settings, M.make_card, M.cmd_run, M.episode, M.replay_one = settings, make_card, cmd_run, episode, replay_one
 M.jobs_for, M.check_jobs, M.check_instrument = jobs_for, check_jobs, check_instrument
 R.select = select                 # looked up by rule_agent.episode at call time, in this private copy only
 
