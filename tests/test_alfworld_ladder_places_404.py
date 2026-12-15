@@ -171,7 +171,8 @@ def test_summary_reads_places_when_the_list_closes_the_gap():
     assert t["rule_places - type_rule"]["diff"] == 1.0 and t["rule_places - type_rule"]["reading"] == "positive"
     assert t["rule_places - (type_rule + retrieved_task) / 2"]["diff"] == 0.5
     assert out["outcome"].startswith("the list closes more than half")
-    assert out["drift"] == {"episodes": 80, "this_batch": 0.0, "base_batch": 0.0, "diff": 0.0, "changed": 0}
+    assert out["drift"] == {"episodes": 80, "games": 40, "this_batch": 0.0, "base_batch": 0.0, "diff": 0.0,
+                            "changed_games": 0, "changed_game_seed_pairs": 0}
 
 
 def test_summary_reads_no_place_effect_and_ignores_seed_0_and_the_drift_arm():
@@ -185,5 +186,23 @@ def test_summary_reads_no_place_effect_and_ignores_seed_0_and_the_drift_arm():
     assert t["rule_places - type_rule"]["reading"] == "inconclusive"
     assert t["rule_places - (type_rule + retrieved_task) / 2"]["reading"] == "negative"
     assert out["outcome"].startswith("no sign that places help")
-    assert out["drift"]["this_batch"] == 1.0 and out["drift"]["changed"] == 80
+    assert out["drift"]["this_batch"] == 1.0
+    assert out["drift"]["changed_games"] == 40 and out["drift"]["changed_game_seed_pairs"] == 80
     assert re.fullmatch(r"[01]\.0+", str(out["solved"]["type_rule"]))
+
+
+def test_drift_counts_a_game_once_and_reports_the_pairs_beside_it():
+    main, base = synthetic({"rule_places": False, "places_only": False, "type_rule": False,
+                            "retrieved_task": True, "placebo": False})
+    drift = sorted({r["unit"] for r in main if r["arm"] == "type_rule"})
+    for r in main:
+        if r["arm"] == "type_rule" and (r["unit"] == drift[0] or (r["unit"] == drift[1] and r["seed"] == 1)):
+            r["metrics"]["won_step"] = 3          # one game changes with both seeds, one with seed 1 only
+    d = PA.summarize(main, base)["drift"]
+    assert (d["games"], d["changed_games"], d["changed_game_seed_pairs"]) == (40, 2, 3)
+
+
+def test_every_pair_of_readings_has_an_outcome():
+    readings = ("positive", "negative", "inconclusive")
+    assert all(PA.outcome(t1, t2) for t1 in readings for t2 in readings)
+    assert PA.outcome("inconclusive", "positive") == "the study cannot tell"

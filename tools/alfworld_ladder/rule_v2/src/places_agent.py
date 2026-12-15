@@ -303,9 +303,12 @@ def summarize(main_recs: list, base_recs: list, t_star: int = 20) -> dict:
     if pairs:
         a = [int(mine[k]) for k in pairs]
         b = [int(win[t_star]["type_rule"][k]) for k in pairs]
-        out["drift"] = {"episodes": len(pairs), "this_batch": round(sum(a) / len(a), 4),
-                        "base_batch": round(sum(b) / len(b), 4), "diff": round((sum(a) - sum(b)) / len(a), 4),
-                        "changed": sum(x != y for x, y in zip(a, b))}
+        flipped = [k for k, x, y in zip(pairs, a, b) if x != y]
+        out["drift"] = {"episodes": len(pairs), "games": len({u for u, _ in pairs}),
+                        "this_batch": round(sum(a) / len(a), 4), "base_batch": round(sum(b) / len(b), 4),
+                        "diff": round((sum(a) - sum(b)) / len(a), 4),
+                        "changed_games": len({u for u, _ in flipped}),    # a game counts once, whatever seed changed
+                        "changed_game_seed_pairs": len(flipped)}
     steps, trunc, untag = collections.Counter(), collections.Counter(), collections.Counter()
     longest = collections.defaultdict(float)
     for src, recs in (("main", main_recs), ("base", base_recs)):
