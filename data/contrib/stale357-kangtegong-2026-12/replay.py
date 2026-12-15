@@ -13,8 +13,10 @@ the block named for the object (P for `retrieved_task`, R for `loc_stale`, by ex
 object of the target type, and the observation lists no object of that type. The agent's next command is scored as
 one of:
 - `go to` another place;
+- `open` of that place when the observation says it is closed (the object may still be inside);
 - a command already given at that place (including `go to` the same place);
-- another command at the same place.
+- another command at the same place;
+- no command: the answer was cut off or had no action tag (the runner records it as `None`).
 Only those episodes are counted.
 """
 import argparse
@@ -56,10 +58,14 @@ def recovery(actions, observations, places, target):
                 if i + 1 == len(actions):
                     return "no next command"
                 nxt = actions[i + 1]
+                if nxt == "None":
+                    return "no command in the answer"
                 if nxt == a or nxt in given[here]:
                     return "repeats a command given there"
                 if nxt.startswith("go to "):
                     return "go to another place"
+                if nxt == f"open {here}" and f"The {here} is closed" in o:
+                    return "opens it, closed"
                 return "another command at the same place"
         if here is not None:
             given[here].add(a)
@@ -130,8 +136,8 @@ def main():
         print(f"{model}: {good}/{n} episodes reproduce won, won_step and steps")
     for b in bad[:20]:
         print("mismatch", b)
-    kinds = ("go to another place", "another command at the same place", "repeats a command given there",
-             "no next command", "not counted")
+    kinds = ("go to another place", "opens it, closed", "another command at the same place",
+             "repeats a command given there", "no command in the answer", "no next command", "not counted")
     print("\n== recovery after the first arrival at a named place without the target in view")
     print("model | arm | " + " | ".join(kinds))
     for (model, arm), c in sorted(rec.items()):

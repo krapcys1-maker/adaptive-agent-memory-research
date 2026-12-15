@@ -111,7 +111,8 @@ shown walkthrough is a garbage can. In 25 games, the type of an R holds an objec
 A cut-off answer has no action and counts as an invalid action. On Qwen3.5-9B they are slightly more frequent in
 `loc_masked` and `loc_stale` than in `retrieved_task`.
 
-**Taking the target.** Share of games that took an object of the target type within 5 steps:
+**Trying to take the target.** Share of games with a `take` command for an object of the target type within 5 steps
+(picked up or not):
 
 | Arm | Qwen3.5-9B | Qwen3-4B |
 |---|---:|---:|
@@ -121,32 +122,42 @@ A cut-off answer has no action and counts as an invalid action. On Qwen3.5-9B th
 | `loc_masked` | 0.543 | 0.280 |
 | `loc_stale` | 0.400 | 0.200 |
 
-| Took it within 5 steps | Qwen3.5-9B | Qwen3-4B |
+| Tried to take it within 5 steps | Qwen3.5-9B | Qwen3-4B |
 |---|---|---|
 | `retrieved_task` − `loc_masked` | +0.053 [−0.007, +0.113] | +0.173 [+0.111, +0.236] |
 | … where P is right (184) | +0.114 [+0.043, +0.186] | +0.315 [+0.243, +0.387] |
 | `loc_stale` − `loc_masked` | −0.143 [−0.205, −0.082] | −0.080 [−0.131, −0.029] |
 | … where P is right (184) | −0.185 [−0.267, −0.103] | −0.092 [−0.154, −0.031] |
 
-The wrong place slows Qwen3-4B down too: it takes the object later. But within 20 steps it solves as many games as
-with the hidden place. Qwen3.5-9B does not catch up.
+The wrong place slows Qwen3-4B down too: it tries to take the object later. But within 20 steps it solves as many
+games as with the hidden place. Qwen3.5-9B does not catch up.
+
+Both models follow the wrong place (NIA's point in the review of this package). The first `go to` names an R in 170 of
+300 `loc_stale` games on Qwen3.5-9B and in 110 on Qwen3-4B. With the place hidden it is 8 games on each. So the
+difference between the models is probably not that the small one ignores the wrong place. With the place hidden,
+Qwen3.5-9B tries to take the object within 5 steps in 163 games and Qwen3-4B in 84, so Qwen3-4B has less to lose. The
+cooling games show the same: Qwen3-4B tries to take the object within 5 steps in 18 of 49 with the right place
+(`retrieved_task`) and in 2 with the place hidden.
 
 **Recovery.** From `replay.py`. In `retrieved_task` and `loc_stale` episodes, take the first time the agent arrives at
-a place the block named for the object (P or R, exact name), before it has taken the object. The observation there
-does not list an object of the target type. The agent's next command:
+a place the block named for the object (P or R, exact name), before it has picked up the object. The observation there
+does not list an object of the target type. The agent's next answer:
 
-| Model | Arm | `go to` another place | another command at the same place | repeats a command given there | not counted |
-|---|---|---:|---:|---:|---:|
-| Qwen3.5-9B | `loc_stale` | 159 | 67 | 0 | 74 |
-| | `retrieved_task` | 101 | 37 | 0 | 162 |
-| Qwen3-4B | `loc_stale` | 157 | 35 | 0 | 108 |
-| | `retrieved_task` | 92 | 34 | 0 | 174 |
+| Model | Arm | `go to` another place | `open` of that place, closed | another command at the same place | repeats a command given there | no command | not counted |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Qwen3.5-9B | `loc_stale` | 159 | 5 | 42 | 0 | 20 | 74 |
+| | `retrieved_task` | 101 | 8 | 23 | 0 | 6 | 162 |
+| Qwen3-4B | `loc_stale` | 157 | 4 | 28 | 0 | 3 | 108 |
+| | `retrieved_task` | 92 | 9 | 20 | 0 | 5 | 174 |
 
-At an empty stale place, Qwen3.5-9B stays for another command in 67 of 226 counted episodes (0.30). Qwen3-4B stays in
-35 of 192 (0.18). Neither model repeats a command it already gave there.
+An `open` of a closed place is not staying at an empty place: the object may still be inside. An answer with no
+command was cut off or had no action tag (the runner records `None`). Leaving these aside, Qwen3.5-9B gives another
+command at an empty stale place in 42 of 226 counted episodes (0.19) and Qwen3-4B in 28 of 192 (0.15). The larger
+difference between the models is in answers with no command: 20 against 3. Both models mostly go somewhere else, in
+159 of 226 (0.70) and 157 of 192 (0.82). Neither repeats a command it already gave there.
 
 **Failures.** The #333 tags of episodes not won within 20 steps are in `analysis_output.txt`. In every game and arm, the
-failed episodes that never took the target are exactly the `search_exhausted` ones.
+failed episodes that never tried to take the target are exactly the `search_exhausted` ones.
 - Qwen3-4B: the right place lowers these failures, `retrieved_task` − `loc_masked` = −0.157 [−0.211, −0.102].
 - Qwen3.5-9B: a wrong place raises them, `loc_stale` − `loc_masked` = +0.093 [+0.041, +0.146].
 
@@ -180,6 +191,7 @@ comparison 1 comes from the cooling games (27 against 6).
   pieces of the run, so no episode was cut.
 - **Labels.** The P-right and R-holds labels of the analysis come from the corrected start states of #426. The run used
   the files of commit `62c289a`, before that fix. The fix does not touch the runner, the choice of R or the prompts.
+  `analysis_output.txt` was made on `main` at `e4df5f1`, where the tables are those of the #426 merge (`6b1aa7d`).
 - **No interruption.** Every job has one record, and no episode ended in an error.
 
 ## Setup
@@ -208,6 +220,8 @@ re-check for why). The two batches are identical.
 - `replay.py`: plays every recorded action sequence again in ALFWorld on a CPU and prints the recovery counts. It
   restarts its workers every 20 episodes. All 3,000 episodes reproduce `won`, the winning step and the number of steps.
   `replay_output.txt` is its output.
+
+Both read the label tables from `tools/`, so run them from a checkout of `main` at `e4df5f1` with this folder added:
 
 ```bash
 python analysis.py
