@@ -30,6 +30,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 def _load(name: str, path: str):
     spec = importlib.util.spec_from_file_location(name, path)
     mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod            # worker processes look the functions up by module name
     spec.loader.exec_module(mod)
     return mod
 
@@ -106,6 +107,20 @@ def check_instrument() -> str:
     return R.sha256(os.path.abspath(__file__))[:12]
 
 
+_SETTINGS, _CARD = M.settings, M.make_card
+
+
+def settings(a) -> dict:
+    if (a.max_steps, a.t_star, a.prompt) != (50, 20, "v6"):
+        sys.exit("the plan fixes --max-steps 50, --t-star 20 and --prompt v6")
+    return _SETTINGS(a)
+
+
+def make_card(a, runner: str) -> dict:
+    return {**_CARD(a, runner), "runner_sha256": R.sha256(os.path.abspath(__file__))}
+
+
+M.settings, M.make_card = settings, make_card
 M.jobs_for, M.check_jobs, M.check_instrument = jobs_for, check_jobs, check_instrument
 R.select = select                 # looked up by rule_agent.episode at call time, in this private copy only
 

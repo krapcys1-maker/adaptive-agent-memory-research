@@ -1,18 +1,21 @@
-# Plan: can a short memory replace two worked examples?
+# Plan: does one sentence about usual places make a short memory as good as two worked examples?
 
 **Status:** plan and code, written on 15 December 2026, before any measured episode. Program `short-v1`.
 
 ## Question
 
-Two solved examples help an agent in ALFWorld. They cost about 820 tokens in every step. Two findings suggest that most of
-this text is not needed:
+Two solved examples help an agent in ALFWorld. They add about 720 tokens to every step, a short rule about 100. Two findings
+suggest that most of the long text is not needed:
 
 - **Over the whole game, a short rule did about as well.** In our RULE-V2 run with Qwen3-4B, the rule without filler won
-  185 of 300 games in 50 steps, two examples 187, no memory 154. At step 20 the examples were ahead, 142 to 102.
+  185 of 300 games in 50 steps, two examples 187, no memory 154. The 97.5% interval of rule minus examples is −7.4 to +6.0
+  points, so by the limit below the plain rule would already count as enough. But at step 20 the examples were far ahead, 142
+  to 102: the rule gets there later.
 - **The examples seem to help partly by showing where to look.** In [RELEVANCE-4B](RELEVANCE_PLAN.md) their lead was 15 points
   larger in games where an example had found its object in the right kind of place.
 
-**So can a rule plus one sentence about usual places replace the examples?**
+**So does one sentence about usual places give the rule the early lead of the examples?** The second use of this run is to
+repeat the result on the whole game with new random numbers.
 
 This run follows the idea of @kangtegong in
 [#404](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/404) and uses the same place lists and the same
@@ -39,18 +42,23 @@ about use, where being short is part of the product. So it cannot say whether co
 They share a 5% error, so each interval has a 97.5% level. It is the wider one, on each side, of Newcombe's paired interval and
 the interval clustered by floor plan.
 
-1. **Do the places help?** `rule_places_bare` − `type_rule_bare`, games won within 20 steps. Yes if the interval is above 0.
+1. **Does the place sentence help early?** `rule_places_bare` − `type_rule_bare`, games won within 20 steps. Yes if the interval
+   is above 0. This tests the sentence as a whole: its names, its length and the hint to follow the expert.
 2. **Is the short memory enough?** `rule_places_bare` − `retrieved_task`, games won within 50 steps. Enough if the whole interval
    is above **−8 points**. Worse if it is below 0. Otherwise open.
 
 | Test 1 | Test 2 | Answer | What we do |
 |---|---|---|---|
-| yes | enough | the places help, and the short memory can replace the examples | use rule and places as the default memory here. Next: build both from the agent's own wins |
-| yes | worse | the places help, the examples give more | keep the examples. Next: what else they show |
-| yes | open | the places help | keep the examples as default, no extra games |
-| no | enough | the short memory can replace the examples, no gain from the places shown | use the plain rule if its own comparison with the examples agrees, drop the lists |
+| yes | enough | the sentence helps, and the short memory can replace the examples | use rule and places as the default memory here. Next: build both from the agent's own wins |
+| yes | worse | the sentence helps, the examples give more | keep the examples. Next: what else they show |
+| yes | open | the sentence helps | keep the examples as default, no extra games |
+| no | enough | the short memory can replace the examples, no early gain from the sentence shown | use a short memory, see below |
 | no | worse | keep the examples | stop work on short memories for this model |
 | no | open | this run cannot tell | report it, change nothing |
+
+**Which short memory, if test 1 says no and test 2 says enough?** The sentence stays if it wins more games than the plain rule
+over the whole game (95% interval above 0). It also stays if the plain rule itself is not shown to be enough by the limit of
+test 2. Otherwise the plain rule is used and the lists are dropped.
 
 **Why 8 points?** It is our choice, the same limit as in #415. A memory that is several times shorter may lose a little, but
 not 1 game in 12.
@@ -60,23 +68,27 @@ not give the same result.
 
 **Always reported, descriptive:** every condition against no memory, at 20 and at 50 steps. The four conditions in games
 where the list is right (235) and where it is wrong or missing (65). Results by task type. Games in which the object was really
-picked up. Tokens and steps per game. Format errors. The same arms against the earlier run. The cause of every lost game.
+picked up. Tokens and steps per game. Format errors. The same arms against the earlier run. Every lost game is replayed and
+sorted by how far it got (object never seen, seen but not taken, and so on, as in RELEVANCE-4B). That is a state, not a proven
+cause. A sample is read by hand with the full answers, and "not settled" is a valid result.
 
 ## Predictions
 
 | Won, of 300 | `none` | rule | rule + places | examples |
 |---|---:|---:|---:|---:|
-| **our view:** places are a large part of what examples give, at step 20 | 79 | 102 | 138 | 142 |
-| **our view,** at step 50 | 154 | 185 | 203 | 187 |
+| **our view:** places are a large part of what examples give, at step 20 | 79 | 102 | 120 to 138 | 142 |
+| **our view,** at step 50 | 154 | 185 | 190 to 203 | 187 |
 | **simplest rival:** the model knows usual places already, at step 20 | 79 | 102 | 102 | 142 |
 | **rival,** at step 50 | 154 | 185 | 185 | 187 |
 
-How we got there: a right place was worth 15 points in RELEVANCE-4B, and the list is right in 235 of 300 games: about 12
-points. Over the whole game, the rule lost 56 games in which the agent never tried to take the object. In 38 of them the list
-is right. If it saves half of those, that is 18 to 19 games.
+The upper ends are optimistic. At step 20 we assume that a right place is worth 15 points, as in RELEVANCE-4B, in the 235 games
+where the list is right: about 12 points. But that number compares groups of games. It is not the measured effect of such a
+sentence. Over the whole game, the rule lost 56 games in which the agent never tried to take the object. In 38 of them the list
+is right. Saving half of them gives 18 games, and it counts no game that the sentence loses. The examples won only 14 of these
+38, and against the rule they won 41 other games and lost 39.
 
-**The smallest case.** "Put a cool pan on the countertop", room 7. With the rule, the agent went to 9 cabinets, 3 drawers, the
-fridge and a shelf in its first 14 moves and lost. The pan stood on the stove. The list for a pan says: stove burner, countertop.
+**The smallest case.** "Put a cool pan on the countertop", room 7. With the rule, the first 14 places the agent went
+to, in 30 steps, were 9 cabinets, 3 drawers, the fridge and a shelf. It lost. The pan stood on the stove. The list for a pan says: stove burner, countertop.
 
 **The closest case where it should fail.** "Put a clean cup in the cabinet", room 6. The cup is in the fridge. The list says
 countertop, sink, dining table.
@@ -92,13 +104,17 @@ From the same pairs of conditions in the earlier run (`python short_analysis.py 
 | +8 | 0.67 | | 0 | 0.67 |
 | +12 | 0.96 | | +3 | 0.92 |
 
-A gain of half the size we expect would often be missed. A "no" in test 1 is therefore no proof that places do not help.
+This is an approximation: the new condition has not been measured, so its error is taken from the rule and the examples. With
+an error of 4 points, a gain of 12 is shown with 0.78 and "enough" at no difference with 0.40. A gain of half the size we
+expect would often be missed. A "no" in test 1 is therefore no proof that places do not help.
 
 ## What could fool us
 
 - **The label "list is right"** had an error until today: it also counted the destination. The corrected label is used, only for
   the descriptive split.
-- **The list could leak the answer.** It is built from the 350 bank games only. Tests check that no tested game is in the bank.
+- **The list could leak the answer.** It is built from the 350 bank games only. Tests check that no tested game and no family of one is in the bank.
+  Some games are still very similar: in 5 of them a shown example has exactly the actions that won the game in the earlier run.
+  That can only favour the examples.
 - **The sentence could be missing or about another object.** The runner records the list in every episode. Two games have no list.
   A test compares the shown block with the rule block: only the sentence may differ.
 - **The short memory could win only because long prompts confuse this model.** Then it is still the better memory here, but for
@@ -113,4 +129,4 @@ A gain of half the size we expect would often be missed. A "no" in test 1 is the
 
 ## Cost
 
-About 20 hours on one RTX 3060, estimated from RELEVANCE-4B (1,200 episodes of up to 20 steps in 11 hours). No API costs.
+About 22 hours on one RTX 3060, estimated from the earlier runs. No API costs.

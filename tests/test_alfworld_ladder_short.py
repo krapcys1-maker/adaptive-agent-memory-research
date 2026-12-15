@@ -86,7 +86,7 @@ def records(rates, seed=3):
             v = u if rng.random() < .6 else rng.random()
             ws = 10 if v < early else 40 if v < full else None
             recs.append({"unit": "short1~" + t, "arm": arm, "seed": 0, "solved": v < early, "actions": [], "memory_sources": [],
-                         "metrics": {"max_steps": 50, "won_step": ws, "steps": ws or 50, "memory_tokens": 1, "tokens": 1,
+                         "metrics": {"max_steps": 50, "stage": "short-v1", "runner": "r", "won_step": ws, "steps": ws or 50, "memory_tokens": 1, "tokens": 1,
                                      "untagged_not_truncated": 0, "truncated": 0, "invalid_actions": 0}})
             rep.append({"unit": "short1~" + t, "arm": arm, "ok": True, "target_pickup_step": 5 if ws else None})
     return recs, rep
@@ -96,7 +96,9 @@ BASE = {"none": (.26, .51), "type_rule_bare": (.34, .62), "rule_places_bare": (.
 
 
 @pytest.mark.parametrize("change, words", [
-    ({}, "the places help, and the short memory can replace"),
+    ({}, "the place sentence helps, and the short memory can replace"),
+    ({"rule_places_bare": (.34, .62)}, "use the plain rule"),
+    ({"rule_places_bare": (.34, .80)}, "keep the sentence, it wins games over the whole game"),
     ({"rule_places_bare": (.60, .62), "retrieved_task": (.60, .85)}, "the examples give more"),
     ({"rule_places_bare": (.34, .30)}, "keep the examples"),
     ({"rule_places_bare": (.10, .62)}, "the place sentence hurts"),
@@ -109,6 +111,40 @@ def test_answers_follow_the_table(change, words):
 def test_every_row_of_the_plan_is_reachable_and_limits_are_strict():
     assert set(X.ROWS) == {(h, e) for h in (True, False) for e in ("enough", "worse", "open")}
     assert [X.enough(c) for c in ([-.07, .1], [-.08, .1], [-.2, -.01], [-.07, -.01])] == ["enough", "open", "worse", "enough"]
+
+
+def test_worker_processes_can_find_the_functions():
+    from multiprocessing.reduction import ForkingPickler
+    import pickle
+    for f in (M.M.episode, M.M.replay_one):
+        assert pickle.loads(bytes(ForkingPickler.dumps(f))) is f
+
+
+@pytest.mark.parametrize("extra", [["--max-steps", "20"], [], ["--max-steps", "50", "--t-star", "10"]])
+def test_another_step_limit_is_refused_before_the_run(tmp_path, extra):
+    batch = tmp_path / "b.jsonl"
+    M.M.main(["batch", "--out", str(batch)])
+    with pytest.raises(SystemExit, match="the plan fixes"):
+        M.M.main(["card", "--batch", str(batch), "--out", str(tmp_path / "c.json"), *extra])
+
+
+@pytest.mark.parametrize("change", [{"unit": "rv2~x"}, {"seed": 1}, {"stage": "relevance-v1"}, {"runner": "other"}])
+def test_episodes_of_another_run_are_refused(change):
+    recs, rep = records(BASE)
+    r = {**recs[5], "metrics": dict(recs[5]["metrics"])}
+    for k, v in change.items():
+        (r if k in r else r["metrics"])[k] = v
+    with pytest.raises(ValueError):
+        X.analyse(recs[:5] + [r] + recs[6:], rep)
+    with pytest.raises(ValueError):
+        X.analyse(recs, rep + rep[:1])
+
+
+def test_decisions_use_the_interval_before_rounding():
+    x = {f"t/a-b-c-d-{i % 52}/{i}": int(i < 217) for i in range(300)}
+    y = {t: int(i < 165 or 217 <= i < 270) for i, t in enumerate(x)}
+    lo, hi = X.exact(x, y, X.Z2)
+    assert X.X.contrast(x, y, X.Z2)["ci"] == [round(lo, 4), round(hi, 4)] == [-.08, round(hi, 4)] and X.enough((lo, hi)) == "enough"
 
 
 def test_a_failed_replay_a_short_run_or_a_missing_game_gives_no_answer(tmp_path):
@@ -137,3 +173,9 @@ def test_the_counts_in_the_plan():
     tasks = [r["unit"].split("~", 1)[1] for r in lost]
     never = [t for t, r in zip(tasks, lost) if not any((a or "").startswith(f"take {M.object_of(t)} ") for a in r["actions"])]
     assert (len(never), len(set(never) & right)) == (56, 38)
+    full = X.X.wins(old, 50)
+    assert sum(full["retrieved_task"][t] for t in set(never) & right) == 14
+    lo, hi = X.exact(full["type_rule_bare"], full["retrieved_task"], X.Z2)
+    assert (round(100 * lo, 1), round(100 * hi, 1)) == (-7.4, 6.0) and "−7.4 to +6.0" in text
+    both = [(full["retrieved_task"][t], full["type_rule_bare"][t]) for t in full["none"]]
+    assert (both.count((1, 0)), both.count((0, 1))) == (41, 39)

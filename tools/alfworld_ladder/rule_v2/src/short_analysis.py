@@ -31,12 +31,13 @@ EARLY, FULL = 20, 50
 MARGIN = 0.08                                        # a memory that loses less than this counts as enough
 Z2 = NormalDist().inv_cdf(1 - 0.05 / 2 / 2)          # two planned tests share a 5% error: 97.5% intervals
 Z95 = X.Z95
-ROWS = {(True, "enough"): "the places help, and the short memory can replace the two examples",
-        (True, "worse"): "the places help, but the examples give more",
-        (True, "open"): "the places help; whether the short memory can replace the examples is open",
-        (False, "enough"): "no gain from the places was shown, but the short memory can replace the two examples",
+ROWS = {(True, "enough"): "the place sentence helps, and the short memory can replace the two examples",
+        (True, "worse"): "the place sentence helps, but the examples give more",
+        (True, "open"): "the place sentence helps; whether the short memory can replace the examples is open",
+        (False, "enough"): "no early gain from the place sentence was shown, but the short memory can replace the two examples",
         (False, "worse"): "keep the examples",
         (False, "open"): "this run cannot tell"}
+PREFIX, STAGE = "short1~", "short-v1"
 
 
 def states() -> dict:
@@ -50,11 +51,32 @@ def list_right() -> set:
     return {t for t, s in states().items() if set(P.places(doc, s["target"])) & set(s["holding"])}
 
 
-def enough(ci: list) -> str:
+def exact(x: dict, y: dict, z: float) -> tuple:
+    """The interval of relevance_analysis.contrast without rounding: decisions are taken on this one."""
+    d = {t: x[t] - y[t] for t in x.keys() & y.keys()}
+    n, gains, losses = len(d), sum(v == 1 for v in d.values()), sum(v == -1 for v in d.values())
+    both = sum(x[t] and y[t] for t in d)
+    nc, se, m = X.newcombe(both, gains, losses, n - both - gains - losses, z), X.clustered_se(d), (gains - losses) / n
+    return (min(nc[0], m - z * se), max(nc[1], m + z * se)) if se == se else nc
+
+
+def check_records(recs: list, replay: list) -> None:
+    """Only episodes of this program, one seed, one version of the runner, and one replay for each of them."""
+    runners = {r["metrics"].get("runner") for r in recs}
+    if any(not r["unit"].startswith(PREFIX) or int(r["seed"]) != 0 or r["metrics"].get("stage") != STAGE for r in recs) \
+            or len(runners) != 1 or None in runners:
+        raise ValueError(f"records are not from one run of {STAGE}")
+    a, b = (sorted((r["unit"], r["arm"]) for r in rows) for rows in (recs, replay))
+    if a != b or len(set(a)) != len(a):
+        raise ValueError("the replay needs exactly one line for every episode")
+
+
+def enough(ci) -> str:
     return "enough" if ci[0] > -MARGIN else "worse" if ci[1] < 0 else "open"
 
 
 def analyse(recs: list, replay: list) -> dict:
+    check_records(recs, replay)
     if {r["metrics"]["max_steps"] for r in recs} != {FULL}:
         raise ValueError(f"the plan needs {FULL} steps in every episode")
     at = {T: X.wins(recs, T) for T in (EARLY, FULL)}
@@ -68,11 +90,17 @@ def analyse(recs: list, replay: list) -> dict:
     t1 = X.contrast(at[EARLY][SHORT], at[EARLY][RULE], Z2)
     t2 = X.contrast(at[FULL][SHORT], at[FULL][LONG], Z2)
     out["test 1: places, 20 steps"], out["test 2: short memory - examples, whole game"] = t1, t2
-    helped = t1["ci"][0] > 0
-    valid = out["known_effect"]["ci"][0] > 0 and not bad
-    out["answer"] = ROWS[(helped, enough(t2["ci"]))] if valid else "not read: the known effect or the replay failed"
-    if valid and t1["ci"][1] < 0:
-        out["answer"] += "; the place sentence hurts"
+    early, full = at[EARLY], at[FULL]
+    c1, c2 = exact(early[SHORT], early[RULE], Z2), exact(full[SHORT], full[LONG], Z2)
+    valid = exact(early[LONG], early[NONE], Z95)[0] > 0 and not bad
+    out["answer"] = ROWS[(c1[0] > 0, enough(c2))] if valid else "not read: the known effect or the replay failed"
+    if valid and c1[1] < 0:
+        out["answer"] += "; the place sentence hurts at step 20"
+    if valid and c1[0] <= 0 and enough(c2) == "enough":            # which of the two short memories to use
+        later, plain = exact(full[SHORT], full[RULE], Z95), exact(full[RULE], full[LONG], Z2)
+        out["answer"] += ("; use the plain rule" if later[0] <= 0 and enough(plain) == "enough" else
+                          "; keep the sentence, it wins games over the whole game" if later[0] > 0 else
+                          "; keep the sentence, the plain rule alone was not shown to be enough")
     out["descriptive_95"] = {f"{a} - {b}, {T} steps": X.contrast(at[T][a], at[T][b], Z95)
                              for T in (EARLY, FULL) for a, b in ((SHORT, RULE), (SHORT, LONG), (SHORT, NONE), (RULE, NONE),
                                                                  (RULE, LONG), (LONG, NONE))}
@@ -105,7 +133,11 @@ def power() -> list:
     early, full = X.wins(old, EARLY), X.wins(old, FULL)
     se = lambda a, b: X.clustered_se({t: a[t] - b[t] for t in a})
     s1, s2 = se(early[RULE], early[LONG]), se(full[RULE], full[LONG])
-    lines = [f"standard errors {s1:.3f} (test 1) and {s2:.3f} (test 2)"]
+    lines = [f"standard errors {s1:.3f} (test 1) and {s2:.3f} (test 2)",
+             f"with a standard error of 0.040: {n.cdf(.12 / .04 - Z2):.2f} for a gain of 0.12, "
+             f"{n.cdf(MARGIN / .04 - Z2):.2f} for 'enough' at a true difference of 0"]
+    plain = exact(full[RULE], full[LONG], Z2)
+    lines.append(f"earlier run, plain rule - examples, whole game: 97.5% interval {plain[0]:+.4f} to {plain[1]:+.4f}")
     lines += [f"test 1, true gain {d:+.2f}: shown with probability {n.cdf(d / s1 - Z2):.2f}" for d in (0.04, 0.06, 0.08, 0.12)]
     lines += [f"test 2, true difference {d:+.2f}: 'enough' with probability {n.cdf((d + MARGIN) / s2 - Z2):.2f}"
               for d in (-0.08, -0.04, 0.0, 0.03, 0.06)]
@@ -121,8 +153,6 @@ def cmd_report(a) -> int:
     if len(have) != len(want) and not a.incomplete:
         sys.exit(f"{len(have)} of {len(want)} episodes are recorded. Results are read only when the run is complete.")
     replay = X.rows(a.replay)
-    if {(x["arm"], X.task_of(x["unit"])) for x in replay} != set(have):
-        sys.exit("the replay does not cover the same episodes")
     o = analyse(recs, replay)
     o["plays_without_a_result"] = X.tries_by_arm(a.records)
     if a.incomplete:
