@@ -26,7 +26,7 @@ SITE = "https://krapcys1-maker.github.io/adaptive-agent-memory-research/"
 PREVIEW = ROOT / "assets" / "promo" / "social-preview.png"
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 CELLS = (r"\[[^\]]+\]\((?P<href>[^)]+/README\.md)\) · [^|]+ · (?P<n>\d+) games · `(?P<arm>[\w-]+)`[^|]*",
-         r"(?P<diff>[+−]\d+\.\d)", r"(?P<lo>[+−]\d+\.\d) to (?P<hi>[+−]\d+\.\d)(?: [¹²³⁴])?")
+         r"(?P<diff>[+−]\d+\.\d)", r"(?P<lo>[+−]\d+\.\d) to (?P<hi>[+−]\d+\.\d)(?: [¹²³⁴⁵])?")
 HEAD = ["Study and examples", "Change", "Interval"]
 MARK = ".built-by-build_site"
 RESULT = re.compile(r"^\| (?P<name>[\w-]+)(?: − placebo \(primary\))? \| (?P<diff>[+-]\d\.\d+) "
@@ -88,7 +88,7 @@ def check() -> list[str]:
         for href in LINK.findall(body):
             if not href.startswith(("https://", "#")) and not (path.parent / href.split("#")[0]).exists():
                 bad.append(f"{path.name}: missing file {href}")
-        linked = len(re.findall(r"^\s*\|?\s*\[[^\]]+\]\([^)]*/autolab-[^)]*\)", body, re.M))
+        linked = len(re.findall(r"^\s*\|?\s*\[[^\]]+\]\([^)]*/(?:autolab|alfworld-relevance)-[^)]*\)", body, re.M))
         rows = [r for t in tables(body) if t[0] == HEAD for r in t[1:]]
         if len(rows) != linked:
             bad.append(f"{path.name}: {linked} rows link to a lab package, {len(rows)} stand in a results table")
