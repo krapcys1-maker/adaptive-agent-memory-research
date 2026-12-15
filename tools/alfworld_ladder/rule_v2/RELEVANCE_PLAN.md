@@ -9,7 +9,8 @@
 > steps minus plan is +0.196 [+0.112, +0.279] and −0.086 [−0.156, −0.016]. The invented case of the plan review, where only the object in heating games counts, no longer passes the rule; the same
 > case in cooling games does, so the warning stays. Found by the audit of the first result.
 
-**Status:** plan and code, written on 14 December 2026, before any measured episode. No result yet.
+**Status:** plan and code, written on 14 December 2026, before any measured episode.
+The result on Qwen3-4B (14–15 December) is in [RELEVANCE-4B](../../../data/lab/alfworld-relevance-v1/README.md).
 Two technical trials on the same day played the first two games of the random order in all four arms, to test the server,
 an interruption, resuming and the replay. Their 12 episodes are not part of the data; the full run plays these games
 again. Wins were looked at in the first trial only (2 `placebo` and 2 `random_other_type` episodes, none won).

@@ -193,5 +193,5 @@ rewrite, the rule for R, the table, the length match and the decision rule.
 
 `src/relevance_agent.py` plays the two random controls of @Yusyer174 (#332, #373) next to `placebo` and `retrieved_task`
 on the same 300 games. The question, the predictions, the decision table and the commands are in
-[`RELEVANCE_PLAN.md`](RELEVANCE_PLAN.md). There is no result yet. `tests/test_alfworld_ladder_relevance.py` (CPU only)
+[`RELEVANCE_PLAN.md`](RELEVANCE_PLAN.md). The result on Qwen3-4B is in [RELEVANCE-4B](../../../data/lab/alfworld-relevance-v1/README.md). `tests/test_alfworld_ladder_relevance.py` (CPU only)
 checks the frozen pairs, the handling of missing and double answers, resuming, and the analysis.

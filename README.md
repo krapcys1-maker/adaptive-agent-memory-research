@@ -17,7 +17,7 @@ In most studies, agents solved more tasks with **two similar examples** than wit
 | --- | --- |
 | [Can an LLM agent learn from its own successful runs?](docs/questions/own-experience.md) | Claude Haiku 5.5 did: +17.7 and +21.3 points over placebo in two studies. In Qwen3.5-9B its own runs helped less than expert ones (one run). |
 | [Should agent memory store rules or worked examples?](docs/questions/rules-or-examples.md) | Two examples beat a short rule in Claude Haiku 5.5 and Qwen3-4B when games were scored at step 20. A run on Qwen3.5-9B agrees. |
-| [Do irrelevant examples help an LLM agent?](docs/questions/irrelevant-examples.md) | Mostly not measurably, and less than relevant ones in three of four studies. |
+| [Do irrelevant examples help an LLM agent?](docs/questions/irrelevant-examples.md) | Mostly not measurably, and less than relevant ones in four of five studies. In the newest one, random examples of another task type gained nothing. |
 | [Why does an agent memory benchmark need a placebo?](docs/questions/placebo-control.md) | Adding a block of filler went with changes of −10 to +13 points. |
 | [What happens when an agent's memory is out of date?](docs/questions/outdated-memory.md) | A stale note hurt three models in a crafting task, even with a reminder to check it. |
 
@@ -112,6 +112,10 @@ Full walkthroughs scored **+13.0 points** and actions alone **+13.7 points** aga
 **[V6-W2](data/lab/autolab-alfworld-ladder-r4-v6-w2/README.md)** · 206 games
 
 The released memory package scored **+4.4 points** against placebo on fresh games (95% interval **−2.5 to +11.3 points**). The interval stayed inside the registered equivalence margin of 12 points in either direction.
+
+**[RELEVANCE-4B](data/lab/alfworld-relevance-v1/README.md)** · 300 games, scored at step 20
+
+Two examples with a similar goal won **138** games, random examples of the same task type **102**, random examples of other types **71**, filler **74**. The lead of matching over same-type examples is **+12.0 points** (98.3% interval **+5.1 to +18.7**). Against an agent without memory from an earlier run on the same games it is **+20.7 points** at step 20; over the whole game that earlier run showed **+7.3**. The agent mostly goes where the example found the object, also when that place is wrong.
 
 **[K0P](data/lab/autolab-alfworld-ladder-r4-k0p/README.md#instrument-check-cycle-1-primary-measure)** · 36 games
 

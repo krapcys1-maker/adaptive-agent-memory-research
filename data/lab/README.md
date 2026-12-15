@@ -7,6 +7,7 @@ Machine-readable research-control files. Empty cells mean unknown or not yet aud
 - `experiment-registry.csv`: preregistered, exploratory, failed, null, and completed experiments.
 - `stale-notes-v1/`: results of the published stale-notes preprint (what a stale note and an instruction to verify it do to an agent), with the source files of every claim and a CPU check.
 - `textcraft-loop-v1/`: solved examples and a loop warning against filler text in TextCraft (Qwen3-4B, 300 tasks), with per-task results and a script that recomputes them.
+- `alfworld-relevance-v1/`: matching examples against random ones of the same and of other task types in ALFWorld (Qwen3-4B, 300 games), with per-game results, the cause of every lost game and a script that recomputes them.
 - `backend-registry.csv`: ordered retrieval candidates and unlock requirements.
 - `pmlab-metamemory-control-dev-v0/`: frozen authored corpus and deterministic construction test for typed monitoring and retrieval control.
 - `pmlab-evidence-sufficiency-dev-v0/`: frozen answerability, obligation, claim-support, attribution, conflict, and collection-closure construction test.
