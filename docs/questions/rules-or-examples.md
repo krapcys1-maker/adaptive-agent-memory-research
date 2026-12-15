@@ -36,9 +36,9 @@ Each RULE-V2 interval in the table is a 98.3% interval when taken alone, because
 - **The bare rule helped more here:** 17.0 points over no memory (+10.0 to +24.0).
 - **The lead did not fade away.** At step 50 the walkthroughs were still 7.7 points ahead of the padded rule (+2.9 to +12.5,
   descriptive).
-- **Examples seem to help by showing where to look** (exploratory, chosen after seeing the data). In 198 games a shown
-  walkthrough pointed to the right kind of place; there examples won 37 more games than the rule. In the other 102 games
-  they won 4 more. Qwen3-4B shows the same pattern (42 and 5). [#357](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/357) can test this directly.
+- **Examples seem to help by showing where to look** (exploratory, chosen after seeing the data). In 184 games a shown
+  walkthrough pointed to the right kind of place; there examples won 39 more games than the rule. In the other 116 games
+  they won 2 more. Qwen3-4B shows the same pattern (40 and 7). [#357](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/357) can test this directly.
 - **Caveat.** Between 10% and 15% of the answers were cut off at the token limit, more often with memory than without.
 
 ## The scoring step matters

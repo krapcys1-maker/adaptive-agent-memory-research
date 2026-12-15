@@ -78,7 +78,7 @@ ARMS = ("placebo", "retrieved_task", "random_same_type", "random_other_type")
 ALL_ARMS = ARMS + ("random_bank", "type_rule_bare", "none")
 PROGRAM = "relevance-v1"
 TABLE = os.path.join(R.RULE_V2, "data", "relevance_blocks.csv")
-TABLE_SHA256 = "8b81ef1152022a5a33fb26cfb43d4084586fc37a7defcbcdf6edb2d64f54e79a"
+TABLE_SHA256 = "adbd0e9817819429c6f9df37c46273654735fd4be66539386580955e115538be"
 TABLE_SEED = 0
 # every file that decides what the agent sees; `run` refuses to start if one differs
 PINS = {
@@ -88,8 +88,8 @@ PINS = {
     "rule_v2/data/units.json": R.UNITS_SHA256,
     "rule_v2/src/rule_agent.py": "159e86f9ddba74a771a8a0999556bacdf460d578203c5d5d975beeb4b2ad6b87",
     "rule_v2/src/rule_derive.py": "539c2b485885ed89063800023e139db287e5b93899200890028c4d866b303e5d",
-    "rule_v2/src/stale_blocks.py": "dd610e907b20133daeac46cffda4bc193f96d9836c850fa44e415061243fd4ff",
-    "rule_v2/data/stale_initial_states.json": "a5c799b1f83814ea3037e0c9a32a65a7a5dae951bb40f214507a67d85585be16",
+    "rule_v2/src/stale_blocks.py": "5c22e12de617cf8d7599a627a3dd3fabfb777692e4f5c13930b3a4405b6be85a",
+    "rule_v2/data/stale_initial_states.json": "50f6b2b02250496c27e4fce32e638fa273f130648ad70e803e7d1db8f326ce03",
     "rule_v2/rule/type_rules.json": R.RULES_SHA256,
     "agent.py": "b3523bc117c4c6ee8bcd072fda0812d0550e74c18b96246f7ae186c99166beae",
     "random_bank.py": "05a51936c3184d840ecb0a034944ed84a34f8e06ffe4dc30f70723f29139542d",

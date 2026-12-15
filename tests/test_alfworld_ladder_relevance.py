@@ -159,7 +159,7 @@ def test_place_hint_is_the_published_one_for_retrieved_task():
     for r in csv.DictReader(open(LADDER / "rule_v2" / "data" / "stale_pr_table.csv", encoding="utf-8")):
         hit[r["unit"].split("~", 1)[1]].update({r["item"]} if r["P_holds_target"] == "1" else ())
     got = {r["task"]: int(r["place_right"]) for r in table() if r["arm"] == "retrieved_task"}
-    assert got == {t: len(hit[t]) for t in UNITS} and sum(v > 0 for v in got.values()) == 198
+    assert got == {t: len(hit[t]) for t in UNITS} and sum(v > 0 for v in got.values()) == 184
     assert sum(r["pair_in_bank"] == "0" for r in table() if r["arm"] == "retrieved_task") == 67
 
 
@@ -516,24 +516,24 @@ def test_every_combination_of_readings_has_one_decision():
 
 def test_a_gain_that_comes_from_the_object_alone_is_visible_as_such():
     """The counterexample of the plan review: nothing here depends on the place. All arms win the first 96 games; in
-    heating games an arm also wins, and takes early, if a shown walkthrough has the right object. The rule for the
+    cooling games an arm also wins, and takes early, if a shown walkthrough has the right object. The rule for the
     explanation passes, so it must not claim a cause, and the table by place and object must show where the gain is."""
     tab, recs = M.load_table(), synthetic({a: 0 for a in M.ARMS})
     for r in recs:
         t = r["unit"].split("~")[1]
         same = r["arm"] != "placebo" and int(tab[(t, r["arm"])]["same_object"]) > 0
-        won = t in UNITS[:96] or (same and "pick_heat" in t)
+        won = t in UNITS[:96] or (same and "pick_cool" in t)
         r.update(solved=won, actions=[f"take {M.parts(t)['object']} 1 from desk 1" if won else "look"] + ["look"] * 9)
         r["metrics"].update(won=won, won_step=10 if won else None)
     o = X.analyse(recs)
-    assert [o["solved_20"][a][0] for a in ("retrieved_task", "random_same_type", "placebo")] == [142, 114, 96]
-    assert o["place_hint_test"]["difference"] == 0.0969
+    assert [o["solved_20"][a][0] for a in ("retrieved_task", "random_same_type", "placebo")] == [138, 110, 96]
+    assert o["place_hint_test"]["difference"] == 0.0819
     assert o["reading_of_the_explanation"] == "consistent with the place explanation"
     name = "retrieved_task - random_same_type"
     cells = {k: v["contrasts"][name] for k, v in o["by_place_and_object_of_retrieved_task"].items()}
     assert {k: c["n"] for k, c in cells.items()} == {
-        "right place, same object": 175, "right place, other object": 23,
-        "wrong place, same object": 84, "wrong place, other object": 18}
+        "right place, same object": 163, "right place, other object": 21,
+        "wrong place, same object": 96, "wrong place, other object": 20}
     assert cells["right place, same object"]["diff"] > 0.1 and cells["right place, other object"]["diff"] <= 0
 
 

@@ -324,14 +324,12 @@
  },
  "train/pick_and_place_simple-AlarmClock-None-Desk-307/trial_T20190907_072329_828593": {
   "holding": [
-   "desk",
    "sidetable"
   ],
   "target": "alarmclock"
  },
  "train/pick_and_place_simple-AlarmClock-None-Dresser-319/trial_T20190908_002730_200712": {
   "holding": [
-   "dresser",
    "shelf"
   ],
   "target": "alarmclock"
@@ -339,14 +337,12 @@
  "train/pick_and_place_simple-AlarmClock-None-Shelf-310/trial_T20190907_151339_403808": {
   "holding": [
    "desk",
-   "shelf",
    "sidetable"
   ],
   "target": "alarmclock"
  },
  "train/pick_and_place_simple-Book-None-Bed-306/trial_T20190907_125307_925923": {
   "holding": [
-   "bed",
    "desk"
   ],
   "target": "book"
@@ -354,15 +350,13 @@
  "train/pick_and_place_simple-Book-None-Cabinet-310/trial_T20190908_154212_187931": {
   "holding": [
    "bed",
-   "cabinet",
    "desk"
   ],
   "target": "book"
  },
  "train/pick_and_place_simple-Book-None-Desk-310/trial_T20190909_121828_424706": {
   "holding": [
-   "bed",
-   "desk"
+   "bed"
   ],
   "target": "book"
  },
@@ -370,21 +364,18 @@
   "holding": [
    "armchair",
    "coffeetable",
-   "dresser",
-   "sofa"
+   "dresser"
   ],
   "target": "book"
  },
  "train/pick_and_place_simple-Box-None-Sofa-220/trial_T20190907_165527_462462": {
   "holding": [
-   "coffeetable",
-   "sofa"
+   "coffeetable"
   ],
   "target": "box"
  },
  "train/pick_and_place_simple-CD-None-DiningTable-311/trial_T20190908_071404_028986": {
   "holding": [
-   "diningtable",
    "dresser"
   ],
   "target": "cd"
@@ -392,14 +383,12 @@
  "train/pick_and_place_simple-CD-None-Dresser-323/trial_T20190908_005459_168199": {
   "holding": [
    "desk",
-   "dresser",
    "garbagecan"
   ],
   "target": "cd"
  },
  "train/pick_and_place_simple-Candle-None-CounterTop-411/trial_T20190906_200853_771692": {
   "holding": [
-   "countertop",
    "drawer",
    "toilet"
   ],
@@ -407,37 +396,32 @@
  },
  "train/pick_and_place_simple-Candle-None-Dresser-413/trial_T20190909_040707_760902": {
   "holding": [
-   "dresser",
    "toilet"
   ],
   "target": "candle"
  },
  "train/pick_and_place_simple-Candle-None-Toilet-405/trial_T20190908_131501_794150": {
   "holding": [
-   "countertop",
-   "toilet"
+   "countertop"
   ],
   "target": "candle"
  },
  "train/pick_and_place_simple-Candle-None-Toilet-409/trial_T20190908_142223_955072": {
   "holding": [
-   "countertop",
-   "toilet"
+   "countertop"
   ],
   "target": "candle"
  },
  "train/pick_and_place_simple-CellPhone-None-Shelf-313/trial_T20190908_123742_719248": {
   "holding": [
    "bed",
-   "desk",
-   "shelf"
+   "desk"
   ],
   "target": "cellphone"
  },
  "train/pick_and_place_simple-Cloth-None-CounterTop-414/trial_T20190909_065033_930964": {
   "holding": [
    "cabinet",
-   "countertop",
    "drawer",
    "sinkbasin"
   ],
@@ -445,7 +429,6 @@
  },
  "train/pick_and_place_simple-CreditCard-None-Shelf-316/trial_T20190909_092906_834375": {
   "holding": [
-   "shelf",
    "sidetable"
   ],
   "target": "creditcard"
@@ -454,14 +437,12 @@
   "holding": [
    "coffeetable",
    "shelf",
-   "sofa",
    "tvstand"
   ],
   "target": "creditcard"
  },
  "train/pick_and_place_simple-DishSponge-None-Cabinet-5/trial_T20190906_192916_142208": {
   "holding": [
-   "cabinet",
    "countertop",
    "garbagecan"
   ],
@@ -469,42 +450,36 @@
  },
  "train/pick_and_place_simple-HandTowel-None-Cabinet-412/trial_T20190906_200550_674090": {
   "holding": [
-   "cabinet",
    "handtowelholder"
   ],
   "target": "handtowel"
  },
  "train/pick_and_place_simple-HandTowel-None-CounterTop-416/trial_T20190909_045148_475019": {
   "holding": [
-   "countertop",
    "handtowelholder"
   ],
   "target": "handtowel"
  },
  "train/pick_and_place_simple-HandTowel-None-GarbageCan-416/trial_T20190908_234733_986177": {
   "holding": [
-   "garbagecan",
    "handtowelholder"
   ],
   "target": "handtowel"
  },
  "train/pick_and_place_simple-HandTowel-None-Toilet-420/trial_T20190908_120310_753481": {
   "holding": [
-   "handtowelholder",
-   "toilet"
+   "handtowelholder"
   ],
   "target": "handtowel"
  },
  "train/pick_and_place_simple-Kettle-None-Shelf-1/trial_T20190907_011745_444370": {
   "holding": [
-   "shelf",
    "stoveburner"
   ],
   "target": "kettle"
  },
  "train/pick_and_place_simple-KeyChain-None-Desk-310/trial_T20190908_124631_281710": {
   "holding": [
-   "desk",
    "shelf",
    "sidetable"
   ],
@@ -512,7 +487,6 @@
  },
  "train/pick_and_place_simple-KeyChain-None-Dresser-217/trial_T20190910_203234_912024": {
   "holding": [
-   "dresser",
    "sidetable",
    "sofa"
   ],
@@ -520,14 +494,12 @@
  },
  "train/pick_and_place_simple-KeyChain-None-Sofa-228/trial_T20190908_122625_912366": {
   "holding": [
-   "sidetable",
-   "sofa"
+   "sidetable"
   ],
   "target": "keychain"
  },
  "train/pick_and_place_simple-Laptop-None-Ottoman-210/trial_T20190909_021456_923505": {
   "holding": [
-   "ottoman",
    "sofa"
   ],
   "target": "laptop"
@@ -535,7 +507,6 @@
  "train/pick_and_place_simple-Newspaper-None-GarbageCan-214/trial_T20190907_181235_772324": {
   "holding": [
    "coffeetable",
-   "garbagecan",
    "shelf",
    "sofa"
   ],
@@ -543,14 +514,12 @@
  },
  "train/pick_and_place_simple-Pencil-None-SideTable-309/trial_T20190909_064648_618132": {
   "holding": [
-   "desk",
-   "sidetable"
+   "desk"
   ],
   "target": "pencil"
  },
  "train/pick_and_place_simple-Pillow-None-ArmChair-206/trial_T20190909_011712_191509": {
   "holding": [
-   "armchair",
    "sofa"
   ],
   "target": "pillow"
@@ -559,88 +528,76 @@
   "holding": [
    "countertop",
    "garbagecan",
-   "microwave",
    "sinkbasin"
   ],
   "target": "potato"
  },
  "train/pick_and_place_simple-RemoteControl-None-Dresser-217/trial_T20190909_053743_317534": {
   "holding": [
-   "coffeetable",
-   "dresser"
+   "coffeetable"
   ],
   "target": "remotecontrol"
  },
  "train/pick_and_place_simple-RemoteControl-None-Dresser-311/trial_T20190907_154851_086393": {
   "holding": [
    "armchair",
-   "countertop",
-   "dresser"
+   "countertop"
   ],
   "target": "remotecontrol"
  },
  "train/pick_and_place_simple-SoapBar-None-Drawer-409/trial_T20190909_100440_807536": {
   "holding": [
-   "drawer",
    "toilet"
   ],
   "target": "soapbar"
  },
  "train/pick_and_place_simple-SoapBottle-None-GarbageCan-11/trial_T20190908_175640_840876": {
   "holding": [
-   "diningtable",
-   "garbagecan"
+   "diningtable"
   ],
   "target": "soapbottle"
  },
  "train/pick_and_place_simple-SoapBottle-None-Toilet-412/trial_T20190908_123003_385685": {
   "holding": [
    "cabinet",
-   "countertop",
-   "toilet"
+   "countertop"
   ],
   "target": "soapbottle"
  },
  "train/pick_and_place_simple-SprayBottle-None-Drawer-423/trial_T20190909_071924_418051": {
   "holding": [
    "countertop",
-   "drawer",
    "toilet"
   ],
   "target": "spraybottle"
  },
  "train/pick_and_place_simple-SprayBottle-None-Toilet-405/trial_T20190908_021323_460782": {
   "holding": [
-   "countertop",
-   "toilet"
+   "countertop"
   ],
   "target": "spraybottle"
  },
  "train/pick_and_place_simple-SprayBottle-None-Toilet-411/trial_T20190909_110920_840864": {
   "holding": [
-   "countertop",
-   "toilet"
+   "countertop"
   ],
   "target": "spraybottle"
  },
  "train/pick_and_place_simple-Statue-None-Dresser-319/trial_T20190909_122415_877633": {
   "holding": [
-   "dresser",
    "shelf"
   ],
   "target": "statue"
  },
  "train/pick_and_place_simple-TissueBox-None-SideTable-229/trial_T20190908_114048_231845": {
   "holding": [
-   "coffeetable",
-   "sidetable"
+   "coffeetable"
   ],
   "target": "tissuebox"
  },
  "train/pick_and_place_simple-ToiletPaper-None-GarbageCan-403/trial_T20190907_034554_937587": {
   "holding": [
    "countertop",
-   "garbagecan",
    "toiletpaperhanger"
   ],
   "target": "toiletpaper"
@@ -648,7 +605,6 @@
  "train/pick_and_place_simple-ToiletPaper-None-GarbageCan-416/trial_T20190906_202053_549622": {
   "holding": [
    "countertop",
-   "garbagecan",
    "toilet"
   ],
   "target": "toiletpaper"
@@ -657,24 +613,21 @@
   "holding": [
    "countertop",
    "shelf",
-   "toilet",
-   "toiletpaperhanger"
+   "toilet"
   ],
   "target": "toiletpaper"
  },
  "train/pick_and_place_simple-ToiletPaper-None-ToiletPaperHanger-417/trial_T20190908_185320_708158": {
   "holding": [
    "cabinet",
-   "countertop",
-   "toiletpaperhanger"
+   "countertop"
   ],
   "target": "toiletpaper"
  },
  "train/pick_clean_then_place_in_recep-Bowl-None-Microwave-30/trial_T20190907_063817_005458": {
   "holding": [
    "cabinet",
-   "countertop",
-   "microwave"
+   "countertop"
   ],
   "target": "bowl"
  },
@@ -686,8 +639,7 @@
  },
  "train/pick_clean_then_place_in_recep-ButterKnife-None-SideTable-21/trial_T20190907_162219_906540": {
   "holding": [
-   "diningtable",
-   "sidetable"
+   "diningtable"
   ],
   "target": "butterknife"
  },
@@ -701,8 +653,7 @@
  "train/pick_clean_then_place_in_recep-Cloth-None-Drawer-415/trial_T20190906_190118_700255": {
   "holding": [
    "bathtubbasin",
-   "countertop",
-   "drawer"
+   "countertop"
   ],
   "target": "cloth"
  },
@@ -716,8 +667,7 @@
  "train/pick_clean_then_place_in_recep-Cloth-None-Toilet-408/trial_T20190906_221323_589436": {
   "holding": [
    "bathtubbasin",
-   "cabinet",
-   "toilet"
+   "cabinet"
   ],
   "target": "cloth"
  },
@@ -725,14 +675,12 @@
   "holding": [
    "bathtubbasin",
    "countertop",
-   "drawer",
-   "toilet"
+   "drawer"
   ],
   "target": "cloth"
  },
  "train/pick_clean_then_place_in_recep-Cup-None-Cabinet-6/trial_T20190908_165804_877612": {
   "holding": [
-   "cabinet",
    "fridge"
   ],
   "target": "cup"
@@ -747,7 +695,6 @@
  },
  "train/pick_clean_then_place_in_recep-DishSponge-None-Drawer-427/trial_T20190909_095203_563442": {
   "holding": [
-   "drawer",
    "toilet"
   ],
   "target": "dishsponge"
@@ -769,8 +716,7 @@
  "train/pick_clean_then_place_in_recep-Fork-None-Drawer-11/trial_T20190907_145818_110719": {
   "holding": [
    "countertop",
-   "diningtable",
-   "drawer"
+   "diningtable"
   ],
   "target": "fork"
  },
@@ -788,7 +734,6 @@
  },
  "train/pick_clean_then_place_in_recep-Kettle-None-DiningTable-7/trial_T20190907_144338_014196": {
   "holding": [
-   "diningtable",
    "stoveburner"
   ],
   "target": "kettle"
@@ -802,21 +747,18 @@
  },
  "train/pick_clean_then_place_in_recep-Knife-None-DiningTable-15/trial_T20190908_162517_931841": {
   "holding": [
-   "countertop",
-   "diningtable"
+   "countertop"
   ],
   "target": "knife"
  },
  "train/pick_clean_then_place_in_recep-Knife-None-Drawer-22/trial_T20190908_093833_553092": {
   "holding": [
-   "countertop",
-   "drawer"
+   "countertop"
   ],
   "target": "knife"
  },
  "train/pick_clean_then_place_in_recep-Ladle-None-Cabinet-16/trial_T20190907_052726_618967": {
   "holding": [
-   "cabinet",
    "countertop",
    "diningtable"
   ],
@@ -846,14 +788,12 @@
  "train/pick_clean_then_place_in_recep-Ladle-None-Drawer-4/trial_T20190908_180801_677907": {
   "holding": [
    "countertop",
-   "diningtable",
-   "drawer"
+   "diningtable"
   ],
   "target": "ladle"
  },
  "train/pick_clean_then_place_in_recep-Lettuce-None-CounterTop-15/trial_T20190907_070133_566817": {
   "holding": [
-   "countertop",
    "diningtable"
   ],
   "target": "lettuce"
@@ -896,8 +836,7 @@
  "train/pick_clean_then_place_in_recep-Plate-None-Shelf-1/trial_T20190907_114549_185841": {
   "holding": [
    "cabinet",
-   "fridge",
-   "shelf"
+   "fridge"
   ],
   "target": "plate"
  },
@@ -910,16 +849,14 @@
  },
  "train/pick_clean_then_place_in_recep-Pot-None-StoveBurner-4/trial_T20190907_151432_288408": {
   "holding": [
-   "diningtable",
-   "stoveburner"
+   "diningtable"
   ],
   "target": "pot"
  },
  "train/pick_clean_then_place_in_recep-Potato-None-Fridge-17/trial_T20190909_135724_571540": {
   "holding": [
    "countertop",
-   "diningtable",
-   "fridge"
+   "diningtable"
   ],
   "target": "potato"
  },
@@ -940,15 +877,13 @@
  "train/pick_clean_then_place_in_recep-Potato-None-Microwave-6/trial_T20190907_182203_379754": {
   "holding": [
    "countertop",
-   "fridge",
-   "microwave"
+   "fridge"
   ],
   "target": "potato"
  },
  "train/pick_clean_then_place_in_recep-Potato-None-SideTable-21/trial_T20190906_192500_491052": {
   "holding": [
-   "microwave",
-   "sidetable"
+   "microwave"
   ],
   "target": "potato"
  },
@@ -962,14 +897,12 @@
  },
  "train/pick_clean_then_place_in_recep-SoapBar-None-Cart-401/trial_T20190906_183132_047199": {
   "holding": [
-   "cart",
    "shelf"
   ],
   "target": "soapbar"
  },
  "train/pick_clean_then_place_in_recep-SoapBar-None-Drawer-409/trial_T20190907_040400_932831": {
   "holding": [
-   "drawer",
    "toilet"
   ],
   "target": "soapbar"
@@ -977,22 +910,19 @@
  "train/pick_clean_then_place_in_recep-SoapBar-None-GarbageCan-406/trial_T20190907_015846_164761": {
   "holding": [
    "bathtubbasin",
-   "countertop",
-   "garbagecan"
+   "countertop"
   ],
   "target": "soapbar"
  },
  "train/pick_clean_then_place_in_recep-SoapBar-None-GarbageCan-416/trial_T20190907_024631_400025": {
   "holding": [
-   "countertop",
-   "garbagecan"
+   "countertop"
   ],
   "target": "soapbar"
  },
  "train/pick_clean_then_place_in_recep-SoapBar-None-Toilet-419/trial_T20190907_005259_630711": {
   "holding": [
-   "sidetable",
-   "toilet"
+   "sidetable"
   ],
   "target": "soapbar"
  },
@@ -1012,15 +942,13 @@
  },
  "train/pick_clean_then_place_in_recep-Spatula-None-Drawer-22/trial_T20190907_145107_155555": {
   "holding": [
-   "countertop",
-   "drawer"
+   "countertop"
   ],
   "target": "spatula"
  },
  "train/pick_clean_then_place_in_recep-Spatula-None-SideTable-3/trial_T20190907_195009_657003": {
   "holding": [
-   "countertop",
-   "sidetable"
+   "countertop"
   ],
   "target": "spatula"
  },
@@ -1032,8 +960,7 @@
  },
  "train/pick_clean_then_place_in_recep-Spoon-None-Drawer-8/trial_T20190907_151947_378545": {
   "holding": [
-   "countertop",
-   "drawer"
+   "countertop"
   ],
   "target": "spoon"
  },
@@ -1047,8 +974,7 @@
  },
  "train/pick_clean_then_place_in_recep-Tomato-None-Microwave-15/trial_T20190908_180523_579767": {
   "holding": [
-   "countertop",
-   "microwave"
+   "countertop"
   ],
   "target": "tomato"
  },
@@ -1062,14 +988,12 @@
  "train/pick_cool_then_place_in_recep-Apple-None-Microwave-12/trial_T20190911_003046_688848": {
   "holding": [
    "countertop",
-   "garbagecan",
-   "microwave"
+   "garbagecan"
   ],
   "target": "apple"
  },
  "train/pick_cool_then_place_in_recep-Bowl-None-Cabinet-2/trial_T20190907_021137_330453": {
   "holding": [
-   "cabinet",
    "countertop",
    "sinkbasin"
   ],
@@ -1084,22 +1008,19 @@
  },
  "train/pick_cool_then_place_in_recep-Bread-None-CounterTop-15/trial_T20190909_085557_322273": {
   "holding": [
-   "countertop",
    "diningtable"
   ],
   "target": "bread"
  },
  "train/pick_cool_then_place_in_recep-Bread-None-DiningTable-11/trial_T20190908_005202_990135": {
   "holding": [
-   "countertop",
-   "diningtable"
+   "countertop"
   ],
   "target": "bread"
  },
  "train/pick_cool_then_place_in_recep-Bread-None-DiningTable-15/trial_T20190908_181414_686376": {
   "holding": [
    "countertop",
-   "diningtable",
    "garbagecan"
   ],
   "target": "bread"
@@ -1112,7 +1033,6 @@
  },
  "train/pick_cool_then_place_in_recep-Cup-None-Microwave-14/trial_T20190908_093224_944397": {
   "holding": [
-   "microwave",
    "sinkbasin"
   ],
   "target": "cup"
@@ -1126,7 +1046,6 @@
  },
  "train/pick_cool_then_place_in_recep-Egg-None-CounterTop-27/trial_T20190909_002151_489665": {
   "holding": [
-   "countertop",
    "diningtable"
   ],
   "target": "egg"
@@ -1141,21 +1060,18 @@
  },
  "train/pick_cool_then_place_in_recep-Egg-None-Microwave-18/trial_T20190909_113701_595505": {
   "holding": [
-   "countertop",
-   "microwave"
+   "countertop"
   ],
   "target": "egg"
  },
  "train/pick_cool_then_place_in_recep-Egg-None-Microwave-5/trial_T20190908_005859_323253": {
   "holding": [
-   "countertop",
-   "microwave"
+   "countertop"
   ],
   "target": "egg"
  },
  "train/pick_cool_then_place_in_recep-Lettuce-None-CounterTop-25/trial_T20190908_044657_062457": {
   "holding": [
-   "countertop",
    "garbagecan",
    "sinkbasin"
   ],
@@ -1195,14 +1111,12 @@
  },
  "train/pick_cool_then_place_in_recep-Lettuce-None-GarbageCan-20/trial_T20190907_204440_642169": {
   "holding": [
-   "countertop",
-   "garbagecan"
+   "countertop"
   ],
   "target": "lettuce"
  },
  "train/pick_cool_then_place_in_recep-Mug-None-Cabinet-1/trial_T20190907_162048_678475": {
   "holding": [
-   "cabinet",
    "coffeemachine",
    "countertop",
    "microwave",
@@ -1228,7 +1142,6 @@
  },
  "train/pick_cool_then_place_in_recep-Mug-None-CoffeeMachine-2/trial_T20190907_044207_650433": {
   "holding": [
-   "coffeemachine",
    "countertop",
    "sinkbasin"
   ],
@@ -1236,7 +1149,6 @@
  },
  "train/pick_cool_then_place_in_recep-Mug-None-CoffeeMachine-20/trial_T20190906_161400_720379": {
   "holding": [
-   "coffeemachine",
    "shelf"
   ],
   "target": "mug"
@@ -1249,7 +1161,6 @@
  },
  "train/pick_cool_then_place_in_recep-Mug-None-CoffeeMachine-24/trial_T20190907_185942_820847": {
   "holding": [
-   "coffeemachine",
    "countertop"
   ],
   "target": "mug"
@@ -1257,7 +1168,6 @@
  "train/pick_cool_then_place_in_recep-Mug-None-CoffeeMachine-30/trial_T20190907_152956_792394": {
   "holding": [
    "cabinet",
-   "coffeemachine",
    "microwave"
   ],
   "target": "mug"
@@ -1273,22 +1183,19 @@
   "holding": [
    "coffeemachine",
    "countertop",
-   "microwave",
-   "shelf"
+   "microwave"
   ],
   "target": "mug"
  },
  "train/pick_cool_then_place_in_recep-Mug-None-Shelf-7/trial_T20190908_193123_092416": {
   "holding": [
    "cabinet",
-   "diningtable",
-   "shelf"
+   "diningtable"
   ],
   "target": "mug"
  },
  "train/pick_cool_then_place_in_recep-Pan-None-Cabinet-5/trial_T20190919_044853_269939": {
   "holding": [
-   "cabinet",
    "countertop",
    "stoveburner"
   ],
@@ -1296,21 +1203,18 @@
  },
  "train/pick_cool_then_place_in_recep-Pan-None-CounterTop-12/trial_T20190908_062417_287639": {
   "holding": [
-   "countertop",
    "stoveburner"
   ],
   "target": "pan"
  },
  "train/pick_cool_then_place_in_recep-Pan-None-CounterTop-7/trial_T20190918_191742_101104": {
   "holding": [
-   "countertop",
    "stoveburner"
   ],
   "target": "pan"
  },
  "train/pick_cool_then_place_in_recep-Pan-None-DiningTable-21/trial_T20190909_015404_512086": {
   "holding": [
-   "diningtable",
    "stoveburner"
   ],
   "target": "pan"
@@ -1318,23 +1222,20 @@
  "train/pick_cool_then_place_in_recep-Pan-None-StoveBurner-16/trial_T20190907_103940_774938": {
   "holding": [
    "cabinet",
-   "countertop",
-   "stoveburner"
+   "countertop"
   ],
   "target": "pan"
  },
  "train/pick_cool_then_place_in_recep-Plate-None-Microwave-7/trial_T20190909_130643_778745": {
   "holding": [
    "cabinet",
-   "countertop",
-   "microwave"
+   "countertop"
   ],
   "target": "plate"
  },
  "train/pick_cool_then_place_in_recep-Plate-None-Shelf-7/trial_T20190907_124821_318217": {
   "holding": [
-   "microwave",
-   "shelf"
+   "microwave"
   ],
   "target": "plate"
  },
@@ -1347,35 +1248,30 @@
  },
  "train/pick_cool_then_place_in_recep-Pot-None-CounterTop-24/trial_T20190909_012033_758096": {
   "holding": [
-   "countertop",
    "stoveburner"
   ],
   "target": "pot"
  },
  "train/pick_cool_then_place_in_recep-Pot-None-DiningTable-23/trial_T20190909_023542_512588": {
   "holding": [
-   "diningtable",
    "stoveburner"
   ],
   "target": "pot"
  },
  "train/pick_cool_then_place_in_recep-Pot-None-DiningTable-24/trial_T20190908_111415_336140": {
   "holding": [
-   "diningtable",
    "stoveburner"
   ],
   "target": "pot"
  },
  "train/pick_cool_then_place_in_recep-Pot-None-Shelf-7/trial_T20190907_025034_867100": {
   "holding": [
-   "countertop",
-   "shelf"
+   "countertop"
   ],
   "target": "pot"
  },
  "train/pick_cool_then_place_in_recep-Potato-None-DiningTable-27/trial_T20190908_204107_992431": {
   "holding": [
-   "diningtable",
    "microwave"
   ],
   "target": "potato"
@@ -1383,7 +1279,6 @@
  "train/pick_cool_then_place_in_recep-Potato-None-Microwave-25/trial_T20190910_225355_685877": {
   "holding": [
    "countertop",
-   "microwave",
    "sinkbasin"
   ],
   "target": "potato"
@@ -1397,15 +1292,13 @@
  },
  "train/pick_cool_then_place_in_recep-Tomato-None-Microwave-17/trial_T20190912_065518_499928": {
   "holding": [
-   "countertop",
-   "microwave"
+   "countertop"
   ],
   "target": "tomato"
  },
  "train/pick_cool_then_place_in_recep-Tomato-None-Microwave-27/trial_T20190909_145219_968884": {
   "holding": [
-   "diningtable",
-   "microwave"
+   "diningtable"
   ],
   "target": "tomato"
  },
@@ -1418,7 +1311,6 @@
  },
  "train/pick_heat_then_place_in_recep-Apple-None-Fridge-14/trial_T20190907_085309_386416": {
   "holding": [
-   "fridge",
    "garbagecan",
    "sinkbasin"
   ],
@@ -1427,7 +1319,6 @@
  "train/pick_heat_then_place_in_recep-Apple-None-Fridge-25/trial_T20190908_050852_487447": {
   "holding": [
    "countertop",
-   "fridge",
    "garbagecan"
   ],
   "target": "apple"
@@ -1456,7 +1347,6 @@
  },
  "train/pick_heat_then_place_in_recep-Cup-None-Cabinet-15/trial_T20190908_055611_176313": {
   "holding": [
-   "cabinet",
    "countertop",
    "fridge"
   ],
@@ -1464,7 +1354,6 @@
  },
  "train/pick_heat_then_place_in_recep-Cup-None-Cabinet-18/trial_T20190907_150623_388922": {
   "holding": [
-   "cabinet",
    "countertop",
    "diningtable"
   ],
@@ -1480,7 +1369,6 @@
  },
  "train/pick_heat_then_place_in_recep-Cup-None-Cabinet-27/trial_T20190908_124007_307383": {
   "holding": [
-   "cabinet",
    "countertop",
    "fridge"
   ],
@@ -1505,15 +1393,13 @@
   "holding": [
    "cabinet",
    "countertop",
-   "diningtable",
-   "shelf"
+   "diningtable"
   ],
   "target": "cup"
  },
  "train/pick_heat_then_place_in_recep-Egg-None-DiningTable-15/trial_T20190908_042252_784209": {
   "holding": [
    "countertop",
-   "diningtable",
    "fridge",
    "garbagecan"
   ],
@@ -1535,15 +1421,13 @@
  },
  "train/pick_heat_then_place_in_recep-Egg-None-GarbageCan-11/trial_T20190908_220027_082582": {
   "holding": [
-   "fridge",
-   "garbagecan"
+   "fridge"
   ],
   "target": "egg"
  },
  "train/pick_heat_then_place_in_recep-Egg-None-GarbageCan-2/trial_T20190909_101236_908258": {
   "holding": [
-   "countertop",
-   "garbagecan"
+   "countertop"
   ],
   "target": "egg"
  },
@@ -1556,21 +1440,18 @@
  },
  "train/pick_heat_then_place_in_recep-Mug-None-Cabinet-11/trial_T20190908_074036_014884": {
   "holding": [
-   "cabinet",
    "countertop"
   ],
   "target": "mug"
  },
  "train/pick_heat_then_place_in_recep-Mug-None-Cabinet-20/trial_T20190908_230106_156334": {
   "holding": [
-   "cabinet",
    "shelf"
   ],
   "target": "mug"
  },
  "train/pick_heat_then_place_in_recep-Mug-None-Cabinet-21/trial_T20190909_063742_966855": {
   "holding": [
-   "cabinet",
    "coffeemachine"
   ],
   "target": "mug"
@@ -1601,21 +1482,18 @@
  },
  "train/pick_heat_then_place_in_recep-Mug-None-CoffeeMachine-21/trial_T20190908_192915_554153": {
   "holding": [
-   "coffeemachine",
    "fridge"
   ],
   "target": "mug"
  },
  "train/pick_heat_then_place_in_recep-Mug-None-CoffeeMachine-22/trial_T20190906_184715_596294": {
   "holding": [
-   "cabinet",
-   "coffeemachine"
+   "cabinet"
   ],
   "target": "mug"
  },
  "train/pick_heat_then_place_in_recep-Mug-None-CoffeeMachine-28/trial_T20190907_190721_183592": {
   "holding": [
-   "coffeemachine",
    "diningtable",
    "sidetable"
   ],
@@ -1623,7 +1501,6 @@
  },
  "train/pick_heat_then_place_in_recep-Mug-None-CoffeeMachine-7/trial_T20190908_123421_558588": {
   "holding": [
-   "coffeemachine",
    "fridge"
   ],
   "target": "mug"
@@ -1632,8 +1509,7 @@
   "holding": [
    "coffeemachine",
    "countertop",
-   "fridge",
-   "shelf"
+   "fridge"
   ],
   "target": "mug"
  },
@@ -1641,16 +1517,14 @@
   "holding": [
    "cabinet",
    "diningtable",
-   "fridge",
-   "sidetable"
+   "fridge"
   ],
   "target": "mug"
  },
  "train/pick_heat_then_place_in_recep-Mug-None-SideTable-3/trial_T20190908_231821_066769": {
   "holding": [
    "coffeemachine",
-   "countertop",
-   "sidetable"
+   "countertop"
   ],
   "target": "mug"
  },
@@ -1664,7 +1538,6 @@
  "train/pick_heat_then_place_in_recep-Plate-None-DiningTable-7/trial_T20190907_223811_005665": {
   "holding": [
    "cabinet",
-   "diningtable",
    "sinkbasin"
   ],
   "target": "plate"
@@ -1686,8 +1559,7 @@
  },
  "train/pick_heat_then_place_in_recep-Potato-None-Fridge-2/trial_T20190909_030755_987481": {
   "holding": [
-   "countertop",
-   "fridge"
+   "countertop"
   ],
   "target": "potato"
  },
@@ -1701,7 +1573,6 @@
  },
  "train/pick_heat_then_place_in_recep-Potato-None-Fridge-5/trial_T20190908_140513_739727": {
   "holding": [
-   "fridge",
    "garbagecan",
    "sinkbasin"
   ],
@@ -1711,7 +1582,6 @@
   "holding": [
    "countertop",
    "fridge",
-   "garbagecan",
    "sinkbasin"
   ],
   "target": "potato"
@@ -1756,15 +1626,13 @@
  },
  "train/pick_heat_then_place_in_recep-Tomato-None-DiningTable-17/trial_T20190909_042742_043093": {
   "holding": [
-   "countertop",
-   "diningtable"
+   "countertop"
   ],
   "target": "tomato"
  },
  "train/pick_heat_then_place_in_recep-Tomato-None-Fridge-12/trial_T20190906_190441_327141": {
   "holding": [
-   "countertop",
-   "fridge"
+   "countertop"
   ],
   "target": "tomato"
  },
@@ -1785,14 +1653,12 @@
  },
  "train/pick_two_obj_and_place-Book-None-Bed-316/trial_T20190909_035400_112966": {
   "holding": [
-   "bed",
    "desk"
   ],
   "target": "book"
  },
  "train/pick_two_obj_and_place-CD-None-Desk-328/trial_T20190919_024512_841562": {
   "holding": [
-   "desk",
    "drawer",
    "sidetable"
   ],
@@ -1802,21 +1668,18 @@
   "holding": [
    "dresser",
    "garbagecan",
-   "safe",
    "sidetable"
   ],
   "target": "cd"
  },
  "train/pick_two_obj_and_place-CD-None-Shelf-326/trial_T20190908_173730_034983": {
   "holding": [
-   "diningtable",
-   "shelf"
+   "diningtable"
   ],
   "target": "cd"
  },
  "train/pick_two_obj_and_place-Candle-None-Cabinet-428/trial_T20190909_053754_615376": {
   "holding": [
-   "cabinet",
    "countertop",
    "toilet"
   ],
@@ -1824,7 +1687,6 @@
  },
  "train/pick_two_obj_and_place-CellPhone-None-Bed-312/trial_T20190907_035023_577812": {
   "holding": [
-   "bed",
    "desk",
    "shelf"
   ],
@@ -1833,7 +1695,6 @@
  "train/pick_two_obj_and_place-CellPhone-None-Bed-322/trial_T20190906_181221_374535": {
   "holding": [
    "armchair",
-   "bed",
    "dresser"
   ],
   "target": "cellphone"
@@ -1841,7 +1702,6 @@
  "train/pick_two_obj_and_place-CellPhone-None-Desk-312/trial_T20190908_122207_451470": {
   "holding": [
    "bed",
-   "desk",
    "shelf"
   ],
   "target": "cellphone"
@@ -1849,14 +1709,12 @@
  "train/pick_two_obj_and_place-CellPhone-None-Drawer-324/trial_T20190907_212128_687407": {
   "holding": [
    "bed",
-   "drawer",
    "dresser"
   ],
   "target": "cellphone"
  },
  "train/pick_two_obj_and_place-CreditCard-None-ArmChair-209/trial_T20190909_024833_526897": {
   "holding": [
-   "armchair",
    "dresser",
    "sidetable",
    "sofa"
@@ -1865,7 +1723,6 @@
  },
  "train/pick_two_obj_and_place-CreditCard-None-ArmChair-214/trial_T20190909_033000_959343": {
   "holding": [
-   "armchair",
    "shelf",
    "sidetable",
    "sofa"
@@ -1874,7 +1731,6 @@
  },
  "train/pick_two_obj_and_place-CreditCard-None-ArmChair-227/trial_T20190907_075543_765808": {
   "holding": [
-   "armchair",
    "diningtable",
    "sofa"
   ],
@@ -1882,7 +1738,6 @@
  },
  "train/pick_two_obj_and_place-CreditCard-None-CoffeeTable-217/trial_T20190909_053611_198561": {
   "holding": [
-   "coffeetable",
    "dresser",
    "sidetable",
    "sofa"
@@ -1892,14 +1747,12 @@
  "train/pick_two_obj_and_place-CreditCard-None-DiningTable-311/trial_T20190908_072922_474814": {
   "holding": [
    "armchair",
-   "diningtable",
    "dresser"
   ],
   "target": "creditcard"
  },
  "train/pick_two_obj_and_place-Cup-None-CounterTop-4/trial_T20190908_095149_466906": {
   "holding": [
-   "countertop",
    "fridge",
    "sinkbasin"
   ],
@@ -1907,14 +1760,12 @@
  },
  "train/pick_two_obj_and_place-DishSponge-None-Cart-430/trial_T20190908_123550_524298": {
   "holding": [
-   "cart",
    "countertop"
   ],
   "target": "dishsponge"
  },
  "train/pick_two_obj_and_place-HandTowel-None-CounterTop-409/trial_T20190909_065422_153174": {
   "holding": [
-   "countertop",
    "handtowelholder"
   ],
   "target": "handtowel"
@@ -1922,14 +1773,12 @@
  "train/pick_two_obj_and_place-Kettle-None-DiningTable-18/trial_T20190906_233847_462015": {
   "holding": [
    "cabinet",
-   "diningtable",
    "stoveburner"
   ],
   "target": "kettle"
  },
  "train/pick_two_obj_and_place-KeyChain-None-Drawer-317/trial_T20190912_073129_052747": {
   "holding": [
-   "drawer",
    "dresser"
   ],
   "target": "keychain"
@@ -1937,29 +1786,25 @@
  "train/pick_two_obj_and_place-KeyChain-None-Safe-204/trial_T20190906_190138_748596": {
   "holding": [
    "desk",
-   "diningtable",
-   "safe"
+   "diningtable"
   ],
   "target": "keychain"
  },
  "train/pick_two_obj_and_place-KeyChain-None-SideTable-322/trial_T20190909_095643_442738": {
   "holding": [
    "drawer",
-   "dresser",
-   "sidetable"
+   "dresser"
   ],
   "target": "keychain"
  },
  "train/pick_two_obj_and_place-Newspaper-None-ArmChair-216/trial_T20190907_074113_192109": {
   "holding": [
-   "armchair",
    "sidetable"
   ],
   "target": "newspaper"
  },
  "train/pick_two_obj_and_place-Newspaper-None-ArmChair-230/trial_T20190908_001805_404666": {
   "holding": [
-   "armchair",
    "coffeetable",
    "diningtable"
   ],
@@ -1968,7 +1813,6 @@
  "train/pick_two_obj_and_place-Newspaper-None-CoffeeTable-222/trial_T20190908_205451_924838": {
   "holding": [
    "armchair",
-   "coffeetable",
    "sidetable"
   ],
   "target": "newspaper"
@@ -1976,22 +1820,19 @@
  "train/pick_two_obj_and_place-Newspaper-None-Sofa-214/trial_T20190909_102510_153948": {
   "holding": [
    "coffeetable",
-   "shelf",
-   "sofa"
+   "shelf"
   ],
   "target": "newspaper"
  },
  "train/pick_two_obj_and_place-Pen-None-Drawer-311/trial_T20190908_072309_675103": {
   "holding": [
    "diningtable",
-   "drawer",
    "sidetable"
   ],
   "target": "pen"
  },
  "train/pick_two_obj_and_place-Pencil-None-Desk-313/trial_T20190906_200931_060619": {
   "holding": [
-   "desk",
    "drawer",
    "shelf",
    "sidetable"
@@ -2000,21 +1841,18 @@
  },
  "train/pick_two_obj_and_place-PepperShaker-None-Cabinet-8/trial_T20190912_115301_827103": {
   "holding": [
-   "cabinet",
    "countertop"
   ],
   "target": "peppershaker"
  },
  "train/pick_two_obj_and_place-PepperShaker-None-SideTable-28/trial_T20190908_021522_563008": {
   "holding": [
-   "diningtable",
-   "sidetable"
+   "diningtable"
   ],
   "target": "peppershaker"
  },
  "train/pick_two_obj_and_place-Pillow-None-ArmChair-321/trial_T20190907_121714_804185": {
   "holding": [
-   "armchair",
    "bed"
   ],
   "target": "pillow"
@@ -2022,21 +1860,18 @@
  "train/pick_two_obj_and_place-Pillow-None-Ottoman-208/trial_T20190908_091434_545645": {
   "holding": [
    "armchair",
-   "ottoman",
    "sofa"
   ],
   "target": "pillow"
  },
  "train/pick_two_obj_and_place-Plate-None-CoffeeTable-201/trial_T20190918_172828_710071": {
   "holding": [
-   "coffeetable",
    "diningtable"
   ],
   "target": "plate"
  },
  "train/pick_two_obj_and_place-RemoteControl-None-ArmChair-208/trial_T20190908_000931_826783": {
   "holding": [
-   "armchair",
    "diningtable",
    "shelf",
    "sidetable"
@@ -2045,7 +1880,6 @@
  },
  "train/pick_two_obj_and_place-RemoteControl-None-ArmChair-217/trial_T20190909_115806_934559": {
   "holding": [
-   "armchair",
    "coffeetable",
    "dresser",
    "sofa"
@@ -2054,7 +1888,6 @@
  },
  "train/pick_two_obj_and_place-RemoteControl-None-CoffeeTable-227/trial_T20190909_011214_257663": {
   "holding": [
-   "coffeetable",
    "diningtable",
    "sofa"
   ],
@@ -2062,22 +1895,19 @@
  },
  "train/pick_two_obj_and_place-RemoteControl-None-Sofa-206/trial_T20190909_095001_569701": {
   "holding": [
-   "coffeetable",
-   "sofa"
+   "coffeetable"
   ],
   "target": "remotecontrol"
  },
  "train/pick_two_obj_and_place-RemoteControl-None-Sofa-228/trial_T20190908_130719_888576": {
   "holding": [
    "coffeetable",
-   "diningtable",
-   "sofa"
+   "diningtable"
   ],
   "target": "remotecontrol"
  },
  "train/pick_two_obj_and_place-SaltShaker-None-Cabinet-21/trial_T20190909_020655_692488": {
   "holding": [
-   "cabinet",
    "countertop",
    "diningtable"
   ],
@@ -2086,22 +1916,19 @@
  "train/pick_two_obj_and_place-SaltShaker-None-Shelf-20/trial_T20190906_200701_399969": {
   "holding": [
    "cabinet",
-   "countertop",
-   "shelf"
+   "countertop"
   ],
   "target": "saltshaker"
  },
  "train/pick_two_obj_and_place-SaltShaker-None-SideTable-21/trial_T20190909_041626_844806": {
   "holding": [
    "cabinet",
-   "countertop",
-   "sidetable"
+   "countertop"
   ],
   "target": "saltshaker"
  },
  "train/pick_two_obj_and_place-SoapBar-None-GarbageCan-420/trial_T20190908_143325_889991": {
   "holding": [
-   "garbagecan",
    "sidetable",
    "toilet"
   ],
@@ -2109,7 +1936,6 @@
  },
  "train/pick_two_obj_and_place-SoapBottle-None-Cabinet-414/trial_T20190908_044724_423724": {
   "holding": [
-   "cabinet",
    "countertop",
    "garbagecan"
   ],
@@ -2118,14 +1944,12 @@
  "train/pick_two_obj_and_place-SoapBottle-None-Toilet-405/trial_T20190909_014637_759728": {
   "holding": [
    "cabinet",
-   "countertop",
-   "toilet"
+   "countertop"
   ],
   "target": "soapbottle"
  },
  "train/pick_two_obj_and_place-SprayBottle-None-Cabinet-403/trial_T20190907_123331_293578": {
   "holding": [
-   "cabinet",
    "countertop",
    "garbagecan"
   ],
@@ -2133,21 +1957,18 @@
  },
  "train/pick_two_obj_and_place-SprayBottle-None-Cart-401/trial_T20190906_193428_881063": {
   "holding": [
-   "cart",
    "toilet"
   ],
   "target": "spraybottle"
  },
  "train/pick_two_obj_and_place-TissueBox-None-CoffeeTable-230/trial_T20190909_145741_748744": {
   "holding": [
-   "coffeetable",
    "diningtable"
   ],
   "target": "tissuebox"
  },
  "train/pick_two_obj_and_place-TissueBox-None-Drawer-216/trial_T20190908_150513_129789": {
   "holding": [
-   "drawer",
    "garbagecan",
    "shelf",
    "sidetable"
@@ -2157,7 +1978,6 @@
  "train/pick_two_obj_and_place-ToiletPaper-None-CounterTop-402/trial_T20190909_053732_822099": {
   "holding": [
    "cabinet",
-   "countertop",
    "toiletpaperhanger"
   ],
   "target": "toiletpaper"
@@ -2165,7 +1985,6 @@
  "train/pick_two_obj_and_place-ToiletPaper-None-Drawer-416/trial_T20190908_013116_583250": {
   "holding": [
    "countertop",
-   "drawer",
    "garbagecan",
    "toilet"
   ],
@@ -2174,7 +1993,6 @@
  "train/pick_two_obj_and_place-ToiletPaper-None-Drawer-421/trial_T20190908_184549_278817": {
   "holding": [
    "countertop",
-   "drawer",
    "toilet"
   ],
   "target": "toiletpaper"
@@ -2182,22 +2000,19 @@
  "train/pick_two_obj_and_place-ToiletPaper-None-Shelf-415/trial_T20190908_172037_784467": {
   "holding": [
    "dresser",
-   "garbagecan",
-   "shelf"
+   "garbagecan"
   ],
   "target": "toiletpaper"
  },
  "train/pick_two_obj_and_place-ToiletPaper-None-Toilet-418/trial_T20190910_062201_303964": {
   "holding": [
-   "countertop",
-   "toilet"
+   "countertop"
   ],
   "target": "toiletpaper"
  },
  "train/pick_two_obj_and_place-WateringCan-None-Shelf-214/trial_T20190907_031145_289164": {
   "holding": [
-   "coffeetable",
-   "shelf"
+   "coffeetable"
   ],
   "target": "wateringcan"
  }

@@ -140,7 +140,7 @@ Run by @kangtegong on their own GPUs ([#399](https://github.com/krapcys1-maker/a
 
 Two expert walkthroughs scored **+13.7 points** against the padded rule (adjusted 95% interval **+5.9 to +21.5 points**) and **+26.0 points** against placebo (**+15.6 to +36.4 points**). The rule without filler scored **+17.0 points** against no memory (**+10.0 to +24.0 points**). The model's own successful runs scored **11.3 points below** the expert ones (**−19.3 to −3.3 points**).
 
-**Where the gain comes from (exploratory).** In the 198 games where a shown walkthrough pointed to the right kind of place to look, examples won 37 more games than the rule. In the other 102 games they won 4 more. Qwen3-4B shows the same pattern (42 and 5). This split was chosen after seeing the data, so it is a lead to test, not a proven cause.
+**Where the gain comes from (exploratory).** In the 184 games where a shown walkthrough pointed to the right kind of place to look, examples won 39 more games than the rule. In the other 116 games they won 2 more. Qwen3-4B shows the same pattern (40 and 7). This split was chosen after seeing the data, so it is a lead to test, not a proven cause.
 
 With 50 steps the lead over the padded rule was **+7.7 points** (**+2.9 to +12.5 points**, descriptive). Between 10% and 15% of the answers were cut off at the token limit, more often with memory than without.
 

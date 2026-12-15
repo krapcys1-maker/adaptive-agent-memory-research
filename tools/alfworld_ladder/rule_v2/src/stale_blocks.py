@@ -177,9 +177,14 @@ def holds_target(state: dict, rec_type: str) -> bool:
 
 def initial_state(pddl_problem: str, target: str) -> dict:
     """From the PDDL problem of a game (its `game.tw-pddl` file): the receptacle types that hold an object of the
-    target type at the start, from `objectType`, `receptacleType` and `inReceptacle`."""
-    ot = dict(re.findall(r"\(objectType (\S+) (\S+)Type\)", pddl_problem))
-    rt = dict(re.findall(r"\(receptacleType (\S+) (\S+)Type\)", pddl_problem))
-    hold = {rt[r].lower() for o, r in re.findall(r"\(inReceptacle (\S+) (\S+)\)", pddl_problem)
+    target type at the start, from `objectType`, `receptacleType` and `inReceptacle` of the `:init` section only.
+    The `:goal` section has the same predicates ("a box in a sofa"), so reading it would add the destination."""
+    start, goal = pddl_problem.find("(:init"), pddl_problem.find("(:goal")
+    if start < 0 or goal < start:
+        raise ValueError("the PDDL problem has no (:init ...) section before its (:goal ...) section")
+    init = pddl_problem[start:goal]
+    ot = dict(re.findall(r"\(objectType\s+([^\s()]+)\s+([^\s()]+)Type\s*\)", init))
+    rt = dict(re.findall(r"\(receptacleType\s+([^\s()]+)\s+([^\s()]+)Type\s*\)", init))
+    hold = {rt[r].lower() for o, r in re.findall(r"\(inReceptacle\s+([^\s()]+)\s+([^\s()]+)\s*\)", init)
             if ot.get(o, "").lower() == target and r in rt}
     return {"target": target, "holding": sorted(hold)}

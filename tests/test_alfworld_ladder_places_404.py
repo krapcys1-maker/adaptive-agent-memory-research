@@ -104,7 +104,7 @@ def test_list_lengths_and_coverage_match_the_plan():
     assert lengths == {3: 239, 2: 48, 1: 11, 0: 2}
     assert {st["target"] for st in STATES.values() if not P.places(doc, st["target"])} == NO_LIST
     right = sum(bool(set(P.places(doc, st["target"])) & set(st["holding"])) for st in STATES.values())
-    assert right == 253
+    assert right == 235
 
 
 def test_both_arms_show_the_same_sentence(lab):

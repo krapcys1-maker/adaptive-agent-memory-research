@@ -39,20 +39,24 @@ There is room for a larger bank to help:
 
 | Qwen3.5-9B, held-out games | after 50 games | after 150 | after 300 |
 |---|---:|---:|---:|
-| own wins in the bank | 29 | 93 | 198 |
+| own wins in the bank | 29 | 94 | 197 |
 | shown runs that have the game's task type | 0.63 | 0.77 | 0.85 |
-| games where a shown run, in full, found its object in a right kind of place | 0.55 | 0.68 | 0.73 |
-| games whose object and destination are in the bank | 0.16 | 0.38 | 0.58 |
-| forecast: solved within 20 steps | 0.47 | 0.53 | 0.56 |
+| games where a shown run, in full, found its object in a right kind of place | 0.40 | 0.48 | 0.53 |
+| games whose object and destination are in the bank | 0.15 | 0.37 | 0.58 |
+| forecast: solved within 20 steps | 0.46 | 0.51 | 0.54 |
+
+*Corrected on 15 December 2026, before any measured episode: the old place labels also counted the goal's destination as
+a start place. The last forecast row was 0.47, 0.53, 0.56, and the row on the right place 0.55, 0.68, 0.73. The design,
+the 8-point line and the reading rules do not change. The count below was 16 of 219 games.*
 
 On the same games the model solved 0.37 without memory and 0.41 with filler. With expert walkthroughs it solved 0.66 of
 the 300 games, so the ceiling is not close.
 
 **How far to trust the forecast.** It is a fit on the finished RULE-V2 runs. It describes which games were won and proves
 no cause. It looks at the **complete** runs, but the agent sees them trimmed. In the earlier run 296 of 300 prompts with
-own runs were trimmed and 31% of the steps were left. In at least 16 of 219 games with a "right place", the step that
+own runs were trimmed and 31% of the steps were left. In at least 16 of 183 games with a "right place", the step that
 shows this place cannot have been among them. The fit also uses the games played with expert walkthroughs. Fitted on
-own runs only, it gives +7.8 points instead of +9.2.
+own runs only, it gives +7.0 points instead of +8.6.
 
 **The smallest case.** Without memory, Qwen3.5-9B won 1 of 49 cooling games within 20 steps. With its own wins in the
 prompt it won 15. An agent that has not yet won a cooling game has nothing to show for the next one.
@@ -64,7 +68,7 @@ the prompt, although its bank held 23 such runs. Having the runs is not always e
 
 Difference on held-out games, bank after 300 games minus bank after 50:
 
-- **Better-fitting runs:** a larger bank holds runs closer to the new game. Forecast: about **+8 to +9 points**.
+- **Better-fitting runs:** a larger bank holds runs closer to the new game. Forecast: about **+7 to +9 points**.
 - **Any own win will do:** the first wins show how a solution looks, and more add nothing. Forecast: **0**.
 - If many clumsy wins crowd out good ones: below 0.
 
