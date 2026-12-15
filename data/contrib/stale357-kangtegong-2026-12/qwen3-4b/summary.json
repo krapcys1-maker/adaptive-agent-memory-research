@@ -1,0 +1,179 @@
+{
+ "t_star": 20,
+ "solved": {
+  "loc_masked": 0.3433,
+  "loc_stale": 0.3367,
+  "none": 0.2533,
+  "placebo": 0.2533,
+  "retrieved_task": 0.4733
+ },
+ "untagged_per_step": {
+  "loc_masked": 0.0444,
+  "loc_stale": 0.0432,
+  "none": 0.0119,
+  "placebo": 0.0593,
+  "retrieved_task": 0.0442
+ },
+ "primary": {
+  "retrieved_task - loc_masked": {
+   "n": 300,
+   "floor_plans": 94,
+   "diff": 0.13,
+   "ci": [
+    0.0628,
+    0.1972
+   ],
+   "gains": 60,
+   "losses": 21,
+   "reading": "positive",
+   "at_50": {
+    "diff": 0.0933,
+    "ci": [
+     0.0153,
+     0.1713
+    ]
+   },
+   "speed_only": false,
+   "format_gap": 0.0002,
+   "format_confounded": false
+  },
+  "loc_stale - loc_masked": {
+   "n": 300,
+   "floor_plans": 94,
+   "diff": -0.0067,
+   "ci": [
+    -0.0644,
+    0.0511
+   ],
+   "gains": 23,
+   "losses": 25,
+   "reading": "equivalent",
+   "at_50": {
+    "diff": -0.0033,
+    "ci": [
+     -0.068,
+     0.0613
+    ]
+   },
+   "speed_only": false,
+   "format_gap": 0.0012,
+   "format_confounded": false
+  },
+  "loc_stale - placebo": {
+   "n": 300,
+   "floor_plans": 94,
+   "diff": 0.0833,
+   "ci": [
+    0.0231,
+    0.1436
+   ],
+   "gains": 40,
+   "losses": 15,
+   "reading": "positive",
+   "at_50": {
+    "diff": 0.0533,
+    "ci": [
+     -0.026,
+     0.1326
+    ]
+   },
+   "speed_only": false,
+   "format_gap": 0.0161,
+   "format_confounded": false
+  }
+ },
+ "descriptive": {
+  "retrieved_task - loc_stale": {
+   "n": 300,
+   "floor_plans": 94,
+   "diff": 0.1367,
+   "ci": [
+    0.0781,
+    0.1952
+   ],
+   "gains": 59,
+   "losses": 18
+  },
+  "loc_masked - placebo": {
+   "n": 300,
+   "floor_plans": 94,
+   "diff": 0.09,
+   "ci": [
+    0.0415,
+    0.1385
+   ],
+   "gains": 42,
+   "losses": 15
+  },
+  "retrieved_task - placebo": {
+   "n": 300,
+   "floor_plans": 94,
+   "diff": 0.22,
+   "ci": [
+    0.1549,
+    0.2851
+   ],
+   "gains": 81,
+   "losses": 15
+  },
+  "placebo - none": {
+   "n": 300,
+   "floor_plans": 94,
+   "diff": 0.0,
+   "ci": [
+    -0.0436,
+    0.0436
+   ],
+   "gains": 20,
+   "losses": 20
+  }
+ },
+ "checks": {
+  "symbol_guard": {
+   "loc_masked_above_loc_stale": true,
+   "note": "if false, contrast 1 is not read as a location effect"
+  },
+  "none_in_band": true,
+  "drift_4b": {
+   "retrieved_task": 0.4733,
+   "published": 0.473,
+   "diff": 0.0003
+  }
+ },
+ "primary_length_matched": {
+  "games_left_out": 4,
+  "retrieved_task - loc_masked": {
+   "n": 296,
+   "floor_plans": 93,
+   "diff": 0.1385,
+   "ci": [
+    0.0722,
+    0.2049
+   ],
+   "gains": 60,
+   "losses": 19
+  },
+  "loc_stale - loc_masked": {
+   "n": 296,
+   "floor_plans": 93,
+   "diff": -0.0068,
+   "ci": [
+    -0.0653,
+    0.0517
+   ],
+   "gains": 23,
+   "losses": 25
+  },
+  "loc_stale - placebo": {
+   "n": 296,
+   "floor_plans": 93,
+   "diff": 0.0811,
+   "ci": [
+    0.0206,
+    0.1416
+   ],
+   "gains": 39,
+   "losses": 15
+  }
+ }
+}

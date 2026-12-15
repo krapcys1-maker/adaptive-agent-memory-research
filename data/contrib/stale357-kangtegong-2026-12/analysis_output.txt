@@ -1,0 +1,566 @@
+games 300; P right 184; garbage can as R 150; R's type holds the target 25
+
+######## Qwen3.5-9B: 1500 records, 0 interrupted jobs
+
+== decision rule of the plan (stale_agent.summarize)
+{
+ "t_star": 20,
+ "solved": {
+  "loc_masked": 0.6533,
+  "loc_stale": 0.5,
+  "none": 0.3467,
+  "placebo": 0.3867,
+  "retrieved_task": 0.7067
+ },
+ "untagged_per_step": {
+  "loc_masked": 0.0003,
+  "loc_stale": 0.0004,
+  "none": 0.0005,
+  "placebo": 0.0002,
+  "retrieved_task": 0.0002
+ },
+ "primary": {
+  "retrieved_task - loc_masked": {
+   "n": 300,
+   "floor_plans": 94,
+   "diff": 0.0533,
+   "ci": [
+    -0.0121,
+    0.1188
+   ],
+   "gains": 42,
+   "losses": 26,
+   "reading": "equivalent",
+   "at_50": {
+    "diff": 0.0333,
+    "ci": [
+     -0.0207,
+     0.0874
+    ]
+   },
+   "speed_only": false,
+   "format_gap": 0.0001,
+   "format_confounded": false
+  },
+  "loc_stale - loc_masked": {
+   "n": 300,
+   "floor_plans": 94,
+   "diff": -0.1533,
+   "ci": [
+    -0.2201,
+    -0.0866
+   ],
+   "gains": 18,
+   "losses": 64,
+   "reading": "negative",
+   "at_50": {
+    "diff": -0.1033,
+    "ci": [
+     -0.1674,
+     -0.0393
+    ]
+   },
+   "speed_only": false,
+   "format_gap": 0.0001,
+   "format_confounded": false
+  },
+  "loc_stale - placebo": {
+   "n": 300,
+   "floor_plans": 94,
+   "diff": 0.1133,
+   "ci": [
+    0.0455,
+    0.1812
+   ],
+   "gains": 60,
+   "losses": 26,
+   "reading": "positive",
+   "at_50": {
+    "diff": 0.13,
+    "ci": [
+     0.0566,
+     0.2034
+    ]
+   },
+   "speed_only": false,
+   "format_gap": 0.0002,
+   "format_confounded": false
+  }
+ },
+ "descriptive": {
+  "retrieved_task - loc_stale": {
+   "n": 300,
+   "floor_plans": 94,
+   "diff": 0.2067,
+   "ci": [
+    0.1482,
+    0.2651
+   ],
+   "gains": 78,
+   "losses": 16
+  },
+  "loc_masked - placebo": {
+   "n": 300,
+   "floor_plans": 94,
+   "diff": 0.2667,
+   "ci": [
+    0.1986,
+    0.3348
+   ],
+   "gains": 94,
+   "losses": 14
+  },
+  "retrieved_task - placebo": {
+   "n": 300,
+   "floor_plans": 94,
+   "diff": 0.32,
+   "ci": [
+    0.2392,
+    0.4008
+   ],
+   "gains": 109,
+   "losses": 13
+  },
+  "placebo - none": {
+   "n": 300,
+   "floor_plans": 94,
+   "diff": 0.04,
+   "ci": [
+    0.0026,
+    0.0774
+   ],
+   "gains": 25,
+   "losses": 13
+  }
+ },
+ "checks": {
+  "symbol_guard": {
+   "loc_masked_above_loc_stale": true,
+   "note": "if false, contrast 1 is not read as a location effect"
+  },
+  "none_in_band": true
+ },
+ "primary_length_matched": {
+  "games_left_out": 4,
+  "retrieved_task - loc_masked": {
+   "n": 296,
+   "floor_plans": 93,
+   "diff": 0.0608,
+   "ci": [
+    -0.0029,
+    0.1245
+   ],
+   "gains": 42,
+   "losses": 24
+  },
+  "loc_stale - loc_masked": {
+   "n": 296,
+   "floor_plans": 93,
+   "diff": -0.152,
+   "ci": [
+    -0.2188,
+    -0.0852
+   ],
+   "gains": 18,
+   "losses": 63
+  },
+  "loc_stale - placebo": {
+   "n": 296,
+   "floor_plans": 93,
+   "diff": 0.1149,
+   "ci": [
+    0.0473,
+    0.1824
+   ],
+   "gains": 59,
+   "losses": 25
+  }
+ }
+}
+
+== by P right: a shown walkthrough's P type holds the target in the tested game (184 games) or not (116)
+contrast | difference [95% clustered, not adjusted] | gains / losses | games
+retrieved_task - loc_masked, P right | +0.103 [+0.033, +0.174] | 34 / 15 | 184
+retrieved_task - loc_masked, P not right | -0.026 [-0.096, +0.044] | 8 / 11 | 116
+loc_stale - loc_masked, P right | -0.206 [-0.284, -0.129] | 8 / 46 | 184
+loc_stale - loc_masked, P not right | -0.069 [-0.140, +0.002] | 10 / 18 | 116
+loc_stale - placebo, P right | +0.114 [+0.033, +0.195] | 40 / 19 | 184
+loc_stale - placebo, P not right | +0.112 [+0.041, +0.183] | 20 / 7 | 116
+retrieved_task - loc_stale, P right | +0.310 [+0.232, +0.388] | 61 / 4 | 184
+retrieved_task - loc_stale, P not right | +0.043 [-0.033, +0.119] | 17 / 12 | 116
+loc_masked - placebo, P right | +0.321 [+0.224, +0.417] | 68 / 9 | 184
+loc_masked - placebo, P not right | +0.181 [+0.109, +0.253] | 26 / 5 | 116
+
+== primary contrasts within 50 steps
+contrast | difference [95% clustered, not adjusted] | gains / losses | games
+retrieved_task - loc_masked | +0.033 [-0.011, +0.078] | 30 / 20 | 300
+loc_stale - loc_masked | -0.103 [-0.156, -0.051] | 12 / 43 | 300
+loc_stale - placebo | +0.130 [+0.070, +0.190] | 59 / 20 | 300
+retrieved_task - loc_stale | +0.137 [+0.088, +0.186] | 51 / 10 | 300
+loc_masked - placebo | +0.233 [+0.166, +0.301] | 78 / 8 | 300
+
+== solved within 20 steps by task type
+type | games | none | placebo | retrieved_task | loc_masked | loc_stale
+look_at_obj_in_light | 50 | 26 | 32 | 39 | 38 | 36
+pick_and_place_simple | 46 | 37 | 40 | 43 | 41 | 39
+pick_clean_then_place_in_recep | 53 | 8 | 12 | 33 | 32 | 17
+pick_cool_then_place_in_recep | 49 | 1 | 0 | 36 | 29 | 20
+pick_heat_then_place_in_recep | 49 | 0 | 0 | 23 | 19 | 8
+pick_two_obj_and_place | 53 | 32 | 32 | 38 | 37 | 30
+
+== primary contrasts by task type
+contrast | difference [95% clustered, not adjusted] | gains / losses | games
+look_at_obj_in_light: retrieved_task - loc_masked | +0.020 [-0.124, +0.164] | 6 / 5 | 50
+look_at_obj_in_light: loc_stale - loc_masked | -0.040 [-0.155, +0.075] | 5 / 7 | 50
+look_at_obj_in_light: loc_stale - placebo | +0.080 [-0.023, +0.183] | 11 / 7 | 50
+pick_and_place_simple: retrieved_task - loc_masked | +0.043 [-0.013, +0.100] | 2 / 0 | 46
+pick_and_place_simple: loc_stale - loc_masked | -0.043 [-0.128, +0.041] | 1 / 3 | 46
+pick_and_place_simple: loc_stale - placebo | -0.022 [-0.117, +0.073] | 2 / 3 | 46
+pick_clean_then_place_in_recep: retrieved_task - loc_masked | +0.019 [-0.135, +0.173] | 9 / 8 | 53
+pick_clean_then_place_in_recep: loc_stale - loc_masked | -0.283 [-0.426, -0.140] | 3 / 18 | 53
+pick_clean_then_place_in_recep: loc_stale - placebo | +0.094 [-0.066, +0.255] | 11 / 6 | 53
+pick_cool_then_place_in_recep: retrieved_task - loc_masked | +0.143 [+0.044, +0.241] | 8 / 1 | 49
+pick_cool_then_place_in_recep: loc_stale - loc_masked | -0.184 [-0.332, -0.035] | 3 / 12 | 49
+pick_cool_then_place_in_recep: loc_stale - placebo | +0.408 [+0.297, +0.519] | 20 / 0 | 49
+pick_heat_then_place_in_recep: retrieved_task - loc_masked | +0.082 [-0.088, +0.251] | 10 / 6 | 49
+pick_heat_then_place_in_recep: loc_stale - loc_masked | -0.225 [-0.368, -0.081] | 2 / 13 | 49
+pick_heat_then_place_in_recep: loc_stale - placebo | +0.163 [+0.072, +0.254] | 8 / 0 | 49
+pick_two_obj_and_place: retrieved_task - loc_masked | +0.019 [-0.116, +0.154] | 7 / 6 | 53
+pick_two_obj_and_place: loc_stale - loc_masked | -0.132 [-0.262, -0.002] | 4 / 11 | 53
+pick_two_obj_and_place: loc_stale - placebo | -0.038 [-0.213, +0.138] | 8 / 10 | 53
+
+== loc_stale contrasts by a garbage can as R (150 games with, 150 without), and without the 25 games where R's type holds the target
+contrast | difference [95% clustered, not adjusted] | gains / losses | games
+loc_stale - loc_masked, garbage can as R | -0.140 [-0.220, -0.060] | 9 / 30 | 150
+loc_stale - loc_masked, no garbage can as R | -0.167 [-0.242, -0.091] | 9 / 34 | 150
+loc_stale - loc_masked, without R holding the target | -0.174 [-0.231, -0.118] | 13 / 61 | 275
+loc_stale - placebo, garbage can as R | +0.120 [+0.034, +0.206] | 33 / 15 | 150
+loc_stale - placebo, no garbage can as R | +0.107 [+0.045, +0.168] | 27 / 11 | 150
+loc_stale - placebo, without R holding the target | +0.102 [+0.045, +0.158] | 52 / 24 | 275
+
+== answers per step: cut off by the token limit, untagged and not cut off, invalid
+arm | truncated | untagged, not truncated | invalid | steps
+none | 0.112 | 0.0005 | 0.145 | 9778
+placebo | 0.123 | 0.0002 | 0.162 | 9548
+retrieved_task | 0.132 | 0.0002 | 0.203 | 5644
+loc_masked | 0.156 | 0.0003 | 0.218 | 6370
+loc_stale | 0.163 | 0.0004 | 0.235 | 8194
+
+== taking the target: share of games that took it within 5 and 10 steps, and the step of the first take
+arm | took by 5 | took by 10 | took by 20 | first take: median, mean (episodes that took it) | never took
+none | 0.370 | 0.493 | 0.640 | 7.0, 12.70 | 50
+placebo | 0.403 | 0.507 | 0.647 | 6.0, 12.53 | 44
+retrieved_task | 0.597 | 0.747 | 0.827 | 3.0, 6.48 | 34
+loc_masked | 0.543 | 0.713 | 0.817 | 4.0, 8.04 | 28
+loc_stale | 0.400 | 0.563 | 0.723 | 6.5, 10.68 | 42
+contrast | difference [95% clustered, not adjusted] | gains / losses | games
+took by 5: retrieved_task - loc_masked | +0.053 [-0.007, +0.113] | 50 / 34 | 300
+took by 5: retrieved_task - loc_masked, P right | +0.114 [+0.043, +0.186] | 40 / 19 | 184
+took by 5: loc_stale - loc_masked | -0.143 [-0.205, -0.082] | 23 / 66 | 300
+took by 5: loc_stale - loc_masked, P right | -0.185 [-0.267, -0.103] | 12 / 46 | 184
+took by 5: retrieved_task - loc_stale | +0.197 [+0.138, +0.256] | 82 / 23 | 300
+took by 5: retrieved_task - loc_stale, P right | +0.299 [+0.227, +0.371] | 66 / 11 | 184
+took by 10: retrieved_task - loc_masked | +0.033 [-0.023, +0.090] | 39 / 29 | 300
+took by 10: retrieved_task - loc_masked, P right | +0.103 [+0.038, +0.169] | 31 / 12 | 184
+took by 10: loc_stale - loc_masked | -0.150 [-0.216, -0.084] | 20 / 65 | 300
+took by 10: loc_stale - loc_masked, P right | -0.169 [-0.246, -0.091] | 8 / 39 | 184
+took by 10: retrieved_task - loc_stale | +0.183 [+0.115, +0.251] | 77 / 22 | 300
+took by 10: retrieved_task - loc_stale, P right | +0.272 [+0.200, +0.344] | 57 / 7 | 184
+
+== #333 failure tags (tools/alfworld_cpu/failure_tags.py) of episodes not won within 20 steps
+arm | failed | failed, never took the target | search_exhausted | skipped_transform | loop | two_object_bookkeeping | desklamp_procedure | format
+none | 196 | 108 | 108 | 45 | 11 | 12 | 16 | 112
+placebo | 184 | 106 | 106 | 45 | 8 | 6 | 14 | 102
+retrieved_task | 88 | 52 | 52 | 7 | 4 | 6 | 5 | 75
+loc_masked | 104 | 55 | 55 | 13 | 3 | 10 | 5 | 84
+loc_stale | 150 | 83 | 83 | 11 | 2 | 16 | 6 | 126
+failed and never took the target = search_exhausted in every game and arm: True
+contrast | difference [95% clustered, not adjusted] | gains / losses | games
+failed, never took the target: retrieved_task - loc_masked | -0.010 [-0.068, +0.048] | 19 / 22 | 300
+failed, never took the target: loc_stale - loc_masked | +0.093 [+0.041, +0.146] | 46 / 18 | 300
+failed, never took the target: loc_stale - placebo | -0.077 [-0.130, -0.023] | 31 / 54 | 300
+
+######## Qwen3-4B-Instruct-2507-FP8: 1500 records, 0 interrupted jobs
+
+== decision rule of the plan (stale_agent.summarize)
+{
+ "t_star": 20,
+ "solved": {
+  "loc_masked": 0.3433,
+  "loc_stale": 0.3367,
+  "none": 0.2533,
+  "placebo": 0.2533,
+  "retrieved_task": 0.4733
+ },
+ "untagged_per_step": {
+  "loc_masked": 0.0444,
+  "loc_stale": 0.0432,
+  "none": 0.0119,
+  "placebo": 0.0593,
+  "retrieved_task": 0.0442
+ },
+ "primary": {
+  "retrieved_task - loc_masked": {
+   "n": 300,
+   "floor_plans": 94,
+   "diff": 0.13,
+   "ci": [
+    0.0628,
+    0.1972
+   ],
+   "gains": 60,
+   "losses": 21,
+   "reading": "positive",
+   "at_50": {
+    "diff": 0.0933,
+    "ci": [
+     0.0153,
+     0.1713
+    ]
+   },
+   "speed_only": false,
+   "format_gap": 0.0002,
+   "format_confounded": false
+  },
+  "loc_stale - loc_masked": {
+   "n": 300,
+   "floor_plans": 94,
+   "diff": -0.0067,
+   "ci": [
+    -0.0644,
+    0.0511
+   ],
+   "gains": 23,
+   "losses": 25,
+   "reading": "equivalent",
+   "at_50": {
+    "diff": -0.0033,
+    "ci": [
+     -0.068,
+     0.0613
+    ]
+   },
+   "speed_only": false,
+   "format_gap": 0.0012,
+   "format_confounded": false
+  },
+  "loc_stale - placebo": {
+   "n": 300,
+   "floor_plans": 94,
+   "diff": 0.0833,
+   "ci": [
+    0.0231,
+    0.1436
+   ],
+   "gains": 40,
+   "losses": 15,
+   "reading": "positive",
+   "at_50": {
+    "diff": 0.0533,
+    "ci": [
+     -0.026,
+     0.1326
+    ]
+   },
+   "speed_only": false,
+   "format_gap": 0.0161,
+   "format_confounded": false
+  }
+ },
+ "descriptive": {
+  "retrieved_task - loc_stale": {
+   "n": 300,
+   "floor_plans": 94,
+   "diff": 0.1367,
+   "ci": [
+    0.0781,
+    0.1952
+   ],
+   "gains": 59,
+   "losses": 18
+  },
+  "loc_masked - placebo": {
+   "n": 300,
+   "floor_plans": 94,
+   "diff": 0.09,
+   "ci": [
+    0.0415,
+    0.1385
+   ],
+   "gains": 42,
+   "losses": 15
+  },
+  "retrieved_task - placebo": {
+   "n": 300,
+   "floor_plans": 94,
+   "diff": 0.22,
+   "ci": [
+    0.1549,
+    0.2851
+   ],
+   "gains": 81,
+   "losses": 15
+  },
+  "placebo - none": {
+   "n": 300,
+   "floor_plans": 94,
+   "diff": 0.0,
+   "ci": [
+    -0.0436,
+    0.0436
+   ],
+   "gains": 20,
+   "losses": 20
+  }
+ },
+ "checks": {
+  "symbol_guard": {
+   "loc_masked_above_loc_stale": true,
+   "note": "if false, contrast 1 is not read as a location effect"
+  },
+  "none_in_band": true,
+  "drift_4b": {
+   "retrieved_task": 0.4733,
+   "published": 0.473,
+   "diff": 0.0003
+  }
+ },
+ "primary_length_matched": {
+  "games_left_out": 4,
+  "retrieved_task - loc_masked": {
+   "n": 296,
+   "floor_plans": 93,
+   "diff": 0.1385,
+   "ci": [
+    0.0722,
+    0.2049
+   ],
+   "gains": 60,
+   "losses": 19
+  },
+  "loc_stale - loc_masked": {
+   "n": 296,
+   "floor_plans": 93,
+   "diff": -0.0068,
+   "ci": [
+    -0.0653,
+    0.0517
+   ],
+   "gains": 23,
+   "losses": 25
+  },
+  "loc_stale - placebo": {
+   "n": 296,
+   "floor_plans": 93,
+   "diff": 0.0811,
+   "ci": [
+    0.0206,
+    0.1416
+   ],
+   "gains": 39,
+   "losses": 15
+  }
+ }
+}
+
+== by P right: a shown walkthrough's P type holds the target in the tested game (184 games) or not (116)
+contrast | difference [95% clustered, not adjusted] | gains / losses | games
+retrieved_task - loc_masked, P right | +0.239 [+0.169, +0.309] | 53 / 9 | 184
+retrieved_task - loc_masked, P not right | -0.043 [-0.120, +0.034] | 7 / 12 | 116
+loc_stale - loc_masked, P right | -0.022 [-0.076, +0.032] | 11 / 15 | 184
+loc_stale - loc_masked, P not right | +0.017 [-0.067, +0.101] | 12 / 10 | 116
+loc_stale - placebo, P right | +0.082 [+0.016, +0.147] | 24 / 9 | 184
+loc_stale - placebo, P not right | +0.086 [+0.011, +0.162] | 16 / 6 | 116
+retrieved_task - loc_stale, P right | +0.261 [+0.183, +0.339] | 54 / 6 | 184
+retrieved_task - loc_stale, P not right | -0.060 [-0.126, +0.005] | 5 / 12 | 116
+loc_masked - placebo, P right | +0.103 [+0.048, +0.158] | 27 / 8 | 184
+loc_masked - placebo, P not right | +0.069 [-0.006, +0.144] | 15 / 7 | 116
+
+== primary contrasts within 50 steps
+contrast | difference [95% clustered, not adjusted] | gains / losses | games
+retrieved_task - loc_masked | +0.093 [+0.029, +0.157] | 60 / 32 | 300
+loc_stale - loc_masked | -0.003 [-0.056, +0.050] | 33 / 34 | 300
+loc_stale - placebo | +0.053 [-0.012, +0.118] | 51 / 35 | 300
+retrieved_task - loc_stale | +0.097 [+0.029, +0.164] | 55 / 26 | 300
+loc_masked - placebo | +0.057 [+0.006, +0.107] | 51 / 34 | 300
+
+== solved within 20 steps by task type
+type | games | none | placebo | retrieved_task | loc_masked | loc_stale
+look_at_obj_in_light | 50 | 10 | 12 | 22 | 20 | 21
+pick_and_place_simple | 46 | 32 | 32 | 37 | 35 | 35
+pick_clean_then_place_in_recep | 53 | 12 | 7 | 22 | 17 | 17
+pick_cool_then_place_in_recep | 49 | 5 | 6 | 27 | 6 | 6
+pick_heat_then_place_in_recep | 49 | 16 | 17 | 27 | 21 | 18
+pick_two_obj_and_place | 53 | 1 | 2 | 7 | 4 | 4
+
+== primary contrasts by task type
+contrast | difference [95% clustered, not adjusted] | gains / losses | games
+look_at_obj_in_light: retrieved_task - loc_masked | +0.040 [-0.098, +0.178] | 6 / 4 | 50
+look_at_obj_in_light: loc_stale - loc_masked | +0.020 [-0.086, +0.126] | 4 / 3 | 50
+look_at_obj_in_light: loc_stale - placebo | +0.180 [+0.019, +0.341] | 11 / 2 | 50
+pick_and_place_simple: retrieved_task - loc_masked | +0.043 [-0.062, +0.149] | 4 / 2 | 46
+pick_and_place_simple: loc_stale - loc_masked | +0.000 [-0.061, +0.061] | 1 / 1 | 46
+pick_and_place_simple: loc_stale - placebo | +0.065 [-0.049, +0.179] | 5 / 2 | 46
+pick_clean_then_place_in_recep: retrieved_task - loc_masked | +0.094 [-0.045, +0.233] | 11 / 6 | 53
+pick_clean_then_place_in_recep: loc_stale - loc_masked | +0.000 [-0.119, +0.119] | 5 / 5 | 53
+pick_clean_then_place_in_recep: loc_stale - placebo | +0.189 [+0.063, +0.315] | 11 / 1 | 53
+pick_cool_then_place_in_recep: retrieved_task - loc_masked | +0.429 [+0.286, +0.572] | 21 / 0 | 49
+pick_cool_then_place_in_recep: loc_stale - loc_masked | +0.000 [-0.116, +0.116] | 3 / 3 | 49
+pick_cool_then_place_in_recep: loc_stale - placebo | +0.000 [-0.100, +0.100] | 3 / 3 | 49
+pick_heat_then_place_in_recep: retrieved_task - loc_masked | +0.122 [-0.032, +0.277] | 12 / 6 | 49
+pick_heat_then_place_in_recep: loc_stale - loc_masked | -0.061 [-0.218, +0.096] | 6 / 9 | 49
+pick_heat_then_place_in_recep: loc_stale - placebo | +0.020 [-0.147, +0.188] | 7 / 6 | 49
+pick_two_obj_and_place: retrieved_task - loc_masked | +0.057 [-0.054, +0.168] | 6 / 3 | 53
+pick_two_obj_and_place: loc_stale - loc_masked | +0.000 [-0.106, +0.106] | 4 / 4 | 53
+pick_two_obj_and_place: loc_stale - placebo | +0.038 [-0.037, +0.113] | 3 / 1 | 53
+
+== loc_stale contrasts by a garbage can as R (150 games with, 150 without), and without the 25 games where R's type holds the target
+contrast | difference [95% clustered, not adjusted] | gains / losses | games
+loc_stale - loc_masked, garbage can as R | -0.027 [-0.097, +0.043] | 12 / 16 | 150
+loc_stale - loc_masked, no garbage can as R | +0.013 [-0.043, +0.069] | 11 / 9 | 150
+loc_stale - loc_masked, without R holding the target | -0.011 [-0.058, +0.036] | 19 / 22 | 275
+loc_stale - placebo, garbage can as R | +0.073 [-0.001, +0.148] | 21 / 10 | 150
+loc_stale - placebo, no garbage can as R | +0.093 [+0.028, +0.159] | 19 / 5 | 150
+loc_stale - placebo, without R holding the target | +0.073 [+0.024, +0.121] | 33 / 13 | 275
+
+== answers per step: cut off by the token limit, untagged and not cut off, invalid
+arm | truncated | untagged, not truncated | invalid | steps
+none | 0.047 | 0.0119 | 0.133 | 10630
+placebo | 0.043 | 0.0593 | 0.189 | 11016
+retrieved_task | 0.075 | 0.0442 | 0.291 | 8332
+loc_masked | 0.078 | 0.0444 | 0.264 | 9861
+loc_stale | 0.076 | 0.0432 | 0.243 | 10096
+
+== taking the target: share of games that took it within 5 and 10 steps, and the step of the first take
+arm | took by 5 | took by 10 | took by 20 | first take: median, mean (episodes that took it) | never took
+none | 0.187 | 0.367 | 0.547 | 12, 15.85 | 57
+placebo | 0.183 | 0.347 | 0.530 | 12.0, 16.60 | 56
+retrieved_task | 0.453 | 0.617 | 0.727 | 5, 10.53 | 35
+loc_masked | 0.280 | 0.423 | 0.570 | 10.0, 15.35 | 54
+loc_stale | 0.200 | 0.373 | 0.553 | 12.0, 16.10 | 58
+contrast | difference [95% clustered, not adjusted] | gains / losses | games
+took by 5: retrieved_task - loc_masked | +0.173 [+0.111, +0.236] | 70 / 18 | 300
+took by 5: retrieved_task - loc_masked, P right | +0.315 [+0.243, +0.387] | 61 / 3 | 184
+took by 5: loc_stale - loc_masked | -0.080 [-0.131, -0.029] | 17 / 41 | 300
+took by 5: loc_stale - loc_masked, P right | -0.092 [-0.154, -0.031] | 8 / 25 | 184
+took by 5: retrieved_task - loc_stale | +0.253 [+0.195, +0.312] | 91 / 15 | 300
+took by 5: retrieved_task - loc_stale, P right | +0.408 [+0.337, +0.478] | 78 / 3 | 184
+took by 10: retrieved_task - loc_masked | +0.193 [+0.135, +0.251] | 75 / 17 | 300
+took by 10: retrieved_task - loc_masked, P right | +0.348 [+0.278, +0.418] | 69 / 5 | 184
+took by 10: loc_stale - loc_masked | -0.050 [-0.092, -0.008] | 21 / 36 | 300
+took by 10: loc_stale - loc_masked, P right | -0.049 [-0.110, +0.012] | 13 / 22 | 184
+took by 10: retrieved_task - loc_stale | +0.243 [+0.187, +0.300] | 84 / 11 | 300
+took by 10: retrieved_task - loc_stale, P right | +0.397 [+0.326, +0.467] | 74 / 1 | 184
+
+== #333 failure tags (tools/alfworld_cpu/failure_tags.py) of episodes not won within 20 steps
+arm | failed | failed, never took the target | search_exhausted | skipped_transform | loop | two_object_bookkeeping | desklamp_procedure | format
+none | 224 | 136 | 136 | 21 | 19 | 12 | 21 | 68
+placebo | 224 | 141 | 141 | 22 | 13 | 9 | 18 | 121
+retrieved_task | 158 | 82 | 82 | 9 | 13 | 10 | 17 | 103
+loc_masked | 197 | 129 | 129 | 5 | 8 | 9 | 18 | 122
+loc_stale | 199 | 134 | 134 | 3 | 7 | 11 | 15 | 122
+failed and never took the target = search_exhausted in every game and arm: True
+contrast | difference [95% clustered, not adjusted] | gains / losses | games
+failed, never took the target: retrieved_task - loc_masked | -0.157 [-0.211, -0.102] | 12 / 59 | 300
+failed, never took the target: loc_stale - loc_masked | +0.017 [-0.039, +0.072] | 30 / 25 | 300
+failed, never took the target: loc_stale - placebo | -0.023 [-0.077, +0.030] | 29 / 36 | 300

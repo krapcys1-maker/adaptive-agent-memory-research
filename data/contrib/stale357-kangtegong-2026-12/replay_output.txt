@@ -1,0 +1,8 @@
+qwen35-9b: 1500/1500 episodes reproduce won, won_step and steps
+qwen3-4b: 1500/1500 episodes reproduce won, won_step and steps
+== recovery after the first arrival at a named place without the target in view
+model | arm | go to another place | another command at the same place | repeats a command given there | no next command | not counted
+qwen3-4b | loc_stale | 157 | 35 | 0 | 0 | 108
+qwen3-4b | retrieved_task | 92 | 34 | 0 | 0 | 174
+qwen35-9b | loc_stale | 159 | 67 | 0 | 0 | 74
+qwen35-9b | retrieved_task | 101 | 37 | 0 | 0 | 162
