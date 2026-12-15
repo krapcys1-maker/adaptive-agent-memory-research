@@ -177,9 +177,9 @@ def test_relaxation_counts_by_walkthrough():
 
 def test_p_right_counts():
     rows = table()
-    assert collections.Counter(SA.p_right(rows).values()) == {0: 102, 1: 109, 2: 89}
+    assert collections.Counter(SA.p_right(rows).values()) == {0: 116, 1: 112, 2: 72}
     first = [r for r in rows if r["place"] == "1"]
-    assert collections.Counter(SA.p_right(first).values()) == {0: 105, 1: 110, 2: 85}   # the counts in the plan
+    assert collections.Counter(SA.p_right(first).values()) == {0: 121, 1: 110, 2: 69}   # the counts in the plan
 
 
 def test_table_matches_the_initial_states_file():

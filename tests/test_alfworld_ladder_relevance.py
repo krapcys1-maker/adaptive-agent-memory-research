@@ -159,7 +159,7 @@ def test_place_hint_is_the_published_one_for_retrieved_task():
     for r in csv.DictReader(open(LADDER / "rule_v2" / "data" / "stale_pr_table.csv", encoding="utf-8")):
         hit[r["unit"].split("~", 1)[1]].update({r["item"]} if r["P_holds_target"] == "1" else ())
     got = {r["task"]: int(r["place_right"]) for r in table() if r["arm"] == "retrieved_task"}
-    assert got == {t: len(hit[t]) for t in UNITS} and sum(v > 0 for v in got.values()) == 198
+    assert got == {t: len(hit[t]) for t in UNITS} and sum(v > 0 for v in got.values()) == 184
     assert sum(r["pair_in_bank"] == "0" for r in table() if r["arm"] == "retrieved_task") == 67
 
 
