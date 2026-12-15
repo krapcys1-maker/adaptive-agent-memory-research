@@ -53,7 +53,7 @@ PINS = {
     "rule_v2/rule/type_rules.json": R.RULES_SHA256,
     "rule_v2/src/rule_agent.py": "159e86f9ddba74a771a8a0999556bacdf460d578203c5d5d975beeb4b2ad6b87",
     "rule_v2/src/rule_derive.py": "539c2b485885ed89063800023e139db287e5b93899200890028c4d866b303e5d",
-    "rule_v2/src/stale_blocks.py": "04cdfbc7fad2be6587d71277e3f28ca24333d7f24331c80a620e3d2d4259e41e",
+    "rule_v2/src/stale_blocks.py": "5c22e12de617cf8d7599a627a3dd3fabfb777692e4f5c13930b3a4405b6be85a",
     "rule_v2/data/stale_initial_states.json": "50f6b2b02250496c27e4fce32e638fa273f130648ad70e803e7d1db8f326ce03",
     "rule_v2/data/place_lists.json": "8f45689c30932363df447b628b27454dc284553f2a9a81bd35afa019792a9f9a",
 }

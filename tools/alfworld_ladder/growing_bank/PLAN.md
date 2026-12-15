@@ -47,14 +47,14 @@ There is room for a larger bank to help:
 
 *Corrected on 15 December 2026, before any measured episode: the old place labels also counted the goal's destination as
 a start place. The last forecast row was 0.47, 0.53, 0.56, and the row on the right place 0.55, 0.68, 0.73. The design,
-the 8-point line and the reading rules do not change. The count of 16 in 219 games below still uses the old labels.*
+the 8-point line and the reading rules do not change. The count below was 16 of 219 games.*
 
 On the same games the model solved 0.37 without memory and 0.41 with filler. With expert walkthroughs it solved 0.66 of
 the 300 games, so the ceiling is not close.
 
 **How far to trust the forecast.** It is a fit on the finished RULE-V2 runs. It describes which games were won and proves
 no cause. It looks at the **complete** runs, but the agent sees them trimmed. In the earlier run 296 of 300 prompts with
-own runs were trimmed and 31% of the steps were left. In at least 16 of 219 games with a "right place", the step that
+own runs were trimmed and 31% of the steps were left. In at least 16 of 183 games with a "right place", the step that
 shows this place cannot have been among them. The fit also uses the games played with expert walkthroughs. Fitted on
 own runs only, it gives +7.0 points instead of +8.6.
 

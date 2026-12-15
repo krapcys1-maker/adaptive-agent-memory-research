@@ -203,6 +203,7 @@ PDDL = """(define (problem plan) (:init
 def test_initial_state_does_not_read_the_goal():
     """The goal "a box in a sofa" is not a start place of the box."""
     assert S.initial_state(PDDL, "box") == {"target": "box", "holding": ["coffeetable"]}
+    assert S.initial_state(PDDL, "pillow")["holding"] == ["sofa"]       # the last fact before the closing bracket
     with pytest.raises(ValueError):
         S.initial_state(PDDL.replace("(:init", "(:other"), "box")
 
