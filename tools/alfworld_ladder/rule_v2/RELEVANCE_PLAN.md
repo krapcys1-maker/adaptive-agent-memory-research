@@ -1,5 +1,14 @@
 # Plan: does a walkthrough help because it is relevant, or is any walkthrough enough?
 
+> **Correction, 15 December 2026, after the run.** The place labels in this plan came from a reader that also took the
+> goal of the game ("a box in a sofa") for a start place. 185 of the 300 games had such an extra place. The label is used
+> only in the analysis, never in a prompt, so no episode changes. The frozen text below keeps its original numbers. The
+> corrected ones: a right place in 93, 138 and 184 games (instead of 110, 163 and 198); the split is 184 and 116 games
+> (instead of 198 and 102); the four cells hold 163, 21, 96 and 20 games (instead of 175, 23, 84 and 18). On RULE-V2,
+> `retrieved_task` beats `type_rule` by 40 (4B) and 39 (9B) games with a right place, and by 7 and 2 elsewhere. In V6,
+> steps minus plan is +0.196 [+0.112, +0.279] and −0.086 [−0.156, −0.016]. The invented case of the plan review, where only the object in heating games counts, no longer passes the rule; the same
+> case in cooling games does, so the warning stays. Found by the audit of the first result.
+
 **Status:** plan and code, written on 14 December 2026, before any measured episode. No result yet.
 Two technical trials on the same day played the first two games of the random order in all four arms, to test the server,
 an interruption, resuming and the replay. Their 12 episodes are not part of the data; the full run plays these games
