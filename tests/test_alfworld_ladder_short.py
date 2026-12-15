@@ -86,12 +86,15 @@ def records(rates, seed=3):
             v = u if rng.random() < .6 else rng.random()
             ws = 10 if v < early else 40 if v < full else None
             recs.append({"unit": "short1~" + t, "arm": arm, "seed": 0, "solved": v < early, "actions": [], "memory_sources": [],
-                         "metrics": {"max_steps": 50, "stage": "short-v1", "runner": "r", "won_step": ws, "steps": ws or 50, "memory_tokens": 1, "tokens": 1,
+                         "metrics": {**M.SETTINGS, "stage": "short-v1", "runner": "r", "won_step": ws, "steps": ws or 50,
+                                     "memory_tokens": 1, "tokens": 1,
                                      "untagged_not_truncated": 0, "truncated": 0, "invalid_actions": 0}})
-            rep.append({"unit": "short1~" + t, "arm": arm, "ok": True, "target_pickup_step": 5 if ws else None})
+            rep.append({"unit": "short1~" + t, "arm": arm, "ok": True, "record_sha256": M.record_sha(recs[-1]),
+                        "target_pickup_step": 5 if ws else None})
     return recs, rep
 
 
+CARD = {"program": "short-v1", "settings": M.SETTINGS, "runner": "r"}
 BASE = {"none": (.26, .51), "type_rule_bare": (.34, .62), "rule_places_bare": (.46, .68), "retrieved_task": (.47, .62)}
 
 
@@ -101,10 +104,12 @@ BASE = {"none": (.26, .51), "type_rule_bare": (.34, .62), "rule_places_bare": (.
     ({"rule_places_bare": (.34, .80)}, "keep the sentence, it wins games over the whole game"),
     ({"rule_places_bare": (.60, .62), "retrieved_task": (.60, .85)}, "the examples give more"),
     ({"rule_places_bare": (.34, .30)}, "keep the examples"),
+    ({"rule_places_bare": (.60, .60), "retrieved_task": (.60, .64)}, "whether the short memory can replace the examples is open"),
+    ({"rule_places_bare": (.34, .60), "retrieved_task": (.47, .64)}, "this run cannot tell"),
     ({"rule_places_bare": (.10, .62)}, "the place sentence hurts"),
     ({"retrieved_task": (.26, .62)}, "not read")])
 def test_answers_follow_the_table(change, words):
-    o = X.analyse(*records({**BASE, **change}))
+    o = X.analyse(*records({**BASE, **change}), CARD)
     assert words in o["answer"], (o["answer"], o["test 1: places, 20 steps"], o["test 2: short memory - examples, whole game"])
 
 
@@ -128,16 +133,56 @@ def test_another_step_limit_is_refused_before_the_run(tmp_path, extra):
         M.M.main(["card", "--batch", str(batch), "--out", str(tmp_path / "c.json"), *extra])
 
 
-@pytest.mark.parametrize("change", [{"unit": "rv2~x"}, {"seed": 1}, {"stage": "relevance-v1"}, {"runner": "other"}])
+@pytest.mark.parametrize("change", [{"unit": "rv2~x"}, {"seed": 1}, {"stage": "relevance-v1"}, {"runner": "other"},
+                                    {"model": "Qwen/Qwen3.5-9B"}, {"max_steps": 20}, {"temperature": 0}])
 def test_episodes_of_another_run_are_refused(change):
     recs, rep = records(BASE)
     r = {**recs[5], "metrics": dict(recs[5]["metrics"])}
     for k, v in change.items():
         (r if k in r else r["metrics"])[k] = v
     with pytest.raises(ValueError):
-        X.analyse(recs[:5] + [r] + recs[6:], rep)
+        X.analyse(recs[:5] + [r] + recs[6:], rep[:5] + [{**rep[5], "unit": r["unit"], "record_sha256": M.record_sha(r)}] + rep[6:], CARD)
     with pytest.raises(ValueError):
-        X.analyse(recs, rep + rep[:1])
+        X.analyse(recs, rep + rep[:1], CARD)
+
+
+def test_a_run_of_another_model_or_an_old_replay_is_refused():
+    recs, rep = records(BASE)
+    other = [{**r, "metrics": {**r["metrics"], "model": "Qwen/Qwen3.5-9B"}} for r in recs]
+    other_rep = [{**x, "record_sha256": M.record_sha(r)} for x, r in zip(rep, other)]
+    with pytest.raises(ValueError, match="card"):
+        X.analyse(other, other_rep, {**CARD, "settings": {**M.SETTINGS, "model": "Qwen/Qwen3.5-9B"}})
+    with pytest.raises(ValueError, match="run of the card"):
+        X.analyse(other, other_rep, CARD)
+    with pytest.raises(ValueError, match="run of the card"):
+        X.analyse(recs, rep, {**CARD, "runner": "x"})
+    with pytest.raises(ValueError, match="made from these records"):      # the same games played again, replay of the first run
+        X.analyse([{**recs[0], "actions": ["look"]}] + recs[1:], rep, CARD)
+    assert X.SETTINGS == M.SETTINGS
+
+
+def test_run_keeps_the_answers_and_replay_names_its_records(tmp_path, monkeypatch):
+    seen = []
+    monkeypatch.setattr(M, "_RUN", lambda a: seen.append(a.answers_dir) or 0)
+    base = ["run", "--batch", "b", "--card", "c", "--out", "r.jsonl", "--data-root", "d"]
+    assert M.M.main(base) == 0 and M.M.main(base + ["--answers-dir", "x"]) == 0 and seen == ["r.jsonl.answers", "x"]
+    recs, rep = records(BASE)
+    path = tmp_path / "r.jsonl"
+    path.write_text("".join(json.dumps(x) + "\n" for x in recs[:3]), encoding="utf-8")
+
+    def old_replay(a):
+        lines = [{k: x[k] for k in ("unit", "arm", "ok", "target_pickup_step")} for x in rep[:3]]
+        pathlib.Path(a.records + ".replay.jsonl").write_text("".join(json.dumps(x) + "\n" for x in lines), encoding="utf-8")
+        return 0
+    monkeypatch.setattr(M, "_REPLAY", old_replay)
+    assert M.M.main(["replay", "--records", str(path), "--data-root", "d"]) == 0
+    assert [json.loads(x) for x in pathlib.Path(str(path) + ".replay.jsonl").read_text(encoding="utf-8").splitlines()] == rep[:3]
+
+
+def test_memory_cost_counts_every_step():
+    recs, rep = records(BASE)
+    cost = X.analyse(recs, rep, CARD)["cost_per_game"]["none"]
+    assert cost["memory_tokens_per_step"] == 1 and cost["memory_tokens_sent"] == cost["steps"] > 10
 
 
 def test_decisions_use_the_interval_before_rounding():
@@ -149,12 +194,11 @@ def test_decisions_use_the_interval_before_rounding():
 
 def test_a_failed_replay_a_short_run_or_a_missing_game_gives_no_answer(tmp_path):
     recs, rep = records(BASE)
-    assert "not read" in X.analyse(recs, [{**rep[0], "ok": False}] + rep[1:])["answer"]
-    with pytest.raises(ValueError):
-        X.analyse([{**recs[0], "metrics": {**recs[0]["metrics"], "max_steps": 20}}] + recs[1:], rep)
+    assert "not read" in X.analyse(recs, [{**rep[0], "ok": False}] + rep[1:], CARD)["answer"]
+    (tmp_path / "c.json").write_text(json.dumps(CARD), encoding="utf-8")
     for name, rows in (("r.jsonl", recs[:-1]), ("p.jsonl", rep[:-1])):
         (tmp_path / name).write_text("".join(json.dumps(x) + "\n" for x in rows), encoding="utf-8")
-    args = ["report", "--records", str(tmp_path / "r.jsonl"), "--replay", str(tmp_path / "p.jsonl")]
+    args = ["report", "--card", str(tmp_path / "c.json"), "--records", str(tmp_path / "r.jsonl"), "--replay", str(tmp_path / "p.jsonl")]
     with pytest.raises(SystemExit):
         X.main(args)
     assert X.main(args + ["--incomplete", "test", "--json", str(tmp_path / "o.json")]) == 0
@@ -179,3 +223,4 @@ def test_the_counts_in_the_plan():
     assert (round(100 * lo, 1), round(100 * hi, 1)) == (-7.4, 6.0) and "−7.4 to +6.0" in text
     both = [(full["retrieved_task"][t], full["type_rule_bare"][t]) for t in full["none"]]
     assert (both.count((1, 0)), both.count((0, 1))) == (41, 39)
+    assert 185 + 38 // 2 == 204 and "190 to 204" in text and "gives 19 games" in text

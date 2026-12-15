@@ -8,7 +8,8 @@ Arms, played in one interleaved run on the 300 RULE-V2 games, 50 steps each:
   filler. The two games whose object the bank never takes get no sentence, so they show the rule alone.
 
 Everything else is `relevance_agent.py`, loaded here as a private copy and not edited: its answers, errors, card, resuming,
-status and replay. The episodes get their own unit prefix and so their own sampling seeds.
+status and replay. The episodes get their own unit prefix and so their own sampling seeds. Model and settings are fixed by
+the plan. The full answers are always kept next to the records (`records.jsonl.answers/`), for the review of lost games.
 
     python short_agent.py batch --out batch.jsonl
     python short_agent.py card --batch batch.jsonl --out card.json --max-steps 50
@@ -19,7 +20,9 @@ status and replay. The episodes get their own unit prefix and so their own sampl
 """
 from __future__ import annotations
 
+import hashlib
 import importlib.util
+import json
 import os
 import random
 import sys
@@ -107,20 +110,42 @@ def check_instrument() -> str:
     return R.sha256(os.path.abspath(__file__))[:12]
 
 
-_SETTINGS, _CARD = M.settings, M.make_card
+SETTINGS = {"prompt": "v6", "max_steps": 50, "t_star": 20, "model": "Qwen/Qwen3-4B-Instruct-2507-FP8", "temperature": 0.7,
+            "max_tokens": 2048, "min_tokens": 8}
+_SETTINGS, _CARD, _RUN, _REPLAY = M.settings, M.make_card, M.cmd_run, M.cmd_replay
 
 
 def settings(a) -> dict:
-    if (a.max_steps, a.t_star, a.prompt) != (50, 20, "v6"):
-        sys.exit("the plan fixes --max-steps 50, --t-star 20 and --prompt v6")
-    return _SETTINGS(a)
+    got = _SETTINGS(a)
+    if got != SETTINGS:
+        sys.exit(f"the plan fixes {SETTINGS}, now {got}")
+    return got
 
 
 def make_card(a, runner: str) -> dict:
     return {**_CARD(a, runner), "runner_sha256": R.sha256(os.path.abspath(__file__))}
 
 
-M.settings, M.make_card = settings, make_card
+def cmd_run(a) -> int:
+    a.answers_dir = a.answers_dir or a.out + ".answers"
+    return _RUN(a)
+
+
+def record_sha(record: dict) -> str:
+    return hashlib.sha256(json.dumps(record, sort_keys=True).encode()).hexdigest()
+
+
+def cmd_replay(a) -> int:
+    """The replay of relevance_agent; each line also names the record it was made from."""
+    code = _REPLAY(a)
+    path = a.records + ".replay.jsonl"
+    lines = [{**x, "record_sha256": record_sha(r)} for x, r in zip(M.read_jsonl(path), M.read_jsonl(a.records), strict=True)]
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.writelines(json.dumps(x) + "\n" for x in lines)
+    return code
+
+
+M.settings, M.make_card, M.cmd_run, M.cmd_replay = settings, make_card, cmd_run, cmd_replay
 M.jobs_for, M.check_jobs, M.check_instrument = jobs_for, check_jobs, check_instrument
 R.select = select                 # looked up by rule_agent.episode at call time, in this private copy only
 

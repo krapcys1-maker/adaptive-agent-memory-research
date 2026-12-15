@@ -1,6 +1,7 @@
 """Analysis of the short-memory test, fixed before the run (../SHORT_PLAN.md). Standard library only.
 
-    python short_analysis.py report --records records.jsonl --replay records.jsonl.replay.jsonl [--json out.json]
+    python short_analysis.py report --card card.json --records records.jsonl \
+        --replay records.jsonl.replay.jsonl [--json out.json]
     python short_analysis.py power
 
 `report` refuses an incomplete run unless `--incomplete "<reason>"` is given, so nobody reads wins by accident.
@@ -8,6 +9,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import importlib.util
 import json
 import os
@@ -38,6 +40,8 @@ ROWS = {(True, "enough"): "the place sentence helps, and the short memory can re
         (False, "worse"): "keep the examples",
         (False, "open"): "this run cannot tell"}
 PREFIX, STAGE = "short1~", "short-v1"
+SETTINGS = {"prompt": "v6", "max_steps": FULL, "t_star": EARLY, "model": "Qwen/Qwen3-4B-Instruct-2507-FP8", "temperature": 0.7,
+            "max_tokens": 2048, "min_tokens": 8}
 
 
 def states() -> dict:
@@ -60,25 +64,29 @@ def exact(x: dict, y: dict, z: float) -> tuple:
     return (min(nc[0], m - z * se), max(nc[1], m + z * se)) if se == se else nc
 
 
-def check_records(recs: list, replay: list) -> None:
-    """Only episodes of this program, one seed, one version of the runner, and one replay for each of them."""
-    runners = {r["metrics"].get("runner") for r in recs}
-    if any(not r["unit"].startswith(PREFIX) or int(r["seed"]) != 0 or r["metrics"].get("stage") != STAGE for r in recs) \
-            or len(runners) != 1 or None in runners:
-        raise ValueError(f"records are not from one run of {STAGE}")
-    a, b = (sorted((r["unit"], r["arm"]) for r in rows) for rows in (recs, replay))
-    if a != b or len(set(a)) != len(a):
-        raise ValueError("the replay needs exactly one line for every episode")
+def record_sha(record: dict) -> str:
+    return hashlib.sha256(json.dumps(record, sort_keys=True).encode()).hexdigest()
+
+
+def check_records(recs: list, replay: list, card: dict) -> None:
+    """Only episodes of the run described by the card, with the planned model and settings, and for each of them one replay
+    of exactly this record."""
+    if card.get("program") != STAGE or card.get("settings") != SETTINGS or not card.get("runner"):
+        raise ValueError(f"the card does not describe the planned run of {STAGE}")
+    want = {**SETTINGS, "stage": STAGE, "runner": card["runner"]}
+    if any(not r["unit"].startswith(PREFIX) or int(r["seed"]) != 0 or {k: r["metrics"].get(k) for k in want} != want for r in recs):
+        raise ValueError(f"records are not from the run of the card ({want})")
+    a = sorted((r["unit"], r["arm"], record_sha(r)) for r in recs)
+    if a != sorted((x["unit"], x["arm"], x.get("record_sha256", "")) for x in replay) or len({x[:2] for x in a}) != len(a):
+        raise ValueError("the replay needs exactly one line for every episode, made from these records")
 
 
 def enough(ci) -> str:
     return "enough" if ci[0] > -MARGIN else "worse" if ci[1] < 0 else "open"
 
 
-def analyse(recs: list, replay: list) -> dict:
-    check_records(recs, replay)
-    if {r["metrics"]["max_steps"] for r in recs} != {FULL}:
-        raise ValueError(f"the plan needs {FULL} steps in every episode")
+def analyse(recs: list, replay: list, card: dict) -> dict:
+    check_records(recs, replay, card)
     at = {T: X.wins(recs, T) for T in (EARLY, FULL)}
     if set(at[FULL]) != set(ARMS):
         raise ValueError(f"records need exactly the arms {ARMS}")
@@ -115,7 +123,11 @@ def analyse(recs: list, replay: list) -> dict:
     out["picked_up"] = {str(T): {a: sum(v is not None and v <= T for (b, _), v in got.items() if b == a) for a in ARMS}
                         for T in (EARLY, FULL)}
     out["cost_per_game"] = {a: {k: round(sum(r["metrics"][k] for (b, _), r in by.items() if b == a) / len(at[FULL][a]), 1)
-                                for k in ("memory_tokens", "tokens", "steps")} for a in ARMS}
+                                for k in ("tokens", "steps")} for a in ARMS}
+    for a in ARMS:                                  # the memory is sent again in every step
+        mine = [r["metrics"] for (b, _), r in by.items() if b == a]
+        out["cost_per_game"][a]["memory_tokens_per_step"] = round(sum(m["memory_tokens"] for m in mine) / len(mine), 1)
+        out["cost_per_game"][a]["memory_tokens_sent"] = round(sum(m["memory_tokens"] * m["steps"] for m in mine) / len(mine), 1)
     steps = {a: sum(r["metrics"]["steps"] for (b, _), r in by.items() if b == a) for a in ARMS}
     out["format_per_step"] = {a: {k: round(sum(r["metrics"][k] for (b, _), r in by.items() if b == a) / steps[a], 4)
                                   for k in ("untagged_not_truncated", "truncated", "invalid_actions")} for a in ARMS}
@@ -153,7 +165,8 @@ def cmd_report(a) -> int:
     if len(have) != len(want) and not a.incomplete:
         sys.exit(f"{len(have)} of {len(want)} episodes are recorded. Results are read only when the run is complete.")
     replay = X.rows(a.replay)
-    o = analyse(recs, replay)
+    with open(a.card, encoding="utf-8") as f:
+        o = analyse(recs, replay, json.load(f))
     o["plays_without_a_result"] = X.tries_by_arm(a.records)
     if a.incomplete:
         o["incomplete"], o["answer"] = a.incomplete, "none: the run is incomplete"
@@ -169,6 +182,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="rule, rule with usual places, and two examples")
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("report")
+    s.add_argument("--card", required=True, help="card.json of the run")
     s.add_argument("--records", required=True)
     s.add_argument("--replay", required=True)
     s.add_argument("--incomplete", metavar="REASON")

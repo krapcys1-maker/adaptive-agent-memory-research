@@ -11,8 +11,8 @@ suggest that most of the long text is not needed:
   185 of 300 games in 50 steps, two examples 187, no memory 154. The 97.5% interval of rule minus examples is −7.4 to +6.0
   points, so by the limit below the plain rule would already count as enough. But at step 20 the examples were far ahead, 142
   to 102: the rule gets there later.
-- **The examples seem to help partly by showing where to look.** In [RELEVANCE-4B](RELEVANCE_PLAN.md) their lead was 15 points
-  larger in games where an example had found its object in the right kind of place.
+- **The examples seem to help partly by showing where to look.** In [RELEVANCE-4B](RELEVANCE_PLAN.md) their lead over random examples was 15
+  points larger in games where an example had found its object in the right kind of place.
 
 **So does one sentence about usual places give the rule the early lead of the examples?** The second use of this run is to
 repeat the result on the whole game with new random numbers.
@@ -45,7 +45,8 @@ the interval clustered by floor plan.
 1. **Does the place sentence help early?** `rule_places_bare` − `type_rule_bare`, games won within 20 steps. Yes if the interval
    is above 0. This tests the sentence as a whole: its names, its length and the hint to follow the expert.
 2. **Is the short memory enough?** `rule_places_bare` − `retrieved_task`, games won within 50 steps. Enough if the whole interval
-   is above **−8 points**. Worse if it is below 0. Otherwise open.
+   is above **−8 points**, also when it lies below 0: such a small loss is accepted. If it is not enough: worse if the whole
+   interval is below 0, otherwise open.
 
 | Test 1 | Test 2 | Answer | What we do |
 |---|---|---|---|
@@ -69,23 +70,24 @@ not give the same result.
 **Always reported, descriptive:** every condition against no memory, at 20 and at 50 steps. The four conditions in games
 where the list is right (235) and where it is wrong or missing (65). Results by task type. Games in which the object was really
 picked up. Tokens and steps per game. Format errors. The same arms against the earlier run. Every lost game is replayed and
-sorted by how far it got (object never seen, seen but not taken, and so on, as in RELEVANCE-4B). That is a state, not a proven
-cause. A sample is read by hand with the full answers, and "not settled" is a valid result.
+sorted by how far it got (object never seen, seen but not taken, and so on) with a separate script after the run, as in
+RELEVANCE-4B. That is a state, not a proven cause. A sample is read by hand with the full answers, and "not settled" is a valid result.
 
 ## Predictions
 
 | Won, of 300 | `none` | rule | rule + places | examples |
 |---|---:|---:|---:|---:|
 | **our view:** places are a large part of what examples give, at step 20 | 79 | 102 | 120 to 138 | 142 |
-| **our view,** at step 50 | 154 | 185 | 190 to 203 | 187 |
+| **our view,** at step 50 | 154 | 185 | 190 to 204 | 187 |
 | **simplest rival:** the model knows usual places already, at step 20 | 79 | 102 | 102 | 142 |
 | **rival,** at step 50 | 154 | 185 | 185 | 187 |
 
-The upper ends are optimistic. At step 20 we assume that a right place is worth 15 points, as in RELEVANCE-4B, in the 235 games
-where the list is right: about 12 points. But that number compares groups of games. It is not the measured effect of such a
+The upper ends are optimistic. At step 20 we assume that a right place is worth 15 points in the 235 games where the list is right:
+about 12 points. The 15 come from [RELEVANCE-4B](../../../data/lab/alfworld-relevance-v1/README.md), where the lead of matching
+over random examples was 17.9 points in 184 games with a right place and 2.6 in the other 116. But that number compares groups of games. It is not the measured effect of such a
 sentence. Over the whole game, the rule lost 56 games in which the agent never tried to take the object. In 38 of them the list
-is right. Saving half of them gives 18 games, and it counts no game that the sentence loses. The examples won only 14 of these
-38, and against the rule they won 41 other games and lost 39.
+is right. Saving half of them gives 19 games, and it counts no game that the sentence loses. The examples won only 14 of these
+38. In all 300 games they won 41 that the rule lost, and lost 39 that the rule won.
 
 **The smallest case.** "Put a cool pan on the countertop", room 7. With the rule, the first 14 places the agent went
 to, in 30 steps, were 9 cabinets, 3 drawers, the fridge and a shelf. It lost. The pan stood on the stove. The list for a pan says: stove burner, countertop.
