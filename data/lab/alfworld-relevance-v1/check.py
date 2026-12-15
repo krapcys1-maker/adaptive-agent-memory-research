@@ -3,6 +3,7 @@
 The rows against no memory read ../autolab-alfworld-ladder-r4-v6/per_unit.csv, an earlier run on the same 300 games.
 The three planned comparisons share a 5% error, so each of their intervals has a 98.33% level (Z3). Z1 is a 95% interval."""
 import csv
+import random
 from collections import Counter, defaultdict
 from math import sqrt
 from pathlib import Path
@@ -17,6 +18,8 @@ def load():
     out = defaultdict(dict)
     with open(HERE / "per_unit.csv", encoding="utf-8", newline="") as f:
         for r in csv.DictReader(f):
+            assert r["arm"] not in out[r["task"]] and r["solved"] in ("0", "1"), r["task"]
+            assert (1 <= int(r["won_step"]) <= 20) if r["solved"] == "1" else not r["won_step"], r["task"]
             r["win"] = int(r["solved"])
             out[r["task"]][r["arm"]] = r
     return dict(out)
@@ -27,6 +30,7 @@ def earlier(limit):
     out = defaultdict(dict)
     with open(EARLIER, encoding="utf-8", newline="") as f:
         for r in csv.DictReader(f):
+            assert r["arm"] not in out[r["unit"].split("~")[-1]], r["unit"]
             out[r["unit"].split("~")[-1]][r["arm"]] = int(float(r["solved"]) > 0 and int(r["steps"]) <= limit)
     return dict(out)
 
@@ -61,6 +65,23 @@ def by_room(tasks, x, y, z):
     return m - z * se, m + z * se
 
 
+def gain_gap(tasks, x, y, right, draws=4000):
+    """Lead of x over y in the games of `right` minus the lead in the others, 95% bootstrap of floor plans with the
+    seed of the planned analysis."""
+    plans = defaultdict(lambda: [0, 0, 0, 0])
+    for t, p, q in zip(tasks, x, y):
+        c, h = plans[t.split("/")[1].rsplit("-", 1)[1]], 0 if t in right else 2
+        c[h] += p - q
+        c[h + 1] += 1
+
+    def stat(cells):
+        s = [sum(c) for c in zip(*cells)]
+        return s[0] / s[1] - s[2] / s[3] if s[1] and s[3] else None
+    cells, rng = [plans[k] for k in sorted(plans)], random.Random(20261215)
+    v = sorted(z for z in (stat([cells[rng.randrange(len(cells))] for _ in cells]) for _ in range(draws)) if z is not None)
+    return stat(cells), v[int(.025 * len(v))], v[int(.975 * len(v)) - 1]
+
+
 def row(name, tasks, x, y, z, wide=False):
     m, lo, hi, b, c = newcombe(x, y, z)
     if wide:                                             # the plan takes the wider limit on each side
@@ -80,6 +101,7 @@ def main():
         row(f"{a} - {b}", tasks, col(a), col(b), Z3, wide=True)
     print("Descriptive")
     row(f"{FOUND} - {FILLER}", tasks, col(FOUND), col(FILLER), Z1, wide=True)
+    row(f"{SAME} - {FILLER}", tasks, col(SAME), col(FILLER), Z1, wide=True)
     row(f"{FOUND} - {OTHER}", tasks, col(FOUND), col(OTHER), Z1, wide=True)
 
     old, old50 = earlier(20), earlier(50)
@@ -88,6 +110,8 @@ def main():
     for a in ARMS:
         row(f"{a} - none (earlier run)", tasks, col(a), none, Z1)
     print("Earlier run, whole game (50 steps):", {a: sum(old50[t][a] for t in tasks) for a in ("none", FILLER, FOUND)})
+
+    print("Earlier run, 20 steps:", {a: sum(old[t][a] for t in tasks) for a in ("none", FILLER, FOUND)})
 
     print("\nBy task type")
     kinds = defaultdict(list)
@@ -108,6 +132,15 @@ def main():
         print(f"  {name}: {len(part)} games {wins(part)}")
         row(f"    {FOUND} - {SAME}", part, col(FOUND, part), col(SAME, part), Z1)
 
+    print("  planned check, first lead minus second: {:+.1f} pp [{:+.1f}, {:+.1f}]".format(
+        *(100 * v for v in gain_gap(tasks, col(FOUND), col(SAME), set(yes)))))
+    item = lambda t: t.split("/")[1].rsplit("-", 4)[1]
+    both = [t for t in yes if item(t) in (item(new[t][FOUND]["source_1"]), item(new[t][FOUND]["source_2"]))]
+    also = [t for t in no if item(t) in (item(new[t][FOUND]["source_1"]), item(new[t][FOUND]["source_2"]))]
+    for name, part in (("right place, same object", both), ("right place, other object", [t for t in yes if t not in both]),
+                       ("wrong place, same object", also), ("wrong place, other object", [t for t in no if t not in also])):
+        print(f"    {name}: {len(part)} games {wins(part)}")
+
     def goal(t):                                         # task type, object and destination
         f = t.split("/")[1].rsplit("-", 4)
         return f[0], f[1], f[3]
@@ -118,7 +151,9 @@ def main():
 
     first = lambda t, arm: (new[t][arm]["first_places"].split("|") or [""])[0]
     print("\nFirst place visited is a kind shown in the matching examples:",
-          {a: sum(first(t, a) in places(t, FOUND, "shown_places") for t in tasks) for a in (FILLER, FOUND)})
+          {a: sum(first(t, a) in places(t, FOUND, "shown_places") for t in tasks) for a in (FILLER, FOUND)},
+          "in the games without a right place there:",
+          {a: sum(first(t, a) in places(t, FOUND, "shown_places") for t in no) for a in (FILLER, FOUND)}, "of", len(no))
     early = {a: sum(0 < int(new[t][a]["take_tried_step"] or 0) <= 5 for t in tasks) for a in ARMS}
     print("Tried to take the right object by step 5:", early)
     print("Held the object within 20 steps:", {a: sum(bool(new[t][a]["object_held_step"]) for t in tasks) for a in ARMS})

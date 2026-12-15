@@ -40,7 +40,7 @@ In RT-SWAP an example contained the full solution for one target in 16 of 240 ta
 
 ⁵ A descriptive 95% interval. The planned comparisons of this study are between neighbouring conditions.
 
-Taken alone, the HARD and REP intervals on this page, and the second RELEVANCE-4B one, are 98.3% intervals and the COMPOUND and RT-SWAP ones in the table above 97.5%,
+Taken alone, the intervals against the placebo in HARD and REP, and the second RELEVANCE-4B one, are 98.3% intervals and the COMPOUND and RT-SWAP ones in the table above 97.5%,
 because each study made several comparisons.
 
 ## Relevant against irrelevant, directly
@@ -54,7 +54,7 @@ because each study made several comparisons.
 | HARD ⁴ | +5.0 | −0.3 to +10.3 |
 
 ³ Each task has two targets. In 16 of the 240 tasks a shown walkthrough contained the full solution of one. Without them the lead is +19.2 (+8.0 to +30.1).
-⁴ Calculated for this page from the published game table, not adjusted for the number of comparisons.
+⁴ 95% interval, calculated from the published game table, not adjusted for the number of comparisons.
 
 ## Is it the procedure or the objects that must match?
 
@@ -73,7 +73,7 @@ These rows compare each condition with the placebo, not with each other.
 ## Is a random example of the right type enough?
 
 Not in Qwen3-4B. In [RELEVANCE-4B](../../data/lab/alfworld-relevance-v1/README.md) two random examples of the same task type won 102 of 300 games and two with
-a similar goal 138: **+12.0 points** (98.3% interval +5.1 to +18.7). Most of that lead comes from games where a matching
+the most similar goal 138: **+12.0 points** (98.3% interval +5.1 to +18.7). Most of that lead comes from games where a matching
 example pointed to the right kind of place to look. In Claude Haiku 5.5 (REP, above) examples of the same type with other
 objects did about as well as the most similar ones. They were not random, so the two results are not a direct comparison.
 
@@ -81,7 +81,8 @@ objects did about as well as the most similar ones. They were not random, so the
 
 - In HARD unrelated examples beat the placebo, but not clearly the agent without memory: +5.3 points (−1.5 to +12.2).
 - 180 of the 201 games of V5B are also in REP, with another model. They are not two separate samples of games.
-- A fifth study, [TextCraft with Qwen3-4B](../../data/lab/autolab-textcraft-m5-em7/README.md), failed its registered
+- The 300 games of RELEVANCE-4B are the same as in HARD, with another model. So the five studies are not five separate samples.
+- Another study, [TextCraft with Qwen3-4B](../../data/lab/autolab-textcraft-m5-em7/README.md), failed its registered
   check of answer format. We make no claim about content from it and leave it out of the table.
 - Both random controls in RELEVANCE-4B were built by @Yusyer174
   ([#332](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/332),

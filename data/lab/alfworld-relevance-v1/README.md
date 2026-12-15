@@ -1,8 +1,8 @@
-# RELEVANCE-4B: must a solved example match the task?
+# RELEVANCE-4B: does it matter which solved example an agent sees?
 
-Measured on the night of 14–15 December 2026. Model: Qwen3-4B-Instruct-2507 (FP8), run locally. Game: ALFWorld, household tasks in a text world. 300 games, each played once in every condition, at most 20 steps.
+Measured on the night of 14–15 December 2026. Model: Qwen3-4B-Instruct-2507 (FP8), run locally. Game: ALFWorld, household tasks in a text world. n = 300 units (games), each played once in every condition, at most 20 steps.
 
-**Short answer.** Yes. Two solved examples with a similar goal gave 138 wins of 300. Two random examples of the same task type gave 102, and random examples of other types 71. Filler text gave 74, so examples of the wrong type showed no gain. In this game the agent seems to use an example mostly as a hint where to look: with matching examples it failed to find the object in 69 games, with random ones of the same type in 104.
+**Short answer.** Yes, in this run. Two solved examples with a similar goal gave 138 wins of 300. Two random examples of the same task type gave 102, and random examples of other types 71. Filler text gave 74, so for examples of other types we saw no clear gain. An example seems to help partly as a hint where to look: with matching examples the agent never saw the object in 69 games, with random ones of the same type in 104.
 
 ## What was compared
 
@@ -13,7 +13,9 @@ Measured on the night of 14–15 December 2026. Model: Qwen3-4B-Instruct-2507 (F
 | `random_same_type` | random solved games of the same task type | 102 |
 | `retrieved_task` | the solved games with the most similar goal text | 138 |
 
-All examples are expert solutions from the same bank of 350 solved games. No tested game is in the bank. The blocks have about the same length, and the [plan](../../../tools/alfworld_ladder/rule_v2/RELEVANCE_PLAN.md) was fixed before the first game.
+All examples are expert solutions from the same bank of 350 solved games. No tested game is in the bank. The [plan](../../../tools/alfworld_ladder/rule_v2/RELEVANCE_PLAN.md) was fixed before the first game.
+
+The random examples never include the two matching ones. For each game 400 random pairs were drawn, and the one closest in length to the matching pair was shown. In 57 games the length still differed by more than 3%; without them the lead over the same type is +11.9 points. "Matching" means the most similar goal text. In 41 games one of the two is of another task type, in 5 of them both.
 
 ## Results
 
@@ -23,7 +25,15 @@ All examples are expert solutions from the same bank of 350 solved games. No tes
 | same type − other type | **+10.3 points** | +4.0 to +16.6 | 46 / 15 |
 | other type − filler | −1.0 points | −5.7 to +3.7 | 15 / 18 |
 
-The three comparisons share a 5% error, so each interval has a 98.3% level. By the rule in the plan, better choice by goal similarity is worth it.
+The three comparisons share a 5% error, so each interval has a 98.3% level. By the rule in the plan, better choice by goal similarity is worth it. The third row does not show that the two are equal.
+
+**Against filler, every condition.** The first two intervals are descriptive 95% ones, the third is the planned one.
+
+| Condition − filler | Difference | Interval | Won only by the first / only by filler | Direction |
+|---|---|---|---|---|
+| retrieved_task | +0.213 | [+0.153, +0.271] | 79 / 15 | positive |
+| random_same_type | +0.093 | [+0.040, +0.147] | 46 / 18 | positive |
+| random_other_type | -0.010 | [-0.057, +0.037] | 15 / 18 | open |
 
 **Against an agent without memory.** This run had no condition without memory. An [earlier run](../autolab-alfworld-ladder-r4-v6/README.md) played the same 300 games with the same model and won 76 within 20 steps without memory:
 
@@ -50,16 +60,25 @@ These rows compare two runs, so they are descriptive. Filler and matching exampl
 | place two objects | 53 | 3 | 1 | 2 | 4 |
 
 - **Cooling gives 16 of the 36 extra wins.** Without cooling games the lead over the same type is +8.0 points (95% interval +2.0 to +13.8).
-- **Heating is the exception.** Random examples of the same type did as well as matching ones.
-- **Two objects stay unsolved.** No example helped within 20 steps.
+- **In heating games matching examples showed no lead.** Random ones of the same type won 32 games, matching ones 29.
+- **Two objects stayed hard.** Every condition won 1 to 4 of 53 games.
+
+These groups have about 50 games each. Only the overall comparison was planned as a test.
 
 ## Why, as far as the records show
 
-**The agent goes where the example found the object.** Its first move went to a kind of place shown in the matching examples in 193 games. With filler, the agent's first move fell on those same places in 47 games. It then tried to take the right object within five steps in 139 games, against 85 with random examples of the same type.
+**The agent often goes where an example found its object.** With matching examples, the first place it visited was a kind of place shown in them in 193 of 300 games. With filler, it started at one of those same places in 47 games. Separately, it tried to take the right object within five steps in 139 games, against 85 with random examples of the same type.
 
 **The gain is mostly in games where the hint was right.** In 184 games a matching example had found its object in a kind of place that also held this game's object. There the lead over the same type was +17.9 points. In the other 116 games it was +2.6. This difference, 15 points, was a planned check (95% interval +5 to +25).
 
-**A wrong hint is followed too.** In one game the agent had to heat a potato. One example had found a potato in the garbage can, and the agent went to the garbage can three times without success. With random examples of the same type, the agent found a potato on the counter and won.
+| What the two matching examples show | Games | Filler | Other type | Same type | Matching goal |
+|---|---:|---:|---:|---:|---:|
+| right place, same object | 163 | 40 | 44 | 63 | **93** |
+| right place, other object | 21 | 4 | 4 | 5 | 8 |
+| wrong place, same object | 96 | 25 | 19 | 28 | 31 |
+| wrong place, other object | 20 | 5 | 4 | 6 | 6 |
+
+**A wrong hint is followed too.** In the 116 games without a right place, the agent still started at a shown kind of place 57 times (12 with filler). In one game the agent had to heat a potato. One example had found a potato in the garbage can, and the agent went to the garbage can three times without success. With random examples of the same type, the agent found a potato on the counter and won.
 
 **Why games were lost** (each lost game replayed and sorted by a script):
 
@@ -74,13 +93,13 @@ These rows compare two runs, so they are descriptive. Filler and matching exampl
 | delivered, but the goal was not met | 2 | 1 | 1 | 4 |
 | **All lost games** | **226** | **229** | **198** | **162** |
 
-Examples of the right type, matching or not, halve the games in which the agent skips heating, cooling or cleaning (from 26 to 13). Matching examples add the search.
+In both conditions with mostly the right task type, 13 games were lost because the object was not heated, cooled or cleaned, against 26 with filler. Matching examples also leave fewer games in which the object was never seen.
 
 ## Read this before you cite it
 
-A second AI model (GPT) audited the raw records and tried to refute the result. The lead of matching examples held in every check. The audit found these limits:
+A second AI model (GPT) audited the raw records and tried to refute the result. It recomputed the main numbers from the records, and the lead of matching examples stayed. The audit found these limits:
 
-1. **The cause is not proven.** A matching example usually shows the same object *and* a right place, so this run cannot separate the two. [#357](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/357) hides or changes the place and tests it directly.
+1. **The cause is not proven.** In 163 games the two matching examples show the same object *and* a right place, so this run cannot separate the two. [#357](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/357) hides or changes the place and tests it directly.
 2. **Our place labels had an error, now corrected.** The old code also counted the destination in the goal as a start place, in 185 of 300 games. The label is used only in the analysis. With the old labels the planned check gave 12 points instead of 15. The reading did not change.
 3. **Many examples are very close.** In 167 games a matching example had the same task type, object and destination. In the other 133 games the lead is +9.0 points: above zero at the 95% level (+0.7 to +17.2), but not at the stricter level of the plan (−1.3 to +19.4).
 4. **The environment accepts a few odd wins.** In four episodes the game reported a win although the prepared object was never put down. Without those two games the lead is +11.7 points.
@@ -99,4 +118,4 @@ Both random controls were proposed and written by @Yusyer174 ([#332](https://git
 - `per_unit.csv`: one row per game and condition, with the shown examples, the places and the cause of a loss. An empty cell means "none" or "did not happen".
 - `check.py`: recomputes the tables above. Run `python data/lab/alfworld-relevance-v1/check.py`; it needs only Python.
 
-The figures in point 4 and the potato example come from the raw game logs, which are not public yet. All 1,200 games were replayed from their recorded actions, and every result was reproduced.
+The figures in point 4 and the potato example come from the raw game logs, which are not public yet. All 1,200 episodes finished without an error or a restart. All were replayed from their recorded actions, and every result was reproduced.
