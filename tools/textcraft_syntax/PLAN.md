@@ -3,6 +3,9 @@
 Program `textcraft-syntax-v1`. Fixed on 14 December 2026, before any episode. Changes after the first episode get a new
 program name.
 
+On 15 December we tried the runner with the 4B model on an RTX 3060: start, interruption, resuming and `check`. The trial
+played 43 episodes of chunk 8. They are not part of the data, and chunk 8 is played from the start like every other chunk.
+
 ## Question
 
 In our [last TextCraft study](../../data/lab/textcraft-loop-v1/README.md) an agent that saw two solved examples won 246
