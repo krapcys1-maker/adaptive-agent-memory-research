@@ -25,7 +25,10 @@ STUDIES = [
     ("COMPOUND", "autolab-textcraft-api-haiku-compound-v1b", "experience_memory"),
     ("RT-SWAP", "autolab-textcraft-api-haiku-rt-swap-v1", "retrieved_task"),
 ]
-SCORED_EARLY = {"HARD", "REP", "SELFBANK", "RULE-V2"}  # `solved` = within 20 steps; `won_step` = whole game
+# Scored before the game was over: `solved` = by the scoring step (step 20 in ALFWorld, 1.25 times the length of the
+# expert solution in RT-SWAP); `won_step` = the step of a win at any time up to the last allowed step.
+SCORED_EARLY = {"HARD", "REP", "SELFBANK", "RULE-V2", "RT-SWAP"}
+CUT_SHORT = {"COMPOUND"}  # the game itself ended at 1.25 times the length of the expert solution
 
 
 def outcomes(folder: str, early: bool) -> dict[str, dict[str, dict[str, bool]]]:
@@ -34,6 +37,8 @@ def outcomes(folder: str, early: bool) -> dict[str, dict[str, dict[str, bool]]]:
         for row in csv.DictReader(handle):
             solved = row["solved"].strip().lower() in ("1", "true", "1.0")
             won = row["won_step"].strip() != "" if early else solved
+            if not early and row.get("won_step", "").strip():
+                raise ValueError(f"{folder}: has winning steps; list the study in SCORED_EARLY")
             if solved and not won:
                 raise ValueError(f"{folder}: solved without a winning step: {row['unit']} {row['arm']}")
             games[row["unit"]][row["arm"]] = {"solved": solved, "won": won}
@@ -57,7 +62,10 @@ def main() -> None:
     print("| --- | --- | --- | --- |")
     for name, folder, arm in STUDIES:
         games = outcomes(folder, name in SCORED_EARLY)
-        whole = fmt(difference(games, arm, "none", "won")) if name in SCORED_EARLY else "same"
+        if name in SCORED_EARLY:
+            whole = fmt(difference(games, arm, "none", "won"))
+        else:
+            whole = "not measured" if name in CUT_SHORT else "same"
         over_placebo = f"{difference(games, arm, 'placebo', 'solved')[0]:+.1f}".replace("-", "−")
         print(f"| {name} | {over_placebo} | {fmt(difference(games, arm, 'none', 'solved'))} | {whole} |")
 
