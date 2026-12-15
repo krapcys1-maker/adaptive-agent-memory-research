@@ -25,7 +25,7 @@ Legend: [x] done · [ ] open · [~] partly done · **(O)** needs the owner's dec
 - [x] The Qwen3-4B repeat of RULE-V2 (`data/contrib/`) is described in §5 RQ6 (C19), with its limits in §7.
 - [x] The Qwen3-4B repeat has an independent re-check with a replay of every episode (#388).
 - [x] The Qwen3.5-9B repeat of RULE-V2 (#399) is described in §5 RQ6 (C22), with the exploratory split (C23) and limits in §7.
-- [ ] @kangtegong has confirmed the Investigation entry for #399 in §9.
+- [x] @kangtegong has confirmed the Investigation entry for #399 in §9 (#274, 2026-12-15; degree changed to lead).
 - [x] RT-SWAP-V1 (PR #353) is described in §5 RQ5 (C18), with the B1 no-leak analysis.
 - [x] The TextCraft unit-to-target map is released with this draft, with anonymised targets (M4).
 - [ ] @Yusyer174, @2018cx and @kangtegong have confirmed the lines added to §9 on 2026-12-14 (#370, #374, #375), and
