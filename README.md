@@ -2,7 +2,7 @@
 
 **Can an agent use past examples to solve a new task?** We test language models on household chores in ALFWorld and crafting tasks in TextCraft.
 
-In most studies, agents solved more tasks with **two similar examples** than with neutral filler (placebo). On fresh ALFWorld games, Qwen3-4B showed **no clear gain**.
+In most studies, agents solved more tasks with **two similar examples** than with neutral filler (placebo). Over **no memory at all** the gain was often smaller. When Claude Haiku 5.5 could play the whole game, it was 5 to 7 points in ALFWorld and 2.5 points in a TextCraft study: for that model, examples mostly saved steps. On fresh ALFWorld games, Qwen3-4B showed **no clear gain**.
 
 - **New readers** · [Explore five questions](docs/questions/README.md)
 - **Researchers** · [Results and uncertainty](#what-we-have-learned)
@@ -25,7 +25,7 @@ In most studies, agents solved more tasks with **two similar examples** than wit
 
 ## What we have learned
 
-Two walkthroughs of similar tasks raised the success rate by **about 13 to 26 percentage points over placebo** in most studies.
+Two walkthroughs of similar tasks raised the success rate by **about 13 to 26 percentage points over placebo** in most studies. That number alone flatters memory. In several ALFWorld studies the filler scored below no memory (clearly so in RULE-V2), and the studies with Claude Haiku were scored, or in COMPOUND ended, at an early step. [Against no memory at all, with the whole game to play](#the-same-games-against-no-memory), the gain is much smaller.
 
 **One exception was V6-W2.** On fresh games, the released memory package scored **+4.4 points over placebo**. Its 95% interval **−2.5 to +11.3** includes zero and stays within the registered equivalence margin of 12 points in either direction.
 
@@ -35,6 +35,33 @@ Two walkthroughs of similar tasks raised the success rate by **about 13 to 26 pe
 Taken alone, the lines are 98.3% intervals in HARD, REP and RULE-V2, 97.5% in SELFBANK, and 95% in V6-W2. For COMPOUND and RT-SWAP the chart draws 95% intervals clustered by target, while their packages list 97.5% intervals that treat tasks as independent. [V5B](docs/11-research-laboratory/errata/2026-11-30-alfworld-ladder-r4-v5b-interval-cutoff.md) (99.5%) and [V6](docs/11-research-laboratory/errata/2026-11-30-alfworld-ladder-r4-v6-interval-cutoff.md) (98.4%), marked \*, also allow for looking at the data early. Thanks to @moxclaw, whose [audit (#231)](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/231) found that our "95%" label was wrong.
 
 Rows cover different games, models and settings, so do not compare them as a ranking. The ALFWorld games with Claude Haiku were scored at step 20, so a gain there can mean finishing sooner. In RULE-V2 the placebo itself scored 10.0 points below no memory.
+
+### The same games against no memory
+
+| Study | As scored, over placebo | As scored, over no memory | Whole game, over no memory |
+| --- | --- | --- | --- |
+| V5B | +16.9 | +10.9 (+2.7 to +19.2) | same |
+| V6 | +13.0 | +7.3 (+0.6 to +14.0) | same |
+| V6-W2 | +4.4 | −1.9 (−9.3 to +5.4) | same |
+| HARD | +13.3 | +10.3 (+4.4 to +16.3) | +6.7 (+1.9 to +11.4) |
+| REP | +14.0 | +10.7 (+5.0 to +16.3) | +5.3 (−0.2 to +10.9) |
+| SELFBANK | +14.3 | +15.0 (+9.0 to +21.0) | +5.0 (+0.5 to +9.5) |
+| RULE-V2 | +22.3 | +12.3 (+6.8 to +17.8) | +6.0 (+1.6 to +10.4) |
+| COMPOUND | +26.0 | +26.3 (+19.7 to +32.9) | not measured |
+| RT-SWAP | +25.0 | +23.3 (+16.2 to +30.5) | +2.5 (+0.2 to +4.8) |
+
+Studies of the chart above, in percentage points, with plain paired 95% intervals that treat games as independent. They are descriptive: not corrected for several comparisons, for interim looks (V5B, V6) or for shared targets (COMPOUND, RT-SWAP). The scoring step was fixed before each run: step 20 in HARD, REP, SELFBANK and RULE-V2, and 1.25 times the length of the expert solution, rounded up, in COMPOUND and RT-SWAP. The last column counts every win up to and including the last allowed step: 50 in ALFWorld (30 in REP), twice the length of the expert solution in RT-SWAP. COMPOUND games ended at the scoring step, so we do not know how a longer game would have gone. Recompute it with `python scripts/memory_vs_no_memory.py`.
+
+### The checks we ask of others, applied to us
+
+| Check | Where we stand |
+| --- | --- |
+| Same amount of text? | Yes against placebo, matched in Qwen tokens. In Claude Haiku tokens the ALFWorld filler is about 14% longer. No memory has no added text. |
+| Same information? | **No, on purpose.** Examples carry facts that filler does not. Wrong-task examples and short rules test which part helps. Most examples come from an expert script, not from the agent. |
+| Same model, step limit and scoring? | Yes, within each study. The limits themselves were tight for Claude Haiku, which favours anything that saves steps. See the last column above. |
+| Strong baseline? | **Partly.** A short rule is our strongest simple rival. With the whole game to play, the lead of examples over it was not established for Qwen3-4B. We have not tested our package against other memory systems. |
+| Every attempt reported? | Every study of our automated lab that reached its planned analysis is on this page, also those without a gain. Small pilots used to set up studies have no package here. V5B stopped at 201 games as its rule allowed; 95 runs of 24 further games had already started and are not in its table. In our unpublished logs of those runs, memory solved 16 of 24, placebo 11 of 24, wrong-task examples 13 of 24 and no memory 11 of 23 (one game was never played). |
+| Other models and tasks? | **Partly.** Three models and two game environments. Several studies share games, and only one full study was run by someone else on their own computer. |
 
 <details>
 <summary><strong>Before you cite the chart</strong> · shared games, filler length, TextCraft intervals</summary>
