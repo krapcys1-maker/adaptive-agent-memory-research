@@ -8,8 +8,10 @@ tables: `main` at `e4df5f1`.
 **Short answer.** On this model a random solved example of the same task type is about as good as the ones with the
 most similar goal: 197 against 203 wins of 300. By the plan, tuning the choice by goal similarity is not worth it here
 (row 4 of its decision table). The task type is what matters: random examples of other types win 124, close to filler
-text (114). Qwen3-4B gave the opposite answer (+12.0 points for similar goals). But the average hides two opposite
-parts: similar examples help where they point to the right place and hurt where they do not.
+text (114). Qwen3-4B gave the opposite answer (+12.0 points for similar goals). But the average hides two parts. In
+the 184 games where a similar example names the right kind of place, it wins more often than a random example of the
+same type (141 against 120). In the other 116 games it goes with fewer wins than a random example of the same type (62
+against 77), though still more than filler text (46). The games were not split at random.
 
 ## Arms
 
@@ -67,8 +69,18 @@ right place as `retrieved_task`. With its own right place `random_same_type` win
 of 162 (0.60). For `retrieved_task` it is 141 of 184 (0.77) against 62 of 116 (0.53). These are different games, so
 this is not a paired comparison.
 
-This fits #357 on the same model: there, hiding the place in the retrieved walkthroughs cost little (+0.053, read as
-equivalent within ±0.12), and a wrong place cost 0.153.
+The two groups of games may differ in more than the place. #357 ran the same 300 games with the same retrieved
+walkthroughs, and there only the place changes (NIA's point in the review of this package). `retrieved_task` −
+`loc_masked` in #357, split the same way (`followup.py`, 95% floor-plan bootstrap):
+
+| Model | Right place (184) | Not right (116) | Difference of the two |
+|---|---:|---:|---|
+| Qwen3.5-9B | +0.103 | −0.026 | +0.129 [+0.033, +0.223] |
+| Qwen3-4B | +0.239 | −0.043 | +0.282 [+0.172, +0.386] |
+
+So on Qwen3.5-9B the place itself can explain about half of the +0.243 above. The rest may come from the games or from
+other parts of the examples. Over all 300 games, hiding the place cost this model little in #357 (+0.053), and a wrong
+place cost 0.153.
 
 ## Descriptive, not tested
 
@@ -81,6 +93,10 @@ they win 124 of their 230. Examples of the same type add the rest. The cooling a
 |---|---:|---:|---:|---:|---:|
 | cool an object, then place it | 49 | 0 | 1 | 28 | 34 |
 | heat an object, then place it | 49 | 1 | 2 | 21 | 25 |
+
+In these 98 games, examples of another type and of the same type lead to the same number of pickups, 65 and 65. But
+the agent then heats or cools an object of the target type in 4 against 50 games (`followup.py`, replayed), and wins
+3 against 49. The example shows the procedure. Finding the object is not the difference there.
 
 The other types and their comparisons are in `report.txt`. Groups of 46–53 games are too small for conclusions.
 
@@ -114,6 +130,10 @@ answers per step: 0.119 (`placebo`), 0.146 (`random_other_type`), 0.143 (`random
 | Qwen3.5-9B, this run | +0.020 [−0.052, +0.092], tuning not worth it |
 | Claude Haiku (#409) | about equal, 0.723 and 0.727 |
 
+On the same 300 games, the gain is larger on Qwen3-4B than on Qwen3.5-9B by +0.100 [+0.034, +0.166] (paired by game,
+95% floor-plan clustered, `followup.py`). The two models also differ in family and precision, so this is not an effect
+of size alone.
+
 ## Setup
 
 | Item | Value |
@@ -132,8 +152,11 @@ answers per step: 0.119 (`placebo`), 0.146 (`random_other_type`), 0.143 (`random
 - `records.jsonl.replay.jsonl`, `replay.log`: the CPU replay.
 - `report.txt`, `report.json`: the output of `relevance_analysis.py report`.
 - `compare_399.py`, `compare_399_output.txt`: the repeat check against #399.
+- `followup.py`, `followup_output.txt`: the #357 split, the difference between the two models, and the heating and
+  cooling games replayed on a CPU. It reads the #357 package, so it needs `main` at `80e179d` or later.
 
-From a checkout of `main` at `e4df5f1` with this folder added (the replay rewrites `records.jsonl.replay.jsonl`):
+From a checkout of `main` at `80e179d` with this folder added (the replay rewrites `records.jsonl.replay.jsonl`; all
+but `followup.py` give the same output on `e4df5f1`):
 
 ```bash
 cd tools/alfworld_ladder/rule_v2/src
@@ -141,4 +164,5 @@ D=../../../../data/contrib/relevance-qwen35-9b-kangtegong
 python relevance_agent.py replay --records $D/records.jsonl --data-root "$ALFWORLD_DATA/json_2.1.1"
 python relevance_analysis.py report --records $D/records.jsonl --replay $D/records.jsonl.replay.jsonl
 python $D/compare_399.py
+python $D/followup.py --data-root "$ALFWORLD_DATA/json_2.1.1"
 ```
