@@ -11,6 +11,8 @@ import argparse
 
 D = Path(__file__).resolve().parent / "observations"
 PINS = {
+    "repair-day": "14df83cda72f2279ccc109f0bdbcd7e1aac93088c083cbd1f32d558ed154d471",
+    "repair-room": "11c359a1f920be47f76e2ba50e67ceebee37f1ee9331d3c0b7e5569fcad135bf",
     "coverage-items": "4a43e611f9c94a6e581dbd0ea6de975ad407e970bd5f975252431edbc733211e",
     "coverage-turns": "97fc1f338d5f1e3a6b90ec2f736a3128a82030096e237d7d2140ba77c43a5566",
     "legacy-positions": "c329f95be1b95073fd13c425bf02a6e0340e93c5fa2fd2df961d02cf182cf004",
@@ -128,7 +130,7 @@ def run(label, panel):
             vals = [by[q, a] for q in qs]
             scores = [Counter(t[k] for t in vals) for k in ("first", "second")]
             print(a, *(f"{v['+']}/{v['+']+v['-']}" for v in scores), median(int(t["memory"]) for t in vals))
-        print("subset pair scored both left-only right-only neither net strict worst-loss stress"
+        print("subset pair scored both left-only right-only neither net grade-range max-loss key-range"
               + ("" if room else " clarified"))
         if room:
             for cap in "28":
@@ -189,7 +191,9 @@ if __name__ == "__main__":
         special={r["q"] for r in read(key) if (r["category"]=="2" if panel=="room" else r["group"]=="multiday")}
         show_old(panel,pub,pub)
         show_old("temporal" if panel=="room" else "multiday",special,pub)
-        transfer.run(read,panel,"long",args.intervals)
+        full=transfer.run(read,panel,"long",args.intervals)
+        corrected=transfer.run(read,panel,"repair",args.intervals)
+        transfer.repeatability(panel,full,corrected)
     if args.legacy:
         print("LEGACY ONLY. Missing retrieved material changes what these results can support.")
         run("room-120", "room")

@@ -112,9 +112,25 @@ def run(read,panel,trial,intervals=False):
         sig=(r["first"],r["second"],r["third"],r["answer_sha256"],r["missing"],result(r))
         assert slots.setdefault(k,sig)==sig
         if not int(r["missing"]):
+            assert r["slot"].isdigit() and int(r["slot"])>0
             assert hashes.setdefault((r["q"],r["answer_sha256"]),k)==k
+        else:
+            assert r["slot"]=="lost-"+r["reader"]+r["arm"]
     print("\n",trial,panel,"questions",len(ids),"rows",len(rows),"agreed",sum(len(possible(r))==1 for r in rows),
-          "distinct",len(slots),"arbitrated",sum(bool(t[2]) for t in slots.values()),"missing",sum(int(r["missing"]) for r in rows))
+          "distinct answers",len(hashes),"arbitrated",sum(bool(t[2]) for t in slots.values()),"missing",sum(int(r["missing"]) for r in rows))
+    print("A = Haiku 5.5, O = GPT-6 Luna. H = Hindsight, D = dated hybrid.")
+    for (q,p,a),r in cells.items():
+        if int(r["missing"]):
+            print("Missing response",ids[q],"reader",p,"arm",a,"counted as zero, either sign allowed in bounds")
+    if room:
+        names={"1":"multi-hop","2":"temporal","3":"open-domain","4":"single-hop"}
+        print("LoCoMo source IDs:",", ".join(k+" "+v+" "+str(sum(t["category"]==k for t in extra.values())) for k,v in names.items()))
+    if trial == "long":
+        print("C = complete dated conversation." if room else "C = BM25 matched to H's memory length. No complete history tested.")
+    else:
+        print("B = 8k dated BM25, J = former H mixture on a subset, U = D with leading dates masked where available.")
+    print("Pair HD means H minus D. Net counts left-only wins less right-only wins.")
+    print("Grade range frees disputed slots. Key range also frees earlier reference concerns.")
     for reader in "AO":
         by={(q,a):r for (q,p,a),r in cells.items() if p==reader}
         for a in ("HDC" if trial=="long" else "HDBJU"):
@@ -134,7 +150,8 @@ def run(read,panel,trial,intervals=False):
             groups["clear"]=[i for i in order if extra[i]["later"]=="0"]
             groups["multiday"]=[i for i in order if extra[i]["group"]=="multiday"]
             groups["preferences"]=[i for i in order if extra[i]["group"]=="single-session-preference"]
-            assert list(map(len,groups.values()))==[280,231,34,18]
+            groups["multi-session"]=[i for i in order if extra[i]["category"]=="multi-session"]
+            assert list(map(len,groups.values()))==[280,231,34,18,74]
         if trial=="repair":
             groups["both90"]=[i for i in order if min(int(req[trial,i,a]["tokens"]) for a in "HD")>=7200]
             assert len(groups["both90"])==(119 if room else 277)
@@ -144,7 +161,9 @@ def run(read,panel,trial,intervals=False):
                 comparisons.append("DU")
             for ab in comparisons:
                 stats,delta=pair(by,I,*ab,risk)
-                print(reader,label,len(I),ab,"both W L neither net strict-lo hi worst-loss stress-lo hi",*stats)
+                print(reader,label,len(I),ab,"both",stats[0],"left only",stats[1],"right only",stats[2],
+                      "neither",stats[3],"net",stats[4],"grade range",stats[5:7],
+                      "max losses",stats[7],"key range",stats[8:10])
                 if intervals and (label=="all" or ab=="DU"):
                     print(reader,ab,"questions 95% / 98.75% in counts",*ci(delta))
                     if room:
@@ -154,3 +173,45 @@ def run(read,panel,trial,intervals=False):
                         assert len(cluster)==10 and {len(v) for v in cluster.values()}=={12}
                         print(reader,ab,"conversations 95% / 98.75% in counts",*ci([sum(cluster[c]) for c in sorted(cluster)]))
     return cells
+
+
+def repeatability(panel, full, corrected):
+    def group(data):
+        signs={}
+        count=Counter()
+        for (q,p,arm),r in data.items():
+            if int(r["missing"]):
+                continue
+            k=q,r["answer_sha256"]
+            vote=r["first"],r["second"],"+" if result(r) else "-"
+            assert signs.setdefault(k,vote)==vote
+            count[k]+=1
+        return signs,count
+    a,aa=group(full)
+    b,bb=group(corrected)
+    overlap=a.keys()&b.keys()
+    print(panel,"same question and exact answer across full and 8k:",len(overlap))
+    for j,key in enumerate(("first","second","final")):
+        eligible={k for k in overlap if "?" not in (a[k][j],b[k][j])}
+        disagreement={k for k in eligible if a[k][j]!=b[k][j]}
+        print(key,"opposite votes",len(disagreement),"of",len(eligible),"comparable answers on",
+              len({k[0] for k in disagreement}),"affected questions. Affected calls, full and 8k:",
+              sum(aa[k] for k in disagreement),sum(bb[k] for k in disagreement))
+    # Only the last set, based on the final verdict, is freed below.
+    for data,trial,rival in [(full,"long","C"),(corrected,"repair","B")]:
+        for p in "AO":
+            for opponent in ("D",rival):
+                coef=Counter()
+                fixed=0
+                for (q,reader,arm),r in data.items():
+                    if reader!=p or arm not in ("H",opponent):
+                        continue
+                    sign=1 if arm=="H" else -1
+                    k=q,r["answer_sha256"]
+                    if k in disagreement:
+                        coef[k]+=sign
+                    else:
+                        fixed+=sign*result(r)
+                lo=fixed+sum(min(j,0) for j in coef.values())
+                hi=fixed+sum(max(j,0) for j in coef.values())
+                print(trial,p,"H-"+opponent,"if opposite final votes are left open:",lo,"to",hi)
