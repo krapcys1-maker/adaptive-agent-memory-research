@@ -167,7 +167,11 @@ def test_parser(answer, action):
 
 # --- the runner, with a stand-in for the server ----------------------------------------------------------------------
 class Fake:
-    """Plays the expert's next step, and a wrong one with a chance that depends on the prompt. Of the first 500 requests every 37th fails."""
+    """Plays the expert's next step, and a wrong one with a chance that depends on the prompt. Every 37th of the first TROUBLE requests fails.
+
+    Four of these failures send an episode back. Threads decide which one, so all four can hit the same episode. That
+    must stay below MAX_TRIES, or the run gives the episode up and a test fails by chance."""
+    TROUBLE = 300
 
     def __init__(self, world):
         self.world, self.n, self.trouble, self.finish, self.lock = world, 0, True, "stop", threading.Lock()
@@ -193,6 +197,11 @@ class Fake:
         self.url = f"http://127.0.0.1:{self.http.server_port}"
         threading.Thread(target=self.http.serve_forever, daemon=True).start()
 
+    @staticmethod
+    def trouble_kind(n: int) -> int:
+        """0 no failure, 1 HTTP 500 (asked again at once), 2 an empty answer, 3 an aborted one (2 and 3: episode again)"""
+        return n // 37 % 4 if n % 37 == 0 else 0
+
     def handle(self, path, body=None) -> tuple:
         """(reply, HTTP status)"""
         if path == "/version":
@@ -203,7 +212,7 @@ class Fake:
             return {"count": count(body["prompt"])}, 200
         with self.lock:
             self.n += 1
-            bad = self.trouble and self.n < 500 and "seed" in body and self.n % 37 == 0 and self.n // 37 % 4
+            bad = self.trouble and self.n < self.TROUBLE and "seed" in body and self.trouble_kind(self.n)
         if bad == 1:
             return {"error": "broken"}, 500
         text, finish = " " if bad == 2 else self.answer(body), "abort" if bad == 3 else self.finish
@@ -252,6 +261,11 @@ def run(fake, recipes, out, chunk=1, command=COMMAND, name="run", tuned=TUNED):
 
 def results(folder):
     return {k: (r["solved"], r["actions"], r["block_sha256"]) for k, r in S.read_records(folder).items() if not r["empty_repeats"]}
+
+
+def test_the_fake_server_cannot_use_up_the_tries_of_one_episode():
+    kinds = [Fake.trouble_kind(n) for n in range(1, Fake.TROUBLE)]
+    assert {1, 2, 3} <= set(kinds) and sum(k in (2, 3) for k in kinds) < S.MAX_TRIES
 
 
 def test_failures_interruption_and_replay(study, recipes, fake, tmp_path, monkeypatch):
