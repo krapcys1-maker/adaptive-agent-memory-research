@@ -512,6 +512,26 @@ def test_missing_crlf_note_leaves_the_declaration_high(crlf_only_declarations) -
     findings, _ = run_audit()
     assert ("declared-hash", "high") in verdicts(findings)
     assert ("explained-crlf-only-declaration", "low") in verdicts(findings)
+    assert "the content is unchanged" in next(item.detail for item in findings if item.path == case["target"])
+
+
+@pytest.mark.requires_git
+@pytest.mark.parametrize("copies", [0, 2])
+@pytest.mark.parametrize("field", list(audit.CRLF_NOTE_FIELDS.values()))
+def test_a_note_with_a_missing_or_repeated_field_explains_nothing(
+    crlf_only_declarations, field: str, copies: int
+) -> None:
+    case = crlf_only_declarations["cases"][0]
+    note = crlf_only_declarations["root"] / case["note"]
+    lines = note.read_text(encoding="utf-8").splitlines(keepends=True)
+    assert sum(line.startswith(f"- {field}: ") for line in lines) == 1
+    note.write_text(
+        "".join(line * copies if line.startswith(f"- {field}: ") else line for line in lines), encoding="utf-8"
+    )
+    findings, _ = run_audit()
+    assert [(item.check, item.severity) for item in findings if item.path == case["target"]] == [
+        ("declared-hash", "high")
+    ]
 
 
 @pytest.mark.requires_git
@@ -548,6 +568,9 @@ def test_a_crlf_note_does_not_cover_a_report_changed_in_the_working_tree(crlf_on
     target.write_bytes(b'{"construction": "changed"}\n')
     findings, _ = run_audit()
     assert ("declared-hash", "high") in verdicts(findings)
+    detail = next(item.detail for item in findings if item.path == case["target"])
+    assert "the working copy differs from the committed bytes" in detail
+    assert "content is unchanged" not in detail
     assert not any(item.check == "explained-crlf-only-declaration" and item.path == case["target"]
                    for item in findings)
 

@@ -827,13 +827,18 @@ def check_declared_hashes(findings: list[Finding], counters: Counter) -> None:
                     findings, counters, manifest, relative_manifest, relative_target, value, working, blob
                 ):
                     continue
+                state = (
+                    "the content is unchanged"
+                    if working == digest_bytes(blob)
+                    else "the working copy differs from the committed bytes"
+                )
                 findings.append(
                     Finding(
                         "declared-hash",
                         "high",
                         relative_target,
                         f"declared digest in {relative_manifest} under '{key}' is the CRLF form of the committed "
-                        f"bytes; the content is unchanged, but no valid adjacent explanation covers this finding.",
+                        f"bytes; {state}, and no valid adjacent explanation covers this finding.",
                     )
                 )
                 continue
