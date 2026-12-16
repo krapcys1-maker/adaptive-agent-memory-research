@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Independent CPU-only follow-up for AAMR issue #343, items 2-4."""
 from __future__ import annotations
-import argparse, csv, json, re
+import argparse, csv, hashlib, json, re
 from pathlib import Path
 from typing import Any
 
@@ -12,6 +12,16 @@ COMPARISONS=(("experience_memory","placebo"),("mismatched_type","placebo"),("ret
 LIMITS=(10,20,30,50)
 BOOTSTRAP_REPLICATES=3000
 BOOTSTRAP_SEED=20261214
+EXPECTED_SOURCE_SHA256="5e7fd0c9e738f6d797a4806130a2fa426a0e4d891141864547a92c86fdbc4dd9"
+
+def verify_source_sha256(path:Path)->str:
+    """Verify that the public input is exactly the pinned HARD-V1 dataset."""
+    actual=hashlib.sha256(path.read_bytes()).hexdigest()
+    if actual!=EXPECTED_SOURCE_SHA256:
+        raise ValueError(
+            f"source SHA-256 mismatch for {path}: expected {EXPECTED_SOURCE_SHA256}, got {actual}"
+        )
+    return actual
 
 class XorShift32:
     """Deterministic PRNG for a reproducible cluster bootstrap."""
@@ -201,6 +211,7 @@ def write_csv(path,columns,rows):
         writer.writerows(rows)
 
 def run(source,outdir):
+    source_digest=verify_source_sha256(source)
     units,cluster_count=load_units(source)
     curves=step_curves(units)
     type_rows=task_type_breakdown(units)
@@ -208,7 +219,7 @@ def run(source,outdir):
     result={
         "metadata":{
             "source":"data/lab/autolab-alfworld-api-haiku-hard-v1/per_unit.csv",
-            "source_sha256":"f59ef6b8aed23888671cd9c27d44b6d1eed0c8f8",
+            "source_sha256":source_digest,
             "source_rows":1500,"paired_units":len(units),"arms":list(ARMS),
             "task_types":sorted({unit["task_type"] for unit in units}),
             "floor_plan_clusters":cluster_count,
