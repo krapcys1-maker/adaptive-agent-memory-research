@@ -152,6 +152,16 @@ Two expert walkthroughs scored **+13.7 points** against the padded rule (adjuste
 
 With 50 steps the lead over the padded rule was **+7.7 points** (**+2.9 to +12.5 points**, descriptive). Between 10% and 15% of the answers were cut off at the token limit, more often with memory than without.
 
+**[Outdated places](data/contrib/stale357-kangtegong-2026-12/README.md)** · Qwen3.5-9B and Qwen3-4B · 300 games each, scored at step 20
+
+Designed and run by @kangtegong ([#431](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/431)). The agent saw two solved games with the place of the object shown, hidden, or replaced by a wrong one. Wins in that order: **212, 196 and 150** on Qwen3.5-9B, **142, 103 and 101** on Qwen3-4B. Filler gave 116 and 76, no memory 104 and 76.
+
+Hiding the place cost Qwen3-4B **13.0 points** (adjusted 95% interval **6.3 to 19.7**) and Qwen3.5-9B **5.3 points** (**−1.2 to +11.9**, read as equivalent). Naming a wrong place instead of hiding it cost Qwen3.5-9B a further **15.3 points** (**8.7 to 22.0**). On Qwen3-4B it made almost no difference. Examples with a wrong place still beat filler on both models. We recounted the results with separate code and replayed all 3,000 games.
+
+**[Similar or random examples](data/contrib/relevance-qwen35-9b-kangtegong/README.md)** · Qwen3.5-9B · 300 games, scored at step 20
+
+Run by @kangtegong ([#434](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/434)), same plan as RELEVANCE-4B above. Examples with a similar goal won **203** games, random examples of the same task type **197**, random examples of other types **124**, filler **114**. The lead of similar over same-type examples was **+2.0 points** (98.3% interval **−5.2 to +9.2**), so on this model it was not shown, while Qwen3-4B gained 12.0 points. Examples of the right task type were what mattered: **+24.3 points** over other types (**+16.8 to +31.8**). This run had no arm without memory. We recounted the results with separate code and replayed all 1,200 games.
+
 **[SELFBANK](data/lab/autolab-alfworld-api-haiku-selfbank-v1/README.md)** · Claude Haiku 5.5 · 300 games, scored at step 20
 
 The model's own successful runs scored **+17.7 points** and expert walkthroughs **+14.3 points** against placebo.
