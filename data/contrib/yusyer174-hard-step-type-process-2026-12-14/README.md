@@ -17,7 +17,7 @@ python data/contrib/yusyer174-hard-step-type-process-2026-12-14/recheck.py
 
 The standard-library script writes `output.json`, `step_limit_curves.csv`
 and `task_type_breakdown.csv` beside itself. Input SHA-256:
-`f59ef6b8aed23888671cd9c27d44b6d1eed0c8f8`.
+`5e7fd0c9e738f6d797a4806130a2fa426a0e4d891141864547a92c86fdbc4dd9`.
 
 ## 2. HARD-V1 success by step limit
 
