@@ -7,3 +7,5 @@ qwen3-4b | loc_stale | 157 | 4 | 28 | 0 | 3 | 0 | 108
 qwen3-4b | retrieved_task | 92 | 9 | 20 | 0 | 5 | 0 | 174
 qwen35-9b | loc_stale | 159 | 5 | 42 | 0 | 20 | 0 | 74
 qwen35-9b | retrieved_task | 101 | 8 | 23 | 0 | 6 | 0 | 162
+
+wrote replay_episodes.jsonl: 3000 episodes (read by analysis.py)

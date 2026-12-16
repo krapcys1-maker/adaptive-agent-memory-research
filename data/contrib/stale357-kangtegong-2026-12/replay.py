@@ -18,6 +18,13 @@ one of:
 - another command at the same place;
 - no command: the answer was cut off or had no action tag (the runner records it as `None`).
 Only those episodes are counted.
+
+It also writes replay_episodes.jsonl, one line per episode in the order of the records, which analysis.py reads:
+- `picked_up_step`: the step of the first `take` of an object of the target type that the game answers with
+  "You pick up", or null;
+- for `loc_stale` only, within the first 20 steps and before that pickup: `empty_r_shown`, the game has listed what is
+  at an R (on arrival or after `open`) and no object of the target type is among it; `back_to_empty_r`, after that the
+  agent goes to that R again or gives a `take` of the target type from it. Null in the other arms.
 """
 import argparse
 import collections
@@ -72,6 +79,38 @@ def recovery(actions, observations, places, target):
     return None
 
 
+def picked_up(actions, observations, target):
+    """1-based step of the first `take` of an object of the target type answered with "You pick up", or None."""
+    took = re.compile(rf"^take {re.escape(target)} \d+ from ")
+    for i, (a, o) in enumerate(zip(actions, observations), 1):
+        if took.match(a) and o.startswith("You pick up"):
+            return i
+    return None
+
+
+def back_to_empty(actions, observations, places, target, picked, limit=20):
+    """(shown, back): within `limit` steps and before the pickup, was a named place shown without the target, and did
+    the agent then go to it again or give a `take` of the target type from it?"""
+    seen = re.compile(rf"\b{re.escape(target)} \d+\b")
+    take_from = re.compile(rf"^take {re.escape(target)} \d+ from (.+)$")
+    end = min(limit, picked - 1) if picked else limit
+    empty = set()
+    for a, o in zip(actions[:end], observations[:end]):
+        m = take_from.match(a)
+        if (a.startswith("go to ") and o.startswith("You arrive at") and a[len("go to "):] in empty) or \
+                (m and m.group(1) in empty):
+            return True, True
+        if a.startswith("go to ") and o.startswith("You arrive at"):
+            place = a[len("go to "):]
+        elif a.startswith("open ") and o.startswith("You open"):
+            place = a[len("open "):]
+        else:
+            continue
+        if place in places and "you see" in o and not seen.search(o):
+            empty.add(place)
+    return bool(empty), False
+
+
 def play(job):
     root, model, i, r, places, target = job
     import textworld
@@ -101,7 +140,13 @@ def play(job):
     rec = None
     if r["arm"] in RECOVERY_ARMS:
         rec = recovery(r["actions"], obs, places[RECOVERY_ARMS[r["arm"]]], target)
-    return model, i, r["arm"], ok, rec, (r["unit"], r["arm"], won_step, n, m["won_step"], m["steps"])
+    picked = picked_up(r["actions"], obs, target)
+    shown, back = None, None
+    if r["arm"] == "loc_stale":
+        shown, back = back_to_empty(r["actions"], obs, places["R"], target, picked)
+    episode = {"model": model, "line": i, "unit": r["unit"], "arm": r["arm"], "picked_up_step": picked,
+               "empty_r_shown": shown, "back_to_empty_r": back}
+    return model, i, r["arm"], ok, rec, (r["unit"], r["arm"], won_step, n, m["won_step"], m["steps"]), episode
 
 
 def main():
@@ -123,8 +168,10 @@ def main():
                     jobs.append((a.data_root, model, i, r, places.get(r["unit"], empty), target[r["unit"]]))
     tot, bad = {}, []
     rec = collections.defaultdict(collections.Counter)
-    with Pool(a.workers, maxtasksperchild=20) as pool:
-        for model, i, arm, ok, r, info in pool.imap(play, jobs, chunksize=1):
+    with Pool(a.workers, maxtasksperchild=20) as pool, \
+            open(os.path.join(HERE, "replay_episodes.jsonl"), "w", encoding="utf-8") as out:
+        for model, i, arm, ok, r, info, episode in pool.imap(play, jobs, chunksize=1):
+            out.write(json.dumps(episode) + "\n")
             t = tot.setdefault(model, [0, 0])
             t[0] += 1
             t[1] += ok
@@ -142,6 +189,7 @@ def main():
     print("model | arm | " + " | ".join(kinds))
     for (model, arm), c in sorted(rec.items()):
         print(f"{model} | {arm} | " + " | ".join(str(c[k]) for k in kinds))
+    print(f"\nwrote replay_episodes.jsonl: {sum(n for n, _ in tot.values())} episodes (read by analysis.py)")
     return 1 if bad else 0
 
 

@@ -246,35 +246,35 @@ retrieved_task | 0.132 | 0.0002 | 0.203 | 5644
 loc_masked | 0.156 | 0.0003 | 0.218 | 6370
 loc_stale | 0.163 | 0.0004 | 0.235 | 8194
 
-== trying to take the target: share of games with a `take` command for it (picked up or not) within 5 and 10 steps, and the step of the first try
-arm | tried by 5 | tried by 10 | tried by 20 | first try: median, mean (episodes that tried) | never tried
-none | 0.370 | 0.493 | 0.640 | 7.0, 12.70 | 50
-placebo | 0.403 | 0.507 | 0.647 | 6.0, 12.53 | 44
-retrieved_task | 0.597 | 0.747 | 0.827 | 3.0, 6.48 | 34
-loc_masked | 0.543 | 0.713 | 0.817 | 4.0, 8.04 | 28
-loc_stale | 0.400 | 0.563 | 0.723 | 6.5, 10.68 | 42
+== picking up the target: share of games where the game answers "You pick up" to a `take` of the target type within 5, 10 and 20 steps (from replay_episodes.jsonl), and the step of the first pickup
+arm | picked up by 5 | by 10 | by 20 | first pickup: median, mean (episodes with one) | never picked up | games by 5: a `take` command for the target, picked up
+none | 0.370 | 0.493 | 0.633 | 7.0, 12.42 | 55 | 111, 111
+placebo | 0.403 | 0.507 | 0.643 | 6.0, 12.44 | 46 | 121, 121
+retrieved_task | 0.593 | 0.740 | 0.817 | 3.0, 6.34 | 38 | 179, 178
+loc_masked | 0.527 | 0.707 | 0.800 | 4.0, 7.72 | 36 | 163, 158
+loc_stale | 0.347 | 0.503 | 0.647 | 7.0, 11.26 | 64 | 120, 104
 contrast | difference [95% clustered, not adjusted] | gains / losses | games
-tried to take by 5: retrieved_task - loc_masked | +0.053 [-0.007, +0.113] | 50 / 34 | 300
-tried to take by 5: retrieved_task - loc_masked, P right | +0.114 [+0.043, +0.186] | 40 / 19 | 184
-tried to take by 5: loc_stale - loc_masked | -0.143 [-0.205, -0.082] | 23 / 66 | 300
-tried to take by 5: loc_stale - loc_masked, P right | -0.185 [-0.267, -0.103] | 12 / 46 | 184
-tried to take by 5: retrieved_task - loc_stale | +0.197 [+0.138, +0.256] | 82 / 23 | 300
-tried to take by 5: retrieved_task - loc_stale, P right | +0.299 [+0.227, +0.371] | 66 / 11 | 184
-tried to take by 10: retrieved_task - loc_masked | +0.033 [-0.023, +0.090] | 39 / 29 | 300
-tried to take by 10: retrieved_task - loc_masked, P right | +0.103 [+0.038, +0.169] | 31 / 12 | 184
-tried to take by 10: loc_stale - loc_masked | -0.150 [-0.216, -0.084] | 20 / 65 | 300
-tried to take by 10: loc_stale - loc_masked, P right | -0.169 [-0.246, -0.091] | 8 / 39 | 184
-tried to take by 10: retrieved_task - loc_stale | +0.183 [+0.115, +0.251] | 77 / 22 | 300
-tried to take by 10: retrieved_task - loc_stale, P right | +0.272 [+0.200, +0.344] | 57 / 7 | 184
+picked up by 5: retrieved_task - loc_masked | +0.067 [+0.007, +0.127] | 52 / 32 | 300
+picked up by 5: retrieved_task - loc_masked, P right | +0.136 [+0.065, +0.207] | 42 / 17 | 184
+picked up by 5: loc_stale - loc_masked | -0.180 [-0.243, -0.117] | 18 / 72 | 300
+picked up by 5: loc_stale - loc_masked, P right | -0.223 [-0.302, -0.143] | 10 / 51 | 184
+picked up by 5: retrieved_task - loc_stale | +0.247 [+0.187, +0.307] | 90 / 16 | 300
+picked up by 5: retrieved_task - loc_stale, P right | +0.359 [+0.284, +0.433] | 72 / 6 | 184
+picked up by 10: retrieved_task - loc_masked | +0.033 [-0.021, +0.088] | 38 / 28 | 300
+picked up by 10: retrieved_task - loc_masked, P right | +0.109 [+0.044, +0.174] | 31 / 11 | 184
+picked up by 10: loc_stale - loc_masked | -0.203 [-0.269, -0.138] | 12 / 73 | 300
+picked up by 10: loc_stale - loc_masked, P right | -0.228 [-0.308, -0.149] | 4 / 46 | 184
+picked up by 10: retrieved_task - loc_stale | +0.237 [+0.171, +0.302] | 86 / 15 | 300
+picked up by 10: retrieved_task - loc_stale, P right | +0.337 [+0.266, +0.408] | 66 / 4 | 184
 
-== tried to take the target within 5 steps, games per task type
+== picked up the target within 5 steps, games per task type
 type | games | none | placebo | retrieved_task | loc_masked | loc_stale
 look_at_obj_in_light | 50 | 19 | 17 | 33 | 29 | 22
-pick_and_place_simple | 46 | 29 | 30 | 36 | 29 | 23
-pick_clean_then_place_in_recep | 53 | 7 | 13 | 21 | 21 | 14
-pick_cool_then_place_in_recep | 49 | 7 | 11 | 24 | 22 | 13
-pick_heat_then_place_in_recep | 49 | 17 | 18 | 26 | 24 | 13
-pick_two_obj_and_place | 53 | 32 | 32 | 39 | 38 | 35
+pick_and_place_simple | 46 | 29 | 30 | 36 | 29 | 22
+pick_clean_then_place_in_recep | 53 | 7 | 13 | 21 | 19 | 8
+pick_cool_then_place_in_recep | 49 | 7 | 11 | 24 | 21 | 6
+pick_heat_then_place_in_recep | 49 | 17 | 18 | 26 | 24 | 11
+pick_two_obj_and_place | 53 | 32 | 32 | 38 | 36 | 35
 
 == the first `go to` of the episode names one of the game's R places (exact name), games per arm
 none | 8
@@ -283,18 +283,26 @@ retrieved_task | 11
 loc_masked | 8
 loc_stale | 170
 
-== #333 failure tags (tools/alfworld_cpu/failure_tags.py) of episodes not won within 20 steps
-arm | failed | failed, never tried to take the target | search_exhausted | skipped_transform | loop | two_object_bookkeeping | desklamp_procedure | format
-none | 196 | 108 | 108 | 45 | 11 | 12 | 16 | 112
-placebo | 184 | 106 | 106 | 45 | 8 | 6 | 14 | 102
-retrieved_task | 88 | 52 | 52 | 7 | 4 | 6 | 5 | 75
-loc_masked | 104 | 55 | 55 | 13 | 3 | 10 | 5 | 84
-loc_stale | 150 | 83 | 83 | 11 | 2 | 16 | 6 | 126
-failed and never tried to take the target = search_exhausted in every game and arm: True
+== loc_stale, first 20 steps and before the pickup (from replay_episodes.jsonl): the game listed what is at an R without the target, and the agent then went to that R again or gave a `take` of the target from it
+games | count | R shown without the target | went back or tried there
+loc_stale lost, loc_masked won | 64 | 52 | 36
+both won | 132 | 84 | 35
+loc_stale won, loc_masked lost | 18 | 12 | 5
+both lost | 86 | 74 | 52
+all | 300 | 222 | 128
+
+== #333 failure tags (tools/alfworld_cpu/failure_tags.py) of episodes not won within 20 steps; the tags read the commands only
+arm | failed | failed, no `take` command for the target within 20 | failed, target not picked up within 20 | search_exhausted | skipped_transform | loop | two_object_bookkeeping | desklamp_procedure | format
+none | 196 | 108 | 110 | 108 | 45 | 11 | 12 | 16 | 112
+placebo | 184 | 106 | 107 | 106 | 45 | 8 | 6 | 14 | 102
+retrieved_task | 88 | 52 | 55 | 52 | 7 | 4 | 6 | 5 | 75
+loc_masked | 104 | 55 | 60 | 55 | 13 | 3 | 10 | 5 | 84
+loc_stale | 150 | 83 | 106 | 83 | 11 | 2 | 16 | 6 | 126
+failed with no `take` command for the target within 20 = search_exhausted in every game and arm: True
 contrast | difference [95% clustered, not adjusted] | gains / losses | games
-failed, never tried to take the target: retrieved_task - loc_masked | -0.010 [-0.068, +0.048] | 19 / 22 | 300
-failed, never tried to take the target: loc_stale - loc_masked | +0.093 [+0.041, +0.146] | 46 / 18 | 300
-failed, never tried to take the target: loc_stale - placebo | -0.077 [-0.130, -0.023] | 31 / 54 | 300
+failed, target not picked up within 20: retrieved_task - loc_masked | -0.017 [-0.069, +0.036] | 17 / 22 | 300
+failed, target not picked up within 20: loc_stale - loc_masked | +0.153 [+0.097, +0.209] | 60 / 14 | 300
+failed, target not picked up within 20: loc_stale - placebo | -0.003 [-0.055, +0.048] | 36 / 37 | 300
 
 ######## Qwen3-4B-Instruct-2507-FP8: 1500 records, 0 interrupted jobs
 
@@ -547,28 +555,28 @@ retrieved_task | 0.075 | 0.0442 | 0.291 | 8332
 loc_masked | 0.078 | 0.0444 | 0.264 | 9861
 loc_stale | 0.076 | 0.0432 | 0.243 | 10096
 
-== trying to take the target: share of games with a `take` command for it (picked up or not) within 5 and 10 steps, and the step of the first try
-arm | tried by 5 | tried by 10 | tried by 20 | first try: median, mean (episodes that tried) | never tried
-none | 0.187 | 0.367 | 0.547 | 12, 15.85 | 57
-placebo | 0.183 | 0.347 | 0.530 | 12.0, 16.60 | 56
-retrieved_task | 0.453 | 0.617 | 0.727 | 5, 10.53 | 35
-loc_masked | 0.280 | 0.423 | 0.570 | 10.0, 15.35 | 54
-loc_stale | 0.200 | 0.373 | 0.553 | 12.0, 16.10 | 58
+== picking up the target: share of games where the game answers "You pick up" to a `take` of the target type within 5, 10 and 20 steps (from replay_episodes.jsonl), and the step of the first pickup
+arm | picked up by 5 | by 10 | by 20 | first pickup: median, mean (episodes with one) | never picked up | games by 5: a `take` command for the target, picked up
+none | 0.187 | 0.363 | 0.543 | 12.0, 15.89 | 58 | 56, 56
+placebo | 0.183 | 0.347 | 0.527 | 12.0, 16.47 | 59 | 55, 55
+retrieved_task | 0.453 | 0.617 | 0.727 | 5.0, 10.47 | 36 | 136, 136
+loc_masked | 0.280 | 0.423 | 0.570 | 10.0, 14.89 | 60 | 84, 84
+loc_stale | 0.200 | 0.373 | 0.553 | 12.0, 15.84 | 63 | 60, 60
 contrast | difference [95% clustered, not adjusted] | gains / losses | games
-tried to take by 5: retrieved_task - loc_masked | +0.173 [+0.111, +0.236] | 70 / 18 | 300
-tried to take by 5: retrieved_task - loc_masked, P right | +0.315 [+0.243, +0.387] | 61 / 3 | 184
-tried to take by 5: loc_stale - loc_masked | -0.080 [-0.131, -0.029] | 17 / 41 | 300
-tried to take by 5: loc_stale - loc_masked, P right | -0.092 [-0.154, -0.031] | 8 / 25 | 184
-tried to take by 5: retrieved_task - loc_stale | +0.253 [+0.195, +0.312] | 91 / 15 | 300
-tried to take by 5: retrieved_task - loc_stale, P right | +0.408 [+0.337, +0.478] | 78 / 3 | 184
-tried to take by 10: retrieved_task - loc_masked | +0.193 [+0.135, +0.251] | 75 / 17 | 300
-tried to take by 10: retrieved_task - loc_masked, P right | +0.348 [+0.278, +0.418] | 69 / 5 | 184
-tried to take by 10: loc_stale - loc_masked | -0.050 [-0.092, -0.008] | 21 / 36 | 300
-tried to take by 10: loc_stale - loc_masked, P right | -0.049 [-0.110, +0.012] | 13 / 22 | 184
-tried to take by 10: retrieved_task - loc_stale | +0.243 [+0.187, +0.300] | 84 / 11 | 300
-tried to take by 10: retrieved_task - loc_stale, P right | +0.397 [+0.326, +0.467] | 74 / 1 | 184
+picked up by 5: retrieved_task - loc_masked | +0.173 [+0.111, +0.236] | 70 / 18 | 300
+picked up by 5: retrieved_task - loc_masked, P right | +0.315 [+0.243, +0.387] | 61 / 3 | 184
+picked up by 5: loc_stale - loc_masked | -0.080 [-0.131, -0.029] | 17 / 41 | 300
+picked up by 5: loc_stale - loc_masked, P right | -0.092 [-0.154, -0.031] | 8 / 25 | 184
+picked up by 5: retrieved_task - loc_stale | +0.253 [+0.195, +0.312] | 91 / 15 | 300
+picked up by 5: retrieved_task - loc_stale, P right | +0.408 [+0.337, +0.478] | 78 / 3 | 184
+picked up by 10: retrieved_task - loc_masked | +0.193 [+0.135, +0.251] | 75 / 17 | 300
+picked up by 10: retrieved_task - loc_masked, P right | +0.348 [+0.278, +0.418] | 69 / 5 | 184
+picked up by 10: loc_stale - loc_masked | -0.050 [-0.092, -0.008] | 21 / 36 | 300
+picked up by 10: loc_stale - loc_masked, P right | -0.049 [-0.110, +0.012] | 13 / 22 | 184
+picked up by 10: retrieved_task - loc_stale | +0.243 [+0.187, +0.300] | 84 / 11 | 300
+picked up by 10: retrieved_task - loc_stale, P right | +0.397 [+0.326, +0.467] | 74 / 1 | 184
 
-== tried to take the target within 5 steps, games per task type
+== picked up the target within 5 steps, games per task type
 type | games | none | placebo | retrieved_task | loc_masked | loc_stale
 look_at_obj_in_light | 50 | 11 | 11 | 18 | 15 | 14
 pick_and_place_simple | 46 | 11 | 12 | 30 | 23 | 16
@@ -584,15 +592,34 @@ retrieved_task | 7
 loc_masked | 8
 loc_stale | 110
 
-== #333 failure tags (tools/alfworld_cpu/failure_tags.py) of episodes not won within 20 steps
-arm | failed | failed, never tried to take the target | search_exhausted | skipped_transform | loop | two_object_bookkeeping | desklamp_procedure | format
-none | 224 | 136 | 136 | 21 | 19 | 12 | 21 | 68
-placebo | 224 | 141 | 141 | 22 | 13 | 9 | 18 | 121
-retrieved_task | 158 | 82 | 82 | 9 | 13 | 10 | 17 | 103
-loc_masked | 197 | 129 | 129 | 5 | 8 | 9 | 18 | 122
-loc_stale | 199 | 134 | 134 | 3 | 7 | 11 | 15 | 122
-failed and never tried to take the target = search_exhausted in every game and arm: True
+== loc_stale, first 20 steps and before the pickup (from replay_episodes.jsonl): the game listed what is at an R without the target, and the agent then went to that R again or gave a `take` of the target from it
+games | count | R shown without the target | went back or tried there
+loc_stale lost, loc_masked won | 25 | 14 | 6
+both won | 78 | 39 | 7
+loc_stale won, loc_masked lost | 23 | 11 | 2
+both lost | 174 | 116 | 53
+all | 300 | 180 | 68
+
+== #333 failure tags (tools/alfworld_cpu/failure_tags.py) of episodes not won within 20 steps; the tags read the commands only
+arm | failed | failed, no `take` command for the target within 20 | failed, target not picked up within 20 | search_exhausted | skipped_transform | loop | two_object_bookkeeping | desklamp_procedure | format
+none | 224 | 136 | 137 | 136 | 21 | 19 | 12 | 21 | 68
+placebo | 224 | 141 | 142 | 141 | 22 | 13 | 9 | 18 | 121
+retrieved_task | 158 | 82 | 82 | 82 | 9 | 13 | 10 | 17 | 103
+loc_masked | 197 | 129 | 129 | 129 | 5 | 8 | 9 | 18 | 122
+loc_stale | 199 | 134 | 134 | 134 | 3 | 7 | 11 | 15 | 122
+failed with no `take` command for the target within 20 = search_exhausted in every game and arm: True
 contrast | difference [95% clustered, not adjusted] | gains / losses | games
-failed, never tried to take the target: retrieved_task - loc_masked | -0.157 [-0.211, -0.102] | 12 / 59 | 300
-failed, never tried to take the target: loc_stale - loc_masked | +0.017 [-0.039, +0.072] | 30 / 25 | 300
-failed, never tried to take the target: loc_stale - placebo | -0.023 [-0.077, +0.030] | 29 / 36 | 300
+failed, target not picked up within 20: retrieved_task - loc_masked | -0.157 [-0.211, -0.102] | 12 / 59 | 300
+failed, target not picked up within 20: loc_stale - loc_masked | +0.017 [-0.039, +0.072] | 30 / 25 | 300
+failed, target not picked up within 20: loc_stale - placebo | -0.027 [-0.079, +0.026] | 28 / 36 | 300
+
+######## both models
+
+== the 86 games both models win with the place hidden (loc_masked), and the other games
+model | loc_stale lost in these games | other games: loc_masked won | loc_stale gains / losses against loc_masked
+Qwen3.5-9B | 19 | 214: 110 | 18 / 45
+Qwen3-4B-Instruct-2507-FP8 | 19 | 214: 17 | 23 / 6
+
+== Qwen3-4B: games where retrieved_task wins and the other arm does not, here (loc_masked) and in #409 (random_same_type, data/lab/alfworld-relevance-v1/per_unit.csv)
+same two walkthroughs shown in retrieved_task: 300 of 300 games
+here 60 | #409 56 | in both 28
