@@ -184,16 +184,23 @@ if __name__ == "__main__":
     for name in PINS:
         pinned(name)
     paired.tests()
-    loss_audit.run(read)
+    # Keep validating the earlier conversion before displaying any result.
+    from contextlib import redirect_stdout
+    from io import StringIO
+    previous = StringIO()
+    with redirect_stdout(previous):
+        loss_audit.run(read)
+        for panel in ("room","day"):
+            key="room-120" if panel=="room" else "day-target"
+            pub={r["q"]:r for r in read("published-"+key)}
+            special={r["q"] for r in read(key) if (r["category"]=="2" if panel=="room" else r["group"]=="multiday")}
+            show_old(panel,pub,pub)
+            show_old("temporal" if panel=="room" else "multiday",special,pub)
     for panel in ("room","day"):
-        key="room-120" if panel=="room" else "day-target"
-        pub={r["q"]:r for r in read("published-"+key)}
-        special={r["q"] for r in read(key) if (r["category"]=="2" if panel=="room" else r["group"]=="multiday")}
-        show_old(panel,pub,pub)
-        show_old("temporal" if panel=="room" else "multiday",special,pub)
         full=transfer.run(read,panel,"long",args.intervals)
         corrected=transfer.run(read,panel,"repair",args.intervals)
         transfer.repeatability(panel,full,corrected)
+    print(previous.getvalue(), end="")
     if args.legacy:
         print("LEGACY ONLY. Missing retrieved material changes what these results can support.")
         run("room-120", "room")
