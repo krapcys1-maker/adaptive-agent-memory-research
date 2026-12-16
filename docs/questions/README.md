@@ -24,7 +24,7 @@ them on a CPU; the stale-notes study publishes totals only.
 | Question | Short answer |
 | --- | --- |
 | [Can an LLM agent learn from its own successful runs?](own-experience.md) | In Claude Haiku 5.5, yes: +17.7 and +21.3 points over placebo in two studies. For Qwen3-4B we do not know yet whether its own runs are as good as expert ones. In Qwen3.5-9B they helped less than expert ones (one run). |
-| [Should agent memory store rules or worked examples?](rules-or-examples.md) | Worked examples, when solving within 20 steps counts. Two examples beat a short rule for the task type in Claude Haiku 5.5 and Qwen3-4B. A run on Qwen3.5-9B agrees. |
+| [Should agent memory store rules or worked examples?](rules-or-examples.md) | Two examples beat a short rule for the task type within 20 steps, in three models. In Qwen3-4B, the rule plus one sentence about usual places met our planned limit for replacing the examples over 50 steps, with a memory about a quarter as long. |
 | [Do irrelevant examples help an LLM agent?](irrelevant-examples.md) | Mostly not measurably, and less than relevant ones in the four studies where the direct comparison was clear. |
 | [Why does an agent memory benchmark need a placebo?](placebo-control.md) | Adding a block of filler went with changes of −10 to +13 points. |
 | [What happens when an agent's memory is out of date?](outdated-memory.md) | In a crafting task a stale note hurt three models, even with a reminder to check it. |
