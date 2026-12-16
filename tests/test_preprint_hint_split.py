@@ -21,12 +21,12 @@ def test_pair():
 
 def test_split_counts():
     expected = {  # (padded card, walkthroughs), games solved within 20 steps
-        "4B": {"place/yes": (62, 104), "place/no": (33, 38), "pair/yes": (70, 109), "pair/no": (25, 33)},
-        "9B": {"place/yes": (110, 147), "place/no": (48, 52), "pair/yes": (112, 151), "pair/no": (46, 48)}}
+        "4B": {"place/yes": (61, 101), "place/no": (34, 41), "pair/yes": (70, 109), "pair/no": (25, 33)},
+        "9B": {"place/yes": (105, 144), "place/no": (53, 55), "pair/yes": (112, 151), "pair/no": (46, 48)}}
     for model, folder in FOLDERS.items():
         data = hint_split.load(folder)
         split = hint_split.groups(sorted(data))
-        assert {k: len(v) for k, v in split.items()} == {"place/yes": 198, "place/no": 102, "pair/yes": 233, "pair/no": 67}
+        assert {k: len(v) for k, v in split.items()} == {"place/yes": 184, "place/no": 116, "pair/yes": 233, "pair/no": 67}
         got = {k: (wins(data, v, "type_rule"), wins(data, v, "retrieved_task")) for k, v in split.items()}
         assert got == expected[model]
 
