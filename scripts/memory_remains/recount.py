@@ -1,13 +1,22 @@
-"""Arithmetic of the two published short-context comparisons. Standard Python 3.10+."""
+"""Paired audit of archive transfers and the original conversion errors. Standard Python 3.10+."""
 import csv
 from collections import Counter
 import hashlib
 from pathlib import Path
 from statistics import median
 import paired
+import loss_audit
+import transfer
+import argparse
 
 D = Path(__file__).resolve().parent / "observations"
 PINS = {
+    "coverage-items": "4a43e611f9c94a6e581dbd0ea6de975ad407e970bd5f975252431edbc733211e",
+    "coverage-turns": "97fc1f338d5f1e3a6b90ec2f736a3128a82030096e237d7d2140ba77c43a5566",
+    "legacy-positions": "c329f95be1b95073fd13c425bf02a6e0340e93c5fa2fd2df961d02cf182cf004",
+    "long-day": "ead12f5b8d2ade3d3e6c15f46507dc9306c6041584a39e35608edc87dda7ac65",
+    "long-room": "69af54d9df42e7c5b4504059a7af4774ce012a477597136a699c6c0e7598f812",
+    "request-map": "9eaf23509fef811374152a9cf3274c7f60f824553a1b564f09e763f5a58a0faa",
     "room-120": "8161f1de54e8919e798b326fb81dfcb5b5e9cd178e6b05c6df2b9e8568c0dc56",
     "day-target": "1c170933e4c5a0d2bd80b7cfa8ee3267ab0baab8b952c9076836807b12802502",
     "published-room-120": "61df67ad37eed5ce7759a6b2ce3da0bf7eb80e82118905109e9a96f6c1fba662",
@@ -166,6 +175,22 @@ def run(label, panel):
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O so validation is active.")
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--intervals",action="store_true",help="Recompute registered paired intervals using NumPy.")
+    parser.add_argument("--legacy",action="store_true",help="Show all historical short tables, including the flawed comparison.")
+    args=parser.parse_args()
+    for name in PINS:
+        pinned(name)
     paired.tests()
-    run("room-120", "room")
-    run("day-target", "day")
+    loss_audit.run(read)
+    for panel in ("room","day"):
+        key="room-120" if panel=="room" else "day-target"
+        pub={r["q"]:r for r in read("published-"+key)}
+        special={r["q"] for r in read(key) if (r["category"]=="2" if panel=="room" else r["group"]=="multiday")}
+        show_old(panel,pub,pub)
+        show_old("temporal" if panel=="room" else "multiday",special,pub)
+        transfer.run(read,panel,"long",args.intervals)
+    if args.legacy:
+        print("LEGACY ONLY. Missing retrieved material changes what these results can support.")
+        run("room-120", "room")
+        run("day-target", "day")
