@@ -12,6 +12,7 @@ def test_public_hard_v1_step_type_and_process_recheck(tmp_path:Path)->None:
     output=tmp_path/"recheck"
     subprocess.run([sys.executable,str(SCRIPT),"--output-dir",str(output)],cwd=ROOT,check=True,capture_output=True,text=True)
     result=json.loads((output/"output.json").read_text(encoding="utf-8"))
+    assert result["metadata"]["source_sha256"]=="5e7fd0c9e738f6d797a4806130a2fa426a0e4d891141864547a92c86fdbc4dd9"
     assert result["metadata"]["source_rows"]==1500
     assert result["metadata"]["paired_units"]==300
     assert result["metadata"]["floor_plan_clusters"]==94
@@ -34,3 +35,15 @@ def test_public_hard_v1_step_type_and_process_recheck(tmp_path:Path)->None:
     assert checks["mismatched_type"]["block_length_rows_over_tolerance"]==11
     assert round(checks["mismatched_type"]["block_length_share_over_tolerance"],6)==0.036667
     assert checks["mismatched_type"]["within_declared_share_allowance"] is True
+
+
+def test_recheck_rejects_an_unpinned_input(tmp_path:Path)->None:
+    wrong_input=tmp_path/"wrong.csv"
+    wrong_input.write_text("unit,arm\\n",encoding="utf-8")
+    output=tmp_path/"wrong-output"
+    result=subprocess.run(
+        [sys.executable,str(SCRIPT),"--input",str(wrong_input),"--output-dir",str(output)],
+        cwd=ROOT,capture_output=True,text=True
+    )
+    assert result.returncode!=0
+    assert "source SHA-256 mismatch" in result.stderr
