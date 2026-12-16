@@ -1,0 +1,146 @@
+solved within 20 steps: retrieved_task 203/300 = 0.677, random_same_type 197/300 = 0.657, random_other_type 124/300 = 0.413, placebo 114/300 = 0.380
+solved within 50 steps: retrieved_task 243/300, random_same_type 234/300, random_other_type 168/300, placebo 169/300
+checks
+  problems: none
+  retrieved_task - placebo: +0.297 [+0.220, +0.373] gains/losses 102/13
+  placebo, this run - V6: +0.133 [+0.044, +0.222] gains/losses 70/30, games changed 0.333  DIFFERS
+  retrieved_task, this run - V6: +0.210 [+0.147, +0.273] gains/losses 81/18, games changed 0.33  DIFFERS
+  placebo, this run - RULE-V2 4B: +0.140 [+0.058, +0.222] gains/losses 68/26, games changed 0.313  DIFFERS
+  retrieved_task, this run - RULE-V2 4B: +0.203 [+0.140, +0.266] gains/losses 82/21, games changed 0.343  DIFFERS
+  missing: {'placebo': 0, 'random_other_type': 0, 'random_same_type': 0, 'retrieved_task': 0}
+  games_with_a_restarted_episode: 0
+  sources_match_table: True
+  replay: {'episodes': 1200, 'reproduced': 1200, 'take_sent_but_object_not_picked_up': 8}
+  format retrieved_task: {'untagged_not_truncated': 0.0002, 'truncated': 0.1375, 'multi_action_answers': 0.0053, 'multi_action_conflicts': 0.001, 'invalid_actions': 0.2171, 'episodes_with_untagged': 0.003}
+  format random_same_type: {'untagged_not_truncated': 0.0002, 'truncated': 0.1427, 'multi_action_answers': 0.0074, 'multi_action_conflicts': 0.0019, 'invalid_actions': 0.2086, 'episodes_with_untagged': 0.003}
+  format random_other_type: {'untagged_not_truncated': 0.0003, 'truncated': 0.1457, 'multi_action_answers': 0.0079, 'multi_action_conflicts': 0.0012, 'invalid_actions': 0.2047, 'episodes_with_untagged': 0.01}
+  format placebo: {'untagged_not_truncated': 0.0004, 'truncated': 0.1189, 'multi_action_answers': 0.0066, 'multi_action_conflicts': 0.0013, 'invalid_actions': 0.1711, 'episodes_with_untagged': 0.013}
+the three comparisons (wider of Newcombe and floor-plan clustered, Bonferroni for three)
+  retrieved_task - random_same_type (n=300): +0.020 [-0.052, +0.092] gains/losses 44/38; Holm p 0.58; open (excluded: above +0.092 and below -0.052); within 50 steps: +0.030 [-0.019, +0.079] gains/losses 32/23
+    with every missing episode counted against / for the first arm: +0.020 / +0.020
+  random_same_type - random_other_type (n=300): +0.243 [+0.168, +0.318] gains/losses 87/14; Holm p 1.4e-13; positive; within 50 steps: +0.220 [+0.155, +0.285] gains/losses 75/9
+    with every missing episode counted against / for the first arm: +0.243 / +0.243
+  random_other_type - placebo (n=300): +0.033 [-0.019, +0.085] gains/losses 25/15; Holm p 0.31; open (excluded: above +0.085 and below -0.019); within 50 steps: -0.003 [-0.048, +0.042] gains/losses 20/21
+    with every missing episode counted against / for the first arm: +0.033 / +0.033
+parts of the whole gain on the 300 games with a record in every arm: +0.297 (89 games)
+  retrieved_task - random_same_type: +0.020 (6 games), share 0.067 [-0.125, 0.211]
+  random_same_type - random_other_type: +0.243 (73 games), share 0.82 [0.643, 1.043]
+  random_other_type - placebo: +0.033 (10 games), share 0.112 [-0.034, 0.25]
+PRACTICAL ANSWER, is it worth improving the choice by goal similarity: tuning not worth it (excluded: an advantage above +0.092)
+THE EXPLANATION: open
+DECISION: row 4: stop tuning goal similarity for this model and step limit; candidate for the next test: one fixed pair per type
+place hint test (gain with a right place minus gain without): {'difference': 0.2434, 'ci95': [0.126, 0.3609]}
+solved_by_own_place_hint
+  random_other_type: right 41/93, not right 83/207
+  random_same_type: right 99/138, not right 98/162
+  retrieved_task: right 141/184, not right 62/116
+solved_by_own_place_and_object
+  random_other_type: right place, same object 4/11, right place, other object 37/82, wrong place, same object 1/1, wrong place, other object 82/206
+  random_same_type: right place, same object 18/26, right place, other object 81/112, wrong place, same object 10/24, wrong place, other object 88/138
+  retrieved_task: right place, same object 123/163, right place, other object 18/21, wrong place, same object 52/96, wrong place, other object 10/20
+  retrieved_task - random_same_type, right place shown by
+    only the first arm (n=87): +0.161 [+0.063, +0.259] gains/losses 16/2
+    both arms (n=97): +0.072 [-0.045, +0.186] gains/losses 20/13
+    neither arm (n=75): -0.080 [-0.182, +0.025] gains/losses 5/11
+    only the second arm (n=41): -0.220 [-0.388, -0.034] gains/losses 3/12
+  random_same_type - random_other_type, right place shown by
+    only the first arm (n=85): +0.435 [+0.313, +0.549] gains/losses 38/1
+    both arms (n=53): +0.396 [+0.238, +0.526] gains/losses 22/1
+    neither arm (n=122): +0.115 [+0.033, +0.193] gains/losses 20/6
+    only the second arm (n=40): +0.025 [-0.153, +0.203] gains/losses 7/6
+  random_other_type - placebo, right place shown by
+    only the first arm (n=93): +0.118 [+0.024, +0.213] gains/losses 15/4
+    both arms (n=0): cannot be computed (no games)
+    neither arm (n=207): -0.005 [-0.052, +0.043] gains/losses 10/11
+    only the second arm (n=0): cannot be computed (no games)
+take of the right object tried by step 5: placebo 117/300, random_other_type 137/300, random_same_type 160/300, retrieved_task 183/300
+  retrieved_task - random_same_type: +0.077 [+0.009, +0.144] gains/losses 65/42
+  random_same_type - random_other_type: +0.077 [+0.015, +0.138] gains/losses 55/32
+  random_other_type - placebo: +0.067 [+0.009, +0.124] gains/losses 41/21
+  retrieved_task - placebo: +0.220 [+0.152, +0.287] gains/losses 84/18
+by_type
+  look_at_obj_in_light: placebo 32/50, random_other_type 30/50, random_same_type 42/50, retrieved_task 40/50
+    retrieved_task - random_same_type: -0.040 [-0.173, +0.093] gains/losses 4/6
+    random_same_type - random_other_type: +0.240 [+0.100, +0.371] gains/losses 13/1
+    random_other_type - placebo: -0.040 [-0.187, +0.107] gains/losses 5/7
+    retrieved_task - placebo: +0.160 [+0.002, +0.309] gains/losses 12/4
+  pick_and_place_simple: placebo 39/46, random_other_type 40/46, random_same_type 42/46, retrieved_task 40/46
+    retrieved_task - random_same_type: -0.043 [-0.169, +0.078] gains/losses 2/4
+    random_same_type - random_other_type: +0.043 [-0.078, +0.169] gains/losses 4/2
+    random_other_type - placebo: +0.022 [-0.091, +0.137] gains/losses 3/2
+    retrieved_task - placebo: +0.022 [-0.091, +0.137] gains/losses 3/2
+  pick_clean_then_place_in_recep: placebo 9/53, random_other_type 16/53, random_same_type 27/53, retrieved_task 31/53
+    retrieved_task - random_same_type: +0.075 [-0.064, +0.215] gains/losses 9/5
+    random_same_type - random_other_type: +0.207 [+0.040, +0.358] gains/losses 16/5
+    random_other_type - placebo: +0.132 [+0.019, +0.246] gains/losses 8/1
+    retrieved_task - placebo: +0.415 [+0.256, +0.554] gains/losses 23/1
+  pick_cool_then_place_in_recep: placebo 0/49, random_other_type 1/49, random_same_type 28/49, retrieved_task 34/49
+    retrieved_task - random_same_type: +0.122 [-0.049, +0.283] gains/losses 12/6
+    random_same_type - random_other_type: +0.551 [+0.388, +0.680] gains/losses 27/0
+    random_other_type - placebo: +0.020 [-0.054, +0.107] gains/losses 1/0
+    retrieved_task - placebo: +0.694 [+0.537, +0.823] gains/losses 34/0
+  pick_heat_then_place_in_recep: placebo 1/49, random_other_type 2/49, random_same_type 21/49, retrieved_task 25/49
+    retrieved_task - random_same_type: +0.082 [-0.098, +0.253] gains/losses 12/8
+    random_same_type - random_other_type: +0.388 [+0.227, +0.530] gains/losses 20/1
+    random_other_type - placebo: +0.020 [-0.072, +0.119] gains/losses 2/1
+    retrieved_task - placebo: +0.490 [+0.329, +0.625] gains/losses 24/0
+  pick_two_obj_and_place: placebo 33/53, random_other_type 35/53, random_same_type 37/53, retrieved_task 33/53
+    retrieved_task - random_same_type: -0.075 [-0.215, +0.065] gains/losses 5/9
+    random_same_type - random_other_type: +0.038 [-0.102, +0.178] gains/losses 7/5
+    random_other_type - placebo: +0.038 [-0.083, +0.156] gains/losses 6/4
+    retrieved_task - placebo: +0.000 [-0.140, +0.140] gains/losses 6/6
+by_place_hint_of_retrieved_task
+  a shown walkthrough names the right kind of place: placebo 68/184, random_other_type 75/184, random_same_type 120/184, retrieved_task 141/184
+    retrieved_task - random_same_type: +0.114 [+0.039, +0.188] gains/losses 36/15
+    random_same_type - random_other_type: +0.245 [+0.151, +0.338] gains/losses 54/9
+    random_other_type - placebo: +0.038 [-0.016, +0.092] gains/losses 16/9
+    retrieved_task - placebo: +0.397 [+0.301, +0.493] gains/losses 80/7
+  none does: placebo 46/116, random_other_type 49/116, random_same_type 77/116, retrieved_task 62/116
+    retrieved_task - random_same_type: -0.129 [-0.219, -0.036] gains/losses 8/23
+    random_same_type - random_other_type: +0.241 [+0.143, +0.332] gains/losses 33/5
+    random_other_type - placebo: +0.026 [-0.044, +0.096] gains/losses 9/6
+    retrieved_task - placebo: +0.138 [+0.050, +0.225] gains/losses 22/6
+by_place_and_object_of_retrieved_task
+  right place, same object: placebo 62/163, random_other_type 68/163, random_same_type 109/163, retrieved_task 123/163
+    retrieved_task - random_same_type: +0.086 [+0.006, +0.165] gains/losses 29/15
+    random_same_type - random_other_type: +0.252 [+0.151, +0.352] gains/losses 49/8
+    random_other_type - placebo: +0.037 [-0.023, +0.097] gains/losses 15/9
+    retrieved_task - placebo: +0.374 [+0.271, +0.477] gains/losses 68/7
+  right place, other object: placebo 6/21, random_other_type 7/21, random_same_type 11/21, retrieved_task 18/21
+    retrieved_task - random_same_type: +0.333 [+0.097, +0.541] gains/losses 7/0
+    random_same_type - random_other_type: +0.191 [-0.051, +0.432] gains/losses 5/1
+    random_other_type - placebo: +0.048 [-0.086, +0.181] gains/losses 1/0
+    retrieved_task - placebo: +0.571 [+0.292, +0.776] gains/losses 12/0
+  wrong place, same object: placebo 36/96, random_other_type 40/96, random_same_type 65/96, retrieved_task 52/96
+    retrieved_task - random_same_type: -0.135 [-0.240, -0.030] gains/losses 6/19
+    random_same_type - random_other_type: +0.260 [+0.150, +0.366] gains/losses 29/4
+    random_other_type - placebo: +0.042 [-0.041, +0.124] gains/losses 9/5
+    retrieved_task - placebo: +0.167 [+0.069, +0.260] gains/losses 20/4
+  wrong place, other object: placebo 10/20, random_other_type 9/20, random_same_type 12/20, retrieved_task 10/20
+    retrieved_task - random_same_type: -0.100 [-0.344, +0.144] gains/losses 2/4
+    random_same_type - random_other_type: +0.150 [-0.075, +0.369] gains/losses 4/1
+    random_other_type - placebo: -0.050 [-0.173, +0.078] gains/losses 0/1
+    retrieved_task - placebo: +0.000 [-0.202, +0.202] gains/losses 2/2
+by_pair_in_bank
+  the bank has the game's object and destination together: placebo 77/233, random_other_type 83/233, random_same_type 144/233, retrieved_task 156/233
+    retrieved_task - random_same_type: +0.051 [-0.017, +0.119] gains/losses 39/27
+    random_same_type - random_other_type: +0.262 [+0.192, +0.328] gains/losses 71/10
+    random_other_type - placebo: +0.026 [-0.021, +0.073] gains/losses 18/12
+    retrieved_task - placebo: +0.339 [+0.257, +0.421] gains/losses 88/9
+  it does not: placebo 37/67, random_other_type 41/67, random_same_type 53/67, retrieved_task 47/67
+    retrieved_task - random_same_type: -0.090 [-0.207, +0.030] gains/losses 5/11
+    random_same_type - random_other_type: +0.179 [+0.050, +0.301] gains/losses 16/4
+    random_other_type - placebo: +0.060 [-0.035, +0.152] gains/losses 7/3
+    retrieved_task - placebo: +0.149 [+0.024, +0.274] gains/losses 14/4
+sensitivity
+  blocks within 3% of the target length (left out 57): retrieved_task - random_same_type +0.025 [-0.039, +0.088] gains/losses 34/28; random_same_type - random_other_type +0.268 [+0.197, +0.338] gains/losses 75/10; random_other_type - placebo +0.037 [-0.010, +0.084] gains/losses 21/12; retrieved_task - placebo +0.329 [+0.250, +0.409] gains/losses 89/9
+  retrieved_task shows two walkthroughs of the game's type (left out 41): retrieved_task - random_same_type +0.031 [-0.034, +0.095] gains/losses 40/32; random_same_type - random_other_type +0.259 [+0.192, +0.325] gains/losses 78/11; random_other_type - placebo +0.035 [-0.011, +0.081] gains/losses 21/12; retrieved_task - placebo +0.324 [+0.244, +0.404] gains/losses 94/10
+  no shown walkthrough from the game's own room (left out 37): retrieved_task - random_same_type +0.015 [-0.047, +0.078] gains/losses 37/33; random_same_type - random_other_type +0.232 [+0.167, +0.297] gains/losses 73/12; random_other_type - placebo +0.030 [-0.013, +0.074] gains/losses 21/13; retrieved_task - placebo +0.278 [+0.197, +0.359] gains/losses 85/12
+  no restarted episode (left out 0): retrieved_task - random_same_type +0.020 [-0.039, +0.079] gains/losses 44/38; random_same_type - random_other_type +0.243 [+0.182, +0.305] gains/losses 87/14; random_other_type - placebo +0.033 [-0.009, +0.076] gains/losses 25/15; retrieved_task - placebo +0.297 [+0.220, +0.373] gains/losses 102/13
+object really picked up within 20 steps: placebo 198/300, random_other_type 230/300, random_same_type 237/300, retrieved_task 243/300 | won if picked up: placebo 114/198, random_other_type 124/230, random_same_type 197/237, retrieved_task 203/243
+  retrieved_task - random_same_type: +0.020 [-0.028, +0.068] gains/losses 29/23
+  random_same_type - random_other_type: +0.023 [-0.032, +0.079] gains/losses 34/27
+  random_other_type - placebo: +0.107 [+0.050, +0.163] gains/losses 48/16
+  retrieved_task - placebo: +0.150 [+0.093, +0.207] gains/losses 59/14
+won by one arm only: {'placebo': 1, 'random_other_type': 5, 'random_same_type': 22, 'retrieved_task': 36} lost by one arm only: {'placebo': 11, 'random_other_type': 10, 'random_same_type': 4, 'retrieved_task': 7}
+plays without a result: {'placebo': {'episode errors': 0, 'infrastructure errors': 0, 'interrupted': 0}, 'random_other_type': {'episode errors': 0, 'infrastructure errors': 0, 'interrupted': 0}, 'random_same_type': {'episode errors': 0, 'infrastructure errors': 0, 'interrupted': 0}, 'retrieved_task': {'episode errors': 0, 'infrastructure errors': 0, 'interrupted': 0}}
