@@ -29,3 +29,12 @@ Reproduction from a full checkout at that pinned revision (Python):
 The conversion is in-memory verification only. No README, manifest, receipt,
 report, threshold or result is changed. This records byte provenance only; it
 does not allege tampering or revise a scientific result.
+
+
+## Repository audit annotation
+
+- Finding: `crlf_only_declaration`
+- Manifest: `data/lab/pmlab-foundation-v0/delayed-reveal-v0/reveal-freeze-v0/completion-receipt.json`
+- Target: `data/lab/pmlab-foundation-v0/delayed-reveal-v0/reveal-freeze-v0/leakage-audit-report.json`
+- Declared SHA-256 (CRLF-normalized): `c6e99ef696a7113a339b84817ca0a2da21c8ea9d21a85836671e5694ccf06db0`
+- Committed SHA-256 (LF): `07887cc9a776c401ed04e8bf54343aa9517d691234d9e6842484ca81a73e2ad4`

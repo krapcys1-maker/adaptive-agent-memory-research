@@ -7,14 +7,32 @@ import pytest
 from tools.alfworld_cpu.failure_tags import DEFAULT_STEP_LIMIT, LOOP_THRESHOLD, tag_failure
 
 
-def test_format_tag_for_missing_or_malformed_action_and_for_disallowed_action():
+def test_format_tag_is_only_for_missing_or_unreadable_actions():
     assert tag_failure("put an apple on table", ["None"]) == ["format"]
     assert tag_failure("put an apple on table", ["<think>reasoning only</think>"]) == ["format"]
-    assert tag_failure(
-        "put an apple on table",
-        ["take apple 1 from table 1"],
-        observations=[{"admissible_actions": ["look", "go to table 1"]}],
-    ) == ["format"]
+
+
+def test_readable_but_disallowed_action_has_a_separate_tag():
+    goal = "put an apple on table"
+    action = "take apple 1 from table 1"
+    observations = [{"admissible_actions": ["look", "go to table 1"]}]
+    assert tag_failure(goal, [action], observations=observations) == ["inadmissible_action"]
+
+
+def test_admissibility_is_not_checked_without_the_allowed_action_list():
+    goal = "put an apple on table"
+    action = "take apple 1 from table 1"
+    # Without the per-step list, the command is readable but its admissibility is unknown.
+    assert tag_failure(goal, [action]) == []
+    assert tag_failure(goal, [action], observations=[{}]) == []
+
+
+def test_admissibility_is_checked_when_the_list_is_explicitly_empty():
+    goal = "put an apple on table"
+    action = "take apple 1 from table 1"
+    assert tag_failure(goal, [action], observations=[{"admissible_actions": []}]) == [
+        "inadmissible_action"
+    ]
 
 
 def test_adjective_form_transform_skipped_before_goal_receptacle_placement():

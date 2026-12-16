@@ -63,7 +63,8 @@ def name_re(name):
 
 
 def test_the_new_arms_are_known_to_rule_agent():
-    assert set(S.ARMS) <= set(R.ARMS) and R.select is SA.select
+    # R.select may be wrapped again by another runner's test module (places_agent); each wrapper passes other arms on
+    assert set(S.ARMS) <= set(R.ARMS) and SA._RULE_V2_SELECT is not SA.select
     jobs = [{"unit": f"rv2~{t}", "task": t, "arm": arm, "seed": 0} for t in R.units()[:3] for arm in SA.ARMS]
     R.check_jobs(jobs, None)
 
@@ -176,9 +177,9 @@ def test_relaxation_counts_by_walkthrough():
 
 def test_p_right_counts():
     rows = table()
-    assert collections.Counter(SA.p_right(rows).values()) == {0: 102, 1: 109, 2: 89}
+    assert collections.Counter(SA.p_right(rows).values()) == {0: 116, 1: 112, 2: 72}
     first = [r for r in rows if r["place"] == "1"]
-    assert collections.Counter(SA.p_right(first).values()) == {0: 105, 1: 110, 2: 85}   # the counts in the plan
+    assert collections.Counter(SA.p_right(first).values()) == {0: 121, 1: 110, 2: 69}   # the counts in the plan
 
 
 def test_table_matches_the_initial_states_file():
@@ -189,6 +190,30 @@ def test_table_matches_the_initial_states_file():
         assert r["target"] == st["target"]
         assert int(r["P_holds_target"]) == (r["P_type"] in st["holding"])
         assert int(r["R_holds_target"]) == (r["R_type"] in st["holding"])
+
+
+PDDL = """(define (problem plan) (:init
+  (receptacleType CoffeeTable_1 CoffeeTableType) (receptacleType Sofa_1 SofaType)
+  (objectType Box_1 BoxType) (objectType Pillow_1 PillowType)
+  (inReceptacle Box_1 CoffeeTable_1) (inReceptacle Pillow_1 Sofa_1))
+ (:goal (and (exists (?r - receptacle) (exists (?o - object)
+  (and (inReceptacle ?o ?r) (objectType ?o BoxType) (receptacleType ?r SofaType)))))))"""
+
+
+def test_initial_state_does_not_read_the_goal():
+    """The goal "a box in a sofa" is not a start place of the box."""
+    assert S.initial_state(PDDL, "box") == {"target": "box", "holding": ["coffeetable"]}
+    assert S.initial_state(PDDL, "pillow")["holding"] == ["sofa"]       # the last fact before the closing bracket
+    with pytest.raises(ValueError):
+        S.initial_state(PDDL.replace("(:init", "(:other"), "box")
+
+
+def test_known_games_do_not_start_at_their_destination():
+    states = SA.load_initial_states()
+    for family, dest in (("pick_and_place_simple-Box-None-Sofa-220", "sofa"),
+                         ("pick_clean_then_place_in_recep-Cloth-None-Toilet-408", "toilet")):
+        games = [t for t in states if family in t]
+        assert games and all(dest not in states[t]["holding"] for t in games)
 
 
 @pytest.mark.skipif(not os.environ.get("ALFWORLD_DATA"), reason="needs ALFWORLD_DATA with json_2.1.1")

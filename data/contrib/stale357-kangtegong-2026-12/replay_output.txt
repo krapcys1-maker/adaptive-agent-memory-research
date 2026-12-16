@@ -1,0 +1,11 @@
+qwen35-9b: 1500/1500 episodes reproduce won, won_step and steps
+qwen3-4b: 1500/1500 episodes reproduce won, won_step and steps
+
+== recovery after the first arrival at a named place without the target in view
+model | arm | go to another place | opens it, closed | another command at the same place | repeats a command given there | no command in the answer | no next command | not counted
+qwen3-4b | loc_stale | 157 | 4 | 28 | 0 | 3 | 0 | 108
+qwen3-4b | retrieved_task | 92 | 9 | 20 | 0 | 5 | 0 | 174
+qwen35-9b | loc_stale | 159 | 5 | 42 | 0 | 20 | 0 | 74
+qwen35-9b | retrieved_task | 101 | 8 | 23 | 0 | 6 | 0 | 162
+
+wrote replay_episodes.jsonl: 3000 episodes (read by analysis.py)

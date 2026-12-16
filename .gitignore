@@ -52,3 +52,6 @@ Thumbs.db
 /sync.local.json
 /sync-manifests/
 /sync-reports/
+
+# Full model answers of a local run (private)
+*.jsonl.answers/

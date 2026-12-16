@@ -1,0 +1,896 @@
+{
+ "schema": "place-lists/1",
+ "k": 3,
+ "sentence": "Places where the object named in the task was most often found in the expert solutions, most frequent first: {}.",
+ "source": {
+  "bank_file": "tools/alfworld_ladder/v6/data/bank.jsonl",
+  "bank_sha256": "e8bd0daf75f30847b8a839a0c45ccb72b0fa3d7e23b485fdc59c99743dfccef1",
+  "bank_walkthroughs": 350,
+  "derived_by": "tools/alfworld_ladder/rule_v2/src/place_lists.py",
+  "order": "walkthroughs that took the object from the type, then bank observations of the object in the type, then name"
+ },
+ "objects": {
+  "alarmclock": [
+   {
+    "type": "dresser",
+    "walkthroughs": 3,
+    "seen": 21
+   },
+   {
+    "type": "desk",
+    "walkthroughs": 2,
+    "seen": 27
+   },
+   {
+    "type": "sidetable",
+    "walkthroughs": 2,
+    "seen": 9
+   },
+   {
+    "type": "shelf",
+    "walkthroughs": 1,
+    "seen": 7
+   }
+  ],
+  "apple": [
+   {
+    "type": "countertop",
+    "walkthroughs": 6,
+    "seen": 21
+   },
+   {
+    "type": "diningtable",
+    "walkthroughs": 5,
+    "seen": 34
+   },
+   {
+    "type": "garbagecan",
+    "walkthroughs": 3,
+    "seen": 11
+   },
+   {
+    "type": "fridge",
+    "walkthroughs": 1,
+    "seen": 20
+   },
+   {
+    "type": "sinkbasin",
+    "walkthroughs": 1,
+    "seen": 10
+   },
+   {
+    "type": "microwave",
+    "walkthroughs": 1,
+    "seen": 6
+   }
+  ],
+  "book": [
+   {
+    "type": "bed",
+    "walkthroughs": 3,
+    "seen": 20
+   },
+   {
+    "type": "desk",
+    "walkthroughs": 2,
+    "seen": 25
+   },
+   {
+    "type": "dresser",
+    "walkthroughs": 2,
+    "seen": 7
+   },
+   {
+    "type": "coffeetable",
+    "walkthroughs": 1,
+    "seen": 4
+   }
+  ],
+  "bowl": [
+   {
+    "type": "cabinet",
+    "walkthroughs": 4,
+    "seen": 6
+   },
+   {
+    "type": "desk",
+    "walkthroughs": 3,
+    "seen": 20
+   },
+   {
+    "type": "countertop",
+    "walkthroughs": 3,
+    "seen": 15
+   },
+   {
+    "type": "diningtable",
+    "walkthroughs": 2,
+    "seen": 27
+   }
+  ],
+  "box": [
+   {
+    "type": "sofa",
+    "walkthroughs": 2,
+    "seen": 7
+   },
+   {
+    "type": "tvstand",
+    "walkthroughs": 2,
+    "seen": 1
+   },
+   {
+    "type": "armchair",
+    "walkthroughs": 1,
+    "seen": 2
+   }
+  ],
+  "bread": [
+   {
+    "type": "countertop",
+    "walkthroughs": 2,
+    "seen": 45
+   },
+   {
+    "type": "diningtable",
+    "walkthroughs": 2,
+    "seen": 40
+   },
+   {
+    "type": "microwave",
+    "walkthroughs": 1,
+    "seen": 1
+   }
+  ],
+  "butterknife": [
+   {
+    "type": "diningtable",
+    "walkthroughs": 1,
+    "seen": 52
+   },
+   {
+    "type": "countertop",
+    "walkthroughs": 1,
+    "seen": 37
+   }
+  ],
+  "candle": [
+   {
+    "type": "toilet",
+    "walkthroughs": 3,
+    "seen": 20
+   },
+   {
+    "type": "countertop",
+    "walkthroughs": 1,
+    "seen": 15
+   }
+  ],
+  "cd": [
+   {
+    "type": "desk",
+    "walkthroughs": 5,
+    "seen": 30
+   },
+   {
+    "type": "dresser",
+    "walkthroughs": 3,
+    "seen": 14
+   },
+   {
+    "type": "diningtable",
+    "walkthroughs": 2,
+    "seen": 13
+   },
+   {
+    "type": "sidetable",
+    "walkthroughs": 2,
+    "seen": 9
+   },
+   {
+    "type": "garbagecan",
+    "walkthroughs": 1,
+    "seen": 3
+   }
+  ],
+  "cellphone": [
+   {
+    "type": "desk",
+    "walkthroughs": 4,
+    "seen": 27
+   },
+   {
+    "type": "bed",
+    "walkthroughs": 4,
+    "seen": 15
+   },
+   {
+    "type": "shelf",
+    "walkthroughs": 2,
+    "seen": 3
+   }
+  ],
+  "cloth": [
+   {
+    "type": "countertop",
+    "walkthroughs": 4,
+    "seen": 8
+   },
+   {
+    "type": "bathtubbasin",
+    "walkthroughs": 2,
+    "seen": 6
+   },
+   {
+    "type": "cabinet",
+    "walkthroughs": 1,
+    "seen": 4
+   },
+   {
+    "type": "drawer",
+    "walkthroughs": 1,
+    "seen": 1
+   }
+  ],
+  "creditcard": [
+   {
+    "type": "coffeetable",
+    "walkthroughs": 3,
+    "seen": 4
+   },
+   {
+    "type": "sofa",
+    "walkthroughs": 2,
+    "seen": 6
+   },
+   {
+    "type": "diningtable",
+    "walkthroughs": 1,
+    "seen": 13
+   },
+   {
+    "type": "sidetable",
+    "walkthroughs": 1,
+    "seen": 11
+   },
+   {
+    "type": "dresser",
+    "walkthroughs": 1,
+    "seen": 9
+   },
+   {
+    "type": "drawer",
+    "walkthroughs": 1,
+    "seen": 4
+   }
+  ],
+  "cup": [
+   {
+    "type": "countertop",
+    "walkthroughs": 11,
+    "seen": 26
+   },
+   {
+    "type": "sinkbasin",
+    "walkthroughs": 4,
+    "seen": 13
+   },
+   {
+    "type": "diningtable",
+    "walkthroughs": 3,
+    "seen": 21
+   },
+   {
+    "type": "fridge",
+    "walkthroughs": 2,
+    "seen": 10
+   },
+   {
+    "type": "shelf",
+    "walkthroughs": 1,
+    "seen": 4
+   }
+  ],
+  "dishsponge": [
+   {
+    "type": "shelf",
+    "walkthroughs": 2,
+    "seen": 3
+   },
+   {
+    "type": "countertop",
+    "walkthroughs": 1,
+    "seen": 23
+   },
+   {
+    "type": "drawer",
+    "walkthroughs": 1,
+    "seen": 5
+   }
+  ],
+  "egg": [
+   {
+    "type": "countertop",
+    "walkthroughs": 8,
+    "seen": 15
+   },
+   {
+    "type": "garbagecan",
+    "walkthroughs": 4,
+    "seen": 7
+   },
+   {
+    "type": "sinkbasin",
+    "walkthroughs": 2,
+    "seen": 15
+   },
+   {
+    "type": "diningtable",
+    "walkthroughs": 1,
+    "seen": 19
+   },
+   {
+    "type": "fridge",
+    "walkthroughs": 1,
+    "seen": 9
+   }
+  ],
+  "fork": [
+   {
+    "type": "countertop",
+    "walkthroughs": 2,
+    "seen": 35
+   },
+   {
+    "type": "diningtable",
+    "walkthroughs": 1,
+    "seen": 52
+   }
+  ],
+  "handtowel": [
+   {
+    "type": "handtowelholder",
+    "walkthroughs": 2,
+    "seen": 3
+   },
+   {
+    "type": "countertop",
+    "walkthroughs": 1,
+    "seen": 3
+   }
+  ],
+  "kettle": [
+   {
+    "type": "stoveburner",
+    "walkthroughs": 2,
+    "seen": 4
+   },
+   {
+    "type": "countertop",
+    "walkthroughs": 1,
+    "seen": 13
+   }
+  ],
+  "keychain": [
+   {
+    "type": "sidetable",
+    "walkthroughs": 6,
+    "seen": 17
+   },
+   {
+    "type": "coffeetable",
+    "walkthroughs": 1,
+    "seen": 5
+   },
+   {
+    "type": "shelf",
+    "walkthroughs": 1,
+    "seen": 5
+   },
+   {
+    "type": "armchair",
+    "walkthroughs": 1,
+    "seen": 3
+   },
+   {
+    "type": "safe",
+    "walkthroughs": 1,
+    "seen": 1
+   }
+  ],
+  "knife": [
+   {
+    "type": "diningtable",
+    "walkthroughs": 2,
+    "seen": 53
+   },
+   {
+    "type": "countertop",
+    "walkthroughs": 1,
+    "seen": 29
+   }
+  ],
+  "ladle": [
+   {
+    "type": "drawer",
+    "walkthroughs": 1,
+    "seen": 1
+   }
+  ],
+  "laptop": [
+   {
+    "type": "bed",
+    "walkthroughs": 4,
+    "seen": 29
+   },
+   {
+    "type": "sofa",
+    "walkthroughs": 1,
+    "seen": 7
+   }
+  ],
+  "lettuce": [
+   {
+    "type": "diningtable",
+    "walkthroughs": 4,
+    "seen": 55
+   },
+   {
+    "type": "countertop",
+    "walkthroughs": 1,
+    "seen": 36
+   },
+   {
+    "type": "sinkbasin",
+    "walkthroughs": 1,
+    "seen": 3
+   }
+  ],
+  "mug": [
+   {
+    "type": "countertop",
+    "walkthroughs": 15,
+    "seen": 24
+   },
+   {
+    "type": "diningtable",
+    "walkthroughs": 3,
+    "seen": 32
+   },
+   {
+    "type": "cabinet",
+    "walkthroughs": 3,
+    "seen": 3
+   },
+   {
+    "type": "fridge",
+    "walkthroughs": 1,
+    "seen": 3
+   }
+  ],
+  "newspaper": [
+   {
+    "type": "sofa",
+    "walkthroughs": 3,
+    "seen": 10
+   },
+   {
+    "type": "armchair",
+    "walkthroughs": 1,
+    "seen": 1
+   },
+   {
+    "type": "dresser",
+    "walkthroughs": 1,
+    "seen": 1
+   },
+   {
+    "type": "shelf",
+    "walkthroughs": 1,
+    "seen": 1
+   },
+   {
+    "type": "sidetable",
+    "walkthroughs": 1,
+    "seen": 1
+   }
+  ],
+  "pan": [
+   {
+    "type": "stoveburner",
+    "walkthroughs": 5,
+    "seen": 4
+   },
+   {
+    "type": "countertop",
+    "walkthroughs": 4,
+    "seen": 17
+   }
+  ],
+  "pen": [
+   {
+    "type": "dresser",
+    "walkthroughs": 4,
+    "seen": 19
+   },
+   {
+    "type": "sidetable",
+    "walkthroughs": 3,
+    "seen": 10
+   },
+   {
+    "type": "desk",
+    "walkthroughs": 1,
+    "seen": 34
+   },
+   {
+    "type": "diningtable",
+    "walkthroughs": 1,
+    "seen": 26
+   },
+   {
+    "type": "shelf",
+    "walkthroughs": 1,
+    "seen": 3
+   }
+  ],
+  "pencil": [
+   {
+    "type": "desk",
+    "walkthroughs": 3,
+    "seen": 37
+   },
+   {
+    "type": "dresser",
+    "walkthroughs": 3,
+    "seen": 13
+   },
+   {
+    "type": "shelf",
+    "walkthroughs": 3,
+    "seen": 5
+   },
+   {
+    "type": "diningtable",
+    "walkthroughs": 1,
+    "seen": 33
+   }
+  ],
+  "peppershaker": [
+   {
+    "type": "countertop",
+    "walkthroughs": 2,
+    "seen": 25
+   },
+   {
+    "type": "cabinet",
+    "walkthroughs": 2,
+    "seen": 11
+   },
+   {
+    "type": "diningtable",
+    "walkthroughs": 1,
+    "seen": 31
+   }
+  ],
+  "pillow": [
+   {
+    "type": "bed",
+    "walkthroughs": 5,
+    "seen": 42
+   },
+   {
+    "type": "sofa",
+    "walkthroughs": 2,
+    "seen": 15
+   }
+  ],
+  "plate": [
+   {
+    "type": "diningtable",
+    "walkthroughs": 4,
+    "seen": 27
+   },
+   {
+    "type": "countertop",
+    "walkthroughs": 4,
+    "seen": 18
+   },
+   {
+    "type": "sinkbasin",
+    "walkthroughs": 3,
+    "seen": 3
+   },
+   {
+    "type": "cabinet",
+    "walkthroughs": 2,
+    "seen": 7
+   },
+   {
+    "type": "coffeetable",
+    "walkthroughs": 1,
+    "seen": 2
+   }
+  ],
+  "pot": [
+   {
+    "type": "stoveburner",
+    "walkthroughs": 9,
+    "seen": 10
+   },
+   {
+    "type": "fridge",
+    "walkthroughs": 1,
+    "seen": 3
+   },
+   {
+    "type": "sinkbasin",
+    "walkthroughs": 1,
+    "seen": 1
+   }
+  ],
+  "potato": [
+   {
+    "type": "countertop",
+    "walkthroughs": 8,
+    "seen": 31
+   },
+   {
+    "type": "sinkbasin",
+    "walkthroughs": 3,
+    "seen": 9
+   },
+   {
+    "type": "garbagecan",
+    "walkthroughs": 3,
+    "seen": 7
+   },
+   {
+    "type": "diningtable",
+    "walkthroughs": 1,
+    "seen": 41
+   }
+  ],
+  "remotecontrol": [
+   {
+    "type": "coffeetable",
+    "walkthroughs": 3,
+    "seen": 15
+   },
+   {
+    "type": "sofa",
+    "walkthroughs": 1,
+    "seen": 8
+   },
+   {
+    "type": "sidetable",
+    "walkthroughs": 1,
+    "seen": 5
+   },
+   {
+    "type": "armchair",
+    "walkthroughs": 1,
+    "seen": 3
+   },
+   {
+    "type": "diningtable",
+    "walkthroughs": 1,
+    "seen": 1
+   }
+  ],
+  "saltshaker": [
+   {
+    "type": "countertop",
+    "walkthroughs": 1,
+    "seen": 28
+   }
+  ],
+  "soapbar": [
+   {
+    "type": "toilet",
+    "walkthroughs": 4,
+    "seen": 11
+   },
+   {
+    "type": "garbagecan",
+    "walkthroughs": 3,
+    "seen": 6
+   },
+   {
+    "type": "bathtubbasin",
+    "walkthroughs": 2,
+    "seen": 3
+   },
+   {
+    "type": "sidetable",
+    "walkthroughs": 1,
+    "seen": 5
+   }
+  ],
+  "soapbottle": [
+   {
+    "type": "countertop",
+    "walkthroughs": 4,
+    "seen": 47
+   },
+   {
+    "type": "toilet",
+    "walkthroughs": 2,
+    "seen": 22
+   },
+   {
+    "type": "cabinet",
+    "walkthroughs": 2,
+    "seen": 10
+   },
+   {
+    "type": "shelf",
+    "walkthroughs": 1,
+    "seen": 8
+   }
+  ],
+  "spatula": [
+   {
+    "type": "countertop",
+    "walkthroughs": 1,
+    "seen": 34
+   }
+  ],
+  "spoon": [
+   {
+    "type": "diningtable",
+    "walkthroughs": 1,
+    "seen": 43
+   },
+   {
+    "type": "sidetable",
+    "walkthroughs": 1,
+    "seen": 8
+   }
+  ],
+  "spraybottle": [
+   {
+    "type": "countertop",
+    "walkthroughs": 6,
+    "seen": 21
+   },
+   {
+    "type": "toilet",
+    "walkthroughs": 4,
+    "seen": 28
+   },
+   {
+    "type": "garbagecan",
+    "walkthroughs": 2,
+    "seen": 5
+   },
+   {
+    "type": "cabinet",
+    "walkthroughs": 1,
+    "seen": 2
+   }
+  ],
+  "statue": [
+   {
+    "type": "sidetable",
+    "walkthroughs": 2,
+    "seen": 8
+   },
+   {
+    "type": "diningtable",
+    "walkthroughs": 2,
+    "seen": 6
+   },
+   {
+    "type": "coffeetable",
+    "walkthroughs": 1,
+    "seen": 18
+   },
+   {
+    "type": "shelf",
+    "walkthroughs": 1,
+    "seen": 6
+   }
+  ],
+  "tissuebox": [
+   {
+    "type": "shelf",
+    "walkthroughs": 3,
+    "seen": 4
+   },
+   {
+    "type": "diningtable",
+    "walkthroughs": 1,
+    "seen": 8
+   },
+   {
+    "type": "coffeetable",
+    "walkthroughs": 1,
+    "seen": 7
+   },
+   {
+    "type": "desk",
+    "walkthroughs": 1,
+    "seen": 5
+   },
+   {
+    "type": "countertop",
+    "walkthroughs": 1,
+    "seen": 3
+   }
+  ],
+  "toiletpaper": [
+   {
+    "type": "toilet",
+    "walkthroughs": 5,
+    "seen": 18
+   },
+   {
+    "type": "countertop",
+    "walkthroughs": 3,
+    "seen": 10
+   },
+   {
+    "type": "toiletpaperhanger",
+    "walkthroughs": 3,
+    "seen": 3
+   },
+   {
+    "type": "garbagecan",
+    "walkthroughs": 1,
+    "seen": 6
+   },
+   {
+    "type": "sidetable",
+    "walkthroughs": 1,
+    "seen": 2
+   }
+  ],
+  "tomato": [
+   {
+    "type": "countertop",
+    "walkthroughs": 5,
+    "seen": 22
+   },
+   {
+    "type": "garbagecan",
+    "walkthroughs": 4,
+    "seen": 5
+   },
+   {
+    "type": "diningtable",
+    "walkthroughs": 2,
+    "seen": 38
+   },
+   {
+    "type": "sidetable",
+    "walkthroughs": 1,
+    "seen": 4
+   }
+  ],
+  "watch": [
+   {
+    "type": "diningtable",
+    "walkthroughs": 1,
+    "seen": 7
+   },
+   {
+    "type": "sidetable",
+    "walkthroughs": 1,
+    "seen": 4
+   },
+   {
+    "type": "drawer",
+    "walkthroughs": 1,
+    "seen": 0
+   }
+  ],
+  "winebottle": [
+   {
+    "type": "diningtable",
+    "walkthroughs": 3,
+    "seen": 29
+   }
+  ]
+ }
+}

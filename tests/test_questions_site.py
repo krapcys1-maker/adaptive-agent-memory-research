@@ -97,6 +97,48 @@ def test_numbers_calculated_for_the_pages():
     assert {r["goal_entity_overlap"] for r in rep["type_only"].values()} == {"0"}
 
 
+@pytest.mark.parametrize("arm, old, new", [("retrieved_task", "+21.3", "+21.4"), ("retrieved_task", "+27.1", "+27.2"),
+                                           ("retrieved_task", "300 games", "299 games"), ("random_other_type", "−1.0", "+1.0"),
+                                           ("random_other_type", "`random_other_type`", "`random_same_type`")])
+def test_the_relevance_rows_are_checked_too(tmp_path, monkeypatch, arm, old, new):
+    page = tmp_path / "docs" / "questions" / "irrelevant-examples.md"
+    page.parent.mkdir(parents=True)
+    (page.parent / "README.md").write_text('---\ntitle: "t"\ndescription: "d"\n---\n', encoding="utf-8")
+    text = (B.PAGES / page.name).read_text(encoding="utf-8").replace("](../../", f"]({ROOT.as_posix()}/").replace(
+        "](../", f"]({ROOT.as_posix()}/docs/")
+    for other in B.PAGES.glob("*.md"):
+        text = text.replace(f"]({other.name})", f"]({other.as_posix()})")
+    monkeypatch.setattr(B, "PAGES", page.parent)
+    page.write_text(text, encoding="utf-8")
+    assert B.check() == []
+    line = next(x for x in text.splitlines() if x.startswith("| [RELEVANCE-4B]") and f"`{arm}`" in x)
+    assert old in line
+    page.write_text(text.replace(line, line.replace(old, new)), encoding="utf-8")
+    assert len(B.check()) == 1
+
+
+def test_relevance_package_numbers_come_from_its_data():
+    import importlib.util
+    folder = ROOT / "data/lab/alfworld-relevance-v1"
+    spec = importlib.util.spec_from_file_location("relevance_check", folder / "check.py")
+    C = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(C)
+    new = C.load()
+    tasks = sorted(new)
+    text = (folder / "README.md").read_text(encoding="utf-8")
+    def interval(a, b, z):
+        x, y = ([new[t][arm]["win"] for t in tasks] for arm in (a, b))
+        m, lo, hi, *_ = C.newcombe(x, y, z)
+        r = C.by_room(tasks, x, y, z)
+        return m, min(lo, r[0]), max(hi, r[1])
+    for arm, z in ((C.FOUND, C.Z1), (C.SAME, C.Z1), (C.OTHER, C.Z3)):
+        assert "| {} | {:+.3f} | [{:+.3f}, {:+.3f}] |".format(arm, *interval(arm, C.FILLER, z)) in text
+    table = (B.PAGES / "irrelevant-examples.md").read_text(encoding="utf-8")       # only the first row is a 95% interval
+    assert "+15.3 to +27.1 ⁵ |" in table and "−5.7 to +3.7 |" in table
+    direct = "| RELEVANCE-4B ⁴ | {:+.1f} | {:+.1f} to {:+.1f} |".format(*(100 * v for v in interval(C.FOUND, C.OTHER, C.Z1)))
+    assert direct in (B.PAGES / "irrelevant-examples.md").read_text(encoding="utf-8")
+
+
 @pytest.mark.parametrize("old, new", [("| [RULE-V2]", "|[RULE-V2]"), ("| [RULE-V2]", "[RULE-V2]"), ("+29.2", "+29.29"), ("`retrieved_task`: two similar expert walkthroughs | +22.3 | +15.5 to +29.2",
                                                            "`retrieved_task-none`: walkthroughs | +12.3 | +5.6 to +19.0")])
 def test_another_table_layout_does_not_escape_the_check(tmp_path, monkeypatch, old, new):

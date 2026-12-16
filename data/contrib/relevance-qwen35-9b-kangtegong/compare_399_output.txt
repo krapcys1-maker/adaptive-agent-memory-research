@@ -1,0 +1,3 @@
+won within 20 steps, this run against #399 (Qwen3.5-9B, seed 0), paired by game
+placebo: 114 against 121 of 300; -0.023 [-0.061, +0.015] gains/losses 13/20, games changed 0.110; open (excluded: above +0.015 and below -0.061)
+retrieved_task: 203 against 199 of 300; +0.013 [-0.034, +0.061] gains/losses 28/24, games changed 0.173; open (excluded: above +0.061 and below -0.034)

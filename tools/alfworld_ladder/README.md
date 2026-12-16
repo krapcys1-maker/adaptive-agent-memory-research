@@ -24,6 +24,9 @@ Bank, families and the separation from the test games: `instrument/memory_build.
 ALFWORLD-API-HAIKU-RULE-V2 (task-type rule versus expert walkthroughs versus the model's own successes) with an open
 model on your own GPU, on top of the V6 runner.
 
+**Growing bank:** [`growing_bank/`](growing_bank/README.md) tests whether an agent's own wins from 300 games
+help it more than its wins from 50: 8 independent chunks of 780 episodes, ready to run.
+
 Prompts: `instrument/prompt_template.txt`. Since V5 every arm ends with the same one-line format reminder (`LADDER_FORMAT_REMINDER=0` turns it off and reproduces the V3/V4 prompts).
 
 ## Placebo check: a volunteer cell (no coding needed)
@@ -90,6 +93,25 @@ python analyse_pilot.py pilot
 and a watchdog stops exactly this run's processes if the caller is killed. `vllm_serve.sh` holds the server
 settings. Paths in both scripts assume the layout of our test machine. Adjust them for yours.
 
+### New runs: start the runner through `guarded_run.py`
+
+The runner files (`agent.py`, `v5b/src/agent.py`, `v6/src/agent.py`, `rule_v2/src/rule_agent.py`) are pinned by SHA-256 in
+published packages or in other instruments, so they keep three known flaws. `guarded_run.py` runs the same files with the same
+arguments and repairs the flaws in memory:
+
+- a server outage that follows an empty answer ends the episode as an error, not as a lost step (@2018cx, #241);
+- `metrics.multi_action_answers` counts the answers with more than one `<action>` pair (@2018cx, #240);
+- each worker process is restarted after 20 episodes, so a long run does not fill the disk (@kangtegong, #388).
+
+```
+python guarded_run.py ladder --batch data/pilot_batch.jsonl --out pilot/pilot_out.jsonl --parallel 24
+python guarded_run.py v6 --batch batch.jsonl --out records.jsonl --data-root "$ALFWORLD_DATA/json_2.1.1"
+python guarded_run.py rule_v2 run --batch batch.jsonl --out records.jsonl --data-root "$ALFWORLD_DATA/json_2.1.1"
+```
+
+`v5b` and `stale` work the same way. Prompts, seeds, the played action and the scoring do not change. Do not add guarded
+episodes to a file that an unguarded run started: every guarded record has `metrics.guarded_run`, the others do not.
+
 ## What to check before trusting a run
 
 - The placebo block is within a few tokens of the memory block (`analyse_pilot.py` prints the difference).
@@ -104,4 +126,4 @@ settings. Paths in both scripts assume the layout of our test machine. Adjust th
 - Throughput: on 12 GB the KV cache holds about 35k tokens. An episode takes about 45 s per step with 24 in
   parallel, so 137 games × 3 arms take roughly 8–10 h.
 
-Tests: `tests/test_alfworld_ladder_arms.py` (CPU only, faked token counts).
+Tests: `tests/test_alfworld_ladder_arms.py` and `tests/test_alfworld_ladder_guarded_run.py` (CPU only, no model).

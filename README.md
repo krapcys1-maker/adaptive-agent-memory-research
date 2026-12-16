@@ -2,7 +2,7 @@
 
 **Can an agent use past examples to solve a new task?** We test language models on household chores in ALFWorld and crafting tasks in TextCraft.
 
-In most studies, agents solved more tasks with **two similar examples** than with neutral filler (placebo). On fresh ALFWorld games, Qwen3-4B showed **no clear gain**.
+In most studies, agents solved more tasks with **two similar examples** than with neutral filler (placebo). Over **no memory at all** the gain was often smaller. When Claude Haiku 5.5 could play the whole game, it was 5 to 7 points in ALFWorld and 2.5 points in a TextCraft study: for that model, examples mostly saved steps. On fresh ALFWorld games, Qwen3-4B showed **no clear gain**.
 
 - **New readers** · [Explore five questions](docs/questions/README.md)
 - **Researchers** · [Results and uncertainty](#what-we-have-learned)
@@ -15,9 +15,9 @@ In most studies, agents solved more tasks with **two similar examples** than wit
 
 | Question | What we found |
 | --- | --- |
-| [Can an LLM agent learn from its own successful runs?](docs/questions/own-experience.md) | Claude Haiku 5.5 did: +17.7 and +21.3 points over placebo in two studies. |
-| [Should agent memory store rules or worked examples?](docs/questions/rules-or-examples.md) | Two examples beat a short rule in both models when games were scored at step 20. |
-| [Do irrelevant examples help an LLM agent?](docs/questions/irrelevant-examples.md) | Mostly not measurably, and less than relevant ones in three of four studies. |
+| [Can an LLM agent learn from its own successful runs?](docs/questions/own-experience.md) | Claude Haiku 5.5 did: +17.7 and +21.3 points over placebo in two studies. In Qwen3.5-9B its own runs helped less than expert ones (one run). |
+| [Should agent memory store rules or worked examples?](docs/questions/rules-or-examples.md) | Two examples beat a short rule in Claude Haiku 5.5 and Qwen3-4B when games were scored at step 20. A run on Qwen3.5-9B agrees. |
+| [Do irrelevant examples help an LLM agent?](docs/questions/irrelevant-examples.md) | Mostly not measurably, and less than relevant ones in four of five studies. In the newest one, random examples of another task type showed no clear gain. |
 | [Why does an agent memory benchmark need a placebo?](docs/questions/placebo-control.md) | Adding a block of filler went with changes of −10 to +13 points. |
 | [What happens when an agent's memory is out of date?](docs/questions/outdated-memory.md) | A stale note hurt three models in a crafting task, even with a reminder to check it. |
 
@@ -25,14 +25,43 @@ In most studies, agents solved more tasks with **two similar examples** than wit
 
 ## What we have learned
 
-Two walkthroughs of similar tasks raised the success rate by **about 13 to 26 percentage points over placebo** in most studies.
+Two walkthroughs of similar tasks raised the success rate by **about 13 to 26 percentage points over placebo** in most studies. That number alone flatters memory. In several ALFWorld studies the filler scored below no memory (clearly so in RULE-V2), and the studies with Claude Haiku were scored, or in COMPOUND ended, at an early step. [Against no memory at all, with the whole game to play](#the-same-games-against-no-memory), the gain is much smaller.
 
 **One exception was V6-W2.** On fresh games, the released memory package scored **+4.4 points over placebo**. Its 95% interval **−2.5 to +11.3** includes zero and stays within the registered equivalence margin of 12 points in either direction.
 
 <img src="assets/promo/results.svg" width="100%" alt="Solve rate over placebo for similar expert examples. The V6-W2 interval crosses zero. See chart values and sources below.">
 
-**Reading the chart.** Each dot shows the difference over placebo. Lines show 95% intervals except for [V5B](docs/11-research-laboratory/errata/2026-11-30-alfworld-ladder-r4-v5b-interval-cutoff.md) and [V6](docs/11-research-laboratory/errata/2026-11-30-alfworld-ladder-r4-v6-interval-cutoff.md) (\*), which use wider sequential cutoffs.
+**Reading the chart.** Each dot shows the difference over placebo. Lines show intervals, and not all of them are 95% intervals. A study that compares several conditions with the placebo draws wider lines, so that the chance of any false finding stays near 5% for all its comparisons together.
+Taken alone, the lines are 98.3% intervals in HARD, REP and RULE-V2, 97.5% in SELFBANK, and 95% in V6-W2. For COMPOUND and RT-SWAP the chart draws 95% intervals clustered by target, while their packages list 97.5% intervals that treat tasks as independent. [V5B](docs/11-research-laboratory/errata/2026-11-30-alfworld-ladder-r4-v5b-interval-cutoff.md) (99.5%) and [V6](docs/11-research-laboratory/errata/2026-11-30-alfworld-ladder-r4-v6-interval-cutoff.md) (98.4%), marked \*, also allow for looking at the data early. Thanks to @moxclaw, whose [audit (#231)](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/231) found that our "95%" label was wrong.
+
 Rows cover different games, models and settings, so do not compare them as a ranking. The ALFWorld games with Claude Haiku were scored at step 20, so a gain there can mean finishing sooner. In RULE-V2 the placebo itself scored 10.0 points below no memory.
+
+### The same games against no memory
+
+| Study | As scored, over placebo | As scored, over no memory | Whole game, over no memory |
+| --- | --- | --- | --- |
+| V5B | +16.9 | +10.9 (+2.7 to +19.2) | same |
+| V6 | +13.0 | +7.3 (+0.6 to +14.0) | same |
+| V6-W2 | +4.4 | −1.9 (−9.3 to +5.4) | same |
+| HARD | +13.3 | +10.3 (+4.4 to +16.3) | +6.7 (+1.9 to +11.4) |
+| REP | +14.0 | +10.7 (+5.0 to +16.3) | +5.3 (−0.2 to +10.9) |
+| SELFBANK | +14.3 | +15.0 (+9.0 to +21.0) | +5.0 (+0.5 to +9.5) |
+| RULE-V2 | +22.3 | +12.3 (+6.8 to +17.8) | +6.0 (+1.6 to +10.4) |
+| COMPOUND | +26.0 | +26.3 (+19.7 to +32.9) | not measured |
+| RT-SWAP | +25.0 | +23.3 (+16.2 to +30.5) | +2.5 (+0.2 to +4.8) |
+
+Studies of the chart above, in percentage points, with plain paired 95% intervals that treat games as independent. They are descriptive: not corrected for several comparisons, for interim looks (V5B, V6) or for shared targets (COMPOUND, RT-SWAP). The scoring step was fixed before each run: step 20 in HARD, REP, SELFBANK and RULE-V2, and 1.25 times the length of the expert solution, rounded up, in COMPOUND and RT-SWAP. The last column counts every win up to and including the last allowed step: 50 in ALFWorld (30 in REP), twice the length of the expert solution in RT-SWAP. COMPOUND games ended at the scoring step, so we do not know how a longer game would have gone. Recompute it with `python scripts/memory_vs_no_memory.py`.
+
+### The checks we ask of others, applied to us
+
+| Check | Where we stand |
+| --- | --- |
+| Same amount of text? | Yes against placebo, matched in Qwen tokens. In Claude Haiku tokens the ALFWorld filler is about 14% longer. No memory has no added text. |
+| Same information? | **No, on purpose.** Examples carry facts that filler does not. Wrong-task examples and short rules test which part helps. Most examples come from an expert script, not from the agent. |
+| Same model, step limit and scoring? | Yes, within each study. The limits themselves were tight for Claude Haiku, which favours anything that saves steps. See the last column above. |
+| Strong baseline? | **Partly.** A short rule is our strongest simple rival. With the whole game to play, the lead of examples over it was not established for Qwen3-4B. We have not tested our package against other memory systems. |
+| Every attempt reported? | Every study of our automated lab that reached its planned analysis is on this page, also those without a gain. Small pilots used to set up studies have no package here. V5B stopped at 201 games as its rule allowed; 95 runs of 24 further games had already started and are not in its table. In our unpublished logs of those runs, memory solved 16 of 24, placebo 11 of 24, wrong-task examples 13 of 24 and no memory 11 of 23 (one game was never played). |
+| Other models and tasks? | **Partly.** Three models and two game environments. Several studies share games, and only one full study was run by someone else on their own computer. |
 
 <details>
 <summary><strong>Before you cite the chart</strong> · shared games, filler length, TextCraft intervals</summary>
@@ -84,6 +113,14 @@ Full walkthroughs scored **+13.0 points** and actions alone **+13.7 points** aga
 
 The released memory package scored **+4.4 points** against placebo on fresh games (95% interval **−2.5 to +11.3 points**). The interval stayed inside the registered equivalence margin of 12 points in either direction.
 
+**[RELEVANCE-4B](data/lab/alfworld-relevance-v1/README.md)** · 300 games, scored at step 20
+
+Two examples with a similar goal won **138** games, random examples of the same task type **102**, random examples of other types **71**, filler **74**. The lead of matching over same-type examples is **+12.0 points** (98.3% interval **+5.1 to +18.7**). Against an agent without memory from an earlier run on the same games it is **+20.7 points** at step 20; over the whole game that earlier run showed **+7.3**. In 193 games the agent first went to a kind of place where an example had found its object, against 47 with filler. It did so in 57 of the 116 games where that hint was wrong, too.
+
+**[SHORT-4B](data/lab/alfworld-short-v1/README.md)** · 300 games, scored at steps 20 and 50
+
+A short rule plus one sentence about where the object is usually found won **203** games, two full examples **187**, the rule alone **172**, no memory **154** (50 steps). The sentence added **+18.0 points** at step 20 (97.5% interval **+11.6 to +24.4**). Against the examples the short memory is at **+5.3 points** (**−1.6 to +12.3**): not shown to be better, but within the planned limit of 8 points, with 31% fewer tokens per game. Against the plain rule, 53 of the 54 extra wins at step 20 come from the 235 games where the named places were right. In the 53 tasks with two objects every memory won fewer games than none by step 50.
+
 **[K0P](data/lab/autolab-alfworld-ladder-r4-k0p/README.md#instrument-check-cycle-1-primary-measure)** · 36 games
 
 Natural-prose filler increased the rate of non-truncated answers without a valid action tag by **0.055 per step** versus the old filler. The preregistered instrument decision was **not better**. Solve rate was descriptive.
@@ -93,17 +130,37 @@ Natural-prose filler increased the rate of non-truncated answers without a valid
 <details>
 <summary><strong>Rules and the agent's own examples</strong> · ALFWorld at step 20</summary>
 
-The two models used different prompts. SELFBANK and the Haiku run of RULE-V2 used the same games with fresh runs.
+The Haiku and Qwen runs used different prompts. SELFBANK and the Haiku run of RULE-V2 used the same games with fresh runs.
 
 **[RULE-V2](data/lab/autolab-alfworld-api-haiku-rule-v2/README.md)** · Claude Haiku 5.5 · 300 games, scored at step 20
 
-Two retrieved walkthroughs scored **+22.3 points** and two of the model's own earlier successful runs **+21.3 points** against placebo. A short rule for the task type, derived from the same walkthroughs, scored **+6.7 points** (95% interval **−0.0 to +13.4 points**, inconclusive). The placebo alone scored **10.0 points** below no memory.
+Two retrieved walkthroughs scored **+22.3 points** and two of the model's own earlier successful runs **+21.3 points** against placebo. A short rule for the task type, derived from the same walkthroughs, scored **+6.7 points** (98.3% interval **−0.0 to +13.4 points**, inconclusive). The placebo alone scored **10.0 points** below no memory.
 
 **[RULE-V2 on Qwen3-4B](data/contrib/rulev2-qwen3-4b-krapcys1-maker-b1-15/README.md)** · 300 games, scored at step 20
 
 Two expert walkthroughs scored **+15.7 points** against the short rule padded with filler (adjusted 95% interval **+8.1 to +23.3 points**) and **+23.3 points** against placebo. The rule without filler scored **+7.7 points** against no memory (**+1.8 to +13.6 points**).
 
-With 50 steps the lead over the rule was not established (**+4.0 points**, **−1.7 to +9.7 points**, descriptive). Whether the model's own successful runs match the expert ones stayed **inconclusive**. Answer format exceeded the project's tolerance for two comparisons at step 20. These were expert walkthroughs versus the padded rule and the bare rule versus no memory.
+With 50 steps the lead over the rule was not established (**+4.0 points**, **−1.7 to +9.7 points**, descriptive). Whether the model's own successful runs match the expert ones stayed **inconclusive**. Answer format exceeded the project's tolerance for two comparisons at step 20. These were expert walkthroughs versus the padded rule and the bare rule versus no memory. @kangtegong [rechecked this run](data/contrib/kangtegong-rulev2-qwen-recheck-2026-12/README.md) with separate code and replayed every episode; the numbers hold.
+
+**[RULE-V2 on Qwen3.5-9B](data/contrib/rulev2-qwen35-9b-kangtegong-b1-15/README.md)** · 300 games, scored at step 20
+
+Run by @kangtegong on their own GPUs ([#399](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/399)). We recomputed the counts with separate code, replayed 120 randomly chosen episodes, and had a second AI model (GPT) audit the records. The numbers hold.
+
+Two expert walkthroughs scored **+13.7 points** against the padded rule (adjusted 95% interval **+5.9 to +21.5 points**) and **+26.0 points** against placebo (**+15.6 to +36.4 points**). The rule without filler scored **+17.0 points** against no memory (**+10.0 to +24.0 points**). The model's own successful runs scored **11.3 points below** the expert ones (**−19.3 to −3.3 points**).
+
+**Where the gain comes from (exploratory).** In the 184 games where a shown walkthrough pointed to the right kind of place to look, examples won 39 more games than the rule. In the other 116 games they won 2 more. Qwen3-4B shows the same pattern (40 and 7). This split was chosen after seeing the data, so it is a lead to test, not a proven cause.
+
+With 50 steps the lead over the padded rule was **+7.7 points** (**+2.9 to +12.5 points**, descriptive). Between 10% and 15% of the answers were cut off at the token limit, more often with memory than without.
+
+**[Outdated places](data/contrib/stale357-kangtegong-2026-12/README.md)** · Qwen3.5-9B and Qwen3-4B · 300 games each, scored at step 20
+
+Designed and run by @kangtegong ([#431](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/431)). The agent saw two solved games with the place of the object shown, hidden, or replaced by a wrong one. Wins in that order: **212, 196 and 150** on Qwen3.5-9B, **142, 103 and 101** on Qwen3-4B. Filler gave 116 and 76, no memory 104 and 76.
+
+Hiding the place cost Qwen3-4B **13.0 points** (adjusted 95% interval **6.3 to 19.7**) and Qwen3.5-9B **5.3 points** (**−1.2 to +11.9**, read as equivalent). Naming a wrong place instead of hiding it cost Qwen3.5-9B a further **15.3 points** (**8.7 to 22.0**). On Qwen3-4B it made almost no difference. Examples with a wrong place still beat filler on both models. We recounted the results with separate code and replayed all 3,000 games.
+
+**[Similar or random examples](data/contrib/relevance-qwen35-9b-kangtegong/README.md)** · Qwen3.5-9B · 300 games, scored at step 20
+
+Run by @kangtegong ([#434](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/434)), same plan as RELEVANCE-4B above. Examples with a similar goal won **203** games, random examples of the same task type **197**, random examples of other types **124**, filler **114**. The lead of similar over same-type examples was **+2.0 points** (98.3% interval **−5.2 to +9.2**), so on this model it was not shown, while Qwen3-4B gained 12.0 points. Examples of the right task type were what mattered: **+24.3 points** over other types (**+16.8 to +31.8**). This run had no arm without memory. We recounted the results with separate code and replayed all 1,200 games.
 
 **[SELFBANK](data/lab/autolab-alfworld-api-haiku-selfbank-v1/README.md)** · Claude Haiku 5.5 · 300 games, scored at step 20
 
@@ -112,7 +169,11 @@ The model's own successful runs scored **+17.7 points** and expert walkthroughs 
 </details>
 
 <details>
-<summary><strong>TextCraft</strong> · what happens with the wrong targets?</summary>
+<summary><strong>TextCraft</strong> · examples, a loop warning and wrong targets</summary>
+
+**[LOOP](data/lab/textcraft-loop-v1/README.md)** · Qwen3-4B · 300 TextCraft tasks
+
+Two solved examples scored **+15.3 points** against filler text (97.5% interval **+9.7 to +21.0 points**): 246 against 200 solved tasks. One line warning the agent that its last action changed nothing scored **+6.0 points** (**+0.8 to +11.2 points**), but in 18 of the 34 games won only with the line it was never shown. The examples seem to teach mostly how to write a valid command.
 
 **[RT-SWAP](data/lab/autolab-textcraft-api-haiku-rt-swap-v1/README.md)** · Claude Haiku 5.5 · 240 TextCraft tasks
 
@@ -122,7 +183,7 @@ Retrieved solutions of similar tasks scored **+25.0 points** against placebo (re
 
 ### What the project has built
 
-**A package for retrieving examples.** It selects and formats earlier walkthroughs. An external CPU check reproduced the V5B retrieval and rendering certificate, including a negative control.
+**A package for retrieving examples.** It selects and formats earlier walkthroughs. An external CPU check by @2018cx reproduced the V5B retrieval and rendering certificate, including a negative control.
 
 [Package and parity certificate](tools/experience_memory/README.md) · [External check](data/contrib/2018cx-v5b-parity-recheck/README.md)
 
@@ -130,9 +191,11 @@ Retrieved solutions of similar tasks scored **+25.0 points** against placebo (re
 
 [Reproduction guide](REPRODUCE.md) · [Research lab](docs/11-research-laboratory/README.md)
 
-**Volunteer replication.** Volunteers run frozen batches. The lab replays actions on a CPU and spot-checks results. The first volunteer sensitivity cell is in the results table.
+**Rechecks by contributors.** People outside the lab recomputed the published comparisons of eight packages with their own code: @Yusyer174 ([V5B and V6](data/contrib/Yusyer174-final-interval-recheck-2026-12/README.md), [RULE-V2 and RT-SWAP](data/contrib/yusyer174-rule-v2-rt-swap-recheck-2026-12-13/README.md), [HARD and COMPOUND](data/contrib/yusyer174-hard-compound-interval-recheck-2026-12-13/README.md)) and @kangtegong ([V6-W2](data/contrib/kangtegong-w2-package-recheck-2026-12/README.md), [RULE-V2 on Qwen3-4B](data/contrib/kangtegong-rulev2-qwen-recheck-2026-12/README.md)).
 
-[Volunteer protocol](docs/research-map/VOLUNTEER_COMPUTE.md) · [Volunteer results](docs/challenges/RESULTS.md)
+**Volunteer replication.** Volunteers run frozen batches. The lab replays actions on a CPU and spot-checks results. Two volunteer cells passed every check and are in the results table: a sensitivity cell by @2018cx and a reference cell by @kangtegong.
+
+[Volunteer protocol](docs/research-map/VOLUNTEER_COMPUTE.md) · [Volunteer results](docs/challenges/RESULTS.md) · [Everyone who helped](CONTRIBUTORS.md)
 
 ## How we work: the ladder
 
@@ -164,7 +227,7 @@ Unexplained. This type is 122 of V6-W2's 206 games, which is enough to account f
 <details>
 <summary>Does retrieval beat a random walkthrough of the same kind of task?</summary>
 
-Build the random-bank controls and keep format and token budget comparable. [Random-bank controls](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/167)
+The two controls are built but not measured: a random walkthrough from the whole bank and a random one of the same task type, both by @Yusyer174 ([#332](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/332), [#373](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/373)). [How the controls work](tools/alfworld_ladder/README.md) · [Open ideas](docs/research-map/DIRECTIONS.md#9-open-ideas-from-contributors)
 
 </details>
 
@@ -189,7 +252,7 @@ Simulate the decision rule and its power before the three-seed confirmation. [Co
 
 </details>
 
-[Open-problem catalogue](docs/research-map/OPEN_PROBLEMS.md) · [Technical report scope and status](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/274)
+[Open-problem catalogue](docs/research-map/OPEN_PROBLEMS.md) · [Ideas from contributors](docs/research-map/DIRECTIONS.md#9-open-ideas-from-contributors) · [Technical report scope and status](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/274)
 
 ## Where to help now
 
@@ -214,7 +277,9 @@ See the [exploratory ALFWorld studies](docs/11-research-laboratory/side-studies-
 ## Lab tables
 
 **Before citing TextCraft**, use the registered intervals for [COMPOUND](docs/11-research-laboratory/errata/2026-12-13-textcraft-api-haiku-compound-v1b-target-clustering.md) and [RT-SWAP](docs/11-research-laboratory/errata/2026-12-13-textcraft-api-haiku-rt-swap-v1-target-clustering.md).
-The generated tables below treat the tasks in those two studies as independent. With clustering by target, RT-SWAP leaves equivalence inconclusive for both wrong targets versus placebo and placebo versus no memory.
+The generated tables below show them. The two package READMEs print other intervals, which treat the tasks as independent. With clustering by target, RT-SWAP leaves equivalence inconclusive for both wrong targets versus placebo and placebo versus no memory.
+
+**Interval levels.** The package READMEs call most intervals "95%". That is exact only for V3, V4, V6-W2 and K0P. Taken alone, the intervals of HARD, REP and RULE-V2 are 98.3% intervals, and those of SELFBANK, COMPOUND, RT-SWAP and EM7 are 97.5% intervals. The tables below mark such rows "not 95%". The registered intervals of COMPOUND and RT-SWAP are 95% intervals. Each verdict was computed with the interval its row shows, so no verdict changes ([#231](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/231)).
 
 <details>
 <summary><strong>Current findings</strong> · expand all comparisons, gains, losses and caveats</summary>
@@ -225,32 +290,32 @@ The generated tables below treat the tasks in those two studies as independent. 
 The latest published lab result is **[TEXTCRAFT-API-HAIKU-RT-SWAP-V1](data/lab/autolab-textcraft-api-haiku-rt-swap-v1/README.md)** (n = 240 units).
 Its question: Does retrieved_task (two goal-similar expert TextCraft solutions inserted by the instrument, the package rule of experience_memory 0.1.0, k = 2) raise the solve rate of Claude Haiku 5.5 on COMPOUND TextCraft units (2 depth-3/4 targets at once, >= 30 distractor recipes, solved = both targets by step ceil(1.25 x the expert path)) over the token-matched placebo (lower 95% bound > 0), not being worse than none by more than 0.05, with the roles of bank and test SWAPPED against study B (targets = the former bank side, bank = solutions of the former test side), and is it the content of the retrieved solutions (retrieved_task - mismatched_target lower bound > 0, TEXTCRAFT-CONTENT-R)?
 
-| comparison (primary) | difference | 95% interval | gains / losses | state | direction status |
+| comparison (primary) | difference | interval (not 95% where marked: [erratum](docs/11-research-laboratory/errata/2026-12-14-textcraft-api-haiku-rt-swap-v1-interval-level.md)) | gains / losses | state | direction status |
 |---|---|---|---|---|---|
-| [`retrieved_task` − `placebo`](data/lab/autolab-textcraft-api-haiku-rt-swap-v1/README.md) | +0.250 | [+0.170, +0.330] | 74 / 14 | practical | open |
-| [`mismatched_target` − `placebo`](data/lab/autolab-textcraft-api-haiku-rt-swap-v1/README.md) | +0.029 | [-0.052, +0.110] | 41 / 34 | equivalent | closed |
+| [`retrieved_task` − `placebo`](data/lab/autolab-textcraft-api-haiku-rt-swap-v1/README.md) | +0.250 | [+0.121, +0.381] ([registered analysis](docs/11-research-laboratory/errata/2026-12-13-textcraft-api-haiku-rt-swap-v1-target-clustering.md)) | 74 / 14 | practical | open |
+| [`mismatched_target` − `placebo`](data/lab/autolab-textcraft-api-haiku-rt-swap-v1/README.md) | +0.029 | [-0.114, +0.171] ([registered analysis](docs/11-research-laboratory/errata/2026-12-13-textcraft-api-haiku-rt-swap-v1-target-clustering.md)) | 41 / 34 | inconclusive | open |
 
 ### Every published lab program
 
-| program | units | primary comparison | primary measure | difference | interval (not 95% where marked: [erratum](docs/11-research-laboratory/errata/2026-11-30-alfworld-ladder-r4-v6-interval-cutoff.md), [erratum](docs/11-research-laboratory/errata/2026-11-30-alfworld-ladder-r4-v5b-interval-cutoff.md)) | state | direction status | read before citing |
+| program | units | primary comparison | primary measure | difference | interval (not 95% where marked: [erratum](docs/11-research-laboratory/errata/2026-12-14-textcraft-api-haiku-rt-swap-v1-interval-level.md), [erratum](docs/11-research-laboratory/errata/2026-12-14-alfworld-api-haiku-rule-v2-interval-level.md), [erratum](docs/11-research-laboratory/errata/2026-12-14-alfworld-api-haiku-selfbank-v1-interval-level.md), [erratum](docs/11-research-laboratory/errata/2026-12-14-alfworld-api-haiku-rep-t20-v1b-interval-level.md), [erratum](docs/11-research-laboratory/errata/2026-12-14-alfworld-api-haiku-hard-v1-interval-level.md), [erratum](docs/11-research-laboratory/errata/2026-12-14-textcraft-api-haiku-compound-v1b-interval-level.md), [erratum](docs/11-research-laboratory/errata/2026-12-14-textcraft-m5-em7-interval-level.md), [erratum](docs/11-research-laboratory/errata/2026-11-30-alfworld-ladder-r4-v6-interval-cutoff.md), [erratum](docs/11-research-laboratory/errata/2026-11-30-alfworld-ladder-r4-v5b-interval-cutoff.md)) | state | direction status | read before citing |
 |---|---|---|---|---|---|---|---|---|
-| [TEXTCRAFT-API-HAIKU-RT-SWAP-V1](data/lab/autolab-textcraft-api-haiku-rt-swap-v1/README.md) | 240 | `retrieved_task` − `placebo` | solve rate | +0.250 | [+0.170, +0.330] | practical | open | [caveats (2)](data/lab/autolab-textcraft-api-haiku-rt-swap-v1/README.md#caveats), [erratum](docs/11-research-laboratory/errata/2026-12-13-textcraft-api-haiku-rt-swap-v1-target-clustering.md) |
-| [TEXTCRAFT-API-HAIKU-RT-SWAP-V1](data/lab/autolab-textcraft-api-haiku-rt-swap-v1/README.md) | 240 | `mismatched_target` − `placebo` | solve rate | +0.029 | [-0.052, +0.110] | equivalent | closed | [caveats (2)](data/lab/autolab-textcraft-api-haiku-rt-swap-v1/README.md#caveats), [erratum](docs/11-research-laboratory/errata/2026-12-13-textcraft-api-haiku-rt-swap-v1-target-clustering.md) |
-| [ALFWORLD-API-HAIKU-RULE-V2](data/lab/autolab-alfworld-api-haiku-rule-v2/README.md) | 300 | `retrieved_task` − `placebo` | solve rate | +0.223 | [+0.155, +0.292] | practical | open | [caveats (2)](data/lab/autolab-alfworld-api-haiku-rule-v2/README.md#caveats) |
-| [ALFWORLD-API-HAIKU-RULE-V2](data/lab/autolab-alfworld-api-haiku-rule-v2/README.md) | 300 | `retrieved_self` − `placebo` | solve rate | +0.213 | [+0.140, +0.287] | practical | open | [caveats (2)](data/lab/autolab-alfworld-api-haiku-rule-v2/README.md#caveats) |
-| [ALFWORLD-API-HAIKU-RULE-V2](data/lab/autolab-alfworld-api-haiku-rule-v2/README.md) | 300 | `type_rule` − `placebo` | solve rate | +0.067 | [-0.000, +0.134] | inconclusive | open | [caveats (2)](data/lab/autolab-alfworld-api-haiku-rule-v2/README.md#caveats) |
-| [ALFWORLD-API-HAIKU-SELFBANK-V1](data/lab/autolab-alfworld-api-haiku-selfbank-v1/README.md) | 300 | `retrieved_self` − `placebo` | solve rate | +0.177 | [+0.111, +0.242] | positive | open | [caveats (2)](data/lab/autolab-alfworld-api-haiku-selfbank-v1/README.md#caveats) |
-| [ALFWORLD-API-HAIKU-SELFBANK-V1](data/lab/autolab-alfworld-api-haiku-selfbank-v1/README.md) | 300 | `retrieved_task` − `placebo` | solve rate | +0.143 | [+0.079, +0.208] | positive | open | [caveats (2)](data/lab/autolab-alfworld-api-haiku-selfbank-v1/README.md#caveats) |
-| [ALFWORLD-API-HAIKU-REP-T20-V1B](data/lab/autolab-alfworld-api-haiku-rep-t20-v1b/README.md) | 300 | `retrieved_task` − `placebo` | solve rate | +0.140 | [+0.067, +0.213] | positive | open | [caveats (2)](data/lab/autolab-alfworld-api-haiku-rep-t20-v1b/README.md#caveats) |
-| [ALFWORLD-API-HAIKU-REP-T20-V1B](data/lab/autolab-alfworld-api-haiku-rep-t20-v1b/README.md) | 300 | `type_only` − `placebo` | solve rate | +0.137 | [+0.068, +0.205] | positive | open | [caveats (2)](data/lab/autolab-alfworld-api-haiku-rep-t20-v1b/README.md#caveats) |
-| [ALFWORLD-API-HAIKU-REP-T20-V1B](data/lab/autolab-alfworld-api-haiku-rep-t20-v1b/README.md) | 300 | `entity_only` − `placebo` | solve rate | +0.070 | [+0.003, +0.137] | positive | open | [caveats (2)](data/lab/autolab-alfworld-api-haiku-rep-t20-v1b/README.md#caveats) |
-| [ALFWORLD-API-HAIKU-HARD-V1](data/lab/autolab-alfworld-api-haiku-hard-v1/README.md) | 300 | `experience_memory` − `placebo` | solve rate | +0.150 | [+0.080, +0.220] | positive | open | [caveats (3)](data/lab/autolab-alfworld-api-haiku-hard-v1/README.md#caveats) |
-| [ALFWORLD-API-HAIKU-HARD-V1](data/lab/autolab-alfworld-api-haiku-hard-v1/README.md) | 300 | `retrieved_task` − `placebo` | solve rate | +0.133 | [+0.067, +0.199] | positive | open | [caveats (3)](data/lab/autolab-alfworld-api-haiku-hard-v1/README.md#caveats) |
-| [ALFWORLD-API-HAIKU-HARD-V1](data/lab/autolab-alfworld-api-haiku-hard-v1/README.md) | 300 | `mismatched_type` − `placebo` | solve rate | +0.083 | [+0.017, +0.150] | positive | open | [caveats (3)](data/lab/autolab-alfworld-api-haiku-hard-v1/README.md#caveats) |
-| [TEXTCRAFT-API-HAIKU-COMPOUND-V1B](data/lab/autolab-textcraft-api-haiku-compound-v1b/README.md) | 300 | `experience_memory` − `placebo` | solve rate | +0.260 | [+0.187, +0.333] | practical | open | [caveats (2)](data/lab/autolab-textcraft-api-haiku-compound-v1b/README.md#caveats), [erratum](docs/11-research-laboratory/errata/2026-12-13-textcraft-api-haiku-compound-v1b-target-clustering.md) |
-| [TEXTCRAFT-API-HAIKU-COMPOUND-V1B](data/lab/autolab-textcraft-api-haiku-compound-v1b/README.md) | 300 | `mismatched_target` − `placebo` | solve rate | +0.060 | [-0.017, +0.137] | inconclusive | open | [caveats (2)](data/lab/autolab-textcraft-api-haiku-compound-v1b/README.md#caveats), [erratum](docs/11-research-laboratory/errata/2026-12-13-textcraft-api-haiku-compound-v1b-target-clustering.md) |
-| [TEXTCRAFT-M5-EM7](data/lab/autolab-textcraft-m5-em7/README.md) | 300 | `experience_memory` − `placebo` | solve rate | +0.100 | [+0.043, +0.157] | positive | open | [caveats (3)](data/lab/autolab-textcraft-m5-em7/README.md#caveats) |
-| [TEXTCRAFT-M5-EM7](data/lab/autolab-textcraft-m5-em7/README.md) | 300 | `mismatched_target` − `placebo` | solve rate | +0.060 | [+0.005, +0.115] | positive | positive_below_sesoi | [caveats (3)](data/lab/autolab-textcraft-m5-em7/README.md#caveats) |
+| [TEXTCRAFT-API-HAIKU-RT-SWAP-V1](data/lab/autolab-textcraft-api-haiku-rt-swap-v1/README.md) | 240 | `retrieved_task` − `placebo` | solve rate | +0.250 | [+0.121, +0.381] ([registered analysis](docs/11-research-laboratory/errata/2026-12-13-textcraft-api-haiku-rt-swap-v1-target-clustering.md)) | practical | open | [caveats (2)](data/lab/autolab-textcraft-api-haiku-rt-swap-v1/README.md#caveats), [erratum](docs/11-research-laboratory/errata/2026-12-13-textcraft-api-haiku-rt-swap-v1-target-clustering.md), [erratum](docs/11-research-laboratory/errata/2026-12-14-textcraft-api-haiku-rt-swap-v1-interval-level.md) |
+| [TEXTCRAFT-API-HAIKU-RT-SWAP-V1](data/lab/autolab-textcraft-api-haiku-rt-swap-v1/README.md) | 240 | `mismatched_target` − `placebo` | solve rate | +0.029 | [-0.114, +0.171] ([registered analysis](docs/11-research-laboratory/errata/2026-12-13-textcraft-api-haiku-rt-swap-v1-target-clustering.md)) | inconclusive | open | [caveats (2)](data/lab/autolab-textcraft-api-haiku-rt-swap-v1/README.md#caveats), [erratum](docs/11-research-laboratory/errata/2026-12-13-textcraft-api-haiku-rt-swap-v1-target-clustering.md), [erratum](docs/11-research-laboratory/errata/2026-12-14-textcraft-api-haiku-rt-swap-v1-interval-level.md) |
+| [ALFWORLD-API-HAIKU-RULE-V2](data/lab/autolab-alfworld-api-haiku-rule-v2/README.md) | 300 | `retrieved_task` − `placebo` | solve rate | +0.223 | [+0.155, +0.292] (not 95%) | practical | open | [caveats (2)](data/lab/autolab-alfworld-api-haiku-rule-v2/README.md#caveats), [erratum](docs/11-research-laboratory/errata/2026-12-14-alfworld-api-haiku-rule-v2-interval-level.md) |
+| [ALFWORLD-API-HAIKU-RULE-V2](data/lab/autolab-alfworld-api-haiku-rule-v2/README.md) | 300 | `retrieved_self` − `placebo` | solve rate | +0.213 | [+0.140, +0.287] (not 95%) | practical | open | [caveats (2)](data/lab/autolab-alfworld-api-haiku-rule-v2/README.md#caveats), [erratum](docs/11-research-laboratory/errata/2026-12-14-alfworld-api-haiku-rule-v2-interval-level.md) |
+| [ALFWORLD-API-HAIKU-RULE-V2](data/lab/autolab-alfworld-api-haiku-rule-v2/README.md) | 300 | `type_rule` − `placebo` | solve rate | +0.067 | [-0.000, +0.134] (not 95%) | inconclusive | open | [caveats (2)](data/lab/autolab-alfworld-api-haiku-rule-v2/README.md#caveats), [erratum](docs/11-research-laboratory/errata/2026-12-14-alfworld-api-haiku-rule-v2-interval-level.md) |
+| [ALFWORLD-API-HAIKU-SELFBANK-V1](data/lab/autolab-alfworld-api-haiku-selfbank-v1/README.md) | 300 | `retrieved_self` − `placebo` | solve rate | +0.177 | [+0.111, +0.242] (not 95%) | positive | open | [caveats (2)](data/lab/autolab-alfworld-api-haiku-selfbank-v1/README.md#caveats), [erratum](docs/11-research-laboratory/errata/2026-12-14-alfworld-api-haiku-selfbank-v1-interval-level.md) |
+| [ALFWORLD-API-HAIKU-SELFBANK-V1](data/lab/autolab-alfworld-api-haiku-selfbank-v1/README.md) | 300 | `retrieved_task` − `placebo` | solve rate | +0.143 | [+0.079, +0.208] (not 95%) | positive | open | [caveats (2)](data/lab/autolab-alfworld-api-haiku-selfbank-v1/README.md#caveats), [erratum](docs/11-research-laboratory/errata/2026-12-14-alfworld-api-haiku-selfbank-v1-interval-level.md) |
+| [ALFWORLD-API-HAIKU-REP-T20-V1B](data/lab/autolab-alfworld-api-haiku-rep-t20-v1b/README.md) | 300 | `retrieved_task` − `placebo` | solve rate | +0.140 | [+0.067, +0.213] (not 95%) | positive | open | [caveats (2)](data/lab/autolab-alfworld-api-haiku-rep-t20-v1b/README.md#caveats), [erratum](docs/11-research-laboratory/errata/2026-12-14-alfworld-api-haiku-rep-t20-v1b-interval-level.md) |
+| [ALFWORLD-API-HAIKU-REP-T20-V1B](data/lab/autolab-alfworld-api-haiku-rep-t20-v1b/README.md) | 300 | `type_only` − `placebo` | solve rate | +0.137 | [+0.068, +0.205] (not 95%) | positive | open | [caveats (2)](data/lab/autolab-alfworld-api-haiku-rep-t20-v1b/README.md#caveats), [erratum](docs/11-research-laboratory/errata/2026-12-14-alfworld-api-haiku-rep-t20-v1b-interval-level.md) |
+| [ALFWORLD-API-HAIKU-REP-T20-V1B](data/lab/autolab-alfworld-api-haiku-rep-t20-v1b/README.md) | 300 | `entity_only` − `placebo` | solve rate | +0.070 | [+0.003, +0.137] (not 95%) | positive | open | [caveats (2)](data/lab/autolab-alfworld-api-haiku-rep-t20-v1b/README.md#caveats), [erratum](docs/11-research-laboratory/errata/2026-12-14-alfworld-api-haiku-rep-t20-v1b-interval-level.md) |
+| [ALFWORLD-API-HAIKU-HARD-V1](data/lab/autolab-alfworld-api-haiku-hard-v1/README.md) | 300 | `experience_memory` − `placebo` | solve rate | +0.150 | [+0.080, +0.220] (not 95%) | positive | open | [caveats (3)](data/lab/autolab-alfworld-api-haiku-hard-v1/README.md#caveats), [erratum](docs/11-research-laboratory/errata/2026-12-14-alfworld-api-haiku-hard-v1-interval-level.md), [erratum](docs/11-research-laboratory/errata/2026-12-16-alfworld-api-haiku-hard-v1-floor-plans.md) |
+| [ALFWORLD-API-HAIKU-HARD-V1](data/lab/autolab-alfworld-api-haiku-hard-v1/README.md) | 300 | `retrieved_task` − `placebo` | solve rate | +0.133 | [+0.067, +0.199] (not 95%) | positive | open | [caveats (3)](data/lab/autolab-alfworld-api-haiku-hard-v1/README.md#caveats), [erratum](docs/11-research-laboratory/errata/2026-12-14-alfworld-api-haiku-hard-v1-interval-level.md), [erratum](docs/11-research-laboratory/errata/2026-12-16-alfworld-api-haiku-hard-v1-floor-plans.md) |
+| [ALFWORLD-API-HAIKU-HARD-V1](data/lab/autolab-alfworld-api-haiku-hard-v1/README.md) | 300 | `mismatched_type` − `placebo` | solve rate | +0.083 | [+0.017, +0.150] (not 95%) | positive | open | [caveats (3)](data/lab/autolab-alfworld-api-haiku-hard-v1/README.md#caveats), [erratum](docs/11-research-laboratory/errata/2026-12-14-alfworld-api-haiku-hard-v1-interval-level.md), [erratum](docs/11-research-laboratory/errata/2026-12-16-alfworld-api-haiku-hard-v1-floor-plans.md) |
+| [TEXTCRAFT-API-HAIKU-COMPOUND-V1B](data/lab/autolab-textcraft-api-haiku-compound-v1b/README.md) | 300 | `experience_memory` − `placebo` | solve rate | +0.260 | [+0.155, +0.366] ([registered analysis](docs/11-research-laboratory/errata/2026-12-13-textcraft-api-haiku-compound-v1b-target-clustering.md)) | practical | open | [caveats (2)](data/lab/autolab-textcraft-api-haiku-compound-v1b/README.md#caveats), [erratum](docs/11-research-laboratory/errata/2026-12-13-textcraft-api-haiku-compound-v1b-target-clustering.md), [erratum](docs/11-research-laboratory/errata/2026-12-14-textcraft-api-haiku-compound-v1b-interval-level.md) |
+| [TEXTCRAFT-API-HAIKU-COMPOUND-V1B](data/lab/autolab-textcraft-api-haiku-compound-v1b/README.md) | 300 | `mismatched_target` − `placebo` | solve rate | +0.060 | [-0.050, +0.173] ([registered analysis](docs/11-research-laboratory/errata/2026-12-13-textcraft-api-haiku-compound-v1b-target-clustering.md)) | inconclusive | open | [caveats (2)](data/lab/autolab-textcraft-api-haiku-compound-v1b/README.md#caveats), [erratum](docs/11-research-laboratory/errata/2026-12-13-textcraft-api-haiku-compound-v1b-target-clustering.md), [erratum](docs/11-research-laboratory/errata/2026-12-14-textcraft-api-haiku-compound-v1b-interval-level.md) |
+| [TEXTCRAFT-M5-EM7](data/lab/autolab-textcraft-m5-em7/README.md) | 300 | `experience_memory` − `placebo` | solve rate | +0.100 | [+0.043, +0.157] (not 95%) | positive | open | [**registered verdict `measurement_problem`**](data/lab/autolab-textcraft-m5-em7/README.md#registered-analysis--binding-verdict) (binding; the row is the automatic analysis), [caveats (3)](data/lab/autolab-textcraft-m5-em7/README.md#caveats), [erratum](docs/11-research-laboratory/errata/2026-12-14-textcraft-m5-em7-interval-level.md), [erratum](docs/11-research-laboratory/errata/2026-12-14-textcraft-m5-em7-result-audit.md) |
+| [TEXTCRAFT-M5-EM7](data/lab/autolab-textcraft-m5-em7/README.md) | 300 | `mismatched_target` − `placebo` | solve rate | +0.060 | [+0.005, +0.115] (not 95%) | positive | positive_below_sesoi | [**registered verdict `measurement_problem`**](data/lab/autolab-textcraft-m5-em7/README.md#registered-analysis--binding-verdict) (binding; the row is the automatic analysis), [caveats (3)](data/lab/autolab-textcraft-m5-em7/README.md#caveats), [erratum](docs/11-research-laboratory/errata/2026-12-14-textcraft-m5-em7-interval-level.md), [erratum](docs/11-research-laboratory/errata/2026-12-14-textcraft-m5-em7-result-audit.md) |
 | [ALFWORLD-LADDER-R4-K0P](data/lab/autolab-alfworld-ladder-r4-k0p/README.md) | 36 | `placebo_v2` − `placebo` | `untagged_not_truncated` per step (instrument check) | +0.0551 | [+0.0220, +0.0890] | not_better (decision); imbalanced (criterion) | open | [caveats (5)](data/lab/autolab-alfworld-ladder-r4-k0p/README.md#caveats) |
 | [ALFWORLD-LADDER-R4-V6-W2](data/lab/autolab-alfworld-ladder-r4-v6-w2/README.md) | 206 | `experience_memory` − `placebo` | solve rate | +0.044 | [-0.025, +0.113] | equivalent | closed | [caveats (2)](data/lab/autolab-alfworld-ladder-r4-v6-w2/README.md#caveats), [erratum](docs/11-research-laboratory/errata/2026-12-01-alfworld-ladder-r4-v6-w2-process-balance.md) |
 | [ALFWORLD-LADDER-R4-V6](data/lab/autolab-alfworld-ladder-r4-v6/README.md) | 300 | `retrieved_steps` − `placebo` | solve rate | +0.137 | [+0.055, +0.219] (not 95%) | positive | open | [caveats (5)](data/lab/autolab-alfworld-ladder-r4-v6/README.md#caveats), [erratum](docs/11-research-laboratory/errata/2026-11-23-alfworld-ladder-r4-v6-seed1-and-d8-addendum.md), [erratum](docs/11-research-laboratory/errata/2026-11-30-alfworld-ladder-r4-v6-interval-cutoff.md), [erratum](docs/11-research-laboratory/errata/2026-12-01-alfworld-ladder-r4-v6-d8-addendum-rounding.md) |
@@ -263,27 +328,27 @@ Its question: Does retrieved_task (two goal-similar expert TextCraft solutions i
 
 ### The control itself: placebo against no memory
 
-| program | placebo − none | interval (not 95% where marked: [erratum](docs/11-research-laboratory/errata/2026-11-30-alfworld-ladder-r4-v6-interval-cutoff.md), [erratum](docs/11-research-laboratory/errata/2026-11-30-alfworld-ladder-r4-v5b-interval-cutoff.md)) | state |
+| program | placebo − none | interval (not 95% where marked: [erratum](docs/11-research-laboratory/errata/2026-12-14-textcraft-api-haiku-rt-swap-v1-interval-level.md), [erratum](docs/11-research-laboratory/errata/2026-12-14-alfworld-api-haiku-rule-v2-interval-level.md), [erratum](docs/11-research-laboratory/errata/2026-12-14-alfworld-api-haiku-selfbank-v1-interval-level.md), [erratum](docs/11-research-laboratory/errata/2026-12-14-alfworld-api-haiku-rep-t20-v1b-interval-level.md), [erratum](docs/11-research-laboratory/errata/2026-12-14-alfworld-api-haiku-hard-v1-interval-level.md), [erratum](docs/11-research-laboratory/errata/2026-12-14-textcraft-api-haiku-compound-v1b-interval-level.md), [erratum](docs/11-research-laboratory/errata/2026-12-14-textcraft-m5-em7-interval-level.md), [erratum](docs/11-research-laboratory/errata/2026-11-30-alfworld-ladder-r4-v6-interval-cutoff.md), [erratum](docs/11-research-laboratory/errata/2026-11-30-alfworld-ladder-r4-v5b-interval-cutoff.md)) | state |
 |---|---|---|---|
-| [TEXTCRAFT-API-HAIKU-RT-SWAP-V1](data/lab/autolab-textcraft-api-haiku-rt-swap-v1/README.md) | -0.017 | [-0.099, +0.066] | equivalent |
-| [ALFWORLD-API-HAIKU-RULE-V2](data/lab/autolab-alfworld-api-haiku-rule-v2/README.md) | -0.100 | [-0.162, -0.038] | negative |
-| [ALFWORLD-API-HAIKU-SELFBANK-V1](data/lab/autolab-alfworld-api-haiku-selfbank-v1/README.md) | +0.007 | [-0.057, +0.070] | equivalent |
-| [ALFWORLD-API-HAIKU-REP-T20-V1B](data/lab/autolab-alfworld-api-haiku-rep-t20-v1b/README.md) | -0.033 | [-0.101, +0.034] | equivalent |
-| [ALFWORLD-API-HAIKU-HARD-V1](data/lab/autolab-alfworld-api-haiku-hard-v1/README.md) | -0.030 | [-0.097, +0.037] | equivalent |
-| [TEXTCRAFT-API-HAIKU-COMPOUND-V1B](data/lab/autolab-textcraft-api-haiku-compound-v1b/README.md) | +0.003 | [-0.071, +0.078] | equivalent |
-| [TEXTCRAFT-M5-EM7](data/lab/autolab-textcraft-m5-em7/README.md) | +0.080 | [+0.024, +0.136] | positive |
+| [TEXTCRAFT-API-HAIKU-RT-SWAP-V1](data/lab/autolab-textcraft-api-haiku-rt-swap-v1/README.md) | -0.017 | [-0.144, +0.113] ([registered analysis](docs/11-research-laboratory/errata/2026-12-13-textcraft-api-haiku-rt-swap-v1-target-clustering.md)) | inconclusive |
+| [ALFWORLD-API-HAIKU-RULE-V2](data/lab/autolab-alfworld-api-haiku-rule-v2/README.md) | -0.100 | [-0.162, -0.038] (not 95%) | negative |
+| [ALFWORLD-API-HAIKU-SELFBANK-V1](data/lab/autolab-alfworld-api-haiku-selfbank-v1/README.md) | +0.007 | [-0.057, +0.070] (not 95%) | equivalent |
+| [ALFWORLD-API-HAIKU-REP-T20-V1B](data/lab/autolab-alfworld-api-haiku-rep-t20-v1b/README.md) | -0.033 | [-0.101, +0.034] (not 95%) | equivalent |
+| [ALFWORLD-API-HAIKU-HARD-V1](data/lab/autolab-alfworld-api-haiku-hard-v1/README.md) | -0.030 | [-0.097, +0.037] (not 95%) | equivalent |
+| [TEXTCRAFT-API-HAIKU-COMPOUND-V1B](data/lab/autolab-textcraft-api-haiku-compound-v1b/README.md) | +0.003 | [-0.101, +0.103] ([registered analysis](docs/11-research-laboratory/errata/2026-12-13-textcraft-api-haiku-compound-v1b-target-clustering.md)) | equivalent |
+| [TEXTCRAFT-M5-EM7](data/lab/autolab-textcraft-m5-em7/README.md) | +0.080 | [+0.024, +0.136] (not 95%) | positive |
 | [ALFWORLD-LADDER-R4-K0P](data/lab/autolab-alfworld-ladder-r4-k0p/README.md) | -0.028 | [-0.149, +0.094] | inconclusive |
 | [ALFWORLD-LADDER-R4-V6-W2](data/lab/autolab-alfworld-ladder-r4-v6-w2/README.md) | -0.063 | [-0.131, +0.004] | inconclusive |
 | [ALFWORLD-LADDER-R4-V6](data/lab/autolab-alfworld-ladder-r4-v6/README.md) | -0.057 | [-0.122, +0.009] (not 95%) | inconclusive |
 | [ALFWORLD-LADDER-R4-V5B](data/lab/autolab-alfworld-ladder-r4-v5b/README.md) | -0.060 | [-0.157, +0.037] (not 95%) | inconclusive |
 | [ALFWORLD-LADDER-R4-V4](data/lab/autolab-alfworld-ladder-r4-v4/README.md) | -0.023 | [-0.071, +0.024] | equivalent |
-| [ALFWORLD-LADDER-R4-V3](data/lab/autolab-alfworld-ladder-r4-v3/README.md) | +0.130 | [+0.040, +0.220] | positive |
+| [ALFWORLD-LADDER-R4-V3](data/lab/autolab-alfworld-ladder-r4-v3/README.md) | withheld | withheld | withheld |
 
-Every number above is copied by code from the results table of the package README it links to. The primary comparisons are also cross-checked against the package's `knowledge.jsonl`, both files' SHA-256 against `PUBLISHED_FILES.json`, and the whole package against the digest the maintainer approved for publication. Each package lists its caveats and the scope of its conclusions; a result applies only to that program's tasks, model and scale. For an instrument-check program the primary row comes from the package's instrument-check table and is cross-checked against `result.instrument_check` in `knowledge.jsonl`. Recompute the numbers yourself with `python scripts/verify_autolab_packages.py`.
+Every number above, except in rows that link a registered analysis, is copied by code from the results table of the package README it links to. The primary comparisons are also cross-checked against the package's `knowledge.jsonl`, both files' SHA-256 against `PUBLISHED_FILES.json`, and the whole package against the digest the maintainer approved for publication. Each package lists its caveats and the scope of its conclusions; a result applies only to that program's tasks, model and scale. For an instrument-check program the primary row comes from the package's instrument-check table and is cross-checked against `result.instrument_check` in `knowledge.jsonl`. Where a row links a registered analysis, its interval, state and direction status come from that addendum, which also states the interval's level: the package README shows the automatic analysis, the addendum the binding one. A row marked `withheld` has no number here because the lab's record marks the comparison as not valid evidence, or because the addendum and the record do not agree yet. A row marked `descriptive` shows only the difference: its automatic interval relies on an assumption that the addendum corrects for this program. Recompute the numbers yourself with `python scripts/verify_autolab_packages.py`.
 
 Related: [the preregistered placebo study K1](data/lab/aamr-k1/README.md); [the placebo check you can run on your own model](docs/challenges/placebo-check.md); [the public results table of the placebo check](docs/challenges/RESULTS.md).
 
-<sub>Updated 2026-12-13 from `main` at 6797759.</sub>
+<sub>Updated 2026-12-16 from `main` at 5c7e8a8.</sub>
 <!-- aamr-findings:end -->
 
 </details>

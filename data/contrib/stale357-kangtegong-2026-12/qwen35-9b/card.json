@@ -1,0 +1,61 @@
+{
+ "program": "AAMR-357 stale experience (local model)",
+ "model": "Qwen/Qwen3.5-9B",
+ "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+ "weights_sha256": {
+  "model.safetensors-00001-of-00004.safetensors": "db6f444b43d318c92f360a13a25561a6a65b10c0631b8ed305a426dbaa6c380e",
+  "model.safetensors-00002-of-00004.safetensors": "31c7d7e2dd5d207840b31cc59083c8f4c4718959149e0358c0364052bb9a0330",
+  "model.safetensors-00003-of-00004.safetensors": "7ec36ba3a4176a44c3c0876ad80c56a2f70c84bf008d82e9501df642f17dadec",
+  "model.safetensors-00004-of-00004.safetensors": "b62b0c4cd7e44edee103ee8f4fe225f246d5e768e07bfd5f25b63a8aa1fdd0c6"
+ },
+ "prompt": "v6",
+ "t_star": 20,
+ "settings": {
+  "temperature": 0.7,
+  "max_tokens": 2048,
+  "min_tokens": 8,
+  "max_steps": 50,
+  "seed": 0
+ },
+ "parallel": "32",
+ "runner_commit": "62c289ac746003629f5e164c4dc28e1c591077ce",
+ "instrument_sha256": {
+  "v6/src/agent.py": "b223b34ba1f9d2957d9ab2dffca11e339d9dda2dddaf84e2ebf2572beb56b841",
+  "v6/data/bank.jsonl": "e8bd0daf75f30847b8a839a0c45ccb72b0fa3d7e23b485fdc59c99743dfccef1",
+  "v6/instrument/placebo.txt": "ac91b81d689a4994bf60ea660b7294d5606792ca1e6e46274243d09e2720b834",
+  "v6/data/unit_goals.json": "92cb33541dd97021787cb738c739814426d6fd4347e6f8b6a98bb3cb8760b07c",
+  "rule_v2/rule/type_rules.json": "e7961f036b30a2fca6f515db0d2b4c2d0f2eef3940e034536d7a2365dac5a8f2",
+  "rule_v2/data/units.json": "ef16c88986382f51988eb974de31910f03ea95b3bc603ac18d40a385fdded3d6",
+  "rule_v2/src/rule_agent.py": "159e86f9ddba74a771a8a0999556bacdf460d578203c5d5d975beeb4b2ad6b87",
+  "rule_v2/src/rule_derive.py": "539c2b485885ed89063800023e139db287e5b93899200890028c4d866b303e5d",
+  "rule_v2/src/stale_blocks.py": "dd610e907b20133daeac46cffda4bc193f96d9836c850fa44e415061243fd4ff",
+  "rule_v2/src/stale_agent.py": "783b9e5fa1c8cf70f9464875f76893f710545b48199d0ad156e952d5c788d558",
+  "rule_v2/data/stale_initial_states.json": "a5c799b1f83814ea3037e0c9a32a65a7a5dae951bb40f214507a67d85585be16",
+  "rule_v2/data/stale_pr_table.csv": "520abb76e161dc4a06194fcf948a5e49cbfb49ac6cfb31eb48a4407691a69bec"
+ },
+ "batch_sha256": "562707e0825fbebf9b2b289f1b2793dfe477c7d588e84308664592c71f177fef",
+ "records_sha256": "2226cf6cf3e18d2c2d14b96f6626d9edaca4b373cce43454b48637851a29cfbd",
+ "vllm_version": "0.33.0",
+ "server_env": {
+  "VLLM_ATTENTION_BACKEND": "FLASH_ATTN",
+  "VLLM_USE_FLASHINFER_SAMPLER": "0"
+ },
+ "server_args": "--tensor-parallel-size 2 --max-model-len 16384 --gpu-memory-utilization 0.85 --seed 0 --language-model-only --default-chat-template-kwargs '{\"enable_thinking\": false}'",
+ "gpu": [
+  "NVIDIA GeForce RTX 3090, 24576 MiB, 580.196.07",
+  "NVIDIA GeForce RTX 3090, 24576 MiB, 580.196.07"
+ ],
+ "run_log": [
+  "2026-12-14T10:47:52Z chunk c000 (150 jobs)",
+  "2026-12-14T11:41:22Z chunk c001 (150 jobs)",
+  "2026-12-14T12:21:57Z chunk c002 (150 jobs)",
+  "2026-12-14T12:46:52Z chunk c003 (150 jobs)",
+  "2026-12-14T14:06:08Z chunk c004 (150 jobs)",
+  "2026-12-14T15:14:56Z chunk c005 (150 jobs)",
+  "2026-12-14T16:38:15Z chunk c006 (150 jobs)",
+  "2026-12-14T18:17:10Z chunk c007 (150 jobs)",
+  "2026-12-14T20:04:36Z chunk c008 (150 jobs)",
+  "2026-12-14T20:55:19Z chunk c009 (150 jobs)",
+  "2026-12-14T21:47:26Z done"
+ ]
+}
