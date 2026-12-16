@@ -39,7 +39,7 @@ Differences are in percentage points of games won by step 20.
 
 The floor plan is the number that ends the game's folder name in `per_unit.csv`. The grouped standard error is the usual one
 for a mean with clusters (CR1), with a normal quantile. A bootstrap that draws whole floor plans (20,000 draws, fixed seed)
-gives bounds within 0.3 points of the table.
+gives bounds within 0.3 points of these, before rounding.
 
 Yusyer174 computed two of these comparisons separately, with their own script and a bootstrap over the same 94 floor plans
 ([#414](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/414)): [+7.9, +19.0] for `retrieved_task` − `placebo`

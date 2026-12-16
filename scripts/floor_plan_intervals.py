@@ -38,7 +38,7 @@ def floor_plan(unit: str) -> str:
 
 
 def load(path: Path = ROWS) -> dict[str, dict[str, int]]:
-    raw = path.read_bytes().replace(b"\r\n", b"\n")
+    raw = path.read_bytes()
     if hashlib.sha256(raw).hexdigest() != ROWS_SHA256:
         raise ValueError(f"{path.name} is not the published file")
     games: dict[str, dict[str, int]] = {}
@@ -108,29 +108,34 @@ def interval(mean: float, half: float) -> str:
     return f"[{points(mean - half)}, {points(mean + half)}]"
 
 
-def rows(out) -> list[str]:
-    lines = []
+HEADER = ["| Comparison | Difference | 95%, games as independent | 95%, grouped by floor plan | Change in width "
+          "| 98.3%, grouped by floor plan |", "|---|---:|---|---|---:|---|"]
+
+
+def table(out) -> str:
+    lines = list(HEADER)
     for a, b, _, r in out:
         change = f"{100 * (r['plan'] / r['unit'] - 1):+.0f}%".replace("-", "−")
         lines.append(f"| `{a}` − `{b}` | {points(r['mean'])} | {interval(r['mean'], Z95 * r['unit'])} | "
                      f"{interval(r['mean'], Z95 * r['plan'])} | {change} | {interval(r['mean'], Z_LAB * r['plan'])} |")
-    return lines
+    return "\n".join(lines)
 
 
 def main(argv: list[str]) -> int:
     count, out, plans = results()
-    table = rows(out)
+    current = table(out)
     if argv == ["--check"]:
         text = ADDENDUM.read_text(encoding="utf-8")
-        missing = [line for line in table if line not in text]
-        print("differs from the addendum:\n" + "\n".join(missing) if missing else "the addendum matches per_unit.csv")
-        return 1 if missing else 0
+        published = [block for block in text.split("\n\n") if block.startswith("|")]
+        same = published == [current]
+        print("the addendum matches per_unit.csv" if same else "the addendum differs, expected:\n" + current)
+        return 0 if same else 1
     if argv:
         print(__doc__)
         return 2
     sizes = sorted(plans.count(p) for p in set(plans))
     print(f"{len(plans)} games, {count} floor plans, {sizes[0]} to {sizes[-1]} games per plan")
-    print("\n".join(table))
+    print(current)
     print(f"Bootstrap over floor plans, {DRAWS} draws, seed {SEED}: 95% | 98.3%")
     for a, b, diffs, _ in out:
         means = bootstrap(diffs, plans)
