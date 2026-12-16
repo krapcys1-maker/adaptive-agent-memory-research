@@ -211,8 +211,10 @@ def tag_failure(
     containing an action tag. Observations can be per-step mappings or a mapping
     with global/per-step admissible_actions and an optional step_limit.
     observations[i].admissible_actions is the admissible list shown before actions[i].
-    Tags are not mutually exclusive. When an admissible list is absent, invalid-action
-    status is unknown and is not guessed.
+    Tags are not mutually exclusive. The format tag is reserved for missing or
+    unreadable actions. The inadmissible_action tag is emitted only when a supplied
+    admissible list excludes a readable action. If that list is absent, admissibility
+    is not checked and no invalid-action tag is guessed.
     """
     if not isinstance(goal, str):
         raise TypeError("goal must be a string")
@@ -222,9 +224,15 @@ def tag_failure(
     tags: list[str] = []
 
     for index, action in enumerate(parsed):
-        allowed = _admissible(observations, index)
-        if action is None or (allowed is not None and action not in allowed):
+        if action is None:
+            # Missing or unreadable responses are a formatting failure.
             tags.append("format")
+            break
+        allowed = _admissible(observations, index)
+        if allowed is not None and action not in allowed:
+            # Only call an action inadmissible when the corresponding observation
+            # explicitly supplies the allowed command list.
+            tags.append("inadmissible_action")
             break
     if _has_skipped_transform(goal, parsed):
         tags.append("skipped_transform")
