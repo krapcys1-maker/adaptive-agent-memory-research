@@ -138,7 +138,7 @@
 | yes | Two places, all programs: the list contains the games of Appendix B2 |  |
 | yes | Two places, all programs: no memory-minus-placebo difference changes its sign or whether its 95% interval contains zero | 19 differences |
 | yes | split by place hint: the table lists the two walkthroughs that each model was shown in every game | 300 games, 2 models |
-| yes | split by place: the two groups add up to all games | 198 + 102 games |
+| yes | split by place: the two groups add up to all games | 184 + 116 games |
 | yes | split by pair: the two groups add up to all games | 233 + 67 games |
 | yes | repeated runs: SELFBANK-V1, RULE-V2 and Haiku A have the same games | 300 games |
 | yes | LOOP-V1: solved tasks per arm match the package README | {'experience_memory': 246, 'placebo_loop_note': 218, 'placebo': 200, 'none': 183} |
