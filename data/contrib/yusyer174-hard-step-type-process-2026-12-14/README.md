@@ -1,7 +1,7 @@
 # HARD-V1 follow-up: step curves, task types and process checks
 
 **Issue:** [#343](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/343)  
-**Scope:** items 2–4 only. Items 1 and 5 were completed separately in [PR #375](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/375).
+**Scope:** items 2–4 only. [PR #375](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/375) covers TextCraft item 5 and the unit-level part of item 1; the HARD-V1 floor-plan-clustered intervals for all seven registered comparisons are documented separately in [PR #439](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/439).
 
 ## Reproducibility
 
