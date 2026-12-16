@@ -445,6 +445,85 @@ def crlf_form(data: bytes) -> bytes:
     return re.sub(rb"(?<!\r)\n", b"\r\n", data)
 
 
+CRLF_EXPLANATION_NOTE = "README-amendment-2026-12-06.md"
+CRLF_NOTE_FIELDS = {
+    "finding": "Finding",
+    "manifest": "Manifest",
+    "path": "Target",
+    "declared_sha256": "Declared SHA-256 (CRLF-normalized)",
+    "committed_sha256": "Committed SHA-256 (LF)",
+}
+
+
+def crlf_note_values(note: Path) -> dict[str, str] | None:
+    """Read the explicit audit annotation from an adjacent Markdown amendment.
+
+    Markdown prose alone is not an exemption. Each field must occur exactly once,
+    so duplicate or ambiguous claims fail closed.
+    """
+    try:
+        content = note.read_text(encoding="utf-8")
+    except (OSError, UnicodeError):
+        return None
+    values: dict[str, str] = {}
+    for field, label in CRLF_NOTE_FIELDS.items():
+        matches = re.findall(
+            rf"(?m)^\s*[-*]\s*{re.escape(label)}:\s*`([^`]+)`\s*$",
+            content,
+        )
+        if len(matches) != 1:
+            return None
+        values[field] = matches[0]
+    return values
+
+
+def explain_crlf_only_declaration(
+    findings: list[Finding],
+    counters: Counter,
+    manifest: Path,
+    relative_manifest: str,
+    relative_target: str,
+    declared: str,
+    working: str,
+    blob: bytes,
+) -> bool:
+    """Downgrade one CRLF-only declaration only when its adjacent note proves the exact bytes.
+
+    The note is trusted for neither digest: the audit recomputes the committed LF
+    digest and its CRLF-normalized counterpart from the Git blob, and also checks
+    that the working tree has not changed since the note was written.
+    """
+    note = manifest.parent / CRLF_EXPLANATION_NOTE
+    if not note.is_file():
+        return False
+    values = crlf_note_values(note)
+    if values is None:
+        return False
+    committed_digest = digest_bytes(blob)
+    crlf_digest = digest_bytes(crlf_form(blob))
+    expected = {
+        "finding": "crlf_only_declaration",
+        "manifest": relative_manifest,
+        "path": relative_target,
+        "declared_sha256": crlf_digest,
+        "committed_sha256": committed_digest,
+    }
+    if values != expected or declared != crlf_digest or working != committed_digest:
+        return False
+    relative_note = note.relative_to(ROOT).as_posix()
+    counters["explained_crlf_only_declarations"] += 1
+    findings.append(
+        Finding(
+            "explained-crlf-only-declaration",
+            "low",
+            relative_target,
+            f"the declared CRLF-normalized SHA-256 {crlf_digest} differs from the committed LF SHA-256 "
+            f"{committed_digest}; documented by [{relative_note}]({relative_note}).",
+        )
+    )
+    return True
+
+
 def prove_drift(document: dict[str, Any], target_relative: str, declared: str, working_digest: str | None) -> str:
     """Re-derive every claim in a drift note. Returns "" when all hold, else the first that fails.
 
@@ -740,17 +819,21 @@ def check_declared_hashes(findings: list[Finding], counters: Counter) -> None:
             ):
                 continue
             if blob is not None and digest_bytes(crlf_form(blob)) == value:
-                # The declared digest is the committed bytes with every LF written as CRLF: the file was hashed on
-                # a Windows checkout before .gitattributes disabled end-of-line conversion (issue #26). The content
-                # is unchanged, but the declaration is reproducible on no checkout today, as above.
+                # The declaration is a Windows CRLF byte form of the current Git blob. An adjacent
+                # Markdown amendment may explain this exact finding, but only when both hashes, the
+                # manifest, the target path and the finding kind match independently recomputed bytes.
                 counters["crlf_only_declaration"] += 1
+                if explain_crlf_only_declaration(
+                    findings, counters, manifest, relative_manifest, relative_target, value, working, blob
+                ):
+                    continue
                 findings.append(
                     Finding(
                         "declared-hash",
                         "high",
                         relative_target,
                         f"declared digest in {relative_manifest} under '{key}' is the CRLF form of the committed "
-                        f"bytes; the content is unchanged, but no checkout reproduces the declared bytes.",
+                        f"bytes; the content is unchanged, but no valid adjacent explanation covers this finding.",
                     )
                 )
                 continue

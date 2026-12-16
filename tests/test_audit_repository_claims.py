@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import subprocess
 import sys
 from collections import Counter
@@ -129,6 +130,61 @@ def run_audit() -> tuple[list, Counter]:
 
 def verdicts(findings: list) -> list[tuple[str, str]]:
     return sorted((item.check, item.severity) for item in findings)
+
+
+@pytest.fixture
+def crlf_only_declarations(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> dict[str, object]:
+    """Two committed LF reports whose receipts declare their CRLF-normalized bytes."""
+    git(tmp_path, "init", "-q")
+    cases = [
+        {
+            "manifest": "data/lab/pmlab-foundation-v0/construction-v0/construction-completion-receipt.json",
+            "target": "data/lab/pmlab-foundation-v0/construction-v0/construction-validation-report.json",
+            "note": "data/lab/pmlab-foundation-v0/construction-v0/README-amendment-2026-12-06.md",
+            "blob": b'{"construction": "frozen"}\n',
+        },
+        {
+            "manifest": "data/lab/pmlab-foundation-v0/delayed-reveal-v0/reveal-freeze-v0/completion-receipt.json",
+            "target": "data/lab/pmlab-foundation-v0/delayed-reveal-v0/reveal-freeze-v0/leakage-audit-report.json",
+            "note": "data/lab/pmlab-foundation-v0/delayed-reveal-v0/reveal-freeze-v0/README-amendment-2026-12-06.md",
+            "blob": b'{"delayed_reveal": "frozen"}\n',
+        },
+    ]
+    for case in cases:
+        blob = case["blob"]
+        declared = sha(audit.crlf_form(blob))
+        committed = sha(blob)
+        target = tmp_path / str(case["target"])
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(blob)
+        manifest = tmp_path / str(case["manifest"])
+        manifest.parent.mkdir(parents=True, exist_ok=True)
+        manifest.write_text(
+            json.dumps({"artifacts": [{"path": case["target"], "bytes": len(audit.crlf_form(blob)),
+                                       "sha256": declared}]}),
+            encoding="utf-8",
+        )
+        note = tmp_path / str(case["note"])
+        note.write_text(
+            "\n".join(
+                [
+                    "# Byte-provenance amendment",
+                    "",
+                    "- Finding: `crlf_only_declaration`",
+                    f"- Manifest: `{case['manifest']}`",
+                    f"- Target: `{case['target']}`",
+                    f"- Declared SHA-256 (CRLF-normalized): `{declared}`",
+                    f"- Committed SHA-256 (LF): `{committed}`",
+                    "",
+                ]
+            ),
+            encoding="utf-8",
+        )
+        case["declared"] = declared
+        case["committed"] = committed
+    commit_all(tmp_path, "add CRLF-only declarations and adjacent explanations")
+    monkeypatch.setattr(audit, "ROOT", tmp_path)
+    return {"root": tmp_path, "cases": cases}
 
 
 @pytest.mark.requires_git
@@ -432,3 +488,77 @@ def test_a_declared_digest_keyed_by_an_absolute_path_outside_the_repository_is_n
     assert counters["declared_hashes_seen"] == 1
     assert counters["declared_hashes_unresolvable"] == 1
     assert counters["declared_hashes_resolved"] == 0
+
+
+@pytest.mark.requires_git
+def test_both_adjacent_crlf_notes_explain_only_their_matching_declarations(crlf_only_declarations) -> None:
+    findings, counters = run_audit()
+    assert verdicts(findings) == [
+        ("explained-crlf-only-declaration", "low"),
+        ("explained-crlf-only-declaration", "low"),
+    ]
+    assert counters["crlf_only_declaration"] == 2
+    assert counters["explained_crlf_only_declarations"] == 2
+    for case in crlf_only_declarations["cases"]:
+        finding = next(item for item in findings if item.path == case["target"])
+        assert case["note"] in finding.detail
+        assert f"]({case['note']})" in finding.detail
+
+
+@pytest.mark.requires_git
+def test_missing_crlf_note_leaves_the_declaration_high(crlf_only_declarations) -> None:
+    case = crlf_only_declarations["cases"][0]
+    (crlf_only_declarations["root"] / case["note"]).unlink()
+    findings, _ = run_audit()
+    assert ("declared-hash", "high") in verdicts(findings)
+    assert ("explained-crlf-only-declaration", "low") in verdicts(findings)
+
+
+@pytest.mark.requires_git
+@pytest.mark.parametrize(
+    ("field", "replacement"),
+    [
+        ("Finding", "windows_only_freeze"),
+        ("Manifest", "data/lab/another-receipt.json"),
+        ("Target", "data/lab/another-report.json"),
+        ("Declared SHA-256 (CRLF-normalized)", "0" * 64),
+        ("Committed SHA-256 (LF)", "1" * 64),
+    ],
+)
+def test_wrong_crlf_note_identity_or_hash_never_downgrades_the_finding(
+    crlf_only_declarations, field: str, replacement: str
+) -> None:
+    case = crlf_only_declarations["cases"][0]
+    note = crlf_only_declarations["root"] / case["note"]
+    content = note.read_text(encoding="utf-8")
+    pattern = re.compile(rf"(?m)^- {re.escape(field)}: `[^\n]*`$")
+    changed, count = pattern.subn(f"- {field}: `{replacement}`", content)
+    assert count == 1
+    note.write_text(changed, encoding="utf-8")
+    findings, _ = run_audit()
+    assert ("declared-hash", "high") in verdicts(findings)
+    assert not any(item.check == "explained-crlf-only-declaration" and item.path == case["target"]
+                   for item in findings)
+
+
+@pytest.mark.requires_git
+def test_a_crlf_note_does_not_cover_a_report_changed_in_the_working_tree(crlf_only_declarations) -> None:
+    case = crlf_only_declarations["cases"][0]
+    target = crlf_only_declarations["root"] / case["target"]
+    target.write_bytes(b'{"construction": "changed"}\n')
+    findings, _ = run_audit()
+    assert ("declared-hash", "high") in verdicts(findings)
+    assert not any(item.check == "explained-crlf-only-declaration" and item.path == case["target"]
+                   for item in findings)
+
+
+@pytest.mark.requires_git
+def test_a_crlf_note_does_not_cover_a_report_changed_in_git_history(crlf_only_declarations) -> None:
+    case = crlf_only_declarations["cases"][0]
+    target = crlf_only_declarations["root"] / case["target"]
+    target.write_bytes(b'{"construction": "changed"}\n')
+    commit_all(crlf_only_declarations["root"], "change the frozen report")
+    findings, _ = run_audit()
+    assert ("declared-hash", "critical") in verdicts(findings)
+    assert not any(item.check == "explained-crlf-only-declaration" and item.path == case["target"]
+                   for item in findings)
