@@ -117,6 +117,10 @@ The released memory package scored **+4.4 points** against placebo on fresh game
 
 Two examples with a similar goal won **138** games, random examples of the same task type **102**, random examples of other types **71**, filler **74**. The lead of matching over same-type examples is **+12.0 points** (98.3% interval **+5.1 to +18.7**). Against an agent without memory from an earlier run on the same games it is **+20.7 points** at step 20; over the whole game that earlier run showed **+7.3**. In 193 games the agent first went to a kind of place where an example had found its object, against 47 with filler. It did so in 57 of the 116 games where that hint was wrong, too.
 
+**[SHORT-4B](data/lab/alfworld-short-v1/README.md)** · 300 games, scored at steps 20 and 50
+
+A short rule plus one sentence about where the object is usually found won **203** games, two full examples **187**, the rule alone **172**, no memory **154** (50 steps). The sentence added **+18.0 points** at step 20 (97.5% interval **+11.6 to +24.4**). Against the examples the short memory is at **+5.3 points** (**−1.6 to +12.3**): not shown to be better, but within the planned limit of 8 points, with 31% fewer tokens per game. Against the plain rule, 53 of the 54 extra wins at step 20 come from the 235 games where the named places were right. In the 53 tasks with two objects every memory won fewer games than none by step 50.
+
 **[K0P](data/lab/autolab-alfworld-ladder-r4-k0p/README.md#instrument-check-cycle-1-primary-measure)** · 36 games
 
 Natural-prose filler increased the rate of non-truncated answers without a valid action tag by **0.055 per step** versus the old filler. The preregistered instrument decision was **not better**. Solve rate was descriptive.
