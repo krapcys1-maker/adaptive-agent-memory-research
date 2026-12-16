@@ -11,7 +11,7 @@ and does not say which units share a target, so readers could not compute it.
 Every unit asks for two target items, and a target is used in up to 10 units, so the units are not independent. The
 program registered a bootstrap clustered by target as binding for every label (`knowledge.jsonl`, program object,
 `provenance.analysis.dependence`): 2000 resamples of the targets, unit weight = product of the draw counts of its two
-targets, percentile interval, seed 20261208. `practical` needs a lower bound of at least 0.12 for
+targets, 95% percentile interval, seed 20261208. `practical` needs a lower bound of at least 0.12 for
 `retrieved_task` − `placebo`, above 0 for `retrieved_task` − `mismatched_target` and above −0.05 for
 `retrieved_task` − `none`.
 

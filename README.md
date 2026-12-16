@@ -277,9 +277,9 @@ See the [exploratory ALFWorld studies](docs/11-research-laboratory/side-studies-
 ## Lab tables
 
 **Before citing TextCraft**, use the registered intervals for [COMPOUND](docs/11-research-laboratory/errata/2026-12-13-textcraft-api-haiku-compound-v1b-target-clustering.md) and [RT-SWAP](docs/11-research-laboratory/errata/2026-12-13-textcraft-api-haiku-rt-swap-v1-target-clustering.md).
-The generated tables below treat the tasks in those two studies as independent. With clustering by target, RT-SWAP leaves equivalence inconclusive for both wrong targets versus placebo and placebo versus no memory.
+The generated tables below show them. The two package READMEs print other intervals, which treat the tasks as independent. With clustering by target, RT-SWAP leaves equivalence inconclusive for both wrong targets versus placebo and placebo versus no memory.
 
-**Interval levels.** The generated tables call most intervals "95%". That is exact only for V3, V4, V6-W2 and K0P. Taken alone, the intervals of HARD, REP and RULE-V2 are 98.3% intervals, and those of SELFBANK, COMPOUND, RT-SWAP and EM7 are 97.5% intervals. The verdicts were computed with these wider intervals, so they do not change ([#231](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/231)).
+**Interval levels.** The package READMEs call most intervals "95%". That is exact only for V3, V4, V6-W2 and K0P. Taken alone, the intervals of HARD, REP and RULE-V2 are 98.3% intervals, and those of SELFBANK, COMPOUND, RT-SWAP and EM7 are 97.5% intervals. The tables below mark such rows "not 95%". The registered intervals of COMPOUND and RT-SWAP are 95% intervals. Each verdict was computed with the interval its row shows, so no verdict changes ([#231](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/231)).
 
 <details>
 <summary><strong>Current findings</strong> · expand all comparisons, gains, losses and caveats</summary>
