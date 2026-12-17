@@ -377,7 +377,7 @@ In our 20 episodes, stopping after 8 identical actions in a row would have cut n
 
 ## 9. Open ideas from contributors
 
-These ideas came from people outside the lab. **None of them has a result yet.** If one already has an open issue, plan and discuss it there. Otherwise open a [mechanism proposal](../../.github/ISSUE_TEMPLATE/06-mechanism-proposal.md) and name the person who had the idea.
+These ideas came from people outside the lab. **Most of them have no result yet.** If one already has an open issue, plan and discuss it there. Otherwise open a [mechanism proposal](../../.github/ISSUE_TEMPLATE/06-mechanism-proposal.md) and name the person who had the idea.
 
 | Idea | From | What it would tell us | State |
 |---|---|---|---|
@@ -385,7 +385,7 @@ These ideas came from people outside the lab. **None of them has a result yet.**
 | **Random walkthrough of the same task type** | @Yusyer174 ([#373](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/373)) | whether the choice within a task type matters | code ready: arm `random_same_type` in [`agent.py`](../../tools/alfworld_ladder/agent.py) |
 | **Example with the format only**, matched in length | @2018cx ([#239](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/239)) | how much of the gain comes from showing the answer format | needs a design |
 | **Example from a changed environment**, right task type | @alexein-taha ([#84](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/84#issuecomment-7643864565)) | whether an example still helps when the details no longer fit | not built; [#357](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/357) tests a related case, a wrong or hidden place |
-| **Rule plus typical places** | @kangtegong ([#384](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/384)) | whether a rule that also says where objects usually are closes the gap to examples | not built; [#357](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/357) comes first |
+| **Rule plus typical places** | @kangtegong ([#384](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/384)) | whether a rule that also says where objects usually are closes the gap to examples | measured on [Qwen3-4B](../../data/lab/alfworld-short-v1/README.md) and [Qwen3.5-9B](../../data/contrib/places404-qwen35-9b-kangtegong/README.md): the places help, how much of the gap they close is open |
 | **Embedder as an arm** | @Paramesh-Aennam ([#173](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/173)) | whether a better embedder helps the agent, not only the ranking | not built; a first CPU step is to count games where the choice changes |
 | **Raw runs against written procedures**, by rule and by model, same token budget | @doge-th ([#219](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/219)) | whether an abstract procedure beats a raw run or a random one of the same type | needs a design |
 | **Plain pool, graph and usefulness ranking, tested apart** | @doge-th ([#223](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/223)) | which part of a complex memory earns its cost; includes a random control and the compute used | needs a design |
