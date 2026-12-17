@@ -178,7 +178,7 @@
   "main": {
     "n_max": 300,
     "n_min": 228,
-    "n_rule": "n = min(300, floor(18 / unit_cost)); unit_cost = mean api_usd(none) + 3 x mean api_usd(placebo) over the stage-2 records; n < n_min -> NO-GO",
+    "n_rule": "n = min(300, floor(<budget> / unit_cost)); unit_cost = mean api_usd(none) + 3 x mean api_usd(placebo) over the stage-2 records; n < n_min -> NO-GO",
     "n_min_source": "lab aamr_coord.autolab.experiment.calibrate / choose_n, k = 2 treatments, SESOI 0.12, discordance 0.35, power 0.80: 228 is the smallest passing n, and every n in 228..300 passes at n_sim 1500 and 2000 (checked 2026-12-08, lab main 779cc51); 191 (textbook single test) fails at 0.739",
     "units": "the first n units of main_<config> (generation order)"
   },

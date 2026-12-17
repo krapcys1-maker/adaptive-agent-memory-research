@@ -479,6 +479,7 @@ def episode_prompt_tokens(world: World, task: CompoundTask, actions: Sequence[st
 
 
 USD_IN, USD_OUT = 0.10e-6, 0.50e-6
+BUDGET_USD = 1.0        # an example; the budget of the study is private
 CLAUDE_PER_QWEN = 1.55                   # diagnosis 8.12 (40 pilot step-0 prompts: 1.50-1.60)
 OUT_PER_STEP = (250, 600, 1200)          # thinking + answer tokens per step (low / central / high)
 
@@ -514,7 +515,7 @@ def estimate_cost(world: World, inst: CompoundInstrument, tasks: Sequence[Compou
         mem = 0.5 * (usd("eff_mem", o) + usd("full_mem", o))
         out["scenarios"][str(o)] = {"none_episode": round(none, 5), "memory_episode": round(mem, 5),
                                     "unit_4_arms": round(none + 3 * mem, 5),
-                                    "n_for_18_usd": min(300, math.floor(18 / (none + 3 * mem)))}
+                                    "n_for_budget": min(300, math.floor(BUDGET_USD / (none + 3 * mem)))}
     return out
 
 
