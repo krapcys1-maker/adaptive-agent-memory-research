@@ -622,6 +622,11 @@ def table_contrasts(progs):
     return "\n".join(lines)
 
 
+def short_name(program):
+    """The program name as in Figure 1, for tables with many columns."""
+    return program.replace("ALFWORLD-", "").replace("TEXTCRAFT-", "TC-").replace("LADDER-R4-", "")
+
+
 def table_headline(progs):
     """One row per program: solve rates and the three key contrasts at 95% (Wald) with floor-plan clustering."""
     lines = [HEADER, r"\begin{tabular}{@{}lllrrrlll@{}}", r"\toprule",
@@ -631,7 +636,7 @@ def table_headline(progs):
         if p["role"] == "instrument":
             continue
         if p["status"] == PENDING:
-            lines.append(f"{tex_escape(p['program'])} & {p['model']} & \\multicolumn{{7}}{{l}}{{PENDING}} \\\\")
+            lines.append(f"{tex_escape(short_name(p['program']))} & {p['model']} & \\multicolumn{{7}}{{l}}{{PENDING}} \\\\")
             continue
         main = p["memory_arms"][0]
         s = p["solve"]
@@ -644,7 +649,7 @@ def table_headline(progs):
             if not x:
                 return "--"
             return f"{f3(x['diff'])} {ci3(x['ci95'])}"
-        lines.append(f"{tex_escape(p['program'])} & {p['model']} & {arm(main)} & {s['none']['rate']:.3f} & "
+        lines.append(f"{tex_escape(short_name(p['program']))} & {p['model']} & {arm(main)} & {s['none']['rate']:.3f} & "
                      f"{s['placebo']['rate']:.3f} & {s[main]['rate']:.3f} & {cell(mp)} & {cell(mn)} & {cell(pn)} \\\\")
     lines += [r"\bottomrule", r"\end{tabular}", ""]
     return "\n".join(lines)
@@ -699,7 +704,10 @@ def table_side(sides):
 
         def cell(k):
             x = c.get(k)
-            return f"{f3(x['diff'])} {ci3(x['ci95'])} ($n$={x['n']})" if x else "--"
+            if not x:
+                return "--"
+            n = "" if f"({x['n']})" in str(s["games"]) else f" ($n$={x['n']})"    # shown only when some games are missing
+            return f"{f3(x['diff'])} {ci3(x['ci95'])}{n}"
         lines.append(f"{tex_escape(s['file'])} & {s['model']} & {s['mode']} & {s['games']} & "
                      f"{cell('retrieved_task-placebo')} & {cell('retrieved_task-none')} & {cell('placebo-none')} \\\\")
     lines += [r"\bottomrule", r"\end{tabular}", ""]
@@ -781,13 +789,14 @@ def table_findings(progs, corrected):
             v = (f["verdict"] or "--") + (" (measurement problem)" if f["measurement_problem"] else "")
             key = (p["program"], f["hypothesis"])
             used.add(key)
-            row = (f"{tex_escape(p['program'])} & {tex_escape(str(f['hypothesis'] or '--'))} & {arm(f['arm'] or '--')} & "
+            code = str(f["hypothesis"] or "--").split("-")[0] or "--"     # H1-long-label -> H1
+            row = (f"{tex_escape(short_name(p['program']))} & {tex_escape(code)} & {arm(f['arm'] or '--')} & "
                    f"{tex_escape(str(f['predicted'] or 'not stated'))} & {tex_escape(str(f['state']))} & "
                    f"{f3(f['diff']) if f['diff'] is not None else '--'} & {tex_escape(v)} & "
                    f"{tex_escape(corrected.get(key, '--'))} \\\\")
-            if row in seen:
+            if (f["hypothesis"], row) in seen:
                 continue
-            seen.add(row)
+            seen.add((f["hypothesis"], row))
             lines.append(row)
         lines.append(r"\addlinespace")
     check("every corrected or binding verdict matches a published hypothesis", set(corrected) <= used,

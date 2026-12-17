@@ -1,6 +1,6 @@
 \section{All registered contrasts}
 \label{app:contrasts}
-\begin{table}[h]
+\begin{table}[H]
 \centering\scriptsize
 \caption{Every contrast computed from the packages: 95\% Wald interval, wins/losses, and the laboratory's automatic
 paired Wald interval at its critical value with its state. For EM7, COMPOUND-V1B and RT-SWAP-V1 the binding registered
@@ -14,13 +14,14 @@ problem (V6 \arm{retrieved\_plan}).}
 
 \section{Registered hypotheses and verdicts}
 \label{app:hypotheses}
-\begin{table}[h]
+\begin{table}[H]
 \centering\scriptsize
 \caption{Registered expected states and the laboratory's automatic verdicts, including refuted ones (finding objects).
 Where an erratum or an interval clustered by target changes a verdict, the last column gives the one that counts. EM7
 is a measurement problem, so its verdicts are conditional and support no claim. One arm
-often carries several hypotheses with different expected states.}
+often carries several hypotheses with different expected states. Program names as in Figure~\ref{fig:forest}.}
 \label{tab:findings}
+\setlength{\tabcolsep}{3.5pt}
 \begin{adjustbox}{max width=\textwidth}\input{generated/tab_findings.tex}\end{adjustbox}
 \end{table}
 
@@ -51,7 +52,7 @@ unit files, which each package's \texttt{knowledge.jsonl} pins by SHA-256:
 \noindent{\scriptsize COMPOUND-V1B: \texttt{\ev{TCB/cl/sha}}\\
 RT-SWAP-V1: \texttt{\ev{TCS/cl/sha}}}
 
-\begin{table}[h]
+\begin{table}[H]
 \centering\scriptsize
 \caption{Compound TextCraft: registered intervals clustered by target next to unit-level intervals. Leakage units: a
 shown bank walkthrough contains a target's full solution (RT-SWAP-V1 only; COMPOUND-V1B has none).}
@@ -60,7 +61,7 @@ shown bank walkthrough contains a target's full solution (RT-SWAP-V1 only; COMPO
 \end{table}
 
 \section{Dependency between programs}
-\begin{table}[h]
+\begin{table}[H]
 \centering\scriptsize
 \caption{Number of shared games between published programs (game identifier without the program prefix).}
 \label{tab:dependency}
@@ -68,19 +69,19 @@ shown bank walkthrough contains a target's full solution (RT-SWAP-V1 only; COMPO
 \end{table}
 
 \section{Time budget, leakage strata, community cells and exploratory runs}
-\begin{table}[h]
+\begin{table}[H]
 \centering\scriptsize
 \caption{The four Haiku ALFWorld programs at the primary end point ($T^\ast=20$) and within 50 steps (descriptive).}
 \label{tab:t50}
 \begin{adjustbox}{max width=\textwidth}\input{generated/tab_t50.tex}\end{adjustbox}
 \end{table}
-\begin{table}[h]
+\begin{table}[H]
 \centering\scriptsize
 \caption{TextCraft contrasts by leakage stratum (strata of the package arm; twin and target strata can overlap).}
 \label{tab:leakage}
 \begin{adjustbox}{max width=\textwidth}\input{generated/tab_leakage.tex}\end{adjustbox}
 \end{table}
-\begin{table}[h]
+\begin{table}[H]
 \centering\scriptsize
 \caption{Repeated runs on the same tasks (post hoc, descriptive 95\% intervals, not adjusted). The last column averages
 each arm's samples per task before taking the difference; Haiku~A adds samples of the expert block, the placebo and no
@@ -94,7 +95,7 @@ above the placebo, more than the tolerance of 0.03 (package: \ev{LoopV/format/ex
 \label{tab:repeats}
 \begin{adjustbox}{max width=\textwidth}\input{generated/tab_repeats.tex}\end{adjustbox}
 \end{table}
-\begin{table}[h]
+\begin{table}[H]
 \centering\scriptsize
 \caption{Volunteer placebo-check cells (V4 pool, 20 games each; B03 and B07 ran Qwen3-4B-Instruct-2507-FP8, B01 ran
 the different model Qwen3-4B; descriptive, reported
@@ -114,16 +115,17 @@ B03 \arm{retrieved\_task} $-$ \arm{placebo} difference (\ev{BzeroThree/retrieved
 \ev{BzeroThree/retrieved_task-placebo/wl}) therefore compares an arm with frequent empty-response retries to one with
 almost none, which is the same empty-answer imbalance that invalidated V3 (Section~\ref{sec:placebo}); it is reported as a
 sensitivity result only.
-\begin{table}[h]
+\begin{table}[H]
 \centering\scriptsize
 \caption{Exploratory runs outside the laboratory pipeline (plans not published before data; not evidence;
-statistics re-computed independently by a contributor, \rec{283} and \rec{288}).}
+statistics re-computed independently by a contributor, \rec{283} and \rec{288}). $n$ is given where it differs from the number of games.}
 \label{tab:side}
+\setlength{\tabcolsep}{3.5pt}
 \begin{adjustbox}{max width=\textwidth}\input{generated/tab_side.tex}\end{adjustbox}
 \end{table}
 
 \section{Instrument files: public, edited or pinned by hash only}
-\begin{table}[h]
+\begin{table}[H]
 \centering\scriptsize
 \caption{Distinct file contents pinned by SHA-256 in each program's run objects, and how many of them are present in
 the public repository (matched by content hash against every tracked file; two files with the same content count once).

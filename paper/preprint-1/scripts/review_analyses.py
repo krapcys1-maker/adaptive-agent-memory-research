@@ -360,8 +360,8 @@ def run(be, progs, cells) -> dict:
         elif isinstance(obj, list):
             for v in obj:
                 pins(v, acc)
-    lines = [be.HEADER, r"\begin{tabular}{@{}lrrrl@{}}", r"\toprule",
-             r"Program & Distinct contents pinned by SHA-256 & public, identical & public, edited & Hash-only files \\", r"\midrule"]
+    lines = [be.HEADER, r"\begin{tabular}{@{}lrrr>{\raggedright\arraybackslash}p{0.42\textwidth}@{}}", r"\toprule",
+             r"Program & Pinned & Identical & Edited & Hash-only files \\", r"\midrule"]
     for p in progs:
         if p["status"] == be.PENDING:
             continue

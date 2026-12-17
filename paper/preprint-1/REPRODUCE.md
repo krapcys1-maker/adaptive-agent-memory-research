@@ -12,7 +12,7 @@ calls, network access, GPU, private data or sealed data are needed.
   different figure files). Everything else is the standard library. `git` must be on the path (the instrument
   table hashes the tracked files).
 - A LaTeX distribution with `pdflatex` and `bibtex`, to typeset the PDF. The packages used are listed in
-  `manuscript/main.tex`: geometry, fontenc, inputenc, lmodern, microtype, amsmath, amssymb, booktabs, graphicx,
+  `manuscript/main.tex`: geometry, fontenc, inputenc, lmodern, microtype, amsmath, amssymb, booktabs, array, float, caption, graphicx,
   xcolor, adjustbox (which also needs collectbox), natbib, hyperref, enumitem. Tectonic also builds the PDF from the manuscript directory. The script `check_manuscript.py` catches undefined keys, citations, references and unescaped underscores.
 
 ## Steps
