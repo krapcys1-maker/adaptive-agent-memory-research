@@ -127,10 +127,10 @@ two kinds of control disagreed for Haiku); and per-type results with a pre-speci
   \item \textbf{Time budget.} The Haiku end point $T^\ast=20$ rewards speed; at $T=50$ the point estimate is smaller.
   In the Qwen3-4B repeat of RULE-V2, which has the same end point, the walkthroughs' lead over the cards is not
   established at $T=50$; in the Qwen3.5-9B repeat it is smaller at $T=50$ but still above zero.
-  \item \textbf{Closed instruments.} For several programs, notably the Haiku and TextCraft ones, the agent and
-  environment code, banks, unit lists and placebo texts are pinned by hash but not public
-  (Table~\ref{tab:instruments}); model outputs and server logs are private. The analyses can be rebuilt from the
-  public per-unit tables, but the experiments cannot be re-run by an outsider.
+  \item \textbf{Late release of the instruments.} The agent and environment code, banks, unit lists and placebo texts of
+  the Haiku programs were pinned by hash before the measurement but published only afterwards
+  (Table~\ref{tab:instruments}). Some files of other programs are still hash-only, and model outputs and server logs
+  are private. No outsider has repeated a Haiku program yet.
   \item \textbf{Autonomous pipeline.} Designs and analyses were proposed and criticised by language-model roles; numbers
   are computed by code, but the choice of questions and the stopping of programs reflect that pipeline, including
   programs that stopped before measuring anything (\ownerdecision{disclosure of the zero-unit programs}).

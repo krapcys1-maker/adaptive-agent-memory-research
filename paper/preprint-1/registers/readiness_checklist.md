@@ -12,7 +12,7 @@ Legend: [x] done · [ ] open · [~] partly done · **(O)** needs the owner's dec
   changes with win totals in both RULE-V2 runs and confirm early RT-SWAP outcomes from winning steps. Four more check Appendix B2 without the games of
   `data/double_placement_games.csv`, and three more check all ALFWorld programs without the 32 games of
   `data/double_placement_all_programs.csv`.
-- [ ] **(O)** The hash-only instrument files of HARD-V1, EM7 and COMPOUND-V1B are published (M13, `tab_instruments`).
+- [x] The instrument files of the six Haiku programs are published in `tools/api_studies` since 2026-12-17; EM7 has 27 of 30 pinned files public (M13, `tab_instruments`).
 - [x] Programs without a public package print PENDING. Since 2026-12-09 REP-T20-V1B, SELFBANK-V1 and RULE-V2 are
   published; RULE-V2 is in the text (C16, C17), and since 2026-12-13 so are REP-T20-V1B (C20) and SELFBANK-V1 (C21).
 - [x] Negative and invalid results are reported: V3, V4, EM7 (measurement_problem), the W2 null result, and the

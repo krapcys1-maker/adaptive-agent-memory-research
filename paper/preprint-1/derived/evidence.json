@@ -353,7 +353,7 @@
       ],
       "n": 6,
       "ci95_newcombe": [
-       -0.2219706279850195,
+       -0.22197062798501954,
        0.4849295729150395
       ],
       "p_mcnemar": 1.0,
@@ -1233,8 +1233,8 @@
       ],
       "n": 6,
       "ci95_newcombe": [
-       -0.25506021892106623,
-       0.25506021892106623
+       -0.2550602189210663,
+       0.2550602189210663
       ],
       "p_mcnemar": 1.0,
       "wins": 0,
@@ -1248,8 +1248,8 @@
       ],
       "n": 6,
       "ci95_newcombe": [
-       -0.25506021892106623,
-       0.25506021892106623
+       -0.2550602189210663,
+       0.2550602189210663
       ],
       "p_mcnemar": 1.0,
       "wins": 0,
@@ -1263,8 +1263,8 @@
       ],
       "n": 6,
       "ci95_newcombe": [
-       -0.25506021892106623,
-       0.25506021892106623
+       -0.2550602189210663,
+       0.2550602189210663
       ],
       "p_mcnemar": 1.0,
       "wins": 0,
@@ -1286,7 +1286,7 @@
       ],
       "n": 6,
       "ci95_newcombe": [
-       -0.2219706279850195,
+       -0.22197062798501954,
        0.4849295729150395
       ],
       "p_mcnemar": 1.0,
@@ -1301,7 +1301,7 @@
       ],
       "n": 6,
       "ci95_newcombe": [
-       -0.2219706279850195,
+       -0.22197062798501954,
        0.4849295729150395
       ],
       "p_mcnemar": 1.0,
@@ -1407,8 +1407,8 @@
       ],
       "n": 6,
       "ci95_newcombe": [
-       -0.4849295729150394,
-       0.2219706279850196
+       -0.48492957291503946,
+       0.22197062798501965
       ],
       "p_mcnemar": 1.0,
       "wins": 0,
@@ -6807,7 +6807,7 @@
       "n": 53,
       "ci95_newcombe": [
        -0.0028000771702955674,
-       0.2616752224517355
+       0.2616752224517356
       ],
       "p_mcnemar": 0.09228515625,
       "wins": 10,
@@ -12704,30 +12704,43 @@
   "protocolgap/max": "166",
   "VthreeQ/pins/all": "7",
   "VthreeQ/pins/public": "4",
+  "VthreeQ/pins/edited": "0",
   "VfourQ/pins/all": "7",
   "VfourQ/pins/public": "4",
+  "VfourQ/pins/edited": "0",
   "KzeroP/pins/all": "9",
-  "KzeroP/pins/public": "3",
+  "KzeroP/pins/public": "4",
+  "KzeroP/pins/edited": "0",
   "VfiveB/pins/all": "7",
   "VfiveB/pins/public": "7",
+  "VfiveB/pins/edited": "0",
   "VsixQ/pins/all": "9",
   "VsixQ/pins/public": "8",
+  "VsixQ/pins/edited": "0",
   "WtwoQ/pins/all": "25",
-  "WtwoQ/pins/public": "15",
+  "WtwoQ/pins/public": "18",
+  "WtwoQ/pins/edited": "0",
   "HardA/pins/all": "34",
-  "HardA/pins/public": "13",
+  "HardA/pins/public": "25",
+  "HardA/pins/edited": "6",
   "RepB/pins/all": "37",
-  "RepB/pins/public": "12",
+  "RepB/pins/public": "31",
+  "RepB/pins/edited": "5",
   "SelfC/pins/all": "44",
-  "SelfC/pins/public": "13",
+  "SelfC/pins/public": "31",
+  "SelfC/pins/edited": "10",
   "RuleD/pins/all": "49",
-  "RuleD/pins/public": "15",
+  "RuleD/pins/public": "36",
+  "RuleD/pins/edited": "10",
   "EMseven/pins/all": "30",
-  "EMseven/pins/public": "9",
+  "EMseven/pins/public": "27",
+  "EMseven/pins/edited": "0",
   "TCB/pins/all": "36",
-  "TCB/pins/public": "8",
+  "TCB/pins/public": "31",
+  "TCB/pins/edited": "3",
   "TCS/pins/all": "40",
-  "TCS/pins/public": "9",
+  "TCS/pins/public": "36",
+  "TCS/pins/edited": "2",
   "types/nmin": "28",
   "types/nmax": "122",
   "RuleD/rr/retrieved_task-type_rule/diff": "+0.157",

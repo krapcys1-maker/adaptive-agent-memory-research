@@ -18,13 +18,16 @@ which units share a target; the packages do not say, so this paper releases that
 (\repo{paper/preprint-1/data/textcraft_unit_targets.csv}).
 The laboratory's process-criterion (format) bootstrap intervals are copied from the packages and not recomputed,
 because their bootstrap parameters are not all stated there (REPRODUCE.md). \textbf{The analyses are
-reproducible; the experiments, for several programs, are not.} Table~\ref{tab:instruments} counts, per program, the
-instrument files pinned by SHA-256 and how many of them are public: all for V5B, all but one for V6, but only about a
-third or fewer for Haiku~A, EM7 and COMPOUND-V1B, whose agent and environment code, banks, unit lists and placebo
-texts are hash-only. What cannot be reproduced from public data: model outputs and prompts (private), the step from
-the laboratory's TextCraft unit files to the anonymised target map (the files are pinned by SHA-256 but not public),
-per-step counts for the side runs, and the laboratory's power simulations beyond their recorded results.
-\ownerdecision{publish the hash-only instrument files of Haiku~A, EM7 and COMPOUND-V1B}
+reproducible; the experiments can be repeated for the six Claude Haiku programs, whose instrument we release in}
+\repo{tools/api_studies}: the agent and environment code, the prompt builder, the unit lists and the memory banks.
+Files that named paths of our computers or spending figures were edited, and \repo{tools/api_studies/MANIFEST.json}
+gives the digest of every original. The released code builds the same memory texts as the studies (6{,}000 ALFWorld
+blocks with the recorded token counts), and 100 recorded ALFWorld episodes replayed with it gave the recorded prompt
+digests at every step. The TextCraft programs recorded no prompt digests; there 200 replayed episodes gave the recorded
+results, step counts and memory sources. A repetition needs a paid API, the Qwen3 tokenizer and the public Minecraft
+recipe files, which we name but do not redistribute, and a hosted model can change. Table~\ref{tab:instruments} counts
+the pinned files of every program. What cannot be reproduced from public data: the raw model outputs of these programs
+(private), per-step counts for the side runs, and the laboratory's power simulations beyond their recorded results.
 API costs of the Haiku programs are recorded per episode
 (A: \$\ev{HardA/usd}; TextCraft V1B: \$\ev{TCB/usd}).
 
