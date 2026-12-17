@@ -1,6 +1,6 @@
 # Reproduction checks (generated)
 
-157 of 157 checks passed.
+167 of 167 checks passed.
 
 | ok | check | detail |
 |---|---|---|
@@ -140,6 +140,16 @@
 | yes | split by place hint: the table lists the two walkthroughs that each model was shown in every game | 300 games, 2 models |
 | yes | split by place: the two groups add up to all games | 184 + 116 games |
 | yes | split by pair: the two groups add up to all games | 233 + 67 games |
+| yes | #357 StaleFour: every arm has the same 300 games, one record each | 1500 records |
+| yes | #357 StaleFour: replay_episodes.jsonl follows the records line by line | 1500 lines |
+| yes | #357 StaleNine: every arm has the same 300 games, one record each | 1500 records |
+| yes | #357 StaleNine: replay_episodes.jsonl follows the records line by line | 1500 lines |
+| yes | #357: the split by a right place is the one of the hint split | 184 and 116 games |
+| yes | #409: both runs have every arm on the same games | 300 games |
+| yes | #409: the place hint of retrieved_task is the split by a right place of #357 | 184 games with a right place |
+| yes | #409 Qwen3.5-9B: the replay file reproduces every episode | 1200 episodes |
+| yes | #409 Qwen3.5-9B, random_other_type: the package's replay of the heating and cooling games agrees with the records | 98, 65, 3 |
+| yes | #409 Qwen3.5-9B, random_same_type: the package's replay of the heating and cooling games agrees with the records | 98, 65, 49 |
 | yes | repeated runs: SELFBANK-V1, RULE-V2 and Haiku A have the same games | 300 games |
 | yes | LOOP-V1: solved tasks per arm match the package README | {'experience_memory': 246, 'placebo_loop_note': 218, 'placebo': 200, 'none': 183} |
 | yes | repeated runs: LOOP-V1 and EM7 have the same tasks | 300 tasks |

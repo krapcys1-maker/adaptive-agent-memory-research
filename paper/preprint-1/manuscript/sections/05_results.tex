@@ -371,34 +371,48 @@ an example shows the agent where to look first, which fits the failure tags of t
 show this: the groups are not randomised, and a correct hint may go together with a game that is easier in other ways.
 
 \textbf{The direct test: in the same walkthroughs, the place where the object was found helped Qwen3-4B clearly and
-Qwen3.5-9B little, but a wrong place hurt Qwen3.5-9B. A walkthrough with a wrong place still did better than filler on
-both models.} A co-author ran five arms on the same \ev{RuleNine/n} games with both Qwen models (\rec{357}, arms built
-in \rec{390}, \repo{data/contrib/stale357-kangtegong-2026-12/}). Besides \arm{none}, \arm{placebo} and
+Qwen3.5-9B little, but a wrong place hurt Qwen3.5-9B. Within 20 steps a walkthrough with a wrong place still did
+better than filler and than no memory on both models.} A co-author ran five arms on the same \ev{RuleNine/n} games
+with both Qwen models (\rec{357}, arms built in \rec{390}, \repo{data/contrib/stale357-kangtegong-2026-12/}).
+Besides \arm{none}, \arm{placebo} and
 \arm{retrieved\_task}, two arms show the same two walkthroughs with one change: in \arm{loc\_masked} the receptacle
 where each walkthrough found its object is replaced by the symbol P, and in \arm{loc\_stale} by another receptacle of
 the same room. Design, arms and the three comparisons were public in \rec{357} before the run (Table~\ref{tab:stale}).
-With Qwen3-4B, \arm{retrieved\_task} $-$ \arm{loc\_masked} was \pending{StaleFour/rt-masked/diff}
-(\pending{StaleFour/rt-masked/ci}, adjusted for three comparisons), and a wrong place cost no more than a hidden one:
-\arm{loc\_stale} $-$ \arm{loc\_masked} was \pending{StaleFour/stale-masked/diff} (\pending{StaleFour/stale-masked/ci}).
+With Qwen3-4B, \arm{retrieved\_task} $-$ \arm{loc\_masked} was \ev{StaleFour/rt-masked/diff}
+(\ev{StaleFour/rt-masked/ci}, adjusted for three comparisons), and a wrong place cost no more than a hidden one:
+\arm{loc\_stale} $-$ \arm{loc\_masked} was \ev{StaleFour/stale-masked/diff} (\ev{StaleFour/stale-masked/ci}).
 With Qwen3.5-9B it was the other way round. \arm{retrieved\_task} $-$ \arm{loc\_masked} was
-\pending{StaleNine/rt-masked/diff} (\pending{StaleNine/rt-masked/ci}); the upper limit lies at the margin of 0.12, so we
-read this as at most a small effect. \arm{loc\_stale} $-$ \arm{loc\_masked} was \pending{StaleNine/stale-masked/diff}
-(\pending{StaleNine/stale-masked/ci}). On both models \arm{loc\_stale} still won more games than \arm{placebo}
-(\pending{StaleNine/stale-placebo/diff} and \pending{StaleFour/stale-placebo/diff}, both intervals above zero). A wrong
-place makes the walkthroughs less useful than they could be; it does not make them worse than filler or than no memory.
+\ev{StaleNine/rt-masked/diff} (\ev{StaleNine/rt-masked/ci}). The upper limit is just below the margin of 0.12, so
+the planned reading is \emph{equivalent}; without the \ev{StaleNine/lenmatch/dropped} games in which a memory block
+differs in length from the walkthroughs by more than 3\%, the interval is \ev{StaleNine/lenmatch/rt-masked/ci}, just
+above it. We read this as at most a small effect. \arm{loc\_stale} $-$ \arm{loc\_masked} was
+\ev{StaleNine/stale-masked/diff} (\ev{StaleNine/stale-masked/ci}). So the cost of a wrong place differed between
+the models: \arm{loc\_stale} $-$ \arm{loc\_masked} on Qwen3-4B minus the same on Qwen3.5-9B was
+\ev{models/stale/stale-masked/diff} (\ev{models/stale/stale-masked/ci}; paired by game, 95\%, chosen after the
+results). Within 20 steps
+\arm{loc\_stale} won more games than \arm{placebo} on both models (\ev{StaleNine/stale-placebo/diff} with
+Qwen3.5-9B and \ev{StaleFour/stale-placebo/diff} with Qwen3-4B) and more than \arm{none}
+(\ev{StaleNine/stale-none/diff} and \ev{StaleFour/stale-none/diff}), all with adjusted intervals above zero.
+Within 50 steps this stays clear only for Qwen3.5-9B (\ev{StaleNine/T50/stale-placebo/diff} and
+\ev{StaleNine/T50/stale-none/diff}). For Qwen3-4B, \arm{loc\_stale} $-$ \arm{placebo} was then
+\ev{StaleFour/T50/stale-placebo/diff} (\ev{StaleFour/T50/stale-placebo/ci}) and \arm{loc\_stale} $-$
+\arm{none} \ev{StaleFour/T50/stale-none/diff} (\ev{StaleFour/T50/stale-none/ci}), with the same adjustment. A
+wrong place makes the walkthroughs less useful than they could be; it does not make them worse than filler or than no
+memory.
 
 \textbf{The place mattered where it is right, and both models followed a wrong place.} The plan of \rec{357} also asked
 for every comparison split by whether a shown place is right, as in the split above. With the labels corrected in
-\rec{426}, which use no episode, \arm{retrieved\_task} $-$ \arm{loc\_masked} was \pending{StaleNine/rt-masked/yes/diff}
-with Qwen3.5-9B and \pending{StaleFour/rt-masked/yes/diff} with Qwen3-4B in the \ev{split/place/yes/n} games with a
-right place, and \pending{StaleNine/rt-masked/no/diff} and \pending{StaleFour/rt-masked/no/diff} in the other
-\ev{split/place/no/n} (unadjusted, Table~\ref{tab:stale}). Both arms play the same games, so a game that is easier in
-other ways helps both of them; the difference comes from the place. The groups themselves are still not randomised. With
-the wrong place, the first \texttt{go to} led to the changed receptacle in \pending{StaleNine/stale/firstR} games with
-Qwen3.5-9B and in \pending{StaleFour/stale/firstR} with Qwen3-4B, against \pending{StaleNine/masked/firstR} and
-\pending{StaleFour/masked/firstR} with the place hidden, so the difference between the models is not that the smaller
+\rec{426}, which use no episode, \arm{retrieved\_task} $-$ \arm{loc\_masked} was \ev{StaleNine/rt-masked/yes/diff}
+with Qwen3.5-9B and \ev{StaleFour/rt-masked/yes/diff} with Qwen3-4B in the \ev{split/place/yes/n} games with a
+right place, and \ev{StaleNine/rt-masked/no/diff} and \ev{StaleFour/rt-masked/no/diff} in the other
+\ev{split/place/no/n} (unadjusted, Table~\ref{tab:stale}). Within one group both arms play the same games, so a game
+that is easier in other ways helps both of them; there the difference between the two arms comes from the place. This
+does not explain the difference between the groups, because the groups are not randomised. With
+the wrong place, the first \texttt{go to} led to the changed receptacle in \ev{StaleNine/stale/firstR} games with
+Qwen3.5-9B and in \ev{StaleFour/stale/firstR} with Qwen3-4B, against \ev{StaleNine/masked/firstR} and
+\ev{StaleFour/masked/firstR} with the place hidden, so the difference between the models is not that the smaller
 one ignores the wrong place. Qwen3.5-9B also often went back to it after the game had shown that the object was not
-there (\pending{StaleNine/stale/back} games, against \pending{StaleFour/stale/back} with Qwen3-4B; descriptive, from a
+there (\ev{StaleNine/stale/back} games, against \ev{StaleFour/stale/back} with Qwen3-4B; descriptive, from a
 replay of all episodes). Each arm was played once per game, so these runs cannot show how much the results vary between
 samples.
 
@@ -409,47 +423,43 @@ the same type (\arm{random\_same\_type}), and the expert walkthroughs with the m
 (\arm{retrieved\_task}). The random arms come from \rec{332} and \rec{373}, and the plan was fixed before either run.
 The laboratory ran Qwen3-4B (\repo{data/lab/alfworld-relevance-v1/}) and a co-author Qwen3.5-9B (\rec{434},
 \repo{data/contrib/relevance-qwen35-9b-kangtegong/}); Table~\ref{tab:relevance} shows both. Similar goals beat random
-walkthroughs of the same type by \pending{RelFour/rt-same/diff} (\pending{RelFour/rt-same/ci}, adjusted for three
-comparisons) with Qwen3-4B, but only by \pending{RelNine/rt-same/diff} (\pending{RelNine/rt-same/ci}) with Qwen3.5-9B,
+walkthroughs of the same type by \ev{RelFour/rt-same/diff} (\ev{RelFour/rt-same/ci}, adjusted for three
+comparisons) with Qwen3-4B, but only by \ev{RelNine/rt-same/diff} (\ev{RelNine/rt-same/ci}) with Qwen3.5-9B,
 where by the decision table of the plan a better choice by goal is not worth it. The task type mattered on both models:
-\arm{random\_same\_type} $-$ \arm{random\_other\_type} was \pending{RelFour/same-other/diff} and
-\pending{RelNine/same-other/diff}, while walkthroughs of other types were not clearly better than filler
-(\pending{RelFour/other-placebo/diff} and \pending{RelNine/other-placebo/diff}). The lead of similar goals over the same
-type was larger on Qwen3-4B by \pending{models/rel/rt-same/diff} (\pending{models/rel/rt-same/ci}, paired by game). This
+\arm{random\_same\_type} $-$ \arm{random\_other\_type} was \ev{RelFour/same-other/diff} and
+\ev{RelNine/same-other/diff}, while walkthroughs of other types were not clearly better than filler
+(\ev{RelFour/other-placebo/diff} and \ev{RelNine/other-placebo/diff}). The lead of similar goals over the same
+type was larger on Qwen3-4B by \ev{models/rel/rt-same/diff} (\ev{models/rel/rt-same/ci}, paired by game). This
 compares two separate runs, and the two models differ in family and precision as well as in size. Neither run has an arm
 without any text, so filler is the only floor within \rec{409}.
 
 \textbf{On Qwen3.5-9B the lead of similar goals also follows the place, and walkthroughs of the right type show the
 procedure.} The plan of \rec{409} split the games by whether a similar walkthrough names a right kind of place, the same
 \ev{split/place/yes/n} and \ev{split/place/no/n} games as above. With Qwen3.5-9B, \arm{retrieved\_task} $-$
-\arm{random\_same\_type} was \pending{RelNine/rt-same/yes/diff} (\pending{RelNine/rt-same/yes/ci}) in the first group
-and \pending{RelNine/rt-same/no/diff} (\pending{RelNine/rt-same/no/ci}) in the second. The difference between the groups
-was \pending{RelNine/rt-same/gap/diff} (\pending{RelNine/rt-same/gap/ci}), against \pending{RelFour/rt-same/gap/diff}
-(\pending{RelFour/rt-same/gap/ci}) with Qwen3-4B. These groups may differ in more than the place. In the same games
+\arm{random\_same\_type} was \ev{RelNine/rt-same/yes/diff} (\ev{RelNine/rt-same/yes/ci}) in the first group
+and \ev{RelNine/rt-same/no/diff} (\ev{RelNine/rt-same/no/ci}) in the second. The difference between the groups
+was \ev{RelNine/rt-same/gap/diff} (\ev{RelNine/rt-same/gap/ci}), against \ev{RelFour/rt-same/gap/diff}
+(\ev{RelFour/rt-same/gap/ci}) with Qwen3-4B. These groups may differ in more than the place. In the same games
 \rec{357} changes only the place, and the same split of its \arm{retrieved\_task} $-$ \arm{loc\_masked} gives a
-difference of \pending{StaleNine/rt-masked/gap/diff} (\pending{StaleNine/rt-masked/gap/ci}) for Qwen3.5-9B, about half
-of the one in \rec{409}; this comparison was chosen after the results. In the \pending{RelNine/hc/n} heating and cooling
+difference of \ev{StaleNine/rt-masked/gap/diff} (\ev{StaleNine/rt-masked/gap/ci}) for Qwen3.5-9B, about half
+of the one in \rec{409}; this comparison was chosen after the results. In the \ev{RelNine/hc/n} heating and cooling
 games, walkthroughs of other types led Qwen3.5-9B to pick up the object as often as those of the same type
-(\pending{RelNine/hc/pick/other} and \pending{RelNine/hc/pick/same} games, confirmed by a replay), but the agent then
-heated or cooled an object of the target type in \pending{RelNine/hc/did/other} against \pending{RelNine/hc/did/same}
-games and won \pending{RelNine/hc/won/other} against \pending{RelNine/hc/won/same}. There the example shows the
-procedure; finding the object is not the difference. These counts were also chosen after the results, and each arm was
+(\ev{RelNine/hc/pick/other} and \ev{RelNine/hc/pick/same} games, confirmed by a replay), but the agent then
+heated or cooled an object of the target type in \ev{RelNine/hc/did/other} against \ev{RelNine/hc/did/same}
+games and won \ev{RelNine/hc/won/other} against \ev{RelNine/hc/won/same}. In the \ev{RelNine/hc/both/n}
+of these games where both random arms picked up the object, walkthroughs of other types won
+\ev{RelNine/hc/both/won/other} and those of the same type \ev{RelNine/hc/both/won/same}. There the example shows
+the procedure; finding the object is not the difference. These counts were also chosen after the results, and each
+arm was
 played once per game with one draw of random walkthroughs.
 
-% Table layout for the code that will generate it (values from the two packages and data/lab/alfworld-relevance-v1/):
-% tab:stale - columns: Qwen3-4B, Qwen3.5-9B. Rows: games won within 20 steps for none, placebo, retrieved_task,
-% loc_masked, loc_stale; then the three planned comparisons (difference, adjusted interval, gains/losses, reading);
-% then retrieved_task - loc_masked in the games with and without a right place (95%, not adjusted).
-% tab:relevance - columns: Qwen3-4B, Qwen3.5-9B. Rows: games won within 20 steps for placebo, random_other_type,
-% random_same_type, retrieved_task; then the three planned comparisons (difference, 98.3% interval, gains/losses);
-% then retrieved_task - random_same_type with and without a right place, and their difference (95%).
 \begin{table}[t]
 \centering\small
 \caption{The place test of \rec{357} on both Qwen models: games won within 20 steps, one sample per game and arm. The
 three planned comparisons are paired by game, clustered by floor plan and adjusted for three comparisons; the rows split
 by a right place are descriptive 95\% intervals, not adjusted.}
 \label{tab:stale}
-\pending{table generated from data/contrib/stale357-kangtegong-2026-12/}
+\begin{adjustbox}{max width=\textwidth}\input{generated/tab_stale.tex}\end{adjustbox}
 \end{table}
 
 \begin{table}[t]
@@ -458,7 +468,7 @@ by a right place are descriptive 95\% intervals, not adjusted.}
 (co-author run), one sample per game and arm. The three planned comparisons have 98.3\% intervals (three comparisons);
 the rows split by a right place are descriptive 95\% intervals.}
 \label{tab:relevance}
-\pending{table generated from data/lab/alfworld-relevance-v1/ and data/contrib/relevance-qwen35-9b-kangtegong/}
+\begin{adjustbox}{max width=\textwidth}\input{generated/tab_relevance.tex}\end{adjustbox}
 \end{table}
 
 A second split of the two Qwen repeats, also chosen after the results, asks how much the lead depends on familiar goals. In \ev{split/pair/no/n}
