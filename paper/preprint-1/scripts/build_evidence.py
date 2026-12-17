@@ -11,6 +11,8 @@ data/contrib/rulev2-*/{records.jsonl,hard_*_records.jsonl,self_bank.jsonl,card.j
 tools/alfworld_ladder/rule_v2/data/stale_pr_table.csv,
 data/contrib/{stale357-kangtegong-2026-12,relevance-qwen35-9b-kangtegong}/ and data/lab/alfworld-relevance-v1/per_unit.csv
 (place_tests.py, with tools/alfworld_ladder/rule_v2/src/relevance_analysis.py),
+data/contrib/{rulev2-qwen35-9b-kangtegong-seeds-1-2,masked54-qwen35-9b-kangtegong,places404-qwen35-9b-kangtegong}/ and
+data/lab/alfworld-short-v1/ (seed_places.py, with the packages' analysis.py and the laboratory's check.py),
 tools/alfworld_ladder/{v5b,v6}/data/{bank.jsonl,unit_goals.json},
 paper/preprint-1/data/{textcraft_unit_targets,double_placement_games}.csv.
 Outputs (overwritten): paper/preprint-1/derived/, tables/, figures/, manuscript/generated/.
@@ -1076,6 +1078,9 @@ def main():
     import place_tests  # Section 5: the place test of #357 and the relevance test of #409 on both Qwen models
     extra.update(place_tests.run(sys.modules[__name__], split))
 
+    import seed_places  # Section 5: two more seeds of #403, the 54 games of #448 and #404 on both Qwen models
+    extra.update(seed_places.run(sys.modules[__name__]))
+
     import repeated_runs  # post hoc: contrasts averaged over repeated runs on the same tasks
     repeats = repeated_runs.run(sys.modules[__name__], progs)
     extra.update(repeats)
@@ -1123,7 +1128,7 @@ def main():
                 "other_inputs": {f: sha256(os.path.join(REPO, f)) for f in
                                  consistency_analyses.input_files() + audit_supplement.input_files()
                                  + double_placement.input_files() + hint_split.input_files()
-                                 + repeated_runs.input_files() + place_tests.input_files()
+                                 + repeated_runs.input_files() + place_tests.input_files() + seed_places.input_files()
                                  + stopped_programs.input_files()},
                 "extra": extra, "unit_overlap": dep_matrix, "checks": CHECKS}
     write(os.path.join(OUT_DERIVED, "evidence.json"), json.dumps(evidence, indent=1, ensure_ascii=False, sort_keys=False))

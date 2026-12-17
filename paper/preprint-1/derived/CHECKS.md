@@ -1,6 +1,6 @@
 # Reproduction checks (generated)
 
-170 of 170 checks passed.
+188 of 188 checks passed.
 
 | ok | check | detail |
 |---|---|---|
@@ -150,6 +150,24 @@
 | yes | #409 Qwen3.5-9B: the replay file reproduces every episode | 1200 episodes |
 | yes | #409 Qwen3.5-9B, random_other_type: the package's replay of the heating and cooling games agrees with the records | 98, 65, 3 |
 | yes | #409 Qwen3.5-9B, random_same_type: the package's replay of the heating and cooling games agrees with the records | 98, 65, 49 |
+| yes | #403: seeds 1 and 2 have every arm on the same games, one record each, and a place label for each game | 300 games |
+| yes | #403 test 1 as printed by the package | +0.157 [+0.100, +0.213] |
+| yes | #403 test 2 as printed by the package | +0.195 [+0.076, +0.315] |
+| yes | #403 test 2 read literally as printed by the package | +0.181 [+0.043, +0.318] |
+| yes | #448: the run has loc_masked with both seeds on exactly these games | 108 records, 54 games |
+| yes | #448: first moves of retrieved_task as printed by the package | 31 and 13 |
+| yes | #448: first moves of loc_masked as printed by the package | 21 and 24 |
+| yes | #448: the reading of the rule | the named place steers the first move |
+| yes | #404 Qwen3.5-9B: summarize of the merged runner equals the package's summary.json |  |
+| yes | #404 Qwen3.5-9B: every arm has both seeds of the same games | 300 games |
+| yes | #404 Qwen3.5-9B: test 1 as printed by the package | +0.110 [+0.049, +0.171] |
+| yes | #404 Qwen3.5-9B: test 2 as printed by the package | +0.032 [-0.014, +0.078] |
+| yes | #404 Qwen3.5-9B: test 3 as printed by the package | +0.210 [+0.135, +0.285] |
+| yes | #404 Qwen3.5-9B: the drift check as printed by the package | +0.025 [-0.066, +0.116] |
+| yes | #404 Qwen3-4B (SHORT-4B): test 1 as computed by the laboratory's check.py | +18.0 points [+11.6, +24.4]  64/10 |
+| yes | #404 Qwen3-4B (SHORT-4B): test 2 as computed by the laboratory's check.py | +5.3 points [-1.6, +12.3]  49/33 |
+| yes | #404: the list of places is right in the same games for both models | 235 games |
+| yes | #448: its games are the games of #403 whose place label differs between the seeds | 54 |
 | yes | repeated runs: SELFBANK-V1, RULE-V2 and Haiku A have the same games | 300 games |
 | yes | LOOP-V1: solved tasks per arm match the package README | {'experience_memory': 246, 'placebo_loop_note': 218, 'placebo': 200, 'none': 183} |
 | yes | repeated runs: LOOP-V1 and EM7 have the same tasks | 300 tasks |
