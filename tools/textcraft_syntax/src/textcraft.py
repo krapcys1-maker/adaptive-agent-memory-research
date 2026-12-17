@@ -1,8 +1,10 @@
 """The crafting game: recipes, environment and expert player. Standard library only, deterministic.
 
 This is the project's re-implementation of TextCraft (Prasad et al. 2023, ADaPT, arXiv 2311.05772) as used in the
-measured studies TEXTCRAFT-M5-EM7 and TEXTCRAFT-LOOP-V1. The recipes are Minecraft 1.16.5 game data. They are not in
-this repository: see the README for how to fetch them. WORLD_SHA256 pins the world that they give.
+measured studies TEXTCRAFT-M5-EM7 and TEXTCRAFT-LOOP-V1, with one change: for right ingredients in wrong amounts those
+studies answered "Could not find a valid recipe". This game answers with AMOUNT, as in TEXTCRAFT-CLEAR-V1. The recipes
+are Minecraft 1.16.5 game data. They are not in this repository: see the README for how to fetch them.
+WORLD_SHA256 pins the world that they give.
 
 Rules that turn the recipe files into a world:
 
@@ -24,6 +26,8 @@ from pathlib import Path
 
 WORLD_SHA256 = "2a86532e90f451452baa26d39ed714d785ef8e5f16a2cccdc3585ab5cdf88e53"
 TASK_SALT, DISTRACTORS, MAX_DEPTH = "textcraft-m5", 4, 4          # as in the two measured studies
+AMOUNT = ("The ingredients for {item} are right but the quantities are wrong: use the quantities of its crafting command "
+          "or a whole multiple of them")                              # only for a recipe that the prompt lists
 _GET = re.compile(r"^get\s+(\d+)\s+(.+?)\s*$", re.I)
 _CRAFT = re.compile(r"^craft\s+(\d+)\s+(.+?)\s+using\s+(.+?)\s*$", re.I)
 _PART = re.compile(r"^(\d+)\s+(.+?)\s*$")
@@ -244,7 +248,8 @@ class Env:
             return refused, "recipe"
         need = {i: k * (n // recipe.count) for i, k in recipe.ingredients}
         if n < 1 or n % recipe.count or parts != need:
-            return refused, "amount"
+            shown = recipe.command() in self.task.commands
+            return (AMOUNT.format(item=item) if shown else refused), "amount"
         made = f"minecraft:{item.replace(' ', '_')}"
         if any(self.inventory.get(i, 0) < k for i, k in need.items()):
             return f"Could not find enough items to craft {made}", "missing"

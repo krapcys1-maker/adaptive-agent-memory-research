@@ -1,8 +1,9 @@
 # TextCraft: is a memory better than one sentence about commands?
 
 An agent plays a small crafting game. Two solved examples from its memory raised the share of solved games from 67% to 82%
-in our [last study](../../data/lab/textcraft-loop-v1/README.md). But the examples may only show how to write a valid
-command. **So we compare them with one sentence and two invented examples of commands.** The question, the one test and
+in an [earlier study](../../data/lab/textcraft-loop-v1/README.md), and from 81% to 90% after we made one message of the game
+[clearer](../../data/lab/textcraft-clear-v1/README.md). This kit uses the clearer game. But the examples may only show how
+to write a valid command. **So we compare them with one sentence and two invented examples of commands.** The question, the one test and
 the decision table are in [PLAN.md](PLAN.md).
 
 The work is split into **8 chunks per model**. A chunk is 127 games under four conditions = 508 episodes. Chunks are
