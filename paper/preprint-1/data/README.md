@@ -62,3 +62,17 @@ Without `--find` the script prints the three contrasts of Appendix B2 without th
 `double_placement_all_programs.csv` applies the same rule to all 1,163 `train` games of the paper's ALFWorld programs.
 It lists 32 games: the 17 above, 12 from V4, 2 from W2 and 1 from K0P. The extra column `programs` names the programs
 that use each game. `--find-all` rebuilds it. The 100 `valid_seen` games of V3 were not checked.
+
+# Programs that stopped before measuring
+
+`stopped_programs.csv` lists the programs of this line that the laboratory registered and stopped before any game had a
+recorded outcome. It is copied from the laboratory's private program record. The reasons are summaries in English.
+
+| Column | Meaning |
+|---|---|
+| `program` | laboratory program id |
+| `registered_utc`, `stopped_utc` | time of the registration and of the last stop decision |
+| `stage` | `instrument review`, `plan review` (reviewer and auditor roles) or `coordinator` (the coordinator agent) |
+| `reason` | why it stopped |
+| `followed_by` | the next program of the same series |
+| `program_record`, `stop_record` | identifiers of the two objects in the laboratory's record |

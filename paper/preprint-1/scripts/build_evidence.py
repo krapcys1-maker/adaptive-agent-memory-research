@@ -1086,6 +1086,9 @@ def main():
     import review_analyses  # analyses added in response to the reviewer roles
     extra.update(review_analyses.run(sys.modules[__name__], progs, cells))
 
+    import stopped_programs  # registered programs that stopped before any game had an outcome
+    extra.update(stopped_programs.run(sys.modules[__name__], progs))
+
     dep_tex, dep_matrix = table_dependency(progs)
     os.makedirs(OUT_TABLES, exist_ok=True)
     write(os.path.join(OUT_TABLES, "tab_programs.tex"), table_programs(progs))
@@ -1102,6 +1105,7 @@ def main():
     write(os.path.join(OUT_TABLES, "tab_qwen_rule.tex"), hint_split.table_models(sys.modules[__name__], runs))
     write(os.path.join(OUT_TABLES, "tab_hint_split.tex"), hint_split.table_split(split))
     write(os.path.join(OUT_TABLES, "tab_stale.tex"), place_tests.table_stale(extra))
+    write(os.path.join(OUT_TABLES, "tab_stopped.tex"), stopped_programs.table(sys.modules[__name__]))
     write(os.path.join(OUT_TABLES, "tab_relevance.tex"), place_tests.table_relevance(extra))
     em = next(p for p in progs if p["key"] == "EMseven")["contrasts"]
     em = {f"EMseven/{k}/{x}": v for k, c in em.items() for x, v in (("diff", f3(c["diff"])), ("ci", ci3(c["ci95"])))}
@@ -1119,7 +1123,8 @@ def main():
                 "other_inputs": {f: sha256(os.path.join(REPO, f)) for f in
                                  consistency_analyses.input_files() + audit_supplement.input_files()
                                  + double_placement.input_files() + hint_split.input_files()
-                                 + repeated_runs.input_files() + place_tests.input_files()},
+                                 + repeated_runs.input_files() + place_tests.input_files()
+                                 + stopped_programs.input_files()},
                 "extra": extra, "unit_overlap": dep_matrix, "checks": CHECKS}
     write(os.path.join(OUT_DERIVED, "evidence.json"), json.dumps(evidence, indent=1, ensure_ascii=False, sort_keys=False))
     failed = [c for c in CHECKS if not c["ok"]]

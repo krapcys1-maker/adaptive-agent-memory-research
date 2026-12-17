@@ -32,7 +32,7 @@ Legend: [x] done · [ ] open · [~] partly done · **(O)** needs the owner's dec
 - [ ] @Yusyer174, @2018cx and @kangtegong have confirmed the lines added to §9 on 2026-12-14 (#370, #374, #375), and
   @Yusyer174 has said whether the Software role for #333 is wanted.
 - [ ] The co-authors have checked the changes of 2026-12-13 (review log, D1–D21).
-- [ ] **(O)** Whether to disclose the unpublished predecessor programs that measured zero units (§4, `\ownerdecision`).
+- [x] The unpublished predecessor programs that measured zero units are disclosed (§4, §9, Appendix H, `data/stopped_programs.csv`); the maintainer decided this on 2026-12-17.
 
 ## Scope and novelty
 

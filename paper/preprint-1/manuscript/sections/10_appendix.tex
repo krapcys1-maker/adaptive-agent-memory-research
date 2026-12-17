@@ -154,6 +154,23 @@ These runs are public but are not used as evidence for the research questions:
   Table~\ref{tab:programs}.
 \end{itemize}
 
+\paragraph{Programs that stopped before measuring.} The laboratory registered \ev{stopped/n} further programs of this
+line and stopped them before any game had a recorded outcome: \ev{stopped/instrument} at the review of the instrument,
+\ev{stopped/plan} at the review of the plan and \ev{stopped/coordinator} by decision of the coordinator, an AI agent
+(Table~\ref{tab:stopped}). None was stopped because of its own results, as there were none. Results of pilots and of
+earlier programs were known at that point and shaped the next design. Pilots did play games; they set the difficulty or
+tested the instrument and are not in the table. Every chain of follow-ups ends in a program of Table~\ref{tab:programs}.
+The list is copied from the laboratory's private program record, so readers cannot check from public data that it is
+complete; the identifiers of the registration and of the stop decision are in
+\repo{paper/preprint-1/data/stopped_programs.csv}.
+\begin{table}[H]
+\centering\scriptsize
+\caption{Programs of this line that were registered and stopped before any game had a recorded outcome, in order of
+registration within each series. Dates are in UTC, program names as in Figure~\ref{fig:forest}.}
+\label{tab:stopped}
+\begin{adjustbox}{max width=\textwidth}\input{generated/tab_stopped.tex}\end{adjustbox}
+\end{table}
+
 \clearpage
 \section{Reproduction checks}
 \label{app:checks}

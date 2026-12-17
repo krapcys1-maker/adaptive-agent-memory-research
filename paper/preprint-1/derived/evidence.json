@@ -11789,7 +11789,8 @@
   "data/contrib/stale357-kangtegong-2026-12/replay_episodes.jsonl": "b8d271b37b896e910ae2e7faad453efd4fe74f097e4531b8aa3fb7f43978869f",
   "data/contrib/relevance-qwen35-9b-kangtegong/records.jsonl": "e092f5dfdddcc35329a31314c47bb25cc5b80027601d5d13c4242daa540fafa9",
   "data/contrib/relevance-qwen35-9b-kangtegong/records.jsonl.replay.jsonl": "35488d9b8d965af5633180719eca1df144cc48c9a577f62c1bbcbdb93e507050",
-  "data/contrib/relevance-qwen35-9b-kangtegong/followup_output.txt": "c5f8538f9a34ac16f1d01540aba0b6ce138714c48c52bfbfb834e2c11cfbfd3e"
+  "data/contrib/relevance-qwen35-9b-kangtegong/followup_output.txt": "c5f8538f9a34ac16f1d01540aba0b6ce138714c48c52bfbfb834e2c11cfbfd3e",
+  "paper/preprint-1/data/stopped_programs.csv": "1ebc3b02af9004634c5aa17c637cd835ffca45cc8dd51e0d3601e675d3541c71"
  },
  "extra": {
   "pooledQwen/placebo-none/diff": "-0.058",
@@ -12809,7 +12810,11 @@
   "TCS/noleak/mismatched_target-placebo/wl": "39/30",
   "checks/intervals": "65",
   "checks/all": "167",
-  "checks/other": "102"
+  "checks/other": "102",
+  "stopped/n": "14",
+  "stopped/instrument": "8",
+  "stopped/plan": "2",
+  "stopped/coordinator": "4"
  },
  "unit_overlap": {
   "VthreeQ|VthreeQ": 100,
@@ -13817,6 +13822,21 @@
    "check": "TEXTCRAFT-API-HAIKU-RT-SWAP-V1: protocol object precedes the estimated START of measurement (finished_at - work_s)",
    "ok": true,
    "detail": "protocol 116 min before the estimated start"
+  },
+  {
+   "check": "stopped programs: listed once each, with a known stage",
+   "ok": true,
+   "detail": "14 programs"
+  },
+  {
+   "check": "stopped programs: none of them has a public package",
+   "ok": true,
+   "detail": "14 programs"
+  },
+  {
+   "check": "stopped programs: every chain of follow-ups ends in a program of this report",
+   "ok": true,
+   "detail": "ALFWORLD-API-HAIKU-REP-T20-V1B, ALFWORLD-API-HAIKU-RULE-V2, ALFWORLD-LADDER-R4-V3, ALFWORLD-LADDER-R4-V5B, ALFWORLD-LADDER-R4-V6-W2, TEXTCRAFT-API-HAIKU-COMPOUND-V1B, TEXTCRAFT-M5-EM7"
   }
  ]
 }
