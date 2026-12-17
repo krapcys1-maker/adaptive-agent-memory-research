@@ -1,8 +1,8 @@
 # TEXTCRAFT-CLEAR-V1: what changes when the game explains the mistake
 
-**Short answer.** Our crafting game gave a vague answer when the agent used the right ingredients in the wrong amounts. With one clearer sentence the same agent solved more tasks in every condition: **230 instead of 191.5** of 300 without memory, **271 instead of 242** with two solved examples. Memory still helped in the clearer game: **+9.7 points** over filler text and **+13.7 points** over no memory.
+**Short answer.** Our crafting game gave a vague answer when the agent used the right ingredients in the wrong amounts. With one clearer sentence the same agent solved more tasks in all three conditions we tested: **230 instead of 191.5** of 300 without memory, **271 instead of 242** with two solved examples. Memory still helped in the clearer game: **+9.7 points** over filler text and **+13.7 points** over no memory.
 
-So part of the difficulty in our earlier TextCraft studies came from the game, not from the agent. The gain from memory does not come down to that flaw.
+So for this model part of the difficulty came from the game, not from the agent. The gain from memory does not come down to that flaw.
 
 Measured on 15–17 December 2026. Model: Qwen3-4B-Instruct-2507 (FP8), run locally. Game: TextCraft, our re-implementation with Minecraft 1.16.5 recipes, at most 50 steps. The plan and the analysis script were fixed before the first game, but they were not public.
 
@@ -15,7 +15,7 @@ The prompt lists every recipe the task needs. One recipe may say `craft 4 polish
 | old | `Could not find a valid recipe for polished diorite` |
 | clear | `The ingredients for polished diorite are right but the quantities are wrong: use the quantities of its crafting command or a whole multiple of them` |
 
-The old answer sounds as if the recipe did not exist. In the [earlier run](../textcraft-loop-v1/README.md) it was the answer to 4,191 of 18,251 moves in the three conditions used here.
+The old answer sounds as if the recipe did not exist. In the [earlier run](../textcraft-loop-v1/README.md) the agent made exactly this mistake, right ingredients and wrong amounts of a listed recipe, in 4,191 of 18,251 moves of the three conditions used here.
 
 The clear answer appears only if the recipe is listed in the prompt and the set of ingredients is exactly right. It names no number. It is also longer and repeats a rule from the prompt, so **we measured the whole sentence, not truth alone**.
 
@@ -23,7 +23,9 @@ The clear answer appears only if the recipe is listed in the prompt and the set 
 
 1. We took the recorded games of the earlier run: 300 tasks with no memory, with filler text and with two solved examples.
 2. Each game was replayed up to its first wrong amount. From there it was played on twice with the old answer and twice with the clear one, with the same two random seeds: 276 games, 1,104 continuations.
-3. A game without this mistake keeps its recorded result in both versions. All 300 tasks stay in every number. A replayed task counts as the mean of its two seeds, which is why there are halves.
+3. A game without this mistake keeps its recorded result in both versions. All 300 tasks stay in every number. A replayed task counts as the mean of its two seeds, which is why there are halves. It is also why the old-answer numbers differ a little from the earlier run, which solved 183, 200 and 246.
+
+The earlier run had a fourth condition, a warning about loops. We did not test it again, so its effect in the clearer game is unknown.
 
 ## Results
 
@@ -68,7 +70,7 @@ The clear answer appears only if the recipe is listed in the prompt and the set 
 | only with examples | 15 | 13.5 | 9 |
 | in both | 55 | 40.5 | 33 |
 
-15 of the 29 extra wins come from tasks in which neither agent made this mistake. These 180 tasks were not played again.
+15 of the 29 extra wins come from tasks in which neither agent made this mistake (18 won only with examples, 3 only with filler). In these 180 tasks neither of the two conditions was played again.
 
 ## Why, as far as the records show
 
@@ -86,7 +88,7 @@ Without memory the agent made 16.0 more wrong amounts per continuation with the 
 
 We cannot separate the parts of the sentence: the diagnosis, the reminder or the extra length. Only 82 of the 229 rescued continuations start with the right recipe, so later moves matter too.
 
-**A side effect.** Answers cut off at the token limit rose from 4.8% to 14.3% of the moves after the branch point. We do not know why. The total number of tokens still fell by 40%, because games ended sooner.
+**A side effect.** Answers cut off at the token limit rose from 4.8% to 14.3% of the moves after the branch point. We do not know why. The tokens used after the branch point still fell by 40% over the 552 continuations per version, because games ended sooner.
 
 ## How the remaining games were lost
 
@@ -112,7 +114,7 @@ In *daylight detector* the agent keeps writing "acacia slabs" where the game kno
 
 ## What we take from it
 
-- The next memory study in TextCraft uses the clearer answer.
+- New memory studies in TextCraft will use the clearer answer.
 - Before we credit a memory, we check what the game tells an agent that makes a mistake.
 
 ## Files
@@ -120,4 +122,6 @@ In *daylight detector* the agent keeps writing "acacia slabs" where the game kno
 - `per_run.csv`: one row per continuation. `branch_step` is the move with the first wrong amount.
 - `check.py`: recomputes the tables of results, stages, groups and next moves. Run `python data/lab/textcraft-clear-v1/check.py`; it needs only Python.
 
-The table of lost games comes from the full action logs, which are not public.
+The intervals on this page come from the analysis fixed before the run: 20,000 resamples of the 300 tasks with numpy (`default_rng(20261215)`, 2.5% and 97.5% quantiles). `check.py` uses 5,000 resamples and another generator, so its limits differ by up to about 0.3 points.
+
+The table of lost games and the count of 4,191 moves come from the full action logs, which are not public.
