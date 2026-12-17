@@ -20,6 +20,7 @@ retrieved_task | 199 (241) | 215 (245) | 208 (245)
   seed 1: right place in 182 of 300 games
   seed 2: right place in 182 of 300 games
 unit = a game in one seed, labels of that seed: right +0.234 (364), other +0.038 (236); difference +0.195 [+0.076, +0.315] -> confirmed (z = 2.241)
+  one row per game, seeds averaged (the plan read literally): slope of the lead on the share of seeds with a right place (0, 1/2 or 1) +0.181 [+0.043, +0.318] (z = 2.241)
   only the 246 games with the same label in both seeds, seeds averaged: right +0.239 (155), other +0.066 (91); difference +0.173 [+0.035, +0.310]
   seed 0 labels for every game (#403 asks not to reuse them), seeds averaged: right +0.190 (184), other +0.103 (116); difference +0.087 [-0.033, +0.207]
   seed 0 alone, its own labels (95%): right +0.212 (184), other +0.017 (116); difference +0.195 [+0.082, +0.307]
@@ -28,8 +29,13 @@ unit = a game in one seed, labels of that seed: right +0.234 (364), other +0.038
 
 == Descriptive: games whose label differs between seeds 1 and 2 (the same game, other walkthroughs)
 54 games; lead in the seed with a right place minus the lead in the other seed: +0.259 [+0.052, +0.466] (95%, clustered)
-  retrieved_task wins: seed with a right place 37, other seed 27
-  type_rule wins: seed with a right place 26, other seed 30
+  all (54 games), wins in the seed with a right place / in the other seed: none 22 / 17, placebo 17 / 17, type_rule 26 / 30, retrieved_task 37 / 27
+  first walkthrough the same in both seeds (26 games), wins in the seed with a right place / in the other seed: none 10 / 8, placebo 8 / 9, type_rule 14 / 15, retrieved_task 16 / 15
+  first walkthrough changes (28 games), wins in the seed with a right place / in the other seed: none 12 / 9, placebo 9 / 8, type_rule 12 / 15, retrieved_task 21 / 12
+  none: the first prompt is the same in both seeds in 54 of 54 games
+  placebo: the first prompt is the same in both seeds in 5 of 54 games
+  type_rule: the first prompt is the same in both seeds in 4 of 54 games
+  retrieved_task: the first prompt is the same in both seeds in 0 of 54 games
 
 == Descriptive: the same outcome in different seeds (won within 20 steps or not, 300 games)
 arm | seeds 1 and 2 agree | all three seeds agree | seed 0 won, lost in both new seeds | seed 0 lost, won in both
@@ -41,6 +47,12 @@ games that retrieved_task gains over type_rule in all three seeds: 22; loses in 
 
 == Descriptive: within 50 steps, seeds 1 and 2 averaged (95%)
 retrieved_task - type_rule: +0.092 [+0.052, +0.132]
+
+== Descriptive: retrieved_task against filler and against no memory, seeds 1 and 2 averaged (95%)
+within 20 steps, retrieved_task - placebo: +0.317 [+0.254, +0.379]
+within 20 steps, retrieved_task - none: +0.297 [+0.237, +0.356]
+within 50 steps, retrieved_task - placebo: +0.233 [+0.168, +0.298]
+within 50 steps, retrieved_task - none: +0.240 [+0.178, +0.302]
 
 == Descriptive: answers per step (cut off by the token limit; untagged and not cut off)
 arm | seed 1 cut off | seed 1 untagged | seed 2 cut off | seed 2 untagged

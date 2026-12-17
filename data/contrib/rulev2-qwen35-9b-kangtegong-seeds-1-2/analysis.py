@@ -13,8 +13,9 @@ for two tests (z = 2.241).
 1. `retrieved_task` - `type_rule`, the two seeds averaged within each game.
 2. The same lead where a shown walkthrough points to a right kind of place, minus the lead in the other games. The
    place is computed again for every seed (#403). A game can point to a right place in one seed and not in the other,
-   so the unit of test 2 is a game in one seed; both seeds of a game are in the same cluster. Two other ways to
-   combine the seeds, and the seed 0 labels, are printed below it.
+   so the unit of test 2 is a game in one seed; both seeds of a game are in the same cluster. Other ways to combine
+   the seeds, and the seed 0 labels, are printed below it. One of them is the literal reading of the plan (one row
+   per game), suggested in the review of #446.
 """
 import collections
 import csv
@@ -90,6 +91,15 @@ def gap(units, d, label, z):
     return my, len(yes), mn, len(no), m, lo, hi
 
 
+def slope(units, d, x, z):
+    """Least-squares slope of d on x, with a clustered interval from the influence scores of the slope."""
+    n = len(units)
+    xb, db = sum(x[u] for u in units) / n, sum(d[u] for u in units) / n
+    sxx = sum((x[u] - xb) ** 2 for u in units)
+    b = sum((x[u] - xb) * (d[u] - db) for u in units) / sxx
+    return mean_ci([(u, b + n * (x[u] - xb) * (d[u] - db - b * (x[u] - xb)) / sxx) for u in units], z)
+
+
 def fmt(m, lo, hi):
     return f"{m:+.3f} [{lo:+.3f}, {hi:+.3f}]"
 
@@ -138,6 +148,9 @@ def main():
     my, ny, mn, nn, m, lo, hi = gap(units, d, lab, Z2)
     print(f"unit = a game in one seed, labels of that seed: right {my:+.3f} ({ny}), other {mn:+.3f} ({nn}); "
           f"difference {fmt(m, lo, hi)} -> {'confirmed' if lo > 0 else 'not confirmed'} (z = 2.241)")
+    share = {g: (right[1][g] + right[2][g]) / 2 for g in games}
+    print(f"  one row per game, seeds averaged (the plan read literally): slope of the lead on the share of seeds "
+          f"with a right place (0, 1/2 or 1) {fmt(*slope(games, avg, share, Z2))} (z = 2.241)")
     agree = [g for g in games if right[1][g] == right[2][g]]
     my, ny, mn, nn, m, lo, hi = gap(agree, avg, {g: right[1][g] for g in agree}, Z2)
     print(f"  only the {len(agree)} games with the same label in both seeds, seeds averaged: right {my:+.3f} ({ny}), "
@@ -157,9 +170,17 @@ def main():
     diff = [(g, lead[yes_s[g]][g] - lead[no_s[g]][g]) for g in disc]
     print(f"{len(disc)} games; lead in the seed with a right place minus the lead in the other seed: "
           f"{fmt(*mean_ci(diff, Z95))} (95%, clustered)")
-    for a in ("retrieved_task", "type_rule"):
-        print(f"  {a} wins: seed with a right place {sum(w[yes_s[g]][a][g] for g in disc)}, "
-              f"other seed {sum(w[no_s[g]][a][g] for g in disc)}")
+    same_first = [g for g in disc if shown[1][g][0] == shown[2][g][0]]
+    for name, gs in (("all", disc), ("first walkthrough the same in both seeds", same_first),
+                     ("first walkthrough changes", [g for g in disc if g not in same_first])):
+        print(f"  {name} ({len(gs)} games), wins in the seed with a right place / in the other seed: "
+              + ", ".join(f"{a} {sum(w[yes_s[g]][a][g] for g in gs)} / {sum(w[no_s[g]][a][g] for g in gs)}"
+                          for a in ARMS))
+    for a in ARMS:
+        sha = {s: {game(r["unit"]): r["metrics"]["prompt_sha256_step0"] for r in recs[s] if r["arm"] == a}
+               for s in SEEDS}
+        print(f"  {a}: the first prompt is the same in both seeds in {sum(sha[1][g] == sha[2][g] for g in disc)} "
+              f"of {len(disc)} games")
 
     print("\n== Descriptive: the same outcome in different seeds (won within 20 steps or not, 300 games)")
     print("arm | seeds 1 and 2 agree | all three seeds agree | seed 0 won, lost in both new seeds | "
@@ -178,6 +199,12 @@ def main():
     print("\n== Descriptive: within 50 steps, seeds 1 and 2 averaged (95%)")
     lead50 = {s: {g: w50[s]["retrieved_task"][g] - w50[s]["type_rule"][g] for g in games} for s in SEEDS}
     print(f"retrieved_task - type_rule: {fmt(*mean_ci([(g, (lead50[1][g] + lead50[2][g]) / 2) for g in games], Z95))}")
+
+    print("\n== Descriptive: retrieved_task against filler and against no memory, seeds 1 and 2 averaged (95%)")
+    for limit, ww in ((20, w), (50, w50)):
+        for b in ("placebo", "none"):
+            d = [(g, sum(ww[s]["retrieved_task"][g] - ww[s][b][g] for s in SEEDS) / 2) for g in games]
+            print(f"within {limit} steps, retrieved_task - {b}: {fmt(*mean_ci(d, Z95))}")
 
     print("\n== Descriptive: answers per step (cut off by the token limit; untagged and not cut off)")
     print("arm | " + " | ".join(f"seed {s} cut off | seed {s} untagged" for s in SEEDS))

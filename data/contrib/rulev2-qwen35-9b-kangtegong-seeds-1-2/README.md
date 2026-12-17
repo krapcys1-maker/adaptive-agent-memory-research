@@ -6,9 +6,11 @@ The four arms of [#403](https://github.com/krapcys1-maker/adaptive-agent-memory-
 
 **Short answer.** Both tests of #403 are confirmed. Two walkthroughs beat the rule card by +0.157 [+0.100, +0.213],
 seeds averaged. The lead is larger where a shown walkthrough points to a right kind of place, by +0.195
-[+0.076, +0.315], with the place computed for each seed as #403 asks. The seed also changes which walkthroughs are
-shown, and in 54 games only one of the two seeds shows a right place. In the same game, the walkthroughs did better in
-that seed (37 against 27 wins), while the rule card did not (26 against 30). An easier game cannot explain that part.
+[+0.076, +0.315], with the place computed for each seed as #403 asks. Read literally, with one row per game, the plan
+gives +0.181 [+0.043, +0.318], also confirmed (see below). The seed also changes which walkthroughs are shown, and in
+54 games only one of the two seeds shows a right place. In the same game, the walkthroughs did better in that seed
+(37 against 27 wins), while the rule card did not (26 against 30). An easier game cannot explain that part, but the
+place is not the only thing that changes there, and part of it can be luck.
 
 ## Games won
 
@@ -30,6 +32,7 @@ tests (z = 2.241). Seed 0 suggested the questions and is shown next to them, not
 |---|---|---|
 | 1. `retrieved_task` − `type_rule`, seeds averaged within each game | +0.157 [+0.100, +0.213] | confirmed |
 | 2. The same lead where a shown walkthrough points to a right kind of place, minus the lead elsewhere | +0.195 [+0.076, +0.315] | confirmed |
+| 2, one row per game (the plan read literally) | +0.181 [+0.043, +0.318] | confirmed |
 
 #403 expected about +0.14 for test 1, and for test 2 about +0.15 if examples show where to look and about 0 if the
 split was luck.
@@ -62,7 +65,10 @@ object of the tested game's target type at the start (the labels as corrected in
 **One choice the plan did not make.** #403 averages the two seeds within each game, but a game can have a right place
 in one seed and not in the other (54 of 300 games). For test 2 the unit is therefore a game in one seed, with that
 seed's label; both seeds of a game are in the same cluster. I chose this when writing the analysis, after the run.
-`analysis.py` prints two other ways next to it:
+
+Read literally, the plan keeps one row per game. Then a game's label is the share of seeds that show a right place (0,
+½ or 1), and test 2 is the slope of the averaged lead on that share: +0.181 [+0.043, +0.318] (z = 2.241), also
+confirmed. This reading was suggested in the review of #446. `analysis.py` prints two more ways next to it:
 
 | Test 2, other ways | Lead with a right place | Elsewhere | Difference (z = 2.241) |
 |---|---:|---:|---|
@@ -77,9 +83,23 @@ walkthroughs that were shown, not only the game.
 
 Descriptive, chosen after the results. In the 54 games where only one seed shows a right place, the lead in that seed
 minus the lead in the other seed is +0.259 [+0.052, +0.466] (95%, clustered). `retrieved_task` won 37 of these games
-in the seed with a right place and 27 in the other. `type_rule` sees no walkthrough and won 26 and 30. The game, the
-model and the rule card are the same in both seeds, so here the difference does not come from easier games. It can
-still come from other differences between the shown walkthroughs, and 54 games are few.
+in the seed with a right place and 27 in the other. `type_rule` sees no walkthrough and won 26 and 30. The game and
+the model are the same in both seeds, so here the difference does not come from easier games.
+
+The place is not the only thing that changes, though (points from the review of #446):
+
+| 54 games, wins in the seed with a right place / in the other seed | Games | `none` | `placebo` | `type_rule` | `retrieved_task` |
+|---|---:|---:|---:|---:|---:|
+| all | 54 | 22 / 17 | 17 / 17 | 26 / 30 | 37 / 27 |
+| the first walkthrough is the same in both seeds | 26 | 10 / 8 | 8 / 9 | 14 / 15 | 16 / 15 |
+| the first walkthrough changes | 28 | 12 / 9 | 9 / 8 | 12 / 15 | 21 / 12 |
+
+- Most of the difference comes from the games in which the first walkthrough changes, so it can come from other
+  differences between the shown walkthroughs, not only from the place.
+- `none` has the same prompt in both seeds and still won 22 against 17, so part of it can be luck.
+- The rule text is the same in both seeds, but its padding is not: the first prompt of `type_rule` is the same in both
+  seeds in only 4 of the 54 games.
+- 54 games are few.
 
 ## How much one run moves
 
@@ -97,6 +117,8 @@ Games with the same outcome (won within 20 steps or not), of 300:
 ## Other descriptive numbers
 
 - Within 50 steps, `retrieved_task` − `type_rule` is +0.092 [+0.052, +0.132] (seeds averaged, 95%).
+- `retrieved_task` against filler and against no memory, seeds averaged (95%): +0.317 [+0.254, +0.379] and
+  +0.297 [+0.237, +0.356] within 20 steps, +0.233 [+0.168, +0.298] and +0.240 [+0.178, +0.302] within 50.
 - Answers cut off by the 2,048-token limit, per step: 0.109 and 0.106 (`none`), 0.110 and 0.113 (`placebo`),
   0.122 and 0.125 (`type_rule`), 0.128 and 0.135 (`retrieved_task`) in seeds 1 and 2. Untagged answers that were not
   cut off: at most 0.0007 per step.
@@ -108,7 +130,7 @@ Games with the same outcome (won within 20 steps or not), of 300:
 - **One model.** Qwen3.5-9B, thinking off, as in #399.
 - **The groups of test 2 are not randomised.** The 54 games above are the closest this run gets to a fair comparison.
   #357 changes only the place and tests it directly.
-- **The unit of test 2** was chosen after the run (see above). All three ways are printed.
+- **The unit of test 2** was chosen after the run (see above). All four ways are printed.
 
 ## Setup
 
