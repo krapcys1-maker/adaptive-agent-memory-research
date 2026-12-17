@@ -1,0 +1,57 @@
+== Checks
+records 600, distinct 600, equal to the batch (600 jobs): True, with an error: 0, seeds [0]
+  model: this run ['Qwen/Qwen3.5-9B'], #399 ['Qwen/Qwen3.5-9B']
+  prompt: this run ['v6'], #399 ['v6']
+  max_steps: this run ['50'], #399 ['50']
+  t_star: this run ['20'], #399 ['20']
+  temperature: this run ['0.7'], #399 ['0.7']
+  history_length: this run ['50'], #399 ['50']
+place lists in the records equal data/place_lists.json: 600/600
+largest |block length - retrieved_task length| / retrieved_task length: 0.0080 (the plan allows 0.03)
+#399 records used: 1200, arms ['none', 'placebo', 'retrieved_task', 'type_rule'], seeds [0]
+
+== Games won, of 300 (20 steps; 50 steps in brackets)
+  none             109 ( 166)  #399
+  placebo          121 ( 167)  #399
+  type_rule        158 ( 218)  #399
+  retrieved_task   199 ( 241)  #399
+  places_only      130 ( 170)  this run
+  rule_places      198 ( 233)  this run
+
+== The three contrasts of the plan on seed 0 alone (z = 2.394, as in the plan; descriptive)
+  rule_places - type_rule                          +0.133 [+0.054, +0.212]  positive     at 50 steps +0.050 [-0.003, +0.103]
+  rule_places - (type_rule + retrieved_task) / 2   +0.065 [+0.002, +0.128]  positive     at 50 steps +0.012 [-0.028, +0.052]
+  rule_places - places_only                        +0.227 [+0.146, +0.308]  positive     at 50 steps +0.210 [+0.126, +0.294]
+  the outcome table of the plan would read: the list closes more than half of the gap: mainly places
+  retrieved_task - rule_places                     +0.003 [-0.051, +0.058] (95%)
+  places_only - placebo                            +0.030 [-0.017, +0.077] (95%)
+  places_only - type_rule                          -0.093 [-0.154, -0.033] (95%)
+
+== By the list (95%): it names a kind of place that holds the object at the start (right), or not, or there is no list (wrong or missing)
+  list right, rule_places - type_rule                        n 235  +0.191 [+0.119, +0.264]
+  list right, rule_places - (type_rule + retrieved_task) / 2 n 235  +0.113 [+0.055, +0.171]
+  list right, rule_places - places_only                      n 235  +0.281 [+0.203, +0.359]
+  list wrong or missing, rule_places - type_rule                        n  65  -0.077 [-0.186, +0.032]
+  list wrong or missing, rule_places - (type_rule + retrieved_task) / 2 n  65  -0.108 [-0.211, -0.005]
+  list wrong or missing, rule_places - places_only                      n  65  +0.031 [-0.081, +0.143]
+
+== The sharper check of the plan, seed 0 (95%): rule_places - retrieved_task where only the list or only the shown walkthroughs point to a right kind of place
+  list right, walkthroughs wrong             n  67  +0.209 [+0.072, +0.346]  games gained / lost 17 / 3
+  list wrong or missing, walkthroughs right  n  16  -0.312 [-0.596, -0.029]  games gained / lost 1 / 6
+
+== take commands for the target within 20 steps (the game can refuse one)
+  arm | failed | failed, no take command for the target | take command by step 5
+  none | 191 | 107 | 110 / 300 = 0.367
+  placebo | 179 | 102 | 118 / 300 = 0.393
+  type_rule | 142 | 88 | 138 / 300 = 0.460
+  retrieved_task | 101 | 56 | 180 / 300 = 0.600
+  places_only | 170 | 53 | 165 / 300 = 0.550
+  rule_places | 102 | 46 | 197 / 300 = 0.657
+
+== Answer format per step (cut off by the token limit; untagged and not cut off)
+  none | 0.105 | 0.0001
+  placebo | 0.120 | 0.0001
+  type_rule | 0.131 | 0.0004
+  retrieved_task | 0.145 | 0.0002
+  places_only | 0.144 | 0.0001
+  rule_places | 0.122 | 0.0002
