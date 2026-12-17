@@ -1,0 +1,427 @@
+{
+  "schema": "textcraft-api-compound-pilot-rule/2",
+  "written_at": "2026-12-08T17:26:37.649644+00:00",
+  "written_before": "the first episode of the main program TEXTCRAFT-API-HAIKU-COMPOUND-V1B: V1B is not registered and no main episode of TEXTCRAFT-API-HAIKU-COMPOUND-V1 exists (halted at the instrument review, units_used 0)",
+  "pilot_program": "TEXTCRAFT-API-HAIKU-COMPOUND-PILOT",
+  "pilot_experiment": "textcraft-api-haiku-compound-pilot",
+  "program": "TEXTCRAFT-API-HAIKU-COMPOUND-V1B",
+  "experiment": "textcraft-api-haiku-compound-v1b",
+  "model": "claude-haiku-5-5",
+  "gen": {
+    "salt": "textcraft-api-compound-v1",
+    "depths": [
+      3,
+      4
+    ],
+    "cal_fraction": 0.3,
+    "n_distractors": 30,
+    "base_factor": "1.25",
+    "n_s1_per_rung": 20,
+    "n_extra": 20,
+    "n_s2": 40,
+    "n_main": 300,
+    "max_uses": null,
+    "step_cap": 80,
+    "max_draws": 400
+  },
+  "targets": {
+    "calibration": [
+      "barrel",
+      "black bed",
+      "blue banner",
+      "blue bed",
+      "composter",
+      "cyan carpet",
+      "dispenser",
+      "enchanting table",
+      "granite slab",
+      "jack o lantern",
+      "light blue carpet",
+      "lime bed",
+      "lime concrete powder",
+      "lodestone",
+      "mossy stone brick wall",
+      "orange banner",
+      "pink banner",
+      "polished diorite slab",
+      "polished granite stairs",
+      "purple bed",
+      "rabbit stew",
+      "red carpet",
+      "repeater",
+      "warped pressure plate",
+      "warped sign"
+    ],
+    "main": [
+      "andesite stairs",
+      "andesite wall",
+      "black carpet",
+      "blue carpet",
+      "bookshelf",
+      "brown banner",
+      "brown bed",
+      "carrot on a stick",
+      "chest minecart",
+      "chiseled nether bricks",
+      "crimson door",
+      "crimson sign",
+      "crossbow",
+      "cyan bed",
+      "dark prismarine slab",
+      "dark prismarine stairs",
+      "daylight detector",
+      "ender chest",
+      "gray banner",
+      "gray carpet",
+      "gray stained glass",
+      "gray stained glass pane",
+      "gray wool",
+      "green banner",
+      "green bed",
+      "green carpet",
+      "hopper minecart",
+      "lantern",
+      "lectern",
+      "light blue banner",
+      "light blue bed",
+      "light gray banner",
+      "lime banner",
+      "lime carpet",
+      "lime stained glass",
+      "lime stained glass pane",
+      "lime terracotta",
+      "magenta bed",
+      "magenta carpet",
+      "mossy stone brick slab",
+      "mossy stone brick stairs",
+      "mushroom stew",
+      "pink bed",
+      "polished andesite slab",
+      "polished blackstone brick slab",
+      "polished diorite stairs",
+      "purple carpet",
+      "purple concrete powder",
+      "purple stained glass pane",
+      "purple wool",
+      "purpur pillar",
+      "red bed",
+      "shulker box",
+      "trapped chest",
+      "warped door",
+      "warped fence gate",
+      "warped slab",
+      "warped trapdoor",
+      "writable book",
+      "yellow banner"
+    ],
+    "n_calibration": 25,
+    "n_main": 60
+  },
+  "stage1": {
+    "set": "s1",
+    "arm": "none",
+    "seed": 0,
+    "configs": [
+      "R2b1.25",
+      "R3b1.25",
+      "R4b1.25"
+    ],
+    "window": [
+      0.3,
+      0.7
+    ],
+    "choose": "the config whose none solve rate is closest to 0.5 inside the window (tie: the higher rung) -> stage 2 on it",
+    "outside_window": {
+      "all_above": "extra round x_R4b1.00 (R4, budget 1.0x)",
+      "all_below": "extra round x_R2b1.50 (R2, budget 1.5x)",
+      "straddle": "stage 2 on the config closest to 0.5 (tie: the higher rung)"
+    }
+  },
+  "extra_round": {
+    "sets": [
+      "x_R4b1.00",
+      "x_R2b1.50"
+    ],
+    "arm": "none",
+    "once": true,
+    "window": [
+      0.3,
+      0.7
+    ],
+    "inside": "stage 2 on the same config",
+    "outside": "NO-GO"
+  },
+  "stage2": {
+    "arms": [
+      "none",
+      "placebo"
+    ],
+    "seed": 0,
+    "mean_window": [
+      0.25,
+      0.75
+    ],
+    "arm_window": [
+      0.15,
+      0.85
+    ],
+    "truncated_answer_share_max": 0.02,
+    "truncated_answer_share": "answers with stop_reason max_tokens (empty text included) / all API answers of the stage-2 records (metrics.api_stop_reasons)",
+    "truncated_above": "GO with max_tokens 4096 (explicit change of the main program; no re-pilot, recorded as a limitation)",
+    "otherwise": "NO-GO"
+  },
+  "validity": {
+    "refusal_share_max": 0.05,
+    "untagged_not_truncated_per_step_max": 0.1,
+    "complete": "exactly one record per (unit, arm) of the set, seed 0, metrics.model = metrics.api_model = claude-haiku-5-5, metrics.compound"
+  },
+  "main": {
+    "n_max": 300,
+    "n_min": 228,
+    "n_rule": "n = min(300, floor(18 / unit_cost)); unit_cost = mean api_usd(none) + 3 x mean api_usd(placebo) over the stage-2 records; n < n_min -> NO-GO",
+    "n_min_source": "lab aamr_coord.autolab.experiment.calibrate / choose_n, k = 2 treatments, SESOI 0.12, discordance 0.35, power 0.80: 228 is the smallest passing n, and every n in 228..300 passes at n_sim 1500 and 2000 (checked 2026-12-08, lab main 779cc51); 191 (textbook single test) fails at 0.739",
+    "units": "the first n units of main_<config> (generation order)"
+  },
+  "target_reuse": {
+    "decision": "balanced reuse of targets instead of the plan's '<= 3 units per target' (coordinator, 2026-12-08)",
+    "why": "85 depth-3/4 test targets = 255 target slots at <= 3 uses; stage 1 alone needs 180, a powered main run 400-1200",
+    "rule": "least-used targets first, max - min uses <= 2 on every execution path and on every main prefix from n_min; no cap; realised maxima per set in data/compound/manifest.json",
+    "sensitivity_preregistered": [
+      "leave-one-target-out jackknife of every registered contrast (SE_J, mean +- 1.96 SE_J)",
+      "target-clustered 95% CI of every registered contrast: cluster bootstrap over targets with product weights (multi-membership), 2000 resamples, percentile, seed 20261208"
+    ],
+    "role": "binding for EVERY label (B122 plan v1b, compound_analysis.final_label, revision V1B after the lab's instrument review of V1): practical/positive need target-cluster lower bounds > -0.05 for experience_memory - none (else inconclusive) and > 0 for experience_memory - placebo and experience_memory - mismatched_target (else dependence-sensitive), practical also >= SESOI 0.12 for experience_memory - placebo (else positive); equivalent needs the clustered CI of experience_memory - placebo inside (-0.12, 0.12), negative its clustered upper bound < 0 (else dependence-sensitive, inconclusive in the decision table); the jackknife is descriptive only (conservative: SE inflated by about sqrt(targets per unit) under independence)",
+    "tool": "python -m textcraft_api.compound_analysis --records <raw.jsonl> --units <units_main_<cfg>.json> --lab-label <practical|positive|equivalent|negative|inconclusive: label of the lab verdict>"
+  },
+  "verdict": {
+    "engine": "the lab's experiment.analyze (the envelope registers no analysis of its own, A14-C1); the reported label: compound_analysis.final_label on the target-cluster bootstrap CIs",
+    "label_rule": {
+      "interval": "ci95_target_cluster_bootstrap of compound_analysis (target-cluster bootstrap, 2000, seed 20261208)",
+      "practical": "lab practical AND every positive condition AND lower(experience_memory - placebo) >= 0.12; lab practical with lower < 0.12 -> positive",
+      "positive": "lab positive or practical AND lower(experience_memory - none) > -0.05 (else inconclusive) AND lower > 0 for experience_memory - placebo and experience_memory - mismatched_target (else dependence-sensitive)",
+      "equivalent": "lab equivalent AND -0.12 < lower and upper < 0.12 for experience_memory - placebo (else dependence-sensitive)",
+      "negative": "lab negative AND upper(experience_memory - placebo) < 0 (else dependence-sensitive)",
+      "inconclusive": "lab inconclusive; dependence-sensitive is inconclusive in the decision table",
+      "missing_interval": "never satisfies a condition"
+    },
+    "positive_requires": "the lab's positive or practical state AND target-cluster lower bounds > -0.05 for experience_memory - none (else inconclusive) and > 0 for experience_memory - placebo and experience_memory - mismatched_target (else dependence-sensitive)",
+    "else": "dependence-sensitive (inconclusive in the decision table)"
+  },
+  "b122_plan": {
+    "file": "plan/b122-compound-v1b.json",
+    "sha256_at_freeze": "841f585f99a8fa04523642ba42dbfec28d8938026b7c94254bfa0b0804c3b540",
+    "preregistration_sha256": "63da6b0cfee7631a9f50cb4150ae4f3273cc42c15d338478123b55aea9edbbb3",
+    "preregistration": "every field of the plan but critique"
+  },
+  "sets": {
+    "main_R2b1.25": {
+      "file": "data/compound/units_main_R2b1.25.json",
+      "sha256": "618050ac8f5321d1600b4d34b590473a9e616e5a7481f6e2246d51f95efbe585",
+      "n": 300,
+      "stage": "main",
+      "config": "R2b1.25",
+      "max_uses": 10
+    },
+    "main_R2b1.50": {
+      "file": "data/compound/units_main_R2b1.50.json",
+      "sha256": "ce6f55282b289f3b5dd5a8f82a47210dc64395b87bfdf3e3a2ecf62eff125a22",
+      "n": 300,
+      "stage": "main",
+      "config": "R2b1.50",
+      "max_uses": 10
+    },
+    "main_R3b1.25": {
+      "file": "data/compound/units_main_R3b1.25.json",
+      "sha256": "f5fa7f287eb9df89857f8e349dce8b3b73ed8c19f1b9b3f85f11c1bbb34177e3",
+      "n": 300,
+      "stage": "main",
+      "config": "R3b1.25",
+      "max_uses": 15
+    },
+    "main_R4b1.00": {
+      "file": "data/compound/units_main_R4b1.00.json",
+      "sha256": "395f2d36f4dba2bc930d44b534fd4b7d55915a0078bf080c2e6a726d6ea8dbe9",
+      "n": 300,
+      "stage": "main",
+      "config": "R4b1.00",
+      "max_uses": 20
+    },
+    "main_R4b1.25": {
+      "file": "data/compound/units_main_R4b1.25.json",
+      "sha256": "332a255c88de83d6e9b6082efd2c4c583c6b4fcf96f77031a127e8c060e8923a",
+      "n": 300,
+      "stage": "main",
+      "config": "R4b1.25",
+      "max_uses": 20
+    },
+    "s1": {
+      "file": "data/compound/units_s1.json",
+      "sha256": "2c2584960781d4275516b6f013d6396e28d7b334ba17ee2d75df6b4a10ef832e",
+      "n": 60,
+      "stage": "s1",
+      "config": null,
+      "max_uses": 8
+    },
+    "s2_R2b1.25": {
+      "file": "data/compound/units_s2_R2b1.25.json",
+      "sha256": "19d1af70f498889fbb45c22139a5f11f831ac5136e55dad34087b8c68f002226",
+      "n": 40,
+      "stage": "s2",
+      "config": "R2b1.25",
+      "max_uses": 11
+    },
+    "s2_R2b1.50": {
+      "file": "data/compound/units_s2_R2b1.50.json",
+      "sha256": "d23842974029fa18ede45783fc59e078a428344d51f0c426438787b2b0aa2625",
+      "n": 40,
+      "stage": "s2",
+      "config": "R2b1.50",
+      "max_uses": 13
+    },
+    "s2_R3b1.25": {
+      "file": "data/compound/units_s2_R3b1.25.json",
+      "sha256": "421ad017d8611afa4041df0f128a8d728d0ffe5fdd281e2e8778da1d61d7cc9f",
+      "n": 40,
+      "stage": "s2",
+      "config": "R3b1.25",
+      "max_uses": 12
+    },
+    "s2_R4b1.00": {
+      "file": "data/compound/units_s2_R4b1.00.json",
+      "sha256": "e477ede3151a2e7b520604606b00c8ef66658920e04ddb905d450f123ac04c1d",
+      "n": 40,
+      "stage": "s2",
+      "config": "R4b1.00",
+      "max_uses": 17
+    },
+    "s2_R4b1.25": {
+      "file": "data/compound/units_s2_R4b1.25.json",
+      "sha256": "d11300e271636e49a93933318bfab5952b580e6b321ac608c9449470e9b3bc90",
+      "n": 40,
+      "stage": "s2",
+      "config": "R4b1.25",
+      "max_uses": 14
+    },
+    "x_R2b1.50": {
+      "file": "data/compound/units_x_R2b1.50.json",
+      "sha256": "d0b05bc7ef2764f323550309ded7d188f094e0e8e49275382c61c3b0b0f0020b",
+      "n": 20,
+      "stage": "x",
+      "config": "R2b1.50",
+      "max_uses": 9
+    },
+    "x_R4b1.00": {
+      "file": "data/compound/units_x_R4b1.00.json",
+      "sha256": "2b1c61a33e7699607909f2f0215364eab377deba8a5391e33681e57d07c39dba",
+      "n": 20,
+      "stage": "x",
+      "config": "R4b1.00",
+      "max_uses": 11
+    }
+  },
+  "bound_sha256": {
+    "textcraft_m5/__init__.py": "7fd9aa4b481f6778877605936f97cbf22b6bbaafd0132ae5947ef39480a38fec",
+    "textcraft_m5/agent.py": "fb2f4895cf08c34e8bade6b20c18c301b18c716ab314eba796c1f95d437a6b91",
+    "textcraft_m5/action_tag.py": "b58c65409bf63b262103ae877d5e699c7bb032ddcc2ced21bd543fa6cfc49f9f",
+    "textcraft_m5/arms.py": "86649311ec83645546552de649a13428dc03342e196018cb3fe16cf9fb48cf8b",
+    "textcraft_m5/env.py": "0ec24b309965d0204d9190c42c77595b67066a161e570997393339424bd9724a",
+    "textcraft_m5/instrument_render.py": "1337945929ce377df52d6527b916f423a10da0f58a479deeecb18faf4cdaabce",
+    "textcraft_m5/pins.py": "934338de51c5c1149eb1d9aa319e9e21164d2d3adc18318f6e7fef07611c51a5",
+    "textcraft_m5/pool.py": "4e1a5868a2f10d489219dd14bb1fa993229e97153dc6a85632019d474fb04dbb",
+    "textcraft_m5/recipes.py": "6bcda53e69575cfcc56bef48f36705197e86c770f3aa5558749ceacb8cb92f89",
+    "textcraft_m5/solver.py": "deb601fbd498fa50063a80da107ea140e2d50cfe4cc7d5a55ccfb8fa5277d905",
+    "instrument/placebo.txt": "4b6d02432ff4e0db6c6a312cbab11f09c8e943584be1ed4cc0c3472f53ea7cea",
+    "textcraft_api/__init__.py": "71ff6921e43f5100c0549574aab724de78293801d7d3c802f53a8e0650d95ad1",
+    "textcraft_api/agent.py": "37c616b4d066493406eb0121404530d7e740c3bb7b2d4807b2a8b5a6d516667b",
+    "textcraft_api/anthropic_client.py": "fb4a55bef7e92c7f06b0323516ac54f2f0794a506780411bb89c91ad58d97167",
+    "textcraft_api/tokenizer.py": "7ab640c6b60f50d13211b7a545de996de5ead6fbcb1124516561505572e5fdf7",
+    "instrument/qwen3_tokenizer.json": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+    "textcraft_api/compound.py": "ec80cec410d85e4ac316bf8f1c03cf3330bf638db2a87b41e296ea2eca02df9e",
+    "textcraft_api/compound_agent.py": "8d52c7f3ad8acfb3befb98708fccf45bd01170851bcb9fb3f2abd5d3445c1f1a",
+    "textcraft_api/compound_envelope.py": "fd9d18159a30b79b05c7c0f422978e644182b9b4744d48f4fc906e5dc1d70322",
+    "textcraft_api/make_envelope.py": "f55f96f551f42d06ee39e0958b66c7a0d88836f41423c78f598bd7da6425fb8b",
+    "textcraft_api/compound_analysis.py": "e945e4bf09d276381540ed8edd1c59436262489e0c0fdbb2aa31b34753f8e110",
+    "data/compound/manifest.json": "04686bfb0c26fbfa9f1dae9484de102e46f5c3d951651387db2612dcd528e1f6",
+    "pilot/compound_rule.json": "6a365edf1ec05daba7b9ba9a49df85727f9892e4d655fd659b11cf204c3f0a79",
+    "pilot/compound/state.json": "5ca433941c54e0f31f26cd5b266634ba75bae73edee3bc4d060925d7df1c0045",
+    "pilot/compound/result_s1.json": "e276b9b6c243200ab77ab281477a8787cbee362d76edae36706b49828da5d9dd",
+    "pilot/compound/result_s2_R2b1.25.json": "1d09394667512ed9641b52a53f6da5c59dfa8f07dd53e8884a2f583342e90bcb"
+  },
+  "evaluator": "python -m textcraft_api.compound_envelope --root . --recipes <dir> --python <py> --pilot-records {raw} --envelope {envelope} --queue-next",
+  "exit_codes": {
+    "0": "GO, envelope written",
+    "1": "NO-GO",
+    "2": "error (retried by the lab)",
+    "3": "next stage queued as c<k+1> (lab state next_stage)",
+    "4": "next stage due, not queued (no --queue-next; manual use)"
+  },
+  "revision": 2,
+  "written_after": "pilot P-B (s1 and s2_R2b1.25, GO) and the lab's instrument review of V1 (verdict revise): a disclosed post-pilot revision. It changes no pilot number and no pilot record; the pilot is not re-run",
+  "why": "the lab's instrument review of V1 (2026-12-08, verdict revise; V1 halted and closed, a fix = a new program id): (1) the label positive did not enforce the co-primary experience_memory - none > -0.05; (2) the dependence rule guarded only positive, equivalent and negative came from the unit-level CI; (3) the label practical passed unchecked. V1B makes the target-cluster rule binding for every label (stricter only: no result labelled under V1B would have had a weaker label under V1)",
+  "revises": {
+    "file": "pilot/compound_rule.json",
+    "sha256": "6a365edf1ec05daba7b9ba9a49df85727f9892e4d655fd659b11cf204c3f0a79",
+    "program": "TEXTCRAFT-API-HAIKU-COMPOUND-V1",
+    "experiment": "textcraft-api-haiku-compound-v1",
+    "b122_plan": {
+      "file": "plan/b122-compound-v1.json",
+      "sha256_at_freeze": "09e9bb2867324e27a4edf649de2880224c6ede2533d279e4106ff130e3bc331c",
+      "preregistration_sha256": "61f5a191d44a5fc25304c1942e110198daa430926ddaa5e2c7517dfa01764bbd",
+      "preregistration": "every field of the plan but critique"
+    },
+    "changed_files": [
+      "textcraft_api/compound_analysis.py",
+      "textcraft_api/compound_envelope.py"
+    ],
+    "changed_files_v1_sha256": {
+      "textcraft_api/compound_analysis.py": "4472d3d95de8a972a26dfe58bf0cc10112c1c382d0285425c813f359de37801d",
+      "textcraft_api/compound_envelope.py": "517185f505c7310fe29a6d68a1e287168fe02a5b4f9345a9b7ad9451dccb03af"
+    },
+    "changes": [
+      "program and experiment id V1 -> V1B (plan/b122-compound-v1b.json)",
+      "label rule: compound_analysis.final_label (LABEL_RULE) and the rule's verdict / target_reuse.role",
+      "nothing else: pilot rule numbers, unit sets, arms, prompts, model, max_tokens, n unchanged"
+    ],
+    "why_superseded": "lab instrument review of V1 (verdict revise): label rule too weak"
+  },
+  "supersedes": {
+    "program": "TEXTCRAFT-API-HAIKU-COMPOUND-V1",
+    "experiment": "textcraft-api-haiku-compound-v1",
+    "status": "halted and closed by the lab at the instrument review (no main episode)"
+  },
+  "evidence": {
+    "pilot": {
+      "stage2": {
+        "set": "s2_R2b1.25",
+        "decision": "GO",
+        "config": "R2b1.25",
+        "records": "<lab>/runs/TEXTCRAFT-API-HAIKU-COMPOUND-PILOT/c2/raw.jsonl",
+        "records_sha256": "6aad0db9c8e942188f507848a3e5e45899c12f3e1e58097dbb9f46f5b4f7d2eb",
+        "rates": {
+          "none": 0.525,
+          "placebo": 0.475
+        },
+        "n_per_arm": {
+          "none": 40,
+          "placebo": 40
+        },
+        "n_main": 300,
+        "max_tokens": 2048,
+        "rule_sha256": "6a365edf1ec05daba7b9ba9a49df85727f9892e4d655fd659b11cf204c3f0a79"
+      },
+      "stages": {
+        "s1": {
+          "decision": "NEXT",
+          "next": "s2_R2b1.25",
+          "records_sha256": "2c86e8338d41a21c07e134fd27aba7dedbc5f4bfc2d205af1486ffb3fcb00c98"
+        },
+        "s2_R2b1.25": {
+          "decision": "GO",
+          "next": null,
+          "records_sha256": "6aad0db9c8e942188f507848a3e5e45899c12f3e1e58097dbb9f46f5b4f7d2eb"
+        }
+      }
+    },
+    "review": "lab instrument review autolab:TEXTCRAFT-API-HAIKU-COMPOUND-V1:c1:instrument_reviewer:r0 (revise, 5 claims) and instrument_reviewer_b:r0 (accept); answers in README.md"
+  }
+}

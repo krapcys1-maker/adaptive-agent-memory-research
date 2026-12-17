@@ -1,0 +1,1146 @@
+{
+ "schema": "api-studies-manifest/1",
+ "note": "original_sha256 = the file the study ran with, as pinned in its job; sha256 = the file here.",
+ "files": {
+  "alfworld/alfworld_api/__init__.py": {
+   "original_sha256": "f60e4ceba59e39cb9e2dd6e8b6c222739025367f81c5eb5bf2a872b82c79d98f",
+   "sha256": "f60e4ceba59e39cb9e2dd6e8b6c222739025367f81c5eb5bf2a872b82c79d98f",
+   "changed": "no",
+   "programs": [
+    "HARD-V1",
+    "REP-T20-V1B",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "alfworld/alfworld_api/agent.py": {
+   "original_sha256": "03bc728d8dee92d5e62f8cf82c934fe85f13842e51e3fe0ae9dc236196c7dfe5",
+   "programs": [
+    "HARD-V1",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ],
+   "sha256": "03bc728d8dee92d5e62f8cf82c934fe85f13842e51e3fe0ae9dc236196c7dfe5",
+   "changed": "no"
+  },
+  "alfworld/alfworld_api/anthropic_client.py": {
+   "original_sha256": "188295d94f0f6c28b6bd81b907f14bcc3b9a5c75b0aed36765d7eddb80a0b645",
+   "sha256": "5cdbcf0d50e80e9a214933bce8445e7c41dec99fd58566a5b456fa5647fbf792",
+   "changed": "local paths replaced",
+   "programs": [
+    "HARD-V1",
+    "REP-T20-V1B",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "alfworld/alfworld_api/arms.py": {
+   "original_sha256": "102459a214e03916ed94e100ed29ba8ed9ac8881487b3365f4fbe981485c1567",
+   "sha256": "102459a214e03916ed94e100ed29ba8ed9ac8881487b3365f4fbe981485c1567",
+   "changed": "no",
+   "programs": [
+    "HARD-V1",
+    "REP-T20-V1B",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "alfworld/alfworld_api/block_check.py": {
+   "original_sha256": "d759b6225422d98c45e0e0d2e7f89ca42a36f00354216c0a66dfb826d120b1fd",
+   "sha256": "d759b6225422d98c45e0e0d2e7f89ca42a36f00354216c0a66dfb826d120b1fd",
+   "changed": "no",
+   "programs": [
+    "REP-T20-V1B",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "alfworld/alfworld_api/env_server.py": {
+   "original_sha256": "b7b99b92e43d5f76ac4263602a92e5113b1756cd70f49ef80a6d9c7dafab7223",
+   "sha256": "b7b99b92e43d5f76ac4263602a92e5113b1756cd70f49ef80a6d9c7dafab7223",
+   "changed": "no",
+   "programs": [
+    "HARD-V1",
+    "REP-T20-V1B",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "alfworld/alfworld_api/envproxy.py": {
+   "original_sha256": "7ca67852780b942f30493115ef5f9f3af48c3d433f7d86ba6db0cc2e7b6017d5",
+   "sha256": "2734463e78faea29ba865ff33ee02d12eea0648e6c759b02d63d3c7eaa9e3ddf",
+   "changed": "example path in a docstring replaced",
+   "programs": [
+    "HARD-V1",
+    "REP-T20-V1B",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "alfworld/alfworld_api/pilot_rule.py": {
+   "original_sha256": "90d829a94bac43f01fcd4a31ba1880c1ca86dc0b097650bde6ecbf780de22e2a",
+   "sha256": "90d829a94bac43f01fcd4a31ba1880c1ca86dc0b097650bde6ecbf780de22e2a",
+   "changed": "no",
+   "programs": [
+    "HARD-V1",
+    "REP-T20-V1B",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "alfworld/alfworld_api/prompts.py": {
+   "original_sha256": "493c628a7c419dcefb5f0efafe69a2c59358d0868c3ead4edc95ac8f875c477e",
+   "sha256": "493c628a7c419dcefb5f0efafe69a2c59358d0868c3ead4edc95ac8f875c477e",
+   "changed": "no",
+   "programs": [
+    "HARD-V1",
+    "REP-T20-V1B",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "alfworld/alfworld_api/rep_agent.py": {
+   "original_sha256": "cd953adc7fcbf66f7a97df4240f08935fd6e26290d79d74438a8baeb6d40b79d",
+   "sha256": "cd953adc7fcbf66f7a97df4240f08935fd6e26290d79d74438a8baeb6d40b79d",
+   "changed": "no",
+   "programs": [
+    "REP-T20-V1B"
+   ]
+  },
+  "alfworld/alfworld_api/rep_arms.py": {
+   "original_sha256": "b86e1fd9658b7d50c804b3e1a8e27410c802500783031648c42856ecd1dfc2b1",
+   "sha256": "b86e1fd9658b7d50c804b3e1a8e27410c802500783031648c42856ecd1dfc2b1",
+   "changed": "no",
+   "programs": [
+    "REP-T20-V1B"
+   ]
+  },
+  "alfworld/alfworld_api/rep_base.py": {
+   "original_sha256": "7a553e03978e3d4e206faa86c44a3f9602016367652071007b06d32d30558e56",
+   "sha256": "69409c31ef2378cfb3979881c207c9962a542d2beffc8c34ca9925897dd0ff7b",
+   "changed": "local paths replaced",
+   "programs": [
+    "REP-T20-V1B"
+   ]
+  },
+  "alfworld/alfworld_api/rep_units.py": {
+   "original_sha256": "bc63fb59e5616f850c6aa37bc7986298801c959cedac52f473a1b886b6bbdbc5",
+   "sha256": "14d369e13441cb1de1e0353ce47bda3cae2e8b3061592bb59ad3b1604f19ad62",
+   "changed": "local paths replaced",
+   "programs": [
+    "REP-T20-V1B"
+   ]
+  },
+  "alfworld/alfworld_api/rule_agent.py": {
+   "original_sha256": "49c5451de4c3d6f53e7fda69123c45662536645fe17292a191a0bd45d3d2bc79",
+   "sha256": "49c5451de4c3d6f53e7fda69123c45662536645fe17292a191a0bd45d3d2bc79",
+   "changed": "no",
+   "programs": [
+    "RULE-V2"
+   ]
+  },
+  "alfworld/alfworld_api/rule_arms.py": {
+   "original_sha256": "93ad4d8d6f5286062e2d3fde12dcba40b5a9b60f26ba973e56ab4fabea6b2038",
+   "sha256": "93ad4d8d6f5286062e2d3fde12dcba40b5a9b60f26ba973e56ab4fabea6b2038",
+   "changed": "no",
+   "programs": [
+    "RULE-V2"
+   ]
+  },
+  "alfworld/alfworld_api/rule_derive.py": {
+   "original_sha256": "539c2b485885ed89063800023e139db287e5b93899200890028c4d866b303e5d",
+   "sha256": "539c2b485885ed89063800023e139db287e5b93899200890028c4d866b303e5d",
+   "changed": "no",
+   "programs": [
+    "RULE-V2"
+   ]
+  },
+  "alfworld/alfworld_api/rule_v2_agent.py": {
+   "original_sha256": "4faf30136a7facdbbab5b3d8a86c469174769f34e57944bc8b34115b7dfffd77",
+   "sha256": "4faf30136a7facdbbab5b3d8a86c469174769f34e57944bc8b34115b7dfffd77",
+   "changed": "no",
+   "programs": [
+    "RULE-V2"
+   ]
+  },
+  "alfworld/alfworld_api/selfbank.py": {
+   "original_sha256": "e385d38d1df0433bab984a2113a0d0faccec3e40f900776453abdcc42b167983",
+   "sha256": "c3d54f5bb29878cfdb6355481a63d289576a9e1c91012ad377c418163a675d16",
+   "changed": "local paths replaced",
+   "programs": [
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "alfworld/alfworld_api/selfbank_agent.py": {
+   "original_sha256": "be24195e88421ec7f4ae7ce16debba264fcd3b63412e18697bfa0556aa0a1dba",
+   "sha256": "be24195e88421ec7f4ae7ce16debba264fcd3b63412e18697bfa0556aa0a1dba",
+   "changed": "no",
+   "programs": [
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "alfworld/alfworld_api/selfbank_arms.py": {
+   "original_sha256": "a49d53b021b14ad98da676b7651d73e99a0d7504ddace94f22ffd9b894bd7909",
+   "sha256": "a49d53b021b14ad98da676b7651d73e99a0d7504ddace94f22ffd9b894bd7909",
+   "changed": "no",
+   "programs": [
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "alfworld/alfworld_api/tokenizer.py": {
+   "original_sha256": "5e7e8de94ab34b54ba2f1665eb5993d36b409b78d6a63719fe2e128c9c8ce955",
+   "sha256": "5e7e8de94ab34b54ba2f1665eb5993d36b409b78d6a63719fe2e128c9c8ce955",
+   "changed": "no",
+   "programs": [
+    "HARD-V1",
+    "REP-T20-V1B",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "alfworld/alfworld_api/units.py": {
+   "original_sha256": "c1fdd981e3f49690db0a9c8aa92d28b0e00945d35e5e576938286d216156c2a9",
+   "sha256": "c1fdd981e3f49690db0a9c8aa92d28b0e00945d35e5e576938286d216156c2a9",
+   "changed": "no",
+   "programs": [
+    "HARD-V1",
+    "REP-T20-V1B",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "alfworld/alfworld_api/v6.py": {
+   "original_sha256": "e886d26a8ed8910ed147e9cf739c067f80795bc3d8961c7c234b7273e16e6244",
+   "sha256": "861de037b93f33152dd50221b844f56cdf0b4c4638a1a3757d076996f2dcbd14",
+   "changed": "local paths replaced",
+   "programs": [
+    "HARD-V1",
+    "REP-T20-V1B",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "alfworld/base/base_t20.json": {
+   "original_sha256": "913337ac8531e4cfac31c5b71330b8bfbe2cf9bd30549baea81e1518fbf15c07",
+   "sha256": "05aa43bb302852f8262bbf15c15f30708948f6172dfd9567020b6d5e4cfd3949",
+   "changed": "local paths replaced",
+   "programs": [
+    "REP-T20-V1B"
+   ]
+  },
+  "alfworld/data/families.json": {
+   "original_sha256": "631bd14cf3495afabb1fcdbe6a5876caf4f99773b8142910bc4257be6ab72562",
+   "sha256": "631bd14cf3495afabb1fcdbe6a5876caf4f99773b8142910bc4257be6ab72562",
+   "changed": "no",
+   "programs": [
+    "HARD-V1",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "alfworld/data/main_units.json": {
+   "original_sha256": "122c6b1021d7b67913c1e52ad339a43be40a8d9d6a37b6bca4af7ace8f622c01",
+   "sha256": "122c6b1021d7b67913c1e52ad339a43be40a8d9d6a37b6bca4af7ace8f622c01",
+   "changed": "no",
+   "programs": [
+    "HARD-V1",
+    "REP-T20-V1B",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "alfworld/data/pilot_units.json": {
+   "original_sha256": "cbe462c9a8a752aa4954be288c52fdf5def50d3f64325f537303a834176a6076",
+   "sha256": "cbe462c9a8a752aa4954be288c52fdf5def50d3f64325f537303a834176a6076",
+   "changed": "no",
+   "programs": [
+    "HARD-V1",
+    "REP-T20-V1B",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "alfworld/data/rep/v5b_bank.jsonl": {
+   "original_sha256": "67a747a0a548f1554a3d2dcb5eef64ca7b025cd4eabac8ced3d1e5103a3d8ef8",
+   "sha256": "67a747a0a548f1554a3d2dcb5eef64ca7b025cd4eabac8ced3d1e5103a3d8ef8",
+   "changed": "no",
+   "programs": [
+    "REP-T20-V1B"
+   ]
+  },
+  "alfworld/data/rep_families.json": {
+   "original_sha256": "5729d60d9b873ffcbb732b283083298e6e71e6cb099286fff163204b53b77f72",
+   "sha256": "5729d60d9b873ffcbb732b283083298e6e71e6cb099286fff163204b53b77f72",
+   "changed": "no",
+   "programs": [
+    "REP-T20-V1B"
+   ]
+  },
+  "alfworld/data/rep_goals.json": {
+   "original_sha256": "4b1eb534668060942e09545913a0cd03a3ef876358f06fb150883b952f902758",
+   "sha256": "4b1eb534668060942e09545913a0cd03a3ef876358f06fb150883b952f902758",
+   "changed": "no",
+   "programs": [
+    "REP-T20-V1B"
+   ]
+  },
+  "alfworld/data/rep_units.json": {
+   "original_sha256": "8ea712344f4864abb6613580cb7d7b8cda9a8002bd46cf1fbcbccb17da1f7b09",
+   "sha256": "8ea712344f4864abb6613580cb7d7b8cda9a8002bd46cf1fbcbccb17da1f7b09",
+   "changed": "no",
+   "programs": [
+    "REP-T20-V1B"
+   ]
+  },
+  "alfworld/instr/data/bank.jsonl": {
+   "original_sha256": "e8bd0daf75f30847b8a839a0c45ccb72b0fa3d7e23b485fdc59c99743dfccef1",
+   "sha256": "e8bd0daf75f30847b8a839a0c45ccb72b0fa3d7e23b485fdc59c99743dfccef1",
+   "changed": "no",
+   "programs": [
+    "HARD-V1",
+    "REP-T20-V1B",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "alfworld/instr/data/pilot_units.json": {
+   "original_sha256": "5d0a565f11934420094be57e7471242ecde2b9e9bde5ba5e7968e8933f139924",
+   "sha256": "5d0a565f11934420094be57e7471242ecde2b9e9bde5ba5e7968e8933f139924",
+   "changed": "no",
+   "programs": [
+    "HARD-V1",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "alfworld/instr/data/unit_goals.json": {
+   "original_sha256": "92cb33541dd97021787cb738c739814426d6fd4347e6f8b6a98bb3cb8760b07c",
+   "programs": [
+    "HARD-V1",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ],
+   "changed": "no",
+   "sha256": "92cb33541dd97021787cb738c739814426d6fd4347e6f8b6a98bb3cb8760b07c"
+  },
+  "alfworld/instr/data/units.json": {
+   "original_sha256": "5c4b594aa6e389db14316cd2a0d533428111542cc7ec16a8c8d37d58c40ea78e",
+   "sha256": "5c4b594aa6e389db14316cd2a0d533428111542cc7ec16a8c8d37d58c40ea78e",
+   "changed": "no",
+   "programs": [
+    "HARD-V1",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "alfworld/instr/instrument/placebo.txt": {
+   "original_sha256": "ac91b81d689a4994bf60ea660b7294d5606792ca1e6e46274243d09e2720b834",
+   "sha256": "ac91b81d689a4994bf60ea660b7294d5606792ca1e6e46274243d09e2720b834",
+   "changed": "no",
+   "programs": [
+    "HARD-V1",
+    "REP-T20-V1B",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "alfworld/instr/src/agent.py": {
+   "original_sha256": "b223b34ba1f9d2957d9ab2dffca11e339d9dda2dddaf84e2ebf2572beb56b841",
+   "sha256": "b223b34ba1f9d2957d9ab2dffca11e339d9dda2dddaf84e2ebf2572beb56b841",
+   "changed": "no",
+   "programs": [
+    "HARD-V1",
+    "REP-T20-V1B",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "alfworld/instr/src/agent_m5.py": {
+   "original_sha256": "20732a9d88acf67856b842586605eba68ebe26c14acc33b3e4be739e868f8d8c",
+   "sha256": "20732a9d88acf67856b842586605eba68ebe26c14acc33b3e4be739e868f8d8c",
+   "changed": "no",
+   "programs": [
+    "HARD-V1",
+    "REP-T20-V1B",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "alfworld/instr/src/check_pool_m5.py": {
+   "original_sha256": "2bde17d5e403efa56691bc6d8f25f896fa8138880f6f8b43f8d8c195d0190591",
+   "sha256": "2bde17d5e403efa56691bc6d8f25f896fa8138880f6f8b43f8d8c195d0190591",
+   "changed": "no",
+   "programs": [
+    "HARD-V1",
+    "REP-T20-V1B",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "alfworld/instr/vendor/VENDOR.lock.json": {
+   "original_sha256": "1f49ccdcc7154432da305e4c2a5c178512fefbe78c8c1ba9b3dda7db16d0a706",
+   "sha256": "1f49ccdcc7154432da305e4c2a5c178512fefbe78c8c1ba9b3dda7db16d0a706",
+   "changed": "no",
+   "programs": [
+    "HARD-V1",
+    "REP-T20-V1B",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "alfworld/instr/vendor/experience_memory/__init__.py": {
+   "original_sha256": "6c4454ac66a5d4d8758ff4fb1fd22e96149d4f7873f029d6571b2dc05f127863",
+   "sha256": "6c4454ac66a5d4d8758ff4fb1fd22e96149d4f7873f029d6571b2dc05f127863",
+   "changed": "no",
+   "programs": [
+    "COMPOUND-V1B",
+    "HARD-V1",
+    "REP-T20-V1B",
+    "RT-SWAP-V1",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "alfworld/instr/vendor/experience_memory/alfworld.py": {
+   "original_sha256": "8de60f7305c5d4f0d283f75a7912477379be4058a22d512c7fc6d3f783cdadf9",
+   "sha256": "8de60f7305c5d4f0d283f75a7912477379be4058a22d512c7fc6d3f783cdadf9",
+   "changed": "no",
+   "programs": [
+    "COMPOUND-V1B",
+    "HARD-V1",
+    "REP-T20-V1B",
+    "RT-SWAP-V1",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "alfworld/instr/vendor/experience_memory/bank.py": {
+   "original_sha256": "1c560c425f57a4c8ec4e982b452fe43ff10ac9b8f7a3b3800ec4990441d3f3b1",
+   "sha256": "1c560c425f57a4c8ec4e982b452fe43ff10ac9b8f7a3b3800ec4990441d3f3b1",
+   "changed": "no",
+   "programs": [
+    "COMPOUND-V1B",
+    "HARD-V1",
+    "REP-T20-V1B",
+    "RT-SWAP-V1",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "alfworld/instr/vendor/experience_memory/formatting.py": {
+   "original_sha256": "fce612d2a386b82170a80fda6e12041975ebe3f3366aa4cbe425df58bf6671dc",
+   "sha256": "fce612d2a386b82170a80fda6e12041975ebe3f3366aa4cbe425df58bf6671dc",
+   "changed": "no",
+   "programs": [
+    "COMPOUND-V1B",
+    "HARD-V1",
+    "REP-T20-V1B",
+    "RT-SWAP-V1",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "alfworld/instr/vendor/experience_memory/memory.py": {
+   "original_sha256": "2f3d77044d2f02c5f8b3d9af83917ec3e913e99b304d4b24077ef3795b176a6f",
+   "sha256": "2f3d77044d2f02c5f8b3d9af83917ec3e913e99b304d4b24077ef3795b176a6f",
+   "changed": "no",
+   "programs": [
+    "COMPOUND-V1B",
+    "HARD-V1",
+    "REP-T20-V1B",
+    "RT-SWAP-V1",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "alfworld/instr/vendor/experience_memory/placebo.py": {
+   "original_sha256": "4062c341e23ab10248c6414ea175089784a1a9a6e593393408929a0a3a2e8e02",
+   "sha256": "4062c341e23ab10248c6414ea175089784a1a9a6e593393408929a0a3a2e8e02",
+   "changed": "no",
+   "programs": [
+    "COMPOUND-V1B",
+    "HARD-V1",
+    "REP-T20-V1B",
+    "RT-SWAP-V1",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "alfworld/instr/vendor/experience_memory/prompt.py": {
+   "original_sha256": "815158223e255faf8b48808de38b453636a6059e85532976387b449c9e8bcacc",
+   "sha256": "815158223e255faf8b48808de38b453636a6059e85532976387b449c9e8bcacc",
+   "changed": "no",
+   "programs": [
+    "COMPOUND-V1B",
+    "HARD-V1",
+    "REP-T20-V1B",
+    "RT-SWAP-V1",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "alfworld/instr/vendor/experience_memory/retrieval.py": {
+   "original_sha256": "28f39e9014100f3fd81b37b74a1d97685387d5ed67c4eadb7ec715b6b0baa7f3",
+   "sha256": "28f39e9014100f3fd81b37b74a1d97685387d5ed67c4eadb7ec715b6b0baa7f3",
+   "changed": "no",
+   "programs": [
+    "COMPOUND-V1B",
+    "HARD-V1",
+    "REP-T20-V1B",
+    "RT-SWAP-V1",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "alfworld/pilot/pilot_result-be655487766a.json": {
+   "original_sha256": "c466cd7aae89c54b3a096ebfc3e7c7347dabc3cef4ec55c5b018e9112bd5030f",
+   "sha256": "46b734db0a586a1333d73eddb9e3cd25611d5da89e56fca6a20650cab4ac1dec",
+   "changed": "local paths replaced",
+   "programs": [
+    "HARD-V1"
+   ]
+  },
+  "alfworld/pilot/pilot_result-v2-be655487766a.json": {
+   "original_sha256": "f3ce73f2c9ce657a50d37ffd9da46e9568891e377f3f8021266c620d2d7ddb1f",
+   "sha256": "9af692bece19490b40297f8f73130a663c6dd9b3c86aa64f57365d7bc603504b",
+   "changed": "local paths replaced",
+   "programs": [
+    "HARD-V1",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "alfworld/pilot/pilot_rule.json": {
+   "original_sha256": "863da927c2ed3a5fdd880ba087e21e0a11ac34abd20be8742808f0c5103c4e95",
+   "sha256": "aca99879446e2557f69ce994a80f38944b640456a70f88a8984c7378db9fa1fb",
+   "changed": "local paths replaced, spending figures removed",
+   "programs": [
+    "HARD-V1",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "alfworld/pilot/pilot_rule_v2.json": {
+   "original_sha256": "8af0d84c46aec46eeb24ce35662fedb9f5ccfbc1332d6b78b6aff41160ca6198",
+   "sha256": "8b75f3796754dde7bd4e3c52ea4e720a961cd9536e97f3150cc87d240c02a375",
+   "changed": "local paths replaced, spending figures removed",
+   "programs": [
+    "HARD-V1",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "alfworld/rep_t20/agent.py": {
+   "original_sha256": "e83b1fd30b7acb4c90a0d452928e36fcf5d51ae9dd80d63b77e09c22471be182",
+   "programs": [
+    "REP-T20-V1B"
+   ],
+   "sha256": "e83b1fd30b7acb4c90a0d452928e36fcf5d51ae9dd80d63b77e09c22471be182",
+   "changed": "no"
+  },
+  "alfworld/rule/type_rules.json": {
+   "original_sha256": "e7961f036b30a2fca6f515db0d2b4c2d0f2eef3940e034536d7a2365dac5a8f2",
+   "sha256": "e7961f036b30a2fca6f515db0d2b4c2d0f2eef3940e034536d7a2365dac5a8f2",
+   "changed": "no",
+   "programs": [
+    "RULE-V2"
+   ]
+  },
+  "alfworld/selfbank/build-47fc9b14ec39/block_check.json": {
+   "original_sha256": "4c63bae227ca6690cefdccebcd247c4089439da63e628637cf323c089ea3a286",
+   "sha256": "4c63bae227ca6690cefdccebcd247c4089439da63e628637cf323c089ea3a286",
+   "changed": "no",
+   "programs": [
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "alfworld/selfbank/build-47fc9b14ec39/build_result.json": {
+   "original_sha256": "3fc1a00a5f4aa4e53a2f76368ebb57784c77f7904d3c0b937fbdc36ed026b1d0",
+   "sha256": "ff0d6ec7dbfc8ec013c510f9dee48181da775a100e94239f4b7fe404ea6edea5",
+   "changed": "local paths replaced, spending figures removed",
+   "programs": [
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "alfworld/selfbank/build-47fc9b14ec39/self_bank.jsonl": {
+   "original_sha256": "08a7169fe92048c96bb9d096315a95407a1509f36a3473185c05fd41f8765388",
+   "sha256": "08a7169fe92048c96bb9d096315a95407a1509f36a3473185c05fd41f8765388",
+   "changed": "no",
+   "programs": [
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "alfworld/selfbank/build-47fc9b14ec39/stage2_units.json": {
+   "original_sha256": "122c6b1021d7b67913c1e52ad339a43be40a8d9d6a37b6bca4af7ace8f622c01",
+   "sha256": "122c6b1021d7b67913c1e52ad339a43be40a8d9d6a37b6bca4af7ace8f622c01",
+   "changed": "no",
+   "programs": [
+    "HARD-V1",
+    "REP-T20-V1B",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "alfworld/selfbank/build_units.json": {
+   "original_sha256": "5e193728c78888e40397b209509d2210123594d67c34c79d58458b7eb7807842",
+   "sha256": "5e193728c78888e40397b209509d2210123594d67c34c79d58458b7eb7807842",
+   "changed": "no",
+   "programs": [
+    "REP-T20-V1B",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "alfworld/selfbank/ceiling_v2-47fc9b14ec39.json": {
+   "original_sha256": "069cc045ffa13649caa02200cf39c61b79d3e425ff001c3e1bfa69bb5dc58fd6",
+   "sha256": "f044b5cbc8ed5499f0189bee90fead7c0f74384004f81ce793e90d39937c10b6",
+   "changed": "local paths replaced",
+   "programs": [
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "alfworld/selfbank/selfbank_rule.json": {
+   "original_sha256": "19c880778bfb0f0edbcb1bc2d3520e0a82908610149eec9483c4fc2821ff7ca6",
+   "sha256": "402a404370ae3b27e13128be91d5acd1a1f902b3dc50b37cff68e445c95eb247",
+   "changed": "local paths replaced",
+   "programs": [
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "alfworld/selfbank/selfbank_rule_v2.json": {
+   "original_sha256": "e48cd4974eee3499d1602bd260fdde1db633190608fd78ffc1966f3931b8e064",
+   "sha256": "e27f92daf9e55b3e2f21b6773e2b0c91d67fb5e078995750ddfd61039fd0d26f",
+   "changed": "local paths replaced",
+   "programs": [
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "textcraft/data/bank.jsonl": {
+   "original_sha256": "1b3df3007954ec0c008df746da4778dcf85930d72a271cbf44e1fa47fbb2b9d3",
+   "sha256": "1b3df3007954ec0c008df746da4778dcf85930d72a271cbf44e1fa47fbb2b9d3",
+   "changed": "no",
+   "programs": [
+    "COMPOUND-V1B"
+   ]
+  },
+  "textcraft/data/compound/manifest.json": {
+   "original_sha256": "04686bfb0c26fbfa9f1dae9484de102e46f5c3d951651387db2612dcd528e1f6",
+   "sha256": "04686bfb0c26fbfa9f1dae9484de102e46f5c3d951651387db2612dcd528e1f6",
+   "changed": "no",
+   "programs": [
+    "COMPOUND-V1B"
+   ]
+  },
+  "textcraft/data/compound/units_main_R2b1.25.json": {
+   "original_sha256": "618050ac8f5321d1600b4d34b590473a9e616e5a7481f6e2246d51f95efbe585",
+   "sha256": "618050ac8f5321d1600b4d34b590473a9e616e5a7481f6e2246d51f95efbe585",
+   "changed": "no",
+   "programs": [
+    "COMPOUND-V1B"
+   ]
+  },
+  "textcraft/data/families.json": {
+   "original_sha256": "6de51b907f1b65c3765060639cb2c3f68e11bd256f1c9f466cd525ce5f633ee2",
+   "sha256": "6de51b907f1b65c3765060639cb2c3f68e11bd256f1c9f466cd525ce5f633ee2",
+   "changed": "no",
+   "programs": [
+    "COMPOUND-V1B"
+   ]
+  },
+  "textcraft/data/main_units.json": {
+   "original_sha256": "c0261084669794611a89629b3f4d2465b29c77db820c28be5b4d6ec02ed81de1",
+   "sha256": "c0261084669794611a89629b3f4d2465b29c77db820c28be5b4d6ec02ed81de1",
+   "changed": "no",
+   "programs": [
+    "COMPOUND-V1B"
+   ]
+  },
+  "textcraft/data/pilot_units.json": {
+   "original_sha256": "51f68c77b912d8cd6e3b603380cba8d6aaf991afa752a7d815a6861026fe1658",
+   "sha256": "51f68c77b912d8cd6e3b603380cba8d6aaf991afa752a7d815a6861026fe1658",
+   "changed": "no",
+   "programs": [
+    "COMPOUND-V1B"
+   ]
+  },
+  "textcraft/data/pilot_walkthroughs.jsonl": {
+   "original_sha256": "28c84faa3c82416ef492d92888d2fae69936daa83e10630ae2178fc7b3a98848",
+   "sha256": "28c84faa3c82416ef492d92888d2fae69936daa83e10630ae2178fc7b3a98848",
+   "changed": "no",
+   "programs": [
+    "COMPOUND-V1B"
+   ]
+  },
+  "textcraft/data/pool_manifest.json": {
+   "original_sha256": "388ec3992de53e01fb5e48a9b7dcbc4611324aabc2ae306d0ede18fe2c1edd50",
+   "sha256": "388ec3992de53e01fb5e48a9b7dcbc4611324aabc2ae306d0ede18fe2c1edd50",
+   "changed": "no",
+   "programs": [
+    "COMPOUND-V1B"
+   ]
+  },
+  "textcraft/data/units.json": {
+   "original_sha256": "7245a3ee86473e46e5f47ae569b7227be55ad4daa35cae04bf569b59fa018a2f",
+   "sha256": "7245a3ee86473e46e5f47ae569b7227be55ad4daa35cae04bf569b59fa018a2f",
+   "changed": "no",
+   "programs": [
+    "COMPOUND-V1B"
+   ]
+  },
+  "textcraft/data_swap/bank.jsonl": {
+   "original_sha256": "feb4b6909ad280e30c140c3f654f27782ba991e5a87a9c08bc8d82ebc562f047",
+   "sha256": "feb4b6909ad280e30c140c3f654f27782ba991e5a87a9c08bc8d82ebc562f047",
+   "changed": "no",
+   "programs": [
+    "RT-SWAP-V1"
+   ]
+  },
+  "textcraft/data_swap/compound/manifest.json": {
+   "original_sha256": "6205104f632543f2b455e6acc158bbbab7f9da4e813fb3f2155d75961c2c087e",
+   "sha256": "6205104f632543f2b455e6acc158bbbab7f9da4e813fb3f2155d75961c2c087e",
+   "changed": "no",
+   "programs": [
+    "RT-SWAP-V1"
+   ]
+  },
+  "textcraft/data_swap/compound/units_main_R2b1.25.json": {
+   "original_sha256": "e9730a1aa274aca83f0ff8f12244efb0bc1241fb2c31e37a6a794b086e08f8fc",
+   "sha256": "e9730a1aa274aca83f0ff8f12244efb0bc1241fb2c31e37a6a794b086e08f8fc",
+   "changed": "no",
+   "programs": [
+    "RT-SWAP-V1"
+   ]
+  },
+  "textcraft/data_swap/families.json": {
+   "original_sha256": "4d8e8acc39b0f4e1aeb921b00607be1d12bc44a5c18111eb3a3d322675dac3d5",
+   "sha256": "4d8e8acc39b0f4e1aeb921b00607be1d12bc44a5c18111eb3a3d322675dac3d5",
+   "changed": "no",
+   "programs": [
+    "RT-SWAP-V1"
+   ]
+  },
+  "textcraft/data_swap/main_units.json": {
+   "original_sha256": "fcfeffa718098975da0f9bca6da6902ad7c52a14d9f8fffb7d16ff21798a42be",
+   "sha256": "fcfeffa718098975da0f9bca6da6902ad7c52a14d9f8fffb7d16ff21798a42be",
+   "changed": "no",
+   "programs": [
+    "RT-SWAP-V1"
+   ]
+  },
+  "textcraft/data_swap/pilot_units.json": {
+   "original_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+   "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+   "changed": "no",
+   "programs": [
+    "RT-SWAP-V1"
+   ]
+  },
+  "textcraft/data_swap/pilot_walkthroughs.jsonl": {
+   "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "changed": "no",
+   "programs": [
+    "RT-SWAP-V1"
+   ]
+  },
+  "textcraft/data_swap/pool_manifest.json": {
+   "original_sha256": "780a5f9965de77b9935aa2be2e273950ba8f08509e81d09e1ce9fe3528473934",
+   "sha256": "780a5f9965de77b9935aa2be2e273950ba8f08509e81d09e1ce9fe3528473934",
+   "changed": "no",
+   "programs": [
+    "RT-SWAP-V1"
+   ]
+  },
+  "textcraft/data_swap/swap_manifest.json": {
+   "original_sha256": "56161ed1a30c64ed195603c60d1d548b1b0891e55d9f955023263405f0cb8279",
+   "sha256": "56161ed1a30c64ed195603c60d1d548b1b0891e55d9f955023263405f0cb8279",
+   "changed": "no",
+   "programs": [
+    "RT-SWAP-V1"
+   ]
+  },
+  "textcraft/data_swap/units.json": {
+   "original_sha256": "37f8d01a6a7749fbc646501a8e1d5790c645e46dfe289dcc44e56ca8b5bebf9a",
+   "sha256": "37f8d01a6a7749fbc646501a8e1d5790c645e46dfe289dcc44e56ca8b5bebf9a",
+   "changed": "no",
+   "programs": [
+    "RT-SWAP-V1"
+   ]
+  },
+  "textcraft/experience_memory/PARITY_CERT.json": {
+   "original_sha256": "94f551c36b4acf92545fbaa22be312348657ee38e8718db41c53f63eb734e137",
+   "sha256": "94f551c36b4acf92545fbaa22be312348657ee38e8718db41c53f63eb734e137",
+   "changed": "no",
+   "programs": [
+    "COMPOUND-V1B",
+    "RT-SWAP-V1"
+   ]
+  },
+  "textcraft/experience_memory/experience_memory/__init__.py": {
+   "original_sha256": "6c4454ac66a5d4d8758ff4fb1fd22e96149d4f7873f029d6571b2dc05f127863",
+   "sha256": "6c4454ac66a5d4d8758ff4fb1fd22e96149d4f7873f029d6571b2dc05f127863",
+   "changed": "no",
+   "programs": [
+    "COMPOUND-V1B",
+    "HARD-V1",
+    "REP-T20-V1B",
+    "RT-SWAP-V1",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "textcraft/experience_memory/experience_memory/alfworld.py": {
+   "original_sha256": "8de60f7305c5d4f0d283f75a7912477379be4058a22d512c7fc6d3f783cdadf9",
+   "sha256": "8de60f7305c5d4f0d283f75a7912477379be4058a22d512c7fc6d3f783cdadf9",
+   "changed": "no",
+   "programs": [
+    "COMPOUND-V1B",
+    "HARD-V1",
+    "REP-T20-V1B",
+    "RT-SWAP-V1",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "textcraft/experience_memory/experience_memory/bank.py": {
+   "original_sha256": "1c560c425f57a4c8ec4e982b452fe43ff10ac9b8f7a3b3800ec4990441d3f3b1",
+   "sha256": "1c560c425f57a4c8ec4e982b452fe43ff10ac9b8f7a3b3800ec4990441d3f3b1",
+   "changed": "no",
+   "programs": [
+    "COMPOUND-V1B",
+    "HARD-V1",
+    "REP-T20-V1B",
+    "RT-SWAP-V1",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "textcraft/experience_memory/experience_memory/formatting.py": {
+   "original_sha256": "fce612d2a386b82170a80fda6e12041975ebe3f3366aa4cbe425df58bf6671dc",
+   "sha256": "fce612d2a386b82170a80fda6e12041975ebe3f3366aa4cbe425df58bf6671dc",
+   "changed": "no",
+   "programs": [
+    "COMPOUND-V1B",
+    "HARD-V1",
+    "REP-T20-V1B",
+    "RT-SWAP-V1",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "textcraft/experience_memory/experience_memory/memory.py": {
+   "original_sha256": "2f3d77044d2f02c5f8b3d9af83917ec3e913e99b304d4b24077ef3795b176a6f",
+   "sha256": "2f3d77044d2f02c5f8b3d9af83917ec3e913e99b304d4b24077ef3795b176a6f",
+   "changed": "no",
+   "programs": [
+    "COMPOUND-V1B",
+    "HARD-V1",
+    "REP-T20-V1B",
+    "RT-SWAP-V1",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "textcraft/experience_memory/experience_memory/placebo.py": {
+   "original_sha256": "4062c341e23ab10248c6414ea175089784a1a9a6e593393408929a0a3a2e8e02",
+   "sha256": "4062c341e23ab10248c6414ea175089784a1a9a6e593393408929a0a3a2e8e02",
+   "changed": "no",
+   "programs": [
+    "COMPOUND-V1B",
+    "HARD-V1",
+    "REP-T20-V1B",
+    "RT-SWAP-V1",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "textcraft/experience_memory/experience_memory/prompt.py": {
+   "original_sha256": "815158223e255faf8b48808de38b453636a6059e85532976387b449c9e8bcacc",
+   "sha256": "815158223e255faf8b48808de38b453636a6059e85532976387b449c9e8bcacc",
+   "changed": "no",
+   "programs": [
+    "COMPOUND-V1B",
+    "HARD-V1",
+    "REP-T20-V1B",
+    "RT-SWAP-V1",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "textcraft/experience_memory/experience_memory/retrieval.py": {
+   "original_sha256": "28f39e9014100f3fd81b37b74a1d97685387d5ed67c4eadb7ec715b6b0baa7f3",
+   "sha256": "28f39e9014100f3fd81b37b74a1d97685387d5ed67c4eadb7ec715b6b0baa7f3",
+   "changed": "no",
+   "programs": [
+    "COMPOUND-V1B",
+    "HARD-V1",
+    "REP-T20-V1B",
+    "RT-SWAP-V1",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ]
+  },
+  "textcraft/instrument/placebo.txt": {
+   "original_sha256": "4b6d02432ff4e0db6c6a312cbab11f09c8e943584be1ed4cc0c3472f53ea7cea",
+   "sha256": "4b6d02432ff4e0db6c6a312cbab11f09c8e943584be1ed4cc0c3472f53ea7cea",
+   "changed": "no",
+   "programs": [
+    "COMPOUND-V1B",
+    "RT-SWAP-V1"
+   ]
+  },
+  "textcraft/pilot/compound_rule.json": {
+   "original_sha256": "6a365edf1ec05daba7b9ba9a49df85727f9892e4d655fd659b11cf204c3f0a79",
+   "sha256": "14aec1efad7acb4667485c0a05c0f5394091fe601ac94fb62ab16a6a46ad86c8",
+   "changed": "spending figures removed",
+   "programs": [
+    "COMPOUND-V1B"
+   ]
+  },
+  "textcraft/pilot/compound_rule_v1b.json": {
+   "original_sha256": "2b50751969b65190e43e5f1058649071e6d49565b2bdf613737b9805960175e9",
+   "sha256": "43ed5861a26e3eb93a21fe981431b087f7ed735935c2b9588bc4db91a4f25c59",
+   "changed": "local paths replaced, spending figures removed",
+   "programs": [
+    "COMPOUND-V1B"
+   ]
+  },
+  "textcraft/pilot/swap_rule.json": {
+   "original_sha256": "17985d24fd4b4a073d270b2e3c123302e40d2b42601775152f1eda255f2433d3",
+   "sha256": "296770c0d515ba188b6ea8b513ab513467e8f4749c0a43de09cf86e62680c94f",
+   "changed": "local paths replaced, spending figures removed",
+   "programs": [
+    "RT-SWAP-V1"
+   ]
+  },
+  "textcraft/textcraft_api/__init__.py": {
+   "original_sha256": "71ff6921e43f5100c0549574aab724de78293801d7d3c802f53a8e0650d95ad1",
+   "sha256": "2be89ef65219c31147940ed921150953abf6180c1665b028b82b7527ce6118e9",
+   "changed": "spending figures removed",
+   "programs": [
+    "COMPOUND-V1B",
+    "RT-SWAP-V1"
+   ]
+  },
+  "textcraft/textcraft_api/agent.py": {
+   "original_sha256": "37c616b4d066493406eb0121404530d7e740c3bb7b2d4807b2a8b5a6d516667b",
+   "sha256": "9ea05e7c4b01adf20c02ef29faa02ba3e1b2ad1ea80d3604dfe6f369df4fe21f",
+   "changed": "local paths replaced",
+   "programs": [
+    "COMPOUND-V1B",
+    "RT-SWAP-V1"
+   ]
+  },
+  "textcraft/textcraft_api/anthropic_client.py": {
+   "original_sha256": "fb4a55bef7e92c7f06b0323516ac54f2f0794a506780411bb89c91ad58d97167",
+   "sha256": "7dbafdd1f0e7948d05d8d25871863e3bd807466d1406d0799b5d3364ce376cc1",
+   "changed": "mention of another project removed",
+   "programs": [
+    "COMPOUND-V1B",
+    "RT-SWAP-V1"
+   ]
+  },
+  "textcraft/textcraft_api/compound.py": {
+   "original_sha256": "ec80cec410d85e4ac316bf8f1c03cf3330bf638db2a87b41e296ea2eca02df9e",
+   "sha256": "ec80cec410d85e4ac316bf8f1c03cf3330bf638db2a87b41e296ea2eca02df9e",
+   "changed": "no",
+   "programs": [
+    "COMPOUND-V1B",
+    "RT-SWAP-V1"
+   ]
+  },
+  "textcraft/textcraft_api/compound_agent.py": {
+   "original_sha256": "8d52c7f3ad8acfb3befb98708fccf45bd01170851bcb9fb3f2abd5d3445c1f1a",
+   "sha256": "8d52c7f3ad8acfb3befb98708fccf45bd01170851bcb9fb3f2abd5d3445c1f1a",
+   "changed": "no",
+   "programs": [
+    "COMPOUND-V1B",
+    "RT-SWAP-V1"
+   ]
+  },
+  "textcraft/textcraft_api/swap_agent.py": {
+   "original_sha256": "a3d1075063d02f84748653fb663b7cec5ab8c6b3f1c950ce6f1891295073c0a7",
+   "sha256": "a3d1075063d02f84748653fb663b7cec5ab8c6b3f1c950ce6f1891295073c0a7",
+   "changed": "no",
+   "programs": [
+    "RT-SWAP-V1"
+   ]
+  },
+  "textcraft/textcraft_api/swap_arms.py": {
+   "original_sha256": "0e0193bb04b915c872bbdad9461a23de6bbf44df5b7ac92fc551c1f635a266b0",
+   "sha256": "0e0193bb04b915c872bbdad9461a23de6bbf44df5b7ac92fc551c1f635a266b0",
+   "changed": "no",
+   "programs": [
+    "RT-SWAP-V1"
+   ]
+  },
+  "textcraft/textcraft_api/swap_pool.py": {
+   "original_sha256": "315c0713039c4af75d77a92f21cf3b1aadc7134d8beb132001b27bf23ba6ee30",
+   "sha256": "315c0713039c4af75d77a92f21cf3b1aadc7134d8beb132001b27bf23ba6ee30",
+   "changed": "no",
+   "programs": [
+    "RT-SWAP-V1"
+   ]
+  },
+  "textcraft/textcraft_api/swap_units.py": {
+   "original_sha256": "47735a95bad9ba031be25164c7e76ac9ed81b897d3387dcf786e52765c360a83",
+   "sha256": "47735a95bad9ba031be25164c7e76ac9ed81b897d3387dcf786e52765c360a83",
+   "changed": "no",
+   "programs": [
+    "RT-SWAP-V1"
+   ]
+  },
+  "textcraft/textcraft_api/tokenizer.py": {
+   "original_sha256": "7ab640c6b60f50d13211b7a545de996de5ead6fbcb1124516561505572e5fdf7",
+   "sha256": "7ab640c6b60f50d13211b7a545de996de5ead6fbcb1124516561505572e5fdf7",
+   "changed": "no",
+   "programs": [
+    "COMPOUND-V1B",
+    "RT-SWAP-V1"
+   ]
+  },
+  "textcraft/textcraft_m5/__init__.py": {
+   "original_sha256": "7fd9aa4b481f6778877605936f97cbf22b6bbaafd0132ae5947ef39480a38fec",
+   "sha256": "7fd9aa4b481f6778877605936f97cbf22b6bbaafd0132ae5947ef39480a38fec",
+   "changed": "no",
+   "programs": [
+    "COMPOUND-V1B",
+    "RT-SWAP-V1"
+   ]
+  },
+  "textcraft/textcraft_m5/action_tag.py": {
+   "original_sha256": "b58c65409bf63b262103ae877d5e699c7bb032ddcc2ced21bd543fa6cfc49f9f",
+   "sha256": "b58c65409bf63b262103ae877d5e699c7bb032ddcc2ced21bd543fa6cfc49f9f",
+   "changed": "no",
+   "programs": [
+    "COMPOUND-V1B",
+    "RT-SWAP-V1"
+   ]
+  },
+  "textcraft/textcraft_m5/agent.py": {
+   "original_sha256": "fb2f4895cf08c34e8bade6b20c18c301b18c716ab314eba796c1f95d437a6b91",
+   "sha256": "fb2f4895cf08c34e8bade6b20c18c301b18c716ab314eba796c1f95d437a6b91",
+   "changed": "no",
+   "programs": [
+    "COMPOUND-V1B",
+    "RT-SWAP-V1"
+   ]
+  },
+  "textcraft/textcraft_m5/arms.py": {
+   "original_sha256": "86649311ec83645546552de649a13428dc03342e196018cb3fe16cf9fb48cf8b",
+   "sha256": "86649311ec83645546552de649a13428dc03342e196018cb3fe16cf9fb48cf8b",
+   "changed": "no",
+   "programs": [
+    "COMPOUND-V1B",
+    "RT-SWAP-V1"
+   ]
+  },
+  "textcraft/textcraft_m5/env.py": {
+   "original_sha256": "0ec24b309965d0204d9190c42c77595b67066a161e570997393339424bd9724a",
+   "sha256": "0ec24b309965d0204d9190c42c77595b67066a161e570997393339424bd9724a",
+   "changed": "no",
+   "programs": [
+    "COMPOUND-V1B",
+    "RT-SWAP-V1"
+   ]
+  },
+  "textcraft/textcraft_m5/instrument_render.py": {
+   "original_sha256": "1337945929ce377df52d6527b916f423a10da0f58a479deeecb18faf4cdaabce",
+   "sha256": "1337945929ce377df52d6527b916f423a10da0f58a479deeecb18faf4cdaabce",
+   "changed": "no",
+   "programs": [
+    "COMPOUND-V1B",
+    "RT-SWAP-V1"
+   ]
+  },
+  "textcraft/textcraft_m5/pins.py": {
+   "original_sha256": "934338de51c5c1149eb1d9aa319e9e21164d2d3adc18318f6e7fef07611c51a5",
+   "sha256": "934338de51c5c1149eb1d9aa319e9e21164d2d3adc18318f6e7fef07611c51a5",
+   "changed": "no",
+   "programs": [
+    "COMPOUND-V1B",
+    "RT-SWAP-V1"
+   ]
+  },
+  "textcraft/textcraft_m5/pool.py": {
+   "original_sha256": "4e1a5868a2f10d489219dd14bb1fa993229e97153dc6a85632019d474fb04dbb",
+   "sha256": "4e1a5868a2f10d489219dd14bb1fa993229e97153dc6a85632019d474fb04dbb",
+   "changed": "no",
+   "programs": [
+    "COMPOUND-V1B",
+    "RT-SWAP-V1"
+   ]
+  },
+  "textcraft/textcraft_m5/recipes.py": {
+   "original_sha256": "6bcda53e69575cfcc56bef48f36705197e86c770f3aa5558749ceacb8cb92f89",
+   "sha256": "6bcda53e69575cfcc56bef48f36705197e86c770f3aa5558749ceacb8cb92f89",
+   "changed": "no",
+   "programs": [
+    "COMPOUND-V1B",
+    "RT-SWAP-V1"
+   ]
+  },
+  "textcraft/textcraft_m5/solver.py": {
+   "original_sha256": "deb601fbd498fa50063a80da107ea140e2d50cfe4cc7d5a55ccfb8fa5277d905",
+   "sha256": "deb601fbd498fa50063a80da107ea140e2d50cfe4cc7d5a55ccfb8fa5277d905",
+   "changed": "no",
+   "programs": [
+    "COMPOUND-V1B",
+    "RT-SWAP-V1"
+   ]
+  }
+ },
+ "not_here": [
+  {
+   "name": "MANIFEST.json",
+   "sha256": "4d67879f4b6964e679a2ff77282387ab738af0513e419ac0b71f836e32d3c796",
+   "programs": [
+    "COMPOUND-V1B",
+    "RT-SWAP-V1"
+   ],
+   "why": "list of the Minecraft 1.16.5 recipe files, which we do not copy; see README.md"
+  },
+  {
+   "name": "a2_candidates_2026-12-01.json",
+   "sha256": "23f2752c233d39b2bd4213eb4bdf2c02dff3b5d4a39975042f68ba3c87265b20",
+   "programs": [
+    "HARD-V1",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ],
+   "why": "the list from which the pilot games were drawn; it also names games kept for later studies. The drawn games are in alfworld/data/pilot_units.json"
+  },
+  {
+   "name": "qwen3_tokenizer.json",
+   "sha256": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+   "programs": [
+    "COMPOUND-V1B",
+    "HARD-V1",
+    "REP-T20-V1B",
+    "RT-SWAP-V1",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ],
+   "why": "third-party file, 11 MB; see README.md for the source"
+  },
+  {
+   "name": "v6_c1_job.json",
+   "sha256": "40d14123829aa658f0c7949f430e9bf3dd60fbe1832b218357ad99f7b36b414a",
+   "programs": [
+    "HARD-V1",
+    "RULE-V2",
+    "SELFBANK-V1"
+   ],
+   "why": "a job file of the laboratory, read only when the list of games was made. The list is alfworld/data/main_units.json"
+  }
+ ]
+}

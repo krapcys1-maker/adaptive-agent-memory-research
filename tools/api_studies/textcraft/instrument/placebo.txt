@@ -1,0 +1,12 @@
+# Placebo filler for the TextCraft M5 instrument (same lines as the ALFWorld ladder and experience_memory's
+# DEFAULT_FILLER). Lines starting with # are ignored. Repeated in order, split into two items, until the block has
+# the same token count as the experience_memory block of the same (unit, seed). No line names an item, a recipe,
+# a command or a task.
+This line is a placeholder and carries no information.
+Nothing is recorded in this slot.
+The text here is neutral filler of fixed wording.
+No experience is stored at this position.
+This entry is intentionally left without content.
+Placeholder text continues on the next line.
+There is nothing to learn from this line.
+This slot holds filler only.

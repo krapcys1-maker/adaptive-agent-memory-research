@@ -1,0 +1,42 @@
+{
+ "contracts": {
+  "retrieved_self": {
+   "memory_tokens": {
+    "min": 1
+   },
+   "block_length_diff": {
+    "max_abs": 0.03
+   },
+   "content_tokens": {
+    "min": 1
+   },
+   "prompt_parity_mismatch_steps": {
+    "eq": 0
+   },
+   "_share": 0.01
+  }
+ },
+ "seed": 0,
+ "self_bank_sha256": "08a7169fe92048c96bb9d096315a95407a1509f36a3473185c05fd41f8765388",
+ "units_sha256": "122c6b1021d7b67913c1e52ad339a43be40a8d9d6a37b6bca4af7ace8f622c01",
+ "arms": {
+  "retrieved_self": {
+   "n": 300,
+   "memory_tokens_mean": 759.1,
+   "memory_tokens_max": 1199,
+   "block_length_diff_max_abs": 0.0138,
+   "violations": 0,
+   "violation_examples": [],
+   "ok": true,
+   "games_with_a_cut_item": 296,
+   "steps_shown_mean": 12.88,
+   "steps_total_mean": 29.8,
+   "items_cut_share": 0.9,
+   "noop_steps_dropped": 1187,
+   "items_first_pickup_lost_share": 0.22,
+   "blocks_with_filler_items": 260,
+   "filler_items_mean": 1.49
+  }
+ },
+ "ok": true
+}
