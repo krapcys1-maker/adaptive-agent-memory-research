@@ -128,7 +128,7 @@ Status codes:
 
 | ID | Objection | Response | Evidence | Status |
 |---|---|---|---|---|
-| R1 | Instrument files are hash-pinned but not public. | Generated table of pinned versus public files per program; §8 rewritten. Publishing the files needs the owner. | `tab_instruments.tex`; 08 | partly (publication: owner) |
+| R1 | Instrument files are hash-pinned but not public. | Generated table of pinned versus public files per program; §8 rewritten. Publishing the files needs the owner. | `tab_instruments.tex`; 08 | fixed 2026-12-17 (`tools/api_studies`) |
 | R2 | TCB's binding clustered analysis is neither recomputable nor quoted; REPRODUCE.md is wrong. | Stated in the text; REPRODUCE.md corrected. The map and the value need publishing (owner). | 05, 08; `REPRODUCE.md` | partly (owner) |
 | R3 | Unescaped underscore causes a compile error. | Fixed; added a check. | `check_manuscript.py` | fixed |
 | R4 | The vLLM/GPU PENDING is wrong; decoding details exist. | Replaced with the reference configuration and the decoding parameters. | 04; `docs/research-map/VOLUNTEER_COMPUTE.md` | fixed |

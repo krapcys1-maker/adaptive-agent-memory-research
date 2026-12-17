@@ -1,0 +1,34 @@
+{
+ "artifact_sha256": "a79b5e8cd99e942fb09537c6abd8068a051d1ba07e53f9ca257eabea57ce36d1",
+ "byte_equal_to_commit": true,
+ "certificate": {
+  "commit": "9912054a7ac4cc46b7a0aedf6e7b07085a399dc8",
+  "comparisons": 3500,
+  "mismatches": 0,
+  "path": "tools/experience_memory/PARITY_CERT.json",
+  "program": "ALFWORLD-LADDER-R4-V5B",
+  "sha256": "94f551c36b4acf92545fbaa22be312348657ee38e8718db41c53f63eb734e137"
+ },
+ "files": {
+  "experience_memory/__init__.py": "6c4454ac66a5d4d8758ff4fb1fd22e96149d4f7873f029d6571b2dc05f127863",
+  "experience_memory/alfworld.py": "8de60f7305c5d4f0d283f75a7912477379be4058a22d512c7fc6d3f783cdadf9",
+  "experience_memory/bank.py": "1c560c425f57a4c8ec4e982b452fe43ff10ac9b8f7a3b3800ec4990441d3f3b1",
+  "experience_memory/formatting.py": "fce612d2a386b82170a80fda6e12041975ebe3f3366aa4cbe425df58bf6671dc",
+  "experience_memory/memory.py": "2f3d77044d2f02c5f8b3d9af83917ec3e913e99b304d4b24077ef3795b176a6f",
+  "experience_memory/placebo.py": "4062c341e23ab10248c6414ea175089784a1a9a6e593393408929a0a3a2e8e02",
+  "experience_memory/prompt.py": "815158223e255faf8b48808de38b453636a6059e85532976387b449c9e8bcacc",
+  "experience_memory/retrieval.py": "28f39e9014100f3fd81b37b74a1d97685387d5ed67c4eadb7ec715b6b0baa7f3"
+ },
+ "package": {
+  "commit": "7ec35fa441153c8b7b6d64c0c9fa74ec60486101",
+  "name": "experience_memory",
+  "version": "0.1.0"
+ },
+ "schema": "aamr-m5-vendor-lock/1",
+ "source": {
+  "commit": "7ec35fa441153c8b7b6d64c0c9fa74ec60486101",
+  "path": "tools/experience_memory/experience_memory",
+  "read_with": "objects by sha from the AAMR clone (git show <commit>:<path>, or the equivalent stdlib object reader; every object re-hashed to its id)"
+ },
+ "vendor_dir": "vendor/experience_memory"
+}

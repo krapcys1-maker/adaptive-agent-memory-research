@@ -345,6 +345,9 @@ def run(be, progs, cells) -> dict:
         fp = os.path.join(be.REPO, f)
         if os.path.isfile(fp):
             public.add(be.sha256(fp))
+    # Files published with a small edit (local paths, spending figures): digest of the file the study used.
+    with open(os.path.join(be.REPO, "tools", "api_studies", "MANIFEST.json"), encoding="utf-8") as f:
+        edited = {v["original_sha256"] for v in json.load(f)["files"].values() if v["changed"] != "no"}
     hexre = re.compile(r"^[0-9a-f]{64}$")
 
     def pins(obj, acc):
@@ -357,8 +360,8 @@ def run(be, progs, cells) -> dict:
         elif isinstance(obj, list):
             for v in obj:
                 pins(v, acc)
-    lines = [be.HEADER, r"\begin{tabular}{@{}lrrl@{}}", r"\toprule",
-             r"Program & Distinct contents pinned by SHA-256 & of which public & Examples of hash-only files \\", r"\midrule"]
+    lines = [be.HEADER, r"\begin{tabular}{@{}lrrrl@{}}", r"\toprule",
+             r"Program & Distinct contents pinned by SHA-256 & public, identical & public, edited & Hash-only files \\", r"\midrule"]
     for p in progs:
         if p["status"] == be.PENDING:
             continue
@@ -371,11 +374,13 @@ def run(be, progs, cells) -> dict:
         if not acc:
             continue
         pub = [h for h in acc if h in public]
-        missing = sorted({os.path.basename(acc[h]) for h in acc if h not in public})
+        near = [h for h in acc if h not in public and h in edited]
+        missing = sorted({os.path.basename(acc[h]) for h in acc if h not in public and h not in edited})
         ex = ", ".join(be.tex_escape(m) for m in missing[:4]) + (", \\dots" if len(missing) > 4 else "")
-        lines.append(f"{be.tex_escape(p['program'])} & {len(acc)} & {len(pub)} & {ex or '--'} \\\\")
+        lines.append(f"{be.tex_escape(p['program'])} & {len(acc)} & {len(pub)} & {len(near)} & {ex or '--'} \\\\")
         out[f"{p['key']}/pins/all"] = str(len(acc))
         out[f"{p['key']}/pins/public"] = str(len(pub))
+        out[f"{p['key']}/pins/edited"] = str(len(near))
     lines += [r"\bottomrule", r"\end{tabular}", ""]
     be.write(os.path.join(be.OUT_TABLES, "tab_instruments.tex"), "\n".join(lines))
 

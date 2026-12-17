@@ -22,8 +22,8 @@ The map was made from the unit files that the laboratory pinned before the measu
 | TEXTCRAFT-API-HAIKU-COMPOUND-V1B | `data/lab/autolab-textcraft-api-haiku-compound-v1b/` | `618050ac8f5321d1600b4d34b590473a9e616e5a7481f6e2246d51f95efbe585` |
 | TEXTCRAFT-API-HAIKU-RT-SWAP-V1 | `data/lab/autolab-textcraft-api-haiku-rt-swap-v1/` | `e9730a1aa274aca83f0ff8f12244efb0bc1241fb2c31e37a6a794b086e08f8fc` |
 
-The source files themselves are not public, so a reader can check the pins but not the step from the source files to
-this map.
+The source files are public in `tools/api_studies/textcraft`. `python paper/preprint-1/scripts/check_target_map.py` checks
+their digests and rebuilds this map from them.
 
 Recompute the registered analysis with the standard library only:
 

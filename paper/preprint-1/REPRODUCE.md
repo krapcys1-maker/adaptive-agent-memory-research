@@ -95,14 +95,15 @@ Sensitivity checks:
 - **TEXTCRAFT-API-HAIKU-COMPOUND-V1B and TEXTCRAFT-API-HAIKU-RT-SWAP-V1.** Their registered binding analysis is a
   bootstrap clustered by target. It is recomputed here (Python `random.Random(20261208)`, a fresh generator per
   contrast, 2000 resamples, product weights, percentile interval). The frozen packages contain neither the
-  unit-to-target map nor the intervals. The map is in `data/textcraft_unit_targets.csv`, with anonymised targets; the
-  unit files it was made from are pinned by SHA-256 in the packages but are not public (`data/README.md`).
+  unit-to-target map nor the intervals. The map is in `data/textcraft_unit_targets.csv`, with anonymised targets. The
+  unit files it was made from are in `tools/api_studies`, and `scripts/check_target_map.py` rebuilds the map from them.
 - **TEXTCRAFT-M5-EM7.** The three registered bootstrap intervals for the solve rate are reproduced to 1e-9 (Python
   `random.Random(20261202)`, a fresh generator per contrast, `randrange` draws, 10,000 resamples, linear interpolation
   at the 2.5% and 97.5% points). The registered script draws from the laboratory's own unit order, which is not public;
   we use the sorted unit identifiers. The registered format interval is taken from the package.
-- **Instrument code.** Several programs pin agent and environment files by SHA-256 without publishing them
-  (`manuscript/generated/tab_instruments.tex`). The analyses can be rebuilt; those experiments cannot be re-run.
+- **Instrument code.** The instrument of the six Claude Haiku programs is in `tools/api_studies`. Repeating them costs
+  money and needs an API key. Some files of other programs are pinned by SHA-256 without being public
+  (`manuscript/generated/tab_instruments.tex`).
 - **ALFWORLD-LADDER-R4-V3.** Its `per_unit.csv` was added to the package after the package's
   `PUBLISHED_FILES.json` was written, so it is not covered by that file's hashes.
 - **Process-criterion bootstraps.** The laboratory's process (format) intervals are taken from the packages; their

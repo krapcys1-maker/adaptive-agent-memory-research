@@ -1,0 +1,180 @@
+{
+  "schema": "alfworld-api-haiku-hard-pilot-rule/1",
+  "revision": 2,
+  "written_at": "2026-12-08T16:39:04Z",
+  "written_before": "the first episode of the main programs ALFWORLD-API-HAIKU-HARD-V1 (study A) and ALFWORLD-API-HAIKU-SELFBANK-V1 (study C stage 2): neither program is registered (both followup envelopes wait in the B122 gate, state gate_wait) and no main episode of either exists",
+  "source": "owner order 8.12 (Haiku benchmarks must not be too easy); <lab>/plans/PLAN-BADAN-HAIKU-FALA2-2026-12-08.md (410-record ceiling analysis); rule v1 source: <lab>/plans/PLAN-BADAN-HAIKU-2026-12-08.md section 3.2 (owner order 8.12: Haiku 5.5)",
+  "program": "ALFWORLD-API-HAIKU-HARD-PILOT",
+  "experiment": "alfworld-api-haiku-hard-pilot",
+  "main_experiment": "alfworld-api-haiku-hard-v1",
+  "model": "claude-haiku-5-5",
+  "arms": [
+    "none",
+    "placebo"
+  ],
+  "seed": 0,
+  "n_pilot": 60,
+  "pilot_tasks": [
+    "train/look_at_obj_in_light-KeyChain-None-DeskLamp-327/trial_T20190906_202513_646704",
+    "train/look_at_obj_in_light-Bowl-None-DeskLamp-316/trial_T20190908_230635_560113",
+    "train/look_at_obj_in_light-Pillow-None-DeskLamp-302/trial_T20190909_150929_316139",
+    "train/look_at_obj_in_light-Vase-None-DeskLamp-303/trial_T20190907_150431_362791",
+    "train/look_at_obj_in_light-CD-None-DeskLamp-320/trial_T20190907_224439_174735",
+    "train/look_at_obj_in_light-CD-None-DeskLamp-314/trial_T20190907_114338_839817",
+    "train/look_at_obj_in_light-Statue-None-DeskLamp-216/trial_T20190909_082906_860462",
+    "train/look_at_obj_in_light-CD-None-DeskLamp-302/trial_T20190907_154641_341365",
+    "train/look_at_obj_in_light-AlarmClock-None-DeskLamp-323/trial_T20190909_044801_050688",
+    "train/look_at_obj_in_light-Bowl-None-DeskLamp-301/trial_T20190909_150737_210323",
+    "train/pick_and_place_simple-Bowl-None-CoffeeTable-201/trial_T20190907_171714_885383",
+    "train/pick_and_place_simple-RemoteControl-None-ArmChair-222/trial_T20190906_201517_521686",
+    "train/pick_and_place_simple-CellPhone-None-Bed-324/trial_T20190907_233803_611728",
+    "train/pick_and_place_simple-CD-None-Shelf-326/trial_T20190910_060853_032012",
+    "train/pick_and_place_simple-Book-None-SideTable-329/trial_T20190908_050528_227725",
+    "train/pick_and_place_simple-Candle-None-Cart-430/trial_T20190909_055342_835891",
+    "train/pick_and_place_simple-CD-None-Shelf-330/trial_T20190906_201313_428328",
+    "train/pick_and_place_simple-SoapBottle-None-CounterTop-417/trial_T20190908_135156_352630",
+    "train/pick_and_place_simple-Egg-None-Microwave-4/trial_T20190906_234424_765112",
+    "train/pick_and_place_simple-Tomato-None-Microwave-13/trial_T20190908_125158_098734",
+    "train/pick_clean_then_place_in_recep-Cloth-None-Toilet-415/trial_T20190909_022422_030418",
+    "train/pick_clean_then_place_in_recep-Pan-None-Fridge-13/trial_T20190908_084127_538881",
+    "train/pick_clean_then_place_in_recep-DishSponge-None-Shelf-1/trial_T20190908_114005_852221",
+    "train/pick_clean_then_place_in_recep-SoapBar-None-Drawer-415/trial_T20190909_052929_590517",
+    "train/pick_clean_then_place_in_recep-Potato-None-CounterTop-5/trial_T20190909_123251_802466",
+    "train/pick_clean_then_place_in_recep-ButterKnife-None-DiningTable-27/trial_T20190912_063708_012838",
+    "train/pick_clean_then_place_in_recep-Spatula-None-CounterTop-19/trial_T20190906_181400_748701",
+    "train/pick_clean_then_place_in_recep-Kettle-None-StoveBurner-1/trial_T20190908_172041_358328",
+    "train/pick_clean_then_place_in_recep-ButterKnife-None-Drawer-2/trial_T20190908_044255_995925",
+    "train/pick_clean_then_place_in_recep-Knife-None-Drawer-8/trial_T20190907_044612_684811",
+    "train/pick_cool_then_place_in_recep-Apple-None-GarbageCan-17/trial_T20190908_234349_148006",
+    "train/pick_cool_then_place_in_recep-Pot-None-StoveBurner-7/trial_T20190907_051334_995569",
+    "train/pick_cool_then_place_in_recep-Tomato-None-Microwave-18/trial_T20190909_012331_818911",
+    "train/pick_cool_then_place_in_recep-Cup-None-SideTable-21/trial_T20190906_192755_687590",
+    "train/pick_cool_then_place_in_recep-Bowl-None-Shelf-5/trial_T20190907_170219_219243",
+    "train/pick_cool_then_place_in_recep-WineBottle-None-CounterTop-17/trial_T20190907_002819_330666",
+    "train/pick_cool_then_place_in_recep-Apple-None-DiningTable-16/trial_T20190909_075758_248823",
+    "train/pick_cool_then_place_in_recep-Mug-None-CoffeeMachine-16/trial_T20190908_184207_182636",
+    "train/pick_cool_then_place_in_recep-Tomato-None-GarbageCan-6/trial_T20190909_083011_638518",
+    "train/pick_cool_then_place_in_recep-Lettuce-None-CounterTop-22/trial_T20190908_084626_474201",
+    "train/pick_heat_then_place_in_recep-Cup-None-DiningTable-23/trial_T20190908_082118_667858",
+    "train/pick_heat_then_place_in_recep-Cup-None-CounterTop-14/trial_T20190908_220006_461458",
+    "train/pick_heat_then_place_in_recep-Egg-None-DiningTable-4/trial_T20190908_080031_421421",
+    "train/pick_heat_then_place_in_recep-Mug-None-SideTable-21/trial_T20190909_090657_918872",
+    "train/pick_heat_then_place_in_recep-Plate-None-CounterTop-1/trial_T20190909_115728_885311",
+    "train/pick_heat_then_place_in_recep-Plate-None-CounterTop-5/trial_T20190908_202657_722894",
+    "train/pick_heat_then_place_in_recep-Cup-None-CounterTop-22/trial_T20190909_022057_173698",
+    "train/pick_heat_then_place_in_recep-Tomato-None-SideTable-28/trial_T20190908_153259_734590",
+    "train/pick_heat_then_place_in_recep-Cup-None-SideTable-3/trial_T20190908_210949_409950",
+    "train/pick_heat_then_place_in_recep-Egg-None-CounterTop-2/trial_T20190908_092533_792300",
+    "train/pick_two_obj_and_place-ToiletPaper-None-Toilet-413/trial_T20190908_032050_015672",
+    "train/pick_two_obj_and_place-Pen-None-Drawer-307/trial_T20190909_055453_986512",
+    "train/pick_two_obj_and_place-Book-None-Drawer-307/trial_T20190909_111540_991626",
+    "train/pick_two_obj_and_place-Bowl-None-Dresser-327/trial_T20190907_195833_033721",
+    "train/pick_two_obj_and_place-AlarmClock-None-Dresser-305/trial_T20190907_165758_902037",
+    "train/pick_two_obj_and_place-Newspaper-None-Sofa-218/trial_T20190907_204014_431529",
+    "train/pick_two_obj_and_place-SprayBottle-None-GarbageCan-419/trial_T20190908_164331_451441",
+    "train/pick_two_obj_and_place-Candle-None-Drawer-426/trial_T20190907_133447_661538",
+    "train/pick_two_obj_and_place-Watch-None-Dresser-205/trial_T20190907_181954_161870",
+    "train/pick_two_obj_and_place-Spatula-None-Drawer-13/trial_T20190908_183611_514718"
+  ],
+  "settings": "HARD (command grammar, no action list) + ANT-CEIL-2 action-only suffix, thinking disabled, effort medium, max_tokens 2048, API default sampling, 50 steps, history 50, one sample",
+  "max_missing_share": 0.05,
+  "max_refusal_share": 0.05,
+  "max_untagged_per_step": 0.1,
+  "placebo_max_abs_diff": 0.03,
+  "t_grid": [
+    12,
+    15,
+    20,
+    25,
+    30,
+    40,
+    50
+  ],
+  "ceiling": 0.65,
+  "floor": 0.15,
+  "min_r_at_t_star": 0.35,
+  "arm_band": [
+    0.15,
+    0.85
+  ],
+  "type_weighting": "each of the 6 task types weighted equally (as the main pool), mean over the types present",
+  "descriptive_types_a_prime": [
+    "pick_clean_then_place_in_recep",
+    "pick_cool_then_place_in_recep",
+    "pick_heat_then_place_in_recep"
+  ],
+  "go_if": [
+    "V validity: missing records <= 5% of 120, refusals <= 5% of answers, untagged_not_truncated <= 0.10 per step, every placebo |block_length_diff| <= 0.03",
+    "C r(12) <= 0.65 (else NO-GO ceiling) and r(50) >= 0.15 (else NO-GO floor, instrument defect)",
+    "T* = the largest T in t_grid with r(T) <= 0.65; GO when r(T*) >= 0.35 and none and placebo at T* are both in [0.15, 0.85]"
+  ],
+  "otherwise": "NO-GO: report, no main program",
+  "evaluator": "python -X utf8 -m alfworld_api.make_envelope --root . --pilot-records <raw.jsonl> --envelope <out.json> (v2 in force: result pilot/pilot_result-v2-<records sha12>.json; rule v1 and its result are not rewritten)",
+  "bound_sha256": {
+    "data/pilot_units.json": "cbe462c9a8a752aa4954be288c52fdf5def50d3f64325f537303a834176a6076",
+    "alfworld_api/pilot_rule.py": "90d829a94bac43f01fcd4a31ba1880c1ca86dc0b097650bde6ecbf780de22e2a",
+    "pilot/pilot_rule.json": "863da927c2ed3a5fdd880ba087e21e0a11ac34abd20be8742808f0c5103c4e95",
+    "pilot/pilot_result-be655487766a.json": "c466cd7aae89c54b3a096ebfc3e7c7347dabc3cef4ec55c5b018e9112bd5030f"
+  },
+  "written_after": "the pilot P-A (120 records) and the stage-1 build of C (350 records): the step curve r(T) was known when this revision was written. It is a disclosed post-pilot revision of the step limit (the rule's only changed number is the ceiling), not a pre-registration of the pilot; the pilot records are not re-run",
+  "why": "0.65 instead of 0.70: at 0.70 the pilot's r(30) = 0.70 sat exactly on the edge (60 games, noise +-0.06) and the pooled 410 none records give 0.73 [0.68; 0.77] at T = 30 for A's type mix, i.e. a ceiling; at T = 20 the pooled estimate is 0.61 [0.56; 0.66] and the pilot gives r(20) = 0.60 (none 0.5667, placebo 0.6333), leaving >= 0.12 (SESOI) of headroom below 0.85 for an effect. 0.65 lies between r(20) = 0.60 and r(25) = 0.675, so the largest admissible T is 20; a smaller T is further from the natural task, so no smaller ceiling is taken",
+  "evidence": {
+    "pilot_p_a": {
+      "records": "<lab>/runs/ALFWORLD-API-HAIKU-HARD-PILOT/c1/raw.jsonl",
+      "records_sha256": "be655487766af86f561a6661a7fcdcd984fdf63bf6405914ee0b1e86220cf4ab",
+      "n": 120,
+      "arms": [
+        "none",
+        "placebo"
+      ],
+      "r": {
+        "12": 0.4166,
+        "15": 0.5083,
+        "20": 0.6,
+        "25": 0.675,
+        "30": 0.7,
+        "40": 0.7416,
+        "50": 0.7583
+      },
+      "per_arm_at_20": {
+        "none": 0.5667,
+        "placebo": 0.6333
+      },
+      "per_arm_at_30": {
+        "none": 0.6667,
+        "placebo": 0.7333
+      }
+    },
+    "selfbank_build": {
+      "records": "<lab>/runs/ALFWORLD-API-HAIKU-SELFBANK-BUILD/c1/raw.jsonl",
+      "records_sha256": "47fc9b14ec39bc5a124910666e91164dc905a381004e97f24b16bfc131663a7b",
+      "n": 350,
+      "arm": "none"
+    },
+    "pooled_none_410": {
+      "records": "arm none of both files above (P-A 60 + SELFBANK-BUILD 350)",
+      "weights": "A's 300 main games type mix (units.MAIN_COUNTS)",
+      "base_rate_at_30": 0.73,
+      "wilson_95_at_30": [
+        0.68,
+        0.77
+      ],
+      "base_rate_at_20": 0.61,
+      "wilson_95_at_20": [
+        0.56,
+        0.66
+      ]
+    },
+    "analysis": "<lab>/plans/PLAN-BADAN-HAIKU-FALA2-2026-12-08.md"
+  },
+  "revises": {
+    "file": "pilot/pilot_rule.json",
+    "sha256": "863da927c2ed3a5fdd880ba087e21e0a11ac34abd20be8742808f0c5103c4e95",
+    "ceiling": 0.7,
+    "t_star": 30,
+    "result_file": "pilot/pilot_result-be655487766a.json",
+    "result_sha256": "c466cd7aae89c54b3a096ebfc3e7c7347dabc3cef4ec55c5b018e9112bd5030f",
+    "status": "superseded (kept unchanged; its GO with T* = 30 is history, not used by any main program)",
+    "why_superseded": "rule v1 (ceiling 0.70) gave T* = 30 exactly at its edge (r(30) = 0.70 on 60 games, noise about +-0.06); 410 Haiku none records of this instrument put the base rate of A's type mix at T* = 30 at 0.73 [0.68; 0.77] (ceiling); owner order 8.12: the benchmarks must not be too easy for Haiku -> revision v2, ceiling 0.65, T* = 20"
+  }
+}
