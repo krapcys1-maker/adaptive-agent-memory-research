@@ -29,3 +29,12 @@ Reproduction from a full checkout at that pinned revision (Python):
 The conversion is in-memory verification only. No README, manifest, receipt,
 report, threshold or result is changed. This records byte provenance only; it
 does not allege tampering or revise a scientific result.
+
+
+## Repository audit annotation
+
+- Finding: `crlf_only_declaration`
+- Manifest: `data/lab/pmlab-foundation-v0/construction-v0/construction-completion-receipt.json`
+- Target: `data/lab/pmlab-foundation-v0/construction-v0/construction-validation-report.json`
+- Declared SHA-256 (CRLF-normalized): `96dfec1531611e9a6cc03f042feef85b384ebfd7ca0f273584d57af08971d366`
+- Committed SHA-256 (LF): `e1558d308288fca42b873c9497b11cd5ccbcb67383fedfa953a53ea61e644610`

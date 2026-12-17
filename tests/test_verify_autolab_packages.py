@@ -21,6 +21,7 @@ import importlib.util
 import io
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -1138,3 +1139,151 @@ def test_instrument_check_alterations_fail(tmp_path: Path, finding: int, change:
     edit_object(package, fid, apply)
     _rehash_package(package)
     assert_fails_on(run("--package", str(package)), field)
+
+
+# --------------------------------------------------------------------------- packages since 2026-12-14
+# The laboratory's own export of two synthetic programs (no model was run). AUDITED: metrics that are means per episode, an arm
+# without one of them, readings missing in trace_full, and an audit of the finished result that found it invalid. IC_AUDITED: the
+# same audit after an instrument check.
+AUDITED = ROOT / "tests" / "fixtures" / "autolab-synthetic-result-audit"
+IC_AUDITED = ROOT / "tests" / "fixtures" / "autolab-synthetic-instrument-check-audit"
+
+
+def _altered(tmp_path: Path, change: Callable[[list[dict]], None], source: Path = AUDITED) -> subprocess.CompletedProcess:
+    """The verifier's result for a copy whose objects ``change`` altered, with every hash made consistent again."""
+    package = copy_package(source, tmp_path)
+    path = package / "knowledge.jsonl"
+    objs = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+    before = json.dumps(objs)
+    change(objs)
+    assert json.dumps(objs) != before
+    path.write_bytes("".join(json.dumps(o, ensure_ascii=False) + "\n" for o in objs).encode("utf-8"))
+    _rehash_package(package)
+    return run("--package", str(package))
+
+
+def _payload(objs: list[dict], kind: str, by: str | None = None) -> dict:
+    """Payload of the first object of the kind (and author)."""
+    return next(o["payload"] for o in objs if o["kind"] == kind and (by is None or o["payload"].get("by") == by))
+
+
+def _balance(objs: list[dict]) -> dict:
+    return _payload(objs, "audit", "code")["checks"]["measurement_sensitivity"]["process_balance"]
+
+
+@pytest.mark.parametrize("package", [AUDITED, IC_AUDITED], ids=["result-audit", "instrument-check-audit"])
+def test_package_with_a_result_audit_passes(package: Path) -> None:
+    result = run("--package", str(package))
+    assert result.returncode == 0, "\n".join(lines(result.stdout, "FAIL  ")) + result.stderr
+    out = result.stdout
+    assert "process_balance.rates[placebo][matched_block_tokens]" in out and "(mean per episode)" in out
+    assert "lists for each arm exactly the counters it reports" in out
+    assert "(audit of the result): verdict dispute, invalid" in out
+    # the audit came after the program: it is not the Auditor whose objection makes a finding disputed
+    assert "verdict = disputed" not in out
+
+
+def test_edited_object_without_a_new_hash_fails(tmp_path: Path) -> None:
+    package = copy_package(AUDITED, tmp_path)
+    edit_text(package / "knowledge.jsonl", '"matched_block_tokens"', '"matched_block_token"')
+    assert_fails_on(run("--package", str(package)), "knowledge.jsonl: object hashes and parent order")
+
+
+@pytest.mark.parametrize("change,field", [
+    (lambda b: b["rates"]["placebo"].update(matched_block_tokens=b["rates"]["placebo"]["matched_block_tokens"] + 0.01),
+     "process_balance.rates[placebo][matched_block_tokens]"),
+    # the rate of the old rule: an episode without a reading counted as zero
+    (lambda b: b["rates"]["trace_full"].update(matched_block_tokens=round(b["rates"]["trace_full"]["matched_block_tokens"] * 2 / 3, 4)),
+     "process_balance.rates[trace_full][matched_block_tokens]"),
+    (lambda b: b["rates"]["none"].update(loop_escapes=0.0), "exactly the counters it reports"),
+    (lambda b: b["per_episode"].remove("loop_escapes"), "process_balance.per_episode"),
+    (lambda b: b["per_arm"]["trace_full"]["matched_block_tokens"].update(tolerance=0.03), "[trace_full][matched_block_tokens].tolerance"),
+    (lambda b: b["per_arm"]["trace_full"]["matched_block_tokens"].pop("per"), "[trace_full][matched_block_tokens].per"),
+    (lambda b: b["per_arm"]["trace_full"]["matched_block_tokens"].update(diff=1.5), "[trace_full][matched_block_tokens].diff"),
+    (lambda b: b["per_arm"]["trace_full"]["matched_block_tokens"]["coverage"].update(variant=1), "[trace_full][matched_block_tokens]"),
+], ids=["mean", "missing-as-zero", "absent-as-zero", "list", "tolerance", "per", "diff", "coverage"])
+def test_changed_per_episode_balance_fails(tmp_path: Path, change: Callable[[dict], None], field: str) -> None:
+    assert_fails_on(_altered(tmp_path, lambda objs: change(_balance(objs))), field)
+
+
+def test_changed_metric_cell_fails(tmp_path: Path) -> None:
+    package = copy_package(AUDITED, tmp_path)
+    columns, rows = read_rows(package)
+    row = next(r for r in rows if r["arm"] == "placebo")
+    row["matched_block_tokens"] = str(int(row["matched_block_tokens"]) + 50)
+    write_rows(package, columns, rows)
+    assert_fails_on(run("--package", str(package)), "process_balance.rates[placebo][matched_block_tokens]",
+                    "[trace_full][matched_block_tokens].diff")
+
+
+def _partial_reading(objs: list[dict]) -> tuple[list, int]:
+    """(the code audit's problem list, the index of its sentence on a counter that some episodes do not report)."""
+    problems = _payload(objs, "audit", "code")["checks"]["measurement_sensitivity"]["per_arm"]["trace_full"]["problems"]
+    return problems, next(i for i, x in enumerate(problems) if "zgłaszany tylko czasem" in x)
+
+
+def test_changed_count_of_missing_readings_fails(tmp_path: Path) -> None:
+    def change(objs: list[dict]) -> None:
+        problems, i = _partial_reading(objs)
+        problems[i] = re.sub(r"— (\d+)/", lambda m: "— %d/" % (int(m[1]) + 1), problems[i], count=1)
+    assert_fails_on(_altered(tmp_path, change), "readings")
+
+
+def test_changed_interval_level_fails(tmp_path: Path) -> None:
+    package = copy_package(AUDITED, tmp_path)
+    edit_text(package / "README.md", "98.3% interval (z = ", "95.0% interval (z = ")
+    assert_fails_on(run("--package", str(package)), "interval column")
+
+
+def test_interval_level_needs_its_sentence(tmp_path: Path) -> None:
+    package = copy_package(AUDITED, tmp_path)
+    edit_text(package / "README.md", "which is 98.3% for one comparison", "which is 95.0% for one comparison")
+    assert_fails_on(run("--package", str(package)), "the sentence on the interval level")
+
+
+def _last_report(objs: list[dict]) -> dict:
+    return [o["payload"] for o in objs if o["kind"] == "report"][-1]
+
+
+def _drop_caveat(objs: list[dict], audit: bool) -> None:
+    by = {o["id"]: o["payload"].get("by") for o in objs}
+    caveats = _last_report(objs)["caveats"]
+    caveats.remove(next(c for c in caveats if (by.get(c.get("decision")) == "refuter") == audit))
+
+
+def _refutation(objs: list[dict]) -> dict:
+    return _payload(objs, "audit", "refuter")["refutation"]
+
+
+@pytest.mark.parametrize("source,change,field", [
+    (AUDITED, lambda o: _last_report(o).update(total_units=999), "only the caveats differ from"),
+    (AUDITED, lambda o: _drop_caveat(o, audit=True), "its objections are caveats of the last report"),
+    (IC_AUDITED, lambda o: _drop_caveat(o, audit=False), "keeps every caveat of"),
+    (AUDITED, lambda o: _refutation(o)["where"][0].update(n=_refutation(o)["where"][0]["n"] + 1), "add up to the table"),
+    (AUDITED, lambda o: _refutation(o)["losses"][0]["causes"][0].update(count=999), "the causes cover"),
+    (AUDITED, lambda o: _refutation(o).update(verdict="valid"), "(audit of the result): verdict"),
+    (AUDITED, lambda o: _payload(o, "audit", "refuter").update(by="auditor"), "an audit of the result"),
+], ids=["number", "objection-dropped", "caveat-dropped", "split", "causes", "verdict", "author"])
+def test_changed_result_audit_fails(tmp_path: Path, source: Path, change: Callable[[list[dict]], None], field: str) -> None:
+    assert_fails_on(_altered(tmp_path, change, source), field)
+
+
+def test_parent_outside_the_package_fails(tmp_path: Path) -> None:
+    def change(objs: list[dict]) -> None:
+        next(o for o in objs if o["kind"] == "discussion")["parents"].append("replan:6cedabab85184834")
+    assert_fails_on(_altered(tmp_path, change), "knowledge.jsonl: object hashes and parent order")
+
+
+def test_review_coverage_caveat_is_read_in_english(verifier_module) -> None:
+    text = "recenzja instrumentu objęła 10 z 20 znaków kodu; tylko w części: D:/lab/agent.py, C:\\lab\\arms.py i 4 in."
+    assert verifier_module.review_coverage_en(text) == (
+        "Before the measurement the instrument reviewers saw 10 of 20 characters of the instrument code; seen only in part: "
+        "agent.py, arms.py and 4 more")
+    assert verifier_module.review_coverage_en("inne zastrzeżenie") is None
+
+
+def test_measurement_problem_suspends_the_verdict_only_where_the_finding_says_so(tmp_path: Path) -> None:
+    def change(objs: list[dict]) -> None:
+        f = next(o["payload"] for o in objs if o["kind"] == "finding" and str(o["payload"].get("verdict_rule")).startswith("problem pomiaru"))
+        f["verdict"] = re.search(r"werdykt reguły: (\w+)", f["verdict_rule"])[1]
+    assert_fails_on(_altered(tmp_path, change), "verdict")

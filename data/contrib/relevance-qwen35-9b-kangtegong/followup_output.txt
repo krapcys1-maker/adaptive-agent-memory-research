@@ -1,0 +1,22 @@
+== 1. #357, same games and walkthroughs: retrieved_task - loc_masked where a retrieved walkthrough names the right kind of place, minus the other games (95% floor-plan bootstrap)
+model | right place | not right | difference of the two [95%]
+Qwen3.5-9B | +0.103 (184) | -0.026 (116) | +0.129 [+0.033, +0.223]
+Qwen3-4B | +0.239 (184) | -0.043 (116) | +0.282 [+0.172, +0.386]
+
+== 2. retrieved_task - random_same_type on Qwen3-4B minus the same on Qwen3.5-9B, paired by game (95% floor-plan clustered)
+Qwen3-4B +0.120 | Qwen3.5-9B +0.020 | difference +0.100 [+0.034, +0.166] | 300 games
+
+== 3. heating and cooling games, replayed: within 20 steps, target picked up, heated or cooled, won
+games | arm | games | picked up | heated or cooled: the target type | any object | won
+pick_cool_then_place_in_recep | placebo | 49 | 18 | 1 | 3 | 0
+pick_cool_then_place_in_recep | random_other_type | 49 | 30 | 2 | 3 | 1
+pick_cool_then_place_in_recep | random_same_type | 49 | 31 | 29 | 38 | 28
+pick_cool_then_place_in_recep | retrieved_task | 49 | 37 | 37 | 42 | 34
+pick_heat_then_place_in_recep | placebo | 49 | 30 | 1 | 1 | 1
+pick_heat_then_place_in_recep | random_other_type | 49 | 35 | 2 | 2 | 2
+pick_heat_then_place_in_recep | random_same_type | 49 | 34 | 21 | 26 | 21
+pick_heat_then_place_in_recep | retrieved_task | 49 | 35 | 25 | 30 | 25
+both | placebo | 98 | 48 | 2 | 4 | 1
+both | random_other_type | 98 | 65 | 4 | 5 | 3
+both | random_same_type | 98 | 65 | 50 | 64 | 49
+both | retrieved_task | 98 | 72 | 62 | 72 | 59

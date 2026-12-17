@@ -1,0 +1,48 @@
+{
+ "program": "relevance-v1",
+ "runner_sha256": "688e5109b2e61d87d845829acb8ba1c31d21407d0f1c49536541918425fde727",
+ "runner": "688e5109b2e6",
+ "instrument_sha256": {
+  "v6/src/agent.py": "b223b34ba1f9d2957d9ab2dffca11e339d9dda2dddaf84e2ebf2572beb56b841",
+  "v6/data/bank.jsonl": "e8bd0daf75f30847b8a839a0c45ccb72b0fa3d7e23b485fdc59c99743dfccef1",
+  "v6/instrument/placebo.txt": "ac91b81d689a4994bf60ea660b7294d5606792ca1e6e46274243d09e2720b834",
+  "rule_v2/data/units.json": "ef16c88986382f51988eb974de31910f03ea95b3bc603ac18d40a385fdded3d6",
+  "rule_v2/src/rule_agent.py": "159e86f9ddba74a771a8a0999556bacdf460d578203c5d5d975beeb4b2ad6b87",
+  "rule_v2/src/rule_derive.py": "539c2b485885ed89063800023e139db287e5b93899200890028c4d866b303e5d",
+  "rule_v2/src/stale_blocks.py": "5c22e12de617cf8d7599a627a3dd3fabfb777692e4f5c13930b3a4405b6be85a",
+  "rule_v2/data/stale_initial_states.json": "50f6b2b02250496c27e4fce32e638fa273f130648ad70e803e7d1db8f326ce03",
+  "rule_v2/rule/type_rules.json": "e7961f036b30a2fca6f515db0d2b4c2d0f2eef3940e034536d7a2365dac5a8f2",
+  "agent.py": "b3523bc117c4c6ee8bcd072fda0812d0550e74c18b96246f7ae186c99166beae",
+  "random_bank.py": "05a51936c3184d840ecb0a034944ed84a34f8e06ffe4dc30f70723f29139542d",
+  "rule_v2/data/relevance_blocks.csv": "adbd0e9817819429c6f9df37c46273654735fd4be66539386580955e115538be"
+ },
+ "settings": {
+  "prompt": "v6",
+  "max_steps": 50,
+  "t_star": 20,
+  "model": "Qwen/Qwen3.5-9B",
+  "temperature": 0.7,
+  "max_tokens": 2048,
+  "min_tokens": 8
+ },
+ "parallel": 32,
+ "batch_sha256": "bc8c8d9108b89610cc37a78efffe0a8266d56b21b7bc428aa9005d5fd1b192b8",
+ "vllm_version": "0.33.0",
+ "served_models": [
+  "Qwen/Qwen3.5-9B"
+ ],
+ "gpu": "NVIDIA GeForce RTX 3090, 24576 MiB, 580.196.07\nNVIDIA GeForce RTX 3090, 24576 MiB, 580.196.07\nTesla V100-DGXS-32GB, 32768 MiB, 580.196.07\nTesla V100-DGXS-32GB, 32768 MiB, 580.196.07",
+ "weights": {
+  "root": "<local folder>/Qwen3.5-9B",
+  "sha256": {
+   "model.safetensors-00001-of-00004.safetensors": "db6f444b43d318c92f360a13a25561a6a65b10c0631b8ed305a426dbaa6c380e",
+   "model.safetensors-00002-of-00004.safetensors": "31c7d7e2dd5d207840b31cc59083c8f4c4718959149e0358c0364052bb9a0330",
+   "model.safetensors-00003-of-00004.safetensors": "7ec36ba3a4176a44c3c0876ad80c56a2f70c84bf008d82e9501df642f17dadec",
+   "model.safetensors-00004-of-00004.safetensors": "b62b0c4cd7e44edee103ee8f4fe225f246d5e768e07bfd5f25b63a8aa1fdd0c6"
+  },
+  "revision": [
+   "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+  ]
+ },
+ "written": "2026-12-15T10:58:23Z"
+}

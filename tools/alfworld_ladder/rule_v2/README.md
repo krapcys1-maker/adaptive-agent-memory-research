@@ -25,7 +25,14 @@ walkthroughs; and the filler itself cost 10 points against no memory. That is on
 **What we found with Qwen3-4B** (`--prompt v6`, the same 300 games, one sample per arm): walkthroughs again beat the
 rule, and here the bare rule helped a little. The numbers, the caveats and all records are in
 [`data/contrib/rulev2-qwen3-4b-krapcys1-maker-b1-15/`](../../../data/contrib/rulev2-qwen3-4b-krapcys1-maker-b1-15/README.md).
-With `--prompt hard` this model won 0 of 94 games. Other open models are still to be tested.
+With `--prompt hard` this model won 0 of 94 games.
+
+**What @kangtegong found with Qwen3.5-9B** (`--prompt v6`, thinking off, the same 300 games;
+numbers confirmed by an independent audit): walkthroughs beat the padded rule again (+0.137 [+0.059, +0.215]), the bare rule helped more
+than in Qwen3-4B (+0.170 [+0.100, +0.240] over no memory), and the model's own episodes helped less than expert
+walkthroughs (−0.113 [−0.193, −0.033]). Numbers, caveats and all records:
+[`data/contrib/rulev2-qwen35-9b-kangtegong-b1-15/`](../../../data/contrib/rulev2-qwen35-9b-kangtegong-b1-15/README.md).
+Models other than these two are still to be tested.
 
 ## The arms
 
@@ -107,7 +114,9 @@ python src/rule_agent.py summary --records records.jsonl
 
 `run` appends to `records.jsonl` and skips jobs that already have a record, so an interrupted run is resumed with
 the same command. An episode that fails (server error, timeout) is printed to stderr and not written. Run the same
-command again to retry it.
+command again to retry it. For a new run, start the same command through `../guarded_run.py rule_v2 run …`: it also treats a server
+outage after an empty answer as a failure, counts answers with several actions and restarts the workers
+([why and how](../README.md#new-runs-start-the-runner-through-guarded_runpy)).
 
 **`retrieved_self` (optional, two stages).**
 
@@ -179,3 +188,10 @@ R, and whether their types hold an object of the tested game's target type at th
 from the games' PDDL problems and are in `data/stale_initial_states.json`. `python stale_agent.py pr-table` and
 `python stale_agent.py initial-states` rebuild both. `tests/test_alfworld_ladder_stale_357.py` (CPU only) checks the
 rewrite, the rule for R, the table, the length match and the decision rule.
+
+## Relevant, same type or any walkthrough?
+
+`src/relevance_agent.py` plays the two random controls of @Yusyer174 (#332, #373) next to `placebo` and `retrieved_task`
+on the same 300 games. The question, the predictions, the decision table and the commands are in
+[`RELEVANCE_PLAN.md`](RELEVANCE_PLAN.md). The result on Qwen3-4B is in [RELEVANCE-4B](../../../data/lab/alfworld-relevance-v1/README.md). `tests/test_alfworld_ladder_relevance.py` (CPU only)
+checks the frozen pairs, the handling of missing and double answers, resuming, and the analysis.

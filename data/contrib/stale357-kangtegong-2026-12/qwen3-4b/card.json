@@ -1,0 +1,55 @@
+{
+ "program": "AAMR-357 stale experience (local model)",
+ "model": "Qwen/Qwen3-4B-Instruct-2507-FP8",
+ "revision": "8591804019c8b22094c3b5b4454e0edc05dffc98",
+ "weights_sha256": {
+  "model.safetensors": "b6154d74332140fd6dfbfbe70bbb3650dd6955861132bd59dda6789e6322b485"
+ },
+ "prompt": "v6",
+ "t_star": 20,
+ "settings": {
+  "temperature": 0.7,
+  "max_tokens": 2048,
+  "min_tokens": 8,
+  "max_steps": 50,
+  "seed": 0
+ },
+ "parallel": "32 for the first 150 jobs, then 64 (changed between two chunks)",
+ "runner_commit": "62c289ac746003629f5e164c4dc28e1c591077ce",
+ "instrument_sha256": {
+  "v6/src/agent.py": "b223b34ba1f9d2957d9ab2dffca11e339d9dda2dddaf84e2ebf2572beb56b841",
+  "v6/data/bank.jsonl": "e8bd0daf75f30847b8a839a0c45ccb72b0fa3d7e23b485fdc59c99743dfccef1",
+  "v6/instrument/placebo.txt": "ac91b81d689a4994bf60ea660b7294d5606792ca1e6e46274243d09e2720b834",
+  "v6/data/unit_goals.json": "92cb33541dd97021787cb738c739814426d6fd4347e6f8b6a98bb3cb8760b07c",
+  "rule_v2/rule/type_rules.json": "e7961f036b30a2fca6f515db0d2b4c2d0f2eef3940e034536d7a2365dac5a8f2",
+  "rule_v2/data/units.json": "ef16c88986382f51988eb974de31910f03ea95b3bc603ac18d40a385fdded3d6",
+  "rule_v2/src/rule_agent.py": "159e86f9ddba74a771a8a0999556bacdf460d578203c5d5d975beeb4b2ad6b87",
+  "rule_v2/src/rule_derive.py": "539c2b485885ed89063800023e139db287e5b93899200890028c4d866b303e5d",
+  "rule_v2/src/stale_blocks.py": "dd610e907b20133daeac46cffda4bc193f96d9836c850fa44e415061243fd4ff",
+  "rule_v2/src/stale_agent.py": "783b9e5fa1c8cf70f9464875f76893f710545b48199d0ad156e952d5c788d558",
+  "rule_v2/data/stale_initial_states.json": "a5c799b1f83814ea3037e0c9a32a65a7a5dae951bb40f214507a67d85585be16",
+  "rule_v2/data/stale_pr_table.csv": "520abb76e161dc4a06194fcf948a5e49cbfb49ac6cfb31eb48a4407691a69bec"
+ },
+ "batch_sha256": "562707e0825fbebf9b2b289f1b2793dfe477c7d588e84308664592c71f177fef",
+ "records_sha256": "eac73bd47b02986532800f53a392cd67692693cd91557962789105a1070820fa",
+ "vllm_version": "0.33.0",
+ "server_env": {
+  "VLLM_ATTENTION_BACKEND": "FLASH_ATTN",
+  "VLLM_USE_FLASHINFER_SAMPLER": "0"
+ },
+ "server_args": "--data-parallel-size 2 --max-model-len 16384 --gpu-memory-utilization 0.80 --enforce-eager --seed 0",
+ "gpu": [
+  "NVIDIA GeForce RTX 3090, 24576 MiB, 580.196.07",
+  "NVIDIA GeForce RTX 3090, 24576 MiB, 580.196.07"
+ ],
+ "run_log": [
+  "2026-12-14T21:50:30Z chunk c000 (150 jobs)",
+  "2026-12-15T00:04:48Z chunk c000 (250 jobs)",
+  "2026-12-15T01:10:10Z chunk c001 (250 jobs)",
+  "2026-12-15T02:29:22Z chunk c002 (250 jobs)",
+  "2026-12-15T04:13:11Z chunk c003 (250 jobs)",
+  "2026-12-15T06:16:46Z chunk c004 (250 jobs)",
+  "2026-12-15T08:08:01Z chunk c005 (250 jobs)",
+  "2026-12-15T10:49:21Z done"
+ ]
+}

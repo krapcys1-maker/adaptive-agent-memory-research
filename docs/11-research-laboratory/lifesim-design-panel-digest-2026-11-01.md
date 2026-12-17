@@ -1459,3 +1459,11 @@ Status: Design panel output (three designers and a synthesiser); a design, not a
   - Doctrine WIP limit: seven experiments designed at once would breach 'at most two designed-but-unexecuted per track'. Register LS-0 to LS-2 now; execute LS-0 before registering LS-3 onward.
   - Small number of worlds (4-8) makes cluster-bootstrap intervals wide for black-box arms; the spec states n and treats LS-4 as descriptive. Do not add worlds after seeing the data.
 
+## Citation corrections (14 December 2026)
+
+@Mr-Neutr0n checked six citations of this digest against the sources ([#129](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/129), [#130](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/130)). The text above is unchanged, so that line numbers quoted elsewhere stay valid. Read it with these corrections:
+
+- **Haehner et al. 2025:** the average standardised effect is 0.06 in the corrected version of March 2026. The 0.05 above is from the first online abstract. The second author's name is Krämer. [Check](../07-literature/lifesim-citation-checks/haehner-2025.md)
+- **Bühler et al.:** the year is 2024 (first online in 2023), and the name is Bühler. The authors do not call the evidence preliminary. [Check](../07-literature/lifesim-citation-checks/buhler-meta-analysis.md)
+- **Tulving and Pearlstone 1966:** the paper does not support the use in the IN3 scorer. It compares cued with free recall, not recognition with recall. The use for the cue-sparsity dial is fine. [Check](../07-literature/lifesim-citation-checks/tulving-1966.md)
+- The other three checks: [Frazier 2009](../07-literature/lifesim-citation-checks/frazier-2009.md), [Loftus 1974](../07-literature/lifesim-citation-checks/loftus-1974.md), [Roediger 1995](../07-literature/lifesim-citation-checks/roediger-1995.md).
