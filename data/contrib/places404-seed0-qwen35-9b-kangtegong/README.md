@@ -6,7 +6,8 @@ only". `rule_places` and `places_only` on the 300 RULE-V2 games with seed 0, 600
 @kangtegong on 17 December 2026. `none`, `placebo`, `type_rule` and `retrieved_task` come from the #399 run
 ([`../rulev2-qwen35-9b-kangtegong-b1-15`](../rulev2-qwen35-9b-kangtegong-b1-15/)). Win = solved within 20 steps.
 
-**Nothing here is a test.** The decision of #404 uses seeds 1 and 2 only (#447). Seed 0 is reported next to it.
+**Nothing here is a test.** The decision of #404 uses seeds 1 and 2 only (#447,
+[`../places404-qwen35-9b-kangtegong`](../places404-qwen35-9b-kangtegong/)). Seed 0 is reported next to it.
 
 **Short answer.** On seed 0 the rule with the place sentence won 198 games, as many as the two walkthroughs of #399
 (199). Read with the outcome table of the plan, seed 0 alone would say "the list closes more than half of the gap:
