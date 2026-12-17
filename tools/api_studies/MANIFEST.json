@@ -900,7 +900,7 @@
   },
   "textcraft/pilot/compound_rule.json": {
    "original_sha256": "6a365edf1ec05daba7b9ba9a49df85727f9892e4d655fd659b11cf204c3f0a79",
-   "sha256": "14aec1efad7acb4667485c0a05c0f5394091fe601ac94fb62ab16a6a46ad86c8",
+   "sha256": "00b8c81ad209a8c32cdd055ca62baa7b749d6b5766afad947fdde35439539401",
    "changed": "spending figures removed",
    "programs": [
     "COMPOUND-V1B"
@@ -908,7 +908,7 @@
   },
   "textcraft/pilot/compound_rule_v1b.json": {
    "original_sha256": "2b50751969b65190e43e5f1058649071e6d49565b2bdf613737b9805960175e9",
-   "sha256": "43ed5861a26e3eb93a21fe981431b087f7ed735935c2b9588bc4db91a4f25c59",
+   "sha256": "33ec03f490a38551c304ef181278a26603034490b8c7aa1f8783407376290252",
    "changed": "local paths replaced, spending figures removed",
    "programs": [
     "COMPOUND-V1B"
@@ -916,7 +916,7 @@
   },
   "textcraft/pilot/swap_rule.json": {
    "original_sha256": "17985d24fd4b4a073d270b2e3c123302e40d2b42601775152f1eda255f2433d3",
-   "sha256": "296770c0d515ba188b6ea8b513ab513467e8f4749c0a43de09cf86e62680c94f",
+   "sha256": "9be09f8aac35bda52967609a035ce99e65e87dd4f1b440dc86a94276814860b9",
    "changed": "local paths replaced, spending figures removed",
    "programs": [
     "RT-SWAP-V1"
@@ -951,8 +951,8 @@
   },
   "textcraft/textcraft_api/compound.py": {
    "original_sha256": "ec80cec410d85e4ac316bf8f1c03cf3330bf638db2a87b41e296ea2eca02df9e",
-   "sha256": "ec80cec410d85e4ac316bf8f1c03cf3330bf638db2a87b41e296ea2eca02df9e",
-   "changed": "no",
+   "sha256": "1d00c279af312ac2071fbe0a61b14705ba7fd824dc43ca3c279fc587c7475ea0",
+   "changed": "spending figures removed",
    "programs": [
     "COMPOUND-V1B",
     "RT-SWAP-V1"

@@ -5,7 +5,7 @@
     python play.py run --study HARD-V1 --arm retrieved_task --games 5 --data-root <json_2.1.1> --out records.jsonl
 
 ``blocks`` needs ``pip install tokenizers`` and the tokenizer file named in README.md. ``run`` also needs ALFWorld and
-``ANTHROPIC_API_KEY``, costs money and stops at ``--max-usd``. It calls the episode code of the study unchanged.
+``ANTHROPIC_API_KEY`` and costs money; ``--max-usd`` limits one run by the prices in anthropic_client.py. It calls the episode code of the study unchanged.
 The studies' own ``main`` functions check the laboratory's frozen files and refuse here, because some of those files
 had local paths or spending figures removed (MANIFEST.json).
 """
@@ -23,11 +23,15 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE / "alfworld"
 STUDIES = ("HARD-V1", "REP-T20-V1B", "SELFBANK-V1", "RULE-V2")
-SELF_BANK = ROOT / "selfbank" / "build-47fc9b14ec39" / "self_bank.jsonl"
+SELF_BANK = "alfworld/selfbank/build-47fc9b14ec39/self_bank.jsonl"
+_loaded: list[str] = []
 
 
 def load(study: str):
-    """(episode, arms module, context, goals) of a study."""
+    """(episode, arms module, context, goals) of a study. One process serves one study: the studies replace modules."""
+    if _loaded and _loaded != [study]:
+        raise RuntimeError(f"this process already loaded {_loaded[0]}; start a new one for {study}")
+    _loaded[:] = [study]
     sys.path.insert(0, str(ROOT))
     if study == "REP-T20-V1B":            # this study ran with its own copy of agent.py (30 steps)
         import importlib.util
@@ -49,7 +53,8 @@ def load(study: str):
         run, tasks, extra = rep_agent.episode, rep_units.load(), {"max_steps": rep_agent.MAX_STEPS}
     else:
         from alfworld_api import selfbank_agent, selfbank_arms as arms
-        arms.load_self_bank(SELF_BANK)
+        files = json.loads((HERE / "MANIFEST.json").read_text(encoding="utf-8"))["files"]
+        arms.load_self_bank(HERE / SELF_BANK, files[SELF_BANK]["sha256"])
         run, tasks = selfbank_agent.episode, units.load()[1]
         if study == "RULE-V2":
             from alfworld_api import rule_agent, rule_arms as arms
