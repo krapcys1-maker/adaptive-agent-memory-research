@@ -1,0 +1,2734 @@
+[
+{
+"task": "train/pick_and_place_simple-AlarmClock-None-Desk-318/trial_T20190910_021620_491490",
+"goal": "put a alarmclock in desk",
+"target": "alarmclock",
+"holding": [
+"dresser"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-AlarmClock-None-Shelf-320/trial_T20190907_121158_600571",
+"goal": "put some alarmclock on shelf",
+"target": "alarmclock",
+"holding": [
+"desk"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Book-None-ArmChair-229/trial_T20190906_203051_143723",
+"goal": "put a book in armchair",
+"target": "book",
+"holding": [
+"coffeetable",
+"sidetable",
+"sofa"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Book-None-Desk-304/trial_T20190908_141341_073879",
+"goal": "put some book on desk",
+"target": "book",
+"holding": [
+"bed"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Book-None-Desk-314/trial_T20190911_015042_291676",
+"goal": "put some book on desk",
+"target": "book",
+"holding": [
+"bed"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Book-None-Dresser-319/trial_T20190906_204338_649353",
+"goal": "put some book on dresser",
+"target": "book",
+"holding": [
+"bed"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Book-None-Sofa-201/trial_T20190908_132524_528227",
+"goal": "put a book in sofa",
+"target": "book",
+"holding": [
+"diningtable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Book-None-Sofa-202/trial_T20190907_043640_929501",
+"goal": "put a book in sofa",
+"target": "book",
+"holding": [
+"armchair",
+"sidetable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Bowl-None-CoffeeTable-201/trial_T20190907_171756_784651",
+"goal": "put some bowl on coffeetable",
+"target": "bowl",
+"holding": [
+"sidetable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Box-None-ArmChair-217/trial_T20190907_170746_281017",
+"goal": "put some box on armchair",
+"target": "box",
+"holding": [
+"coffeetable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Box-None-Dresser-224/trial_T20190907_164025_332377",
+"goal": "put some box on dresser",
+"target": "box",
+"holding": [
+"sidetable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Bread-None-Microwave-15/trial_T20190907_041007_141387",
+"goal": "put a bread in microwave",
+"target": "bread",
+"holding": [
+"countertop",
+"diningtable",
+"fridge"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-CD-None-SideTable-329/trial_T20190908_002233_981326",
+"goal": "put some cd on sidetable",
+"target": "cd",
+"holding": [
+"diningtable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Candle-None-CounterTop-417/trial_T20190909_142300_396155",
+"goal": "put some candle on countertop",
+"target": "candle",
+"holding": [
+"cabinet",
+"toilet"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Candle-None-Drawer-411/trial_T20190909_093542_770989",
+"goal": "put some candle on drawer",
+"target": "candle",
+"holding": [
+"countertop",
+"toilet"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Candle-None-Toilet-402/trial_T20190909_150140_960275",
+"goal": "put some candle on toilet",
+"target": "candle",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Candle-None-Toilet-410/trial_T20190908_124708_468504",
+"goal": "put a candle in toilet",
+"target": "candle",
+"holding": [
+"countertop",
+"drawer"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Candle-None-Toilet-412/trial_T20190909_054611_536768",
+"goal": "put a candle in toilet",
+"target": "candle",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Candle-None-Toilet-419/trial_T20190908_042522_882708",
+"goal": "put some candle on toilet",
+"target": "candle",
+"holding": [
+"sidetable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Candle-None-Toilet-429/trial_T20190908_052248_516834",
+"goal": "put some candle on toilet",
+"target": "candle",
+"holding": [
+"shelf"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-CellPhone-None-ArmChair-318/trial_T20190909_120109_366816",
+"goal": "put a cellphone in armchair",
+"target": "cellphone",
+"holding": [
+"drawer",
+"dresser"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-CellPhone-None-ArmChair-321/trial_T20190906_200553_752305",
+"goal": "put a cellphone in armchair",
+"target": "cellphone",
+"holding": [
+"diningtable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-CellPhone-None-DiningTable-329/trial_T20190909_074122_684942",
+"goal": "put a cellphone in diningtable",
+"target": "cellphone",
+"holding": [
+"bed"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-CellPhone-None-Dresser-317/trial_T20190908_033450_287042",
+"goal": "put a cellphone in dresser",
+"target": "cellphone",
+"holding": [
+"bed"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-CellPhone-None-Dresser-330/trial_T20190909_064340_559511",
+"goal": "put some cellphone on dresser",
+"target": "cellphone",
+"holding": [
+"bed"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-CellPhone-None-Safe-302/trial_T20190908_122741_565733",
+"goal": "put some cellphone on safe",
+"target": "cellphone",
+"holding": [
+"shelf"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-CellPhone-None-Safe-323/trial_T20190907_234512_145231",
+"goal": "put a cellphone in safe",
+"target": "cellphone",
+"holding": [
+"drawer",
+"dresser"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Cloth-None-Cart-401/trial_T20190909_054522_876529",
+"goal": "put a cloth in cart",
+"target": "cloth",
+"holding": [
+"bathtubbasin",
+"shelf"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-CreditCard-None-ArmChair-216/trial_T20190909_054954_990241",
+"goal": "put a creditcard in armchair",
+"target": "creditcard",
+"holding": [
+"diningtable",
+"sidetable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-CreditCard-None-CoffeeTable-217/trial_T20190909_135838_223609",
+"goal": "put a creditcard in coffeetable",
+"target": "creditcard",
+"holding": [
+"armchair",
+"dresser"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-CreditCard-None-Desk-307/trial_T20190907_143724_810881",
+"goal": "put some creditcard on desk",
+"target": "creditcard",
+"holding": [
+"sidetable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-CreditCard-None-Desk-310/trial_T20190908_033230_602789",
+"goal": "put a creditcard in desk",
+"target": "creditcard",
+"holding": [
+"shelf"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-CreditCard-None-Shelf-307/trial_T20190908_141017_721379",
+"goal": "put a creditcard in shelf",
+"target": "creditcard",
+"holding": [
+"desk",
+"sidetable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Egg-None-Fridge-7/trial_T20190919_044140_870607",
+"goal": "put a egg in fridge",
+"target": "egg",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Egg-None-Microwave-4/trial_T20190906_234455_731960",
+"goal": "put a egg in microwave",
+"target": "egg",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Glassbottle-None-CounterTop-23/trial_T20190907_122220_401927",
+"goal": "put a glassbottle in countertop",
+"target": "glassbottle",
+"holding": [
+"diningtable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Glassbottle-None-DiningTable-23/trial_T20190908_071034_583787",
+"goal": "put a glassbottle in diningtable",
+"target": "glassbottle",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-HandTowel-None-Cabinet-414/trial_T20190908_121329_452295",
+"goal": "put some handtowel on cabinet",
+"target": "handtowel",
+"holding": [
+"handtowelholder"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-HandTowel-None-CounterTop-421/trial_T20190909_145525_802579",
+"goal": "put a handtowel in countertop",
+"target": "handtowel",
+"holding": [
+"handtowelholder"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-HandTowel-None-GarbageCan-423/trial_T20190907_030014_861239",
+"goal": "put a handtowel in garbagecan",
+"target": "handtowel",
+"holding": [
+"handtowelholder"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Kettle-None-Cabinet-18/trial_T20190918_172306_304155",
+"goal": "put some kettle on cabinet",
+"target": "kettle",
+"holding": [
+"countertop",
+"stoveburner"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Kettle-None-StoveBurner-2/trial_T20190909_085833_355057",
+"goal": "put some kettle on stoveburner",
+"target": "kettle",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-KeyChain-None-ArmChair-214/trial_T20190909_061144_774666",
+"goal": "put some keychain on armchair",
+"target": "keychain",
+"holding": [
+"coffeetable",
+"sidetable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-KeyChain-None-ArmChair-322/trial_T20190908_223340_751080",
+"goal": "put a keychain in armchair",
+"target": "keychain",
+"holding": [
+"drawer",
+"dresser",
+"sidetable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-KeyChain-None-Ottoman-203/trial_T20190908_123712_283630",
+"goal": "put a keychain in ottoman",
+"target": "keychain",
+"holding": [
+"sidetable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-KeyChain-None-SideTable-330/trial_T20190908_132812_060735",
+"goal": "put a keychain in sidetable",
+"target": "keychain",
+"holding": [
+"armchair"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-KeyChain-None-Sofa-208/trial_T20190909_065831_439704",
+"goal": "put a keychain in sofa",
+"target": "keychain",
+"holding": [
+"shelf"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-KeyChain-None-Sofa-217/trial_T20190908_065419_074210",
+"goal": "put some keychain on sofa",
+"target": "keychain",
+"holding": [
+"coffeetable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Laptop-None-Bed-302/trial_T20190908_112436_878411",
+"goal": "put some laptop on bed",
+"target": "laptop",
+"holding": [
+"desk"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Laptop-None-SideTable-221/trial_T20190908_110920_231907",
+"goal": "put a laptop in sidetable",
+"target": "laptop",
+"holding": [
+"coffeetable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Laptop-None-Sofa-216/trial_T20190907_014747_133302",
+"goal": "put some laptop on sofa",
+"target": "laptop",
+"holding": [
+"sidetable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Newspaper-None-Ottoman-203/trial_T20190908_173724_161102",
+"goal": "put some newspaper on ottoman",
+"target": "newspaper",
+"holding": [
+"armchair",
+"diningtable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Pen-None-Desk-310/trial_T20190908_030156_053101",
+"goal": "put a pen in desk",
+"target": "pen",
+"holding": [
+"sidetable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Pen-None-SideTable-322/trial_T20190909_055242_347953",
+"goal": "put some pen on sidetable",
+"target": "pen",
+"holding": [
+"dresser",
+"garbagecan"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Pencil-None-Desk-309/trial_T20190918_231013_763397",
+"goal": "put some pencil on desk",
+"target": "pencil",
+"holding": [
+"sidetable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Pencil-None-Desk-310/trial_T20190909_142909_426067",
+"goal": "put some pencil on desk",
+"target": "pencil",
+"holding": [
+"sidetable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Pencil-None-Dresser-330/trial_T20190909_071051_120393",
+"goal": "put a pencil in dresser",
+"target": "pencil",
+"holding": [
+"sidetable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Pencil-None-GarbageCan-316/trial_T20190907_165839_449092",
+"goal": "put some pencil on garbagecan",
+"target": "pencil",
+"holding": [
+"desk",
+"shelf"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Pencil-None-SideTable-322/trial_T20190908_112718_743066",
+"goal": "put some pencil on sidetable",
+"target": "pencil",
+"holding": [
+"dresser"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-PepperShaker-None-Drawer-5/trial_T20190908_195340_064065",
+"goal": "put some peppershaker on drawer",
+"target": "peppershaker",
+"holding": [
+"shelf"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-PepperShaker-None-Shelf-20/trial_T20190907_162359_655154",
+"goal": "put some peppershaker on shelf",
+"target": "peppershaker",
+"holding": [
+"cabinet",
+"diningtable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Pillow-None-ArmChair-225/trial_T20190908_104612_718251",
+"goal": "put a pillow in armchair",
+"target": "pillow",
+"holding": [
+"sofa"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Pillow-None-Ottoman-208/trial_T20190906_172125_756234",
+"goal": "put some pillow on ottoman",
+"target": "pillow",
+"holding": [
+"sofa"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Pillow-None-Sofa-209/trial_T20190907_101320_162709",
+"goal": "put a pillow in sofa",
+"target": "pillow",
+"holding": [
+"armchair"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Plate-None-Dresser-218/trial_T20190907_013614_368009",
+"goal": "put a plate in dresser",
+"target": "plate",
+"holding": [
+"diningtable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-RemoteControl-None-ArmChair-206/trial_T20190909_035937_333619",
+"goal": "put a remotecontrol in armchair",
+"target": "remotecontrol",
+"holding": [
+"sofa"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-RemoteControl-None-ArmChair-223/trial_T20190908_163710_603458",
+"goal": "put a remotecontrol in armchair",
+"target": "remotecontrol",
+"holding": [
+"coffeetable",
+"diningtable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-RemoteControl-None-ArmChair-227/trial_T20190909_101528_704500",
+"goal": "put some remotecontrol on armchair",
+"target": "remotecontrol",
+"holding": [
+"sofa"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-RemoteControl-None-ArmChair-230/trial_T20190909_020906_064567",
+"goal": "put a remotecontrol in armchair",
+"target": "remotecontrol",
+"holding": [
+"coffeetable",
+"diningtable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-RemoteControl-None-Ottoman-208/trial_T20190909_100923_960630",
+"goal": "put some remotecontrol on ottoman",
+"target": "remotecontrol",
+"holding": [
+"diningtable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-RemoteControl-None-Sofa-207/trial_T20190909_153653_822972",
+"goal": "put a remotecontrol in sofa",
+"target": "remotecontrol",
+"holding": [
+"coffeetable",
+"tvstand"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-RemoteControl-None-Sofa-222/trial_T20190908_005450_787345",
+"goal": "put a remotecontrol in sofa",
+"target": "remotecontrol",
+"holding": [
+"sidetable",
+"tvstand"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-SaltShaker-None-DiningTable-26/trial_T20190907_113833_592985",
+"goal": "put some saltshaker on diningtable",
+"target": "saltshaker",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-SoapBar-None-GarbageCan-416/trial_T20190908_020828_777495",
+"goal": "put some soapbar on garbagecan",
+"target": "soapbar",
+"holding": [
+"countertop",
+"drawer",
+"sinkbasin"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-SoapBottle-None-Cabinet-417/trial_T20190910_084745_955519",
+"goal": "put a soapbottle in cabinet",
+"target": "soapbottle",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-SoapBottle-None-CounterTop-428/trial_T20190909_114253_745915",
+"goal": "put a soapbottle in countertop",
+"target": "soapbottle",
+"holding": [
+"toilet"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-SoapBottle-None-Drawer-423/trial_T20190909_064832_959288",
+"goal": "put a soapbottle in drawer",
+"target": "soapbottle",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-SoapBottle-None-GarbageCan-417/trial_T20190909_120149_080996",
+"goal": "put a soapbottle in garbagecan",
+"target": "soapbottle",
+"holding": [
+"toilet"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-SoapBottle-None-Toilet-405/trial_T20190908_015553_305032",
+"goal": "put some soapbottle on toilet",
+"target": "soapbottle",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-SoapBottle-None-Toilet-408/trial_T20190907_084114_235446",
+"goal": "put some soapbottle on toilet",
+"target": "soapbottle",
+"holding": [
+"garbagecan"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-SoapBottle-None-Toilet-429/trial_T20190906_201712_940852",
+"goal": "put some soapbottle on toilet",
+"target": "soapbottle",
+"holding": [
+"shelf"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-SprayBottle-None-Cabinet-403/trial_T20190908_220946_946277",
+"goal": "put a spraybottle in cabinet",
+"target": "spraybottle",
+"holding": [
+"garbagecan",
+"toilet"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-SprayBottle-None-CounterTop-417/trial_T20190909_091251_521581",
+"goal": "put some spraybottle on countertop",
+"target": "spraybottle",
+"holding": [
+"garbagecan",
+"toilet"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-SprayBottle-None-CounterTop-421/trial_T20190910_010555_858889",
+"goal": "put some spraybottle on countertop",
+"target": "spraybottle",
+"holding": [
+"garbagecan"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-SprayBottle-None-GarbageCan-410/trial_T20190908_122510_105385",
+"goal": "put a spraybottle in garbagecan",
+"target": "spraybottle",
+"holding": [
+"toilet"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-SprayBottle-None-GarbageCan-421/trial_T20190908_121956_973687",
+"goal": "put some spraybottle on garbagecan",
+"target": "spraybottle",
+"holding": [
+"countertop",
+"toilet"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-SprayBottle-None-GarbageCan-426/trial_T20190908_052054_959981",
+"goal": "put some spraybottle on garbagecan",
+"target": "spraybottle",
+"holding": [
+"countertop",
+"toilet"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-SprayBottle-None-Toilet-418/trial_T20190906_190906_143249",
+"goal": "put a spraybottle in toilet",
+"target": "spraybottle",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-SprayBottle-None-Toilet-420/trial_T20190909_113816_097874",
+"goal": "put a spraybottle in toilet",
+"target": "spraybottle",
+"holding": [
+"sidetable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Statue-None-CoffeeTable-228/trial_T20190906_185451_580211",
+"goal": "put a statue in coffeetable",
+"target": "statue",
+"holding": [
+"diningtable",
+"sidetable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Statue-None-CoffeeTable-229/trial_T20190908_132906_260131",
+"goal": "put a statue in coffeetable",
+"target": "statue",
+"holding": [
+"sidetable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Statue-None-SideTable-214/trial_T20190909_035300_008956",
+"goal": "put some statue on sidetable",
+"target": "statue",
+"holding": [
+"coffeetable",
+"shelf"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-TissueBox-None-GarbageCan-427/trial_T20190907_173833_468791",
+"goal": "put some tissuebox on garbagecan",
+"target": "tissuebox",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-TissueBox-None-Toilet-426/trial_T20190909_043641_389014",
+"goal": "put a tissuebox in toilet",
+"target": "tissuebox",
+"holding": [
+"countertop",
+"drawer"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-ToiletPaper-None-Drawer-410/trial_T20190908_162032_928842",
+"goal": "put some toiletpaper on drawer",
+"target": "toiletpaper",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-ToiletPaper-None-ToiletPaperHanger-401/trial_T20190908_215242_151083",
+"goal": "put some toiletpaper on toiletpaperhanger",
+"target": "toiletpaper",
+"holding": [
+"shelf"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-ToiletPaper-None-ToiletPaperHanger-409/trial_T20190907_152744_216775",
+"goal": "put a toiletpaper in toiletpaperhanger",
+"target": "toiletpaper",
+"holding": [
+"countertop",
+"toilet"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-ToiletPaper-None-ToiletPaperHanger-414/trial_T20190907_041853_604862",
+"goal": "put a toiletpaper in toiletpaperhanger",
+"target": "toiletpaper",
+"holding": [
+"countertop",
+"toilet"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-ToiletPaper-None-ToiletPaperHanger-423/trial_T20190908_022354_663784",
+"goal": "put a toiletpaper in toiletpaperhanger",
+"target": "toiletpaper",
+"holding": [
+"countertop",
+"toilet"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-ToiletPaper-None-ToiletPaperHanger-427/trial_T20190908_121616_357729",
+"goal": "put some toiletpaper on toiletpaperhanger",
+"target": "toiletpaper",
+"holding": [
+"countertop",
+"toilet"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Vase-None-CoffeeTable-207/trial_T20190909_091313_185407",
+"goal": "put a vase in coffeetable",
+"target": "vase",
+"holding": [
+"shelf",
+"tvstand"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Vase-None-Safe-204/trial_T20190907_023343_425395",
+"goal": "put a vase in safe",
+"target": "vase",
+"holding": [
+"coffeetable",
+"shelf"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Vase-None-SideTable-209/trial_T20190909_053321_571622",
+"goal": "put a vase in sidetable",
+"target": "vase",
+"holding": [
+"coffeetable",
+"dresser"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-Watch-None-Shelf-207/trial_T20190908_122255_167374",
+"goal": "put some watch on shelf",
+"target": "watch",
+"holding": [
+"coffeetable",
+"tvstand"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-WineBottle-None-DiningTable-15/trial_T20190906_184006_967003",
+"goal": "put a winebottle in diningtable",
+"target": "winebottle",
+"holding": [
+"garbagecan"
+],
+"two_places": false
+},
+{
+"task": "train/pick_and_place_simple-WineBottle-None-Shelf-7/trial_T20190908_114629_589874",
+"goal": "put a winebottle in shelf",
+"target": "winebottle",
+"holding": [
+"cabinet"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Apple-None-DiningTable-19/trial_T20190907_230119_276827",
+"goal": "clean some apple and put it in diningtable",
+"target": "apple",
+"holding": [
+"countertop",
+"diningtable",
+"microwave"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Apple-None-DiningTable-4/trial_T20190918_193418_341390",
+"goal": "put a clean apple in diningtable",
+"target": "apple",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Apple-None-Microwave-8/trial_T20190909_113149_458865",
+"goal": "put a clean apple in microwave",
+"target": "apple",
+"holding": [
+"countertop",
+"fridge",
+"garbagecan"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Bowl-None-DiningTable-21/trial_T20190907_000000_060760",
+"goal": "clean some bowl and put it in diningtable",
+"target": "bowl",
+"holding": [
+"diningtable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Bowl-None-Fridge-21/trial_T20190909_014336_206275",
+"goal": "clean some bowl and put it in fridge",
+"target": "bowl",
+"holding": [
+"cabinet",
+"diningtable",
+"sidetable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Bowl-None-Fridge-4/trial_T20190909_023922_544633",
+"goal": "put a clean bowl in fridge",
+"target": "bowl",
+"holding": [
+"cabinet",
+"fridge"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Bowl-None-Fridge-6/trial_T20190908_081813_754018",
+"goal": "put a clean bowl in fridge",
+"target": "bowl",
+"holding": [
+"cabinet",
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Bowl-None-Shelf-7/trial_T20190908_152810_145685",
+"goal": "clean some bowl and put it in shelf",
+"target": "bowl",
+"holding": [
+"countertop",
+"diningtable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-ButterKnife-None-CounterTop-8/trial_T20190909_105627_862237",
+"goal": "put a clean butterknife in countertop",
+"target": "butterknife",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-ButterKnife-None-DiningTable-16/trial_T20190909_114435_692001",
+"goal": "put a clean butterknife in diningtable",
+"target": "butterknife",
+"holding": [
+"countertop",
+"drawer"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-ButterKnife-None-DiningTable-27/trial_T20190907_062827_740259",
+"goal": "clean some butterknife and put it in diningtable",
+"target": "butterknife",
+"holding": [
+"diningtable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-ButterKnife-None-Drawer-2/trial_T20190908_044338_247760",
+"goal": "clean some butterknife and put it in drawer",
+"target": "butterknife",
+"holding": [
+"countertop",
+"drawer"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-ButterKnife-None-Drawer-30/trial_T20190908_051931_072703",
+"goal": "clean some butterknife and put it in drawer",
+"target": "butterknife",
+"holding": [
+"countertop",
+"drawer"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-ButterKnife-None-Drawer-8/trial_T20190909_124509_288754",
+"goal": "clean some butterknife and put it in drawer",
+"target": "butterknife",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Cloth-None-Cabinet-405/trial_T20190907_080943_173175",
+"goal": "clean some cloth and put it in cabinet",
+"target": "cloth",
+"holding": [
+"bathtubbasin",
+"cabinet",
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Cloth-None-Drawer-416/trial_T20190908_040609_717998",
+"goal": "clean some cloth and put it in drawer",
+"target": "cloth",
+"holding": [
+"countertop",
+"drawer"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Cloth-None-Shelf-415/trial_T20190909_051848_377511",
+"goal": "clean some cloth and put it in shelf",
+"target": "cloth",
+"holding": [
+"bathtubbasin",
+"countertop",
+"dresser"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Cloth-None-Toilet-411/trial_T20190908_070040_227185",
+"goal": "clean some cloth and put it in toilet",
+"target": "cloth",
+"holding": [
+"bathtubbasin",
+"countertop",
+"toilet"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Egg-None-Microwave-14/trial_T20190907_232727_134338",
+"goal": "put a clean egg in microwave",
+"target": "egg",
+"holding": [
+"fridge",
+"microwave"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Fork-None-SideTable-21/trial_T20190909_041451_615253",
+"goal": "clean some fork and put it in sidetable",
+"target": "fork",
+"holding": [
+"diningtable",
+"sidetable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Fork-None-SideTable-3/trial_T20190908_044023_310065",
+"goal": "put a clean fork in sidetable",
+"target": "fork",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Kettle-None-Cabinet-18/trial_T20190907_170128_507111",
+"goal": "put a clean kettle in cabinet",
+"target": "kettle",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Kettle-None-Cabinet-5/trial_T20190909_043020_330212",
+"goal": "clean some kettle and put it in cabinet",
+"target": "kettle",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Kettle-None-CounterTop-15/trial_T20190908_085843_938560",
+"goal": "put a clean kettle in countertop",
+"target": "kettle",
+"holding": [
+"cabinet",
+"stoveburner"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Kettle-None-CounterTop-18/trial_T20190908_025431_507279",
+"goal": "clean some kettle and put it in countertop",
+"target": "kettle",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Kettle-None-Shelf-1/trial_T20190906_182430_397766",
+"goal": "put a clean kettle in shelf",
+"target": "kettle",
+"holding": [
+"stoveburner"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Kettle-None-StoveBurner-15/trial_T20190908_082135_179964",
+"goal": "put a clean kettle in stoveburner",
+"target": "kettle",
+"holding": [
+"countertop",
+"stoveburner"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Kettle-None-StoveBurner-30/trial_T20190906_200703_494083",
+"goal": "clean some kettle and put it in stoveburner",
+"target": "kettle",
+"holding": [
+"cabinet",
+"stoveburner"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Knife-None-CounterTop-14/trial_T20190909_153630_627196",
+"goal": "put a clean knife in countertop",
+"target": "knife",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Knife-None-Drawer-11/trial_T20190908_182832_224613",
+"goal": "put a clean knife in drawer",
+"target": "knife",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Knife-None-Drawer-2/trial_T20190909_141638_451891",
+"goal": "put a clean knife in drawer",
+"target": "knife",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Knife-None-Drawer-21/trial_T20190908_141841_920948",
+"goal": "clean some knife and put it in drawer",
+"target": "knife",
+"holding": [
+"diningtable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Ladle-None-CounterTop-8/trial_T20190909_121844_285394",
+"goal": "clean some ladle and put it in countertop",
+"target": "ladle",
+"holding": [
+"cabinet",
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Ladle-None-DiningTable-20/trial_T20190908_080302_564506",
+"goal": "put a clean ladle in diningtable",
+"target": "ladle",
+"holding": [
+"cabinet",
+"diningtable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Ladle-None-DiningTable-27/trial_T20190911_131452_462560",
+"goal": "put a clean ladle in diningtable",
+"target": "ladle",
+"holding": [
+"cabinet",
+"countertop",
+"drawer"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Ladle-None-Drawer-16/trial_T20190909_024333_182094",
+"goal": "put a clean ladle in drawer",
+"target": "ladle",
+"holding": [
+"countertop",
+"diningtable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Lettuce-None-DiningTable-20/trial_T20190906_191148_519826",
+"goal": "clean some lettuce and put it in diningtable",
+"target": "lettuce",
+"holding": [
+"diningtable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Lettuce-None-Fridge-4/trial_T20190907_163644_382139",
+"goal": "clean some lettuce and put it in fridge",
+"target": "lettuce",
+"holding": [
+"diningtable",
+"fridge"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Lettuce-None-SideTable-21/trial_T20190907_101041_316873",
+"goal": "clean some lettuce and put it in sidetable",
+"target": "lettuce",
+"holding": [
+"fridge",
+"sidetable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Mug-None-CoffeeMachine-15/trial_T20190909_111443_363349",
+"goal": "clean some mug and put it in coffeemachine",
+"target": "mug",
+"holding": [
+"coffeemachine",
+"countertop"
+],
+"two_places": true
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Mug-None-CoffeeMachine-25/trial_T20190907_224032_931193",
+"goal": "clean some mug and put it in coffeemachine",
+"target": "mug",
+"holding": [
+"coffeemachine",
+"countertop",
+"fridge"
+],
+"two_places": true
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Pan-None-CounterTop-22/trial_T20190907_060222_263381",
+"goal": "clean some pan and put it in countertop",
+"target": "pan",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Pan-None-DiningTable-17/trial_T20190908_032235_090160",
+"goal": "clean some pan and put it in diningtable",
+"target": "pan",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Pan-None-Fridge-13/trial_T20190910_011646_598915",
+"goal": "clean some pan and put it in fridge",
+"target": "pan",
+"holding": [
+"stoveburner"
+],
+"two_places": true
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Plate-None-CounterTop-19/trial_T20190908_212756_405192",
+"goal": "clean some plate and put it in countertop",
+"target": "plate",
+"holding": [
+"cabinet",
+"diningtable",
+"fridge"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Plate-None-DiningTable-19/trial_T20190909_045331_010733",
+"goal": "clean some plate and put it in diningtable",
+"target": "plate",
+"holding": [
+"cabinet"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Pot-None-StoveBurner-1/trial_T20190908_162746_478443",
+"goal": "put a clean pot in stoveburner",
+"target": "pot",
+"holding": [
+"stoveburner"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Potato-None-Microwave-11/trial_T20190908_215946_926015",
+"goal": "clean some potato and put it in microwave",
+"target": "potato",
+"holding": [
+"fridge",
+"microwave"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-SoapBar-None-Cart-430/trial_T20190907_075807_163356",
+"goal": "clean some soapbar and put it in cart",
+"target": "soapbar",
+"holding": [
+"cart",
+"toilet"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-SoapBar-None-CounterTop-414/trial_T20190908_215341_036775",
+"goal": "put a clean soapbar in countertop",
+"target": "soapbar",
+"holding": [
+"bathtubbasin",
+"toilet"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-SoapBar-None-CounterTop-422/trial_T20190908_124952_732878",
+"goal": "clean some soapbar and put it in countertop",
+"target": "soapbar",
+"holding": [
+"countertop",
+"garbagecan",
+"shelf"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-SoapBar-None-Drawer-415/trial_T20190909_003330_390467",
+"goal": "clean some soapbar and put it in drawer",
+"target": "soapbar",
+"holding": [
+"bathtubbasin",
+"garbagecan"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-SoapBar-None-Drawer-426/trial_T20190909_074540_552956",
+"goal": "clean some soapbar and put it in drawer",
+"target": "soapbar",
+"holding": [
+"drawer"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-SoapBar-None-GarbageCan-408/trial_T20190908_045045_294517",
+"goal": "put a clean soapbar in garbagecan",
+"target": "soapbar",
+"holding": [
+"bathtubbasin",
+"toilet"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-SoapBar-None-GarbageCan-421/trial_T20190907_090043_953351",
+"goal": "clean some soapbar and put it in garbagecan",
+"target": "soapbar",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Spatula-None-CounterTop-19/trial_T20190906_181259_314797",
+"goal": "clean some spatula and put it in countertop",
+"target": "spatula",
+"holding": [
+"countertop",
+"diningtable",
+"drawer"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Spatula-None-CounterTop-30/trial_T20190909_050831_328612",
+"goal": "clean some spatula and put it in countertop",
+"target": "spatula",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Spatula-None-DiningTable-24/trial_T20190909_020944_661299",
+"goal": "put a clean spatula in diningtable",
+"target": "spatula",
+"holding": [
+"diningtable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Spatula-None-DiningTable-4/trial_T20190909_002645_047114",
+"goal": "put a clean spatula in diningtable",
+"target": "spatula",
+"holding": [
+"countertop",
+"diningtable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Spatula-None-Drawer-8/trial_T20190907_153851_284130",
+"goal": "clean some spatula and put it in drawer",
+"target": "spatula",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Spoon-None-Drawer-24/trial_T20190908_232349_459844",
+"goal": "put a clean spoon in drawer",
+"target": "spoon",
+"holding": [
+"diningtable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Tomato-None-Fridge-18/trial_T20190909_045817_847048",
+"goal": "put a clean tomato in fridge",
+"target": "tomato",
+"holding": [
+"diningtable",
+"fridge",
+"garbagecan"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Tomato-None-GarbageCan-15/trial_T20190908_190029_853407",
+"goal": "clean some tomato and put it in garbagecan",
+"target": "tomato",
+"holding": [
+"fridge"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Tomato-None-Microwave-12/trial_T20190906_220713_803388",
+"goal": "put a clean tomato in microwave",
+"target": "tomato",
+"holding": [
+"fridge"
+],
+"two_places": false
+},
+{
+"task": "train/pick_clean_then_place_in_recep-Tomato-None-SideTable-3/trial_T20190909_002515_745057",
+"goal": "clean some tomato and put it in sidetable",
+"target": "tomato",
+"holding": [
+"fridge"
+],
+"two_places": false
+},
+{
+"task": "train/pick_cool_then_place_in_recep-Apple-None-DiningTable-16/trial_T20190909_075846_194710",
+"goal": "put a cool apple in diningtable",
+"target": "apple",
+"holding": [
+"diningtable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_cool_then_place_in_recep-Apple-None-GarbageCan-17/trial_T20190908_234248_429912",
+"goal": "cool some apple and put it in garbagecan",
+"target": "apple",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_cool_then_place_in_recep-Apple-None-GarbageCan-2/trial_T20190906_195837_992466",
+"goal": "cool some apple and put it in garbagecan",
+"target": "apple",
+"holding": [
+"garbagecan",
+"microwave"
+],
+"two_places": false
+},
+{
+"task": "train/pick_cool_then_place_in_recep-Apple-None-GarbageCan-5/trial_T20190908_111747_660187",
+"goal": "cool some apple and put it in garbagecan",
+"target": "apple",
+"holding": [
+"countertop",
+"sinkbasin"
+],
+"two_places": false
+},
+{
+"task": "train/pick_cool_then_place_in_recep-Apple-None-Microwave-5/trial_T20190908_150842_317762",
+"goal": "put a cool apple in microwave",
+"target": "apple",
+"holding": [
+"countertop",
+"garbagecan"
+],
+"two_places": false
+},
+{
+"task": "train/pick_cool_then_place_in_recep-Bowl-None-Cabinet-20/trial_T20190909_113003_883447",
+"goal": "put a cool bowl in cabinet",
+"target": "bowl",
+"holding": [
+"diningtable",
+"shelf"
+],
+"two_places": false
+},
+{
+"task": "train/pick_cool_then_place_in_recep-Bowl-None-Cabinet-24/trial_T20190909_112909_923737",
+"goal": "put a cool bowl in cabinet",
+"target": "bowl",
+"holding": [
+"cabinet"
+],
+"two_places": false
+},
+{
+"task": "train/pick_cool_then_place_in_recep-Bowl-None-Shelf-5/trial_T20190908_091641_481598",
+"goal": "put a cool bowl in shelf",
+"target": "bowl",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_cool_then_place_in_recep-Bowl-None-Shelf-7/trial_T20190906_185904_507560",
+"goal": "put a cool bowl in shelf",
+"target": "bowl",
+"holding": [
+"countertop",
+"diningtable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_cool_then_place_in_recep-Bread-None-CounterTop-11/trial_T20190907_185301_523291",
+"goal": "cool some bread and put it in countertop",
+"target": "bread",
+"holding": [
+"countertop",
+"diningtable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_cool_then_place_in_recep-Bread-None-CounterTop-16/trial_T20190907_221900_266325",
+"goal": "put a cool bread in countertop",
+"target": "bread",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_cool_then_place_in_recep-Bread-None-CounterTop-17/trial_T20190907_150853_448489",
+"goal": "cool some bread and put it in countertop",
+"target": "bread",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_cool_then_place_in_recep-Bread-None-CounterTop-25/trial_T20190906_203202_877300",
+"goal": "put a cool bread in countertop",
+"target": "bread",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_cool_then_place_in_recep-Bread-None-DiningTable-16/trial_T20190908_035642_699545",
+"goal": "put a cool bread in diningtable",
+"target": "bread",
+"holding": [
+"diningtable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_cool_then_place_in_recep-Cup-None-Cabinet-23/trial_T20190908_213412_568864",
+"goal": "cool some cup and put it in cabinet",
+"target": "cup",
+"holding": [
+"cabinet"
+],
+"two_places": false
+},
+{
+"task": "train/pick_cool_then_place_in_recep-Cup-None-Microwave-17/trial_T20190906_192709_651069",
+"goal": "cool some cup and put it in microwave",
+"target": "cup",
+"holding": [
+"countertop",
+"microwave"
+],
+"two_places": false
+},
+{
+"task": "train/pick_cool_then_place_in_recep-Cup-None-Microwave-30/trial_T20190909_073451_112369",
+"goal": "cool some cup and put it in microwave",
+"target": "cup",
+"holding": [
+"sinkbasin"
+],
+"two_places": false
+},
+{
+"task": "train/pick_cool_then_place_in_recep-Cup-None-Microwave-6/trial_T20190909_012531_072144",
+"goal": "cool some cup and put it in microwave",
+"target": "cup",
+"holding": [
+"cabinet",
+"countertop",
+"microwave"
+],
+"two_places": false
+},
+{
+"task": "train/pick_cool_then_place_in_recep-Cup-None-Shelf-1/trial_T20190907_181551_510121",
+"goal": "put a cool cup in shelf",
+"target": "cup",
+"holding": [
+"microwave",
+"shelf"
+],
+"two_places": false
+},
+{
+"task": "train/pick_cool_then_place_in_recep-Cup-None-Shelf-20/trial_T20190907_155201_805076",
+"goal": "put a cool cup in shelf",
+"target": "cup",
+"holding": [
+"diningtable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_cool_then_place_in_recep-Cup-None-SideTable-21/trial_T20190906_192855_164902",
+"goal": "cool some cup and put it in sidetable",
+"target": "cup",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_cool_then_place_in_recep-Egg-None-CounterTop-14/trial_T20190909_042505_382042",
+"goal": "put a cool egg in countertop",
+"target": "egg",
+"holding": [
+"garbagecan"
+],
+"two_places": false
+},
+{
+"task": "train/pick_cool_then_place_in_recep-Egg-None-Microwave-6/trial_T20190909_035020_801070",
+"goal": "cool some egg and put it in microwave",
+"target": "egg",
+"holding": [
+"garbagecan"
+],
+"two_places": false
+},
+{
+"task": "train/pick_cool_then_place_in_recep-Lettuce-None-CounterTop-1/trial_T20190908_042746_681012",
+"goal": "put a cool lettuce in countertop",
+"target": "lettuce",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_cool_then_place_in_recep-Mug-None-CoffeeMachine-18/trial_T20190907_075222_975015",
+"goal": "cool some mug and put it in coffeemachine",
+"target": "mug",
+"holding": [
+"cabinet",
+"coffeemachine",
+"countertop",
+"diningtable"
+],
+"two_places": true
+},
+{
+"task": "train/pick_cool_then_place_in_recep-Mug-None-Microwave-20/trial_T20190908_125456_167162",
+"goal": "put a cool mug in microwave",
+"target": "mug",
+"holding": [
+"diningtable",
+"sinkbasin"
+],
+"two_places": false
+},
+{
+"task": "train/pick_cool_then_place_in_recep-Mug-None-Shelf-5/trial_T20190907_210715_411153",
+"goal": "put a cool mug in shelf",
+"target": "mug",
+"holding": [
+"cabinet",
+"coffeemachine",
+"countertop",
+"microwave",
+"shelf"
+],
+"two_places": true
+},
+{
+"task": "train/pick_cool_then_place_in_recep-Mug-None-SideTable-21/trial_T20190907_153718_648592",
+"goal": "put a cool mug in sidetable",
+"target": "mug",
+"holding": [
+"sidetable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_cool_then_place_in_recep-Pan-None-StoveBurner-27/trial_T20190906_212619_469871",
+"goal": "cool some pan and put it in stoveburner",
+"target": "pan",
+"holding": [
+"cabinet"
+],
+"two_places": false
+},
+{
+"task": "train/pick_cool_then_place_in_recep-Plate-None-CounterTop-1/trial_T20190906_205231_163340",
+"goal": "put a cool plate in countertop",
+"target": "plate",
+"holding": [
+"cabinet",
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_cool_then_place_in_recep-Plate-None-Shelf-1/trial_T20190908_012254_327150",
+"goal": "cool some plate and put it in shelf",
+"target": "plate",
+"holding": [
+"cabinet",
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_cool_then_place_in_recep-Pot-None-DiningTable-21/trial_T20190909_004420_892970",
+"goal": "cool some pot and put it in diningtable",
+"target": "pot",
+"holding": [
+"stoveburner"
+],
+"two_places": false
+},
+{
+"task": "train/pick_cool_then_place_in_recep-Pot-None-DiningTable-4/trial_T20190909_025318_069964",
+"goal": "put a cool pot in diningtable",
+"target": "pot",
+"holding": [
+"diningtable",
+"stoveburner"
+],
+"two_places": false
+},
+{
+"task": "train/pick_cool_then_place_in_recep-Pot-None-Shelf-1/trial_T20190906_234856_560153",
+"goal": "cool some pot and put it in shelf",
+"target": "pot",
+"holding": [
+"countertop",
+"stoveburner"
+],
+"two_places": false
+},
+{
+"task": "train/pick_cool_then_place_in_recep-Pot-None-StoveBurner-17/trial_T20190907_032142_610203",
+"goal": "cool some pot and put it in stoveburner",
+"target": "pot",
+"holding": [
+"stoveburner"
+],
+"two_places": false
+},
+{
+"task": "train/pick_cool_then_place_in_recep-Pot-None-StoveBurner-23/trial_T20190907_150409_717405",
+"goal": "cool some pot and put it in stoveburner",
+"target": "pot",
+"holding": [
+"stoveburner"
+],
+"two_places": false
+},
+{
+"task": "train/pick_cool_then_place_in_recep-Pot-None-StoveBurner-5/trial_T20190906_182039_801244",
+"goal": "cool some pot and put it in stoveburner",
+"target": "pot",
+"holding": [
+"stoveburner"
+],
+"two_places": false
+},
+{
+"task": "train/pick_cool_then_place_in_recep-Potato-None-CounterTop-12/trial_T20190908_070315_146409",
+"goal": "cool some potato and put it in countertop",
+"target": "potato",
+"holding": [
+"countertop",
+"microwave"
+],
+"two_places": false
+},
+{
+"task": "train/pick_cool_then_place_in_recep-Potato-None-DiningTable-19/trial_T20190908_010036_401629",
+"goal": "put a cool potato in diningtable",
+"target": "potato",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_cool_then_place_in_recep-Potato-None-GarbageCan-17/trial_T20190908_204151_818156",
+"goal": "put a cool potato in garbagecan",
+"target": "potato",
+"holding": [
+"diningtable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_cool_then_place_in_recep-Potato-None-Microwave-5/trial_T20190909_102546_579154",
+"goal": "put a cool potato in microwave",
+"target": "potato",
+"holding": [
+"microwave"
+],
+"two_places": false
+},
+{
+"task": "train/pick_cool_then_place_in_recep-Tomato-None-GarbageCan-15/trial_T20190907_082856_431960",
+"goal": "cool some tomato and put it in garbagecan",
+"target": "tomato",
+"holding": [
+"countertop",
+"diningtable",
+"sinkbasin"
+],
+"two_places": false
+},
+{
+"task": "train/pick_cool_then_place_in_recep-Tomato-None-Microwave-14/trial_T20190907_024428_916654",
+"goal": "put a cool tomato in microwave",
+"target": "tomato",
+"holding": [
+"garbagecan"
+],
+"two_places": false
+},
+{
+"task": "train/pick_cool_then_place_in_recep-Tomato-None-Microwave-18/trial_T20190909_012450_473555",
+"goal": "cool some tomato and put it in microwave",
+"target": "tomato",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_cool_then_place_in_recep-WineBottle-None-Cabinet-16/trial_T20190907_084141_322809",
+"goal": "cool some winebottle and put it in cabinet",
+"target": "winebottle",
+"holding": [
+"countertop",
+"diningtable",
+"garbagecan"
+],
+"two_places": false
+},
+{
+"task": "train/pick_cool_then_place_in_recep-WineBottle-None-DiningTable-16/trial_T20190906_202125_834855",
+"goal": "put a cool winebottle in diningtable",
+"target": "winebottle",
+"holding": [
+"countertop",
+"diningtable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_heat_then_place_in_recep-Apple-None-DiningTable-26/trial_T20190907_060258_549114",
+"goal": "put a hot apple in diningtable",
+"target": "apple",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_heat_then_place_in_recep-Apple-None-GarbageCan-12/trial_T20190908_172429_549227",
+"goal": "heat some apple and put it in garbagecan",
+"target": "apple",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_heat_then_place_in_recep-Apple-None-SideTable-21/trial_T20190909_013359_039741",
+"goal": "put a hot apple in sidetable",
+"target": "apple",
+"holding": [
+"diningtable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_heat_then_place_in_recep-Bread-None-DiningTable-15/trial_T20190907_030851_016828",
+"goal": "heat some bread and put it in diningtable",
+"target": "bread",
+"holding": [
+"countertop",
+"fridge"
+],
+"two_places": false
+},
+{
+"task": "train/pick_heat_then_place_in_recep-Cup-None-Cabinet-6/trial_T20190908_165525_475387",
+"goal": "put a hot cup in cabinet",
+"target": "cup",
+"holding": [
+"fridge"
+],
+"two_places": false
+},
+{
+"task": "train/pick_heat_then_place_in_recep-Cup-None-CounterTop-13/trial_T20190907_013610_766116",
+"goal": "heat some cup and put it in countertop",
+"target": "cup",
+"holding": [
+"cabinet",
+"countertop",
+"fridge"
+],
+"two_places": false
+},
+{
+"task": "train/pick_heat_then_place_in_recep-Cup-None-Fridge-13/trial_T20190908_070322_791516",
+"goal": "put a hot cup in fridge",
+"target": "cup",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_heat_then_place_in_recep-Cup-None-Fridge-22/trial_T20190908_072702_772430",
+"goal": "heat some cup and put it in fridge",
+"target": "cup",
+"holding": [
+"sinkbasin"
+],
+"two_places": false
+},
+{
+"task": "train/pick_heat_then_place_in_recep-Egg-None-CounterTop-2/trial_T20190908_122832_412609",
+"goal": "heat some egg and put it in countertop",
+"target": "egg",
+"holding": [
+"countertop",
+"fridge"
+],
+"two_places": false
+},
+{
+"task": "train/pick_heat_then_place_in_recep-Egg-None-CounterTop-30/trial_T20190909_130401_115312",
+"goal": "put a hot egg in countertop",
+"target": "egg",
+"holding": [
+"countertop",
+"sinkbasin"
+],
+"two_places": false
+},
+{
+"task": "train/pick_heat_then_place_in_recep-Egg-None-Fridge-24/trial_T20190909_005512_279849",
+"goal": "put a hot egg in fridge",
+"target": "egg",
+"holding": [
+"diningtable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_heat_then_place_in_recep-Mug-None-Cabinet-26/trial_T20190909_014033_250547",
+"goal": "put a hot mug in cabinet",
+"target": "mug",
+"holding": [
+"sinkbasin"
+],
+"two_places": false
+},
+{
+"task": "train/pick_heat_then_place_in_recep-Mug-None-CoffeeMachine-23/trial_T20190906_194049_566589",
+"goal": "put a hot mug in coffeemachine",
+"target": "mug",
+"holding": [
+"diningtable",
+"sinkbasin"
+],
+"two_places": false
+},
+{
+"task": "train/pick_heat_then_place_in_recep-Mug-None-CoffeeMachine-26/trial_T20190907_113552_080857",
+"goal": "heat some mug and put it in coffeemachine",
+"target": "mug",
+"holding": [
+"coffeemachine",
+"countertop",
+"sinkbasin"
+],
+"two_places": true
+},
+{
+"task": "train/pick_heat_then_place_in_recep-Mug-None-CoffeeMachine-30/trial_T20190908_044350_359469",
+"goal": "heat some mug and put it in coffeemachine",
+"target": "mug",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_heat_then_place_in_recep-Mug-None-CoffeeMachine-6/trial_T20190906_214114_913196",
+"goal": "put a hot mug in coffeemachine",
+"target": "mug",
+"holding": [
+"fridge"
+],
+"two_places": false
+},
+{
+"task": "train/pick_heat_then_place_in_recep-Mug-None-Shelf-1/trial_T20190907_075404_556171",
+"goal": "put a hot mug in shelf",
+"target": "mug",
+"holding": [
+"countertop",
+"fridge"
+],
+"two_places": false
+},
+{
+"task": "train/pick_heat_then_place_in_recep-Mug-None-Shelf-20/trial_T20190907_054109_225243",
+"goal": "heat some mug and put it in shelf",
+"target": "mug",
+"holding": [
+"coffeemachine",
+"countertop",
+"diningtable"
+],
+"two_places": true
+},
+{
+"task": "train/pick_heat_then_place_in_recep-Mug-None-Shelf-7/trial_T20190907_022308_669309",
+"goal": "put a hot mug in shelf",
+"target": "mug",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_heat_then_place_in_recep-Potato-None-CounterTop-15/trial_T20190908_231554_091340",
+"goal": "heat some potato and put it in countertop",
+"target": "potato",
+"holding": [
+"fridge",
+"garbagecan"
+],
+"two_places": false
+},
+{
+"task": "train/pick_heat_then_place_in_recep-Potato-None-Fridge-16/trial_T20190907_210901_310933",
+"goal": "heat some potato and put it in fridge",
+"target": "potato",
+"holding": [
+"countertop",
+"diningtable",
+"sinkbasin"
+],
+"two_places": false
+},
+{
+"task": "train/pick_heat_then_place_in_recep-Potato-None-GarbageCan-14/trial_T20190909_114015_210188",
+"goal": "heat some potato and put it in garbagecan",
+"target": "potato",
+"holding": [
+"countertop",
+"fridge"
+],
+"two_places": false
+},
+{
+"task": "train/pick_heat_then_place_in_recep-Tomato-None-CounterTop-26/trial_T20190907_005525_499114",
+"goal": "heat some tomato and put it in countertop",
+"target": "tomato",
+"holding": [
+"diningtable",
+"fridge"
+],
+"two_places": false
+},
+{
+"task": "train/pick_heat_then_place_in_recep-Tomato-None-DiningTable-16/trial_T20190907_201040_216331",
+"goal": "put a hot tomato in diningtable",
+"target": "tomato",
+"holding": [
+"countertop",
+"diningtable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_heat_then_place_in_recep-Tomato-None-SideTable-21/trial_T20190909_012146_287700",
+"goal": "put a hot tomato in sidetable",
+"target": "tomato",
+"holding": [
+"diningtable",
+"fridge",
+"sidetable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_heat_then_place_in_recep-Tomato-None-SideTable-28/trial_T20190908_031531_364896",
+"goal": "heat some tomato and put it in sidetable",
+"target": "tomato",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_two_obj_and_place-AlarmClock-None-Desk-304/trial_T20190910_105949_580836",
+"goal": "put two alarmclock in desk",
+"target": "alarmclock",
+"holding": [
+"shelf"
+],
+"two_places": false
+},
+{
+"task": "train/pick_two_obj_and_place-AlarmClock-None-Desk-307/trial_T20190907_013719_752378",
+"goal": "put two alarmclock in desk",
+"target": "alarmclock",
+"holding": [
+"sidetable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_two_obj_and_place-AlarmClock-None-Desk-316/trial_T20190911_000615_261264",
+"goal": "find two alarmclock and put them in desk",
+"target": "alarmclock",
+"holding": [
+"shelf",
+"sidetable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_two_obj_and_place-AlarmClock-None-Dresser-318/trial_T20190919_024708_968984",
+"goal": "find two alarmclock and put them in dresser",
+"target": "alarmclock",
+"holding": [
+"desk"
+],
+"two_places": false
+},
+{
+"task": "train/pick_two_obj_and_place-Book-None-Drawer-304/trial_T20190911_144428_125160",
+"goal": "find two book and put them in drawer",
+"target": "book",
+"holding": [
+"bed"
+],
+"two_places": false
+},
+{
+"task": "train/pick_two_obj_and_place-Book-None-Drawer-307/trial_T20190909_111455_006363",
+"goal": "put two book in drawer",
+"target": "book",
+"holding": [
+"bed",
+"desk"
+],
+"two_places": false
+},
+{
+"task": "train/pick_two_obj_and_place-Bowl-None-CoffeeTable-203/trial_T20190907_153434_051209",
+"goal": "put two bowl in coffeetable",
+"target": "bowl",
+"holding": [
+"diningtable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_two_obj_and_place-Bowl-None-Desk-327/trial_T20190908_040715_288858",
+"goal": "find two bowl and put them in desk",
+"target": "bowl",
+"holding": [
+"dresser",
+"shelf"
+],
+"two_places": false
+},
+{
+"task": "train/pick_two_obj_and_place-Bowl-None-Dresser-327/trial_T20190907_235202_045025",
+"goal": "put two bowl in dresser",
+"target": "bowl",
+"holding": [
+"shelf"
+],
+"two_places": false
+},
+{
+"task": "train/pick_two_obj_and_place-CD-None-Drawer-319/trial_T20190907_145515_348252",
+"goal": "find two cd and put them in drawer",
+"target": "cd",
+"holding": [
+"dresser"
+],
+"two_places": false
+},
+{
+"task": "train/pick_two_obj_and_place-CD-None-Shelf-303/trial_T20190907_200622_451724",
+"goal": "put two cd in shelf",
+"target": "cd",
+"holding": [
+"dresser"
+],
+"two_places": false
+},
+{
+"task": "train/pick_two_obj_and_place-Candle-None-Cabinet-402/trial_T20190909_084748_312432",
+"goal": "find two candle and put them in cabinet",
+"target": "candle",
+"holding": [
+"countertop",
+"toilet"
+],
+"two_places": false
+},
+{
+"task": "train/pick_two_obj_and_place-Candle-None-Toilet-417/trial_T20190907_182659_461774",
+"goal": "put two candle in toilet",
+"target": "candle",
+"holding": [
+"cabinet",
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_two_obj_and_place-CreditCard-None-ArmChair-223/trial_T20190909_110633_599375",
+"goal": "put two creditcard in armchair",
+"target": "creditcard",
+"holding": [
+"diningtable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_two_obj_and_place-Egg-None-Microwave-30/trial_T20190907_163511_185881",
+"goal": "put two egg in microwave",
+"target": "egg",
+"holding": [
+"fridge",
+"garbagecan",
+"sinkbasin"
+],
+"two_places": false
+},
+{
+"task": "train/pick_two_obj_and_place-HandTowel-None-Toilet-427/trial_T20190909_030304_583247",
+"goal": "find two handtowel and put them in toilet",
+"target": "handtowel",
+"holding": [
+"handtowelholder"
+],
+"two_places": false
+},
+{
+"task": "train/pick_two_obj_and_place-KeyChain-None-ArmChair-217/trial_T20190906_213125_603187",
+"goal": "find two keychain and put them in armchair",
+"target": "keychain",
+"holding": [
+"coffeetable",
+"sidetable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_two_obj_and_place-Laptop-None-Desk-309/trial_T20190907_151137_619046",
+"goal": "put two laptop in desk",
+"target": "laptop",
+"holding": [
+"bed"
+],
+"two_places": false
+},
+{
+"task": "train/pick_two_obj_and_place-Lettuce-None-Fridge-27/trial_T20190907_212146_772205",
+"goal": "find two lettuce and put them in fridge",
+"target": "lettuce",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_two_obj_and_place-Newspaper-None-GarbageCan-218/trial_T20190907_225306_342000",
+"goal": "put two newspaper in garbagecan",
+"target": "newspaper",
+"holding": [
+"dresser",
+"sidetable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_two_obj_and_place-Pan-None-CounterTop-14/trial_T20190918_175910_161432",
+"goal": "find two pan and put them in countertop",
+"target": "pan",
+"holding": [
+"stoveburner"
+],
+"two_places": false
+},
+{
+"task": "train/pick_two_obj_and_place-Pen-None-GarbageCan-321/trial_T20190907_201828_429337",
+"goal": "find two pen and put them in garbagecan",
+"target": "pen",
+"holding": [
+"diningtable",
+"sidetable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_two_obj_and_place-Pen-None-Shelf-320/trial_T20190907_174259_205684",
+"goal": "put two pen in shelf",
+"target": "pen",
+"holding": [
+"desk"
+],
+"two_places": false
+},
+{
+"task": "train/pick_two_obj_and_place-Pencil-None-CoffeeTable-229/trial_T20190910_231706_006365",
+"goal": "find two pencil and put them in coffeetable",
+"target": "pencil",
+"holding": [
+"sidetable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_two_obj_and_place-PepperShaker-None-DiningTable-19/trial_T20190919_024225_570009",
+"goal": "put two peppershaker in diningtable",
+"target": "peppershaker",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_two_obj_and_place-Pot-None-Shelf-1/trial_T20190908_170636_981445",
+"goal": "put two pot in shelf",
+"target": "pot",
+"holding": [
+"countertop",
+"stoveburner"
+],
+"two_places": false
+},
+{
+"task": "train/pick_two_obj_and_place-Potato-None-Fridge-25/trial_T20190908_225233_432920",
+"goal": "put two potato in fridge",
+"target": "potato",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_two_obj_and_place-RemoteControl-None-ArmChair-214/trial_T20190909_020949_765614",
+"goal": "put two remotecontrol in armchair",
+"target": "remotecontrol",
+"holding": [
+"shelf",
+"sofa"
+],
+"two_places": false
+},
+{
+"task": "train/pick_two_obj_and_place-RemoteControl-None-ArmChair-224/trial_T20190908_140940_290533",
+"goal": "put two remotecontrol in armchair",
+"target": "remotecontrol",
+"holding": [
+"sidetable",
+"sofa"
+],
+"two_places": false
+},
+{
+"task": "train/pick_two_obj_and_place-SaltShaker-None-Drawer-12/trial_T20190907_175317_697442",
+"goal": "find two saltshaker and put them in drawer",
+"target": "saltshaker",
+"holding": [
+"cabinet",
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_two_obj_and_place-SoapBar-None-Toilet-412/trial_T20190908_071724_491033",
+"goal": "put two soapbar in toilet",
+"target": "soapbar",
+"holding": [
+"cabinet",
+"countertop",
+"garbagecan",
+"sinkbasin"
+],
+"two_places": false
+},
+{
+"task": "train/pick_two_obj_and_place-SoapBottle-None-Drawer-423/trial_T20190909_080613_840469",
+"goal": "find two soapbottle and put them in drawer",
+"target": "soapbottle",
+"holding": [
+"countertop",
+"toilet"
+],
+"two_places": false
+},
+{
+"task": "train/pick_two_obj_and_place-SoapBottle-None-GarbageCan-418/trial_T20190909_071019_309386",
+"goal": "put two soapbottle in garbagecan",
+"target": "soapbottle",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_two_obj_and_place-SoapBottle-None-GarbageCan-428/trial_T20190909_105731_241727",
+"goal": "put two soapbottle in garbagecan",
+"target": "soapbottle",
+"holding": [
+"cabinet",
+"countertop",
+"toilet"
+],
+"two_places": false
+},
+{
+"task": "train/pick_two_obj_and_place-SprayBottle-None-Cabinet-407/trial_T20190907_144622_713062",
+"goal": "put two spraybottle in cabinet",
+"target": "spraybottle",
+"holding": [
+"countertop",
+"garbagecan",
+"toilet"
+],
+"two_places": false
+},
+{
+"task": "train/pick_two_obj_and_place-SprayBottle-None-GarbageCan-423/trial_T20190909_012941_820281",
+"goal": "put two spraybottle in garbagecan",
+"target": "spraybottle",
+"holding": [
+"countertop",
+"toilet"
+],
+"two_places": false
+},
+{
+"task": "train/pick_two_obj_and_place-SprayBottle-None-Toilet-430/trial_T20190908_124305_507436",
+"goal": "find two spraybottle and put them in toilet",
+"target": "spraybottle",
+"holding": [
+"cart",
+"shelf"
+],
+"two_places": false
+},
+{
+"task": "train/pick_two_obj_and_place-Statue-None-CoffeeTable-223/trial_T20190907_174359_931960",
+"goal": "find two statue and put them in coffeetable",
+"target": "statue",
+"holding": [
+"diningtable"
+],
+"two_places": false
+},
+{
+"task": "train/pick_two_obj_and_place-TissueBox-None-Drawer-427/trial_T20190909_061046_921697",
+"goal": "put two tissuebox in drawer",
+"target": "tissuebox",
+"holding": [
+"countertop"
+],
+"two_places": false
+},
+{
+"task": "train/pick_two_obj_and_place-ToiletPaper-None-Cabinet-414/trial_T20190909_090552_106177",
+"goal": "find two toiletpaper and put them in cabinet",
+"target": "toiletpaper",
+"holding": [
+"countertop",
+"toilet"
+],
+"two_places": false
+},
+{
+"task": "train/pick_two_obj_and_place-Watch-None-SideTable-217/trial_T20190909_122228_511454",
+"goal": "find two watch and put them in sidetable",
+"target": "watch",
+"holding": [
+"coffeetable",
+"drawer",
+"dresser"
+],
+"two_places": false
+},
+{
+"task": "train/pick_two_obj_and_place-WineBottle-None-GarbageCan-1/trial_T20190906_200307_446636",
+"goal": "find two winebottle and put them in garbagecan",
+"target": "winebottle",
+"holding": [
+"cabinet",
+"countertop",
+"shelf"
+],
+"two_places": false
+}
+]
