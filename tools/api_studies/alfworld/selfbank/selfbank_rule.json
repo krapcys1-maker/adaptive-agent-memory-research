@@ -1,0 +1,89 @@
+{
+ "schema": "alfworld-api-haiku-selfbank-rule/1",
+ "written_before": "any stage-1 episode (no Haiku episode on the V6 bank games exists)",
+ "source": "<lab>/plans/PLAN-BADAN-HAIKU-2026-12-08.md sections 3.4 and 4.3 (owner order 8.12)",
+ "build_program": "ALFWORLD-API-HAIKU-SELFBANK-BUILD",
+ "build_experiment": "alfworld-api-haiku-selfbank-build",
+ "program": "ALFWORLD-API-HAIKU-SELFBANK-V1",
+ "experiment": "alfworld-api-haiku-selfbank-v1",
+ "model": "claude-haiku-5-5",
+ "build": {
+  "arm": "none",
+  "seed": 0,
+  "max_steps": 50,
+  "mode": "hard",
+  "suffix": "ant-ceil-2-action-only",
+  "games": "the 350 V6 bank games (instr/data/bank.jsonl = planner walkthroughs of the 350 V5B test games, train split), selfbank/build_units.json",
+  "n_games": 350
+ },
+ "max_missing_share": 0.05,
+ "max_refusal_share": 0.05,
+ "max_untagged_per_step": 0.1,
+ "max_not_adopted_share": 0.05,
+ "success": "metrics.won is true (won within 50 steps; reward of the game); wins after T* are kept in the bank and reported (transitions_won_after_t_star)",
+ "transition": {
+  "fields": [
+   "task",
+   "family",
+   "type",
+   "initial_observation",
+   "steps",
+   "won",
+   "all_admissible"
+  ],
+  "steps": "the recorded actions up to won_step with the observations of a replay in the game (WSL, CPU, alfworld_api/env_server.py); the replay must win exactly at won_step",
+  "all_admissible": "every replayed action was in the game's admissible commands at its step",
+  "not_adopted": "actions_truncated by the lab (reported as cut), or a replay that does not win at won_step (reported as replay mismatch); both count against max_not_adopted_share",
+  "order": "V6 bank order"
+ },
+ "selection": {
+  "rule": "V6 agent.choose_memory, arm retrieved_task code path, over the WHOLE self bank: content-word Jaccard of the goals, ties by the sha256 rng of (task, seed, 'ret')",
+  "k": 2,
+  "min_bank": 2
+ },
+ "ceiling": {
+  "t_star": 30,
+  "t_star_source": "A's pilot P-A GO result pilot/pilot_result-be655487766a.json (the followup refuses if it says otherwise)",
+  "estimate": "per type: stage-1 records won within T* / stage-1 records of the type; weighted by the type counts of the stage-2 games (units.MAIN_COUNTS); a type without records takes the pooled share",
+  "band": [
+   0.15,
+   0.85
+  ],
+  "band_source": "aamr_coord.autolab.study_gate.BAND (B122)",
+  "outside": "NO-GO before the replay: the stage-2 base rate would be outside the B122 band"
+ },
+ "coverage": {
+  "low_coverage_below": 10,
+  "rule": "no type is dropped: all 300 main games in all four arms; a type with fewer than 10 same-type transitions still gets its self block from the whole self bank; reported per type (records, wins, wins within T*, transitions, low_coverage) and in the analysis per type with memory_similarity"
+ },
+ "length": {
+  "target": "Qwen3 tokens of the retrieved_task block (V6 expert bank) of the same (game, seed)",
+  "fit": "the two self items in the V6 rendering; while they exceed the target: (1) the earliest kept no-op step (observation 'Nothing happens.') of the longer item among the items that still have one is dropped; (2) when no item has one left, the earliest kept step of the longer item; ties: item 0; the winning (last) step and the task line are always kept; step numbers stay the original ones; a kept step after dropped no-op steps shows the observation from before that no-op chain (the no-ops did not change the state)",
+  "pad": "V6 padded_items: filler items first, then the content items, to the target length",
+  "contract_max_abs_block_length_diff": 0.03,
+  "contract_fallback": "_share 0.01: at most 1% of the stage-2 games (3 of 300) may exceed |diff| 0.03 (as A's contracts use _share); more -> the followup refuses (exit 2)",
+  "reported": "self_steps_total, self_steps_shown, self_items_cut, self_noop_dropped, self_first_pickup_shown, self_filler_items"
+ },
+ "stage2": {
+  "games": "A's 300 main games (data/main_units.json), all types",
+  "t_star": "A's pilot P-A GO result (pilot/pilot_result-<sha12>.json, T* = 30)",
+  "arms": [
+   "none",
+   "placebo",
+   "retrieved_task",
+   "retrieved_self"
+  ]
+ },
+ "go_if": "records valid (shares above), ceiling estimate inside the band, not-adopted successes <= 0.05 and self bank >= 2 transitions",
+ "otherwise": "NO-GO (exit 1); records outside the plan, a failed replay, the replay deadline or a retrieved_self block outside its contract = refused (exit 2; retried by the lab up to 3 times)",
+ "evaluator": "alfworld_api/selfbank.py evaluate + build",
+ "written_at": "2026-12-08T08:09:38Z",
+ "build_tasks_sha256": "5e193728c78888e40397b209509d2210123594d67c34c79d58458b7eb7807842",
+ "bound_sha256": {
+  "selfbank/build_units.json": "5e193728c78888e40397b209509d2210123594d67c34c79d58458b7eb7807842",
+  "instr/data/bank.jsonl": "e8bd0daf75f30847b8a839a0c45ccb72b0fa3d7e23b485fdc59c99743dfccef1",
+  "data/main_units.json": "122c6b1021d7b67913c1e52ad339a43be40a8d9d6a37b6bca4af7ace8f622c01",
+  "alfworld_api/selfbank.py": "e385d38d1df0433bab984a2113a0d0faccec3e40f900776453abdcc42b167983",
+  "alfworld_api/selfbank_arms.py": "a49d53b021b14ad98da676b7651d73e99a0d7504ddace94f22ffd9b894bd7909"
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "n": 305,
+ "n_target": 200,
+ "n_meets_target": true,
+ "counts": {
+  "test": 305,
+  "main": 200,
+  "reserve": 105,
+  "pilot": 40,
+  "bank": 203,
+  "excluded": 0
+ },
+ "main_by_depth": {
+  "1": 47,
+  "2": 102,
+  "3": 46,
+  "4": 5
+ },
+ "by_depth": {
+  "bank": {
+   "1": 65,
+   "2": 87,
+   "3": 47,
+   "4": 4
+  },
+  "pilot": {
+   "1": 7,
+   "2": 26,
+   "3": 7
+  },
+  "test": {
+   "1": 76,
+   "2": 144,
+   "3": 78,
+   "4": 7
+  }
+ },
+ "overlap_targets": {
+  "test_bank": 0,
+  "test_pilot": 0,
+  "pilot_bank": 0,
+  "main_bank": 0,
+  "main_pilot": 0
+ },
+ "bank_all_won": true,
+ "pilot_all_won": true,
+ "excluded": {},
+ "params": {
+  "max_depth": 4,
+  "n_pilot": 40,
+  "n_main": 200,
+  "bank_fraction": 0.4,
+  "n_distractors": 4,
+  "max_steps": 50,
+  "salt": "textcraft-m5"
+ },
+ "recipes_sha256": "b5239e6b6838c945174e763e8c7b654cfff0cbc5eb030f49dd7bb131a7eb5caf",
+ "files_sha256": {
+  "units.json": "7245a3ee86473e46e5f47ae569b7227be55ad4daa35cae04bf569b59fa018a2f",
+  "main_units.json": "c0261084669794611a89629b3f4d2465b29c77db820c28be5b4d6ec02ed81de1",
+  "pilot_units.json": "51f68c77b912d8cd6e3b603380cba8d6aaf991afa752a7d815a6861026fe1658",
+  "families.json": "6de51b907f1b65c3765060639cb2c3f68e11bd256f1c9f466cd525ce5f633ee2",
+  "bank.jsonl": "1b3df3007954ec0c008df746da4778dcf85930d72a271cbf44e1fa47fbb2b9d3",
+  "pilot_walkthroughs.jsonl": "28c84faa3c82416ef492d92888d2fae69936daa83e10630ae2178fc7b3a98848"
+ }
+}

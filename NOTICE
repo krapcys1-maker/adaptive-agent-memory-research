@@ -20,6 +20,15 @@ Third-party material
       them; the Mem0 authors' copyright applies to the unmodified parts. The Mem0
       repository has no NOTICE file.
 
+  ALFWorld (Shridhar et al., 2021; https://github.com/alfworld/alfworld), MIT.
+      Copyright (c) 2020 Mohit Shridhar and others. The permission text is LICENSES/MIT.txt.
+      tools/api_studies/alfworld/ holds goals, observations and actions of ALFWorld
+      games as memory examples. The game itself is not redistributed.
+
+  Minecraft 1.16.5 recipes (Mojang). The game data files are not redistributed.
+      tools/api_studies/textcraft/ holds crafting commands that our own program wrote
+      from those recipes, in the text form of TextCraft (Prasad et al., 2023).
+
   LongMemEval (Wu et al., 2024; https://github.com/xiaowu0162/LongMemEval), MIT.
       Copyright (c) 2024 Di Wu. The permission text is LICENSES/MIT.txt. Result files
       under data/lab/arena/ quote questions, gold answers and retrieved contexts from

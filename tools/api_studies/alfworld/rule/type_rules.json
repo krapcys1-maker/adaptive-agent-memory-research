@@ -1,0 +1,1024 @@
+{
+ "schema": "type-rules/1",
+ "frozen": "2026-12-09, before any episode of ALFWORLD-API-HAIKU-RULE-V1 (experiment alfworld-api-haiku-rule-v1); derived only from the V6 expert bank, no Haiku record read",
+ "threshold": 0.8,
+ "source": {
+  "bank_file": "instr/data/bank.jsonl",
+  "bank_sha256": "e8bd0daf75f30847b8a839a0c45ccb72b0fa3d7e23b485fdc59c99743dfccef1",
+  "bank_walkthroughs": 350,
+  "derived_by": "alfworld_api/rule_derive.py",
+  "derived_by_sha256": "539c2b485885ed89063800023e139db287e5b93899200890028c4d866b303e5d",
+  "goals_file": "instr/data/unit_goals.json",
+  "goals_sha256": "92cb33541dd97021787cb738c739814426d6fd4347e6f8b6a98bb3cb8760b07c"
+ },
+ "symbols": {
+  "O": "the object named in the task",
+  "R": "the receptacle named in the task",
+  "L": "the light named in the task",
+  "P": "the place where O is found",
+  "T": "the appliance used on O",
+  "S": "the place where the light stands",
+  "Q": "another place"
+ },
+ "checks": {
+  "bank_goals_classified": 350,
+  "bank_goals": 350,
+  "unit_goals_classified": 360,
+  "unit_goals": 360,
+  "vocabulary_words": 78,
+  "named_type_constants": {
+   "look_at_obj_in_light": [
+    "desklamp"
+   ],
+   "pick_and_place_simple": [],
+   "pick_clean_then_place_in_recep": [
+    "sinkbasin"
+   ],
+   "pick_cool_then_place_in_recep": [
+    "fridge"
+   ],
+   "pick_heat_then_place_in_recep": [
+    "microwave"
+   ],
+   "pick_two_obj_and_place": []
+  },
+  "leaked_words": {
+   "look_at_obj_in_light": [],
+   "pick_and_place_simple": [],
+   "pick_clean_then_place_in_recep": [],
+   "pick_cool_then_place_in_recep": [],
+   "pick_heat_then_place_in_recep": [],
+   "pick_two_obj_and_place": []
+  }
+ },
+ "types": {
+  "look_at_obj_in_light": {
+   "walkthroughs": 50,
+   "steps": [
+    "take O from P",
+    "go to S",
+    "use L"
+   ],
+   "step_table": [
+    {
+     "step": "go to P",
+     "occurrence": 1,
+     "walkthroughs": 29,
+     "share": 0.58,
+     "median_position": 0,
+     "mean_position": 0.0,
+     "kept": false
+    },
+    {
+     "step": "go to Q",
+     "occurrence": 1,
+     "walkthroughs": 4,
+     "share": 0.08,
+     "median_position": 0.0,
+     "mean_position": 0.0,
+     "kept": false
+    },
+    {
+     "step": "take O from P",
+     "occurrence": 1,
+     "walkthroughs": 50,
+     "share": 1.0,
+     "median_position": 1.0,
+     "mean_position": 1.34,
+     "kept": true
+    },
+    {
+     "step": "go to S",
+     "occurrence": 1,
+     "walkthroughs": 50,
+     "share": 1.0,
+     "median_position": 2.0,
+     "mean_position": 1.32,
+     "kept": true
+    },
+    {
+     "step": "use L",
+     "occurrence": 1,
+     "walkthroughs": 50,
+     "share": 1.0,
+     "median_position": 3.0,
+     "mean_position": 2.32,
+     "kept": true
+    }
+   ],
+   "wordings": [
+    {
+     "wording": "examine the O with the L",
+     "count": 26
+    },
+    {
+     "wording": "look at O under the L",
+     "count": 24
+    }
+   ],
+   "names": {
+    "L": {
+     "class": "desklamp",
+     "walkthroughs": 50,
+     "share": 1.0,
+     "named": true,
+     "classes": {
+      "desklamp": 50
+     }
+    },
+    "P": {
+     "class": "desk",
+     "walkthroughs": 11,
+     "share": 0.22,
+     "named": false,
+     "classes": {
+      "desk": 11,
+      "bed": 10,
+      "dresser": 10,
+      "sidetable": 7,
+      "shelf": 4,
+      "sofa": 3,
+      "coffeetable": 2,
+      "drawer": 1,
+      "garbagecan": 1,
+      "tvstand": 1
+     }
+    },
+    "S": {
+     "class": "sidetable",
+     "walkthroughs": 18,
+     "share": 0.36,
+     "named": false,
+     "classes": {
+      "sidetable": 18,
+      "desk": 15,
+      "dresser": 14,
+      "shelf": 2,
+      "coffeetable": 1
+     }
+    },
+    "Q": {
+     "class": "drawer",
+     "walkthroughs": 3,
+     "share": 0.06,
+     "named": false,
+     "classes": {
+      "drawer": 3,
+      "shelf": 1
+     }
+    }
+   },
+   "text": "Task type: examine the O with the desklamp / look at O under the desklamp.\nProcedure (the steps common to the expert solutions of this type; O = the object named in the task, P = the place where O is found, S = the place where the light stands):\n- take O from P\n- go to S\n- use desklamp"
+  },
+  "pick_and_place_simple": {
+   "walkthroughs": 60,
+   "steps": [
+    "go to P",
+    "take O from P",
+    "go to R",
+    "move O to R"
+   ],
+   "step_table": [
+    {
+     "step": "go to P",
+     "occurrence": 1,
+     "walkthroughs": 58,
+     "share": 0.9667,
+     "median_position": 0.0,
+     "mean_position": 0.0,
+     "kept": true
+    },
+    {
+     "step": "go to Q",
+     "occurrence": 1,
+     "walkthroughs": 3,
+     "share": 0.05,
+     "median_position": 0,
+     "mean_position": 0.6667,
+     "kept": false
+    },
+    {
+     "step": "open P",
+     "occurrence": 1,
+     "walkthroughs": 2,
+     "share": 0.0333,
+     "median_position": 1.0,
+     "mean_position": 1.0,
+     "kept": false
+    },
+    {
+     "step": "take O from P",
+     "occurrence": 1,
+     "walkthroughs": 60,
+     "share": 1.0,
+     "median_position": 1.0,
+     "mean_position": 1.0333,
+     "kept": true
+    },
+    {
+     "step": "go to R",
+     "occurrence": 1,
+     "walkthroughs": 59,
+     "share": 0.9833,
+     "median_position": 2,
+     "mean_position": 2.0339,
+     "kept": true
+    },
+    {
+     "step": "open R",
+     "occurrence": 1,
+     "walkthroughs": 5,
+     "share": 0.0833,
+     "median_position": 3,
+     "mean_position": 3.0,
+     "kept": false
+    },
+    {
+     "step": "move O to R",
+     "occurrence": 1,
+     "walkthroughs": 60,
+     "share": 1.0,
+     "median_position": 3.0,
+     "mean_position": 3.1167,
+     "kept": true
+    }
+   ],
+   "wordings": [
+    {
+     "wording": "put some O on R",
+     "count": 33
+    },
+    {
+     "wording": "put a O in R",
+     "count": 27
+    }
+   ],
+   "names": {
+    "R": {
+     "class": "toilet",
+     "walkthroughs": 7,
+     "share": 0.1167,
+     "named": false,
+     "classes": {
+      "toilet": 7,
+      "armchair": 6,
+      "coffeetable": 6,
+      "drawer": 6,
+      "sidetable": 6,
+      "sofa": 5,
+      "desk": 3,
+      "diningtable": 3,
+      "shelf": 3,
+      "toiletpaperhanger": 3,
+      "bed": 2,
+      "cabinet": 2,
+      "cart": 2,
+      "countertop": 2,
+      "garbagecan": 2,
+      "dresser": 1,
+      "ottoman": 1
+     }
+    },
+    "P": {
+     "class": "countertop",
+     "walkthroughs": 10,
+     "share": 0.1667,
+     "named": false,
+     "classes": {
+      "countertop": 10,
+      "sidetable": 7,
+      "shelf": 6,
+      "diningtable": 5,
+      "toilet": 5,
+      "coffeetable": 4,
+      "desk": 4,
+      "dresser": 4,
+      "cabinet": 3,
+      "bed": 2,
+      "sofa": 2,
+      "armchair": 1,
+      "drawer": 1,
+      "garbagecan": 1,
+      "handtowelholder": 1,
+      "safe": 1,
+      "stoveburner": 1,
+      "toiletpaperhanger": 1,
+      "tvstand": 1
+     }
+    },
+    "Q": {
+     "class": "cabinet",
+     "walkthroughs": 1,
+     "share": 0.0167,
+     "named": false,
+     "classes": {
+      "cabinet": 1,
+      "coffeemachine": 1,
+      "drawer": 1
+     }
+    }
+   },
+   "text": "Task type: put some O on R / put a O in R.\nProcedure (the steps common to the expert solutions of this type; O = the object named in the task, R = the receptacle named in the task, P = the place where O is found):\n- go to P\n- take O from P\n- go to R\n- move O to R"
+  },
+  "pick_clean_then_place_in_recep": {
+   "walkthroughs": 60,
+   "steps": [
+    "go to P",
+    "take O from P",
+    "go to T",
+    "clean O with T",
+    "go to R",
+    "move O to R"
+   ],
+   "step_table": [
+    {
+     "step": "go to P",
+     "occurrence": 1,
+     "walkthroughs": 54,
+     "share": 0.9,
+     "median_position": 0.0,
+     "mean_position": 0.0,
+     "kept": true
+    },
+    {
+     "step": "go to Q",
+     "occurrence": 1,
+     "walkthroughs": 7,
+     "share": 0.1167,
+     "median_position": 0,
+     "mean_position": 0.5714,
+     "kept": false
+    },
+    {
+     "step": "open P",
+     "occurrence": 1,
+     "walkthroughs": 5,
+     "share": 0.0833,
+     "median_position": 1,
+     "mean_position": 1.0,
+     "kept": false
+    },
+    {
+     "step": "take O from P",
+     "occurrence": 1,
+     "walkthroughs": 60,
+     "share": 1.0,
+     "median_position": 1.0,
+     "mean_position": 1.0833,
+     "kept": true
+    },
+    {
+     "step": "go to T",
+     "occurrence": 1,
+     "walkthroughs": 60,
+     "share": 1.0,
+     "median_position": 2.0,
+     "mean_position": 2.0833,
+     "kept": true
+    },
+    {
+     "step": "clean O with T",
+     "occurrence": 1,
+     "walkthroughs": 60,
+     "share": 1.0,
+     "median_position": 3.0,
+     "mean_position": 3.0833,
+     "kept": true
+    },
+    {
+     "step": "go to R",
+     "occurrence": 1,
+     "walkthroughs": 55,
+     "share": 0.9167,
+     "median_position": 4,
+     "mean_position": 4.0909,
+     "kept": true
+    },
+    {
+     "step": "open R",
+     "occurrence": 1,
+     "walkthroughs": 13,
+     "share": 0.2167,
+     "median_position": 5,
+     "mean_position": 5.0769,
+     "kept": false
+    },
+    {
+     "step": "move O to R",
+     "occurrence": 1,
+     "walkthroughs": 56,
+     "share": 0.9333,
+     "median_position": 5.0,
+     "mean_position": 5.3214,
+     "kept": true
+    }
+   ],
+   "wordings": [
+    {
+     "wording": "clean some O and put it in R",
+     "count": 32
+    },
+    {
+     "wording": "put a clean O in R",
+     "count": 28
+    }
+   ],
+   "names": {
+    "R": {
+     "class": "diningtable",
+     "walkthroughs": 11,
+     "share": 0.1833,
+     "named": false,
+     "classes": {
+      "diningtable": 11,
+      "shelf": 6,
+      "countertop": 5,
+      "drawer": 5,
+      "garbagecan": 5,
+      "sidetable": 5,
+      "cabinet": 4,
+      "fridge": 4,
+      "microwave": 4,
+      "toilet": 4,
+      "coffeemachine": 2,
+      "stoveburner": 1
+     }
+    },
+    "P": {
+     "class": "countertop",
+     "walkthroughs": 25,
+     "share": 0.4167,
+     "named": false,
+     "classes": {
+      "countertop": 25,
+      "diningtable": 12,
+      "bathtubbasin": 4,
+      "stoveburner": 4,
+      "toilet": 4,
+      "drawer": 3,
+      "cabinet": 2,
+      "garbagecan": 2,
+      "sidetable": 2,
+      "fridge": 1,
+      "shelf": 1
+     }
+    },
+    "T": {
+     "class": "sinkbasin",
+     "walkthroughs": 58,
+     "share": 0.9667,
+     "named": true,
+     "classes": {
+      "sinkbasin": 58,
+      "bathtubbasin": 2
+     }
+    },
+    "Q": {
+     "class": "coffeemachine",
+     "walkthroughs": 5,
+     "share": 0.0833,
+     "named": false,
+     "classes": {
+      "coffeemachine": 5,
+      "drawer": 1,
+      "stoveburner": 1
+     }
+    }
+   },
+   "text": "Task type: clean some O and put it in R / put a clean O in R.\nProcedure (the steps common to the expert solutions of this type; O = the object named in the task, R = the receptacle named in the task, P = the place where O is found):\n- go to P\n- take O from P\n- go to sinkbasin\n- clean O with sinkbasin\n- go to R\n- move O to R"
+  },
+  "pick_cool_then_place_in_recep": {
+   "walkthroughs": 60,
+   "steps": [
+    "go to P",
+    "take O from P",
+    "go to T",
+    "cool O with T",
+    "go to R",
+    "move O to R"
+   ],
+   "step_table": [
+    {
+     "step": "go to P",
+     "occurrence": 1,
+     "walkthroughs": 52,
+     "share": 0.8667,
+     "median_position": 0.0,
+     "mean_position": 0.0,
+     "kept": true
+    },
+    {
+     "step": "go to Q",
+     "occurrence": 1,
+     "walkthroughs": 9,
+     "share": 0.15,
+     "median_position": 0,
+     "mean_position": 0.4444,
+     "kept": false
+    },
+    {
+     "step": "open P",
+     "occurrence": 1,
+     "walkthroughs": 5,
+     "share": 0.0833,
+     "median_position": 1,
+     "mean_position": 1.0,
+     "kept": false
+    },
+    {
+     "step": "take O from P",
+     "occurrence": 1,
+     "walkthroughs": 60,
+     "share": 1.0,
+     "median_position": 1.0,
+     "mean_position": 1.0833,
+     "kept": true
+    },
+    {
+     "step": "go to T",
+     "occurrence": 1,
+     "walkthroughs": 60,
+     "share": 1.0,
+     "median_position": 2.0,
+     "mean_position": 2.0833,
+     "kept": true
+    },
+    {
+     "step": "cool O with T",
+     "occurrence": 1,
+     "walkthroughs": 60,
+     "share": 1.0,
+     "median_position": 3.0,
+     "mean_position": 3.0833,
+     "kept": true
+    },
+    {
+     "step": "go to Q",
+     "occurrence": 2,
+     "walkthroughs": 2,
+     "share": 0.0333,
+     "median_position": 4.0,
+     "mean_position": 4.0,
+     "kept": false
+    },
+    {
+     "step": "go to R",
+     "occurrence": 1,
+     "walkthroughs": 54,
+     "share": 0.9,
+     "median_position": 4.0,
+     "mean_position": 4.0926,
+     "kept": true
+    },
+    {
+     "step": "open R",
+     "occurrence": 1,
+     "walkthroughs": 11,
+     "share": 0.1833,
+     "median_position": 5,
+     "mean_position": 5.0909,
+     "kept": false
+    },
+    {
+     "step": "move O to R",
+     "occurrence": 1,
+     "walkthroughs": 57,
+     "share": 0.95,
+     "median_position": 5,
+     "mean_position": 5.2807,
+     "kept": true
+    }
+   ],
+   "wordings": [
+    {
+     "wording": "cool some O and put it in R",
+     "count": 30
+    },
+    {
+     "wording": "put a cool O in R",
+     "count": 30
+    }
+   ],
+   "names": {
+    "R": {
+     "class": "cabinet",
+     "walkthroughs": 13,
+     "share": 0.2167,
+     "named": false,
+     "classes": {
+      "cabinet": 13,
+      "diningtable": 10,
+      "countertop": 8,
+      "garbagecan": 8,
+      "microwave": 8,
+      "shelf": 4,
+      "stoveburner": 4,
+      "sidetable": 2
+     }
+    },
+    "P": {
+     "class": "countertop",
+     "walkthroughs": 20,
+     "share": 0.3333,
+     "named": false,
+     "classes": {
+      "countertop": 20,
+      "diningtable": 10,
+      "stoveburner": 10,
+      "sinkbasin": 7,
+      "cabinet": 5,
+      "garbagecan": 5,
+      "microwave": 2,
+      "shelf": 1
+     }
+    },
+    "T": {
+     "class": "fridge",
+     "walkthroughs": 60,
+     "share": 1.0,
+     "named": true,
+     "classes": {
+      "fridge": 60
+     }
+    },
+    "Q": {
+     "class": "coffeemachine",
+     "walkthroughs": 4,
+     "share": 0.0667,
+     "named": false,
+     "classes": {
+      "coffeemachine": 4,
+      "cabinet": 2,
+      "stoveburner": 2,
+      "garbagecan": 1
+     }
+    }
+   },
+   "text": "Task type: cool some O and put it in R / put a cool O in R.\nProcedure (the steps common to the expert solutions of this type; O = the object named in the task, R = the receptacle named in the task, P = the place where O is found):\n- go to P\n- take O from P\n- go to fridge\n- cool O with fridge\n- go to R\n- move O to R"
+  },
+  "pick_heat_then_place_in_recep": {
+   "walkthroughs": 60,
+   "steps": [
+    "go to P",
+    "take O from P",
+    "go to T",
+    "heat O with T",
+    "go to R",
+    "move O to R"
+   ],
+   "step_table": [
+    {
+     "step": "go to P",
+     "occurrence": 1,
+     "walkthroughs": 55,
+     "share": 0.9167,
+     "median_position": 0,
+     "mean_position": 0.0,
+     "kept": true
+    },
+    {
+     "step": "go to Q",
+     "occurrence": 1,
+     "walkthroughs": 6,
+     "share": 0.1,
+     "median_position": 0.0,
+     "mean_position": 0.6667,
+     "kept": false
+    },
+    {
+     "step": "open P",
+     "occurrence": 1,
+     "walkthroughs": 6,
+     "share": 0.1,
+     "median_position": 1.0,
+     "mean_position": 1.0,
+     "kept": false
+    },
+    {
+     "step": "take O from P",
+     "occurrence": 1,
+     "walkthroughs": 60,
+     "share": 1.0,
+     "median_position": 1.0,
+     "mean_position": 1.1,
+     "kept": true
+    },
+    {
+     "step": "go to T",
+     "occurrence": 1,
+     "walkthroughs": 60,
+     "share": 1.0,
+     "median_position": 2.0,
+     "mean_position": 2.1,
+     "kept": true
+    },
+    {
+     "step": "heat O with T",
+     "occurrence": 1,
+     "walkthroughs": 60,
+     "share": 1.0,
+     "median_position": 3.0,
+     "mean_position": 3.1,
+     "kept": true
+    },
+    {
+     "step": "go to R",
+     "occurrence": 1,
+     "walkthroughs": 55,
+     "share": 0.9167,
+     "median_position": 4,
+     "mean_position": 4.1091,
+     "kept": true
+    },
+    {
+     "step": "open R",
+     "occurrence": 1,
+     "walkthroughs": 13,
+     "share": 0.2167,
+     "median_position": 5,
+     "mean_position": 5.0,
+     "kept": false
+    },
+    {
+     "step": "move O to R",
+     "occurrence": 1,
+     "walkthroughs": 56,
+     "share": 0.9333,
+     "median_position": 5.0,
+     "mean_position": 5.3393,
+     "kept": true
+    }
+   ],
+   "wordings": [
+    {
+     "wording": "heat some O and put it in R",
+     "count": 34
+    },
+    {
+     "wording": "put a hot O in R",
+     "count": 26
+    }
+   ],
+   "names": {
+    "R": {
+     "class": "fridge",
+     "walkthroughs": 13,
+     "share": 0.2167,
+     "named": false,
+     "classes": {
+      "fridge": 13,
+      "garbagecan": 13,
+      "cabinet": 9,
+      "countertop": 7,
+      "sidetable": 5,
+      "diningtable": 4,
+      "coffeemachine": 3,
+      "shelf": 2
+     }
+    },
+    "P": {
+     "class": "countertop",
+     "walkthroughs": 29,
+     "share": 0.4833,
+     "named": false,
+     "classes": {
+      "countertop": 29,
+      "diningtable": 9,
+      "garbagecan": 8,
+      "sinkbasin": 7,
+      "fridge": 4,
+      "cabinet": 2,
+      "sidetable": 1
+     }
+    },
+    "T": {
+     "class": "microwave",
+     "walkthroughs": 60,
+     "share": 1.0,
+     "named": true,
+     "classes": {
+      "microwave": 60
+     }
+    },
+    "Q": {
+     "class": "coffeemachine",
+     "walkthroughs": 6,
+     "share": 0.1,
+     "named": false,
+     "classes": {
+      "coffeemachine": 6
+     }
+    }
+   },
+   "text": "Task type: heat some O and put it in R / put a hot O in R.\nProcedure (the steps common to the expert solutions of this type; O = the object named in the task, R = the receptacle named in the task, P = the place where O is found):\n- go to P\n- take O from P\n- go to microwave\n- heat O with microwave\n- go to R\n- move O to R"
+  },
+  "pick_two_obj_and_place": {
+   "walkthroughs": 60,
+   "steps": [
+    "go to P",
+    "take O from P",
+    "go to R",
+    "move O to R",
+    "go to P",
+    "take O from P",
+    "go to R",
+    "move O to R"
+   ],
+   "step_table": [
+    {
+     "step": "go to P",
+     "occurrence": 1,
+     "walkthroughs": 58,
+     "share": 0.9667,
+     "median_position": 0.0,
+     "mean_position": 0.0862,
+     "kept": true
+    },
+    {
+     "step": "open P",
+     "occurrence": 1,
+     "walkthroughs": 4,
+     "share": 0.0667,
+     "median_position": 1.0,
+     "mean_position": 1.0,
+     "kept": false
+    },
+    {
+     "step": "take O from P",
+     "occurrence": 1,
+     "walkthroughs": 60,
+     "share": 1.0,
+     "median_position": 1.0,
+     "mean_position": 1.0667,
+     "kept": true
+    },
+    {
+     "step": "go to Q",
+     "occurrence": 1,
+     "walkthroughs": 6,
+     "share": 0.1,
+     "median_position": 1.5,
+     "mean_position": 1.8333,
+     "kept": false
+    },
+    {
+     "step": "go to R",
+     "occurrence": 1,
+     "walkthroughs": 58,
+     "share": 0.9667,
+     "median_position": 2.0,
+     "mean_position": 2.0345,
+     "kept": true
+    },
+    {
+     "step": "open R",
+     "occurrence": 1,
+     "walkthroughs": 14,
+     "share": 0.2333,
+     "median_position": 3.0,
+     "mean_position": 3.0714,
+     "kept": false
+    },
+    {
+     "step": "move O to R",
+     "occurrence": 1,
+     "walkthroughs": 60,
+     "share": 1.0,
+     "median_position": 3.0,
+     "mean_position": 3.3,
+     "kept": true
+    },
+    {
+     "step": "go to P",
+     "occurrence": 2,
+     "walkthroughs": 56,
+     "share": 0.9333,
+     "median_position": 4.0,
+     "mean_position": 4.2857,
+     "kept": true
+    },
+    {
+     "step": "take O from P",
+     "occurrence": 2,
+     "walkthroughs": 60,
+     "share": 1.0,
+     "median_position": 5.0,
+     "mean_position": 5.3167,
+     "kept": true
+    },
+    {
+     "step": "go to Q",
+     "occurrence": 2,
+     "walkthroughs": 4,
+     "share": 0.0667,
+     "median_position": 5.5,
+     "mean_position": 5.75,
+     "kept": false
+    },
+    {
+     "step": "open P",
+     "occurrence": 2,
+     "walkthroughs": 1,
+     "share": 0.0167,
+     "median_position": 6,
+     "mean_position": 6.0,
+     "kept": false
+    },
+    {
+     "step": "go to R",
+     "occurrence": 2,
+     "walkthroughs": 58,
+     "share": 0.9667,
+     "median_position": 6.0,
+     "mean_position": 6.2759,
+     "kept": true
+    },
+    {
+     "step": "move O to R",
+     "occurrence": 2,
+     "walkthroughs": 60,
+     "share": 1.0,
+     "median_position": 7.0,
+     "mean_position": 7.3167,
+     "kept": true
+    }
+   ],
+   "wordings": [
+    {
+     "wording": "find two O and put them in R",
+     "count": 30
+    },
+    {
+     "wording": "put two O in R",
+     "count": 30
+    }
+   ],
+   "names": {
+    "R": {
+     "class": "cabinet",
+     "walkthroughs": 12,
+     "share": 0.2,
+     "named": false,
+     "classes": {
+      "cabinet": 12,
+      "armchair": 6,
+      "garbagecan": 6,
+      "drawer": 5,
+      "sidetable": 5,
+      "desk": 4,
+      "dresser": 4,
+      "toilet": 4,
+      "coffeetable": 2,
+      "countertop": 2,
+      "diningtable": 2,
+      "microwave": 2,
+      "ottoman": 2,
+      "bed": 1,
+      "cart": 1,
+      "shelf": 1,
+      "sofa": 1
+     }
+    },
+    "P": {
+     "class": "countertop",
+     "walkthroughs": 13,
+     "share": 0.2167,
+     "named": false,
+     "classes": {
+      "countertop": 13,
+      "diningtable": 10,
+      "toilet": 9,
+      "desk": 6,
+      "sidetable": 6,
+      "sofa": 6,
+      "coffeetable": 5,
+      "shelf": 5,
+      "bed": 4,
+      "garbagecan": 4,
+      "armchair": 3,
+      "cabinet": 3,
+      "dresser": 3,
+      "toiletpaperhanger": 2,
+      "fridge": 1,
+      "handtowelholder": 1,
+      "sinkbasin": 1,
+      "stoveburner": 1
+     }
+    },
+    "Q": {
+     "class": "cabinet",
+     "walkthroughs": 2,
+     "share": 0.0333,
+     "named": false,
+     "classes": {
+      "cabinet": 2,
+      "coffeemachine": 2,
+      "drawer": 1,
+      "stoveburner": 1
+     }
+    }
+   },
+   "text": "Task type: find two O and put them in R / put two O in R.\nProcedure (the steps common to the expert solutions of this type; O = the object named in the task, R = the receptacle named in the task, P = the place where O is found):\n- go to P\n- take O from P\n- go to R\n- move O to R\n- go to P\n- take O from P\n- go to R\n- move O to R"
+  }
+ }
+}
