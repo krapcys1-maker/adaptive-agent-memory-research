@@ -195,3 +195,10 @@ rewrite, the rule for R, the table, the length match and the decision rule.
 on the same 300 games. The question, the predictions, the decision table and the commands are in
 [`RELEVANCE_PLAN.md`](RELEVANCE_PLAN.md). The result on Qwen3-4B is in [RELEVANCE-4B](../../../data/lab/alfworld-relevance-v1/README.md). `tests/test_alfworld_ladder_relevance.py` (CPU only)
 checks the frozen pairs, the handling of missing and double answers, resuming, and the analysis.
+
+## Do the main results hold on games we never used?
+
+`src/confirm_agent.py` plays four conditions (nothing, filler, random walkthroughs of the same task type, matching
+walkthroughs) on 285 games that no study of ours has used, three times each, on Qwen3-4B and Qwen3.5-9B. The claims and
+the rule for "confirmed" were fixed before the first game: [`CONFIRM_PLAN.md`](CONFIRM_PLAN.md). No result yet.
+`tests/test_alfworld_ladder_confirm.py` (CPU only) checks the list of games, the safeguards and the analysis.
