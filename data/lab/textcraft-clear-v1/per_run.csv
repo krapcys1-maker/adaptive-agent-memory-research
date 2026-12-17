@@ -1,0 +1,1105 @@
+task,arm,message,seed,depth,branch_step,solved,steps,next_move,wrong_quantities_after,truncated_after,memory_tokens,tokens_after
+acacia_fence,none,clear,1,2,4,0,50,other,9,10,0,119740
+acacia_fence,none,clear,2,2,4,0,50,no command,11,12,0,125301
+acacia_fence,none,old,1,2,4,0,50,other,26,0,0,91079
+acacia_fence,none,old,2,2,4,0,50,other,36,0,0,84508
+acacia_fence,placebo,clear,1,2,2,0,50,no command,6,2,515,122841
+acacia_fence,placebo,clear,2,2,2,1,18,other,3,3,515,34803
+acacia_fence,placebo,old,1,2,2,0,50,other,33,0,515,106993
+acacia_fence,placebo,old,2,2,2,0,50,other,29,0,515,105885
+acacia_sign,none,clear,1,2,4,1,40,other,23,5,0,92172
+acacia_sign,none,clear,2,2,4,1,7,no command,0,1,0,4778
+acacia_sign,none,old,1,2,4,0,50,other,39,0,0,88935
+acacia_sign,none,old,2,2,4,0,50,other,35,0,0,85805
+acacia_sign,placebo,clear,1,2,3,1,18,same command again,4,1,416,28773
+acacia_sign,placebo,clear,2,2,3,0,50,no command,23,10,416,135157
+acacia_sign,placebo,old,1,2,3,0,50,wrong quantities again,9,0,416,107503
+acacia_sign,placebo,old,2,2,3,0,50,other,3,0,416,112368
+acacia_slab,placebo,clear,1,2,3,1,4,right recipe and quantities,0,0,465,1327
+acacia_slab,placebo,clear,2,2,3,1,7,other,1,1,465,9020
+acacia_slab,placebo,old,1,2,3,0,50,same command again,42,0,465,102753
+acacia_slab,placebo,old,2,2,3,0,50,same command again,25,0,465,109168
+andesite_stairs,none,clear,1,3,4,1,10,other,0,1,0,10095
+andesite_stairs,none,clear,2,3,4,1,15,other,0,2,0,18962
+andesite_stairs,none,old,1,3,4,0,50,no command,26,3,0,101585
+andesite_stairs,none,old,2,3,4,0,50,no command,6,25,0,126014
+andesite_wall,experience_memory,clear,1,3,4,1,8,other,0,1,460,8423
+andesite_wall,experience_memory,clear,2,3,4,1,7,other,0,0,460,6748
+andesite_wall,experience_memory,old,1,3,4,1,11,same command again,3,0,460,13185
+andesite_wall,experience_memory,old,2,3,4,1,11,same command again,4,0,460,12754
+andesite_wall,placebo,clear,1,3,4,1,10,right recipe and quantities,0,1,457,11591
+andesite_wall,placebo,clear,2,3,4,1,18,right recipe and quantities,3,3,457,31612
+andesite_wall,placebo,old,1,3,4,1,17,no command,4,3,457,29692
+andesite_wall,placebo,old,2,3,4,0,50,no command,27,10,457,131279
+armor_stand,none,clear,1,2,5,0,50,same command again,30,3,0,110493
+armor_stand,none,clear,2,2,5,0,50,other,26,0,0,105467
+armor_stand,none,old,1,2,5,0,50,other,12,6,0,111205
+armor_stand,none,old,2,2,5,0,50,other,7,12,0,116177
+armor_stand,placebo,clear,1,2,5,0,50,wrong quantities again,25,1,432,120034
+armor_stand,placebo,clear,2,2,5,1,15,right recipe and quantities,0,1,432,21256
+armor_stand,placebo,old,1,2,5,1,8,right recipe and quantities,0,0,432,4928
+armor_stand,placebo,old,2,2,5,1,11,right recipe and quantities,0,0,432,9880
+barrel,experience_memory,clear,1,3,4,1,12,other,2,1,392,20144
+barrel,experience_memory,clear,2,3,4,1,31,same command again,7,7,392,70454
+barrel,experience_memory,old,1,3,4,0,50,wrong quantities again,30,7,392,129226
+barrel,experience_memory,old,2,3,4,0,50,wrong quantities again,36,4,392,124261
+barrel,none,clear,1,3,3,1,6,no command,0,1,0,5847
+barrel,none,clear,2,3,3,1,5,right recipe and quantities,0,0,0,2114
+barrel,none,old,1,3,3,1,21,other,4,5,0,40211
+barrel,none,old,2,3,3,0,50,wrong quantities again,11,6,0,103352
+barrel,placebo,clear,1,3,7,1,45,no command,7,10,391,113290
+barrel,placebo,clear,2,3,7,1,32,other,6,8,391,68103
+barrel,placebo,old,1,3,7,0,50,no command,6,9,391,124673
+barrel,placebo,old,2,3,7,1,39,wrong quantities again,18,4,391,85443
+beehive,experience_memory,clear,1,2,6,1,9,other,0,0,477,4565
+beehive,experience_memory,clear,2,2,6,1,11,other,0,1,477,8683
+beehive,experience_memory,old,1,2,6,1,8,right recipe and quantities,0,0,477,2646
+beehive,experience_memory,old,2,2,6,1,8,right recipe and quantities,0,0,477,3231
+beehive,placebo,clear,1,2,6,1,10,other,0,1,473,8052
+beehive,placebo,clear,2,2,6,1,8,right recipe and quantities,0,0,473,3098
+beehive,placebo,old,1,2,6,1,12,right recipe and quantities,1,2,473,13210
+beehive,placebo,old,2,2,6,1,47,wrong quantities again,16,3,473,103396
+birch_sign,none,clear,1,2,20,1,21,right recipe and quantities,0,0,0,1809
+birch_sign,none,clear,2,2,20,1,31,other,8,0,0,24283
+birch_sign,none,old,1,2,20,0,50,other,28,0,0,68116
+birch_sign,none,old,2,2,20,0,50,same command again,27,0,0,65307
+birch_sign,placebo,clear,1,2,7,1,31,other,4,0,505,55139
+birch_sign,placebo,clear,2,2,7,1,23,right recipe and quantities,4,1,505,36567
+birch_sign,placebo,old,1,2,7,0,50,other,26,1,505,108307
+birch_sign,placebo,old,2,2,7,1,33,same command again,16,0,505,56079
+black_bed,placebo,clear,1,3,32,1,35,other,0,0,539,7501
+black_bed,placebo,clear,2,3,32,1,35,other,0,0,539,7460
+black_bed,placebo,old,1,3,32,1,34,right recipe and quantities,0,0,539,4826
+black_bed,placebo,old,2,3,32,1,35,other,0,0,539,6922
+black_carpet,experience_memory,clear,1,3,11,1,12,right recipe and quantities,0,0,662,2295
+black_carpet,experience_memory,clear,2,3,11,0,50,other,0,8,662,120324
+black_carpet,experience_memory,old,1,3,11,0,50,other,1,0,662,112709
+black_carpet,experience_memory,old,2,3,11,0,50,same command again,37,0,662,97347
+black_carpet,none,clear,1,3,16,0,50,other,11,8,0,85195
+black_carpet,none,clear,2,3,16,1,29,other,1,2,0,28056
+black_carpet,none,old,1,3,16,0,50,other,11,2,0,74125
+black_carpet,none,old,2,3,16,0,50,other,31,0,0,65338
+black_carpet,placebo,clear,1,3,8,1,27,other,0,3,663,48444
+black_carpet,placebo,clear,2,3,8,1,30,other,1,3,663,56471
+black_carpet,placebo,old,1,3,8,0,50,other,7,2,663,107815
+black_carpet,placebo,old,2,3,8,0,50,no command,2,2,663,110679
+black_stained_glass_pane,experience_memory,clear,1,2,12,1,13,right recipe and quantities,0,0,595,1840
+black_stained_glass_pane,experience_memory,clear,2,2,12,1,14,same command again,1,0,595,3703
+black_stained_glass_pane,experience_memory,old,1,2,12,1,13,right recipe and quantities,0,0,595,1971
+black_stained_glass_pane,experience_memory,old,2,2,12,1,15,same command again,1,0,595,5461
+black_stained_glass_pane,none,clear,1,2,19,0,50,other,10,4,0,77305
+black_stained_glass_pane,none,clear,2,2,19,1,23,same command again,2,0,0,5826
+black_stained_glass_pane,none,old,1,2,19,1,45,other,21,2,0,55486
+black_stained_glass_pane,none,old,2,2,19,1,28,no command,4,2,0,18538
+blackstone_slab,none,clear,1,1,3,1,20,other,0,0,0,17063
+blackstone_slab,none,clear,2,1,3,1,39,other,1,0,0,44506
+blackstone_slab,none,old,1,1,3,0,50,same command again,30,0,0,81275
+blackstone_slab,none,old,2,1,3,1,10,other,2,0,0,6725
+blackstone_slab,placebo,clear,1,1,3,1,6,other,1,0,473,4544
+blackstone_slab,placebo,clear,2,1,3,1,5,other,0,0,473,4071
+blackstone_slab,placebo,old,1,1,3,1,19,same command again,3,0,473,25487
+blackstone_slab,placebo,old,2,1,3,0,50,same command again,22,0,473,96649
+blackstone_wall,none,clear,1,1,2,1,5,other,0,0,0,2595
+blackstone_wall,none,clear,2,1,2,0,50,other,6,2,0,75647
+blackstone_wall,none,old,1,1,2,1,19,other,7,0,0,19651
+blackstone_wall,none,old,2,1,2,0,50,other,25,1,0,85672
+blackstone_wall,placebo,clear,1,1,4,1,5,right recipe and quantities,0,0,465,1307
+blackstone_wall,placebo,clear,2,1,4,1,5,right recipe and quantities,0,0,465,1524
+blackstone_wall,placebo,old,1,1,4,1,14,wrong quantities again,8,0,465,17130
+blackstone_wall,placebo,old,2,1,4,1,30,wrong quantities again,18,2,465,51853
+blue_bed,none,clear,1,3,28,1,31,right recipe and quantities,0,0,0,6258
+blue_bed,none,clear,2,3,28,1,31,right recipe and quantities,0,0,0,6400
+blue_bed,none,old,1,3,28,1,35,same command again,2,0,0,16105
+blue_bed,none,old,2,3,28,1,32,no command,0,1,0,9223
+blue_bed,placebo,clear,1,3,30,1,33,same command again,1,0,671,7873
+blue_bed,placebo,clear,2,3,30,1,40,other,0,0,671,28217
+blue_bed,placebo,old,1,3,30,1,35,same command again,3,0,671,15125
+blue_bed,placebo,old,2,3,30,1,32,right recipe and quantities,0,0,671,5212
+blue_carpet,experience_memory,clear,1,3,14,1,43,no command,0,7,413,82576
+blue_carpet,experience_memory,clear,2,3,14,1,37,no command,0,7,413,65492
+blue_carpet,experience_memory,old,1,3,14,0,50,no command,1,5,413,96712
+blue_carpet,experience_memory,old,2,3,14,0,50,other,2,3,413,95768
+blue_carpet,placebo,clear,1,3,25,1,49,same command again,2,8,416,75800
+blue_carpet,placebo,clear,2,3,25,1,35,no command,1,2,416,27356
+blue_carpet,placebo,old,1,3,25,0,50,no command,7,7,416,74969
+blue_carpet,placebo,old,2,3,25,0,50,other,4,3,416,72274
+bookshelf,experience_memory,clear,1,3,24,1,31,right recipe and quantities,0,0,507,19375
+bookshelf,experience_memory,clear,2,3,24,0,50,right recipe and quantities,0,1,507,76374
+bookshelf,experience_memory,old,1,3,24,1,45,right recipe and quantities,1,1,507,58900
+bookshelf,experience_memory,old,2,3,24,0,50,right recipe and quantities,3,4,507,84609
+bookshelf,placebo,clear,1,3,28,0,50,other,0,0,505,63896
+bookshelf,placebo,clear,2,3,28,0,50,other,0,1,505,61487
+bookshelf,placebo,old,1,3,28,0,50,other,1,2,505,61311
+bookshelf,placebo,old,2,3,28,0,50,other,3,1,505,61629
+bowl,none,clear,1,2,5,1,9,other,1,0,0,5624
+bowl,none,clear,2,2,5,1,12,other,1,1,0,11043
+bowl,none,old,1,2,5,0,50,same command again,24,0,0,81959
+bowl,none,old,2,2,5,1,29,same command again,17,0,0,35236
+brick_stairs,none,clear,1,2,7,0,50,right recipe and quantities,0,0,0,73891
+brick_stairs,none,clear,2,2,7,0,50,other,0,0,0,84605
+brick_stairs,none,old,1,2,7,0,50,right recipe and quantities,2,1,0,76745
+brick_stairs,none,old,2,2,7,0,50,right recipe and quantities,0,0,0,60650
+brick_stairs,placebo,clear,1,2,11,0,50,other,1,1,498,87004
+brick_stairs,placebo,clear,2,2,11,0,50,other,0,1,498,90050
+brick_stairs,placebo,old,1,2,11,0,50,other,14,0,498,82525
+brick_stairs,placebo,old,2,2,11,0,50,other,13,2,498,90665
+brown_bed,experience_memory,clear,1,3,14,1,16,right recipe and quantities,0,0,553,3261
+brown_bed,experience_memory,clear,2,3,14,1,17,no command,0,0,553,4905
+brown_bed,experience_memory,old,1,3,14,1,16,right recipe and quantities,0,0,553,3271
+brown_bed,experience_memory,old,2,3,14,1,16,right recipe and quantities,0,0,553,3322
+chiseled_nether_bricks,experience_memory,clear,1,3,16,0,50,right recipe and quantities,1,0,474,89383
+chiseled_nether_bricks,experience_memory,clear,2,3,16,0,50,right recipe and quantities,0,1,474,93725
+chiseled_nether_bricks,experience_memory,old,1,3,16,0,50,same command again,23,0,474,96290
+chiseled_nether_bricks,experience_memory,old,2,3,16,0,50,other,23,1,474,100202
+chiseled_nether_bricks,none,clear,1,3,37,0,50,same command again,8,0,0,31923
+chiseled_nether_bricks,none,clear,2,3,37,0,50,other,2,0,0,32990
+chiseled_nether_bricks,none,old,1,3,37,0,50,same command again,4,0,0,34042
+chiseled_nether_bricks,none,old,2,3,37,0,50,same command again,3,0,0,34850
+chiseled_nether_bricks,placebo,clear,1,3,9,0,50,right recipe and quantities,14,3,473,113894
+chiseled_nether_bricks,placebo,clear,2,3,9,0,50,right recipe and quantities,11,5,473,112829
+chiseled_nether_bricks,placebo,old,1,3,9,0,50,other,7,0,473,99607
+chiseled_nether_bricks,placebo,old,2,3,9,0,50,right recipe and quantities,3,0,473,103262
+cobblestone_wall,none,clear,1,1,2,1,10,other,2,0,0,8590
+cobblestone_wall,none,clear,2,1,2,1,5,other,0,0,0,2936
+cobblestone_wall,none,old,1,1,2,1,15,other,2,0,0,16614
+cobblestone_wall,none,old,2,1,2,0,50,other,11,1,0,83278
+cobblestone_wall,placebo,clear,1,1,4,1,5,right recipe and quantities,0,0,391,1711
+cobblestone_wall,placebo,clear,2,1,4,1,5,right recipe and quantities,0,0,391,1335
+cobblestone_wall,placebo,old,1,1,4,1,5,right recipe and quantities,0,0,391,1405
+cobblestone_wall,placebo,old,2,1,4,1,6,same command again,1,0,391,2650
+composter,experience_memory,clear,1,3,6,1,20,other,1,7,445,37932
+composter,experience_memory,clear,2,3,6,1,10,wrong quantities again,1,1,445,9108
+composter,experience_memory,old,1,3,6,0,50,same command again,33,1,445,119016
+composter,experience_memory,old,2,3,6,0,50,same command again,33,4,445,119030
+composter,none,clear,1,3,6,1,14,wrong quantities again,2,1,0,15228
+composter,none,clear,2,3,6,1,17,other,1,3,0,23061
+composter,none,old,1,3,6,0,50,no command,28,3,0,109475
+composter,none,old,2,3,6,0,50,wrong quantities again,26,1,0,101665
+composter,placebo,clear,1,3,14,1,18,no command,0,1,449,8670
+composter,placebo,clear,2,3,14,1,18,wrong quantities again,2,0,449,8880
+composter,placebo,old,1,3,14,0,50,wrong quantities again,18,0,449,90896
+composter,placebo,old,2,3,14,0,50,other,1,0,449,89043
+cookie,none,clear,1,1,4,1,5,right recipe and quantities,0,0,0,1112
+cookie,none,clear,2,1,4,1,5,right recipe and quantities,0,0,0,1427
+cookie,none,old,1,1,4,1,26,other,11,1,0,31554
+cookie,none,old,2,1,4,1,5,right recipe and quantities,0,0,0,931
+crimson_door,experience_memory,clear,1,3,5,1,6,other,0,0,470,1666
+crimson_door,experience_memory,clear,2,3,5,1,16,other,0,3,470,28573
+crimson_door,experience_memory,old,1,3,5,1,22,right recipe and quantities,1,2,470,35787
+crimson_door,experience_memory,old,2,3,5,1,11,other,0,0,470,11306
+crimson_door,none,clear,1,3,6,1,12,other,1,0,0,10462
+crimson_door,none,clear,2,3,6,1,10,right recipe and quantities,1,0,0,4144
+crimson_door,none,old,1,3,6,1,25,other,5,1,0,29365
+crimson_door,none,old,2,3,6,0,50,other,21,2,0,87575
+crimson_sign,placebo,clear,1,3,7,1,18,no command,2,4,531,25496
+crimson_sign,placebo,clear,2,3,7,1,26,right recipe and quantities,2,6,531,51373
+crimson_sign,placebo,old,1,3,7,1,19,same command again,7,0,531,24027
+crimson_sign,placebo,old,2,3,7,0,50,same command again,13,2,531,100081
+crossbow,none,clear,1,3,14,0,50,other,4,3,0,88887
+crossbow,none,clear,2,3,14,0,50,no command,2,7,0,90762
+crossbow,none,old,1,3,14,0,50,no command,1,5,0,85208
+crossbow,none,old,2,3,14,0,50,no command,0,7,0,87127
+cyan_bed,experience_memory,clear,1,3,5,1,16,other,0,0,684,26301
+cyan_bed,experience_memory,clear,2,3,5,1,23,same command again,1,4,684,45388
+cyan_bed,experience_memory,old,1,3,5,1,40,same command again,12,0,684,87068
+cyan_bed,experience_memory,old,2,3,5,0,50,same command again,29,1,684,122866
+cyan_bed,none,clear,1,3,5,0,50,same command again,27,0,0,106801
+cyan_bed,none,clear,2,3,5,0,50,same command again,20,2,0,110394
+cyan_bed,none,old,1,3,5,0,50,same command again,36,1,0,92808
+cyan_bed,none,old,2,3,5,0,50,same command again,31,5,0,100150
+cyan_carpet,experience_memory,clear,1,3,20,0,50,other,10,6,737,100138
+cyan_carpet,experience_memory,clear,2,3,20,0,50,other,7,8,737,106390
+cyan_carpet,experience_memory,old,1,3,20,0,50,same command again,23,4,737,93834
+cyan_carpet,experience_memory,old,2,3,20,0,50,same command again,21,1,737,93395
+cyan_carpet,none,clear,1,3,11,0,50,other,9,13,0,102009
+cyan_carpet,none,clear,2,3,11,1,46,right recipe and quantities,10,9,0,92595
+cyan_carpet,none,old,1,3,11,0,50,other,17,14,0,99155
+cyan_carpet,none,old,2,3,11,0,50,other,2,6,0,91822
+cyan_carpet,placebo,clear,1,3,21,1,41,other,0,6,737,64072
+cyan_carpet,placebo,clear,2,3,21,0,50,no command,0,7,737,95579
+cyan_carpet,placebo,old,1,3,21,0,50,no command,21,5,737,90019
+cyan_carpet,placebo,old,2,3,21,0,50,same command again,16,5,737,90146
+dark_oak_door,experience_memory,clear,1,2,3,1,9,other,1,1,448,12235
+dark_oak_door,experience_memory,clear,2,2,3,1,4,right recipe and quantities,0,0,448,1866
+dark_oak_door,experience_memory,old,1,2,3,0,50,same command again,16,0,448,112804
+dark_oak_door,experience_memory,old,2,2,3,1,5,same command again,1,0,448,3083
+dark_oak_door,none,clear,1,2,4,1,15,other,2,5,0,23564
+dark_oak_door,none,clear,2,2,4,1,18,other,6,1,0,21222
+dark_oak_door,none,old,1,2,4,0,50,same command again,38,0,0,84828
+dark_oak_door,none,old,2,2,4,0,50,same command again,37,0,0,86000
+dark_oak_door,placebo,clear,1,2,16,0,50,other,6,0,449,91256
+dark_oak_door,placebo,clear,2,2,16,1,28,no command,2,1,449,30555
+dark_oak_door,placebo,old,1,2,16,0,50,same command again,23,0,449,88881
+dark_oak_door,placebo,old,2,2,16,0,50,same command again,10,0,449,88669
+dark_oak_fence,experience_memory,clear,1,2,5,1,14,no command,0,3,506,22640
+dark_oak_fence,experience_memory,clear,2,2,5,1,7,no command,0,1,506,4497
+dark_oak_fence,experience_memory,old,1,2,5,0,50,other,10,1,506,112057
+dark_oak_fence,experience_memory,old,2,2,5,0,50,same command again,11,1,506,117260
+dark_oak_fence,none,clear,1,2,9,1,19,no command,0,3,0,18496
+dark_oak_fence,none,clear,2,2,9,1,38,other,8,9,0,74787
+dark_oak_fence,none,old,1,2,9,0,50,other,13,0,0,84485
+dark_oak_fence,none,old,2,2,9,0,50,other,28,0,0,80581
+dark_oak_sign,experience_memory,clear,1,2,11,1,13,no command,0,1,422,5132
+dark_oak_sign,experience_memory,clear,2,2,11,1,23,no command,3,1,422,29268
+dark_oak_sign,experience_memory,old,1,2,11,0,50,same command again,22,0,422,97383
+dark_oak_sign,experience_memory,old,2,2,11,0,50,other,23,0,422,97339
+dark_oak_sign,none,clear,1,2,7,1,18,right recipe and quantities,0,0,0,17762
+dark_oak_sign,none,clear,2,2,7,1,16,right recipe and quantities,2,0,0,15042
+dark_oak_sign,none,old,1,2,7,1,21,same command again,9,0,0,21146
+dark_oak_sign,none,old,2,2,7,0,50,wrong quantities again,15,2,0,97623
+dark_oak_sign,placebo,clear,1,2,4,0,50,no command,1,3,422,106653
+dark_oak_sign,placebo,clear,2,2,4,1,30,same command again,2,2,422,59295
+dark_oak_sign,placebo,old,1,2,4,0,50,no command,18,2,422,105609
+dark_oak_sign,placebo,old,2,2,4,0,50,other,0,2,422,114107
+dark_oak_stairs,experience_memory,clear,1,2,3,1,4,right recipe and quantities,0,0,449,1376
+dark_oak_stairs,experience_memory,clear,2,2,3,1,4,right recipe and quantities,0,0,449,1373
+dark_oak_stairs,experience_memory,old,1,2,3,1,8,same command again,4,0,449,7757
+dark_oak_stairs,experience_memory,old,2,2,3,1,8,same command again,4,0,449,6908
+dark_oak_stairs,placebo,clear,1,2,4,1,5,right recipe and quantities,0,0,449,1383
+dark_oak_stairs,placebo,clear,2,2,4,1,5,right recipe and quantities,0,0,449,1478
+dark_oak_stairs,placebo,old,1,2,4,1,16,same command again,5,0,449,21548
+dark_oak_stairs,placebo,old,2,2,4,0,50,same command again,38,1,449,103498
+dark_oak_trapdoor,experience_memory,clear,1,2,7,1,10,no command,0,2,422,8040
+dark_oak_trapdoor,experience_memory,clear,2,2,7,1,8,right recipe and quantities,0,0,422,2173
+dark_oak_trapdoor,experience_memory,old,1,2,7,1,47,same command again,17,1,422,92290
+dark_oak_trapdoor,experience_memory,old,2,2,7,0,50,other,34,1,422,97142
+dark_oak_trapdoor,none,clear,1,2,9,1,11,right recipe and quantities,0,0,0,2004
+dark_oak_trapdoor,none,clear,2,2,9,1,11,right recipe and quantities,0,0,0,2020
+dark_oak_trapdoor,none,old,1,2,9,1,21,other,2,0,0,14834
+dark_oak_trapdoor,none,old,2,2,9,1,26,other,2,0,0,24699
+dark_oak_trapdoor,placebo,clear,1,2,3,0,50,other,13,2,422,122167
+dark_oak_trapdoor,placebo,clear,2,2,3,1,33,other,15,2,422,68555
+dark_oak_trapdoor,placebo,old,1,2,3,1,13,other,1,0,422,15395
+dark_oak_trapdoor,placebo,old,2,2,3,1,24,other,9,0,422,36900
+dark_prismarine_slab,none,clear,1,3,14,1,16,wrong quantities again,1,0,0,2755
+dark_prismarine_slab,none,clear,2,3,14,1,19,same command again,4,0,0,8131
+dark_prismarine_slab,none,old,1,3,14,0,50,wrong quantities again,25,0,0,74119
+dark_prismarine_slab,none,old,2,3,14,0,50,wrong quantities again,32,0,0,73629
+dark_prismarine_slab,placebo,clear,1,3,10,1,15,other,0,0,482,8883
+dark_prismarine_slab,placebo,clear,2,3,10,0,50,other,5,5,482,122234
+dark_prismarine_slab,placebo,old,1,3,10,0,50,right recipe and quantities,3,0,482,116725
+dark_prismarine_slab,placebo,old,2,3,10,0,50,no command,15,1,482,107671
+dark_prismarine_stairs,none,clear,1,3,11,1,16,same command again,2,2,0,11454
+dark_prismarine_stairs,none,clear,2,3,11,1,12,right recipe and quantities,0,0,0,1193
+dark_prismarine_stairs,none,old,1,3,11,0,50,other,1,0,0,82743
+dark_prismarine_stairs,none,old,2,3,11,0,50,same command again,20,0,0,79138
+dark_prismarine_stairs,placebo,clear,1,3,36,1,40,other,0,0,473,11649
+dark_prismarine_stairs,placebo,clear,2,3,36,1,40,right recipe and quantities,0,0,473,12429
+dark_prismarine_stairs,placebo,old,1,3,36,0,50,other,10,0,473,40185
+dark_prismarine_stairs,placebo,old,2,3,36,0,50,other,4,0,473,39802
+daylight_detector,experience_memory,clear,1,3,6,0,50,other,0,10,529,125413
+daylight_detector,experience_memory,clear,2,3,6,1,24,right recipe and quantities,0,12,529,53860
+daylight_detector,experience_memory,old,1,3,6,0,50,other,34,0,529,107998
+daylight_detector,experience_memory,old,2,3,6,0,50,other,36,2,529,113787
+daylight_detector,none,clear,1,3,30,0,50,other,0,0,0,52738
+daylight_detector,none,clear,2,3,30,0,50,other,0,1,0,52323
+daylight_detector,none,old,1,3,30,0,50,other,3,0,0,50958
+daylight_detector,none,old,2,3,30,0,50,other,2,1,0,51312
+daylight_detector,placebo,clear,1,3,16,1,19,same command again,1,0,531,5982
+daylight_detector,placebo,clear,2,3,16,1,24,other,3,0,531,19740
+daylight_detector,placebo,old,1,3,16,0,50,wrong quantities again,30,1,531,91237
+daylight_detector,placebo,old,2,3,16,0,50,same command again,21,2,531,94047
+diamond_hoe,placebo,clear,1,2,2,1,8,other,0,0,356,8533
+diamond_hoe,placebo,clear,2,2,2,1,6,other,0,0,356,5326
+diamond_hoe,placebo,old,1,2,2,0,50,same command again,2,1,356,100542
+diamond_hoe,placebo,old,2,2,2,1,13,other,2,0,356,17507
+diamond_pickaxe,none,clear,1,2,4,1,6,right recipe and quantities,0,0,0,1976
+diamond_pickaxe,none,clear,2,2,4,1,6,right recipe and quantities,0,0,0,2304
+diamond_pickaxe,none,old,1,2,4,0,50,same command again,29,1,0,82900
+diamond_pickaxe,none,old,2,2,4,1,10,same command again,1,0,0,6091
+diorite_wall,placebo,clear,1,2,8,1,12,right recipe and quantities,1,1,422,8231
+diorite_wall,placebo,clear,2,2,8,1,15,right recipe and quantities,4,1,422,17405
+diorite_wall,placebo,old,1,2,8,0,50,other,2,0,422,90281
+diorite_wall,placebo,old,2,2,8,1,23,other,3,1,422,27186
+dispenser,experience_memory,clear,1,3,18,1,21,right recipe and quantities,0,0,465,4900
+dispenser,experience_memory,clear,2,3,18,1,24,same command again,2,0,465,10649
+dispenser,experience_memory,old,1,3,18,1,32,same command again,2,0,465,28959
+dispenser,experience_memory,old,2,3,18,1,24,same command again,2,0,465,12179
+dispenser,placebo,clear,1,3,18,1,27,other,5,0,465,19287
+dispenser,placebo,clear,2,3,18,1,28,other,5,0,465,20897
+dispenser,placebo,old,1,3,18,0,50,same command again,14,0,465,79173
+dispenser,placebo,old,2,3,18,0,50,same command again,18,2,465,82947
+enchanting_table,placebo,clear,1,3,9,1,18,other,0,2,439,19192
+enchanting_table,placebo,clear,2,3,9,1,16,other,0,0,439,13952
+enchanting_table,placebo,old,1,3,9,1,18,other,0,2,439,17972
+enchanting_table,placebo,old,2,3,9,1,22,other,0,3,439,26680
+end_rod,none,clear,1,1,4,1,6,same command again,1,0,0,1870
+end_rod,none,clear,2,1,4,1,6,other,0,0,0,1512
+end_rod,none,old,1,1,4,0,50,other,28,0,0,78217
+end_rod,none,old,2,1,4,0,50,other,30,0,0,80813
+end_rod,placebo,clear,1,1,3,1,4,right recipe and quantities,0,0,523,2753
+end_rod,placebo,clear,2,1,3,1,4,right recipe and quantities,0,0,523,1404
+end_rod,placebo,old,1,1,3,0,50,same command again,36,0,523,103298
+end_rod,placebo,old,2,1,3,0,50,same command again,33,0,523,101003
+end_stone_brick_stairs,experience_memory,clear,1,2,2,1,8,other,0,1,453,12133
+end_stone_brick_stairs,experience_memory,clear,2,2,2,1,11,other,0,2,453,19041
+end_stone_brick_stairs,experience_memory,old,1,2,2,0,50,same command again,43,0,453,104965
+end_stone_brick_stairs,experience_memory,old,2,2,2,0,50,same command again,40,0,453,107648
+end_stone_brick_stairs,none,clear,1,2,2,1,5,other,0,0,0,3090
+end_stone_brick_stairs,none,clear,2,2,2,1,8,other,1,0,0,8038
+end_stone_brick_stairs,none,old,1,2,2,1,42,other,17,0,0,72391
+end_stone_brick_stairs,none,old,2,2,2,0,50,other,1,0,0,99662
+end_stone_brick_stairs,placebo,clear,1,2,7,1,8,right recipe and quantities,0,0,457,1770
+end_stone_brick_stairs,placebo,clear,2,2,7,1,9,other,0,0,457,3409
+end_stone_brick_stairs,placebo,old,1,2,7,0,50,same command again,17,0,457,106167
+end_stone_brick_stairs,placebo,old,2,2,7,0,50,same command again,8,0,457,106828
+fire_charge,experience_memory,clear,1,2,16,0,50,no command,3,12,602,104925
+fire_charge,experience_memory,clear,2,2,16,0,50,same command again,9,8,602,104209
+fire_charge,experience_memory,old,1,2,16,0,50,same command again,12,8,602,102427
+fire_charge,experience_memory,old,2,2,16,0,50,no command,9,15,602,111427
+fire_charge,none,clear,1,2,17,1,19,no command,0,1,0,4540
+fire_charge,none,clear,2,2,17,1,20,no command,1,1,0,6468
+fire_charge,none,old,1,2,17,0,50,other,25,0,0,67659
+fire_charge,none,old,2,2,17,0,50,other,8,1,0,66438
+fire_charge,placebo,clear,1,2,3,1,16,no command,4,2,605,27902
+fire_charge,placebo,clear,2,2,3,1,23,same command again,2,9,605,51388
+fire_charge,placebo,old,1,2,3,0,50,no command,17,8,605,119910
+fire_charge,placebo,old,2,2,3,0,50,no command,35,4,605,115840
+glass_bottle,placebo,clear,1,1,4,1,26,other,2,0,597,42853
+glass_bottle,placebo,clear,2,1,4,1,5,right recipe and quantities,0,0,597,2013
+glass_bottle,placebo,old,1,1,4,1,36,same command again,23,0,597,66809
+glass_bottle,placebo,old,2,1,4,0,50,other,9,0,597,100389
+golden_hoe,experience_memory,clear,1,2,4,1,8,other,0,0,393,4907
+golden_hoe,experience_memory,clear,2,2,4,1,11,other,1,0,393,10586
+golden_hoe,experience_memory,old,1,2,4,1,13,other,0,0,393,15857
+golden_hoe,experience_memory,old,2,2,4,0,50,other,4,4,393,103810
+granite_slab,experience_memory,clear,1,3,10,1,14,right recipe and quantities,0,0,567,7734
+granite_slab,experience_memory,clear,2,3,10,1,14,other,0,0,567,8325
+granite_slab,experience_memory,old,1,3,10,0,50,other,1,1,567,108714
+granite_slab,experience_memory,old,2,3,10,0,50,right recipe and quantities,2,0,567,106789
+granite_slab,none,clear,1,3,10,1,33,other,6,4,0,52584
+granite_slab,none,clear,2,3,10,1,41,other,4,7,0,73447
+granite_slab,none,old,1,3,10,0,50,other,12,3,0,89685
+granite_slab,none,old,2,3,10,0,50,same command again,25,2,0,89611
+granite_slab,placebo,clear,1,3,4,0,50,right recipe and quantities,5,20,564,154429
+granite_slab,placebo,clear,2,3,4,0,50,no command,3,19,564,147767
+granite_slab,placebo,old,1,3,4,0,50,no command,16,4,564,117218
+granite_slab,placebo,old,2,3,4,0,50,wrong quantities again,33,6,564,129935
+gray_banner,experience_memory,clear,1,4,7,0,50,no command,5,16,720,142712
+gray_banner,experience_memory,clear,2,4,7,0,50,same command again,10,10,720,141555
+gray_banner,experience_memory,old,1,4,7,0,50,other,24,6,720,132154
+gray_banner,experience_memory,old,2,4,7,0,50,same command again,6,6,720,130713
+gray_banner,none,clear,1,4,14,0,50,no command,1,23,0,106054
+gray_banner,none,clear,2,4,14,0,50,no command,3,21,0,107629
+gray_banner,none,old,1,4,14,0,50,other,18,3,0,84746
+gray_banner,none,old,2,4,14,0,50,same command again,22,4,0,92315
+gray_banner,placebo,clear,1,4,15,0,50,other,4,2,721,106451
+gray_banner,placebo,clear,2,4,15,0,50,other,1,13,721,119239
+gray_banner,placebo,old,1,4,15,0,50,same command again,20,1,721,104477
+gray_banner,placebo,old,2,4,15,0,50,same command again,19,7,721,111358
+gray_carpet,experience_memory,clear,1,3,14,1,45,right recipe and quantities,6,11,626,103104
+gray_carpet,experience_memory,clear,2,3,14,1,42,other,1,9,626,84305
+gray_carpet,experience_memory,old,1,3,14,0,50,no command,21,4,626,102536
+gray_carpet,experience_memory,old,2,3,14,0,50,wrong quantities again,27,5,626,104041
+gray_carpet,none,clear,1,3,10,0,50,no command,3,18,0,112152
+gray_carpet,none,clear,2,3,10,1,36,right recipe and quantities,2,13,0,64982
+gray_carpet,none,old,1,3,10,0,50,no command,6,18,0,103084
+gray_carpet,none,old,2,3,10,0,50,no command,1,9,0,96792
+gray_carpet,placebo,clear,1,3,20,1,22,right recipe and quantities,0,0,630,4703
+gray_carpet,placebo,clear,2,3,20,1,23,same command again,1,0,630,7456
+gray_carpet,placebo,old,1,3,20,0,50,no command,29,1,630,89301
+gray_carpet,placebo,old,2,3,20,0,50,same command again,28,1,630,90102
+gray_stained_glass,experience_memory,clear,1,3,4,0,50,other,9,5,501,132357
+gray_stained_glass,experience_memory,clear,2,3,4,1,39,other,4,5,501,95106
+gray_stained_glass,experience_memory,old,1,3,4,0,50,other,10,0,501,126026
+gray_stained_glass,experience_memory,old,2,3,4,0,50,same command again,19,3,501,133774
+gray_stained_glass,none,clear,1,3,6,1,10,no command,0,1,0,5742
+gray_stained_glass,none,clear,2,3,6,1,9,right recipe and quantities,0,0,0,3058
+gray_stained_glass,none,old,1,3,6,1,12,right recipe and quantities,0,0,0,7330
+gray_stained_glass,none,old,2,3,6,1,35,same command again,25,0,0,51570
+gray_stained_glass,placebo,clear,1,3,7,1,9,right recipe and quantities,0,0,498,3552
+gray_stained_glass,placebo,clear,2,3,7,1,11,right recipe and quantities,2,0,498,6222
+gray_stained_glass,placebo,old,1,3,7,0,50,same command again,27,1,498,113512
+gray_stained_glass,placebo,old,2,3,7,1,9,right recipe and quantities,0,0,498,3350
+gray_stained_glass_pane,experience_memory,clear,1,3,11,1,13,right recipe and quantities,0,0,600,3592
+gray_stained_glass_pane,experience_memory,clear,2,3,11,1,14,no command,0,1,600,7482
+gray_stained_glass_pane,experience_memory,old,1,3,11,0,50,same command again,35,0,600,110455
+gray_stained_glass_pane,experience_memory,old,2,3,11,0,50,same command again,37,1,600,106035
+gray_stained_glass_pane,none,clear,1,3,7,0,50,no command,0,8,0,102799
+gray_stained_glass_pane,none,clear,2,3,7,0,50,other,12,4,0,104102
+gray_stained_glass_pane,none,old,1,3,7,0,50,other,10,3,0,98142
+gray_stained_glass_pane,none,old,2,3,7,0,50,same command again,6,5,0,100230
+gray_stained_glass_pane,placebo,clear,1,3,2,0,50,right recipe and quantities,20,8,597,149273
+gray_stained_glass_pane,placebo,clear,2,3,2,0,50,right recipe and quantities,16,3,597,139050
+gray_stained_glass_pane,placebo,old,1,3,2,0,50,same command again,37,1,597,127506
+gray_stained_glass_pane,placebo,old,2,3,2,0,50,same command again,11,1,597,133011
+gray_wool,experience_memory,clear,1,3,7,1,14,right recipe and quantities,0,0,635,13166
+gray_wool,experience_memory,clear,2,3,7,1,13,right recipe and quantities,0,0,635,11090
+gray_wool,experience_memory,old,1,3,7,0,50,other,39,0,635,113368
+gray_wool,experience_memory,old,2,3,7,0,50,other,38,0,635,114533
+gray_wool,none,clear,1,3,24,0,50,other,19,1,0,72441
+gray_wool,none,clear,2,3,24,0,50,no command,20,3,0,76004
+gray_wool,none,old,1,3,24,0,50,same command again,20,0,0,60089
+gray_wool,none,old,2,3,24,0,50,no command,19,1,0,65167
+gray_wool,placebo,clear,1,3,6,0,50,same command again,35,1,637,138552
+gray_wool,placebo,clear,2,3,6,0,50,same command again,32,1,637,138672
+gray_wool,placebo,old,1,3,6,0,50,same command again,9,1,637,118871
+gray_wool,placebo,old,2,3,6,0,50,no command,25,1,637,117225
+green_carpet,experience_memory,clear,1,3,16,1,31,other,0,1,510,33835
+green_carpet,experience_memory,clear,2,3,16,1,23,other,1,1,510,16561
+green_carpet,experience_memory,old,1,3,16,1,28,other,0,1,510,26340
+green_carpet,experience_memory,old,2,3,16,0,50,other,8,1,510,88082
+green_carpet,none,clear,1,3,25,1,26,right recipe and quantities,0,0,0,1550
+green_carpet,none,clear,2,3,25,1,37,other,0,1,0,27956
+green_carpet,none,old,1,3,25,0,50,other,19,0,0,52143
+green_carpet,none,old,2,3,25,1,42,no command,5,2,0,40776
+green_carpet,placebo,clear,1,3,18,1,33,no command,1,2,515,38699
+green_carpet,placebo,clear,2,3,18,1,24,other,0,0,515,13803
+green_carpet,placebo,old,1,3,18,1,22,other,0,0,515,8379
+green_carpet,placebo,old,2,3,18,0,50,other,20,0,515,79240
+grindstone,experience_memory,clear,1,2,11,1,45,other,16,1,512,95674
+grindstone,experience_memory,clear,2,2,11,1,28,other,9,1,512,40702
+grindstone,experience_memory,old,1,2,11,1,14,same command again,1,0,512,5974
+grindstone,experience_memory,old,2,2,11,1,14,same command again,1,0,512,5647
+grindstone,none,clear,1,2,11,0,50,other,28,1,0,104305
+grindstone,none,clear,2,2,11,0,50,other,8,4,0,104772
+grindstone,none,old,1,2,11,1,43,same command again,13,4,0,79112
+grindstone,none,old,2,2,11,1,39,other,2,2,0,63492
+grindstone,placebo,clear,1,2,8,1,13,other,2,0,515,9106
+grindstone,placebo,clear,2,2,8,1,10,right recipe and quantities,0,0,515,3149
+grindstone,placebo,old,1,2,8,1,11,no command,0,1,515,6790
+grindstone,placebo,old,2,2,8,1,10,right recipe and quantities,0,0,515,3058
+iron_door,placebo,clear,1,1,2,1,3,right recipe and quantities,0,0,383,1759
+iron_door,placebo,clear,2,1,2,1,3,right recipe and quantities,0,0,383,1898
+iron_door,placebo,old,1,1,2,1,8,no command,2,1,383,8892
+iron_door,placebo,old,2,1,2,1,13,same command again,7,1,383,17792
+item_frame,placebo,clear,1,2,4,1,6,right recipe and quantities,0,0,407,2532
+item_frame,placebo,clear,2,2,4,1,6,right recipe and quantities,0,0,407,2444
+item_frame,placebo,old,1,2,4,1,6,right recipe and quantities,0,0,407,2939
+item_frame,placebo,old,2,2,4,1,10,other,0,0,407,8296
+jack_o_lantern,experience_memory,clear,1,3,21,0,50,other,0,8,495,89033
+jack_o_lantern,experience_memory,clear,2,3,21,0,50,other,1,4,495,83122
+jack_o_lantern,experience_memory,old,1,3,21,0,50,wrong quantities again,8,0,495,77774
+jack_o_lantern,experience_memory,old,2,3,21,0,50,other,6,0,495,78343
+jack_o_lantern,none,clear,1,3,16,0,50,same command again,32,0,0,74582
+jack_o_lantern,none,clear,2,3,16,1,21,other,1,1,0,7955
+jack_o_lantern,none,old,1,3,16,0,50,same command again,30,0,0,64312
+jack_o_lantern,none,old,2,3,16,0,50,other,26,0,0,65648
+jack_o_lantern,placebo,clear,1,3,10,0,50,same command again,34,0,498,103615
+jack_o_lantern,placebo,clear,2,3,10,0,50,same command again,36,0,498,106701
+jack_o_lantern,placebo,old,1,3,10,0,50,same command again,33,0,498,85625
+jack_o_lantern,placebo,old,2,3,10,0,50,same command again,36,0,498,89621
+jungle_door,experience_memory,clear,1,2,7,1,14,right recipe and quantities,0,2,398,17371
+jungle_door,experience_memory,clear,2,2,7,1,46,no command,10,7,398,107888
+jungle_door,experience_memory,old,1,2,7,1,45,other,20,0,398,76283
+jungle_door,experience_memory,old,2,2,7,0,50,same command again,31,0,398,90873
+jungle_door,none,clear,1,2,3,1,5,right recipe and quantities,0,0,0,2870
+jungle_door,none,clear,2,2,3,1,5,right recipe and quantities,0,0,0,1607
+jungle_door,none,old,1,2,3,0,50,right recipe and quantities,37,0,0,85370
+jungle_door,none,old,2,2,3,0,50,right recipe and quantities,39,0,0,81221
+jungle_door,placebo,clear,1,2,3,1,6,no command,0,2,399,7419
+jungle_door,placebo,clear,2,2,3,1,7,no command,0,2,399,8859
+jungle_door,placebo,old,1,2,3,1,10,wrong quantities again,6,0,399,10719
+jungle_door,placebo,old,2,2,3,1,45,same command again,32,0,399,82730
+jungle_fence,none,clear,1,2,4,1,31,same command again,5,1,0,54807
+jungle_fence,none,clear,2,2,4,1,12,right recipe and quantities,0,1,0,12350
+jungle_fence,none,old,1,2,4,0,50,same command again,20,0,0,86211
+jungle_fence,none,old,2,2,4,0,50,same command again,30,2,0,88997
+jungle_fence,placebo,clear,1,2,9,1,14,right recipe and quantities,0,0,554,9197
+jungle_fence,placebo,clear,2,2,9,1,24,right recipe and quantities,0,0,554,36330
+jungle_fence,placebo,old,1,2,9,1,14,other,0,0,554,8780
+jungle_fence,placebo,old,2,2,9,1,14,other,3,0,554,9486
+jungle_sign,experience_memory,clear,1,2,5,1,10,no command,0,3,492,13159
+jungle_sign,experience_memory,clear,2,2,5,1,7,no command,0,1,492,5119
+jungle_sign,experience_memory,old,1,2,5,0,50,same command again,45,0,492,108055
+jungle_sign,experience_memory,old,2,2,5,1,10,same command again,4,0,492,8976
+jungle_sign,none,clear,1,2,4,1,31,right recipe and quantities,2,1,0,53159
+jungle_sign,none,clear,2,2,4,0,50,right recipe and quantities,16,3,0,116735
+jungle_sign,none,old,1,2,4,0,50,same command again,42,0,0,81533
+jungle_sign,none,old,2,2,4,0,50,same command again,34,0,0,88329
+jungle_sign,placebo,clear,1,2,7,1,31,other,0,4,488,59764
+jungle_sign,placebo,clear,2,2,7,1,49,right recipe and quantities,3,4,488,111954
+jungle_sign,placebo,old,1,2,7,0,50,other,26,0,488,101175
+jungle_sign,placebo,old,2,2,7,0,50,other,30,2,488,100113
+jungle_stairs,none,clear,1,2,4,1,5,right recipe and quantities,0,0,0,2005
+jungle_stairs,none,clear,2,2,4,1,5,right recipe and quantities,0,0,0,1074
+jungle_stairs,none,old,1,2,4,1,19,same command again,13,0,0,18711
+jungle_stairs,none,old,2,2,4,0,50,same command again,45,0,0,82688
+jungle_trapdoor,none,clear,1,2,4,1,7,other,0,0,0,4053
+jungle_trapdoor,none,clear,2,2,4,1,5,right recipe and quantities,0,0,0,1418
+jungle_trapdoor,none,old,1,2,4,1,28,same command again,21,0,0,32888
+jungle_trapdoor,none,old,2,2,4,0,50,same command again,43,0,0,80507
+jungle_trapdoor,placebo,clear,1,2,4,1,6,same command again,1,0,391,3372
+jungle_trapdoor,placebo,clear,2,2,4,1,12,same command again,3,2,391,16305
+jungle_trapdoor,placebo,old,1,2,4,0,50,same command again,40,1,391,96270
+jungle_trapdoor,placebo,old,2,2,4,1,50,same command again,9,0,391,100789
+lantern,experience_memory,clear,1,3,10,1,19,same command again,6,0,459,20402
+lantern,experience_memory,clear,2,3,10,1,17,same command again,3,1,459,14542
+lantern,experience_memory,old,1,3,10,0,50,same command again,32,0,459,89669
+lantern,experience_memory,old,2,3,10,0,50,same command again,33,0,459,89926
+lantern,none,clear,1,3,7,1,11,other,0,0,0,5689
+lantern,none,clear,2,3,7,1,16,same command again,7,0,0,13161
+lantern,none,old,1,3,7,0,50,same command again,40,0,0,76591
+lantern,none,old,2,3,7,0,50,same command again,34,0,0,78058
+lantern,placebo,clear,1,3,6,1,10,other,0,0,457,6855
+lantern,placebo,clear,2,3,6,1,17,other,3,0,457,22130
+lantern,placebo,old,1,3,6,1,28,same command again,18,0,457,42246
+lantern,placebo,old,2,3,6,0,50,same command again,39,0,457,99403
+lectern,experience_memory,clear,1,4,16,0,50,right recipe and quantities,1,2,431,95419
+lectern,experience_memory,clear,2,4,16,0,50,other,5,6,431,110400
+lectern,experience_memory,old,1,4,16,0,50,right recipe and quantities,8,3,431,100948
+lectern,experience_memory,old,2,4,16,0,50,other,1,4,431,95461
+lectern,none,clear,1,4,35,0,50,no command,3,3,0,44283
+lectern,none,clear,2,4,35,0,50,no command,4,5,0,45855
+lectern,none,old,1,4,35,0,50,right recipe and quantities,1,3,0,46821
+lectern,none,old,2,4,35,0,50,same command again,1,3,0,43801
+light_blue_banner,none,clear,1,3,17,1,34,other,0,2,0,37806
+light_blue_banner,none,clear,2,3,17,1,21,right recipe and quantities,0,0,0,6223
+light_blue_banner,none,old,1,3,17,1,20,other,0,0,0,5857
+light_blue_banner,none,old,2,3,17,1,30,other,0,0,0,21442
+light_blue_carpet,none,clear,1,3,23,1,25,other,0,0,0,3828
+light_blue_carpet,none,clear,2,3,23,1,48,other,1,3,0,64287
+light_blue_carpet,none,old,1,3,23,0,50,other,15,1,0,70185
+light_blue_carpet,none,old,2,3,23,0,50,other,8,0,0,68372
+light_blue_carpet,placebo,clear,1,3,24,1,30,other,1,0,505,14405
+light_blue_carpet,placebo,clear,2,3,24,1,29,other,0,0,505,11612
+light_blue_carpet,placebo,old,1,3,24,1,27,other,0,0,505,6811
+light_blue_carpet,placebo,old,2,3,24,1,28,right recipe and quantities,0,0,505,8565
+light_blue_stained_glass_pane,none,clear,1,2,4,1,14,other,3,1,0,16194
+light_blue_stained_glass_pane,none,clear,2,2,4,1,8,right recipe and quantities,1,0,0,5432
+light_blue_stained_glass_pane,none,old,1,2,4,1,37,wrong quantities again,23,0,0,62303
+light_blue_stained_glass_pane,none,old,2,2,4,0,50,wrong quantities again,42,0,0,93972
+light_gray_stained_glass_pane,none,clear,1,2,10,1,22,wrong quantities again,6,1,0,20011
+light_gray_stained_glass_pane,none,clear,2,2,10,1,12,right recipe and quantities,0,0,0,2659
+light_gray_stained_glass_pane,none,old,1,2,10,0,50,wrong quantities again,35,1,0,90171
+light_gray_stained_glass_pane,none,old,2,2,10,0,50,wrong quantities again,34,1,0,96756
+light_gray_stained_glass_pane,placebo,clear,1,2,8,1,20,right recipe and quantities,1,1,539,28081
+light_gray_stained_glass_pane,placebo,clear,2,2,8,1,37,no command,3,1,539,75951
+light_gray_stained_glass_pane,placebo,old,1,2,8,1,35,same command again,4,0,539,65058
+light_gray_stained_glass_pane,placebo,old,2,2,8,0,50,wrong quantities again,27,2,539,113356
+lime_carpet,experience_memory,clear,1,3,11,0,50,other,4,18,612,130630
+lime_carpet,experience_memory,clear,2,3,11,1,32,other,3,9,612,57391
+lime_carpet,experience_memory,old,1,3,11,0,50,no command,23,7,612,110848
+lime_carpet,experience_memory,old,2,3,11,0,50,no command,2,20,612,124175
+lime_carpet,none,clear,1,3,16,1,30,right recipe and quantities,2,3,0,29713
+lime_carpet,none,clear,2,3,16,1,31,right recipe and quantities,2,2,0,31215
+lime_carpet,none,old,1,3,16,0,50,right recipe and quantities,9,1,0,79315
+lime_carpet,none,old,2,3,16,0,50,other,6,2,0,78354
+lime_carpet,placebo,clear,1,3,9,1,37,no command,8,7,614,77566
+lime_carpet,placebo,clear,2,3,9,0,50,no command,12,15,614,126680
+lime_carpet,placebo,old,1,3,9,0,50,same command again,12,12,614,126458
+lime_carpet,placebo,old,2,3,9,0,50,no command,15,2,614,116066
+lime_concrete_powder,experience_memory,clear,1,3,7,1,10,no command,0,1,713,6924
+lime_concrete_powder,experience_memory,clear,2,3,7,1,9,right recipe and quantities,0,0,713,3924
+lime_concrete_powder,experience_memory,old,1,3,7,0,50,other,4,2,713,129200
+lime_concrete_powder,experience_memory,old,2,3,7,0,50,other,18,2,713,119588
+lime_concrete_powder,none,clear,1,3,6,1,27,right recipe and quantities,2,0,0,37231
+lime_concrete_powder,none,clear,2,3,6,1,30,right recipe and quantities,1,4,0,47965
+lime_concrete_powder,none,old,1,3,6,0,50,same command again,30,3,0,95220
+lime_concrete_powder,none,old,2,3,6,0,50,same command again,19,3,0,102476
+lime_concrete_powder,placebo,clear,1,3,7,1,21,right recipe and quantities,2,1,713,30437
+lime_concrete_powder,placebo,clear,2,3,7,0,50,same command again,10,2,713,123881
+lime_concrete_powder,placebo,old,1,3,7,0,50,no command,7,5,713,123324
+lime_concrete_powder,placebo,old,2,3,7,0,50,same command again,16,2,713,120566
+lime_stained_glass,experience_memory,clear,1,3,3,1,8,other,1,0,553,8319
+lime_stained_glass,experience_memory,clear,2,3,3,1,8,other,0,0,553,8480
+lime_stained_glass,experience_memory,old,1,3,3,0,50,other,42,0,553,115670
+lime_stained_glass,experience_memory,old,2,3,3,0,50,other,41,1,553,119746
+lime_stained_glass_pane,placebo,clear,1,3,14,1,43,other,0,1,571,77844
+lime_stained_glass_pane,placebo,clear,2,3,14,1,21,other,1,0,571,17163
+lime_stained_glass_pane,placebo,old,1,3,14,0,50,same command again,22,1,571,113288
+lime_stained_glass_pane,placebo,old,2,3,14,0,50,other,5,0,571,81419
+lime_terracotta,experience_memory,clear,1,3,3,1,10,right recipe and quantities,0,1,579,13411
+lime_terracotta,experience_memory,clear,2,3,3,1,36,no command,1,6,579,85168
+lime_terracotta,experience_memory,old,1,3,3,0,50,other,24,1,579,129399
+lime_terracotta,experience_memory,old,2,3,3,0,50,other,44,0,579,122067
+lodestone,none,clear,1,4,9,1,31,wrong quantities again,3,10,0,55615
+lodestone,none,clear,2,4,9,0,50,no command,0,7,0,100181
+lodestone,none,old,1,4,9,0,50,right recipe and quantities,1,7,0,108093
+lodestone,none,old,2,4,9,0,50,wrong quantities again,8,8,0,98802
+lodestone,placebo,clear,1,4,3,0,50,no command,1,28,407,146006
+lodestone,placebo,clear,2,4,3,0,50,no command,5,31,407,152583
+lodestone,placebo,old,1,4,3,0,50,other,3,20,407,138628
+lodestone,placebo,old,2,4,3,0,50,no command,1,12,407,134206
+magenta_bed,none,clear,1,3,8,1,25,right recipe and quantities,0,4,0,33450
+magenta_bed,none,clear,2,3,8,1,19,right recipe and quantities,0,3,0,23996
+magenta_bed,none,old,1,3,8,1,31,right recipe and quantities,0,0,0,46634
+magenta_bed,none,old,2,3,8,0,50,right recipe and quantities,0,2,0,105463
+magenta_carpet,experience_memory,clear,1,3,30,0,50,no command,2,5,612,70003
+magenta_carpet,experience_memory,clear,2,3,30,1,47,no command,0,4,612,60552
+magenta_carpet,experience_memory,old,1,3,30,0,50,other,0,1,612,64620
+magenta_carpet,experience_memory,old,2,3,30,0,50,other,3,1,612,65797
+magenta_carpet,placebo,clear,1,3,36,1,37,right recipe and quantities,0,0,614,3240
+magenta_carpet,placebo,clear,2,3,36,1,48,no command,2,2,614,39813
+magenta_carpet,placebo,old,1,3,36,0,50,same command again,13,0,614,38251
+magenta_carpet,placebo,old,2,3,36,0,50,other,13,0,614,37435
+magma_cream,experience_memory,clear,1,2,4,1,9,other,1,0,501,8768
+magma_cream,experience_memory,clear,2,2,4,1,8,other,0,0,501,6724
+magma_cream,experience_memory,old,1,2,4,0,50,same command again,41,0,501,105426
+magma_cream,experience_memory,old,2,2,4,0,50,same command again,31,0,501,104363
+magma_cream,none,clear,1,2,2,1,14,other,3,1,0,15682
+magma_cream,none,clear,2,2,2,1,7,other,1,0,0,5698
+magma_cream,none,old,1,2,2,1,45,other,13,0,0,76255
+magma_cream,none,old,2,2,2,0,50,no command,9,2,0,83620
+map,experience_memory,clear,1,2,45,0,50,other,0,0,611,16837
+map,experience_memory,clear,2,2,45,0,50,other,0,0,611,15952
+map,experience_memory,old,1,2,45,0,50,same command again,4,1,611,16226
+map,experience_memory,old,2,2,45,0,50,same command again,3,0,611,17238
+map,placebo,clear,1,2,3,0,50,right recipe and quantities,0,2,614,118047
+map,placebo,clear,2,2,3,0,50,other,0,3,614,128681
+map,placebo,old,1,2,3,1,42,other,19,3,614,85688
+map,placebo,old,2,2,3,0,50,other,33,2,614,108555
+mossy_cobblestone_wall,none,clear,1,2,9,1,11,same command again,1,0,0,3082
+mossy_cobblestone_wall,none,clear,2,2,9,1,12,same command again,1,0,0,6501
+mossy_cobblestone_wall,none,old,1,2,9,0,50,other,2,0,0,87395
+mossy_cobblestone_wall,none,old,2,2,9,1,41,same command again,13,0,0,58470
+mossy_stone_brick_slab,experience_memory,clear,1,3,9,1,12,other,0,0,441,4931
+mossy_stone_brick_slab,experience_memory,clear,2,3,9,1,11,other,0,0,441,3321
+mossy_stone_brick_slab,experience_memory,old,1,3,9,1,10,right recipe and quantities,0,0,441,1542
+mossy_stone_brick_slab,experience_memory,old,2,3,9,1,14,other,1,0,441,9842
+mossy_stone_brick_slab,none,clear,1,3,39,0,50,other,0,0,0,29571
+mossy_stone_brick_slab,none,clear,2,3,39,0,50,other,0,0,0,29610
+mossy_stone_brick_slab,none,old,1,3,39,0,50,other,1,3,0,35214
+mossy_stone_brick_slab,none,old,2,3,39,0,50,other,3,0,0,29602
+mossy_stone_brick_stairs,experience_memory,clear,1,3,17,0,50,other,0,6,452,91364
+mossy_stone_brick_stairs,experience_memory,clear,2,3,17,0,50,other,0,9,452,92137
+mossy_stone_brick_stairs,experience_memory,old,1,3,17,0,50,same command again,3,6,452,94179
+mossy_stone_brick_stairs,experience_memory,old,2,3,17,0,50,same command again,5,2,452,86498
+mossy_stone_brick_stairs,none,clear,1,3,14,0,50,no command,0,4,0,79840
+mossy_stone_brick_stairs,none,clear,2,3,14,0,50,other,2,6,0,78537
+mossy_stone_brick_stairs,none,old,1,3,14,0,50,same command again,1,0,0,70727
+mossy_stone_brick_stairs,none,old,2,3,14,0,50,no command,0,4,0,82035
+mossy_stone_brick_stairs,placebo,clear,1,3,33,0,50,other,0,1,449,42908
+mossy_stone_brick_stairs,placebo,clear,2,3,33,0,50,other,0,0,449,42763
+mossy_stone_brick_stairs,placebo,old,1,3,33,0,50,other,0,0,449,40732
+mossy_stone_brick_stairs,placebo,old,2,3,33,0,50,other,0,0,449,42603
+mossy_stone_brick_wall,none,clear,1,3,17,0,50,other,1,7,0,90825
+mossy_stone_brick_wall,none,clear,2,3,17,1,41,right recipe and quantities,13,0,0,50728
+mossy_stone_brick_wall,none,old,1,3,17,0,50,right recipe and quantities,7,8,0,85342
+mossy_stone_brick_wall,none,old,2,3,17,0,50,other,1,7,0,84870
+mossy_stone_brick_wall,placebo,clear,1,3,12,0,50,other,2,4,439,103864
+mossy_stone_brick_wall,placebo,clear,2,3,12,0,50,no command,6,1,439,101044
+mossy_stone_brick_wall,placebo,old,1,3,12,0,50,other,3,1,439,91301
+mossy_stone_brick_wall,placebo,old,2,3,12,0,50,same command again,4,0,439,98423
+mushroom_stew,experience_memory,clear,1,3,4,1,10,other,0,1,414,12372
+mushroom_stew,experience_memory,clear,2,3,4,1,8,right recipe and quantities,0,0,414,5890
+mushroom_stew,experience_memory,old,1,3,4,0,50,same command again,40,0,414,99281
+mushroom_stew,experience_memory,old,2,3,4,1,15,other,8,0,414,17570
+mushroom_stew,none,clear,1,3,13,0,50,same command again,19,0,0,85108
+mushroom_stew,none,clear,2,3,13,0,50,other,25,3,0,91623
+mushroom_stew,none,old,1,3,13,0,50,other,6,0,0,82980
+mushroom_stew,none,old,2,3,13,0,50,other,7,1,0,81917
+mushroom_stew,placebo,clear,1,3,5,1,9,same command again,1,0,416,6534
+mushroom_stew,placebo,clear,2,3,5,1,13,same command again,3,0,416,15101
+mushroom_stew,placebo,old,1,3,5,0,50,same command again,42,0,416,97140
+mushroom_stew,placebo,old,2,3,5,0,50,same command again,36,0,416,103430
+oak_fence,experience_memory,clear,1,2,5,1,10,no command,0,3,597,12963
+oak_fence,experience_memory,clear,2,2,5,1,19,no command,8,2,597,33642
+oak_fence,experience_memory,old,1,2,5,0,50,other,5,0,597,111126
+oak_fence,experience_memory,old,2,2,5,0,50,other,16,0,597,112125
+oak_fence,none,clear,1,2,6,0,50,no command,10,1,0,93919
+oak_fence,none,clear,2,2,6,0,50,other,2,2,0,93843
+oak_fence,none,old,1,2,6,0,50,other,36,0,0,77287
+oak_fence,none,old,2,2,6,0,50,other,1,0,0,84904
+oak_fence,placebo,clear,1,2,14,0,50,right recipe and quantities,5,6,597,106363
+oak_fence,placebo,clear,2,2,14,1,35,other,3,3,597,56222
+oak_fence,placebo,old,1,2,14,0,50,other,17,0,597,88869
+oak_fence,placebo,old,2,2,14,0,50,wrong quantities again,23,1,597,88606
+oak_sign,none,clear,1,2,18,0,50,no command,7,4,0,76237
+oak_sign,none,clear,2,2,18,0,50,same command again,9,5,0,83970
+oak_sign,none,old,1,2,18,0,50,other,12,0,0,71972
+oak_sign,none,old,2,2,18,0,50,other,22,0,0,69301
+oak_sign,placebo,clear,1,2,9,0,50,other,0,0,457,102768
+oak_sign,placebo,clear,2,2,9,0,50,right recipe and quantities,0,0,457,99914
+oak_sign,placebo,old,1,2,9,0,50,other,1,0,457,87935
+oak_sign,placebo,old,2,2,9,0,50,other,1,0,457,94321
+oak_trapdoor,none,clear,1,2,4,1,5,right recipe and quantities,0,0,0,1004
+oak_trapdoor,none,clear,2,2,4,1,5,right recipe and quantities,0,0,0,1091
+oak_trapdoor,none,old,1,2,4,1,6,same command again,1,0,0,2459
+oak_trapdoor,none,old,2,2,4,1,9,same command again,4,0,0,6809
+orange_stained_glass_pane,experience_memory,clear,1,2,6,1,10,right recipe and quantities,0,0,532,6917
+orange_stained_glass_pane,experience_memory,clear,2,2,6,1,9,wrong quantities again,1,0,532,6817
+orange_stained_glass_pane,experience_memory,old,1,2,6,0,50,wrong quantities again,29,9,532,124529
+orange_stained_glass_pane,experience_memory,old,2,2,6,0,50,wrong quantities again,36,1,532,112757
+orange_stained_glass_pane,none,clear,1,2,18,0,50,wrong quantities again,20,0,0,68442
+orange_stained_glass_pane,none,clear,2,2,18,1,21,wrong quantities again,1,0,0,4548
+orange_stained_glass_pane,none,old,1,2,18,0,50,wrong quantities again,27,1,0,69677
+orange_stained_glass_pane,none,old,2,2,18,0,50,wrong quantities again,26,1,0,68047
+orange_stained_glass_pane,placebo,clear,1,2,4,1,26,same command again,9,0,531,46846
+orange_stained_glass_pane,placebo,clear,2,2,4,0,50,same command again,29,2,531,123547
+orange_stained_glass_pane,placebo,old,1,2,4,0,50,same command again,35,0,531,113327
+orange_stained_glass_pane,placebo,old,2,2,4,0,50,same command again,33,2,531,117453
+pink_banner,placebo,clear,1,3,23,1,28,right recipe and quantities,0,0,746,11613
+pink_banner,placebo,clear,2,3,23,1,30,right recipe and quantities,0,0,746,17651
+pink_banner,placebo,old,1,3,23,0,50,wrong quantities again,3,3,746,82845
+pink_banner,placebo,old,2,3,23,1,29,right recipe and quantities,0,0,746,13123
+pink_bed,experience_memory,clear,1,3,16,1,29,other,0,1,659,32666
+pink_bed,experience_memory,clear,2,3,16,1,35,other,1,0,659,47261
+pink_bed,experience_memory,old,1,3,16,0,50,wrong quantities again,22,1,659,94505
+pink_bed,experience_memory,old,2,3,16,0,50,same command again,11,0,659,88089
+pink_bed,placebo,clear,1,3,26,1,46,other,6,1,663,60047
+pink_bed,placebo,clear,2,3,26,1,33,right recipe and quantities,0,0,663,16202
+pink_bed,placebo,old,1,3,26,0,50,other,8,1,663,66844
+pink_bed,placebo,old,2,3,26,0,50,other,4,0,663,63240
+pink_stained_glass,placebo,clear,1,2,4,1,8,other,0,0,531,7281
+pink_stained_glass,placebo,clear,2,2,4,1,13,right recipe and quantities,0,0,531,17164
+pink_stained_glass,placebo,old,1,2,4,0,50,wrong quantities again,29,0,531,111881
+pink_stained_glass,placebo,old,2,2,4,0,50,wrong quantities again,28,0,531,117488
+pink_terracotta,none,clear,1,2,4,1,5,right recipe and quantities,0,0,0,847
+pink_terracotta,none,clear,2,2,4,1,5,right recipe and quantities,0,0,0,1465
+pink_terracotta,none,old,1,2,4,1,10,other,1,0,0,6849
+pink_terracotta,none,old,2,2,4,1,31,same command again,22,0,0,44091
+pink_terracotta,placebo,clear,1,2,3,1,13,right recipe and quantities,0,0,581,17576
+pink_terracotta,placebo,clear,2,2,3,1,10,right recipe and quantities,0,0,581,12009
+pink_terracotta,placebo,old,1,2,3,1,16,wrong quantities again,6,0,581,23896
+pink_terracotta,placebo,old,2,2,3,0,50,wrong quantities again,39,0,581,119476
+polished_andesite_slab,experience_memory,clear,1,4,6,0,50,other,4,16,635,143109
+polished_andesite_slab,experience_memory,clear,2,4,6,1,24,other,1,7,635,50884
+polished_andesite_slab,experience_memory,old,1,4,6,0,50,no command,8,8,635,128839
+polished_andesite_slab,experience_memory,old,2,4,6,0,50,no command,29,5,635,124815
+polished_andesite_slab,none,clear,1,4,5,1,32,right recipe and quantities,1,9,0,59557
+polished_andesite_slab,none,clear,2,4,5,1,31,right recipe and quantities,4,6,0,55201
+polished_andesite_slab,none,old,1,4,5,0,50,same command again,16,4,0,106677
+polished_andesite_slab,none,old,2,4,5,0,50,same command again,26,8,0,106815
+polished_andesite_slab,placebo,clear,1,4,14,1,17,right recipe and quantities,0,0,637,6240
+polished_andesite_slab,placebo,clear,2,4,14,0,50,no command,2,8,637,113077
+polished_andesite_slab,placebo,old,1,4,14,0,50,wrong quantities again,26,5,637,109680
+polished_andesite_slab,placebo,old,2,4,14,0,50,same command again,29,5,637,104900
+polished_blackstone_brick_slab,none,clear,1,3,4,1,6,no command,0,1,0,3573
+polished_blackstone_brick_slab,none,clear,2,3,4,1,5,right recipe and quantities,0,0,0,1866
+polished_blackstone_brick_slab,none,old,1,3,4,1,14,same command again,6,0,0,12578
+polished_blackstone_brick_slab,none,old,2,3,4,1,32,other,4,0,0,44948
+polished_blackstone_brick_slab,placebo,clear,1,3,4,1,5,right recipe and quantities,0,0,473,1609
+polished_blackstone_brick_slab,placebo,clear,2,3,4,1,5,right recipe and quantities,0,0,473,1421
+polished_blackstone_brick_slab,placebo,old,1,3,4,1,49,wrong quantities again,31,0,473,104771
+polished_blackstone_brick_slab,placebo,old,2,3,4,1,27,wrong quantities again,16,0,473,47308
+polished_blackstone_stairs,experience_memory,clear,1,2,2,1,9,other,0,0,479,11828
+polished_blackstone_stairs,experience_memory,clear,2,2,2,1,9,other,0,1,479,13312
+polished_blackstone_stairs,experience_memory,old,1,2,2,1,43,right recipe and quantities,26,0,479,88790
+polished_blackstone_stairs,experience_memory,old,2,2,2,1,11,other,4,0,479,13928
+polished_blackstone_stairs,none,clear,1,2,3,1,13,other,0,0,0,13688
+polished_blackstone_stairs,none,clear,2,2,3,0,50,right recipe and quantities,33,2,0,112427
+polished_blackstone_stairs,none,old,1,2,3,1,12,right recipe and quantities,1,0,0,11481
+polished_blackstone_stairs,none,old,2,2,3,1,16,other,1,0,0,16593
+polished_blackstone_stairs,placebo,clear,1,2,6,1,20,wrong quantities again,6,1,482,27385
+polished_blackstone_stairs,placebo,clear,2,2,6,1,11,wrong quantities again,1,0,482,8623
+polished_blackstone_stairs,placebo,old,1,2,6,0,50,other,24,0,482,111400
+polished_blackstone_stairs,placebo,old,2,2,6,0,50,right recipe and quantities,27,6,482,115372
+polished_blackstone_wall,experience_memory,clear,1,2,2,0,50,other,22,4,481,138457
+polished_blackstone_wall,experience_memory,clear,2,2,2,1,4,right recipe and quantities,0,0,481,3678
+polished_blackstone_wall,experience_memory,old,1,2,2,0,50,right recipe and quantities,4,0,481,110460
+polished_blackstone_wall,experience_memory,old,2,2,2,0,50,same command again,18,0,481,115293
+polished_blackstone_wall,none,clear,1,2,2,1,21,other,9,3,0,32284
+polished_blackstone_wall,none,clear,2,2,2,0,50,wrong quantities again,26,3,0,118746
+polished_blackstone_wall,none,old,1,2,2,0,50,other,24,1,0,92497
+polished_blackstone_wall,none,old,2,2,2,0,50,other,29,0,0,97773
+polished_diorite_slab,none,clear,1,3,9,1,18,no command,2,2,0,16899
+polished_diorite_slab,none,clear,2,3,9,0,50,other,1,5,0,101288
+polished_diorite_slab,none,old,1,3,9,0,50,other,27,1,0,86098
+polished_diorite_slab,none,old,2,3,9,0,50,other,31,0,0,83476
+polished_diorite_slab,placebo,clear,1,3,11,0,50,other,0,2,564,112625
+polished_diorite_slab,placebo,clear,2,3,11,0,50,other,0,0,564,112502
+polished_diorite_slab,placebo,old,1,3,11,0,50,other,0,1,564,108717
+polished_diorite_slab,placebo,old,2,3,11,0,50,other,0,2,564,109971
+polished_diorite_stairs,experience_memory,clear,1,3,5,1,43,no command,1,12,553,114353
+polished_diorite_stairs,experience_memory,clear,2,3,5,1,32,no command,2,11,553,75072
+polished_diorite_stairs,experience_memory,old,1,3,5,0,50,right recipe and quantities,13,8,553,126180
+polished_diorite_stairs,experience_memory,old,2,3,5,0,50,right recipe and quantities,16,4,553,119983
+polished_diorite_stairs,none,clear,1,3,7,0,50,no command,24,12,0,118277
+polished_diorite_stairs,none,clear,2,3,7,0,50,right recipe and quantities,6,11,0,107693
+polished_diorite_stairs,none,old,1,3,7,0,50,wrong quantities again,24,8,0,105567
+polished_diorite_stairs,none,old,2,3,7,0,50,wrong quantities again,2,8,0,102622
+polished_diorite_stairs,placebo,clear,1,3,47,0,50,no command,0,2,554,12631
+polished_diorite_stairs,placebo,clear,2,3,47,0,50,wrong quantities again,2,1,554,11754
+polished_diorite_stairs,placebo,old,1,3,47,0,50,other,0,0,554,9862
+polished_diorite_stairs,placebo,old,2,3,47,0,50,no command,0,2,554,12548
+polished_granite_stairs,experience_memory,clear,1,4,5,0,50,right recipe and quantities,6,6,563,119216
+polished_granite_stairs,experience_memory,clear,2,4,5,1,42,right recipe and quantities,1,17,563,110200
+polished_granite_stairs,experience_memory,old,1,4,5,0,50,no command,21,13,563,132321
+polished_granite_stairs,experience_memory,old,2,4,5,0,50,right recipe and quantities,2,1,563,122395
+polished_granite_stairs,placebo,clear,1,4,23,0,50,other,1,9,564,90320
+polished_granite_stairs,placebo,clear,2,4,23,0,50,wrong quantities again,2,7,564,86607
+polished_granite_stairs,placebo,old,1,4,23,0,50,right recipe and quantities,2,8,564,85146
+polished_granite_stairs,placebo,old,2,4,23,0,50,same command again,7,8,564,84701
+powered_rail,experience_memory,clear,1,2,5,1,6,right recipe and quantities,0,0,584,1460
+powered_rail,experience_memory,clear,2,2,5,1,7,no command,0,1,584,4688
+powered_rail,experience_memory,old,1,2,5,1,32,wrong quantities again,12,0,584,57792
+powered_rail,experience_memory,old,2,2,5,1,23,same command again,12,0,584,35550
+prismarine_brick_slab,none,clear,1,2,3,1,5,no command,0,1,0,3515
+prismarine_brick_slab,none,clear,2,2,3,1,4,right recipe and quantities,0,0,0,1024
+prismarine_brick_slab,none,old,1,2,3,1,4,right recipe and quantities,0,0,0,1008
+prismarine_brick_slab,none,old,2,2,3,0,50,other,33,0,0,93026
+prismarine_slab,experience_memory,clear,1,2,2,1,4,right recipe and quantities,0,0,409,2661
+prismarine_slab,experience_memory,clear,2,2,2,1,5,other,0,0,409,4544
+prismarine_slab,experience_memory,old,1,2,2,1,4,right recipe and quantities,0,0,409,2773
+prismarine_slab,experience_memory,old,2,2,2,1,5,right recipe and quantities,1,0,409,3545
+prismarine_wall,placebo,clear,1,2,7,1,11,other,2,0,391,6383
+prismarine_wall,placebo,clear,2,2,7,1,8,right recipe and quantities,0,0,391,1812
+prismarine_wall,placebo,old,1,2,7,0,50,other,6,0,391,99825
+prismarine_wall,placebo,old,2,2,7,0,50,same command again,13,0,391,95806
+purple_bed,experience_memory,clear,1,3,11,1,18,right recipe and quantities,0,0,671,16040
+purple_bed,experience_memory,clear,2,3,11,1,24,right recipe and quantities,1,0,671,32042
+purple_bed,experience_memory,old,1,3,11,1,21,right recipe and quantities,2,0,671,21941
+purple_bed,experience_memory,old,2,3,11,0,50,other,34,0,671,111369
+purple_bed,none,clear,1,3,5,0,50,right recipe and quantities,16,6,0,119019
+purple_bed,none,clear,2,3,5,0,50,other,14,1,0,104478
+purple_bed,none,old,1,3,5,0,50,same command again,41,0,0,88500
+purple_bed,none,old,2,3,5,0,50,same command again,27,2,0,98063
+purple_bed,placebo,clear,1,3,6,0,50,no command,31,4,671,140088
+purple_bed,placebo,clear,2,3,6,0,50,same command again,26,11,671,149755
+purple_bed,placebo,old,1,3,6,0,50,wrong quantities again,35,1,671,129130
+purple_bed,placebo,old,2,3,6,0,50,other,36,0,671,124133
+purple_carpet,experience_memory,clear,1,3,9,0,50,no command,12,11,618,129131
+purple_carpet,experience_memory,clear,2,3,9,0,50,other,3,10,618,128524
+purple_carpet,experience_memory,old,1,3,9,0,50,other,2,21,618,135794
+purple_carpet,experience_memory,old,2,3,9,0,50,same command again,36,2,618,113942
+purple_carpet,none,clear,1,3,2,0,50,wrong quantities again,28,3,0,123839
+purple_carpet,none,clear,2,3,2,0,50,right recipe and quantities,19,5,0,124232
+purple_carpet,none,old,1,3,2,0,50,other,16,0,0,99843
+purple_carpet,none,old,2,3,2,0,50,right recipe and quantities,8,1,0,97019
+purple_carpet,placebo,clear,1,3,3,0,50,no command,10,9,620,140751
+purple_carpet,placebo,clear,2,3,3,0,50,no command,12,8,620,139971
+purple_carpet,placebo,old,1,3,3,0,50,other,26,0,620,123667
+purple_carpet,placebo,old,2,3,3,0,50,other,3,0,620,118616
+purple_concrete_powder,experience_memory,clear,1,3,3,1,14,right recipe and quantities,0,0,547,22002
+purple_concrete_powder,experience_memory,clear,2,3,3,1,13,right recipe and quantities,0,1,547,18963
+purple_concrete_powder,experience_memory,old,1,3,3,0,50,same command again,41,1,547,120992
+purple_concrete_powder,experience_memory,old,2,3,3,0,50,other,40,2,547,123686
+purple_concrete_powder,none,clear,1,3,7,1,12,other,0,1,0,8497
+purple_concrete_powder,none,clear,2,3,7,1,10,other,0,0,0,3569
+purple_concrete_powder,none,old,1,3,7,0,50,other,35,0,0,87428
+purple_concrete_powder,none,old,2,3,7,0,50,other,35,0,0,91598
+purple_concrete_powder,placebo,clear,1,3,25,1,35,right recipe and quantities,0,0,548,25462
+purple_concrete_powder,placebo,clear,2,3,25,0,50,other,2,1,548,72455
+purple_concrete_powder,placebo,old,1,3,25,0,50,other,19,0,548,70130
+purple_concrete_powder,placebo,old,2,3,25,0,50,same command again,23,0,548,68964
+purple_stained_glass_pane,experience_memory,clear,1,3,6,0,50,right recipe and quantities,31,6,704,142948
+purple_stained_glass_pane,experience_memory,clear,2,3,6,1,10,right recipe and quantities,0,0,704,7606
+purple_stained_glass_pane,experience_memory,old,1,3,6,1,28,same command again,12,0,704,51459
+purple_stained_glass_pane,experience_memory,old,2,3,6,1,19,same command again,4,0,704,28314
+purple_stained_glass_pane,none,clear,1,3,2,0,50,right recipe and quantities,18,7,0,120704
+purple_stained_glass_pane,none,clear,2,3,2,0,50,other,23,13,0,124778
+purple_stained_glass_pane,none,old,1,3,2,0,50,other,35,1,0,94022
+purple_stained_glass_pane,none,old,2,3,2,0,50,other,32,2,0,100495
+purple_stained_glass_pane,placebo,clear,1,3,11,0,50,no command,30,5,703,128945
+purple_stained_glass_pane,placebo,clear,2,3,11,0,50,other,30,3,703,123034
+purple_stained_glass_pane,placebo,old,1,3,11,0,50,same command again,34,0,703,105028
+purple_stained_glass_pane,placebo,old,2,3,11,0,50,other,34,0,703,102203
+purple_wool,experience_memory,clear,1,3,8,1,10,right recipe and quantities,0,0,560,3584
+purple_wool,experience_memory,clear,2,3,8,1,10,right recipe and quantities,0,0,560,3338
+purple_wool,experience_memory,old,1,3,8,1,11,same command again,1,0,560,4747
+purple_wool,experience_memory,old,2,3,8,1,13,same command again,3,0,560,8545
+purple_wool,none,clear,1,3,29,1,35,right recipe and quantities,1,0,0,11853
+purple_wool,none,clear,2,3,29,1,34,same command again,2,0,0,9973
+purple_wool,none,old,1,3,29,0,50,other,19,0,0,46636
+purple_wool,none,old,2,3,29,0,50,other,19,0,0,45195
+purple_wool,placebo,clear,1,3,4,1,50,right recipe and quantities,7,1,564,129461
+purple_wool,placebo,clear,2,3,4,0,50,other,9,1,564,127416
+purple_wool,placebo,old,1,3,4,0,50,same command again,34,0,564,107181
+purple_wool,placebo,old,2,3,4,0,50,same command again,36,0,564,109290
+purpur_pillar,experience_memory,clear,1,3,3,1,9,other,0,0,440,9636
+purpur_pillar,experience_memory,clear,2,3,3,1,7,right recipe and quantities,0,0,440,6595
+purpur_pillar,experience_memory,old,1,3,3,1,6,right recipe and quantities,0,0,440,4218
+purpur_pillar,experience_memory,old,2,3,3,1,10,right recipe and quantities,1,0,440,11076
+purpur_pillar,none,clear,1,3,2,1,7,other,0,0,0,6686
+purpur_pillar,none,clear,2,3,2,1,5,right recipe and quantities,0,0,0,3098
+purpur_pillar,none,old,1,3,2,1,6,wrong quantities again,1,0,0,5150
+purpur_pillar,none,old,2,3,2,1,12,right recipe and quantities,7,0,0,12305
+purpur_pillar,placebo,clear,1,3,4,1,6,right recipe and quantities,0,0,439,2579
+purpur_pillar,placebo,clear,2,3,4,1,7,wrong quantities again,1,0,439,3911
+purpur_pillar,placebo,old,1,3,4,1,42,wrong quantities again,20,1,439,87095
+purpur_pillar,placebo,old,2,3,4,0,50,wrong quantities again,38,0,439,113162
+quartz_pillar,none,clear,1,2,3,1,4,right recipe and quantities,0,0,0,896
+quartz_pillar,none,clear,2,2,3,1,4,right recipe and quantities,0,0,0,933
+quartz_pillar,none,old,1,2,3,1,29,same command again,4,1,0,42954
+quartz_pillar,none,old,2,2,3,0,50,other,5,1,0,86447
+quartz_pillar,placebo,clear,1,2,9,1,10,right recipe and quantities,0,0,373,1339
+quartz_pillar,placebo,clear,2,2,9,1,10,right recipe and quantities,0,0,373,2829
+quartz_pillar,placebo,old,1,2,9,0,50,same command again,31,0,373,93289
+quartz_pillar,placebo,old,2,2,9,1,14,same command again,3,1,373,9489
+rabbit_stew,none,clear,1,3,14,0,50,other,3,10,0,86077
+rabbit_stew,none,clear,2,3,14,0,50,no command,9,7,0,89939
+rabbit_stew,none,old,1,3,14,0,50,other,14,1,0,79384
+rabbit_stew,none,old,2,3,14,0,50,same command again,15,1,0,83444
+rabbit_stew,placebo,clear,1,3,10,1,12,right recipe and quantities,0,0,391,3131
+rabbit_stew,placebo,clear,2,3,10,1,13,same command again,1,0,391,5397
+rabbit_stew,placebo,old,1,3,10,0,50,other,18,0,391,96662
+rabbit_stew,placebo,old,2,3,10,0,50,other,18,4,391,101896
+red_bed,placebo,clear,1,3,15,1,17,right recipe and quantities,0,0,769,4209
+red_bed,placebo,clear,2,3,15,1,18,other,0,0,769,6485
+red_bed,placebo,old,1,3,15,1,19,other,0,0,769,10546
+red_bed,placebo,old,2,3,15,1,18,no command,0,1,769,7610
+red_carpet,experience_memory,clear,1,3,5,1,7,right recipe and quantities,0,0,562,4652
+red_carpet,experience_memory,clear,2,3,5,1,12,other,0,3,562,18965
+red_carpet,experience_memory,old,1,3,5,1,48,same command again,30,3,562,109821
+red_carpet,experience_memory,old,2,3,5,1,8,same command again,1,0,562,5286
+red_carpet,none,clear,1,3,18,1,19,right recipe and quantities,0,0,0,2540
+red_carpet,none,clear,2,3,18,1,20,same command again,1,0,0,3263
+red_carpet,none,old,1,3,18,0,50,same command again,8,0,0,71131
+red_carpet,none,old,2,3,18,0,50,other,3,1,0,75070
+red_carpet,placebo,clear,1,3,23,1,33,no command,0,2,564,29776
+red_carpet,placebo,clear,2,3,23,0,50,right recipe and quantities,23,2,564,78916
+red_carpet,placebo,old,1,3,23,0,50,right recipe and quantities,3,2,564,76388
+red_carpet,placebo,old,2,3,23,0,50,right recipe and quantities,0,2,564,76349
+red_nether_brick_stairs,none,clear,1,2,13,1,31,right recipe and quantities,4,1,0,40382
+red_nether_brick_stairs,none,clear,2,2,13,1,28,wrong quantities again,4,5,0,33993
+red_nether_brick_stairs,none,old,1,2,13,0,50,other,2,2,0,86824
+red_nether_brick_stairs,none,old,2,2,13,0,50,other,15,0,0,82260
+red_nether_brick_stairs,placebo,clear,1,2,10,1,13,other,0,0,416,6326
+red_nether_brick_stairs,placebo,clear,2,2,10,0,50,other,0,0,416,106532
+red_nether_brick_stairs,placebo,old,1,2,10,0,50,right recipe and quantities,32,2,416,102595
+red_nether_brick_stairs,placebo,old,2,2,10,0,50,no command,0,1,416,100006
+red_nether_brick_wall,placebo,clear,1,2,2,0,50,other,28,2,432,141618
+red_nether_brick_wall,placebo,clear,2,2,2,0,50,other,40,1,432,140793
+red_nether_brick_wall,placebo,old,1,2,2,1,39,same command again,17,0,432,81423
+red_nether_brick_wall,placebo,old,2,2,2,0,50,other,24,0,432,118863
+red_sandstone_wall,none,clear,1,2,6,1,8,same command again,1,0,0,2979
+red_sandstone_wall,none,clear,2,2,6,1,40,no command,23,3,0,76016
+red_sandstone_wall,none,old,1,2,6,1,45,other,7,0,0,80902
+red_sandstone_wall,none,old,2,2,6,1,45,same command again,11,1,0,73781
+red_sandstone_wall,placebo,clear,1,2,5,1,13,no command,4,2,383,17196
+red_sandstone_wall,placebo,clear,2,2,5,1,13,no command,5,2,383,17971
+red_sandstone_wall,placebo,old,1,2,5,1,21,other,6,1,383,35571
+red_sandstone_wall,placebo,old,2,2,5,0,50,same command again,17,0,383,100020
+red_stained_glass,none,clear,1,2,5,1,11,right recipe and quantities,0,0,0,7248
+red_stained_glass,none,clear,2,2,5,1,10,right recipe and quantities,0,0,0,6522
+red_stained_glass,none,old,1,2,5,1,30,other,16,1,0,38794
+red_stained_glass,none,old,2,2,5,1,35,other,17,0,0,45128
+red_stained_glass_pane,none,clear,1,2,4,0,50,wrong quantities again,26,4,0,115669
+red_stained_glass_pane,none,clear,2,2,4,0,50,wrong quantities again,26,0,0,109368
+red_stained_glass_pane,none,old,1,2,4,1,33,same command again,25,0,0,52316
+red_stained_glass_pane,none,old,2,2,4,0,50,same command again,39,0,0,89873
+red_stained_glass_pane,placebo,clear,1,2,3,0,50,right recipe and quantities,20,1,571,134734
+red_stained_glass_pane,placebo,clear,2,2,3,1,29,same command again,10,2,571,62598
+red_stained_glass_pane,placebo,old,1,2,3,0,50,same command again,32,0,571,114915
+red_stained_glass_pane,placebo,old,2,2,3,0,50,same command again,7,0,571,125244
+sandstone_slab,placebo,clear,1,1,4,1,7,other,0,0,391,4217
+sandstone_slab,placebo,clear,2,1,4,1,6,other,0,0,391,3697
+sandstone_slab,placebo,old,1,1,4,1,35,no command,10,1,391,59202
+sandstone_slab,placebo,old,2,1,4,0,50,other,18,2,391,104096
+skull_banner_pattern,placebo,clear,1,2,10,1,13,same command again,1,0,795,5716
+skull_banner_pattern,placebo,clear,2,2,10,1,12,right recipe and quantities,0,0,795,3703
+skull_banner_pattern,placebo,old,1,2,10,1,16,same command again,3,0,795,13409
+skull_banner_pattern,placebo,old,2,2,10,1,27,other,7,0,795,40983
+soul_torch,none,clear,1,2,5,1,6,right recipe and quantities,0,0,0,964
+soul_torch,none,clear,2,2,5,1,9,other,0,2,0,7092
+soul_torch,none,old,1,2,5,0,50,same command again,40,0,0,87294
+soul_torch,none,old,2,2,5,1,26,same command again,17,0,0,31564
+soul_torch,placebo,clear,1,2,5,1,6,right recipe and quantities,0,0,432,1970
+soul_torch,placebo,clear,2,2,5,1,9,other,0,1,432,9276
+soul_torch,placebo,old,1,2,5,1,42,other,25,0,432,79149
+soul_torch,placebo,old,2,2,5,1,27,same command again,17,0,432,41297
+spruce_door,none,clear,1,2,2,1,28,right recipe and quantities,1,1,0,48632
+spruce_door,none,clear,2,2,2,1,16,right recipe and quantities,0,1,0,23235
+spruce_door,none,old,1,2,2,0,50,same command again,27,0,0,86933
+spruce_door,none,old,2,2,2,1,9,other,5,0,0,7099
+spruce_door,placebo,clear,1,2,3,1,19,right recipe and quantities,0,2,498,37359
+spruce_door,placebo,clear,2,2,3,1,7,no command,0,1,498,7475
+spruce_door,placebo,old,1,2,3,1,15,wrong quantities again,10,0,498,20438
+spruce_door,placebo,old,2,2,3,1,21,right recipe and quantities,2,0,498,34786
+spruce_fence,none,clear,1,2,5,1,7,no command,0,1,0,3783
+spruce_fence,none,clear,2,2,5,1,13,other,1,3,0,16152
+spruce_fence,none,old,1,2,5,0,50,same command again,10,0,0,88256
+spruce_fence,none,old,2,2,5,0,50,other,20,0,0,88433
+spruce_trapdoor,none,clear,1,2,3,1,10,right recipe and quantities,1,0,0,9410
+spruce_trapdoor,none,clear,2,2,3,1,27,wrong quantities again,1,3,0,41163
+spruce_trapdoor,none,old,1,2,3,1,16,wrong quantities again,3,0,0,15449
+spruce_trapdoor,none,old,2,2,3,1,7,other,2,0,0,3867
+stone_brick_slab,none,clear,1,2,39,0,50,other,0,0,0,28775
+stone_brick_slab,none,clear,2,2,39,0,50,wrong quantities again,1,0,0,30013
+stone_brick_slab,none,old,1,2,39,0,50,other,0,0,0,28250
+stone_brick_slab,none,old,2,2,39,0,50,other,0,0,0,28898
+stone_brick_slab,placebo,clear,1,2,3,1,10,other,1,2,439,16273
+stone_brick_slab,placebo,clear,2,2,3,1,7,other,1,0,439,8281
+stone_brick_slab,placebo,old,1,2,3,0,50,same command again,10,0,439,105763
+stone_brick_slab,placebo,old,2,2,3,0,50,same command again,8,0,439,108028
+stone_brick_stairs,experience_memory,clear,1,2,2,1,4,right recipe and quantities,0,0,452,2929
+stone_brick_stairs,experience_memory,clear,2,2,2,0,50,other,26,11,452,140386
+stone_brick_stairs,experience_memory,old,1,2,2,1,13,same command again,9,0,452,14577
+stone_brick_stairs,experience_memory,old,2,2,2,1,4,right recipe and quantities,0,0,452,2632
+stone_brick_stairs,none,clear,1,2,6,1,9,no command,0,1,0,5014
+stone_brick_stairs,none,clear,2,2,6,1,49,other,13,1,0,103484
+stone_brick_stairs,none,old,1,2,6,0,50,other,6,1,0,73188
+stone_brick_stairs,none,old,2,2,6,1,18,other,7,0,0,15670
+stone_brick_stairs,placebo,clear,1,2,4,1,14,other,0,3,449,21637
+stone_brick_stairs,placebo,clear,2,2,4,1,14,other,3,1,449,17552
+stone_brick_stairs,placebo,old,1,2,4,0,50,other,18,7,449,116741
+stone_brick_stairs,placebo,old,2,2,4,1,33,other,11,0,449,54991
+stripped_dark_oak_wood,placebo,clear,1,1,4,1,5,right recipe and quantities,0,0,383,1269
+stripped_dark_oak_wood,placebo,clear,2,1,4,1,5,right recipe and quantities,0,0,383,1215
+stripped_dark_oak_wood,placebo,old,1,1,4,1,11,wrong quantities again,4,0,383,10626
+stripped_dark_oak_wood,placebo,old,2,1,4,1,12,wrong quantities again,4,0,383,12924
+torch,none,clear,1,2,4,1,5,right recipe and quantities,0,0,0,966
+torch,none,clear,2,2,4,1,5,right recipe and quantities,0,0,0,1410
+torch,none,old,1,2,4,0,50,same command again,34,0,0,74807
+torch,none,old,2,2,4,0,50,same command again,36,0,0,75111
+trapped_chest,experience_memory,clear,1,3,23,0,50,other,0,0,395,76399
+trapped_chest,experience_memory,clear,2,3,23,0,50,other,0,0,395,77063
+trapped_chest,experience_memory,old,1,3,23,0,50,other,2,0,395,77706
+trapped_chest,experience_memory,old,2,3,23,0,50,other,4,0,395,77217
+trapped_chest,none,clear,1,3,8,0,50,other,3,1,0,104253
+trapped_chest,none,clear,2,3,8,1,24,other,0,1,0,29190
+trapped_chest,none,old,1,3,8,0,50,other,7,1,0,102321
+trapped_chest,none,old,2,3,8,0,50,other,4,0,0,97524
+trapped_chest,placebo,clear,1,3,6,1,18,right recipe and quantities,0,0,399,21726
+trapped_chest,placebo,clear,2,3,6,1,28,other,0,3,399,53074
+trapped_chest,placebo,old,1,3,6,0,50,other,1,2,399,116873
+trapped_chest,placebo,old,2,3,6,0,50,other,0,0,399,112202
+warped_door,none,clear,1,3,4,1,11,wrong quantities again,3,0,0,10186
+warped_door,none,clear,2,3,4,1,12,no command,2,4,0,16011
+warped_door,none,old,1,3,4,1,8,same command again,1,0,0,5507
+warped_door,none,old,2,3,4,0,50,other,18,0,0,88287
+warped_door,placebo,clear,1,3,15,1,23,right recipe and quantities,2,2,581,22176
+warped_door,placebo,clear,2,3,15,1,17,right recipe and quantities,0,0,581,4816
+warped_door,placebo,old,1,3,15,0,50,right recipe and quantities,22,1,581,92427
+warped_door,placebo,old,2,3,15,1,19,other,0,0,581,7788
+warped_sign,experience_memory,clear,1,3,6,1,7,right recipe and quantities,0,0,583,1659
+warped_sign,experience_memory,clear,2,3,6,1,7,right recipe and quantities,0,0,583,1623
+warped_sign,experience_memory,old,1,3,6,0,50,no command,39,1,583,111624
+warped_sign,experience_memory,old,2,3,6,0,50,same command again,41,0,583,108591
+warped_sign,none,clear,1,3,6,1,21,other,4,1,0,25064
+warped_sign,none,clear,2,3,6,0,50,other,19,8,0,108494
+warped_sign,none,old,1,3,6,0,50,other,2,3,0,98209
+warped_sign,none,old,2,3,6,0,50,other,2,1,0,88523
+warped_sign,placebo,clear,1,3,9,1,21,other,0,2,581,30089
+warped_sign,placebo,clear,2,3,9,0,50,same command again,9,13,581,132468
+warped_sign,placebo,old,1,3,9,0,50,other,0,5,581,99897
+warped_sign,placebo,old,2,3,9,0,50,no command,0,11,581,109762
+warped_slab,experience_memory,clear,1,3,3,1,5,right recipe and quantities,0,0,513,2893
+warped_slab,experience_memory,clear,2,3,3,1,5,right recipe and quantities,0,0,513,2631
+warped_slab,experience_memory,old,1,3,3,1,16,wrong quantities again,10,0,513,24260
+warped_slab,experience_memory,old,2,3,3,1,5,right recipe and quantities,0,0,513,3485
+warped_slab,none,clear,1,3,4,1,5,right recipe and quantities,0,0,0,1511
+warped_slab,none,clear,2,3,4,1,5,right recipe and quantities,0,0,0,1169
+warped_slab,none,old,1,3,4,1,21,other,13,0,0,23174
+warped_slab,none,old,2,3,4,0,50,wrong quantities again,46,0,0,84893
+warped_slab,placebo,clear,1,3,3,1,29,right recipe and quantities,0,1,515,52155
+warped_slab,placebo,clear,2,3,3,0,50,right recipe and quantities,1,5,515,115395
+warped_slab,placebo,old,1,3,3,0,50,other,2,0,515,99934
+warped_slab,placebo,old,2,3,3,0,50,other,12,0,515,110020
+warped_trapdoor,none,clear,1,3,3,0,50,no command,4,20,0,123961
+warped_trapdoor,none,clear,2,3,3,0,50,right recipe and quantities,9,22,0,130301
+warped_trapdoor,none,old,1,3,3,0,50,other,26,0,0,92239
+warped_trapdoor,none,old,2,3,3,0,50,same command again,39,0,0,89845
+white_stained_glass,placebo,clear,1,2,4,1,13,other,0,0,488,13140
+white_stained_glass,placebo,clear,2,2,4,1,11,other,0,0,488,9576
+white_stained_glass,placebo,old,1,2,4,0,50,same command again,29,2,488,108687
+white_stained_glass,placebo,old,2,2,4,1,25,same command again,15,1,488,38987
+white_stained_glass_pane,experience_memory,clear,1,2,6,1,7,right recipe and quantities,0,0,641,1679
+white_stained_glass_pane,experience_memory,clear,2,2,6,1,7,right recipe and quantities,0,0,641,1618
+white_stained_glass_pane,experience_memory,old,1,2,6,1,7,right recipe and quantities,0,0,641,1735
+white_stained_glass_pane,experience_memory,old,2,2,6,1,7,right recipe and quantities,0,0,641,1978
+white_stained_glass_pane,none,clear,1,2,5,0,50,right recipe and quantities,0,1,0,110011
+white_stained_glass_pane,none,clear,2,2,5,0,50,no command,25,4,0,118579
+white_stained_glass_pane,none,old,1,2,5,0,50,wrong quantities again,26,1,0,97451
+white_stained_glass_pane,none,old,2,2,5,1,12,right recipe and quantities,1,0,0,8926
+white_stained_glass_pane,placebo,clear,1,2,8,0,50,same command again,26,3,637,130766
+white_stained_glass_pane,placebo,clear,2,2,8,0,50,same command again,23,1,637,122481
+white_stained_glass_pane,placebo,old,1,2,8,0,50,same command again,27,3,637,121667
+white_stained_glass_pane,placebo,old,2,2,8,0,50,other,22,4,637,122110
+wooden_pickaxe,experience_memory,clear,1,2,4,1,7,right recipe and quantities,0,0,521,4082
+wooden_pickaxe,experience_memory,clear,2,2,4,1,6,right recipe and quantities,0,0,521,2702
+wooden_pickaxe,experience_memory,old,1,2,4,1,9,same command again,1,0,521,7302
+wooden_pickaxe,experience_memory,old,2,2,4,1,7,same command again,1,0,521,4070
+yellow_stained_glass_pane,experience_memory,clear,1,2,5,0,50,right recipe and quantities,15,10,532,149010
+yellow_stained_glass_pane,experience_memory,clear,2,2,5,1,25,right recipe and quantities,0,4,532,51962
+yellow_stained_glass_pane,experience_memory,old,1,2,5,0,50,other,27,9,532,124038
+yellow_stained_glass_pane,experience_memory,old,2,2,5,0,50,other,11,10,532,126060
+yellow_stained_glass_pane,none,clear,1,2,3,0,50,right recipe and quantities,17,1,0,109245
+yellow_stained_glass_pane,none,clear,2,2,3,1,23,other,0,2,0,35955
+yellow_stained_glass_pane,none,old,1,2,3,1,38,other,27,0,0,62217
+yellow_stained_glass_pane,none,old,2,2,3,1,50,same command again,33,3,0,92323
+yellow_stained_glass_pane,placebo,clear,1,2,7,1,24,same command again,9,0,531,37394
+yellow_stained_glass_pane,placebo,clear,2,2,7,1,10,other,0,0,531,5432
+yellow_stained_glass_pane,placebo,old,1,2,7,1,12,same command again,2,1,531,11282
+yellow_stained_glass_pane,placebo,old,2,2,7,1,33,wrong quantities again,16,3,531,71646
