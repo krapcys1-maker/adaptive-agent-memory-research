@@ -31,8 +31,9 @@ The four share a 5% error, so each interval has a 98.75% level. Each model is ju
 
 **What we expect.** Qwen3-4B: claims 1 to 3 confirmed; claim 4 is smaller and less certain (+7.3 points before).
 Qwen3.5-9B: claims 1 and 2 confirmed; claim 3 open, because on the 300 games the difference was +2.0 points
-(−5.2 to +9.2). **The rival view:** the gains came from games that happen to have close relatives in the memory bank.
-Then claims 1 to 3 shrink here, because no game below shares its goal and room with a bank game.
+(−5.2 to +9.2). **The rival view:** the gains depended on how close the bank is to the 300 games. A walkthrough with
+the same object and destination was shown in 198 of those 300 games and in 149 of the 285 here. Then claims 1 to 3
+shrink.
 
 ## The games
 
@@ -40,12 +41,14 @@ The `train` split has 3,553 games in 1,465 families. A family is one goal in one
 machine", room 30); its games differ in where things lie. We removed, in this order:
 
 1. every game that appears in any published file of this repository, or in the game lists, reservations and pilots of
-   our unpublished lab studies (2,741 games; 812 are left);
-2. every family that has a game in the memory bank or among the 300 games;
+   our unpublished lab studies (2,741 games). The 812 games left are in
+   [`data/confirm_unused.txt`](data/confirm_unused.txt). The lists of the unpublished studies are not public, so this
+   step can be checked from outside only for the published files;
+2. every family that has a game in the memory bank or among the 300 games (286 families left);
 3. `look_at_obj_in_light`, which had one family left.
 
 From each of the 285 families left, one game was drawn at random. The list is
-[`data/confirm_games.json`](data/confirm_games.json), and `confirm_agent.py pool` shows how it was drawn.
+[`data/confirm_games.json`](data/confirm_games.json). `confirm_agent.py pool` draws it again from the 812 games.
 
 **Limits of "never used".**
 
@@ -59,7 +62,7 @@ From each of the 285 families left, one game was drawn at random. The list is
 ## What the agent is shown
 
 All pairs were drawn before the run ([`data/confirm_blocks.csv`](data/confirm_blocks.csv)), with the method of the
-relevance test. A matching example is less close here than on the 300 games, because families in the bank were removed:
+relevance test:
 
 | At least one of the two walkthroughs ... (games of 285) | `random_same_type` | `retrieved_task` |
 |---|---:|---:|
@@ -67,56 +70,69 @@ relevance test. A matching example is less close here than on the 300 games, bec
 | found its object in a kind of place that holds this game's object | 120 | 175 |
 | comes from the same room | 12 | 27 |
 
-In 43 games the random pair differs from the matching pair by more than 3% in length. The filler always has the length
-of the matching pair. Nothing is removed for this.
+In 43 games the random pair differs from the matching pair by more than 3% in length. The filler is made of whole lines,
+so its length is only close to that of the matching pair. The report shows the real differences for each model.
+Nothing is removed for this.
 
 ## The runs
 
 | | Qwen3-4B | Qwen3.5-9B |
 |---|---|---|
-| Model | `Qwen/Qwen3-4B-Instruct-2507-FP8`, as in our earlier runs | `Qwen/Qwen3.5-9B`, revision `c202236`, BF16, thinking off, as in the runs of @kangtegong |
-| Repeats of each game and condition | 3 | 1 |
-| Episodes | 3,420 | 1,140 |
+| Model | `Qwen/Qwen3-4B-Instruct-2507-FP8`, revision `8591804`, as in our earlier runs | `Qwen/Qwen3.5-9B`, revision `c202236`, BF16, thinking off, as in the runs of @kangtegong |
+| Repeats of each game and condition | 3 | 3 |
+| Episodes | 3,420 | 3,420 |
 
-Server: vLLM 0.33.0. Prompt `v6`, 50 steps, temperature 0.7, memory bank and placebo as before. The four conditions of a game
-are played next to each other in random order, the games in random order. Repeats use other sampling seeds and show the
-same walkthroughs. Every model runs on one machine from start to end.
+Server: vLLM 0.33.0. Prompt `v6`, 50 steps, temperature 0.7, memory bank and placebo as before. The four conditions of
+a game are played next to each other in random order, the games in random order, one repeat after the other. Repeats
+use other sampling seeds and show the same walkthroughs. Each model runs on one machine from start to end. The program
+refuses another model, other weights, other settings or, when a run is resumed, another GPU or server setting.
 
-**Chance to confirm a true difference** (simulated, 285 games, 25% wins without help):
+**Chance to confirm a true difference.** Simulated with the real 285 games and 91 rooms and the rule below. We assumed
+25% wins for the second condition and a spread between games and rooms, so these are rough figures:
 
 | True difference | +5 points | +8 | +10 | +12 | +15 |
 |---|---:|---:|---:|---:|---:|
-| 1 repeat | 19% | 53% | 77% | 90% | 99% |
-| 3 repeats | 62% | 98% | 100% | 100% | 100% |
+| 1 repeat | 20% | 48% | 68% | 87% | 97% |
+| 3 repeats | 56% | 92% | 99% | 100% | 100% |
 
-So one repeat on Qwen3.5-9B can miss a difference of 8 points. "Open" there does not mean "no difference". The
-simulation ignores that games in one room are related, so the real chances are a little lower.
+So the run can miss a difference of 5 points. "Open" does not mean "no difference".
 
 ## How it is counted
 
-- The unit is a game. With three repeats its value is the share of wins.
+- The unit is a game. Its value is the share of wins over the repeats that count.
 - The interval is the wider of two: one treats games as independent, the other groups them by room.
-- Every episode is replayed from its actions without a model. If one does not give the same result, there is no report.
-- Some games start with the goal's object listed in two places and can report a win without the object being put down.
-  They are marked before the run. They stay in the main result, and we also show it without them.
-- Also shown, as description only: filler against nothing, random examples against nothing and filler, all at 20 and
-  50 steps, and wins by task type.
+- The report takes one model at a time and checks every record against this plan. Every episode is replayed from its
+  actions without a model. If one does not give the same result, there is no report.
+- Some games start with the goal's object listed in two places and can report a win without the object being put down
+  (7 of 285). They stay in the main result, and we also show each claim without them.
+- We also show each claim with every task type counted the same.
+- As description only, at 20 and 50 steps: filler − nothing, random − nothing, random − filler, matching − filler,
+  matching − random, without the pairs that are claims; and wins by task type.
+
+**Which repeats count.** The first ones, as long as each has at least 97% of the 285 games with all four conditions.
+Only games that are complete in all of these repeats enter. A third repeat that is cut off is therefore left out and
+the first two are used. If not even the first repeat is that complete, its complete games are used. Below 150 games there
+is no verdict.
 
 **If a run has to stop early** (time, money or hardware, never because of the results): nobody looks at wins before it
-stops. Only games with all four conditions in all planned repeats count. If the third repeat of Qwen3-4B is not
-complete, the analysis uses the repeats that are. Below 150 complete games there is no verdict.
+stops, and the report names the reason.
 
-**An episode that fails for a technical reason** is played again, at most three times. A game that still lacks a
-condition is left out of all comparisons, and we say how many there were.
+**Technical failures.** An episode that ends in an error of its own is played again when the run is resumed, at most
+three times in all, and is then given up. Failures of the server and interrupted starts do not use up these tries. The
+report counts the episodes that were given up, never finished, or interrupted.
 
 ## Run it
 
 ```sh
 cd tools/alfworld_ladder/rule_v2/src
-python confirm_agent.py batch --repeats 1 --out batch.jsonl
-python confirm_agent.py card --batch batch.jsonl --out card.json          # with the server running
+export LADDER_VLLM=http://127.0.0.1:8000 LADDER_MODEL=Qwen/Qwen3.5-9B      # or Qwen/Qwen3-4B-Instruct-2507-FP8
+export LADDER_SERVER_INFO=server.json    # needed for Qwen3.5-9B: gpu, model, revision, sha256, args, versions of the live server
+python confirm_agent.py batch --out batch.jsonl
+python confirm_agent.py card --batch batch.jsonl --out card.json           # once, with the server running
 python confirm_agent.py run --batch batch.jsonl --card card.json --out records.jsonl --data-root $ALFWORLD_DATA/json_2.1.1
-# server on another machine: LADDER_SERVER_INFO=<json with its gpu, model, revision and weight digests>
 python confirm_agent.py replay --records records.jsonl --data-root $ALFWORLD_DATA/json_2.1.1
-python confirm_analysis.py report --records records.jsonl --replay records.jsonl.replay.jsonl --repeats 1
+python confirm_analysis.py report --records records.jsonl --card card.json
 ```
+
+The same `run` command resumes. Its exit code is 0 when every job has a record, 7 when the only ones missing were given
+up, 6 when it should be started again, and 3 when the server failed.

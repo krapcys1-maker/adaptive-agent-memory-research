@@ -1,6 +1,7 @@
 """The confirmation on unused games: the frozen list, the shown pairs, the jobs and the analysis (no model, no game)."""
 import collections
 import csv
+import hashlib
 import importlib.util
 import json
 import pathlib
@@ -19,7 +20,7 @@ def load(name):
     return mod
 
 
-C, S = load("confirm_agent"), load("confirm_analysis")
+S, C = load("confirm_analysis"), load("confirm_agent")      # the runner last: its workers need the newest copy
 BANK = [json.loads(x) for x in (LADDER / "v6/data/bank.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
 OLD = json.loads((LADDER / "rule_v2/data/units.json").read_text(encoding="utf-8"))
 
@@ -42,6 +43,14 @@ def test_no_game_of_the_list_is_named_in_another_list_of_the_tools():
             assert not [n for n in names if n in text], p
 
 
+def test_list_is_the_draw_from_the_unused_games():
+    unused = pathlib.Path(C.UNUSED).read_text(encoding="utf-8").split()
+    assert len(unused) == len(set(unused)) == 812
+    assert C.pool() == C.units()
+    with pytest.raises(ValueError):
+        C.draw_pool(["trial_T1_1_1"], set())
+
+
 def test_shown_pairs():
     rows = list(csv.DictReader(open(C.TABLE, encoding="utf-8", newline="")))
     bank = {b["task"]: b for b in BANK}
@@ -54,7 +63,7 @@ def test_shown_pairs():
 
 
 def test_jobs_are_complete_games_in_random_order():
-    jobs = C.jobs_for(C.units(), list(C.ARMS), 3)
+    jobs = C.jobs_for(C.units(), list(C.ARMS))
     C.check_jobs(jobs)
     assert len(jobs) == 285 * 4 * 3
     for i in range(0, len(jobs), 4):
@@ -83,32 +92,76 @@ def test_two_places_counts_the_start_only():
     assert C.both_places(pddl.format("(inReceptacle a r2)"), "mug")
 
 
-def records(won, repeats=1, games=None):
+NINE = "Qwen/Qwen3.5-9B"
+
+
+def records(won, repeats=3, model=NINE):
     """won(arm, i, rep) -> step of the win or None"""
-    tasks = games or C.units()
-    return [{"unit": f"cf{r}~{t}", "arm": a, "seed": 0, "metrics": {"won_step": won(a, i, r)}}
-            for i, t in enumerate(tasks) for a in S.ARMS for r in range(1, repeats + 1)]
+    m = {**C.FIXED, "model": model, "runner": "r1", "stage": C.PROGRAM, "block_length_diff": 0.0}
+    return [{"unit": f"cf{r}~{t}", "arm": a, "seed": 0, "metrics": {**m, "won_step": won(a, i, r)}}
+            for r in range(1, repeats + 1) for i, t in enumerate(C.units()) for a in S.ARMS]
+
+
+def card(model=NINE):
+    batch = C.batch_text(C.jobs_for(C.units(), list(C.ARMS)))
+    return {"settings": {**C.FIXED, "model": model}, "runner": "r1", "games_sha256": C.GAMES_SHA256, "gpu": "g",
+            "batch_sha256": hashlib.sha256(batch.encode()).hexdigest()}
+
+
+def replay(recs, ok=True):
+    return [{"unit": r["unit"], "arm": r["arm"], "ok": ok, "record_sha256": C.record_digest(r)} for r in recs]
+
+
+def BEST(a, i, r):
+    return 10 if a == "retrieved_task" and i % 3 else None
 
 
 def test_verdicts():
-    meta = C.games()
-    out = S.analyse(records(lambda a, i, r: 10 if a == "retrieved_task" and i % 3 else None), meta, 1)
-    assert [c["verdict"] for c in out["claims"]] == ["confirmed"] * 4
+    out = S.analyse(records(BEST))
+    assert [c["verdict"] for c in out["claims"]] == ["confirmed"] * 4 and out["repeats_counted"] == 3
     assert out["claims"][0]["diff"] == pytest.approx(190 / 285, abs=1e-4)
-    out = S.analyse(records(lambda a, i, r: 10 if a != "retrieved_task" and i % 3 else None), meta, 1)
+    out = S.analyse(records(lambda a, i, r: 10 if a != "retrieved_task" and i % 3 else None))
     assert [c["verdict"] for c in out["claims"]] == ["contradicted"] * 4
-    out = S.analyse(records(lambda a, i, r: 10 if (i + S.ARMS.index(a)) % 2 else None), meta, 1)
+    out = S.analyse(records(lambda a, i, r: 10 if (i + S.ARMS.index(a)) % 2 else None))
     assert out["claims"][1]["verdict"] == "not confirmed, open"
-    late = S.analyse(records(lambda a, i, r: 30 if a == "retrieved_task" else None), meta, 1)
-    assert late["wins"][20]["retrieved_task"] == 0 and late["wins"][50]["retrieved_task"] == 285
+    late = S.analyse(records(lambda a, i, r: 30 if a == "retrieved_task" else None))["wins"]
+    assert late["20 steps"]["retrieved_task"] == 0 and late["50 steps"]["retrieved_task"] == 855
 
 
-def test_incomplete_games_do_not_count_and_few_games_give_no_verdict():
-    recs = records(lambda a, i, r: 5 if a == "retrieved_task" else None, repeats=3)
-    out = S.analyse(recs[:-1], C.games(), 3)
-    assert out["games"] == 284
-    out = S.analyse([r for r in recs if S.split(r["unit"])[1] in C.units()[:149]], C.games(), 3)
-    assert out["games"] == 149 and out["claims"][0]["verdict"] == "too few games, no verdict"
+def test_verdict_uses_the_unrounded_limit():
+    """50 games better, 28 worse, 207 equal, opposite results in the same room: the lower limit is about +0.00001."""
+    by = collections.defaultdict(list)
+    for t in C.units():
+        by[S.room(t)].append(t)
+    pairs = [g[i:i + 2] for g in by.values() for i in range(0, len(g) - 1, 2)]
+    val = {}
+    for x, y in pairs[:28]:
+        val[x], val[y] = 1, -1
+    rest = [t for t in C.units() if t not in val]
+    seen = collections.Counter()
+    for t in sorted(rest, key=lambda t: len(by[S.room(t)])):
+        if sum(v == 1 for v in val.values()) < 50 and not seen[S.room(t)]:
+            val[t] = 1
+            seen[S.room(t)] += 1
+    tab = {t: {"x": max(val.get(t, 0), 0), "y": max(-val.get(t, 0), 0)} for t in C.units()}
+    c, d = S.contrast(tab, "x", "y", S.ALPHA), S.contrast(tab, "y", "x", S.ALPHA)
+    assert (c["better"], c["worse"]) == (50, 28) and c["ci"][0] == 0.0 and d["ci"][1] == 0.0
+    assert S.verdict(c) == "confirmed" and S.verdict(d) == "contradicted"
+
+
+def test_a_run_that_stops_early_keeps_its_full_repeats():
+    recs = records(BEST)
+    two = [r for r in recs if S.split(r["unit"])[0] < 3 or S.split(r["unit"])[1] in C.units()[:100]]
+    out = S.analyse(two)
+    assert (out["repeats_counted"], out["games"]) == (2, 285) and out["claims"][0]["verdict"] == "confirmed"
+    out = S.analyse(recs[:-1])
+    assert (out["repeats_counted"], out["games"]) == (3, 284)
+    some = [r for r in recs if S.split(r["unit"])[0] < 2 and S.split(r["unit"])[1] in C.units()[:149]]
+    assert S.analyse(some)["claims"][0]["verdict"] == "too few games, no verdict"
+
+
+def test_described_list_is_the_one_of_the_plan():
+    assert len(S.DESCRIBED) == 8 and not set(S.DESCRIBED) & {c[1:] for c in S.CLAIMS}
 
 
 def test_interval_uses_the_rooms_when_they_agree_inside():
@@ -121,20 +174,39 @@ def test_interval_uses_the_rooms_when_they_agree_inside():
     assert c["ci"][1] - c["ci"][0] > 2 * 2 * 1.96 * (p * (1 - p) / n) ** 0.5
 
 
-def test_report_refuses_failed_replay_and_unfinished_run(tmp_path):
-    recs = records(lambda a, i, r: 5)
-    def go(rs, ok=True, extra=()):
-        (tmp_path / "r").write_text("\n".join(map(json.dumps, rs)), encoding="utf-8")
-        (tmp_path / "p").write_text("\n".join(json.dumps({"unit": r["unit"], "arm": r["arm"], "ok": ok}) for r in rs),
-                                    encoding="utf-8")
-        return S.main(["report", "--records", str(tmp_path / "r"), "--replay", str(tmp_path / "p"), "--repeats", "1",
-                       *extra])
+def test_records_must_be_of_this_plan_model_and_replay():
+    recs = records(BEST)
+    S.check_records(recs, card(), replay(recs))
+    small = "Qwen/Qwen3-4B-Instruct-2507-FP8"
+    for change in ({"max_steps": 20}, {"model": small}, {"runner": "r2"}, {"prompt": "hard"}, {"stage": "relevance-v1"}):
+        bad = [{**recs[0], "metrics": {**recs[0]["metrics"], **change}}] + recs[1:]
+        with pytest.raises(ValueError):
+            S.check_records(bad, card(), replay(bad))
+    other = replay(records(lambda a, i, r: 9, model=small))
+    for rp in (other, replay(recs, ok=False), replay(recs) + replay(recs[:1]), replay(recs)[:-1]):
+        with pytest.raises(ValueError):
+            S.check_records(recs, card(), rp)
+    for c in (card(small), {**card(), "batch_sha256": "x"}):
+        with pytest.raises(ValueError):
+            S.check_records(recs, c, replay(recs))
+    with pytest.raises(ValueError):
+        S.check_records(recs + recs[:1], card(), replay(recs))
+
+
+def test_report_needs_a_reason_for_an_unfinished_run(tmp_path):
+    def go(recs, errors=(), extra=()):
+        p = tmp_path / "r.jsonl"
+        for suffix, rows in (("", recs), (".replay.jsonl", replay(recs)), (".errors.jsonl", errors)):
+            (tmp_path / f"r.jsonl{suffix}").write_text("".join(json.dumps(x) + "\n" for x in rows), encoding="utf-8")
+        (tmp_path / "c").write_text(json.dumps(card()), encoding="utf-8")
+        return S.main(["report", "--records", str(p), "--card", str(tmp_path / "c"), *extra])
+    recs = records(BEST)
     assert go(recs) == 0
     with pytest.raises(SystemExit):
-        go(recs, ok=False)
-    with pytest.raises(SystemExit):
-        go(recs[:-4])
-    assert go(recs[:-4], extra=("--stopped", "time")) == 0
+        go(recs[:-1])
+    assert go(recs[:-1], extra=("--stopped", "time")) == 0
+    last = {k: recs[-1][k] for k in ("unit", "arm", "seed")}
+    assert go(recs[:-1], errors=[{**last, "error": "x", "kind": "episode"}] * 3) == 0
 
 
 def test_weights_give_every_type_the_same_share():
@@ -145,23 +217,43 @@ def test_weights_give_every_type_the_same_share():
     assert all(v == pytest.approx(1 / len(by)) for v in by.values())
 
 
-def test_card_names_the_machine_that_runs_the_model(tmp_path, monkeypatch):
-    model = C.A.CFG["model"]
-    base = {"gpu": "local card", "weights": {"root": "/far/model"}}
-    monkeypatch.setattr(C, "_make_card", lambda a, r: dict(base))
+def test_card_checks_the_machine_that_runs_the_model(tmp_path, monkeypatch):
+    want, path = C.MODELS[NINE], tmp_path / "info.json"
+    good = {"model": NINE, "revision": want["revision"], "sha256": want["sha256"], "gpu": "far card", "versions": {},
+            "args": ["--seed", "0", *want["server_args"]]}
+    monkeypatch.setitem(C.A.CFG, "model", NINE)
+    monkeypatch.setattr(C, "_make_card", lambda a, r: {"gpu": "local card", "weights": {"root": "/far/model"},
+                                                       "served_models": [NINE]})
+    args = type("Args", (), {"prompt": "v6", "max_steps": 50, "t_star": 20})()
     monkeypatch.delenv("LADDER_SERVER_INFO", raising=False)
     with pytest.raises(ValueError):
-        C.make_card(None, "x")
-    info = tmp_path / "info.json"
-    info.write_text(json.dumps({"model": model, "revision": "abc", "sha256": {"w": "1"}, "gpu": "far card"}),
-                    encoding="utf-8")
-    monkeypatch.setenv("LADDER_SERVER_INFO", str(info))
-    card = C.make_card(None, "x")
-    assert card["gpu"] == "far card" and card["weights"] == {"root": "/far/model", "sha256": {"w": "1"},
-                                                             "revision": ["abc"]}
-    info.write_text(json.dumps({"model": "other", "revision": "abc", "sha256": {"w": "1"}, "gpu": "x"}), encoding="utf-8")
+        C.make_card(args, "x")
+    monkeypatch.setenv("LADDER_SERVER_INFO", str(path))
+    path.write_text(json.dumps(good), encoding="utf-8")
+    made = C.make_card(args, "x")
+    assert made["gpu"] == "far card" and made["weights"]["sha256"] == want["sha256"]
+    for change in ({"model": "other"}, {"revision": "abc"}, {"sha256": {"w": "1"}}, {"args": ["--seed", "0"]}):
+        path.write_text(json.dumps({**good, **change}), encoding="utf-8")
+        with pytest.raises(ValueError):
+            C.make_card(args, "x")
+    path.write_text(json.dumps(good), encoding="utf-8")
+    args.max_steps = 20
     with pytest.raises(ValueError):
-        C.make_card(None, "x")
+        C.make_card(args, "x")
+    args.max_steps, args.card = 50, str(tmp_path / "card.json")
+    monkeypatch.setattr(C, "_check_card", lambda a, r: None)
+    pathlib.Path(args.card).write_text(json.dumps(made), encoding="utf-8")
+    C.check_card(args, "x")
+    path.write_text(json.dumps({**good, "gpu": "another card"}), encoding="utf-8")
+    with pytest.raises(ValueError):
+        C.check_card(args, "x")
+
+
+@pytest.mark.parametrize("n", ["0", "-1", "286"])
+def test_a_wrong_number_of_test_games_writes_nothing(tmp_path, n):
+    with pytest.raises(SystemExit):
+        C.main(["batch", "--out", str(tmp_path / "b"), "--games", n])
+    assert not (tmp_path / "b").exists()
 
 
 def test_episodes_can_be_sent_to_the_worker_pool():
