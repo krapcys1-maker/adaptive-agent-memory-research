@@ -29,7 +29,7 @@ target item.
 published in \repo{docs/research-map/VOLUNTEER_COMPUTE.md}. Sampling: temperature 0.7, \texttt{max\_tokens} 2048,
 \texttt{min\_tokens}~8 from V4 on, other sampling parameters at the server defaults, vLLM \texttt{--seed 0} and a
 per-request seed derived from (unit, arm, seed, step); 50 steps; AdaMEM prompt with an admissible-action list
-(``normal'' mode). One repeat of RULE-V2 (Section~\ref{sec:pending}) used Qwen3.5-9B (revision \texttt{c202236}, BF16, vLLM
+(``normal'' mode). The co-author's runs on Qwen3.5-9B in Section~\ref{sec:pending} used revision \texttt{c202236} (BF16, vLLM
 0.33.0 on two RTX~3090, the model's own thinking mode switched off) with the same sampling settings and prompt; ``Qwen'' without a
 version means Qwen3-4B. Claude Haiku 5.5 through the Anthropic Messages API (model alias \texttt{claude-haiku-5-5}, not a
 dated snapshot), \texttt{max\_tokens} 2048, API-default sampling, no seed. In ALFWorld: thinking disabled, effort

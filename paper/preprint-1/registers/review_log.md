@@ -221,6 +221,7 @@ change was made. No co-author has reviewed these changes yet.
 | Y18 | The Qwen3.5-9B repeat of RULE-V2 (#399) was merged after the last draft. | Added to §5 RQ6 with a table of both Qwen repeats (C22) and an exploratory split by place hint and by object-goal pair (C23). §2, §3, §4, §6 and §7 no longer speak of one open model or two models; the abstract says Qwen3-4B where it said Qwen. Not claimed: why the walkthroughs help, that expert episodes are better as such, or that the two Qwen models differ within 50 steps. The package README says that a cut-off answer contains no action; some do, so the text only reports the rates. | `scripts/programs.py`, `scripts/hint_split.py`, `tab_qwen_rule`, `tab_hint_split`; 02–10 | fixed |
 | Y19 | The audits made after the results of SELFBANK-V1 (#410) and EM7 (#417), and a second run on EM7's tasks (LOOP-V1, #405), were missing. | Added to §5 RQ5 and RQ6 and §6, with a table of the repeated runs (C24, C25), all marked post hoc. The pooled contrasts are computed from the public tables. Causes of lost games, the lenient quantity rule and the mechanisms cannot be computed from these tables, so the text attributes them to the public pages. EM7's verdict does not change. Not claimed: that own episodes beat expert ones, or that the content of the examples explains the gain in TextCraft. | `scripts/repeated_runs.py`, `tab_repeats`; 04, 05, 06, 10 | fixed |
 | Y20 | The place test of #357 and the random-walkthrough test of #409 were run on both Qwen models after the last draft. | Added to §5 RQ6 with two generated tables (C26, C27; text drafted by @kangtegong in #445). C23 and the missing experiments M7 and M17 point to them, §6 no longer calls the random controls unrun, and §7 states what the two tests cannot show. Not claimed: that walkthroughs help only by showing where to look, or that the two models differ in more than these runs show. | `scripts/place_tests.py`, `tab_stale`, `tab_relevance`; 05, 06, 07, 10 | fixed |
+| Y21 | Two more seeds of RULE-V2 on Qwen3.5-9B (#403, PR #446), the 54 games with the place hidden (#448) and the card with one sentence about usual places on both Qwen models (#404: the laboratory's SHORT-4B and PR #447) were merged after the last draft. | Added to §5 RQ6 (C28, C29; #448 next to C26; text drafted by @kangtegong). §7 no longer says that the Qwen3.5-9B repeat has one sample per arm; it says that Qwen3-4B still has one seed, what the new seeds can and cannot show, and the limits of #404, among them its drift check. §3 and §4 no longer speak of a single repeat on Qwen3.5-9B. Not claimed: that the sentence can replace the walkthroughs, or that the place names alone do the work. | `scripts/seed_places.py`; 03, 04, 05, 07 | fixed |
 
 ## Summary
 
@@ -239,7 +240,7 @@ H5–H8, from the review of §5 in #344, resolved).
 
 Comparison with the released data: 21 rows (D1–D21), 20 fixed and 1 partly (D19).
 
-Second audit: 19 rows (Y1–Y19), all fixed. Y14 to Y19 were added later.
+Second audit: 21 rows (Y1–Y21), all fixed. Y14 to Y21 were added later.
 
 After the merge of #391 (@kangtegong, issue #376), Appendix B2 gained the difference between heating and the other types
 (`pooled/gap/*`), marked as added after the results were seen. The numbers were computed twice, by the contributor's
