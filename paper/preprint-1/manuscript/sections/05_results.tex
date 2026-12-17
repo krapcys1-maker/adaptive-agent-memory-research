@@ -398,7 +398,7 @@ Within 50 steps this stays clear only for Qwen3.5-9B (\ev{StaleNine/T50/stale-pl
 \ev{StaleFour/T50/stale-placebo/diff} (\ev{StaleFour/T50/stale-placebo/ci}) and \arm{loc\_stale} $-$
 \arm{none} \ev{StaleFour/T50/stale-none/diff} (\ev{StaleFour/T50/stale-none/ci}), with the same adjustment. A
 wrong place makes the walkthroughs less useful than they could be; it does not make them worse than filler or than no
-memory.
+memory [C26].
 
 \textbf{The place mattered where it is right, and both models followed a wrong place.} The plan of \rec{357} also asked
 for every comparison split by whether a shown place is right, as in the split above. With the labels corrected in
@@ -414,7 +414,7 @@ Qwen3.5-9B and in \ev{StaleFour/stale/firstR} with Qwen3-4B, against \ev{StaleNi
 one ignores the wrong place. Qwen3.5-9B also often went back to it after the game had shown that the object was not
 there (\ev{StaleNine/stale/back} games, against \ev{StaleFour/stale/back} with Qwen3-4B; descriptive, from a
 replay of all episodes). Each arm was played once per game, so these runs cannot show how much the results vary between
-samples.
+samples [C26].
 
 \textbf{Which walkthroughs are shown mattered for Qwen3-4B but hardly for Qwen3.5-9B; on both, walkthroughs of the same
 task type did much better than those of other types.} \rec{409} compares four arms on the same games, each with two
@@ -431,7 +431,7 @@ where by the decision table of the plan a better choice by goal is not worth it.
 (\ev{RelFour/other-placebo/diff} and \ev{RelNine/other-placebo/diff}). The lead of similar goals over the same
 type was larger on Qwen3-4B by \ev{models/rel/rt-same/diff} (\ev{models/rel/rt-same/ci}, paired by game). This
 compares two separate runs, and the two models differ in family and precision as well as in size. Neither run has an arm
-without any text, so filler is the only floor within \rec{409}.
+without any text, so filler is the only floor within \rec{409} [C27].
 
 \textbf{On Qwen3.5-9B the lead of similar goals also follows the place, and walkthroughs of the right type show the
 procedure.} The plan of \rec{409} split the games by whether a similar walkthrough names a right kind of place, the same
@@ -451,7 +451,7 @@ of these games where both random arms picked up the object, walkthroughs of othe
 \ev{RelNine/hc/both/won/other} and those of the same type \ev{RelNine/hc/both/won/same}. There the example shows
 the procedure; finding the object is not the difference. These counts were also chosen after the results, and each
 arm was
-played once per game with one draw of random walkthroughs.
+played once per game with one draw of random walkthroughs [C27].
 
 \begin{table}[t]
 \centering\small
