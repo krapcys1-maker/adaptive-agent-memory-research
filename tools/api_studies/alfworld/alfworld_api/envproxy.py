@@ -31,7 +31,7 @@ class EnvError(RuntimeError):
 
 
 def wsl_path(p: str | Path) -> str:
-    """D:/x/y -> /mnt/d/x/y (no spaces allowed: the path goes into a fixed bash command line)."""
+    """A Windows path with a drive letter -> the same path under /mnt in WSL (no spaces allowed: the path goes into a fixed bash command line)."""
     s = Path(p).resolve().as_posix()
     if len(s) < 3 or s[1] != ":" or " " in s or "'" in s or '"' in s:
         raise EnvError(f"path not usable in WSL: {s}")
