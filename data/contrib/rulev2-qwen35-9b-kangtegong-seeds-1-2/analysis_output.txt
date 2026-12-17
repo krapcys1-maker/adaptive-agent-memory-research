@@ -1,0 +1,50 @@
+== Checks
+seed 1: 1200 records, {'none': 300, 'placebo': 300, 'retrieved_task': 300, 'type_rule': 300}; seed 1 in every record: True; place table lists the walkthroughs shown in 300/300 retrieved_task records
+seed 2: 1200 records, {'none': 300, 'placebo': 300, 'retrieved_task': 300, 'type_rule': 300}; seed 2 in every record: True; place table lists the walkthroughs shown in 300/300 retrieved_task records
+
+== Games won within 20 steps (of 300); within 50 in brackets
+arm | seed 0 (#399) | seed 1 | seed 2
+none | 109 (166) | 119 (173) | 126 (173)
+placebo | 121 (167) | 115 (176) | 118 (174)
+type_rule | 158 (218) | 162 (220) | 167 (215)
+retrieved_task | 199 (241) | 215 (245) | 208 (245)
+
+== Test 1: retrieved_task - type_rule, seeds 1 and 2 averaged within each game (z = 2.241)
++0.157 [+0.100, +0.213] -> confirmed (interval above 0)
+  seed 0 (reported, not tested): +0.137 [+0.075, +0.198] (95%), games gained / lost 63 / 22
+  seed 1: +0.177 [+0.112, +0.241] (95%), games gained / lost 73 / 20
+  seed 2: +0.137 [+0.080, +0.193] (95%), games gained / lost 62 / 21
+
+== Test 2: the lead where a shown walkthrough points to a right kind of place, minus the lead elsewhere
+  seed 0: right place in 184 of 300 games
+  seed 1: right place in 182 of 300 games
+  seed 2: right place in 182 of 300 games
+unit = a game in one seed, labels of that seed: right +0.234 (364), other +0.038 (236); difference +0.195 [+0.076, +0.315] -> confirmed (z = 2.241)
+  only the 246 games with the same label in both seeds, seeds averaged: right +0.239 (155), other +0.066 (91); difference +0.173 [+0.035, +0.310]
+  seed 0 labels for every game (#403 asks not to reuse them), seeds averaged: right +0.190 (184), other +0.103 (116); difference +0.087 [-0.033, +0.207]
+  seed 0 alone, its own labels (95%): right +0.212 (184), other +0.017 (116); difference +0.195 [+0.082, +0.307]
+  seed 1 alone, its own labels (95%): right +0.253 (182), other +0.059 (118); difference +0.193 [+0.063, +0.324]
+  seed 2 alone, its own labels (95%): right +0.214 (182), other +0.017 (118); difference +0.197 [+0.076, +0.318]
+
+== Descriptive: games whose label differs between seeds 1 and 2 (the same game, other walkthroughs)
+54 games; lead in the seed with a right place minus the lead in the other seed: +0.259 [+0.052, +0.466] (95%, clustered)
+  retrieved_task wins: seed with a right place 37, other seed 27
+  type_rule wins: seed with a right place 26, other seed 30
+
+== Descriptive: the same outcome in different seeds (won within 20 steps or not, 300 games)
+arm | seeds 1 and 2 agree | all three seeds agree | seed 0 won, lost in both new seeds | seed 0 lost, won in both
+none | 265 | 243 | 6 | 16
+placebo | 265 | 244 | 12 | 9
+type_rule | 251 | 219 | 13 | 19
+retrieved_task | 247 | 218 | 8 | 21
+games that retrieved_task gains over type_rule in all three seeds: 22; loses in all three: 1
+
+== Descriptive: within 50 steps, seeds 1 and 2 averaged (95%)
+retrieved_task - type_rule: +0.092 [+0.052, +0.132]
+
+== Descriptive: answers per step (cut off by the token limit; untagged and not cut off)
+arm | seed 1 cut off | seed 1 untagged | seed 2 cut off | seed 2 untagged
+none | 0.109 | 0.0002 | 0.106 | 0.0001
+placebo | 0.110 | 0.0000 | 0.113 | 0.0003
+type_rule | 0.122 | 0.0007 | 0.125 | 0.0003
+retrieved_task | 0.128 | 0.0007 | 0.135 | 0.0005
