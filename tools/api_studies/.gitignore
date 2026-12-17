@@ -1,1 +1,6 @@
 qwen3_tokenizer.json
+# results of your own runs
+/*.jsonl
+/blocks.csv
+textcraft/*.jsonl
+runs/

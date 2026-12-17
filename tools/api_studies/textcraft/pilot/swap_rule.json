@@ -124,7 +124,7 @@
   "main": {
     "n_plan": 240,
     "n_min": 228,
-    "n_rule": "unit_cost = mean api_usd(none) + 3 x mean api_usd(placebo) of the deciding round; n = 240 if 240 x unit_cost <= 10.8, else floor(10.8 / unit_cost); n < 228 -> NO-GO",
+    "n_rule": "unit_cost = mean api_usd(none) + 3 x mean api_usd(placebo) of the deciding round; n = 240 if 240 x unit_cost <= <budget>, else floor(<budget> / unit_cost); n < 228 -> NO-GO",
     "n_min_source": "lab aamr_coord.autolab.experiment.calibrate / choose_n, k = 2 treatments, SESOI 0.12, discordance 0.35, power 0.80: 228 is the smallest passing n, and every n in 228..300 passes at n_sim 1500 and 2000 (checked 2026-12-08, lab main 779cc51); 191 (textbook single test) fails at 0.739",
     "units": "the first n units of main_<config> (generation order)"
   },
