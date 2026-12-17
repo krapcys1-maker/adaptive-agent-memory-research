@@ -68,8 +68,8 @@
   },
   "alfworld/alfworld_api/envproxy.py": {
    "original_sha256": "7ca67852780b942f30493115ef5f9f3af48c3d433f7d86ba6db0cc2e7b6017d5",
-   "sha256": "7ca67852780b942f30493115ef5f9f3af48c3d433f7d86ba6db0cc2e7b6017d5",
-   "changed": "no",
+   "sha256": "2734463e78faea29ba865ff33ee02d12eea0648e6c759b02d63d3c7eaa9e3ddf",
+   "changed": "example path in a docstring replaced",
    "programs": [
     "HARD-V1",
     "REP-T20-V1B",

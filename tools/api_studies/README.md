@@ -80,7 +80,7 @@ For RT-SWAP-V1 use `textcraft_api.swap_agent`, `data_swap` and the units file th
 
 `MANIFEST.json` lists every file with two digests: of the file that the study used, and of the file here.
 
-- 94 of 114 files are identical. In the other 20 we replaced paths of our computers with `<lab>`, or removed
+- 93 of 114 files are identical. In the other 21 we replaced paths of our computers with `<lab>`, or removed
   spending figures or a mention of another project.
   The code that builds prompts and plays games is the same.
 - Because of this, the studies' own `main` programs for ALFWorld refuse to start: they check the original digests.
