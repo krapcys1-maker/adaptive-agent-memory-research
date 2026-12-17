@@ -11781,7 +11781,7 @@
   "paper/preprint-1/data/double_placement_all_programs.csv": "09247d61e74c6d17f553a7d81cb40cee2c5fc1be4c15164d8c6046a5d798fa88",
   "tools/alfworld_ladder/rule_v2/data/stale_pr_table.csv": "bb645074e06d672846154be29536657d7243514119b8c53f1f0cfd13ee61d12e",
   "data/lab/textcraft-loop-v1/per_unit.csv": "88b0a042a09a66e2fc714eba6728570275bd6bd419c2884567116fa51488c5a1",
-  "data/lab/textcraft-loop-v1/README.md": "7667172ffd64ec3bc50299a93514ba8611d16887f3b1b3862ce04c8ea1335cb8",
+  "data/lab/textcraft-loop-v1/README.md": "5fece7f46b84734ac99d2f32d684080004a8efab9f527c0a94d10221d9e036c6",
   "data/lab/alfworld-relevance-v1/per_unit.csv": "f80af986d5f333c76c733a94abbb825ddc397862171e0aff2f9b42a8502a927b",
   "tools/alfworld_ladder/rule_v2/src/relevance_analysis.py": "130beda357e042b8ffee3693f1afec60f31d30c71dcda2e04702bc94198a18d4",
   "data/contrib/stale357-kangtegong-2026-12/qwen3-4b/records.jsonl": "eac73bd47b02986532800f53a392cd67692693cd91557962789105a1070820fa",
