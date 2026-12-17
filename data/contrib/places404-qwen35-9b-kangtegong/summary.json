@@ -1,0 +1,252 @@
+{
+ "t_star": 20,
+ "seeds": [
+  1,
+  2
+ ],
+ "games_complete": 300,
+ "games_seen": 300,
+ "solved": {
+  "type_rule": 0.5483,
+  "retrieved_task": 0.705,
+  "placebo": 0.3883,
+  "rule_places": 0.6583,
+  "places_only": 0.4483
+ },
+ "tests": {
+  "rule_places - type_rule": {
+   "n": 300,
+   "floor_plans": 94,
+   "diff": 0.11,
+   "se": 0.0254,
+   "ci": [
+    0.0491,
+    0.1709
+   ],
+   "reading": "positive",
+   "at_50": {
+    "diff": 0.0567,
+    "ci": [
+     0.0058,
+     0.1076
+    ]
+   }
+  },
+  "rule_places - (type_rule + retrieved_task) / 2": {
+   "n": 300,
+   "floor_plans": 94,
+   "diff": 0.0317,
+   "se": 0.0192,
+   "ci": [
+    -0.0142,
+    0.0775
+   ],
+   "reading": "inconclusive",
+   "at_50": {
+    "diff": 0.0108,
+    "ci": [
+     -0.031,
+     0.0527
+    ]
+   }
+  },
+  "rule_places - places_only": {
+   "n": 300,
+   "floor_plans": 94,
+   "diff": 0.21,
+   "se": 0.0314,
+   "ci": [
+    0.1348,
+    0.2852
+   ],
+   "reading": "positive",
+   "at_50": {
+    "diff": 0.185,
+    "ci": [
+     0.1077,
+     0.2623
+    ]
+   }
+  }
+ },
+ "descriptive": {
+  "retrieved_task - rule_places": {
+   "n": 300,
+   "floor_plans": 94,
+   "diff": 0.0467,
+   "se": 0.0201,
+   "ci": [
+    0.0073,
+    0.086
+   ]
+  },
+  "places_only - placebo": {
+   "n": 300,
+   "floor_plans": 94,
+   "diff": 0.06,
+   "se": 0.0196,
+   "ci": [
+    0.0216,
+    0.0984
+   ]
+  },
+  "places_only - type_rule": {
+   "n": 300,
+   "floor_plans": 94,
+   "diff": -0.1,
+   "se": 0.0291,
+   "ci": [
+    -0.157,
+    -0.043
+   ]
+  }
+ },
+ "splits": {
+  "list right": {
+   "rule_places - type_rule": {
+    "n": 235,
+    "floor_plans": 89,
+    "diff": 0.1574,
+    "se": 0.0279,
+    "ci": [
+     0.1028,
+     0.2121
+    ]
+   },
+   "rule_places - (type_rule + retrieved_task) / 2": {
+    "n": 235,
+    "floor_plans": 89,
+    "diff": 0.0713,
+    "se": 0.0214,
+    "ci": [
+     0.0294,
+     0.1131
+    ]
+   },
+   "rule_places - places_only": {
+    "n": 235,
+    "floor_plans": 89,
+    "diff": 0.2596,
+    "se": 0.0365,
+    "ci": [
+     0.188,
+     0.3311
+    ]
+   }
+  },
+  "list wrong": {
+   "rule_places - type_rule": {
+    "n": 65,
+    "floor_plans": 40,
+    "diff": -0.0615,
+    "se": 0.048,
+    "ci": [
+     -0.1556,
+     0.0325
+    ]
+   },
+   "rule_places - (type_rule + retrieved_task) / 2": {
+    "n": 65,
+    "floor_plans": 40,
+    "diff": -0.1115,
+    "se": 0.0454,
+    "ci": [
+     -0.2004,
+     -0.0227
+    ]
+   },
+   "rule_places - places_only": {
+    "n": 65,
+    "floor_plans": 40,
+    "diff": 0.0308,
+    "se": 0.0364,
+    "ci": [
+     -0.0405,
+     0.102
+    ]
+   }
+  },
+  "seed 1: rule_places - retrieved_task, list right, walkthrough wrong": {
+   "n": 72,
+   "floor_plans": 53,
+   "diff": 0.125,
+   "se": 0.0558,
+   "ci": [
+    0.0157,
+    0.2343
+   ]
+  },
+  "seed 1: rule_places - retrieved_task, list wrong, walkthrough right": {
+   "n": 19,
+   "floor_plans": 17,
+   "diff": -0.2632,
+   "se": 0.1265,
+   "ci": [
+    -0.511,
+    -0.0153
+   ]
+  },
+  "seed 2: rule_places - retrieved_task, list right, walkthrough wrong": {
+   "n": 63,
+   "floor_plans": 45,
+   "diff": 0.1746,
+   "se": 0.0698,
+   "ci": [
+    0.0377,
+    0.3115
+   ]
+  },
+  "seed 2: rule_places - retrieved_task, list wrong, walkthrough right": {
+   "n": 10,
+   "floor_plans": 9,
+   "diff": -0.3,
+   "se": 0.2391,
+   "ci": [
+    -0.7686,
+    0.1686
+   ]
+  }
+ },
+ "drift": {
+  "episodes": 80,
+  "games": 40,
+  "this_batch": 0.5875,
+  "base_batch": 0.5625,
+  "diff": 0.025,
+  "changed_games": 11,
+  "changed_game_seed_pairs": 12
+ },
+ "format": {
+  "places_only": {
+   "truncated_per_step": 0.1378,
+   "untagged_not_truncated_per_step": 0.0002,
+   "block_length_diff_max_abs": 0.0085
+  },
+  "rule_places": {
+   "truncated_per_step": 0.1299,
+   "untagged_not_truncated_per_step": 0.0002,
+   "block_length_diff_max_abs": 0.0081
+  },
+  "retrieved_task": {
+   "truncated_per_step": 0.1315,
+   "untagged_not_truncated_per_step": 0.0006,
+   "block_length_diff_max_abs": 0.0
+  },
+  "type_rule": {
+   "truncated_per_step": 0.1234,
+   "untagged_not_truncated_per_step": 0.0005,
+   "block_length_diff_max_abs": 0.0083
+  },
+  "placebo": {
+   "truncated_per_step": 0.1112,
+   "untagged_not_truncated_per_step": 0.0002,
+   "block_length_diff_max_abs": 0.0085
+  },
+  "none": {
+   "truncated_per_step": 0.1073,
+   "untagged_not_truncated_per_step": 0.0002,
+   "block_length_diff_max_abs": 0.0
+  }
+ },
+ "outcome": "places help; how much of the gap they close stays open"
+}

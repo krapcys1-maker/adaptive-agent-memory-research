@@ -1,0 +1,89 @@
+== Checks
+records 1280, distinct 1280, equal to the batch (1280 jobs): True, with an error: 0
+  model: ['Qwen/Qwen3.5-9B']
+  prompt: ['v6']
+  max_steps: ['50']
+  t_star: ['20']
+  temperature: ['0.7']
+  history_length: ['50']
+place lists in the records equal data/place_lists.json: 1200/1200
+games without a list (no sentence shown): 2
+largest |block length - retrieved_task length| / retrieved_task length: 0.0085 (the plan allows 0.03)
+base records (#403, seeds 1 and 2): 2400, arms ['none', 'placebo', 'retrieved_task', 'type_rule']
+summarize(...) equals summary.json: True
+
+== Games won, out of 300 games x 2 seeds (20 steps; 50 steps in brackets)
+  none             245 ( 346)   per seed 119 / 126
+  placebo          233 ( 350)   per seed 115 / 118
+  type_rule        329 ( 435)   per seed 162 / 167
+  retrieved_task   423 ( 490)   per seed 215 / 208
+  places_only      269 ( 358)   per seed 133 / 136
+  rule_places      395 ( 469)   per seed 204 / 191
+
+== Decision rule of #404 (seeds averaged within each game; z = 2.394, clustered by floor plan)
+  rule_places - type_rule                          +0.110 [+0.049, +0.171]  positive     at 50 steps +0.057 [+0.006, +0.108]
+  rule_places - (type_rule + retrieved_task) / 2   +0.032 [-0.014, +0.077]  inconclusive at 50 steps +0.011 [-0.031, +0.053]
+  rule_places - places_only                        +0.210 [+0.135, +0.285]  positive     at 50 steps +0.185 [+0.108, +0.262]
+  outcome: places help; how much of the gap they close stays open
+
+== The same without the 2 games marked odd_win_game (298 games)
+  left out: train/pick_clean_then_place_in_recep-Mug-None-CoffeeMachine-30/trial_T20190909_072524_128648
+  left out: train/pick_cool_then_place_in_recep-Mug-None-CoffeeMachine-7/trial_T20190908_071055_483693
+  rule_places - type_rule                          +0.112 [+0.051, +0.174]  positive
+  rule_places - (type_rule + retrieved_task) / 2   +0.035 [-0.011, +0.082]  inconclusive
+  rule_places - places_only                        +0.210 [+0.134, +0.286]  positive
+  outcome: places help; how much of the gap they close stays open
+
+== Descriptive contrasts (95%)
+  retrieved_task - rule_places                     +0.047 [+0.007, +0.086]
+  places_only - placebo                            +0.060 [+0.022, +0.098]
+  places_only - type_rule                          -0.100 [-0.157, -0.043]
+
+== Splits (95%)
+  list right, rule_places - type_rule                        n 235  +0.157 [+0.103, +0.212]
+  list right, rule_places - (type_rule + retrieved_task) / 2 n 235  +0.071 [+0.029, +0.113]
+  list right, rule_places - places_only                      n 235  +0.260 [+0.188, +0.331]
+  list wrong, rule_places - type_rule                        n  65  -0.061 [-0.156, +0.033]
+  list wrong, rule_places - (type_rule + retrieved_task) / 2 n  65  -0.112 [-0.200, -0.023]
+  list wrong, rule_places - places_only                      n  65  +0.031 [-0.041, +0.102]
+  seed 1: rule_places - retrieved_task, list right, walkthrough wrong    n  72  +0.125 [+0.016, +0.234]
+  seed 1: rule_places - retrieved_task, list wrong, walkthrough right    n  19  -0.263 [-0.511, -0.015]
+  seed 2: rule_places - retrieved_task, list right, walkthrough wrong    n  63  +0.175 [+0.038, +0.311]
+  seed 2: rule_places - retrieved_task, list wrong, walkthrough right    n  10  -0.300 [-0.769, +0.169]
+
+== Each seed alone (95%)
+  seed 1: rule_places - type_rule                          +0.140 [+0.081, +0.199]
+  seed 1: rule_places - (type_rule + retrieved_task) / 2   +0.052 [+0.010, +0.094]
+  seed 1: rule_places - places_only                        +0.237 [+0.165, +0.308]
+  seed 2: rule_places - type_rule                          +0.080 [+0.021, +0.139]
+  seed 2: rule_places - (type_rule + retrieved_task) / 2   +0.012 [-0.037, +0.060]
+  seed 2: rule_places - places_only                        +0.183 [+0.120, +0.247]
+
+== Task types: share of games won (mean of the two seeds), and rule_places - type_rule (95%)
+  type                               n        none     placebo   type_rule retrieved_t places_only rule_places  rule_places - type_rule
+  look_at_obj_in_light              50       0.650       0.670       0.710       0.890       0.670       0.790  +0.080 [-0.019, +0.179]
+  pick_and_place_simple             46       0.848       0.815       0.870       0.946       0.935       0.913  +0.043 [-0.029, +0.116]
+  pick_clean_then_place_in_recep    53       0.217       0.217       0.472       0.528       0.311       0.632  +0.160 [+0.040, +0.281]
+  pick_cool_then_place_in_recep     49       0.041       0.010       0.388       0.663       0.041       0.684  +0.296 [+0.181, +0.411]
+  pick_heat_then_place_in_recep     49       0.061       0.051       0.224       0.510       0.041       0.255  +0.031 [-0.030, +0.091]
+  pick_two_obj_and_place            53       0.651       0.585       0.642       0.717       0.708       0.689  +0.047 [-0.077, +0.172]
+
+== Failure tags of #333 within 20 steps (tools/alfworld_cpu/failure_tags.py), per game and seed
+  arm             failed         format skipped_transf desklamp_proce search_exhaust two_object_boo           loop  failed, never took the target   took the target by step 5
+  none               355            192             94             23            190             19             23                             190    230 / 600 = 0.383
+  placebo            367            212             87             21            195             21             16                             195    238 / 600 = 0.397
+  type_rule          271            174             21             12            178             28              3                             178    256 / 600 = 0.427
+  retrieved_task     177            132             19              8            101             17              6                             101    366 / 600 = 0.610
+  places_only        331            249            147             21            109             17             23                             109    345 / 600 = 0.575
+  rule_places        205            149             41             11            101             26              7                             101    393 / 600 = 0.655
+
+== Drift check: type_rule on blocks 10 and 14, seeds 1 and 2 (80 episodes, 40 games)
+  this batch 0.5875, #403 batch 0.5625, difference +0.0250; games that changed 11, game-seed pairs that changed 12
+
+== Answer format per step
+  none            cut off 0.1073, untagged and not cut off 0.0002, largest |length diff| 0.0000
+  placebo         cut off 0.1112, untagged and not cut off 0.0002, largest |length diff| 0.0085
+  places_only     cut off 0.1378, untagged and not cut off 0.0002, largest |length diff| 0.0085
+  retrieved_task  cut off 0.1315, untagged and not cut off 0.0006, largest |length diff| 0.0000
+  rule_places     cut off 0.1299, untagged and not cut off 0.0002, largest |length diff| 0.0081
+  type_rule       cut off 0.1234, untagged and not cut off 0.0005, largest |length diff| 0.0083
