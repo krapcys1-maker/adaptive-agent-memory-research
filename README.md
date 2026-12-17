@@ -162,6 +162,14 @@ Hiding the place cost Qwen3-4B **13.0 points** (adjusted 95% interval **6.3 to 1
 
 Run by @kangtegong ([#434](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/434)), same plan as RELEVANCE-4B above. Examples with a similar goal won **203** games, random examples of the same task type **197**, random examples of other types **124**, filler **114**. The lead of similar over same-type examples was **+2.0 points** (98.3% interval **−5.2 to +9.2**), so on this model it was not shown, while Qwen3-4B gained 12.0 points. Examples of the right task type were what mattered: **+24.3 points** over other types (**+16.8 to +31.8**). This run had no arm without memory. We recounted the results with separate code and replayed all 1,200 games.
 
+**[RULE-V2 again with new seeds](data/contrib/rulev2-qwen35-9b-kangtegong-seeds-1-2/README.md)** · Qwen3.5-9B · 300 games played twice, scored at step 20
+
+Run by @kangtegong ([#446](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/446)), with both tests fixed before the run. Two expert walkthroughs led the padded rule by **+15.7 points** (97.5% interval **+10.0 to +21.3**). The lead was **19.5 points larger** where a walkthrough showed the right kind of place (**+7.6 to +31.5**). In a small follow-up on 54 games, hiding the place removed its effect on the first move ([#448](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/448)).
+
+**[Rule plus usual places](data/contrib/places404-qwen35-9b-kangtegong/README.md)** · Qwen3.5-9B · 300 games played twice, scored at step 20
+
+Designed and run by @kangtegong ([#447](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/447)), every memory of the same length. Of 600 plays the rule won **329**, the rule plus one sentence about usual places **395**, two expert walkthroughs **423**, the sentence alone **269**, filler **233**. The sentence added **+11.0 points** to the rule (98.3% interval **+4.9 to +17.1**). Whether it closes more than half of the gap to the walkthroughs stays open.
+
 **[SELFBANK](data/lab/autolab-alfworld-api-haiku-selfbank-v1/README.md)** · Claude Haiku 5.5 · 300 games, scored at step 20
 
 The model's own successful runs scored **+17.7 points** and expert walkthroughs **+14.3 points** against placebo.
