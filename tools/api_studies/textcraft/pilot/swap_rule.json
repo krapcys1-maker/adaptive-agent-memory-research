@@ -1,0 +1,263 @@
+{
+  "schema": "textcraft-api-rt-swap-pilot-rule/1",
+  "written_at": "2026-12-09T04:26:53.745686+00:00",
+  "written_before": "any episode of the pilot P-RS (no job of the pilot exists when this file is written)",
+  "pilot_program": "TEXTCRAFT-API-HAIKU-RT-SWAP-PILOT",
+  "pilot_experiment": "textcraft-api-haiku-rt-swap-pilot",
+  "program": "TEXTCRAFT-API-HAIKU-RT-SWAP-V1",
+  "experiment": "textcraft-api-haiku-rt-swap-v1",
+  "model": "claude-haiku-5-5",
+  "gen": {
+    "salt": "textcraft-api-rt-swap-v1",
+    "depths": [
+      3,
+      4
+    ],
+    "n_distractors": 30,
+    "rung": "R2",
+    "base_factor": "1.25",
+    "retune_factors": [
+      "1.50",
+      "1.00"
+    ],
+    "horizon_factor": "2.00",
+    "n_p1": 40,
+    "n_p2": 40,
+    "n_main": 240,
+    "max_uses": null,
+    "step_cap": 80,
+    "max_draws": 400
+  },
+  "targets": [
+    "activator rail",
+    "beetroot soup",
+    "black banner",
+    "brown carpet",
+    "chiseled polished blackstone",
+    "chiseled stone bricks",
+    "comparator",
+    "crimson fence",
+    "crimson fence gate",
+    "crimson pressure plate",
+    "crimson slab",
+    "crimson trapdoor",
+    "cut red sandstone slab",
+    "cut sandstone slab",
+    "cyan banner",
+    "cyan concrete powder",
+    "cyan stained glass",
+    "cyan stained glass pane",
+    "cyan terracotta",
+    "cyan wool",
+    "end crystal",
+    "granite stairs",
+    "gray concrete powder",
+    "gray terracotta",
+    "hopper",
+    "light gray bed",
+    "light gray carpet",
+    "lime wool",
+    "magma block",
+    "orange bed",
+    "orange carpet",
+    "painting",
+    "pink carpet",
+    "polished andesite",
+    "polished andesite stairs",
+    "polished blackstone brick stairs",
+    "polished blackstone brick wall",
+    "polished granite",
+    "polished granite slab",
+    "purple banner",
+    "purple stained glass",
+    "purple terracotta",
+    "red banner",
+    "spectral arrow",
+    "sticky piston",
+    "warped button",
+    "warped fence",
+    "warped fungus on a stick",
+    "warped stairs",
+    "yellow bed",
+    "yellow carpet"
+  ],
+  "primary_score": "solved = every target in the inventory at a step <= budget = ceil(f x expert path); the episode runs to horizon = ceil(2.0 x expert path); the prompt states no step limit",
+  "round1": {
+    "set": "p1",
+    "arms": [
+      "none",
+      "placebo"
+    ],
+    "seed": 0,
+    "mean_window": [
+      0.3,
+      0.65
+    ],
+    "arm_window": [
+      0.15,
+      0.85
+    ],
+    "outside": {
+      "mean_below": "round 2 on p2_R2b1.50",
+      "mean_above": "round 2 on p2_R2b1.00",
+      "role_outside": "NO-GO"
+    }
+  },
+  "round2": {
+    "sets": [
+      "p2_R2b1.50",
+      "p2_R2b1.00"
+    ],
+    "once": true,
+    "windows": "as round 1",
+    "outside": "NO-GO"
+  },
+  "truncation": {
+    "truncated_answer_share_max": 0.02,
+    "above": "GO with max_tokens 4096 (explicit change of the main program, study B's rule)"
+  },
+  "validity": {
+    "refusal_share_max": 0.05,
+    "untagged_not_truncated_per_step_max": 0.1,
+    "complete": "exactly one record per (unit, arm) of the set, seed 0, metrics.model = metrics.api_model = claude-haiku-5-5, metrics.swap"
+  },
+  "main": {
+    "n_plan": 240,
+    "n_min": 228,
+    "n_rule": "unit_cost = mean api_usd(none) + 3 x mean api_usd(placebo) of the deciding round; n = 240 if 240 x unit_cost <= 10.8, else floor(10.8 / unit_cost); n < 228 -> NO-GO",
+    "n_min_source": "lab aamr_coord.autolab.experiment.calibrate / choose_n, k = 2 treatments, SESOI 0.12, discordance 0.35, power 0.80: 228 is the smallest passing n, and every n in 228..300 passes at n_sim 1500 and 2000 (checked 2026-12-08, lab main 779cc51); 191 (textbook single test) fails at 0.739",
+    "units": "the first n units of main_<config> (generation order)"
+  },
+  "target_reuse": {
+    "decision": "balanced reuse of the 51 depth-3/4 targets of the swapped test side (study B's rule)",
+    "why": "51 targets = about 9.4 uses per target at n = 240 units of 2 targets; a cap of 3 would allow 76 units",
+    "rule": "least-used targets first (B's draw), max - min uses <= 2 on every set and on every main prefix from n = 228; no cap; realised use per set in data_swap/compound/manifest.json; pilot and main share the target set (a disjoint calibration split would leave about 36 main targets with about 13 uses each), never a target pair; pilot records are never part of the main analysis",
+    "sensitivity_preregistered": [
+      "leave-one-target-out jackknife of every registered contrast (SE_J, mean +- 1.96 SE_J)",
+      "target-clustered 95% CI of every registered contrast: cluster bootstrap over targets with product weights (multi-membership), 2000 resamples, percentile, seed 20261208"
+    ],
+    "role": "binding for EVERY label (study B's binding rule, swap_analysis.final_label = compound_analysis.final_label with the arm renamed): practical/positive need target-cluster lower bounds > -0.05 for retrieved_task - none (else inconclusive) and > 0 for retrieved_task - placebo and retrieved_task - mismatched_target (else dependence-sensitive), practical also >= SESOI 0.12 for retrieved_task - placebo (else positive); equivalent needs the clustered CI of retrieved_task - placebo inside (-0.12, 0.12), negative its clustered upper bound < 0 (else dependence-sensitive, inconclusive in the decision table); the jackknife is descriptive only (conservative: SE inflated by about sqrt(targets per unit) under independence)",
+    "tool": "python -m textcraft_api.swap_analysis --records <raw.jsonl> --units <units_main_<cfg>.json> --lab-label <practical|positive|equivalent|negative|inconclusive: label of the lab verdict>"
+  },
+  "verdict": {
+    "engine": "the lab's experiment.analyze (no own analysis in the envelope, A14-C1); the reported label: swap_analysis.final_label (study B's compound_analysis.final_label, arm renamed) on the target-cluster bootstrap CIs",
+    "label_rule": {
+      "interval": "ci95_target_cluster_bootstrap of compound_analysis (target-cluster bootstrap, 2000, seed 20261208)",
+      "practical": "lab practical AND every positive condition AND lower(retrieved_task - placebo) >= 0.12; lab practical with lower < 0.12 -> positive",
+      "positive": "lab positive or practical AND lower(retrieved_task - none) > -0.05 (else inconclusive) AND lower > 0 for retrieved_task - placebo and retrieved_task - mismatched_target (else dependence-sensitive)",
+      "equivalent": "lab equivalent AND -0.12 < lower and upper < 0.12 for retrieved_task - placebo (else dependence-sensitive)",
+      "negative": "lab negative AND upper(retrieved_task - placebo) < 0 (else dependence-sensitive)",
+      "inconclusive": "lab inconclusive; dependence-sensitive is inconclusive in the decision table",
+      "missing_interval": "never satisfies a condition"
+    }
+  },
+  "b122_plan": {
+    "file": "<lab>/work/haiku-fala2/textcraft-api-haiku-rt-swap-v1.plan.json",
+    "sha256_at_freeze": "0e9268afa117b4aa4d2e242eab8a60544b43b06edb2ab180a3c2737eaf24f850",
+    "preregistration_sha256": "9a7c15a7ac2392d10613bc5286129cfe00d865eb40c4e617075f2cc3efe6b57d",
+    "preregistration": "every field of the plan but critique"
+  },
+  "sets": {
+    "main_R2b1.00": {
+      "file": "data_swap/compound/units_main_R2b1.00.json",
+      "sha256": "9e7469de702d0dde3c7d9967c80e706fce53a5d6125b4afab8fb6826dd49a3ac",
+      "n": 240,
+      "stage": "main",
+      "config": "R2b1.00",
+      "max_uses": 10,
+      "min_uses": 9
+    },
+    "main_R2b1.25": {
+      "file": "data_swap/compound/units_main_R2b1.25.json",
+      "sha256": "e9730a1aa274aca83f0ff8f12244efb0bc1241fb2c31e37a6a794b086e08f8fc",
+      "n": 240,
+      "stage": "main",
+      "config": "R2b1.25",
+      "max_uses": 10,
+      "min_uses": 9
+    },
+    "main_R2b1.50": {
+      "file": "data_swap/compound/units_main_R2b1.50.json",
+      "sha256": "fe6c6d1d8cdd071dae370bcdd64d979fe5db5d40539ceebef0cd841b418d7866",
+      "n": 240,
+      "stage": "main",
+      "config": "R2b1.50",
+      "max_uses": 10,
+      "min_uses": 9
+    },
+    "p1": {
+      "file": "data_swap/compound/units_p1.json",
+      "sha256": "192fda6d9c4eb72258b5f9fdbb344a2ddb6127508e0a16dd9f2e5bbdeafefdf6",
+      "n": 40,
+      "stage": "p1",
+      "config": "R2b1.25",
+      "max_uses": 2,
+      "min_uses": 1
+    },
+    "p2_R2b1.00": {
+      "file": "data_swap/compound/units_p2_R2b1.00.json",
+      "sha256": "8b3f6d9317e2067dea27c9df19e4213182abb50295b212dcd42815323998719b",
+      "n": 40,
+      "stage": "p2",
+      "config": "R2b1.00",
+      "max_uses": 4,
+      "min_uses": 3
+    },
+    "p2_R2b1.50": {
+      "file": "data_swap/compound/units_p2_R2b1.50.json",
+      "sha256": "71783c1dc2441cea1f0251d3600898c468190a26e8cf3bfc457f6fa0ac032ba1",
+      "n": 40,
+      "stage": "p2",
+      "config": "R2b1.50",
+      "max_uses": 4,
+      "min_uses": 3
+    }
+  },
+  "bound_sha256": {
+    "textcraft_m5/__init__.py": "7fd9aa4b481f6778877605936f97cbf22b6bbaafd0132ae5947ef39480a38fec",
+    "textcraft_m5/agent.py": "fb2f4895cf08c34e8bade6b20c18c301b18c716ab314eba796c1f95d437a6b91",
+    "textcraft_m5/action_tag.py": "b58c65409bf63b262103ae877d5e699c7bb032ddcc2ced21bd543fa6cfc49f9f",
+    "textcraft_m5/arms.py": "86649311ec83645546552de649a13428dc03342e196018cb3fe16cf9fb48cf8b",
+    "textcraft_m5/env.py": "0ec24b309965d0204d9190c42c77595b67066a161e570997393339424bd9724a",
+    "textcraft_m5/instrument_render.py": "1337945929ce377df52d6527b916f423a10da0f58a479deeecb18faf4cdaabce",
+    "textcraft_m5/pins.py": "934338de51c5c1149eb1d9aa319e9e21164d2d3adc18318f6e7fef07611c51a5",
+    "textcraft_m5/pool.py": "4e1a5868a2f10d489219dd14bb1fa993229e97153dc6a85632019d474fb04dbb",
+    "textcraft_m5/recipes.py": "6bcda53e69575cfcc56bef48f36705197e86c770f3aa5558749ceacb8cb92f89",
+    "textcraft_m5/solver.py": "deb601fbd498fa50063a80da107ea140e2d50cfe4cc7d5a55ccfb8fa5277d905",
+    "instrument/placebo.txt": "4b6d02432ff4e0db6c6a312cbab11f09c8e943584be1ed4cc0c3472f53ea7cea",
+    "textcraft_api/__init__.py": "71ff6921e43f5100c0549574aab724de78293801d7d3c802f53a8e0650d95ad1",
+    "textcraft_api/agent.py": "37c616b4d066493406eb0121404530d7e740c3bb7b2d4807b2a8b5a6d516667b",
+    "textcraft_api/anthropic_client.py": "fb4a55bef7e92c7f06b0323516ac54f2f0794a506780411bb89c91ad58d97167",
+    "textcraft_api/tokenizer.py": "7ab640c6b60f50d13211b7a545de996de5ead6fbcb1124516561505572e5fdf7",
+    "instrument/qwen3_tokenizer.json": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+    "textcraft_api/compound.py": "ec80cec410d85e4ac316bf8f1c03cf3330bf638db2a87b41e296ea2eca02df9e",
+    "textcraft_api/compound_agent.py": "8d52c7f3ad8acfb3befb98708fccf45bd01170851bcb9fb3f2abd5d3445c1f1a",
+    "textcraft_api/swap_pool.py": "315c0713039c4af75d77a92f21cf3b1aadc7134d8beb132001b27bf23ba6ee30",
+    "textcraft_api/swap_units.py": "47735a95bad9ba031be25164c7e76ac9ed81b897d3387dcf786e52765c360a83",
+    "textcraft_api/swap_arms.py": "0e0193bb04b915c872bbdad9461a23de6bbf44df5b7ac92fc551c1f635a266b0",
+    "textcraft_api/swap_agent.py": "a3d1075063d02f84748653fb663b7cec5ab8c6b3f1c950ce6f1891295073c0a7",
+    "data_swap/units.json": "37f8d01a6a7749fbc646501a8e1d5790c645e46dfe289dcc44e56ca8b5bebf9a",
+    "data_swap/main_units.json": "fcfeffa718098975da0f9bca6da6902ad7c52a14d9f8fffb7d16ff21798a42be",
+    "data_swap/pilot_units.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "data_swap/families.json": "4d8e8acc39b0f4e1aeb921b00607be1d12bc44a5c18111eb3a3d322675dac3d5",
+    "data_swap/bank.jsonl": "feb4b6909ad280e30c140c3f654f27782ba991e5a87a9c08bc8d82ebc562f047",
+    "data_swap/pilot_walkthroughs.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data_swap/pool_manifest.json": "780a5f9965de77b9935aa2be2e273950ba8f08509e81d09e1ce9fe3528473934",
+    "data_swap/swap_manifest.json": "56161ed1a30c64ed195603c60d1d548b1b0891e55d9f955023263405f0cb8279",
+    "data_swap/compound/manifest.json": "6205104f632543f2b455e6acc158bbbab7f9da4e813fb3f2155d75961c2c087e",
+    "textcraft_api/swap_envelope.py": "8cbfaeb445747763a6c86797e43813a7281a698258b2a816861dee0f1662fdd3",
+    "textcraft_api/swap_analysis.py": "221bb6e8a8ac83e10da2e54fce4b67a0339dcd53afb9fe342d7c6d29725e5d84",
+    "textcraft_api/compound_analysis.py": "e945e4bf09d276381540ed8edd1c59436262489e0c0fdbb2aa31b34753f8e110",
+    "textcraft_api/compound_envelope.py": "fd9d18159a30b79b05c7c0f422978e644182b9b4744d48f4fc906e5dc1d70322",
+    "textcraft_api/make_envelope.py": "f55f96f551f42d06ee39e0958b66c7a0d88836f41423c78f598bd7da6425fb8b",
+    "instrument/swap_block_check.json": "12ef4e779f82516d4296e9b87527e3adab152a2c4b4668f31b9ec5f513a1f850"
+  },
+  "evaluator": "python -X utf8 -m textcraft_api.swap_envelope --root . --recipes <dir> --python <py> --pilot-records {raw} --envelope {envelope} --queue-next",
+  "exit_codes": {
+    "0": "GO, envelope written",
+    "1": "NO-GO",
+    "2": "error (retried by the lab)",
+    "3": "round 2 queued as c<k+1> (lab state next_stage)",
+    "4": "round 2 due, not queued (no --queue-next; manual use)"
+  }
+}
