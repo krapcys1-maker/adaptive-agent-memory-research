@@ -180,9 +180,10 @@ def analyse(recs: list) -> dict:
     out["wins_by_type"] = {f"{lim} steps": by_type(tab, repeats) for lim, tab in tabs.items()}
     out["length_against_matching_pair"] = {}
     for arm in ("placebo", "random_same_type"):
-        d = [abs(r["metrics"]["block_length_diff"]) for r in recs if r["arm"] == arm]
+        d = [abs(r["metrics"]["block_length_diff"]) for r in recs if r["arm"] == arm
+             and split(r["unit"])[0] <= repeats and split(r["unit"])[1] in tabs[20]]
         if d:
-            out["length_against_matching_pair"][arm] = {"largest": max(d), "share_over_3_percent":
+            out["length_against_matching_pair"][arm] = {"episodes_counted": len(d), "largest": max(d), "share_over_3_percent":
                                                         round(sum(x > 0.03 for x in d) / len(d), 4)}
     return out
 
@@ -236,14 +237,18 @@ def main(argv=None) -> int:
         return 0
     recs, card = C.V.read_jsonl(a.records), json.load(open(a.card, encoding="utf-8"))
     try:
+        if open(a.records + ".card", encoding="utf-8").read().strip() != C.R.sha256(a.card):
+            raise ValueError("the records belong to another card")
         check_records(recs, card, C.V.read_jsonl(a.records + ".replay.jsonl"))
-    except (ValueError, KeyError) as e:
+    except (ValueError, KeyError, OSError) as e:
         sys.exit(f"no report: {e}")
     have, given_up = {C.V.key(r) for r in recs}, C.V.used_up(a.records)
     jobs = {C.V.key(j) for j in C.jobs_for(C.units(), list(ARMS))}
     left = {"given_up_after_3_errors": len(given_up - have), "never_finished": len(jobs - have - given_up),
-            "starts_without_an_end": len(C.V.read_jsonl(a.records + ".started.jsonl")) - len(recs)
-            - len(C.V.read_jsonl(a.records + ".errors.jsonl"))}
+            "starts_without_an_end": None}                       # None: the log of starts is not there
+    starts = C.V.read_jsonl(a.records + ".started.jsonl")
+    if starts:
+        left["starts_without_an_end"] = len(starts) - len(recs) - len(C.V.read_jsonl(a.records + ".errors.jsonl"))
     if left["never_finished"] and not a.stopped:
         sys.exit(f"{left['never_finished']} jobs were neither played nor given up: finish the run or give --stopped")
     out = {"model": card["settings"]["model"], "gpu": card["gpu"], "stopped": a.stopped, "jobs": left, **analyse(recs)}

@@ -23,7 +23,7 @@ We publish the result whatever it is. No claim is dropped, added or reworded aft
 | | First | Second | Won within |
 |---|---|---|---|
 | 1 | two walkthroughs with the most similar goals (`retrieved_task`) | nothing in memory (`none`) | 20 steps |
-| 2 | `retrieved_task` | neutral filler of the same length (`placebo`) | 20 steps |
+| 2 | `retrieved_task` | neutral filler of about the same length (`placebo`) | 20 steps |
 | 3 | `retrieved_task` | two random walkthroughs of the same task type (`random_same_type`) | 20 steps |
 | 4 | `retrieved_task` | `none` | 50 steps, the whole game |
 
@@ -103,30 +103,32 @@ So the run can miss a difference of 5 points. "Open" does not mean "no differenc
 - The interval is the wider of two: one treats games as independent, the other groups them by room.
 - The report takes one model at a time and checks every record against this plan. Every episode is replayed from its
   actions without a model. If one does not give the same result, there is no report.
-- Some games start with the goal's object listed in two places and can report a win without the object being put down
-  (7 of 285). They stay in the main result, and we also show each claim without them.
+- In 7 of the 285 games the start state lists one object of the goal's kind in two places. In earlier runs some games
+  with this oddity reported a win although the object was never put down. The 7 games stay in the main result, and we
+  also show each claim without them.
 - We also show each claim with every task type counted the same.
 - As description only, at 20 and 50 steps: filler − nothing, random − nothing, random − filler, matching − filler,
   matching − random, without the pairs that are claims; and wins by task type.
 
 **Which repeats count.** The first ones, as long as each has at least 97% of the 285 games with all four conditions.
-Only games that are complete in all of these repeats enter. A third repeat that is cut off is therefore left out and
-the first two are used. If not even the first repeat is that complete, its complete games are used. Below 150 games there
+97% means at least 277 games. Only games that are complete in all of these repeats enter. A third repeat that stops
+before 277 complete games is left out, and the first two are used. If not even the first repeat is that complete, its complete games are used. Below 150 games there
 is no verdict.
 
 **If a run has to stop early** (time, money or hardware, never because of the results): nobody looks at wins before it
 stops, and the report names the reason.
 
-**Technical failures.** An episode that ends in an error of its own is played again when the run is resumed, at most
-three times in all, and is then given up. Failures of the server and interrupted starts do not use up these tries. The
-report counts the episodes that were given up, never finished, or interrupted.
+**Technical failures.** An answer is requested up to four times. If that fails, the episode ends as an error and is
+played again when the run is resumed. If the server answers its health check right after the error, the error uses up
+one of three tries; after three the episode is given up. If the server does not answer, the try is not used up. The
+report counts the episodes that were given up or never finished, and the interrupted starts.
 
 ## Run it
 
 ```sh
 cd tools/alfworld_ladder/rule_v2/src
 export LADDER_VLLM=http://127.0.0.1:8000 LADDER_MODEL=Qwen/Qwen3.5-9B      # or Qwen/Qwen3-4B-Instruct-2507-FP8
-export LADDER_SERVER_INFO=server.json    # needed for Qwen3.5-9B: gpu, model, revision, sha256, args, versions of the live server
+export LADDER_SERVER_INFO=server.json    # needed for Qwen3.5-9B, see make_card
 python confirm_agent.py batch --out batch.jsonl
 python confirm_agent.py card --batch batch.jsonl --out card.json           # once, with the server running
 python confirm_agent.py run --batch batch.jsonl --card card.json --out records.jsonl --data-root $ALFWORLD_DATA/json_2.1.1
@@ -135,4 +137,6 @@ python confirm_analysis.py report --records records.jsonl --card card.json
 ```
 
 The same `run` command resumes. Its exit code is 0 when every job has a record, 7 when the only ones missing were given
-up, 6 when it should be started again, and 3 when the server failed.
+up, 6 when it should be started again, 5 after a stop on request, and 3 when the server failed or many episodes failed
+in a row. `server.json` has to be written again from the live server before every start. The run refuses a second process
+on the same files, records of another card, and game files of another ALFWorld archive.

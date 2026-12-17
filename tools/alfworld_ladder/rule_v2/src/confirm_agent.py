@@ -5,7 +5,7 @@ games. Arms: `none`, `placebo`, `random_same_type`, `retrieved_task`. A game is 
 the unit prefix `cf<r>~`, which gives every answer another sampling seed. The shown walkthroughs stay the same.
 
     python confirm_agent.py pool --out games.json                           # how the list of games was drawn
-    python confirm_agent.py states --data-root $ALFWORLD_DATA/json_2.1.1    # goals and start places, CPU
+    python confirm_agent.py states --out games.json --data-root $ALFWORLD_DATA/json_2.1.1    # goals and start places
     python confirm_agent.py blocks --tokenizer <model folder>/tokenizer.json --out ../data/confirm_blocks.csv
     python confirm_agent.py batch --out batch.jsonl
     python confirm_agent.py card|run|status|replay ...                      # as in relevance_agent.py
@@ -38,13 +38,15 @@ GAMES = os.path.join(DATA, "confirm_games.json")          # [{task, goal, target
 TABLE = os.path.join(DATA, "confirm_blocks.csv")
 UNUSED = os.path.join(DATA, "confirm_unused.txt")         # train games that no study of ours played, showed or reserved
 REPEATS = 3
+VLLM = "0.33.0"
+FILES_SHA256 = "c3abcf9076e3c8a90f528362fa1fa1705f392addc63eff239db1b84ea553f7df"  # the 285 game files: another ALFWorld archive is refused
 FIXED = {"prompt": "v6", "t_star": 20, "max_steps": 50, "temperature": 0.7, "max_tokens": 2048, "min_tokens": 8}
 # the two models of the plan: revision, digests of the weight files, and what the server must have been started with
 MODELS = {
     "Qwen/Qwen3-4B-Instruct-2507-FP8": {
         "revision": "8591804019c8b22094c3b5b4454e0edc05dffc98",
         "sha256": {"model.safetensors": "b6154d74332140fd6dfbfbe70bbb3650dd6955861132bd59dda6789e6322b485"},
-        "server_args": []},
+        "server_args": {}},
     "Qwen/Qwen3.5-9B": {
         "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
         "sha256": {
@@ -56,7 +58,7 @@ MODELS = {
                 "7ec36ba3a4176a44c3c0876ad80c56a2f70c84bf008d82e9501df642f17dadec",
             "model.safetensors-00004-of-00004.safetensors":
                 "b62b0c4cd7e44edee103ee8f4fe225f246d5e768e07bfd5f25b63a8aa1fdd0c6"},
-        "server_args": ["--language-model-only", '{"enable_thinking": false}', "--max-model-len", "16384"]},
+        "server_args": {"--max-model-len": "16384", "--default-chat-template-kwargs": '{"enable_thinking": false}'}},
 }
 GAMES_SHA256 = "1d74f82738f7ef74212a74d84da2753f6c7397de9e0ff70cacde9dd4b5b3a52f"
 TABLE_SHA256 = "8868270cbf343dd1bd385bcf6a86353394b1f4878fadd9af1d51bd184c082067"
@@ -215,10 +217,45 @@ def record_digest(rec: dict) -> str:
     return hashlib.sha256(json.dumps(rec, sort_keys=True).encode()).hexdigest()
 
 
+def check_files(data_root: str) -> None:
+    h = hashlib.sha256()
+    for t in units():
+        h.update(R.sha256(os.path.join(data_root, *t.split("/"), "game.tw-pddl")).encode())
+    if h.hexdigest() != FILES_SHA256:
+        raise ValueError(f"the game files in {data_root} are not the ones of the plan ({h.hexdigest()})")
+
+
+def cmd_run(a) -> int:
+    """The unchanged run, for one process at a time and one card per set of output files: the records, the errors and
+    the log of starts belong to the card whose digest is in <out>.card."""
+    import fcntl
+    try:
+        check_files(a.data_root)
+        lock = open(a.out + ".lock", "w")                       # released when this process ends
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        mine, mark = R.sha256(a.card), a.out + ".card"
+        if os.path.exists(mark):
+            if open(mark, encoding="utf-8").read().strip() != mine:
+                raise ValueError(f"{a.out} belongs to another card: use a new file")
+        elif any(os.path.exists(a.out + x) for x in V.LOGS):
+            raise ValueError(f"{a.out} or its logs exist without their card: use a new file")
+        else:
+            with open(mark, "w", encoding="utf-8") as f:
+                f.write(mine + "\n")
+    except BlockingIOError:
+        sys.exit(f"config error: another process is writing {a.out}")
+    except (ValueError, OSError) as e:
+        sys.exit(f"config error: {e}")
+    return _RUN(a)
+
+
 def cmd_replay(a) -> int:
     """The unchanged replay; then every line gets the digest of the record it belongs to."""
-    code = _REPLAY(a)
-    recs, path = V.read_jsonl(a.records), a.records + ".replay.jsonl"
+    check_files(a.data_root)
+    before, path = [record_digest(r) for r in V.read_jsonl(a.records)], a.records + ".replay.jsonl"
+    code, recs = _REPLAY(a), V.read_jsonl(a.records)
+    if [record_digest(r) for r in recs] != before:
+        raise ValueError("the records changed during the replay")
     done = V.read_jsonl(path)
     if [(r["unit"], r["arm"]) for r in recs] != [(r["unit"], r["arm"]) for r in done]:
         raise ValueError("the replay does not follow the records")
@@ -228,7 +265,7 @@ def cmd_replay(a) -> int:
 
 
 # The relevance runner looks these up when it runs, in this private copy only.
-R_UNITS, _CHECK, _LOAD, _REPLAY = R.units, V.check_instrument, V.load_table, V.cmd_replay
+R_UNITS, _CHECK, _LOAD, _REPLAY, _RUN = R.units, V.check_instrument, V.load_table, V.cmd_replay, V.cmd_run
 R.units = units
 V.PROGRAM, V.TABLE, V.TABLE_SHA256, V.ALL_ARMS = PROGRAM, TABLE, TABLE_SHA256, ARMS
 V.PINS = {**{k: v for k, v in V.PINS.items() if not k.endswith("relevance_blocks.csv")},
@@ -236,34 +273,45 @@ V.PINS = {**{k: v for k, v in V.PINS.items() if not k.endswith("relevance_blocks
 V.load_table = lambda path=TABLE: _LOAD(path)
 V.check_jobs, V.check_instrument, V.table_rows = check_jobs, check_instrument, table_rows
 V.RANDOM_ARMS = ("random_same_type",)
-V.cmd_replay = cmd_replay
+V.cmd_replay, V.cmd_run = cmd_replay, cmd_run
 _make_card, _check_card = V.make_card, V.check_card
 
 
 def make_card(a, runner: str) -> dict:
     """The card of the relevance runner, for one of the two models of the plan and its fixed settings only. If the
     server runs on another machine, this process sees neither its GPU nor its weight files: LADDER_SERVER_INFO names a
-    JSON file written there from the live server, with `gpu`, `model`, `revision`, `sha256` and `args`."""
+    JSON file written there from the live server, with `gpu`, `gpu_id`, `model`, `revision`, `sha256`, `args` and
+    `versions`. It has to be written again before every start."""
     model = A.CFG["model"]
     if model not in MODELS:
         raise ValueError(f"the plan has no model {model}")
     want, now = MODELS[model], V.settings(a)
     if {k: now[k] for k in FIXED} != FIXED:
         raise ValueError(f"the plan fixes {FIXED}, this run has {now}")
+    if os.environ.get("LADDER_EPISODE_TIMEOUT"):
+        raise ValueError("unset LADDER_EPISODE_TIMEOUT: a short limit would remove long, mostly lost games")
     card = {**_make_card(a, runner), "confirm_agent_sha256": R.sha256(os.path.abspath(__file__)),
             "games_sha256": GAMES_SHA256, "server": None}
     if card["served_models"] != [model]:
         raise ValueError(f"the server offers {card['served_models']}, not {model}")
+    if card["vllm_version"] != VLLM:
+        raise ValueError(f"the plan fixes vLLM {VLLM}, the server has {card['vllm_version']}")
     path = os.environ.get("LADDER_SERVER_INFO")
     if path:
         info = json.load(open(path, encoding="utf-8"))
         if info["model"] != model:
             raise ValueError(f"{path} describes {info['model']}, the run uses {model}")
-        card.update(gpu=info["gpu"], server={k: info[k] for k in ("gpu", "args", "versions")},
+        seen = (card["weights"] or {}).get("sha256")
+        if seen and seen != info["sha256"]:
+            raise ValueError(f"{path} is out of date: the model files here have other digests")
+        card.update(gpu=info["gpu"], server={k: info[k] for k in ("gpu", "gpu_id", "args", "versions")},
                     weights={**(card["weights"] or {}), "sha256": info["sha256"], "revision": [info["revision"]]})
-        missing = [x for x in want["server_args"] if x not in info["args"]]
-        if missing:
-            raise ValueError(f"the server was started without {missing}")
+        args = info["args"]
+        for flag, value in want["server_args"].items():
+            if [args[i + 1:i + 2] for i, x in enumerate(args) if x == flag] != [[value]]:
+                raise ValueError(f"the server must be started with {flag} {value} once")
+        if [x for x in args if x.startswith(("--quantization", "-q", "--dtype"))]:
+            raise ValueError("the plan uses the precision stored in the model: no --dtype, no --quantization")
     elif want["server_args"]:
         raise ValueError(f"{model} needs LADDER_SERVER_INFO, so that the way the server was started is checked")
     w = card["weights"] or {}
@@ -296,7 +344,7 @@ def main(argv=None) -> int:
         s.set_defaults(f=cmd_pool)
         s = sub.add_parser("states")
         s.add_argument("--data-root", required=True)
-        s.add_argument("--out", default=GAMES)
+        s.add_argument("--out", required=True, help="the file `pool` wrote; compare the result with the frozen list")
         s.set_defaults(f=cmd_states)
         s = sub.add_parser("batch")
         s.add_argument("--out", required=True)
@@ -306,7 +354,7 @@ def main(argv=None) -> int:
         return a.f(a)
     if argv and argv[0] != "replay" and argv[0] != "status":
         V._STATES.update({g["task"]: {"target": g["target"], "holding": g["holding"]} for g in games()})
-    if argv and argv[0] in ("run", "card") and "--max-steps" not in argv:
+    if argv and argv[0] in ("run", "card") and not any(x.startswith("--max") and "steps" in x for x in argv):
         argv += ["--max-steps", "50"]
     return V.main(argv)
 

@@ -156,6 +156,9 @@ def test_a_run_that_stops_early_keeps_its_full_repeats():
     assert (out["repeats_counted"], out["games"]) == (2, 285) and out["claims"][0]["verdict"] == "confirmed"
     out = S.analyse(recs[:-1])
     assert (out["repeats_counted"], out["games"]) == (3, 284)
+    for n, want in ((276, 2), (277, 3)):
+        part = [r for r in recs if S.split(r["unit"])[0] < 3 or S.split(r["unit"])[1] in C.units()[:n]]
+        assert S.full_repeats(part, 285) == want
     some = [r for r in recs if S.split(r["unit"])[0] < 2 and S.split(r["unit"])[1] in C.units()[:149]]
     assert S.analyse(some)["claims"][0]["verdict"] == "too few games, no verdict"
 
@@ -194,14 +197,17 @@ def test_records_must_be_of_this_plan_model_and_replay():
 
 
 def test_report_needs_a_reason_for_an_unfinished_run(tmp_path):
-    def go(recs, errors=(), extra=()):
+    def go(recs, errors=(), extra=(), mark=None):
         p = tmp_path / "r.jsonl"
         for suffix, rows in (("", recs), (".replay.jsonl", replay(recs)), (".errors.jsonl", errors)):
             (tmp_path / f"r.jsonl{suffix}").write_text("".join(json.dumps(x) + "\n" for x in rows), encoding="utf-8")
         (tmp_path / "c").write_text(json.dumps(card()), encoding="utf-8")
+        (tmp_path / "r.jsonl.card").write_text(mark or C.R.sha256(str(tmp_path / "c")), encoding="utf-8")
         return S.main(["report", "--records", str(p), "--card", str(tmp_path / "c"), *extra])
     recs = records(BEST)
     assert go(recs) == 0
+    with pytest.raises(SystemExit):
+        go(recs, mark="of another card")
     with pytest.raises(SystemExit):
         go(recs[:-1])
     assert go(recs[:-1], extra=("--stopped", "time")) == 0
@@ -219,11 +225,12 @@ def test_weights_give_every_type_the_same_share():
 
 def test_card_checks_the_machine_that_runs_the_model(tmp_path, monkeypatch):
     want, path = C.MODELS[NINE], tmp_path / "info.json"
-    good = {"model": NINE, "revision": want["revision"], "sha256": want["sha256"], "gpu": "far card", "versions": {},
-            "args": ["--seed", "0", *want["server_args"]]}
+    good = {"model": NINE, "revision": want["revision"], "sha256": want["sha256"], "gpu": "far card", "gpu_id": "a", "versions": {},
+            "args": ["--seed", "0", *[x for kv in want["server_args"].items() for x in kv]]}
     monkeypatch.setitem(C.A.CFG, "model", NINE)
     monkeypatch.setattr(C, "_make_card", lambda a, r: {"gpu": "local card", "weights": {"root": "/far/model"},
-                                                       "served_models": [NINE]})
+                                                       "served_models": [NINE], "vllm_version": live["vllm"]})
+    live = {"vllm": "0.33.0"}
     args = type("Args", (), {"prompt": "v6", "max_steps": 50, "t_star": 20})()
     monkeypatch.delenv("LADDER_SERVER_INFO", raising=False)
     with pytest.raises(ValueError):
@@ -232,7 +239,8 @@ def test_card_checks_the_machine_that_runs_the_model(tmp_path, monkeypatch):
     path.write_text(json.dumps(good), encoding="utf-8")
     made = C.make_card(args, "x")
     assert made["gpu"] == "far card" and made["weights"]["sha256"] == want["sha256"]
-    for change in ({"model": "other"}, {"revision": "abc"}, {"sha256": {"w": "1"}}, {"args": ["--seed", "0"]}):
+    for change in ({"model": "other"}, {"revision": "abc"}, {"sha256": {"w": "1"}}, {"args": ["--seed", "0"]},
+                   {"args": good["args"] + ["--dtype", "float16"]}, {"args": good["args"] + good["args"]}):
         path.write_text(json.dumps({**good, **change}), encoding="utf-8")
         with pytest.raises(ValueError):
             C.make_card(args, "x")
@@ -240,13 +248,22 @@ def test_card_checks_the_machine_that_runs_the_model(tmp_path, monkeypatch):
     args.max_steps = 20
     with pytest.raises(ValueError):
         C.make_card(args, "x")
+    args.max_steps, live["vllm"] = 50, "0.34.0"
+    with pytest.raises(ValueError):
+        C.make_card(args, "x")
+    live["vllm"] = "0.33.0"
+    monkeypatch.setenv("LADDER_EPISODE_TIMEOUT", "60")
+    with pytest.raises(ValueError):
+        C.make_card(args, "x")
+    monkeypatch.delenv("LADDER_EPISODE_TIMEOUT")
     args.max_steps, args.card = 50, str(tmp_path / "card.json")
     monkeypatch.setattr(C, "_check_card", lambda a, r: None)
     pathlib.Path(args.card).write_text(json.dumps(made), encoding="utf-8")
     C.check_card(args, "x")
-    path.write_text(json.dumps({**good, "gpu": "another card"}), encoding="utf-8")
-    with pytest.raises(ValueError):
-        C.check_card(args, "x")
+    for change in ({"gpu": "another card"}, {"gpu_id": "b"}):
+        path.write_text(json.dumps({**good, **change}), encoding="utf-8")
+        with pytest.raises(ValueError):
+            C.check_card(args, "x")
 
 
 @pytest.mark.parametrize("n", ["0", "-1", "286"])
@@ -259,3 +276,31 @@ def test_a_wrong_number_of_test_games_writes_nothing(tmp_path, n):
 def test_episodes_can_be_sent_to_the_worker_pool():
     assert pickle.loads(pickle.dumps(C.V.episode)) is C.V.episode
     assert pickle.loads(pickle.dumps(C.V.replay_one)) is C.V.replay_one
+
+
+def test_run_refuses_files_of_another_card_and_a_second_process(tmp_path, monkeypatch):
+    fcntl = pytest.importorskip("fcntl")
+    monkeypatch.setattr(C, "check_files", lambda root: None)
+    monkeypatch.setattr(C, "_RUN", lambda a: 0)
+    a = type("Args", (), {"data_root": "x", "out": str(tmp_path / "r"), "card": str(tmp_path / "c")})()
+    (tmp_path / "c").write_text("one", encoding="utf-8")
+    (tmp_path / "r.errors.jsonl").write_text("", encoding="utf-8")
+    with pytest.raises(SystemExit):
+        C.cmd_run(a)                                            # logs of an earlier run without a card
+    (tmp_path / "r.errors.jsonl").unlink()
+    assert C.cmd_run(a) == 0 and C.cmd_run(a) == 0
+    with open(a.out + ".lock", "w") as other:
+        fcntl.flock(other, fcntl.LOCK_EX)
+        with pytest.raises(SystemExit):
+            C.cmd_run(a)
+    (tmp_path / "c").write_text("two", encoding="utf-8")
+    with pytest.raises(SystemExit):
+        C.cmd_run(a)
+
+
+def test_other_game_files_are_refused(tmp_path):
+    for t in C.units():
+        (tmp_path / t).mkdir(parents=True)
+        (tmp_path / t / "game.tw-pddl").write_text("another archive", encoding="utf-8")
+    with pytest.raises(ValueError):
+        C.check_files(str(tmp_path))
