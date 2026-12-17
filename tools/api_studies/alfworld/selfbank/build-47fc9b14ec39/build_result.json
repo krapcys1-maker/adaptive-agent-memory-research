@@ -1,0 +1,130 @@
+{
+  "decision": "GO",
+  "reasons": [],
+  "validity": {
+    "records": 350,
+    "planned": 350,
+    "missing": 0,
+    "missing_share": 0.0,
+    "answers": 7368,
+    "refusals": 1,
+    "refusal_share": 0.0001,
+    "untagged_not_truncated_per_step": 0.0
+  },
+  "ceiling": {
+    "t_star": 30,
+    "band": [
+      0.15,
+      0.85
+    ],
+    "estimate": 0.7404,
+    "per_type_won_within_t_star": {
+      "look_at_obj_in_light": 0.74,
+      "pick_and_place_simple": 0.9667,
+      "pick_clean_then_place_in_recep": 0.8167,
+      "pick_cool_then_place_in_recep": 0.6833,
+      "pick_heat_then_place_in_recep": 0.3667,
+      "pick_two_obj_and_place": 0.8667
+    },
+    "weights": {
+      "pick_clean_then_place_in_recep": 53,
+      "pick_two_obj_and_place": 53,
+      "look_at_obj_in_light": 50,
+      "pick_cool_then_place_in_recep": 49,
+      "pick_heat_then_place_in_recep": 49,
+      "pick_and_place_simple": 46
+    },
+    "inside": true
+  },
+  "replayed": true,
+  "successes": 291,
+  "success_share": 0.8314,
+  "per_type": {
+    "look_at_obj_in_light": {
+      "records": 50,
+      "successes": 44,
+      "won_within_t_star": 37,
+      "transitions": 44,
+      "low_coverage": false,
+      "stage2_games": 50
+    },
+    "pick_and_place_simple": {
+      "records": 60,
+      "successes": 59,
+      "won_within_t_star": 58,
+      "transitions": 59,
+      "low_coverage": false,
+      "stage2_games": 46
+    },
+    "pick_clean_then_place_in_recep": {
+      "records": 60,
+      "successes": 54,
+      "won_within_t_star": 49,
+      "transitions": 54,
+      "low_coverage": false,
+      "stage2_games": 53
+    },
+    "pick_cool_then_place_in_recep": {
+      "records": 60,
+      "successes": 50,
+      "won_within_t_star": 41,
+      "transitions": 50,
+      "low_coverage": false,
+      "stage2_games": 49
+    },
+    "pick_heat_then_place_in_recep": {
+      "records": 60,
+      "successes": 26,
+      "won_within_t_star": 22,
+      "transitions": 26,
+      "low_coverage": false,
+      "stage2_games": 49
+    },
+    "pick_two_obj_and_place": {
+      "records": 60,
+      "successes": 58,
+      "won_within_t_star": 52,
+      "transitions": 58,
+      "low_coverage": false,
+      "stage2_games": 53
+    }
+  },
+  "transitions": 291,
+  "not_adopted": {
+    "actions_truncated": [],
+    "replay_mismatch": []
+  },
+  "not_adopted_share": 0.0,
+  "low_coverage_types": [],
+  "transitions_won_after_t_star": 32,
+  "stage2_units": 300,
+  "won_step": {
+    "median": 11,
+    "max": 47
+  },
+  "all_admissible": 146,
+  "model": "claude-haiku-5-5",
+  "rule_sha256": "19c880778bfb0f0edbcb1bc2d3520e0a82908610149eec9483c4fc2821ff7ca6",
+  "records_sha256": "47fc9b14ec39bc5a124910666e91164dc905a381004e97f24b16bfc131663a7b",
+  "n_build_games": 350,
+  "records": "<lab>/runs/ALFWORLD-API-HAIKU-SELFBANK-BUILD/c1/raw.jsonl",
+  "self_bank_file": "self_bank.jsonl",
+  "self_bank_sha256": "08a7169fe92048c96bb9d096315a95407a1509f36a3473185c05fd41f8765388",
+  "stage2_units_file": "stage2_units.json",
+  "stage2_units_sha256": "122c6b1021d7b67913c1e52ad339a43be40a8d9d6a37b6bca4af7ace8f622c01",
+  "block_check": {
+    "file": "block_check.json",
+    "sha256": "4c63bae227ca6690cefdccebcd247c4089439da63e628637cf323c089ea3a286",
+    "memory_tokens_mean": 759.1,
+    "block_length_diff_max_abs": 0.0138,
+    "violations": 0,
+    "games_with_a_cut_item": 296,
+    "steps_shown_mean": 12.88,
+    "steps_total_mean": 29.8,
+    "items_cut_share": 0.9,
+    "noop_steps_dropped": 1187,
+    "items_first_pickup_lost_share": 0.22,
+    "blocks_with_filler_items": 260,
+    "filler_items_mean": 1.49
+  }
+}

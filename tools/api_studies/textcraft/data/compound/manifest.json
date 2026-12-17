@@ -1,0 +1,288 @@
+{
+ "schema": "textcraft-api-compound-units/1",
+ "gen": {
+  "salt": "textcraft-api-compound-v1",
+  "depths": [
+   3,
+   4
+  ],
+  "cal_fraction": 0.3,
+  "n_distractors": 30,
+  "base_factor": "1.25",
+  "n_s1_per_rung": 20,
+  "n_extra": 20,
+  "n_s2": 40,
+  "n_main": 300,
+  "max_uses": null,
+  "step_cap": 80,
+  "max_draws": 400
+ },
+ "recipes_sha256": "b5239e6b6838c945174e763e8c7b654cfff0cbc5eb030f49dd7bb131a7eb5caf",
+ "pool_manifest_sha256": "388ec3992de53e01fb5e48a9b7dcbc4611324aabc2ae306d0ede18fe2c1edd50",
+ "targets": {
+  "calibration": [
+   "barrel",
+   "black bed",
+   "blue banner",
+   "blue bed",
+   "composter",
+   "cyan carpet",
+   "dispenser",
+   "enchanting table",
+   "granite slab",
+   "jack o lantern",
+   "light blue carpet",
+   "lime bed",
+   "lime concrete powder",
+   "lodestone",
+   "mossy stone brick wall",
+   "orange banner",
+   "pink banner",
+   "polished diorite slab",
+   "polished granite stairs",
+   "purple bed",
+   "rabbit stew",
+   "red carpet",
+   "repeater",
+   "warped pressure plate",
+   "warped sign"
+  ],
+  "main": [
+   "andesite stairs",
+   "andesite wall",
+   "black carpet",
+   "blue carpet",
+   "bookshelf",
+   "brown banner",
+   "brown bed",
+   "carrot on a stick",
+   "chest minecart",
+   "chiseled nether bricks",
+   "crimson door",
+   "crimson sign",
+   "crossbow",
+   "cyan bed",
+   "dark prismarine slab",
+   "dark prismarine stairs",
+   "daylight detector",
+   "ender chest",
+   "gray banner",
+   "gray carpet",
+   "gray stained glass",
+   "gray stained glass pane",
+   "gray wool",
+   "green banner",
+   "green bed",
+   "green carpet",
+   "hopper minecart",
+   "lantern",
+   "lectern",
+   "light blue banner",
+   "light blue bed",
+   "light gray banner",
+   "lime banner",
+   "lime carpet",
+   "lime stained glass",
+   "lime stained glass pane",
+   "lime terracotta",
+   "magenta bed",
+   "magenta carpet",
+   "mossy stone brick slab",
+   "mossy stone brick stairs",
+   "mushroom stew",
+   "pink bed",
+   "polished andesite slab",
+   "polished blackstone brick slab",
+   "polished diorite stairs",
+   "purple carpet",
+   "purple concrete powder",
+   "purple stained glass pane",
+   "purple wool",
+   "purpur pillar",
+   "red bed",
+   "shulker box",
+   "trapped chest",
+   "warped door",
+   "warped fence gate",
+   "warped slab",
+   "warped trapdoor",
+   "writable book",
+   "yellow banner"
+  ],
+  "n_calibration": 25,
+  "n_main": 60
+ },
+ "sets": {
+  "main_R2b1.25": {
+   "file": "data/compound/units_main_R2b1.25.json",
+   "sha256": "618050ac8f5321d1600b4d34b590473a9e616e5a7481f6e2246d51f95efbe585",
+   "n": 300,
+   "stage": "main",
+   "config": "R2b1.25",
+   "rejected_rule_x": {
+    "R2b1.25": 32
+   },
+   "max_uses": 10,
+   "min_uses": 10,
+   "targets_used": 60
+  },
+  "main_R2b1.50": {
+   "file": "data/compound/units_main_R2b1.50.json",
+   "sha256": "ce6f55282b289f3b5dd5a8f82a47210dc64395b87bfdf3e3a2ecf62eff125a22",
+   "n": 300,
+   "stage": "main",
+   "config": "R2b1.50",
+   "rejected_rule_x": {
+    "R2b1.50": 34
+   },
+   "max_uses": 10,
+   "min_uses": 10,
+   "targets_used": 60
+  },
+  "main_R3b1.25": {
+   "file": "data/compound/units_main_R3b1.25.json",
+   "sha256": "f5fa7f287eb9df89857f8e349dce8b3b73ed8c19f1b9b3f85f11c1bbb34177e3",
+   "n": 300,
+   "stage": "main",
+   "config": "R3b1.25",
+   "rejected_rule_x": {
+    "R3b1.25": 18
+   },
+   "max_uses": 15,
+   "min_uses": 15,
+   "targets_used": 60
+  },
+  "main_R4b1.00": {
+   "file": "data/compound/units_main_R4b1.00.json",
+   "sha256": "395f2d36f4dba2bc930d44b534fd4b7d55915a0078bf080c2e6a726d6ea8dbe9",
+   "n": 300,
+   "stage": "main",
+   "config": "R4b1.00",
+   "rejected_rule_x": {
+    "R4b1.00": 14
+   },
+   "max_uses": 20,
+   "min_uses": 20,
+   "targets_used": 60
+  },
+  "main_R4b1.25": {
+   "file": "data/compound/units_main_R4b1.25.json",
+   "sha256": "332a255c88de83d6e9b6082efd2c4c583c6b4fcf96f77031a127e8c060e8923a",
+   "n": 300,
+   "stage": "main",
+   "config": "R4b1.25",
+   "rejected_rule_x": {
+    "R4b1.25": 42
+   },
+   "max_uses": 20,
+   "min_uses": 20,
+   "targets_used": 60
+  },
+  "s1": {
+   "file": "data/compound/units_s1.json",
+   "sha256": "2c2584960781d4275516b6f013d6396e28d7b334ba17ee2d75df6b4a10ef832e",
+   "n": 60,
+   "stage": "s1",
+   "config": null,
+   "rejected_rule_x": {
+    "R2b1.25": 4,
+    "R3b1.25": 3,
+    "R4b1.25": 1
+   },
+   "max_uses": 8,
+   "min_uses": 7,
+   "targets_used": 25
+  },
+  "s2_R2b1.25": {
+   "file": "data/compound/units_s2_R2b1.25.json",
+   "sha256": "19d1af70f498889fbb45c22139a5f11f831ac5136e55dad34087b8c68f002226",
+   "n": 40,
+   "stage": "s2",
+   "config": "R2b1.25",
+   "rejected_rule_x": {
+    "R2b1.25": 11
+   },
+   "max_uses": 11,
+   "min_uses": 10,
+   "targets_used": 25
+  },
+  "s2_R2b1.50": {
+   "file": "data/compound/units_s2_R2b1.50.json",
+   "sha256": "d23842974029fa18ede45783fc59e078a428344d51f0c426438787b2b0aa2625",
+   "n": 40,
+   "stage": "s2",
+   "config": "R2b1.50",
+   "rejected_rule_x": {
+    "R2b1.50": 3
+   },
+   "max_uses": 13,
+   "min_uses": 11,
+   "targets_used": 25
+  },
+  "s2_R3b1.25": {
+   "file": "data/compound/units_s2_R3b1.25.json",
+   "sha256": "421ad017d8611afa4041df0f128a8d728d0ffe5fdd281e2e8778da1d61d7cc9f",
+   "n": 40,
+   "stage": "s2",
+   "config": "R3b1.25",
+   "rejected_rule_x": {
+    "R3b1.25": 3
+   },
+   "max_uses": 12,
+   "min_uses": 12,
+   "targets_used": 25
+  },
+  "s2_R4b1.00": {
+   "file": "data/compound/units_s2_R4b1.00.json",
+   "sha256": "e477ede3151a2e7b520604606b00c8ef66658920e04ddb905d450f123ac04c1d",
+   "n": 40,
+   "stage": "s2",
+   "config": "R4b1.00",
+   "rejected_rule_x": {
+    "R4b1.00": 5
+   },
+   "max_uses": 17,
+   "min_uses": 16,
+   "targets_used": 25
+  },
+  "s2_R4b1.25": {
+   "file": "data/compound/units_s2_R4b1.25.json",
+   "sha256": "d11300e271636e49a93933318bfab5952b580e6b321ac608c9449470e9b3bc90",
+   "n": 40,
+   "stage": "s2",
+   "config": "R4b1.25",
+   "rejected_rule_x": {
+    "R4b1.25": 4
+   },
+   "max_uses": 14,
+   "min_uses": 13,
+   "targets_used": 25
+  },
+  "x_R2b1.50": {
+   "file": "data/compound/units_x_R2b1.50.json",
+   "sha256": "d0b05bc7ef2764f323550309ded7d188f094e0e8e49275382c61c3b0b0f0020b",
+   "n": 20,
+   "stage": "x",
+   "config": "R2b1.50",
+   "rejected_rule_x": {
+    "R2b1.50": 2
+   },
+   "max_uses": 9,
+   "min_uses": 8,
+   "targets_used": 25
+  },
+  "x_R4b1.00": {
+   "file": "data/compound/units_x_R4b1.00.json",
+   "sha256": "2b1c61a33e7699607909f2f0215364eab377deba8a5391e33681e57d07c39dba",
+   "n": 20,
+   "stage": "x",
+   "config": "R4b1.00",
+   "rejected_rule_x": {
+    "R4b1.00": 1
+   },
+   "max_uses": 11,
+   "min_uses": 10,
+   "targets_used": 25
+  }
+ }
+}

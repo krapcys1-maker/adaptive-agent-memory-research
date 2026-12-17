@@ -1,0 +1,536 @@
+[
+ {
+  "unit": "textcraft/tripwire_hook",
+  "target": "tripwire hook",
+  "depth": 2,
+  "commands": [
+   "craft 3 birch fence using 4 birch planks, 2 stick",
+   "craft 1 stick using 2 bamboo",
+   "craft 1 golden carrot using 1 carrot, 8 gold nugget",
+   "craft 3 magenta carpet using 2 magenta wool",
+   "craft 2 tripwire hook using 1 acacia planks, 1 iron ingot, 1 stick",
+   "craft 1 purple banner using 6 purple wool, 1 stick",
+   "craft 4 acacia planks using 1 acacia log"
+  ]
+ },
+ {
+  "unit": "textcraft/bone_block",
+  "target": "bone block",
+  "depth": 2,
+  "commands": [
+   "craft 1 bone block using 9 bone meal",
+   "craft 3 bone meal using 1 bone",
+   "craft 1 iron hoe using 2 iron ingot, 2 stick",
+   "craft 8 pink terracotta using 1 pink dye, 8 terracotta",
+   "craft 1 granite using 1 diorite, 1 quartz",
+   "craft 1 turtle helmet using 5 scute"
+  ]
+ },
+ {
+  "unit": "textcraft/nether_brick_fence",
+  "target": "nether brick fence",
+  "depth": 2,
+  "commands": [
+   "craft 6 polished andesite slab using 3 polished andesite",
+   "craft 6 dark oak slab using 3 dark oak planks",
+   "craft 1 iron sword using 2 iron ingot, 1 stick",
+   "craft 6 nether brick fence using 2 nether brick, 4 nether bricks",
+   "craft 1 nether bricks using 4 nether brick",
+   "craft 4 mossy stone brick stairs using 6 mossy stone bricks"
+  ]
+ },
+ {
+  "unit": "textcraft/mossy_cobblestone_slab",
+  "target": "mossy cobblestone slab",
+  "depth": 2,
+  "commands": [
+   "craft 4 dark prismarine stairs using 6 dark prismarine",
+   "craft 6 jungle slab using 3 jungle planks",
+   "craft 6 stone slab using 3 stone",
+   "craft 6 mossy cobblestone slab using 3 mossy cobblestone",
+   "craft 1 mossy cobblestone using 1 cobblestone, 1 vine",
+   "craft 1 lever using 1 cobblestone, 1 stick"
+  ]
+ },
+ {
+  "unit": "textcraft/iron_helmet",
+  "target": "iron helmet",
+  "depth": 1,
+  "commands": [
+   "craft 1 iron helmet using 5 iron ingot",
+   "craft 8 lime stained glass pane using 8 glass pane, 1 lime dye",
+   "craft 8 yellow concrete powder using 4 gravel, 4 sand, 1 yellow dye",
+   "craft 6 stone slab using 3 stone",
+   "craft 6 cobblestone wall using 6 cobblestone"
+  ]
+ },
+ {
+  "unit": "textcraft/polished_blackstone_button",
+  "target": "polished blackstone button",
+  "depth": 2,
+  "commands": [
+   "craft 4 polished blackstone using 4 blackstone",
+   "craft 1 dark oak boat using 5 dark oak planks",
+   "craft 1 polished blackstone button using 1 polished blackstone",
+   "craft 4 spruce planks using 1 spruce log",
+   "craft 1 bread using 3 wheat",
+   "craft 4 smooth red sandstone stairs using 6 smooth red sandstone"
+  ]
+ },
+ {
+  "unit": "textcraft/red_dye",
+  "target": "red dye",
+  "depth": 1,
+  "commands": [
+   "craft 1 shulker box using 1 chest, 2 shulker shell",
+   "craft 1 diamond pickaxe using 3 diamond, 2 stick",
+   "craft 4 granite stairs using 6 granite",
+   "craft 1 red dye using 1 beetroot",
+   "craft 1 black banner using 6 black wool, 1 stick"
+  ]
+ },
+ {
+  "unit": "textcraft/golden_carrot",
+  "target": "golden carrot",
+  "depth": 2,
+  "commands": [
+   "craft 1 black dye using 1 ink sac",
+   "craft 9 gold nugget using 1 gold ingot",
+   "craft 1 armor stand using 1 smooth stone slab, 6 stick",
+   "craft 1 golden carrot using 1 carrot, 8 gold nugget",
+   "craft 1 bookshelf using 6 acacia planks, 3 book",
+   "craft 1 wooden axe using 3 acacia planks, 2 stick"
+  ]
+ },
+ {
+  "unit": "textcraft/redstone_block",
+  "target": "redstone block",
+  "depth": 1,
+  "commands": [
+   "craft 1 minecart using 5 iron ingot",
+   "craft 1 redstone block using 9 redstone",
+   "craft 6 oak slab using 3 oak planks",
+   "craft 1 soul lantern using 8 iron nugget, 1 soul torch",
+   "craft 3 warped fence using 2 stick, 4 warped planks"
+  ]
+ },
+ {
+  "unit": "textcraft/orange_wool",
+  "target": "orange wool",
+  "depth": 2,
+  "commands": [
+   "craft 4 end rod using 1 blaze rod, 1 popped chorus fruit",
+   "craft 1 orange wool using 1 orange dye, 1 white wool",
+   "craft 1 orange dye using 1 orange tulip",
+   "craft 8 lime stained glass using 8 glass, 1 lime dye",
+   "craft 1 golden carrot using 1 carrot, 8 gold nugget",
+   "craft 1 white wool using 4 string",
+   "craft 3 green carpet using 2 green wool"
+  ]
+ },
+ {
+  "unit": "textcraft/arrow",
+  "target": "arrow",
+  "depth": 2,
+  "commands": [
+   "craft 1 stick using 2 bamboo",
+   "craft 4 blackstone stairs using 6 blackstone",
+   "craft 4 quartz bricks using 4 quartz block",
+   "craft 4 end stone brick stairs using 6 end stone bricks",
+   "craft 1 stone shovel using 1 blackstone, 2 stick",
+   "craft 4 arrow using 1 feather, 1 flint, 1 stick"
+  ]
+ },
+ {
+  "unit": "textcraft/crimson_stairs",
+  "target": "crimson stairs",
+  "depth": 3,
+  "commands": [
+   "craft 8 orange stained glass pane using 8 glass pane, 1 orange dye",
+   "craft 4 crimson stairs using 6 crimson planks",
+   "craft 3 crimson hyphae using 4 crimson stem",
+   "craft 4 polished blackstone using 4 blackstone",
+   "craft 1 crimson button using 1 crimson planks",
+   "craft 1 diamond leggings using 7 diamond",
+   "craft 4 crimson planks using 1 crimson hyphae"
+  ]
+ },
+ {
+  "unit": "textcraft/stone_hoe",
+  "target": "stone hoe",
+  "depth": 2,
+  "commands": [
+   "craft 1 stick using 2 bamboo",
+   "craft 1 stone hoe using 2 blackstone, 2 stick",
+   "craft 8 yellow terracotta using 8 terracotta, 1 yellow dye",
+   "craft 4 polished andesite stairs using 6 polished andesite",
+   "craft 1 iron block using 9 iron ingot",
+   "craft 3 stripped warped hyphae using 4 stripped warped stem"
+  ]
+ },
+ {
+  "unit": "textcraft/gray_bed",
+  "target": "gray bed",
+  "depth": 3,
+  "commands": [
+   "craft 3 crimson sign using 6 crimson planks, 1 stick",
+   "craft 6 red nether brick slab using 3 red nether bricks",
+   "craft 1 white wool using 4 string",
+   "craft 1 gray bed using 1 gray dye, 1 white bed",
+   "craft 1 white bed using 3 acacia planks, 3 white wool",
+   "craft 1 black dye using 1 ink sac",
+   "craft 1 netherite block using 9 netherite ingot",
+   "craft 4 blackstone stairs using 6 blackstone",
+   "craft 4 acacia planks using 1 acacia log",
+   "craft 1 white dye using 1 lily of the valley",
+   "craft 2 gray dye using 1 black dye, 1 white dye"
+  ]
+ },
+ {
+  "unit": "textcraft/birch_fence_gate",
+  "target": "birch fence gate",
+  "depth": 2,
+  "commands": [
+   "craft 4 birch planks using 1 birch log",
+   "craft 1 bone block using 9 bone meal",
+   "craft 1 birch fence gate using 2 birch planks, 4 stick",
+   "craft 1 stick using 2 bamboo",
+   "craft 1 blue wool using 1 blue dye, 1 white wool",
+   "craft 1 iron sword using 2 iron ingot, 1 stick",
+   "craft 3 acacia door using 6 acacia planks"
+  ]
+ },
+ {
+  "unit": "textcraft/crimson_button",
+  "target": "crimson button",
+  "depth": 3,
+  "commands": [
+   "craft 8 gray carpet using 1 gray dye, 8 white carpet",
+   "craft 3 crimson hyphae using 4 crimson stem",
+   "craft 1 snow block using 4 snowball",
+   "craft 1 crimson button using 1 crimson planks",
+   "craft 1 green wool using 1 green dye, 1 white wool",
+   "craft 3 stripped oak wood using 4 stripped oak log",
+   "craft 4 crimson planks using 1 crimson hyphae"
+  ]
+ },
+ {
+  "unit": "textcraft/gray_dye",
+  "target": "gray dye",
+  "depth": 2,
+  "commands": [
+   "craft 2 gray dye using 1 black dye, 1 white dye",
+   "craft 4 quartz stairs using 6 chiseled quartz block",
+   "craft 6 diorite wall using 6 diorite",
+   "craft 1 minecart using 5 iron ingot",
+   "craft 1 black dye using 1 ink sac",
+   "craft 1 white dye using 1 lily of the valley",
+   "craft 3 warped fence using 2 stick, 4 warped planks"
+  ]
+ },
+ {
+  "unit": "textcraft/stone_pressure_plate",
+  "target": "stone pressure plate",
+  "depth": 1,
+  "commands": [
+   "craft 1 clay using 4 clay ball",
+   "craft 1 orange dye using 1 orange tulip",
+   "craft 3 crimson sign using 6 crimson planks, 1 stick",
+   "craft 1 daylight detector using 3 acacia slab, 3 glass, 3 quartz",
+   "craft 1 stone pressure plate using 2 stone"
+  ]
+ },
+ {
+  "unit": "textcraft/brown_stained_glass_pane",
+  "target": "brown stained glass pane",
+  "depth": 2,
+  "commands": [
+   "craft 3 warped hyphae using 4 warped stem",
+   "craft 4 end stone brick stairs using 6 end stone bricks",
+   "craft 1 light blue banner using 6 light blue wool, 1 stick",
+   "craft 1 brown dye using 1 cocoa beans",
+   "craft 16 glass pane using 6 glass",
+   "craft 8 brown stained glass pane using 1 brown dye, 8 glass pane",
+   "craft 1 stonecutter using 1 iron ingot, 3 stone"
+  ]
+ },
+ {
+  "unit": "textcraft/magenta_stained_glass_pane",
+  "target": "magenta stained glass pane",
+  "depth": 2,
+  "commands": [
+   "craft 4 granite stairs using 6 granite",
+   "craft 1 glistering melon slice using 8 gold nugget, 1 melon slice",
+   "craft 8 magenta stained glass pane using 8 glass pane, 1 magenta dye",
+   "craft 16 glass pane using 6 glass",
+   "craft 1 magenta dye using 1 allium",
+   "craft 4 torch using 1 charcoal, 1 stick",
+   "craft 1 yellow banner using 1 stick, 6 yellow wool"
+  ]
+ },
+ {
+  "unit": "textcraft/jungle_pressure_plate",
+  "target": "jungle pressure plate",
+  "depth": 2,
+  "commands": [
+   "craft 3 ladder using 7 stick",
+   "craft 4 red nether brick stairs using 6 red nether bricks",
+   "craft 4 jungle planks using 1 jungle log",
+   "craft 1 jungle pressure plate using 2 jungle planks",
+   "craft 1 golden chestplate using 8 gold ingot",
+   "craft 1 light weighted pressure plate using 2 gold ingot"
+  ]
+ },
+ {
+  "unit": "textcraft/nether_brick_slab",
+  "target": "nether brick slab",
+  "depth": 2,
+  "commands": [
+   "craft 1 fishing rod using 3 stick, 2 string",
+   "craft 1 nether bricks using 4 nether brick",
+   "craft 6 nether brick slab using 3 nether bricks",
+   "craft 8 gray terracotta using 1 gray dye, 8 terracotta",
+   "craft 1 gold block using 9 gold ingot",
+   "craft 1 stick using 2 bamboo"
+  ]
+ },
+ {
+  "unit": "textcraft/leather_chestplate",
+  "target": "leather chestplate",
+  "depth": 2,
+  "commands": [
+   "craft 1 painting using 1 black wool, 8 stick",
+   "craft 1 leather chestplate using 8 leather",
+   "craft 8 lime carpet using 1 lime dye, 8 white carpet",
+   "craft 1 lime banner using 6 lime wool, 1 stick",
+   "craft 8 pink concrete powder using 4 gravel, 1 pink dye, 4 sand",
+   "craft 1 leather using 4 rabbit hide"
+  ]
+ },
+ {
+  "unit": "textcraft/red_nether_brick_slab",
+  "target": "red nether brick slab",
+  "depth": 2,
+  "commands": [
+   "craft 6 red nether brick slab using 3 red nether bricks",
+   "craft 4 pumpkin seeds using 1 pumpkin",
+   "craft 1 shears using 2 iron ingot",
+   "craft 8 green concrete powder using 4 gravel, 1 green dye, 4 sand",
+   "craft 1 spruce button using 1 spruce planks",
+   "craft 1 red nether bricks using 2 nether brick, 2 nether wart"
+  ]
+ },
+ {
+  "unit": "textcraft/creeper_banner_pattern",
+  "target": "creeper banner pattern",
+  "depth": 2,
+  "commands": [
+   "craft 1 yellow dye using 1 dandelion",
+   "craft 1 creeper banner pattern using 1 creeper head, 1 paper",
+   "craft 4 stone stairs using 6 stone",
+   "craft 4 quartz bricks using 4 quartz block",
+   "craft 3 paper using 3 sugar cane",
+   "craft 16 rail using 6 iron ingot, 1 stick"
+  ]
+ },
+ {
+  "unit": "textcraft/mossy_cobblestone_stairs",
+  "target": "mossy cobblestone stairs",
+  "depth": 2,
+  "commands": [
+   "craft 4 mossy cobblestone stairs using 6 mossy cobblestone",
+   "craft 1 mossy cobblestone using 1 cobblestone, 1 vine",
+   "craft 3 white carpet using 2 white wool",
+   "craft 3 dark oak wood using 4 dark oak log",
+   "craft 1 lodestone using 8 chiseled stone bricks, 1 netherite ingot",
+   "craft 2 tripwire hook using 1 acacia planks, 1 iron ingot, 1 stick"
+  ]
+ },
+ {
+  "unit": "textcraft/pink_concrete_powder",
+  "target": "pink concrete powder",
+  "depth": 2,
+  "commands": [
+   "craft 2 pink dye using 1 peony",
+   "craft 6 dark oak slab using 3 dark oak planks",
+   "craft 8 pink concrete powder using 4 gravel, 1 pink dye, 4 sand",
+   "craft 8 light blue concrete powder using 4 gravel, 1 light blue dye, 4 sand",
+   "craft 8 purple carpet using 1 purple dye, 8 white carpet",
+   "craft 1 lime wool using 1 lime dye, 1 white wool"
+  ]
+ },
+ {
+  "unit": "textcraft/black_concrete_powder",
+  "target": "black concrete powder",
+  "depth": 2,
+  "commands": [
+   "craft 1 blast furnace using 1 furnace, 5 iron ingot, 3 smooth stone",
+   "craft 1 red nether bricks using 2 nether brick, 2 nether wart",
+   "craft 3 stripped spruce wood using 4 stripped spruce log",
+   "craft 8 black concrete powder using 1 black dye, 4 gravel, 4 sand",
+   "craft 1 black dye using 1 ink sac",
+   "craft 3 acacia door using 6 acacia planks"
+  ]
+ },
+ {
+  "unit": "textcraft/prismarine_bricks",
+  "target": "prismarine bricks",
+  "depth": 1,
+  "commands": [
+   "craft 1 prismarine bricks using 9 prismarine shard",
+   "craft 1 mojang banner pattern using 1 enchanted golden apple, 1 paper",
+   "craft 3 spruce door using 6 spruce planks",
+   "craft 3 warped hyphae using 4 warped stem",
+   "craft 3 warped fence using 2 stick, 4 warped planks"
+  ]
+ },
+ {
+  "unit": "textcraft/stone_sword",
+  "target": "stone sword",
+  "depth": 2,
+  "commands": [
+   "craft 1 glowstone using 4 glowstone dust",
+   "craft 3 crimson door using 6 crimson planks",
+   "craft 1 white bed using 3 acacia planks, 3 white wool",
+   "craft 1 stick using 2 bamboo",
+   "craft 1 stone sword using 2 blackstone, 1 stick",
+   "craft 3 jungle door using 6 jungle planks"
+  ]
+ },
+ {
+  "unit": "textcraft/iron_pickaxe",
+  "target": "iron pickaxe",
+  "depth": 2,
+  "commands": [
+   "craft 8 light gray stained glass pane using 8 glass pane, 1 light gray dye",
+   "craft 1 stonecutter using 1 iron ingot, 3 stone",
+   "craft 1 iron pickaxe using 3 iron ingot, 2 stick",
+   "craft 4 arrow using 1 feather, 1 flint, 1 stick",
+   "craft 1 black wool using 1 black dye, 1 white wool",
+   "craft 1 stick using 2 bamboo"
+  ]
+ },
+ {
+  "unit": "textcraft/quartz_stairs",
+  "target": "quartz stairs",
+  "depth": 1,
+  "commands": [
+   "craft 1 dark oak boat using 5 dark oak planks",
+   "craft 1 lime banner using 6 lime wool, 1 stick",
+   "craft 4 polished blackstone stairs using 6 polished blackstone",
+   "craft 4 acacia stairs using 6 acacia planks",
+   "craft 4 quartz stairs using 6 chiseled quartz block"
+  ]
+ },
+ {
+  "unit": "textcraft/andesite_slab",
+  "target": "andesite slab",
+  "depth": 3,
+  "commands": [
+   "craft 2 andesite using 1 cobblestone, 1 diorite",
+   "craft 2 diorite using 2 cobblestone, 2 quartz",
+   "craft 3 paper using 3 sugar cane",
+   "craft 1 smithing table using 4 acacia planks, 2 iron ingot",
+   "craft 4 soul torch using 1 charcoal, 1 soul sand, 1 stick",
+   "craft 1 stone sword using 2 blackstone, 1 stick",
+   "craft 6 andesite slab using 3 andesite"
+  ]
+ },
+ {
+  "unit": "textcraft/magenta_concrete_powder",
+  "target": "magenta concrete powder",
+  "depth": 2,
+  "commands": [
+   "craft 8 magenta concrete powder using 4 gravel, 1 magenta dye, 4 sand",
+   "craft 1 chain using 1 iron ingot, 2 iron nugget",
+   "craft 1 flint and steel using 1 flint, 1 iron ingot",
+   "craft 1 magenta dye using 1 allium",
+   "craft 2 crimson trapdoor using 6 crimson planks",
+   "craft 4 stone stairs using 6 stone"
+  ]
+ },
+ {
+  "unit": "textcraft/glowstone",
+  "target": "glowstone",
+  "depth": 1,
+  "commands": [
+   "craft 2 quartz pillar using 2 quartz block",
+   "craft 1 glowstone using 4 glowstone dust",
+   "craft 8 white concrete powder using 4 gravel, 4 sand, 1 white dye",
+   "craft 1 compass using 4 iron ingot, 1 redstone",
+   "craft 1 warped button using 1 warped planks"
+  ]
+ },
+ {
+  "unit": "textcraft/magenta_banner",
+  "target": "magenta banner",
+  "depth": 3,
+  "commands": [
+   "craft 1 magenta banner using 6 magenta wool, 1 stick",
+   "craft 8 gray concrete powder using 4 gravel, 1 gray dye, 4 sand",
+   "craft 1 compass using 4 iron ingot, 1 redstone",
+   "craft 2 lime dye using 1 green dye, 1 white dye",
+   "craft 1 stick using 2 bamboo",
+   "craft 4 stone bricks using 4 stone",
+   "craft 1 magenta wool using 1 magenta dye, 1 white wool",
+   "craft 1 white wool using 4 string",
+   "craft 1 magenta dye using 1 allium"
+  ]
+ },
+ {
+  "unit": "textcraft/granite_wall",
+  "target": "granite wall",
+  "depth": 3,
+  "commands": [
+   "craft 1 golden leggings using 7 gold ingot",
+   "craft 1 clock using 4 gold ingot, 1 redstone",
+   "craft 1 granite using 1 diorite, 1 quartz",
+   "craft 2 cyan dye using 1 blue dye, 1 green dye",
+   "craft 6 granite wall using 6 granite",
+   "craft 2 diorite using 2 cobblestone, 2 quartz",
+   "craft 4 smooth quartz stairs using 6 smooth quartz"
+  ]
+ },
+ {
+  "unit": "textcraft/soul_lantern",
+  "target": "soul lantern",
+  "depth": 3,
+  "commands": [
+   "craft 1 target using 1 hay block, 4 redstone",
+   "craft 3 acacia door using 6 acacia planks",
+   "craft 1 soul lantern using 8 iron nugget, 1 soul torch",
+   "craft 1 stick using 2 bamboo",
+   "craft 1 warped fence gate using 4 stick, 2 warped planks",
+   "craft 9 iron nugget using 1 iron ingot",
+   "craft 4 soul torch using 1 charcoal, 1 soul sand, 1 stick",
+   "craft 4 smooth quartz stairs using 6 smooth quartz"
+  ]
+ },
+ {
+  "unit": "textcraft/cartography_table",
+  "target": "cartography table",
+  "depth": 2,
+  "commands": [
+   "craft 8 black stained glass using 1 black dye, 8 glass",
+   "craft 4 acacia planks using 1 acacia log",
+   "craft 3 paper using 3 sugar cane",
+   "craft 4 polished blackstone brick stairs using 6 polished blackstone bricks",
+   "craft 1 cartography table using 4 acacia planks, 2 paper",
+   "craft 1 magenta bed using 3 acacia planks, 3 magenta wool",
+   "craft 1 polished blackstone button using 1 polished blackstone"
+  ]
+ },
+ {
+  "unit": "textcraft/crimson_planks",
+  "target": "crimson planks",
+  "depth": 2,
+  "commands": [
+   "craft 4 torch using 1 charcoal, 1 stick",
+   "craft 1 map using 1 compass, 8 paper",
+   "craft 3 glass bottle using 3 glass",
+   "craft 8 pink stained glass pane using 8 glass pane, 1 pink dye",
+   "craft 3 crimson hyphae using 4 crimson stem",
+   "craft 4 crimson planks using 1 crimson hyphae"
+  ]
+ }
+]
