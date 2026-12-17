@@ -8,13 +8,15 @@ Run it from the root of a checkout that has this folder, the #403 package next t
 Standard library only. It prints:
 
 1. checks of the records;
-2. the decision rule of the plan in #404, from `summarize` of the merged runner (the function behind
-   `places_agent.py summary`), and whether it equals `summary.json`;
+2. the decision rule of the plan in #404: `summarize` of the merged runner (the function behind
+   `places_agent.py summary`) is checked against `summary.json`, and the numbers are printed from the same formula
+   before its rounding to 4 decimals, so that each is rounded once;
 3. the same tests without the two games in which the environment reports a win that the task did not reach
-   (`odd_win_game` in data/lab/alfworld-short-v1/per_unit.csv), as asked in #404;
+   (`odd_win_game` in data/lab/alfworld-short-v1/per_unit.csv), as asked in #404, and without all six games with a
+   win that ends on `clean`, `cool` or `heat` (found in the review of #447);
 4. descriptive numbers that the plan lists: each seed alone, task types, 50 steps, the failure tags of #333,
-   failed games that never took the target, the share that took it within 5 steps, the drift check and the answer
-   format.
+   failed games with no `take` command for the target, the share with one within 5 steps, the drift check with its
+   interval, and the answer format.
 
 The `type_rule`, `retrieved_task`, `placebo` and `none` arms come from the #403 records of the same model and server.
 Descriptive intervals are 95% and clustered by floor plan; they are not adjusted for the number of comparisons.
@@ -23,6 +25,7 @@ import collections
 import csv
 import importlib.util
 import json
+import math
 import os
 import re
 import sys
@@ -91,6 +94,24 @@ def first_take(r):
     return None
 
 
+def combo(score, weights, units, z, cluster=None):
+    """places_agent.combo without its rounding to 4 decimals, so that every printed number is rounded once."""
+    cluster = cluster or P.floor_plan
+    d = {u: sum(w * score[arm][u] for arm, w in weights.items()) for u in units}
+    n = len(d)
+    mean = sum(d.values()) / n
+    g = collections.defaultdict(float)
+    for u, v in d.items():
+        g[cluster(u)] += v - mean
+    k = len(g)
+    se = math.sqrt(k / (k - 1) * sum(v * v for v in g.values())) / n
+    return {"n": n, "clusters": k, "diff": mean, "se": se, "ci": [mean - z * se, mean + z * se]}
+
+
+def same4(c, rounded):
+    return round(c["diff"], 4) == rounded["diff"] and [round(x, 4) for x in c["ci"]] == rounded["ci"]
+
+
 def main():
     main_recs = read(os.path.join(HERE, "records.jsonl"))
     base_recs = read(os.path.join(BASE, "records-s1.jsonl")) + read(os.path.join(BASE, "records-s2.jsonl"))
@@ -126,6 +147,18 @@ def main():
             for T in win:
                 win[T][r["arm"]][(r["unit"], int(r["seed"]))] = won(r, T)
     games = sorted({u for u, _ in win[20]["rule_places"]})
+    score = {T: {a: {u: sum(win[T][a][(u, s_)] for s_ in SEEDS) / len(SEEDS) for u in games} for a in ARMS}
+             for T in win}
+
+    def tests(gs):
+        out, readings = {}, []
+        for i, (name, w) in enumerate(P.TESTS):
+            c = combo(score[20], w, gs, P.Z3)
+            c["reading"] = P.sign(c["ci"]) if i < 2 else P.reading_357(c["ci"])
+            c["at_50"] = combo(score[50], w, gs, P.Z3)
+            readings.append(P.sign(c["ci"]))
+            out[name] = c
+        return out, P.outcome(readings[0], readings[1])
 
     print(f"\n== Games won, out of {len(games)} games x {len(SEEDS)} seeds (20 steps; 50 steps in brackets)")
     for a in ARMS:
@@ -134,54 +167,83 @@ def main():
         per = " / ".join(str(sum(win[20][a][(u, s_)] for u in games)) for s_ in SEEDS)
         print(f"  {a:15s} {n20:4d} ({n50:4d})   per seed {per}")
 
+    t_all, outcome = tests(games)
     print(f"\n== Decision rule of #404 (seeds averaged within each game; z = {P.Z3}, clustered by floor plan)")
-    for name, c in s["tests"].items():
+    for name, c in t_all.items():
         print(f"  {name:48s} {fmt(c)}  {c['reading']:12s} at 50 steps {fmt(c['at_50'])}")
-    print(f"  outcome: {s['outcome']}")
+    print(f"  outcome: {outcome}")
+    agree = outcome == s["outcome"] and all(
+        same4(c, s["tests"][k]) and same4(c["at_50"], s["tests"][k]["at_50"]) and c["reading"] == s["tests"][k]["reading"]
+        for k, c in t_all.items())
+    print(f"  these numbers are summarize's before its rounding to 4 decimals (rounded, they are equal): {agree}")
 
-    odd = sorted({row["game"] for row in csv.DictReader(open(ODD, encoding="utf-8")) if row["odd_win_game"] == "1"})
-    keep = [u for u in games if task(u) not in odd]
-    s2 = P.summarize([r for r in main_recs if task(r["unit"]) not in odd],
-                     [r for r in base_recs if task(r["unit"]) not in odd])
-    print(f"\n== The same without the {len(games) - len(keep)} games marked odd_win_game ({len(keep)} games)")
-    for g in odd:
-        print(f"  left out: {g}")
-    for name, c in s2["tests"].items():
-        print(f"  {name:48s} {fmt(c)}  {c['reading']}")
-    print(f"  outcome: {s2['outcome']}")
+    odd2 = sorted({row["game"] for row in csv.DictReader(open(ODD, encoding="utf-8")) if row["odd_win_game"] == "1"})
+    odd_wins = collections.Counter(r["unit"] for src, recs in (("main", main_recs), ("base", base_recs)) for r in recs
+                                   if (src == "main") == (r["arm"] in P.NEW) and won(r, 20)
+                                   and r["actions"][r["metrics"]["won_step"] - 1].split()[0] in ("clean", "cool", "heat"))
+    odd6 = sorted(task(u) for u in odd_wins)
+    for label, odd in (("the 2 games marked odd_win_game in data/lab/alfworld-short-v1/per_unit.csv", odd2),
+                       (f"the {len(odd6)} games with a win within 20 steps that ends on clean, cool or heat "
+                        f"({sum(odd_wins.values())} such wins over all arms and both seeds)", odd6)):
+        keep = [u for u in games if task(u) not in odd]
+        t_k, out_k = tests(keep)
+        print(f"\n== The same without {label}: {len(keep)} games")
+        for g in odd:
+            print(f"  left out: {g}")
+        for name, c in t_k.items():
+            print(f"  {name:48s} {fmt(c)}  {c['reading']}")
+        print(f"  outcome: {out_k}")
 
     print("\n== Descriptive contrasts (95%)")
-    for name, c in s["descriptive"].items():
-        print(f"  {name:48s} {fmt(c)}")
+    for x, y in P.DESCRIPTIVE:
+        c = combo(score[20], {x: 1.0, y: -1.0}, games, P.Z)
+        assert same4(c, s["descriptive"][f"{x} - {y}"])
+        print(f"  {x + ' - ' + y:48s} {fmt(c)}")
 
-    print("\n== Splits (95%)")
-    for name, c in s["splits"].items():
-        if "seed" in name:
-            print(f"  {name:70s} n {c['n']:3d}  {fmt(c)}")
-        else:
-            for t, cc in c.items():
-                print(f"  {name}, {t:46s} n {cc['n']:3d}  {fmt(cc)}")
+    print("\n== Splits (95%): the list names a kind of place that holds the object at the start (right), or it does not "
+          "or there is no list (wrong or missing)")
+    with open(P.INITIAL_STATES, encoding="utf-8") as f:
+        states = json.load(f)
+    lists = P.lists()
+    right = {u for u in games if set(PL.places(lists, states[task(u)]["target"])) & set(states[task(u)]["holding"])}
+    for label, key, gs in (("list right", "list right", [u for u in games if u in right]),
+                           ("list wrong or missing", "list wrong", [u for u in games if u not in right])):
+        for name, w in P.TESTS:
+            c = combo(score[20], w, gs, P.Z)
+            assert same4(c, s["splits"][key][name])
+            print(f"  {label}, {name:46s} n {c['n']:3d}  {fmt(c)}")
+    wr = P.walkthrough_right(base_recs, states)
+    for s_ in SEEDS:
+        one = {a: {u: float(win[20][a][(u, s_)]) for u in games} for a in ("rule_places", "retrieved_task")}
+        for label, key, keep in (
+                ("list right, walkthrough wrong", "list right, walkthrough wrong",
+                 lambda u: u in right and not wr[(u, s_)]),
+                ("list wrong or missing, walkthrough right", "list wrong, walkthrough right",
+                 lambda u: u not in right and wr[(u, s_)])):
+            gs = [u for u in games if keep(u)]
+            c = combo(one, {"rule_places": 1.0, "retrieved_task": -1.0}, gs, P.Z)
+            assert same4(c, s["splits"][f"seed {s_}: rule_places - retrieved_task, {key}"])
+            print(f"  seed {s_}: rule_places - retrieved_task, {label:42s} n {c['n']:3d}  {fmt(c)}")
 
     print("\n== Each seed alone (95%)")
     for s_ in SEEDS:
         one = {a: {u: float(win[20][a][(u, s_)]) for u in games} for a in ARMS}
         for name, w in P.TESTS:
-            print(f"  seed {s_}: {name:48s} {fmt(P.combo(one, w, games, P.Z))}")
+            print(f"  seed {s_}: {name:48s} {fmt(combo(one, w, games, P.Z))}")
 
     print("\n== Task types: share of games won (mean of the two seeds), and rule_places - type_rule (95%)")
-    score = {a: {u: sum(win[20][a][(u, s_)] for s_ in SEEDS) / len(SEEDS) for u in games} for a in ARMS}
     by_type = collections.defaultdict(list)
     for u in games:
         by_type[task_type(u)].append(u)
     print(f"  {'type':32s} {'n':>3s} " + " ".join(f"{a[:11]:>11s}" for a in ARMS) + "  rule_places - type_rule")
     for t, us in sorted(by_type.items()):
-        rates = " ".join(f"{sum(score[a][u] for u in us) / len(us):11.3f}" for a in ARMS)
-        c = P.combo(score, {"rule_places": 1.0, "type_rule": -1.0}, us, P.Z)
+        rates = " ".join(f"{sum(score[20][a][u] for u in us) / len(us):11.3f}" for a in ARMS)
+        c = combo(score[20], {"rule_places": 1.0, "type_rule": -1.0}, us, P.Z)
         print(f"  {t:32s} {len(us):3d} {rates}  {fmt(c)}")
 
     print("\n== Failure tags of #333 within 20 steps (tools/alfworld_cpu/failure_tags.py), per game and seed")
     print(f"  {'arm':15s} {'failed':>6s} " + " ".join(f"{t[:14]:>14s}" for t in TAGS)
-          + "  failed, never took the target   took the target by step 5")
+          + "  failed, no take command for the target   take command for the target by step 5")
     recs_by_arm = collections.defaultdict(list)
     for src, recs in (("main", main_recs), ("base", base_recs)):
         for r in recs:
@@ -195,19 +257,24 @@ def main():
         never = sum(1 for r in failed if (first_take(r) or 99) > 20)
         early = sum(1 for r in rs if (first_take(r) or 99) <= 5)
         print(f"  {a:15s} {len(failed):6d} " + " ".join(f"{tags[t]:14d}" for t in TAGS)
-              + f"  {never:30d}   {early:4d} / {len(rs)} = {early / len(rs):.3f}")
+              + f"  {never:39d}   {early:4d} / {len(rs)} = {early / len(rs):.3f}")
 
     d = s["drift"]
+    mine = {(r["unit"], int(r["seed"])): int(won(r, 20)) for r in main_recs if r["arm"] == "type_rule"}
+    pairs = sorted(mine)
+    dd = {k: mine[k] - int(win[20]["type_rule"][k]) for k in pairs}
+    c = combo({"d": dd}, {"d": 1.0}, pairs, P.Z, cluster=lambda k: P.floor_plan(k[0]))
+    kinds = collections.Counter(task_type(u) for u in {u for u, _ in pairs})
     print(f"\n== Drift check: type_rule on blocks {P.DRIFT_BLOCKS[0]} and {P.DRIFT_BLOCKS[1]}, seeds 1 and 2 "
-          f"({d['episodes']} episodes, {d['games']} games)")
-    print(f"  this batch {d['this_batch']:.4f}, #403 batch {d['base_batch']:.4f}, difference {d['diff']:+.4f}; "
+          f"({d['episodes']} episodes, {d['games']} games: " + ", ".join(f"{n} {t}" for t, n in kinds.most_common()) + ")")
+    print(f"  this batch {d['this_batch']:.4f}, #403 batch {d['base_batch']:.4f}, difference {fmt(c)} "
+          f"(95%, game-seed pairs clustered by floor plan, {c['clusters']} plans); "
           f"games that changed {d['changed_games']}, game-seed pairs that changed {d['changed_game_seed_pairs']}")
 
     print("\n== Answer format per step")
     for a, f_ in sorted(s["format"].items()):
         print(f"  {a:15s} cut off {f_['truncated_per_step']:.4f}, untagged and not cut off "
               f"{f_['untagged_not_truncated_per_step']:.4f}, largest |length diff| {f_['block_length_diff_max_abs']:.4f}")
-
 
 if __name__ == "__main__":
     main()

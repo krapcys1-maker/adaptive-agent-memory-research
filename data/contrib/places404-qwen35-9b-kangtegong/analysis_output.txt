@@ -22,11 +22,12 @@ summarize(...) equals summary.json: True
 
 == Decision rule of #404 (seeds averaged within each game; z = 2.394, clustered by floor plan)
   rule_places - type_rule                          +0.110 [+0.049, +0.171]  positive     at 50 steps +0.057 [+0.006, +0.108]
-  rule_places - (type_rule + retrieved_task) / 2   +0.032 [-0.014, +0.077]  inconclusive at 50 steps +0.011 [-0.031, +0.053]
+  rule_places - (type_rule + retrieved_task) / 2   +0.032 [-0.014, +0.078]  inconclusive at 50 steps +0.011 [-0.031, +0.053]
   rule_places - places_only                        +0.210 [+0.135, +0.285]  positive     at 50 steps +0.185 [+0.108, +0.262]
   outcome: places help; how much of the gap they close stays open
+  these numbers are summarize's before its rounding to 4 decimals (rounded, they are equal): True
 
-== The same without the 2 games marked odd_win_game (298 games)
+== The same without the 2 games marked odd_win_game in data/lab/alfworld-short-v1/per_unit.csv: 298 games
   left out: train/pick_clean_then_place_in_recep-Mug-None-CoffeeMachine-30/trial_T20190909_072524_128648
   left out: train/pick_cool_then_place_in_recep-Mug-None-CoffeeMachine-7/trial_T20190908_071055_483693
   rule_places - type_rule                          +0.112 [+0.051, +0.174]  positive
@@ -34,22 +35,34 @@ summarize(...) equals summary.json: True
   rule_places - places_only                        +0.210 [+0.134, +0.286]  positive
   outcome: places help; how much of the gap they close stays open
 
+== The same without the 6 games with a win within 20 steps that ends on clean, cool or heat (16 such wins over all arms and both seeds): 294 games
+  left out: train/pick_clean_then_place_in_recep-Mug-None-CoffeeMachine-30/trial_T20190909_072524_128648
+  left out: train/pick_clean_then_place_in_recep-Pan-None-StoveBurner-13/trial_T20190907_123642_135397
+  left out: train/pick_cool_then_place_in_recep-Mug-None-CoffeeMachine-14/trial_T20190906_182911_281946
+  left out: train/pick_cool_then_place_in_recep-Mug-None-CoffeeMachine-19/trial_T20190907_162039_724874
+  left out: train/pick_cool_then_place_in_recep-Mug-None-CoffeeMachine-7/trial_T20190908_071055_483693
+  left out: train/pick_heat_then_place_in_recep-Mug-None-CoffeeMachine-2/trial_T20190907_070755_073684
+  rule_places - type_rule                          +0.114 [+0.052, +0.176]  positive
+  rule_places - (type_rule + retrieved_task) / 2   +0.036 [-0.012, +0.083]  inconclusive
+  rule_places - places_only                        +0.199 [+0.123, +0.275]  positive
+  outcome: places help; how much of the gap they close stays open
+
 == Descriptive contrasts (95%)
   retrieved_task - rule_places                     +0.047 [+0.007, +0.086]
   places_only - placebo                            +0.060 [+0.022, +0.098]
   places_only - type_rule                          -0.100 [-0.157, -0.043]
 
-== Splits (95%)
+== Splits (95%): the list names a kind of place that holds the object at the start (right), or it does not or there is no list (wrong or missing)
   list right, rule_places - type_rule                        n 235  +0.157 [+0.103, +0.212]
   list right, rule_places - (type_rule + retrieved_task) / 2 n 235  +0.071 [+0.029, +0.113]
   list right, rule_places - places_only                      n 235  +0.260 [+0.188, +0.331]
-  list wrong, rule_places - type_rule                        n  65  -0.061 [-0.156, +0.033]
-  list wrong, rule_places - (type_rule + retrieved_task) / 2 n  65  -0.112 [-0.200, -0.023]
-  list wrong, rule_places - places_only                      n  65  +0.031 [-0.041, +0.102]
-  seed 1: rule_places - retrieved_task, list right, walkthrough wrong    n  72  +0.125 [+0.016, +0.234]
-  seed 1: rule_places - retrieved_task, list wrong, walkthrough right    n  19  -0.263 [-0.511, -0.015]
-  seed 2: rule_places - retrieved_task, list right, walkthrough wrong    n  63  +0.175 [+0.038, +0.311]
-  seed 2: rule_places - retrieved_task, list wrong, walkthrough right    n  10  -0.300 [-0.769, +0.169]
+  list wrong or missing, rule_places - type_rule                        n  65  -0.062 [-0.156, +0.032]
+  list wrong or missing, rule_places - (type_rule + retrieved_task) / 2 n  65  -0.112 [-0.200, -0.023]
+  list wrong or missing, rule_places - places_only                      n  65  +0.031 [-0.041, +0.102]
+  seed 1: rule_places - retrieved_task, list right, walkthrough wrong              n  72  +0.125 [+0.016, +0.234]
+  seed 1: rule_places - retrieved_task, list wrong or missing, walkthrough right   n  19  -0.263 [-0.511, -0.015]
+  seed 2: rule_places - retrieved_task, list right, walkthrough wrong              n  63  +0.175 [+0.038, +0.311]
+  seed 2: rule_places - retrieved_task, list wrong or missing, walkthrough right   n  10  -0.300 [-0.769, +0.169]
 
 == Each seed alone (95%)
   seed 1: rule_places - type_rule                          +0.140 [+0.081, +0.199]
@@ -69,16 +82,16 @@ summarize(...) equals summary.json: True
   pick_two_obj_and_place            53       0.651       0.585       0.642       0.717       0.708       0.689  +0.047 [-0.077, +0.172]
 
 == Failure tags of #333 within 20 steps (tools/alfworld_cpu/failure_tags.py), per game and seed
-  arm             failed         format skipped_transf desklamp_proce search_exhaust two_object_boo           loop  failed, never took the target   took the target by step 5
-  none               355            192             94             23            190             19             23                             190    230 / 600 = 0.383
-  placebo            367            212             87             21            195             21             16                             195    238 / 600 = 0.397
-  type_rule          271            174             21             12            178             28              3                             178    256 / 600 = 0.427
-  retrieved_task     177            132             19              8            101             17              6                             101    366 / 600 = 0.610
-  places_only        331            249            147             21            109             17             23                             109    345 / 600 = 0.575
-  rule_places        205            149             41             11            101             26              7                             101    393 / 600 = 0.655
+  arm             failed         format skipped_transf desklamp_proce search_exhaust two_object_boo           loop  failed, no take command for the target   take command for the target by step 5
+  none               355            192             94             23            190             19             23                                      190    230 / 600 = 0.383
+  placebo            367            212             87             21            195             21             16                                      195    238 / 600 = 0.397
+  type_rule          271            174             21             12            178             28              3                                      178    256 / 600 = 0.427
+  retrieved_task     177            132             19              8            101             17              6                                      101    366 / 600 = 0.610
+  places_only        331            249            147             21            109             17             23                                      109    345 / 600 = 0.575
+  rule_places        205            149             41             11            101             26              7                                      101    393 / 600 = 0.655
 
-== Drift check: type_rule on blocks 10 and 14, seeds 1 and 2 (80 episodes, 40 games)
-  this batch 0.5875, #403 batch 0.5625, difference +0.0250; games that changed 11, game-seed pairs that changed 12
+== Drift check: type_rule on blocks 10 and 14, seeds 1 and 2 (80 episodes, 40 games: 20 pick_two_obj_and_place, 18 pick_cool_then_place_in_recep, 2 pick_heat_then_place_in_recep)
+  this batch 0.5875, #403 batch 0.5625, difference +0.025 [-0.066, +0.116] (95%, game-seed pairs clustered by floor plan, 30 plans); games that changed 11, game-seed pairs that changed 12
 
 == Answer format per step
   none            cut off 0.1073, untagged and not cut off 0.0002, largest |length diff| 0.0000

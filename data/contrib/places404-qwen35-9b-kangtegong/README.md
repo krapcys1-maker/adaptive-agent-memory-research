@@ -11,10 +11,10 @@ The plan is the one accepted in #404: the comment of 15 December 01:50 UTC with 
 amendment of 04:55 UTC.
 
 **Short answer.** The places help. The rule with the place sentence beats the bare rule by +0.110 [+0.049, +0.171].
-Whether they close more than half of the gap to the walkthroughs stays open: +0.032 [−0.014, +0.077]. The procedure
+Whether they close more than half of the gap to the walkthroughs stays open: +0.032 [−0.014, +0.078]. The procedure
 still adds a lot once the places are given: +0.210 [+0.135, +0.285]. In the outcome table of the plan this reads
 "places help; how much of the gap they close stays open". Descriptively, the sentence closes 0.110 of the 0.157 gap.
-With it, the agent fails without ever taking the object as rarely as with the walkthroughs. Most of what is left of
+With it, the agent fails without a `take` command for the object as rarely as with the walkthroughs. Most of what is left of
 the gap is in the heating task.
 
 ## Games won
@@ -39,7 +39,7 @@ and adjusted for three tests (z = 2.394). Tests 1 and 2 are read as positive, ne
 | Test | Result | Reading | Within 50 steps |
 |---|---|---|---|
 | 1. `rule_places` − `type_rule` | +0.110 [+0.049, +0.171] | positive | +0.057 [+0.006, +0.108] |
-| 2. `rule_places` − ½ (`type_rule` + `retrieved_task`) | +0.032 [−0.014, +0.077] | inconclusive | +0.011 [−0.031, +0.053] |
+| 2. `rule_places` − ½ (`type_rule` + `retrieved_task`) | +0.032 [−0.014, +0.078] | inconclusive | +0.011 [−0.031, +0.053] |
 | 3. `rule_places` − `places_only` | +0.210 [+0.135, +0.285] | positive | +0.185 [+0.108, +0.262] |
 
 The plan expected +0.125 and +0.056 for tests 1 and 2 if the list gives all of the place effect of a walkthrough, and
@@ -48,7 +48,11 @@ assumed (0.025 and 0.019 against 0.028 and 0.025).
 
 Without the two games in which the environment reports a win that the task did not reach (`odd_win_game` in
 [`data/lab/alfworld-short-v1/per_unit.csv`](../../lab/alfworld-short-v1/per_unit.csv), as asked in #404), 298 games:
-+0.112 [+0.051, +0.174], +0.035 [−0.011, +0.082] and +0.210 [+0.134, +0.286]. The outcome is the same.
++0.112 [+0.051, +0.174], +0.035 [−0.011, +0.082] and +0.210 [+0.134, +0.286]. The outcome is the same. The review of
+#447 found four more such games: six games have a win within 20 steps that ends on `clean`, `cool` or `heat`, 16 wins
+over all arms and both seeds (the two above, the pan in floor plan 13 and the mugs in floor plans 2, 14 and 19).
+Without all six, 294 games: +0.114 [+0.052, +0.176], +0.036 [−0.012, +0.083] and +0.199 [+0.123, +0.275]. The outcome
+is again the same.
 
 Each seed alone (95%, not adjusted):
 
@@ -60,18 +64,18 @@ Each seed alone (95%, not adjusted):
 ## Where the list is right
 
 Descriptive (95%). The list names a kind of place that holds the object at the start in 235 games, the count after the
-correction in #357.
+correction in #357. In the other 65 it is wrong, or missing (the two games without a list).
 
 | Games | n | Test 1 | Test 2 | Test 3 |
 |---|---:|---|---|---|
 | list right | 235 | +0.157 [+0.103, +0.212] | +0.071 [+0.029, +0.113] | +0.260 [+0.188, +0.331] |
-| list wrong | 65 | −0.061 [−0.156, +0.033] | −0.112 [−0.200, −0.023] | +0.031 [−0.041, +0.102] |
+| list wrong or missing | 65 | −0.062 [−0.156, +0.032] | −0.112 [−0.200, −0.023] | +0.031 [−0.041, +0.102] |
 
 The plan named a sharper check: if places are what helps, `rule_places` should beat `retrieved_task` where the list is
 right and the shown walkthroughs point to a wrong place, and lose in the reverse case. The walkthroughs differ by seed,
 so the groups are counted per seed:
 
-| Seed | List right, walkthroughs wrong | List wrong, walkthroughs right |
+| Seed | List right, walkthroughs wrong | List wrong or missing, walkthroughs right |
 |---|---|---|
 | 1 | +0.125 [+0.016, +0.234] (72 games) | −0.263 [−0.511, −0.015] (19 games) |
 | 2 | +0.175 [+0.038, +0.311] (63 games) | −0.300 [−0.769, +0.169] (10 games) |
@@ -81,11 +85,12 @@ groups are not randomised, and the second one is small.
 
 ## Finding the object
 
-Per game and seed (600 per arm), within 20 steps. "Never took the object" means that the episode failed and no action
-took an object of the target type; it is the same count as the `search_exhausted` tag of
+Per game and seed (600 per arm), within 20 steps. The counts are of `take` commands for an object of the target type;
+the game can refuse such a command, so a command is not always a pickup. "No `take` command" means that the episode
+failed and the agent never asked for the object; it is the same count as the `search_exhausted` tag of
 [`failure_tags.py`](../../../tools/alfworld_cpu/failure_tags.py) (#333).
 
-| Arm | Failed | Failed, never took the object | Took the object by step 5 | Tag `skipped_transform` |
+| Arm | Failed | Failed, no `take` command for the object | A `take` command for it by step 5 | Tag `skipped_transform` |
 |---|---:|---:|---:|---:|
 | `none` | 355 | 190 | 0.383 | 94 |
 | `placebo` | 367 | 195 | 0.397 | 87 |
@@ -94,8 +99,8 @@ took an object of the target type; it is the same count as the `search_exhausted
 | `places_only` | 331 | 109 | 0.575 | 147 |
 | `rule_places` | 205 | 101 | 0.655 | 41 |
 
-With the place sentence the agent fails without taking the object as rarely as with the walkthroughs, 101 and 101
-times, against 178 with the bare rule. `places_only` also finds the object, but without the procedure it often skips
+With the place sentence the agent fails without a `take` command for the object as rarely as with the walkthroughs,
+101 and 101 times, against 178 with the bare rule. `places_only` also finds the object, but without the procedure it often skips
 the cleaning, heating or cooling. All tags are in `analysis_output.txt`.
 
 ## Task types
@@ -116,9 +121,10 @@ bare rule and far below the walkthroughs. Six types are many comparisons; read t
 
 ## Drift between the two batches
 
-`type_rule` again on blocks 10 and 14, both seeds (80 episodes, 40 games), mixed into this batch: 0.5875 won here and
-0.5625 in #403 on the same games and seeds, a difference of +0.025. 11 games changed, 12 game-seed pairs. Not tested,
-as planned.
+`type_rule` again on blocks 10 and 14, both seeds (80 episodes, 40 games: 20 with two objects, 18 cooling and 2
+heating), mixed into this batch: 0.5875 won here and 0.5625 in #403 on the same games and seeds, a difference of +0.025
+[−0.066, +0.116] (95%, game-seed pairs clustered by floor plan). 11 games changed, 12 game-seed pairs. Not tested, as
+planned. The interval includes 0.110, so this check cannot rule out a drift as large as test 1.
 
 ## Other descriptive numbers
 
@@ -133,7 +139,7 @@ as planned.
 ## What to know before using these numbers
 
 - **The same 300 games**, one model (Qwen3.5-9B, thinking off) and one prompt.
-- **Two batches.** The new arms are compared with arms of the #403 batch. The drift check above is small and not tested.
+- **Two batches.** The new arms are compared with arms of the #403 batch. The drift check above cannot rule out a drift as large as test 1.
 - **The list is by type** ("countertop"), not by instance, and comes from the bank's walkthroughs only.
 - **The splits are not randomised.** Only the three tests are the confirmatory result.
 - **The companion run of the lab** (`data/lab/alfworld-short-v1`, Qwen3-4B) was posted in #404 before this run started.
