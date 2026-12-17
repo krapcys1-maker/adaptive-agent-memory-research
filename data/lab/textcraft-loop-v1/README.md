@@ -4,6 +4,8 @@ Measured 13–14 December 2026. Model: Qwen3-4B-Instruct-2507 (FP8), run locally
 
 **Short answer.** Two solved examples of similar tasks raised the number of solved tasks from 200 to 246 of 300. One line that tells the agent its last action changed nothing gave 218, and the data do not show that the line itself caused that gain. The examples seem to teach mostly how to write a valid command in this game.
 
+**Note of 17 December 2026.** The game gave a vague answer to wrong amounts: "Could not find a valid recipe". With a clearer answer all conditions solve more tasks and the examples still help: [TEXTCRAFT-CLEAR-V1](../textcraft-clear-v1/README.md).
+
 ## What was compared
 
 | Condition | Prompt | Solved, of 300 |

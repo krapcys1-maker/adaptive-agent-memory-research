@@ -169,7 +169,11 @@ The model's own successful runs scored **+17.7 points** and expert walkthroughs 
 </details>
 
 <details>
-<summary><strong>TextCraft</strong> · examples, a loop warning and wrong targets</summary>
+<summary><strong>TextCraft</strong> · examples, a loop warning, wrong targets and a clearer game</summary>
+
+**[CLEAR](data/lab/textcraft-clear-v1/README.md)** · Qwen3-4B · 300 TextCraft tasks
+
+The game used to answer "Could not find a valid recipe" when only the amounts were wrong. With one clearer sentence the agent solved **230** tasks instead of **191.5** without memory, **242** instead of **201.5** with filler and **271** instead of **242** with two solved examples. The examples still led the filler by **+9.7 points** (95% interval **+5.3 to +14.0**) and no memory by **+13.7 points** (**+9.0 to +18.3**). The TextCraft studies below used the old message ([note](docs/11-research-laboratory/errata/2026-12-17-textcraft-game-message.md)).
 
 **[LOOP](data/lab/textcraft-loop-v1/README.md)** · Qwen3-4B · 300 TextCraft tasks
 
