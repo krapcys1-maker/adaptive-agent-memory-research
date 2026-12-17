@@ -1,10 +1,16 @@
 # Plan: do remembered wins beat one sentence and two invented examples?
 
-Program `textcraft-syntax-v1`. Fixed on 14 December 2026, before any episode. Changes after the first episode get a new
-program name.
+Program `textcraft-syntax-v1`. Fixed on 14 December 2026, before any episode. Changes after the first counted episode get
+a new program name.
 
 On 15 December we tried the runner with the 4B model on an RTX 3060: start, interruption, resuming and `check`. The trial
 played 43 episodes of chunk 8. They are not part of the data, and chunk 8 is played from the start like every other chunk.
+
+On 17 December, before the first counted episode, we changed one message of the game. For right ingredients in wrong
+amounts it used to answer "Could not find a valid recipe for X", although X's recipe stood in the prompt. Now it says that
+the amounts are wrong and that the recipe's amounts or a whole multiple of them are needed. Our
+[study of this message](../../data/lab/textcraft-clear-v1/README.md) shows why: with it the 4B model solved 9.7 to
+13.5 points more games in each of the three conditions tested. The question, the conditions and the decision table stay as they were.
 
 ## Question
 
@@ -30,7 +36,8 @@ with its 95% interval.
 is also compared with `none`. If the whole 95% interval of that difference is below 0, we do not recommend it.
 
 **Why 5 points?** It is our choice: one more solved game in 20. The whole gain of the memory over filler was 12.7
-points in two runs. A lead below 5 means that a sentence gives more than half of it for free.
+points in two runs, and 9.7 in the game with the clearer message. Measured against that 9.7, a lead below 5 means that a sentence
+gives about half of it or more for free. If the gain is smaller this time, the share is smaller too.
 
 ## Conditions
 
@@ -68,8 +75,8 @@ are new. The hint was never tried on any of them.
 ## Fixed details
 
 - Prompts, choice of examples, answer parser and sampling (temperature 0.7, at most 2,048 tokens per answer, 50 steps) are
-  those of the last study. Two things differ: the memory holds 254 games instead of 203, and it leaves out games that show
-  the target's recipe.
+  those of the last study. Three things differ: the message for wrong amounts (see the top), the memory holds 254 games
+  instead of 203, and it leaves out games that show the target's recipe.
 - **Two models, two separate answers, never pooled.** `Qwen/Qwen3.5-9B` (BF16, thinking off) for a 24 GB card.
   `Qwen/Qwen3-4B-Instruct-2507-FP8` for a 12 GB card. Both have eight chunks. Model revisions are pinned.
 - Every comparison is made inside a chunk, on one machine. So the GPU, the number of parallel episodes, the vLLM version
@@ -116,6 +123,11 @@ decides nothing.
 
 ## What we expect
 
+**These numbers come from the game with the old message.** With the new one, 300 of the same items gave about 0.77 with
+nothing, 0.81 with filler and 0.90 with two solved games, so the lead of memory over filler was 9.7 points. The new message
+also names the batch rule, as the hint does. That may make the lead of memory over the hint smaller or larger. We keep our
+guess of 0 to +4 and did not recompute the power.
+
 Numbers from the two published runs with Qwen3-4B on the same 300 games (`python src/syntax_forecast.py`):
 
 | | Run 1 | Run 2 |
@@ -136,7 +148,8 @@ a lead where it shows a needed intermediate step, which it does for 248 of the 5
 
 **The smallest case.** With filler, the agent asked 42 times for 1 *stone brick slab* from 3 stone bricks. The recipe makes
 6. In one published run the two examples ended this, in the other they did not. The sentence names the rule, so the hint
-should solve this game more often than the filler.
+should solve this game more often than the filler. With the new message, filler won both continuations of this game (none
+with the old one), so here the message alone may already be enough.
 
 **The closest case where it should fail.** For *bricks*, memory shows games with a similar name, and the agent then went for
 *stone bricks*. The mistake is the choice of the recipe, not the form of the command. We expect no gain from the hint there.
