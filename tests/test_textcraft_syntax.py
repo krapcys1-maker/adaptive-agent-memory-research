@@ -91,7 +91,9 @@ def test_world_and_game(study, recipes):
                                   "craft 4 aox planks using 1 aox log", "craft 1 aox slab using 3 aox planks",
                                   "craft 6 aox slab using 3 box planks", "craft 12 aox slab using 6 aox planks", "inventory")]
     assert [v for _o, v in said] == ["no_item", "no_item", "no_item", "form", "ok", "ok", "amount", "recipe", "missing", "ok"]
-    assert said[6][0] == T.AMOUNT.format(item="aox slab") and said[7][0] == "Could not find a valid recipe for aox slab"
+    assert said[6][0] == ("The ingredients for aox slab are right but the quantities are wrong: use the quantities of its "
+                          "crafting command or a whole multiple of them")                     # the measured sentence
+    assert said[7][0] == "Could not find a valid recipe for aox slab"
     hidden = next(i for i, r in w.recipes.items() if r.command() not in env.task.commands)           # no confirmed guesses
     guess = w.recipes[hidden].command().replace(f"craft {w.recipes[hidden].count} ", f"craft {w.recipes[hidden].count + 1} ", 1)
     assert T.Env(w, env.task).step(guess) == (f"Could not find a valid recipe for {hidden}", "amount")
