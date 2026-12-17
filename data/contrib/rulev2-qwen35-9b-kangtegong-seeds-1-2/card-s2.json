@@ -1,0 +1,31 @@
+{
+ "program": "ALFWORLD-API-HAIKU-RULE-V2 (local-model replication)",
+ "model": [
+  "Qwen/Qwen3.5-9B"
+ ],
+ "prompt": [
+  "v6"
+ ],
+ "t_star": 20,
+ "settings": [
+  "{\"temperature\": 0.7, \"max_tokens\": 2048, \"min_tokens\": 8, \"max_steps\": 50}"
+ ],
+ "instrument_sha256": {
+  "v6/src/agent.py": "b223b34ba1f9d2957d9ab2dffca11e339d9dda2dddaf84e2ebf2572beb56b841",
+  "v6/data/bank.jsonl": "e8bd0daf75f30847b8a839a0c45ccb72b0fa3d7e23b485fdc59c99743dfccef1",
+  "v6/instrument/placebo.txt": "ac91b81d689a4994bf60ea660b7294d5606792ca1e6e46274243d09e2720b834",
+  "rule_v2/rule/type_rules.json": "e7961f036b30a2fca6f515db0d2b4c2d0f2eef3940e034536d7a2365dac5a8f2",
+  "rule_v2/data/units.json": "ef16c88986382f51988eb974de31910f03ea95b3bc603ac18d40a385fdded3d6",
+  "rule_v2/src/rule_agent.py": "159e86f9ddba74a771a8a0999556bacdf460d578203c5d5d975beeb4b2ad6b87",
+  "rule_v2/src/rule_derive.py": "539c2b485885ed89063800023e139db287e5b93899200890028c4d866b303e5d"
+ },
+ "records_sha256": {
+  "records-s2.jsonl": "180b81e0b9853aafe12b47621d1cbfee722561981fdcbe680f72189bbdab5a3f"
+ },
+ "vllm_version": "0.33.0",
+ "served_models": [
+  "Qwen/Qwen3.5-9B"
+ ],
+ "gpu": "NVIDIA GeForce RTX 3090, 24576 MiB, 580.196.07\nNVIDIA GeForce RTX 3090, 24576 MiB, 580.196.07\nTesla V100-DGXS-32GB, 32768 MiB, 580.196.07\nTesla V100-DGXS-32GB, 32768 MiB, 580.196.07",
+ "written": "2026-12-16T13:04:55Z"
+}
