@@ -46,7 +46,7 @@ class FakeServer:
 def survey_row(game, variation, solved=(True, True)):
     item, _ = W.walkthrough(game, TASK, variation)
     row = {"task": TASK, "variation": variation, "split": item.metadata["split"], "preset": game.preset,
-           "goal": item.goal, "steps": len(item.steps), "solved": list(solved)}
+           "scienceworld": W.VERSION, "goal": item.goal, "steps": len(item.steps), "solved": list(solved)}
     if row["split"] == "train":
         row["item"] = item.to_dict()
     return row
@@ -238,8 +238,8 @@ def test_count_tokens_reads_the_tokenize_count(monkeypatch):
 
 # --- pick and summary -------------------------------------------------------------------------------------------
 def dev_row(task, variation, solved=(True, True), steps=9):
-    return {"task": task, "variation": variation, "split": "dev", "preset": "easy", "steps": steps,
-            "solved": list(solved)}
+    return {"task": task, "variation": variation, "split": "dev", "preset": "easy", "scienceworld": W.VERSION,
+            "steps": steps, "solved": list(solved)}
 
 
 def test_pick_is_fixed_and_skips_unsolved_gold_paths():
@@ -251,6 +251,32 @@ def test_pick_is_fixed_and_skips_unsolved_gold_paths():
     assert len(P.pick(rows, per_type=5)) == 4
     with pytest.raises(ValueError, match="dev rows only"):
         P.pick([dict(dev_row("boil", 20), split="test")])
+    with pytest.raises(ValueError, match="more than once"):
+        P.pick(rows + rows[:1])
+    with pytest.raises(ValueError, match="played with"):
+        P.pick(rows + [dict(dev_row("boil", 20), preset="none")])
+    with pytest.raises(ValueError, match="1.3.0"):
+        P.pick([dict(r, scienceworld="1.3.0") for r in rows])
+
+
+def test_pick_and_run_leave_out_variations_played_before(tmp_path):
+    task = "test-conductivity"
+    units = P.pick([dev_row(task, v) for v in (610, 611, 613)], per_type=3)
+    assert [u["variation"] for u in units] == [611] and units[0]["played_before"] == 2
+    path = tmp_path / "units.jsonl"
+    path.write_text(json.dumps(dict(units[0], variation=610)) + "\n")
+    assert P.main(["run", "--units", str(path), "--bank", "b", "--out", str(tmp_path / "o"),
+                   "--server", "http://127.0.0.1:9"]) == 2
+
+
+def test_played_before_is_nias_list():
+    """72 test and 14 dev variations, each inside its split (the splits of 1.2.3 are runs of consecutive ids)."""
+    assert sum(len(x["test"]) for x in W.PLAYED_BEFORE.values()) == 72
+    assert sum(len(x["dev"]) for x in W.PLAYED_BEFORE.values()) == 14
+    for task, split in W.PLAYED_BEFORE.items():
+        n_train, n_dev, n_test = W.SPLIT_SIZES[task]
+        assert all(n_train <= v < n_train + n_dev for v in split["dev"])
+        assert all(n_train + n_dev <= v < n_train + n_dev + n_test for v in split["test"])
 
 
 def result(unit, arm, success, score, seed=0, steps=10, invalid=1, difficulty="easy", shown=()):
@@ -283,6 +309,15 @@ def test_summary_tables():
     assert "filler for boil/1, melt/2 | 301 |" in text and "exploratory" in text
 
 
+def test_run_refuses_a_bank_of_other_settings(tmp_path, game):
+    units = tmp_path / "units.jsonl"
+    units.write_text(json.dumps({"task": TASK, "variation": 2, "split": "dev", "preset": "easy"}) + "\n")
+    bank = tmp_path / "bank.jsonl"
+    bank.write_text(json.dumps(dict(survey_row(game, 0), preset="none")) + "\n")
+    assert P.main(["run", "--units", str(units), "--bank", str(bank), "--out", str(tmp_path / "o"),
+                   "--server", "http://127.0.0.1:9"]) == 2
+
+
 def test_run_refuses_units_outside_dev(tmp_path):
     units = tmp_path / "units.jsonl"
     units.write_text(json.dumps({"task": TASK, "variation": 0, "split": "train", "preset": "easy"}) + "\n")
@@ -298,7 +333,7 @@ def test_pick_command_writes_units(tmp_path, capsys):
     dev.write_text("".join(json.dumps(dev_row("boil", v)) + "\n" for v in (14, 15)))
     assert P.main(["pick", "--dev", str(dev), "--out", str(tmp_path / "units.jsonl")]) == 0
     units = [json.loads(x) for x in (tmp_path / "units.jsonl").read_text().splitlines()]
-    assert len(units) == 1 and f"| boil/{units[0]['variation']} | easy | easy | 120 | 9 | 2 of 2 |" in capsys.readouterr().out
+    assert len(units) == 1 and f"| boil/{units[0]['variation']} | easy | easy | 120 | 9 | 2 of 2 | 0 |" in capsys.readouterr().out
 
 
 def test_server_over_http():

@@ -82,6 +82,26 @@ _EXPRAG_HARD = {"chemistry-mix", "chemistry-mix-paint-secondary-color", "chemist
                 "test-conductivity-of-unknown-substances"}
 DIFFICULTY = {t: ("hard" if t in _EXPRAG_HARD else "easy") for t in TASKS}
 
+# Variations a model has already played in an earlier study of the project (ScienceWorld 1.3.0, no preset; NIA on #182,
+# data/lab/scienceworld-walkthrough-haiku-v1/). They go neither into the #182 pilot nor into the reserve for the
+# confirmation of #186.
+PLAYED_BEFORE = {
+    "inclined-plane-determine-angle": {"dev": (85, 88), "test": (147, 148, 150, 151, 152)},
+    "inclined-plane-friction-named-surfaces": {
+        "dev": (817, 925, 978),
+        "test": (1057, 1058, 1076, 1171, 1187, 1198, 1203, 1236, 1247, 1341, 1353, 1358, 1361)},
+    "measure-melting-point-known-substance": {
+        "dev": (223, 251, 283),
+        "test": (331, 334, 336, 358, 364, 372, 378, 392, 402, 404, 406, 410, 421, 429)},
+    "measure-melting-point-unknown-substance": {
+        "dev": (151, 207),
+        "test": (233, 234, 237, 240, 243, 246, 252, 263, 273, 276, 277, 279, 287, 299)},
+    "test-conductivity": {"dev": (610, 613),
+                          "test": (688, 754, 782, 788, 806, 812, 824, 835, 841, 848, 869, 895, 898)},
+    "test-conductivity-of-unknown-substances": {
+        "dev": (368, 374), "test": (474, 483, 494, 498, 525, 530, 548, 555, 558, 569, 578, 584, 586)},
+}
+
 _ROOM_WORD = re.compile(r"(?<![a-z])(" + "|".join(re.escape(r) for r in sorted(ROOMS, key=len, reverse=True))
                         + r")(?![a-z])", re.I)
 _HERE_IS = re.compile(r"This (?:room|outside location) is called the ([a-z ]+?)\.")

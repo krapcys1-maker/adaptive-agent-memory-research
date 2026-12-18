@@ -106,9 +106,12 @@ python -m vllm.entrypoints.openai.api_server --model Qwen/Qwen3-4B-Instruct-2507
   --revision 8591804019c8b22094c3b5b4454e0edc05dffc98 --port 8001 --max-model-len 40960 --seed 0
 ```
 
-- **Variations.** `pick` keeps, per task type, the `dev` variations whose gold path both replays solved, orders them
-  by a sha256 of a fixed salt, the task and the variation, and takes the first. No model output enters the choice.
-  `run` refuses any variation that is not `dev`.
+- **Variations.** `pick` keeps, per task type, the `dev` variations whose gold path both replays solved, leaves out
+  the ones a model has already played in an earlier study of the project (`PLAYED_BEFORE` in `sciworld.py`: 14 `dev`
+  and 72 `test` variations of six task types, listed on #182), orders the rest by a sha256 of a fixed salt, the task
+  and the variation, and takes the first. No model output enters the choice. `pick` refuses rows of more than one
+  survey (another version or preset, a variation twice). `run` refuses any variation that is not `dev` or was played
+  before, and a bank played with another version or preset.
 - **Arms.** `none`: no memory. `retrieved_task`: the two `train` walkthroughs with the most similar goal, as
   `experience_memory` shows them (k = 2, goal Jaccard, `walkthrough_v5b`). `placebo`: neutral filler in the same
   layout and about the same number of tokens (the server's `/tokenize`) as the `retrieved_task` block of the same

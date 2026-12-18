@@ -8,8 +8,9 @@ r"""Pilot of #182: is Qwen3-4B above the floor on ScienceWorld, and a first look
 `runs/train.jsonl` and `runs/dev.jsonl` are the outputs of `sw_tools.py survey`. `run` needs scienceworld==1.2.3,
 Java and a vLLM server of the model (see README.md); `pick` and `summary` need neither.
 
-`pick` takes, for each task type, the `dev` variations whose gold path both replays solved, ordered by a sha256 of
-(PICK_SALT, task, variation), and keeps the first `--per-type`. The rule uses no model output.
+`pick` takes, for each task type, the `dev` variations whose gold path both replays solved and that no model has played
+before (sciworld.PLAYED_BEFORE), ordered by a sha256 of (PICK_SALT, task, variation), and keeps the first
+`--per-type`. The rule uses no model output.
 
 Arms (the block is chosen once per episode and shown at every step, as in the lab's ALFWorld runner):
 
@@ -42,6 +43,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import sciworld as W  # noqa: E402
+import sw_tools as T  # noqa: E402
 
 em = W.em
 
@@ -270,21 +272,34 @@ def run_episode(game: W.Game, server, memory: em.ExperienceMemory, job: dict, cf
 
 
 # --- pick -------------------------------------------------------------------------------------------------------
+def played_before(task: str, variation: int) -> bool:
+    return variation in W.PLAYED_BEFORE.get(task, {}).get("dev", ())
+
+
 def pick(dev_rows, per_type: int = 1, salt: str = PICK_SALT) -> list:
-    """`per_type` dev variations of every task type, by the sha256 order, among those both gold replays solved."""
+    """`per_type` dev variations of every task type, by the sha256 order, among those both gold replays solved and
+    no model has played before. The rows must come from one survey: one version and preset, each variation once."""
     by = collections.defaultdict(list)
     for r in dev_rows:
         if r["split"] != "dev":
             raise ValueError(f"{r['task']}/{r['variation']} is a {r['split']} variation; pick takes dev rows only")
         by[r["task"]].append(r)
+    if dev_rows:
+        settings = {k: dev_rows[0].get(k) for k in T.SETTINGS}
+        why = T.problem(dev_rows, "dev rows", "dev", settings)
+        if why is None and settings["scienceworld"] != W.VERSION:
+            why = f"dev rows of ScienceWorld {settings['scienceworld']}, not {W.VERSION}"
+        if why:
+            raise ValueError(why)
     units = []
     for task in sorted(by):
-        good = [r for r in by[task] if all(r["solved"])]
+        good = [r for r in by[task] if all(r["solved"]) and not played_before(task, r["variation"])]
         good.sort(key=lambda r: hashlib.sha256(f"{salt}|{task}|{r['variation']}".encode()).hexdigest())
         for r in good[:per_type]:
             units.append({"task": task, "variation": r["variation"], "split": "dev", "preset": r["preset"],
                           "difficulty": W.DIFFICULTY[task], "max_steps": budget(task), "gold_steps": r["steps"],
-                          "dev_variations": len(by[task]), "gold_solved": len(good)})
+                          "dev_variations": len(by[task]), "gold_solved": len(good),
+                          "played_before": sum(played_before(task, x["variation"]) for x in by[task])})
     return units
 
 
@@ -391,11 +406,11 @@ def _work(job: dict) -> dict:
 def cmd_pick(a) -> int:
     units = pick(read(a.dev), a.per_type)
     Path(a.out).write_text("".join(json.dumps(u) + "\n" for u in units), encoding="utf-8", newline="\n")
-    print("| variation | difficulty | preset | max steps | gold steps | gold-solved dev variations |")
-    print("|---|---|---|---:|---:|---:|")
+    print("| variation | difficulty | preset | max steps | gold steps | gold-solved dev variations | played before |")
+    print("|---|---|---|---:|---:|---:|---:|")
     for u in units:
         print(f"| {u['task']}/{u['variation']} | {u['difficulty']} | {u['preset']} | {u['max_steps']} | "
-              f"{u['gold_steps']} | {u['gold_solved']} of {u['dev_variations']} |")
+              f"{u['gold_steps']} | {u['gold_solved']} of {u['dev_variations']} | {u['played_before']} |")
     return 0
 
 
@@ -408,6 +423,13 @@ def cmd_run(a) -> int:
         if u["preset"] != a.preset:
             print(f"refusing: {u['task']}/{u['variation']} was picked with preset {u['preset']!r}, not {a.preset!r}")
             return 2
+        if played_before(u["task"], u["variation"]):
+            print(f"refusing: {u['task']}/{u['variation']} was played by a model before (sciworld.PLAYED_BEFORE)")
+            return 2
+    why = T.problem(read(a.bank), a.bank, "train", {"scienceworld": W.VERSION, "preset": a.preset})
+    if why:
+        print(f"refusing: {why}")
+        return 2
     cfg = dict(CFG)
     server = Server(a.server, a.model, cfg)
     if a.model not in server.models():
