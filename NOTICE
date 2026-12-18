@@ -25,6 +25,12 @@ Third-party material
       tools/api_studies/alfworld/ holds goals, observations and actions of ALFWorld
       games as memory examples. The game itself is not redistributed.
 
+  ScienceWorld (Wang et al., 2022; https://github.com/allenai/ScienceWorld), version 1.2.3,
+      Apache License 2.0. Copyright 2022 Cognitive AI Lab and Allen Institute for Artificial
+      Intelligence. The repository has no NOTICE file. tests/fixtures/scienceworld/ holds one
+      recorded episode of the game (task text, observations, gold actions and scores). The game
+      itself is not redistributed; tools/scienceworld/ installs it from PyPI.
+
   Minecraft 1.16.5 recipes (Mojang). The game data files are not redistributed.
       tools/api_studies/textcraft/ holds crafting commands that our own program wrote
       from those recipes, in the text form of TextCraft (Prasad et al., 2023).
