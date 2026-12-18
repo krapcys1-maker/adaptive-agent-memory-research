@@ -64,7 +64,8 @@ def memory(game):
 
 
 def job(arm, variation=2, seed=0):
-    return {"task": TASK, "variation": variation, "arm": arm, "seed": seed, "model_revision": P.MODEL_REVISION}
+    return {"task": TASK, "variation": variation, "arm": arm, "seed": seed, "model_revision": P.MODEL_REVISION,
+            "gold_steps": 5}
 
 
 # --- settings ---------------------------------------------------------------------------------------------------
@@ -171,7 +172,7 @@ def test_episode_solved_with_walkthroughs(game, memory):
     row, transcript = P.run_episode(game, server, memory, job("retrieved_task"))
     assert (row["end"], row["success"], row["score"], row["steps"], row["invalid"]) == ("solved", True, 100, 5, 0)
     assert row["split"] == "dev" and row["preset"] == "easy" and row["difficulty"] == "easy"
-    assert row["max_steps"] == 50 and row["actions"] == GOLD[:5] and row["scores"][-1] == 100
+    assert row["max_steps"] == 50 and row["gold_steps"] == 5 and row["actions"] == GOLD[:5] and row["scores"][-1] == 100
     assert sorted(row["memory"]["shown"]) == [f"{TASK}/0", f"{TASK}/1"]
     assert row["settings"]["model_revision"] == P.MODEL_REVISION and row["settings"]["scienceworld"] == "1.2.3"
     assert all("Retrieved Experiences" in p and "Retrieved Item 1:" in p for p in server.prompts)
@@ -259,7 +260,7 @@ def result(unit, arm, success, score, seed=0, steps=10, invalid=1, difficulty="e
     return {"unit": unit, "task": task, "variation": int(variation), "arm": arm, "seed": seed, "success": success,
             "score": score, "best_score": max(score, 0), "steps": steps, "invalid": invalid, "untagged": 0,
             "end": "solved" if success else "step_limit", "difficulty": difficulty, "preset": "easy",
-            "max_steps": 50, "memory": mem}
+            "max_steps": 50, "gold_steps": 61, "memory": mem}
 
 
 def test_verdict_thresholds():
@@ -278,7 +279,7 @@ def test_summary_tables():
     assert "| retrieved_task - none | 2 | +0.500 | +40.0 |" in text
     assert "| retrieved_task - placebo | 2 | +0.500 | +37.5 |" in text
     assert "| none | 0.000 (1) | 1.000 (1) |" in text   # easy = boil, hard = grow-fruit
-    assert "| boil/7 | easy | easy | 50 | retrieved_task | 0 | solved | 100 | 10 | 1 | boil/1, melt/2 | 300 |" in text
+    assert "| boil/7 | easy | easy | 50 | 61 | retrieved_task | 0 | solved | 100 | 10 | 1 | boil/1, melt/2 | 300 |" in text
     assert "filler for boil/1, melt/2 | 301 |" in text and "exploratory" in text
 
 

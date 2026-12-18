@@ -253,7 +253,8 @@ def run_episode(game: W.Game, server, memory: em.ExperienceMemory, job: dict, cf
     row = {"unit": unit, "task": task, "variation": variation, "split": ep.start.split, "preset": ep.start.preset,
            "difficulty": ep.start.difficulty, "arm": arm, "seed": seed, "end": ep.end, "success": ep.success,
            "score": ep.score, "best_score": max((t.score for t in turns), default=0), **ep.counts(),
-           "max_steps": budget(task), "truncated": sum(r.finish_reason == "length" for r in replies),
+           "max_steps": budget(task), "gold_steps": job.get("gold_steps"),
+           "truncated": sum(r.finish_reason == "length" for r in replies),
            "empty_retries": sum(r.empty_retries for r in replies),
            "prompt_tokens_max": max((r.prompt_tokens for r in replies), default=0),
            "tokens": sum(r.prompt_tokens + r.completion_tokens for r in replies),
@@ -340,16 +341,20 @@ def summarize(rows: list) -> str:
                        f"{_mean(int(a['success']) - int(b['success']) for a, b in pairs):+.3f} | "
                        f"{_mean(a['score'] - b['score'] for a, b in pairs):+.1f} |")
     out.append("\n## Per variation\n")
-    out.append("| variation | difficulty | preset | max steps | arm | seed | end | score | steps | invalid | "
+    out.append("Gold steps: the length of the variation's gold path in 1.2.3. It can be over the step budget, because the "
+               "gold path measures temperatures or watches the inclined plane one step at a time, where `wait` skips "
+               "ahead.\n")
+    out.append("| variation | difficulty | preset | max steps | gold steps | arm | seed | end | score | steps | invalid | "
                "memory shown (train) | block tokens |")
-    out.append("|---|---|---|---:|---|---:|---|---:|---:|---:|---|---:|")
+    out.append("|---|---|---|---:|---:|---|---:|---|---:|---:|---:|---|---:|")
     order = {a: i for i, a in enumerate(ARMS)}
     for r in sorted(rows, key=lambda r: (r["task"], r["variation"], r["seed"], order.get(r["arm"], 9))):
         mem = r.get("memory") or {}
         shown = mem.get("shown", mem.get("matched_to", []))
         label = ", ".join(shown) if r["arm"] == "retrieved_task" else (
             f"filler for {', '.join(shown)}" if r["arm"] == "placebo" and shown else "")
-        out.append(f"| {r['unit']} | {r['difficulty']} | {r['preset']} | {r['max_steps']} | {r['arm']} | {r['seed']} "
+        out.append(f"| {r['unit']} | {r['difficulty']} | {r['preset']} | {r['max_steps']} | {r.get('gold_steps', '')} "
+                   f"| {r['arm']} | {r['seed']} "
                    f"| {r['end']} | {r['score']} | {r['steps']} | {r['invalid']} | {label} | "
                    f"{mem.get('block_tokens', 0) or 0} |")
     return "\n".join(out) + "\n"
@@ -410,7 +415,8 @@ def cmd_run(a) -> int:
         return 2
     out = Path(a.out)
     done = {(r["unit"], r["arm"], r["seed"]) for r in read(out)} if out.exists() else set()
-    jobs = [{"task": u["task"], "variation": u["variation"], "arm": arm, "seed": s, "model_revision": a.model_revision}
+    jobs = [{"task": u["task"], "variation": u["variation"], "arm": arm, "seed": s, "model_revision": a.model_revision,
+             "gold_steps": u.get("gold_steps")}
             for u in units for s in a.seeds for arm in a.arms
             if (f"{u['task']}/{u['variation']}", arm, s) not in done]
     print(f"{len(units)} variations x {len(a.arms)} arms x {len(a.seeds)} seeds; {len(done)} done, {len(jobs)} to run",
