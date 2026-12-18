@@ -310,15 +310,23 @@ def play(game: Game, task: str, variation: int, answer: Answer, max_steps: int) 
 
 
 # --- walkthroughs -----------------------------------------------------------------------------------------------
-def walkthrough(game: Game, task: str, variation: int) -> tuple:
-    """Replay the gold path of one variation up to the step where the game ends it.
+def walkthrough(game: Game, task: str, variation: int, actions=None) -> tuple:
+    """Replay a gold path of one variation, in a fresh load, up to the step where the game ends it.
+
+    The variation is loaded with its gold path. Without `actions` that path is replayed; with `actions` (for example
+    `game.gold_actions()` read after a first replay) the given path is replayed instead. In 1.2.3 two loads of one
+    variation can give different gold paths (another animal of the same kind, for example), so a second replay of the
+    same path needs `actions`. `metadata["own_gold_path"]` says whether the replayed path is the gold path of this
+    load.
 
     Returns the walkthrough as a Trajectory and the turns. The Trajectory is flagged as test data unless the variation
     is a `train` variation, and as unsolved unless the game ended it with score 100; the bank refuses both.
     """
     start = game.start(task, variation, gold=True)
+    own = game.gold_actions()
+    path = own if actions is None else list(actions)
     turns = []
-    for action in game.gold_actions():
+    for action in path:
         turns.append(game.step(action))
         if turns[-1].done:
             break
@@ -328,7 +336,8 @@ def walkthrough(game: Game, task: str, variation: int) -> tuple:
         steps=tuple(em.Step(t.action, t.observation) for t in turns), initial_observation=start.observation,
         success=solved(last.score, last.done), is_test=start.split != "train",
         metadata={"split": start.split, "preset": start.preset, "difficulty": start.difficulty,
-                  "scienceworld": VERSION, "score": last.score, "ambiguous": sum(t.ambiguous for t in turns)})
+                  "scienceworld": VERSION, "score": last.score, "ambiguous": sum(t.ambiguous for t in turns),
+                  "own_gold_path": path == own})
     return item, turns
 
 

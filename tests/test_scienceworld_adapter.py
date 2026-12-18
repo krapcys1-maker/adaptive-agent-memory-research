@@ -353,33 +353,120 @@ def test_open_game_refuses_another_version(monkeypatch):
 
 
 # --- the CPU checks -------------------------------------------------------------------------------------------------
-def survey_row(game, variation, solved=(True, True)):
+sys.path.insert(0, str(ROOT / "tools" / "scienceworld" / "src"))
+import sw_tools  # noqa: E402
+
+
+class ShiftingScienceWorld(FakeScienceWorld):
+    """Like the 1.2.3 game: every other load lists the hallway's objects in another order and has a gold path of its
+    own (here one more `look around` at the start)."""
+
+    def load(self, taskName, variationIdx=0, simplificationStr="", generateGoldPath=False):
+        super().load(taskName, variationIdx, simplificationStr, generateGoldPath)
+        self.odd = sum(1 for x in self.loads if x[3]) % 2 == 0
+
+    def look(self):
+        text = super().look()
+        return text.replace("\ta picture", "\ta lamp\n\ta picture") if self.room == "hallway" and self.odd else text
+
+    def get_gold_action_sequence(self):
+        gold = super().get_gold_action_sequence()
+        return ["look around"] + gold if self.gold and self.odd else gold
+
+
+def survey_row(game, variation, solved=(True, True), preset="easy"):
     item, _ = W.walkthrough(game, "find-animal", variation)
-    row = {"task": "find-animal", "variation": variation, "split": item.metadata["split"], "goal": item.goal,
-           "solved": list(solved), "rooms": list(W.walkthrough_rooms(item)), "actions": [s.action for s in item.steps]}
+    row = {"task": "find-animal", "variation": variation, "split": item.metadata["split"], "preset": preset,
+           "scienceworld": W.VERSION, "goal": item.goal, "solved": list(solved),
+           "rooms": list(W.walkthrough_rooms(item)), "actions": [s.action for s in item.steps]}
     if row["split"] == "train":
         row["item"] = item.to_dict()
     return row
 
 
-def test_overlap_counts_rooms_and_leaks(tmp_path, capsys):
-    sys.path.insert(0, str(ROOT / "tools" / "scienceworld" / "src"))
-    import sw_tools
+def write(path, rows):
+    path.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    return str(path)
+
+
+def overlap_files(tmp_path, train_preset="easy", dev_preset="easy"):
     game = W.Game(FakeScienceWorld())
-    train = [survey_row(game, 0), survey_row(game, 1)]
-    dev = [survey_row(game, 2), dict(survey_row(game, 2), variation=5, solved=[True, False])]
-    (tmp_path / "train.jsonl").write_text("".join(json.dumps(r) + "\n" for r in train))
-    (tmp_path / "dev.jsonl").write_text("".join(json.dumps(r) + "\n" for r in dev))
-    rc = sw_tools.main(["overlap", "--train", str(tmp_path / "train.jsonl"), "--dev", str(tmp_path / "dev.jsonl"),
-                        "--out", str(tmp_path / "overlap.jsonl")])
-    assert rc == 0
-    rows = [json.loads(x) for x in (tmp_path / "overlap.jsonl").read_text().splitlines()]
-    assert len(rows) == 1 and rows[0]["need"] == ["kitchen", "outside"] and rows[0]["all_rooms_shown"]
+    train = [survey_row(game, 0, preset=train_preset), survey_row(game, 1, preset=train_preset)]
+    dev = [survey_row(game, 2, preset=dev_preset),
+           dict(survey_row(game, 2, preset=dev_preset), variation=5, solved=[True, False]),
+           dict(survey_row(game, 2, preset=dev_preset), variation=6, rooms=["hallway"])]
+    return write(tmp_path / "train.jsonl", train), write(tmp_path / "dev.jsonl", dev)
+
+
+def test_overlap_counts_rooms_and_leaks(tmp_path, capsys):
+    train, dev = overlap_files(tmp_path)
+    assert sw_tools.main(["overlap", "--train", train, "--dev", dev, "--out", str(tmp_path / "o" / "overlap.jsonl")]) == 0
+    rows = [json.loads(x) for x in (tmp_path / "o" / "overlap.jsonl").read_text().splitlines()]
+    assert len(rows) == 2 and rows[0]["need"] == ["kitchen", "outside"] and rows[0]["all_rooms_shown"]
     assert rows[0]["leak"] and rows[0]["same_type"] == 2   # the fake game has one gold path for every variation
-    assert "| find-animal | easy | 2 | 1 | 0 | 1 | 1 | 1 |" in capsys.readouterr().out
+    assert rows[1]["need"] == [] and not rows[1]["all_rooms_shown"]   # a variation needing no other room is not counted
+    assert "| find-animal | easy | 3 | 1 | 1 | 1 | 2 | 2 |" in capsys.readouterr().out
 
 
-def test_survey_refuses_test_variations():
-    sys.path.insert(0, str(ROOT / "tools" / "scienceworld" / "src"))
-    import sw_tools
+def test_overlap_refuses_mixed_settings_repeats_and_its_own_inputs(tmp_path):
+    train, dev = overlap_files(tmp_path, dev_preset="none")
+    assert sw_tools.main(["overlap", "--train", train, "--dev", dev]) == 2
+    train, dev = overlap_files(tmp_path)
+    rows = sw_tools.read(dev)
+    write(tmp_path / "twice.jsonl", rows + rows[:1])
+    assert sw_tools.main(["overlap", "--train", train, "--dev", str(tmp_path / "twice.jsonl")]) == 2
+    write(tmp_path / "old.jsonl", [{k: v for k, v in r.items() if k != "scienceworld"} for r in sw_tools.read(train)])
+    assert sw_tools.main(["overlap", "--train", str(tmp_path / "old.jsonl"), "--dev", dev]) == 2
+    before = pathlib.Path(train).read_bytes()
+    (tmp_path / "link.jsonl").symlink_to(train)
+    for out in (train, dev, str(tmp_path / "link.jsonl")):
+        assert sw_tools.main(["overlap", "--train", train, "--dev", dev, "--out", out]) == 2
+    assert pathlib.Path(train).read_bytes() == before
+
+
+def test_survey_replays_one_gold_path_in_two_fresh_loads(monkeypatch):
+    fake = ShiftingScienceWorld()
+    monkeypatch.setattr(sw_tools, "_GAME", W.Game(fake))
+    row = sw_tools.survey_one(("find-animal", 0))
+    assert [x for x in fake.loads if x[3]] == [("find-animal", 0, "easy", True)] * 2   # two fresh loads, gold read in each
+    assert len(fake.sent) == 10 and fake.sent[:5] == fake.sent[5:] == row["actions"] == GOLD[:5]
+    # the second load replays the first load's path, not its own (which starts with one more `look around`)
+    assert row["solved"] == [True, True] and row["score"] == [100, 100]
+    assert not row["gold_same"] and not row["same"]   # the first observations differ, so the text is not the same
+    assert (row["preset"], row["scienceworld"]) == ("easy", W.VERSION) and "item" in row
+
+
+def test_survey_same_text_needs_the_same_first_observation(monkeypatch):
+    monkeypatch.setattr(sw_tools, "_GAME", W.Game(FakeScienceWorld()))
+    row = sw_tools.survey_one(("find-animal", 2))
+    assert row["same"] and row["gold_same"] and row["split"] == "dev" and "item" not in row
+    item, turns = W.walkthrough(W.Game(FakeScienceWorld()), "find-animal", 0)
+    moved = em.Trajectory.from_dict(dict(item.to_dict(), initial_observation=item.initial_observation + " "))
+    other_goal = em.Trajectory.from_dict(dict(item.to_dict(), goal=item.goal + "!"))
+    assert len({sw_tools.digest(x, turns) for x in (item, moved, other_goal)}) == 3
+
+
+def test_survey_refuses_test_variations_and_repeated_tasks():
     assert sw_tools.main(["survey", "--split", "test", "--out", "unused.jsonl"]) == 2
+    assert sw_tools.main(["survey", "--split", "dev", "--out", "unused.jsonl", "--tasks", "find-animal",
+                          "find-animal"]) == 2
+    with pytest.raises(SystemExit):
+        sw_tools.main(["survey", "--split", "dev", "--out", "unused.jsonl", "--tasks", "find-bird"])
+
+
+def test_survey_resume_checks_settings_and_repeats(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(W, "open_game", lambda preset="easy", allow_test=False: W.Game(FakeScienceWorld(), preset=preset))
+    monkeypatch.setattr(sw_tools, "_GAME", W.Game(FakeScienceWorld()))
+    out = tmp_path / "runs" / "dev.jsonl"
+    out.parent.mkdir()
+    row = sw_tools.survey_one(("find-animal", 2))
+    args = ["survey", "--split", "dev", "--out", str(out), "--tasks", "find-animal"]
+    write(out, [row])
+    assert sw_tools.main(args) == 0 and "1 already in" in capsys.readouterr().out   # same settings: nothing left to do
+    assert sw_tools.main(args + ["--preset", "none"]) == 2
+    write(out, [dict(row, scienceworld="1.3.0")])
+    assert sw_tools.main(args) == 2
+    write(out, [row, row])
+    assert sw_tools.main(args) == 2
+    write(out, [dict(row, split="train")])
+    assert sw_tools.main(args) == 2

@@ -27,8 +27,9 @@ The tests run without either: `python -m pytest -q tests/test_scienceworld_adapt
 
 **Version.** 1.2.3 is the last release on PyPI. 1.3.0, so far only on GitHub `main`, enumerates objects in a new
 order, which changes gold paths and observations. `open_game()` refuses any other version. In 1.2.3 the order of
-objects can change from one load to the next, so the same gold path can give different text; `survey` replays every
-gold path twice and records whether the two replays agree.
+objects can change from one load to the next, so the same actions can give different text, and two loads of one
+variation can give different gold paths (another animal of the same kind, for example). `survey` takes one gold path,
+replays it in two fresh loads and records whether the two replays agree.
 
 ## Settings and readings
 
@@ -69,14 +70,20 @@ python src/sw_tools.py survey  --split dev   --out runs/dev.jsonl   --workers 8
 python src/sw_tools.py overlap --train runs/train.jsonl --dev runs/dev.jsonl --out runs/overlap.jsonl
 ```
 
-`survey` replays each gold path twice and writes, per variation, the steps to the end, whether both replays solved
-it, whether they gave the same text, and the rooms visited. It refuses `test`. `overlap` takes the two `train`
-walkthroughs the measured memory would show for each `dev` variation (k = 2, goal similarity, only walkthroughs that
-both replays solved). Per task type it counts how often they visit every room the `dev` gold path goes to after its
-starting room, and how often one of them has exactly the `dev` gold path's actions. Columns of its table: `dev` (all
-`dev` variations of the type), `dev_unsolved` (a replay did not solve it; left out of the other columns),
-`no_room_needed` (the gold path stays in its starting room), `all_rooms_shown`, `both_same_type` (both walkthroughs are
-of the same task type) and `leak`.
+`survey` takes the gold path of each variation from a fresh load, replays it there, and replays the same actions in a
+second fresh load. Per variation it writes the steps to the end, whether both replays solved it, `same` (the two
+replays gave the same goal, first observation and turns), `gold_same` (the second load's own gold path was the same),
+and the rooms visited. Every row carries `scienceworld` (the version) and `preset`. A resume refuses an `--out` whose
+rows were played with other settings or of another split, or that has a variation twice; `--tasks` refuses a name given
+twice. It refuses `test`.
+
+`overlap` takes the two `train` walkthroughs the measured memory would show for each `dev` variation (k = 2, goal
+similarity, only walkthroughs that both replays solved). Per task type it counts how often they visit every room the
+`dev` gold path goes to after its starting room, and how often one of them has exactly the `dev` gold path's actions.
+Columns of its table: `dev` (all `dev` variations of the type), `dev_unsolved` (a replay did not solve it; left out of
+the other columns), `no_room_needed` (the gold path stays in its starting room), `all_rooms_shown` (of the others),
+`both_same_type` (both walkthroughs are of the same task type) and `leak`. It refuses inputs with other settings than
+each other or another version, repeated variations, and an `--out` that is one of its inputs.
 
 ## Licence
 

@@ -125,3 +125,12 @@ path = ["data/lab/aamr-k1/stim/**", "data/lab/aamr-k1/eval/**"]
 precedence = "closest"
 SPDX-FileCopyrightText = ["2026 Adaptive Agent Memory Research contributors", "Gorilla / Berkeley Function-Calling Leaderboard authors"]
 SPDX-License-Identifier = "CC-BY-4.0 AND Apache-2.0"
+
+# One recorded ScienceWorld 1.2.3 episode (task text, observations, gold actions and scores), output of the game
+# (Apache-2.0, (c) 2022 Cognitive AI Lab and Allen Institute for Artificial Intelligence; see NOTICE).
+[[annotations]]
+path = "tests/fixtures/scienceworld/**"
+precedence = "closest"
+SPDX-FileCopyrightText = ["2022 Cognitive AI Lab and Allen Institute for Artificial Intelligence (ScienceWorld game text)", "2026 Adaptive Agent Memory Research contributors (the recording)"]
+SPDX-License-Identifier = "Apache-2.0"
+SPDX-FileComment = "Recorded from ScienceWorld 1.2.3 (https://github.com/allenai/ScienceWorld). See NOTICE."
