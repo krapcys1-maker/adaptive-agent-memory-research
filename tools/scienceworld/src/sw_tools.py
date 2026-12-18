@@ -197,7 +197,7 @@ def main(argv=None) -> int:
     s.add_argument("--out", required=True)
     s.add_argument("--preset", choices=sorted(W.PRESETS), default="easy")
     s.add_argument("--workers", type=int, default=4)
-    s.add_argument("--tasks", nargs="*", choices=W.TASKS, metavar="TASK")
+    s.add_argument("--tasks", nargs="*", action="extend", choices=W.TASKS, metavar="TASK")   # --tasks a --tasks b: a, b
     o = sub.add_parser("overlap")
     o.add_argument("--train", required=True)
     o.add_argument("--dev", required=True)

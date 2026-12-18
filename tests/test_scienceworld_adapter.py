@@ -450,6 +450,8 @@ def test_survey_refuses_test_variations_and_repeated_tasks():
     assert sw_tools.main(["survey", "--split", "test", "--out", "unused.jsonl"]) == 2
     assert sw_tools.main(["survey", "--split", "dev", "--out", "unused.jsonl", "--tasks", "find-animal",
                           "find-animal"]) == 2
+    assert sw_tools.main(["survey", "--split", "dev", "--out", "unused.jsonl", "--tasks", "find-animal",
+                          "--tasks", "find-animal"]) == 2   # a repeated flag adds to the list
     with pytest.raises(SystemExit):
         sw_tools.main(["survey", "--split", "dev", "--out", "unused.jsonl", "--tasks", "find-bird"])
 
