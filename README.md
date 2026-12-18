@@ -1,8 +1,10 @@
 # Adaptive Agent Memory Research
 
-**Can an agent use past examples to solve a new task?** We test language models on household chores in ALFWorld and crafting tasks in TextCraft.
+**Does memory help LLM agents?** Placebo-controlled experiments on agent memory: the same language model plays the same games with no memory, with neutral filler of the same length (placebo), or with solved examples from earlier games. We test household tasks in ALFWorld, crafting in TextCraft and science tasks in ScienceWorld, and publish the per-episode data, negative results included.
 
-In most studies, agents solved more tasks with **two similar examples** than with neutral filler (placebo). Over **no memory at all** the gain was often smaller. When Claude Haiku 5.5 could play the whole game, it was 5 to 7 points in ALFWorld and 2.5 points in a TextCraft study: for that model, examples mostly saved steps. On fresh ALFWorld games, Qwen3-4B showed **no clear gain**.
+**Newest result, on 285 ALFWorld games that no study had used** (plan frozen before the first game, [#456](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/456)): with two solved examples of a similar goal, Qwen3.5-9B won **75.9%** of the games within 20 steps, against **46.8%** with no memory and **48.7%** with the placebo. Random solved examples of the same task type gave 67.8%, so most of the gain comes from seeing solved games of the right type. All four planned claims were confirmed ([data and check script](data/lab/alfworld-confirm-285-qwen35-9b/README.md)). The same test on Qwen3-4B is running.
+
+In the earlier studies, agents solved more tasks with **two similar examples** than with the placebo. Over **no memory at all** the gain was often smaller. When Claude Haiku 5.5 could play the whole game, it was 5 to 7 points in ALFWorld and 2.5 points in a TextCraft study: for that model, examples mostly saved steps. With the released memory package on fresh ALFWorld games (V6-W2), Qwen3-4B showed **no clear gain**. In ScienceWorld, one walkthrough of the same task raised Claude Haiku 5.5 from 44 to 57 solved of 72 test variations; that study had no placebo ([data](data/lab/scienceworld-walkthrough-haiku-v1/README.md)).
 
 - **New readers** · [Explore five questions](docs/questions/README.md)
 - **Researchers** · [Results and uncertainty](#what-we-have-learned)

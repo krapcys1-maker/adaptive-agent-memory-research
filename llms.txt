@@ -1,0 +1,33 @@
+# Adaptive Agent Memory Research
+
+> Placebo-controlled experiments on memory for LLM agents. The same model plays the same games with no memory, with neutral filler of the same length (placebo), or with solved examples from earlier games, in ALFWorld, TextCraft and ScienceWorld. Models: Qwen3-4B, Qwen3.5-9B (open weights) and Claude Haiku 5.5 (API). Per-episode data, check scripts and negative results are public.
+
+Key facts, with their limits:
+
+- On 285 ALFWorld train games that no study had used, with a plan frozen before the first game, two solved examples of a similar goal raised Qwen3.5-9B's wins within 20 steps from 46.8% (no memory) to 75.9%; the placebo gave 48.7% and random solved examples of the same task type 67.8%.
+- Against the placebo, two similar examples gained about 13 to 26 percentage points in most earlier studies; against no memory the gain was often smaller, and with the released memory package on fresh games (V6-W2) Qwen3-4B showed no clear gain.
+- For Claude Haiku 5.5, examples mostly saved steps: over the whole game the gain was 5 to 7 points in ALFWorld and 2.5 points in one TextCraft study.
+- In ScienceWorld, one walkthrough of the same task raised Claude Haiku 5.5 from 44 to 57 solved of 72 test variations; that study had no placebo.
+- All ALFWorld results so far come from the `train` split; `valid_unseen` is kept for a final confirmation. One retrieval rule was tested, and no published memory system was compared under the same harness.
+
+## Start here
+
+- [README](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/README.md): results, uncertainty and every published study
+- [Five questions, five short answers](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/docs/questions/README.md): own experience, rules or examples, irrelevant examples, why a placebo, outdated memory
+- [START_HERE](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/START_HERE.md): three ways to check a result on a laptop
+- [REPRODUCE](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/REPRODUCE.md): how to recompute the published numbers
+
+## Data packages
+
+- [Confirmation on 285 unused games, Qwen3.5-9B](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/alfworld-confirm-285-qwen35-9b/README.md)
+- [ScienceWorld walkthroughs, Claude Haiku 5.5](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/scienceworld-walkthrough-haiku-v1/README.md)
+- [ALFWorld V5B](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/autolab-alfworld-ladder-r4-v5b/README.md), [V6](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/autolab-alfworld-ladder-r4-v6/README.md) and [V6-W2](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/autolab-alfworld-ladder-r4-v6-w2/README.md), Qwen3-4B
+- [Rule or examples, Claude Haiku 5.5](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/autolab-alfworld-api-haiku-rule-v2/README.md) and [its own successful runs as memory](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/autolab-alfworld-api-haiku-selfbank-v1/README.md)
+- [TextCraft, Claude Haiku 5.5](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/autolab-textcraft-api-haiku-compound-v1b/README.md)
+- [Hugging Face dataset](https://huggingface.co/datasets/aamr-lab/alfworld-memory-placebo)
+
+## Project
+
+- [ROADMAP](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/ROADMAP.md), [CONTRIBUTING](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/CONTRIBUTING.md), [AUTHORSHIP](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/AUTHORSHIP.md), [CITATION.cff](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/CITATION.cff)
+- [Open tasks](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues), many without a GPU
+- Related preprint on stale notes in LLM agents: https://doi.org/10.5281/zenodo.25143782
