@@ -3,15 +3,19 @@
 Played on 17–18 December 2026 on two rented RTX 3090 cards. Model: Qwen3.5-9B (BF16, thinking off). Game: ALFWorld. The
 [plan](../../../tools/alfworld_ladder/rule_v2/CONFIRM_PLAN.md) (#456) was fixed before the first game: 285 games that no
 study of ours had played, shown or reserved, four conditions, three repeats, 3,420 episodes. The run for Qwen3-4B on
-the same games is still going; each model is judged alone.
+the same games is still going; each model is judged alone. One caveat on "unused": the start states of these games
+(where objects lie) were among the rows of an earlier offline analysis of all `train` start states that we ran on
+12 December; no model played or saw them there.
 
 **Short answer.** All four claims of the plan are confirmed. Two solved examples with a similar goal raise wins within
-20 steps from 46.8% without memory to 75.9%. Filler text of the same length gives 48.7%. Random solved examples of the
-same task type give 67.8%, so most of the gain comes from seeing any solved game of the right type; choosing by goal
-adds 8 points within 20 steps and about 2 over the whole game.
+20 steps from 46.8% without memory to 75.9%. Filler text of nearly the same length gives 48.7%. Two random solved
+examples of the same task type (drawn to match the length, never the matching pair) give 67.8%, so most of the gain
+comes from seeing solved games of the right type. Choosing by goal adds 8 points within 20 steps; over the whole game
+its lead is +1.6 points with an interval that includes zero, so it is not shown there.
 
 Every episode was replayed from its actions without the model and gave the same result (3,420 of 3,420). 134 episodes
-hit a server or network error and were played again, as the plan says; none was given up.
+hit a server or network error and were played again, as the plan says (no memory 29, filler 47, random 33, matching
+25); none was given up and each was played to its end once.
 
 ## The four claims
 
@@ -48,16 +52,18 @@ agent has 50 steps.
   cleaned, cooled or heated. 10 of the 29 are with matching examples, 7 without memory. Counting all 29 as losses:
   +28.5, +26.7, +7.7 [+2.0, +13.5] and +21.1 points, all four still confirmed. Column `put_down` marks them.
 - **11 of the 350 solved games in the memory bank have the same defect** (won without the final move). They were shown
-  in 10 games with matching examples and 17 with random ones. Without all games touched by either defect (265 games)
-  the four claims stay confirmed. The bank will be checked for this before its next use.
-- **Copied solutions.** In 28 won episodes (12 games) with matching examples the agent's actions are exactly those of
+  in 10 games with matching examples and 17 with random ones (18 games in all). Leaving out the union of the 7
+  two-place games and those 18 games (265 games left), the four claims stay positive: +27.8, +26.2, +8.4 and +20.1
+  points. The bank will be checked for this before its next use.
+- **Copied solutions.** In 28 won episodes (12 games; column `copied`) with matching examples the agent's actions are exactly those of
   one shown example; never from the same scene, and short tasks have few short solutions. Without those 12 games the
   lead over random examples is +6.7 points [+1.1, +12.4]. Counting all 28 as losses, a deliberately one-sided test, it
   is +4.8 [−1.0, +10.6]. Claim 3 is the least robust of the four.
 - **Room or type.** Leaving out any single room keeps all four claims. Without the 72 cool and heat games they stay
   confirmed (+21.9, +19.6, +8.1, +11.3). Without the 106 plain placement games claim 3 is +7.6 [−0.3, +15.6].
-- **Equal conditions.** Filler length is within 5 tokens of the matching examples in every game. Errors, truncated and
-  invalid answers do not favour the memory conditions.
+- **Equal conditions.** Filler length is within 5 tokens of the matching examples in every game. Per step, invalid
+  actions are 11.6% without memory and 14.7% with matching examples, truncated answers 8.8% and 9.6%; the memory
+  conditions are not favoured by these. Server errors were most frequent with filler, whose episodes ran longest.
 
 ## Where it helped and why
 
@@ -70,15 +76,19 @@ agent has 50 steps.
 | place two objects | 42 | 80 | 86 | 96 | 94 |
 
 Wins within 20 steps, of 3 × games. The three types that need a step on the way (clean, cool, heat) give 79% of the
-extra wins. Without memory the model mostly skips that step: in cool games it went to the fridge in 97 of 138 episodes,
+extra wins. The counts in the rest of this section come from the actions of the first 20 steps, which are not
+published, so they are a description and not reproducible from this folder. Without memory the model mostly skips
+that step: in cool games it went to the fridge in 97 of 138 episodes,
 but only 9 times while holding the right object; it put the object at the target without cooling it in 39. With
 matching examples it used `cool` on the object it held in 86 of 138. Heating is similar: the model puts the food into the
 microwave and takes it out instead of using `heat`. In "place two objects" the procedure is already known (93% without
-memory over 50 steps); what fails is finding the second object, and examples do not help with that.
+memory over 50 steps) and examples add little (80 → 94 within 20 steps, 117 → 121 within 50).
 
-Where matching examples lost to no memory (14 games at 20 steps), in 12 they showed the object in another kind of place than in the tested
-game, and the agent searched there first (for example a tomato shown in the bin, which lay on the counter). Of the 14
-such games at 20 steps, 10 are even at 50 steps.
+Matching examples lost to no memory in 14 games at 20 steps; 10 of them are even at 50 steps. In 12 of the 14, neither
+example picks up its own object from the kind of place where the tested object starts (in 9 of those 12 at least one
+example is about the same kind of object). Over all games, matching examples gained +41.5 points where one of them
+did pick its object up from that kind of place (175 games) and +9.4 where none did (110 games). This is a description,
+not a measured cause.
 
 ## What this does not show
 
@@ -91,10 +101,10 @@ such games at 20 steps, 10 are even at 50 steps.
 
 | File | What it is |
 |---|---|
-| `per_episode.csv` | one row per episode: game, repeat, condition, `solved` (within 20 steps), `won` (within 50), `won_step`, `steps`, `put_down`, `two_places`, `scene`, the two shown examples, token counts, invalid and truncated answers |
+| `per_episode.csv` | one row per episode: game, repeat, condition, `solved` (within 20 steps), `won` (within 50), `won_step`, `steps`, `put_down` (the object was moved to the target), `two_places`, `scene`, the two shown examples, token counts, invalid and truncated answers, `copied` (the actions equal a shown example) |
 | `report.json` | the output of `confirm_analysis.py report` on the full records |
-| `check.py` | recomputes the tables above from `per_episode.csv`, standard library only |
+| `check.py` | recomputes from `per_episode.csv` the wins, the four claims with their verdicts, the checks and described comparisons of the plan, wins by task type, and the `put_down` and `copied` sensitivity rows, and stops if any differs from `report.json`; standard library only |
 
-The actions and answers of each episode are not published. An auditor of another model family recomputed every number
-above from the full records without our analysis code and tried to refute the result; it found the two defects
-described in Checks and no others.
+The actions and answers of each episode are not published. An auditor of another model family recomputed the claims,
+checks and sensitivity rows from the full records without our analysis code and tried to refute the result; it found
+the two defects described in Checks and no others. It could not rerun the game itself or see the model weights.
