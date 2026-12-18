@@ -1,6 +1,7 @@
 r"""Pilot of #182: is Qwen3-4B above the floor on ScienceWorld, and a first look at walkthroughs there.
 
-    python sw_pilot.py pick    --dev runs/dev.jsonl --out runs/pilot_units.jsonl [--per-type 1]
+    python sw_pilot.py pick    --dev runs/dev.jsonl --bank runs/train.jsonl --out runs/pilot_units.jsonl \
+                               [--per-type 1] [--seeds 0]
     python sw_pilot.py run     --units runs/pilot_units.jsonl --bank runs/train.jsonl --out runs/pilot.jsonl \
                                --server http://127.0.0.1:8001 [--arms none placebo retrieved_task] [--seeds 0]
     python sw_pilot.py summary --results runs/pilot.jsonl [--out runs/pilot.md]
@@ -10,7 +11,8 @@ Java and a vLLM server of the model (see README.md); `pick` and `summary` need n
 
 `pick` takes, for each task type, the `dev` variations whose gold path both replays solved and that no model has played
 before (sciworld.PLAYED_BEFORE), ordered by a sha256 of (PICK_SALT, task, variation), and keeps the first
-`--per-type`. The rule uses no model output.
+`--per-type` for which no walkthrough the memory would show at any of `--seeds` has exactly the actions of the
+variation's gold path. The rule uses no model output. `run` refuses units checked against another bank or other seeds.
 
 Arms (the block is chosen once per episode and shown at every step, as in the lab's ALFWorld runner):
 
@@ -272,13 +274,33 @@ def run_episode(game: W.Game, server, memory: em.ExperienceMemory, job: dict, cf
 
 
 # --- pick -------------------------------------------------------------------------------------------------------
+def bank_id(bank: em.ExperienceBank) -> str:
+    """A fingerprint of the bank's items in bank order. Retrieval breaks ties in bank order, so another bank (even one
+    walkthrough more) can show other walkthroughs."""
+    return hashlib.sha256("\n".join(item.item_id for item in bank).encode()).hexdigest()[:16]
+
+
+def copied_at(memory: em.ExperienceMemory, actions: dict, row: dict, seeds) -> list:
+    """The seeds at which one of the walkthroughs retrieved for this dev row (before any token budget, which can only
+    drop walkthroughs) has exactly the actions of its gold path. `actions`: item id -> the walkthrough's actions."""
+    qid = f"{row['task']}/{row['variation']}"
+    return [s for s in seeds
+            if any(actions[i] == row["actions"]
+                   for i in memory.for_task(row["goal"], query_id=qid, query_family=qid, seed=s).block.item_ids)]
+
+
 def played_before(task: str, variation: int) -> bool:
     return variation in W.PLAYED_BEFORE.get(task, {}).get("dev", ())
 
 
-def pick(dev_rows, per_type: int = 1, salt: str = PICK_SALT) -> list:
+def pick(dev_rows, bank: em.ExperienceBank, per_type: int = 1, seeds=(0,), salt: str = PICK_SALT) -> list:
     """`per_type` dev variations of every task type, by the sha256 order, among those both gold replays solved and
-    no model has played before. The rows must come from one survey: one version and preset, each variation once."""
+    no model has played before, skipping any whose shown walkthroughs (at any of `seeds`) copy its gold path. The rows
+    must come from one survey: one version and preset, each variation once."""
+    seeds = sorted(set(seeds))
+    checked = {"bank": bank_id(bank), "seeds": seeds}
+    memory = em.ExperienceMemory(bank, k=CFG["k"])
+    actions = {item.item_id: [step.action for step in item.steps] for item in bank}
     by = collections.defaultdict(list)
     for r in dev_rows:
         if r["split"] != "dev":
@@ -295,11 +317,17 @@ def pick(dev_rows, per_type: int = 1, salt: str = PICK_SALT) -> list:
     for task in sorted(by):
         good = [r for r in by[task] if all(r["solved"]) and not played_before(task, r["variation"])]
         good.sort(key=lambda r: hashlib.sha256(f"{salt}|{task}|{r['variation']}".encode()).hexdigest())
-        for r in good[:per_type]:
+        kept, skipped = [], []
+        for r in good:
+            if len(kept) == per_type:
+                break
+            (skipped if copied_at(memory, actions, r, seeds) else kept).append(r)
+        for r in kept:
             units.append({"task": task, "variation": r["variation"], "split": "dev", "preset": r["preset"],
                           "difficulty": W.DIFFICULTY[task], "max_steps": budget(task), "gold_steps": r["steps"],
                           "dev_variations": len(by[task]), "gold_solved": len(good),
-                          "played_before": sum(played_before(task, x["variation"]) for x in by[task])})
+                          "played_before": sum(played_before(task, x["variation"]) for x in by[task]),
+                          "skipped_copies": [x["variation"] for x in skipped], "copy_checked": checked})
     return units
 
 
@@ -404,13 +432,24 @@ def _work(job: dict) -> dict:
 
 
 def cmd_pick(a) -> int:
-    units = pick(read(a.dev), a.per_type)
+    bank_rows = read(a.bank)
+    dev_rows = read(a.dev)
+    if dev_rows:
+        why = T.problem(bank_rows, a.bank, "train", {k: dev_rows[0].get(k) for k in T.SETTINGS})
+        if why:
+            print(f"refusing: {why}")
+            return 2
+    units = pick(dev_rows, load_bank(bank_rows), a.per_type, a.seeds)
     Path(a.out).write_text("".join(json.dumps(u) + "\n" for u in units), encoding="utf-8", newline="\n")
-    print("| variation | difficulty | preset | max steps | gold steps | gold-solved dev variations | played before |")
-    print("|---|---|---|---:|---:|---:|---:|")
+    print("| variation | difficulty | preset | max steps | gold steps | gold-solved dev variations | played before | "
+          "skipped as copied |")
+    print("|---|---|---|---:|---:|---:|---:|---|")
     for u in units:
         print(f"| {u['task']}/{u['variation']} | {u['difficulty']} | {u['preset']} | {u['max_steps']} | "
-              f"{u['gold_steps']} | {u['gold_solved']} of {u['dev_variations']} | {u['played_before']} |")
+              f"{u['gold_steps']} | {u['gold_solved']} of {u['dev_variations']} | {u['played_before']} | "
+              f"{', '.join(map(str, u['skipped_copies'])) or '-'} |")
+    if units:
+        print(f"copy check: bank {units[0]['copy_checked']['bank']}, seeds {units[0]['copy_checked']['seeds']}")
     return 0
 
 
@@ -426,10 +465,19 @@ def cmd_run(a) -> int:
         if played_before(u["task"], u["variation"]):
             print(f"refusing: {u['task']}/{u['variation']} was played by a model before (sciworld.PLAYED_BEFORE)")
             return 2
-    why = T.problem(read(a.bank), a.bank, "train", {"scienceworld": W.VERSION, "preset": a.preset})
+    bank_rows = read(a.bank)
+    why = T.problem(bank_rows, a.bank, "train", {"scienceworld": W.VERSION, "preset": a.preset})
     if why:
         print(f"refusing: {why}")
         return 2
+    fingerprint = bank_id(load_bank(bank_rows))
+    for u in units:
+        checked = u.get("copy_checked") or {}
+        if checked.get("bank") != fingerprint or not set(a.seeds) <= set(checked.get("seeds", ())):
+            print(f"refusing: {u['task']}/{u['variation']} was checked for copied walkthroughs with bank "
+                  f"{checked.get('bank')} and seeds {checked.get('seeds')}, not bank {fingerprint} and seeds {a.seeds}; "
+                  "run pick again with this bank and these seeds")
+            return 2
     cfg = dict(CFG)
     server = Server(a.server, a.model, cfg)
     if a.model not in server.models():
@@ -479,7 +527,9 @@ def main(argv=None) -> int:
     s = sub.add_parser("pick")
     s.add_argument("--dev", required=True)
     s.add_argument("--out", required=True)
+    s.add_argument("--bank", required=True, help="train survey rows, the same file `run` will get")
     s.add_argument("--per-type", type=int, default=1)
+    s.add_argument("--seeds", nargs="+", type=int, default=[0], help="the seeds `run` will use")
     r = sub.add_parser("run")
     r.add_argument("--units", required=True)
     r.add_argument("--bank", required=True, help="train survey rows (sw_tools.py survey --split train)")

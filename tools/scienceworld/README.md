@@ -93,7 +93,7 @@ each other or another version, repeated variations, and an `--out` that is one o
 ## Pilot runner (#182)
 
 ```
-python src/sw_pilot.py pick    --dev runs/dev.jsonl --out runs/pilot_units.jsonl          # one dev variation per type
+python src/sw_pilot.py pick    --dev runs/dev.jsonl --bank runs/train.jsonl --out runs/pilot_units.jsonl
 python src/sw_pilot.py run     --units runs/pilot_units.jsonl --bank runs/train.jsonl --out runs/pilot.jsonl \
                                --server http://127.0.0.1:8001 --transcripts runs/pilot_transcripts.jsonl.gz
 python src/sw_pilot.py summary --results runs/pilot.jsonl --out runs/pilot.md
@@ -109,9 +109,13 @@ python -m vllm.entrypoints.openai.api_server --model Qwen/Qwen3-4B-Instruct-2507
 - **Variations.** `pick` keeps, per task type, the `dev` variations whose gold path both replays solved, leaves out
   the ones a model has already played in an earlier study of the project (`PLAYED_BEFORE` in `sciworld.py`: 14 `dev`
   and 72 `test` variations of six task types, listed on #182), orders the rest by a sha256 of a fixed salt, the task
-  and the variation, and takes the first. No model output enters the choice. `pick` refuses rows of more than one
-  survey (another version or preset, a variation twice). `run` refuses any variation that is not `dev` or was played
-  before, and a bank played with another version or preset.
+  and the variation, and takes the first whose shown walkthroughs do not copy it: if one of the two walkthroughs the
+  memory would show (at any seed of the run, before the token budget) has exactly the actions of the variation's gold
+  path, the variation is skipped and listed. No model output enters the choice. Which walkthroughs are shown among
+  equal goals depends on the seed and on the bank, down to its order, so the units record the bank's fingerprint and
+  the seeds checked. `pick` refuses rows of more than one survey (another version or preset, a variation twice).
+  `run` refuses any variation that is not `dev` or was played before, a bank played with another version or preset,
+  and units checked with another bank or other seeds.
 - **Arms.** `none`: no memory. `retrieved_task`: the two `train` walkthroughs with the most similar goal, as
   `experience_memory` shows them (k = 2, goal Jaccard, `walkthrough_v5b`). `placebo`: neutral filler in the same
   layout and about the same number of tokens (the server's `/tokenize`) as the `retrieved_task` block of the same

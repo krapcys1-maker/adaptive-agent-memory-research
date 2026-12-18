@@ -237,31 +237,74 @@ def test_count_tokens_reads_the_tokenize_count(monkeypatch):
 
 
 # --- pick and summary -------------------------------------------------------------------------------------------
-def dev_row(task, variation, solved=(True, True), steps=9):
+def dev_row(task, variation, solved=(True, True), steps=9, actions=("look around",)):
     return {"task": task, "variation": variation, "split": "dev", "preset": "easy", "scienceworld": W.VERSION,
-            "steps": steps, "solved": list(solved)}
+            "goal": f"do {task}", "steps": steps, "solved": list(solved), "actions": list(actions)}
 
 
-def test_pick_is_fixed_and_skips_unsolved_gold_paths():
+@pytest.fixture
+def bank_rows(game):
+    return [survey_row(game, 0), survey_row(game, 1)]   # both walkthroughs have the actions GOLD[:5]
+
+
+@pytest.fixture
+def bank(bank_rows):
+    return P.load_bank(bank_rows)
+
+
+def test_pick_is_fixed_and_skips_unsolved_gold_paths(bank):
     rows = [dev_row("boil", v) for v in (14, 15, 16)] + [dev_row(TASK, v, solved=(v != 151, True)) for v in (150, 151)]
-    units = P.pick(rows, per_type=1)
-    assert [u["task"] for u in units] == ["boil", TASK] and units == P.pick(list(reversed(rows)), per_type=1)
+    units = P.pick(rows, bank, per_type=1)
+    assert [u["task"] for u in units] == ["boil", TASK] and units == P.pick(list(reversed(rows)), bank, per_type=1)
     assert units[1]["variation"] == 150 and units[1]["gold_solved"] == 1 and units[1]["dev_variations"] == 2
     assert units[0]["max_steps"] == 120 and units[0]["difficulty"] == "easy" and units[0]["preset"] == "easy"
-    assert len(P.pick(rows, per_type=5)) == 4
+    assert units[0]["copy_checked"] == {"bank": P.bank_id(bank), "seeds": [0]} and units[0]["skipped_copies"] == []
+    assert len(P.pick(rows, bank, per_type=5)) == 4
     with pytest.raises(ValueError, match="dev rows only"):
-        P.pick([dict(dev_row("boil", 20), split="test")])
+        P.pick([dict(dev_row("boil", 20), split="test")], bank)
     with pytest.raises(ValueError, match="more than once"):
-        P.pick(rows + rows[:1])
+        P.pick(rows + rows[:1], bank)
     with pytest.raises(ValueError, match="played with"):
-        P.pick(rows + [dict(dev_row("boil", 20), preset="none")])
+        P.pick(rows + [dict(dev_row("boil", 20), preset="none")], bank)
     with pytest.raises(ValueError, match="1.3.0"):
-        P.pick([dict(r, scienceworld="1.3.0") for r in rows])
+        P.pick([dict(r, scienceworld="1.3.0") for r in rows], bank)
 
 
-def test_pick_and_run_leave_out_variations_played_before(tmp_path):
+def test_pick_skips_variations_whose_shown_walkthroughs_copy_the_gold_path(bank):
+    copy = tuple(GOLD[:5])
+    rows = [dev_row(TASK, 150, actions=copy), dev_row(TASK, 151, actions=copy), dev_row(TASK, 152)]
+    units = P.pick(rows, bank, per_type=1, seeds=[1, 0])
+    assert [u["variation"] for u in units] == [152] and set(units[0]["skipped_copies"]) <= {150, 151}
+    assert units[0]["copy_checked"]["seeds"] == [0, 1]
+    assert P.pick(rows[:2], bank, per_type=1) == []
+    memory = em.ExperienceMemory(bank)
+    actions = {i.item_id: [s.action for s in i.steps] for i in bank}
+    assert P.copied_at(memory, actions, rows[0], [0, 1, 2]) == [0, 1, 2] and P.copied_at(memory, actions, rows[2], [0]) == []
+
+
+def test_bank_id_follows_the_bank_and_its_order(bank_rows, bank):
+    assert P.bank_id(bank) == P.bank_id(P.load_bank(bank_rows))
+    assert P.bank_id(bank) != P.bank_id(P.load_bank(bank_rows[::-1]))
+    assert P.bank_id(bank) != P.bank_id(P.load_bank(bank_rows[:1]))
+
+
+def test_run_refuses_units_checked_with_another_bank_or_seeds(tmp_path, bank_rows, bank):
+    units = tmp_path / "units.jsonl"
+    units.write_text("".join(json.dumps(u) + "\n" for u in P.pick([dev_row(TASK, 152)], bank)))
+    path = tmp_path / "bank.jsonl"
+    args = ["run", "--units", str(units), "--bank", str(path), "--out", str(tmp_path / "o"),
+            "--server", "http://127.0.0.1:9"]
+    path.write_text("".join(json.dumps(r) + "\n" for r in bank_rows[:1]))
+    assert P.main(args) == 2                                  # another bank
+    path.write_text("".join(json.dumps(r) + "\n" for r in bank_rows))
+    assert P.main(args + ["--seeds", "0", "1"]) == 2          # a seed that pick did not check
+    with pytest.raises(OSError):                              # the checks pass; nothing listens on port 9
+        P.main(args)
+
+
+def test_pick_and_run_leave_out_variations_played_before(tmp_path, bank):
     task = "test-conductivity"
-    units = P.pick([dev_row(task, v) for v in (610, 611, 613)], per_type=3)
+    units = P.pick([dev_row(task, v) for v in (610, 611, 613)], bank, per_type=3)
     assert [u["variation"] for u in units] == [611] and units[0]["played_before"] == 2
     path = tmp_path / "units.jsonl"
     path.write_text(json.dumps(dict(units[0], variation=610)) + "\n")
@@ -328,12 +371,18 @@ def test_run_refuses_units_outside_dev(tmp_path):
                    "--server", "http://127.0.0.1:9"]) == 2
 
 
-def test_pick_command_writes_units(tmp_path, capsys):
+def test_pick_command_writes_units(tmp_path, capsys, bank_rows):
     dev = tmp_path / "dev.jsonl"
     dev.write_text("".join(json.dumps(dev_row("boil", v)) + "\n" for v in (14, 15)))
-    assert P.main(["pick", "--dev", str(dev), "--out", str(tmp_path / "units.jsonl")]) == 0
+    bank = tmp_path / "bank.jsonl"
+    bank.write_text("".join(json.dumps(r) + "\n" for r in bank_rows))
+    args = ["pick", "--dev", str(dev), "--bank", str(bank), "--out", str(tmp_path / "units.jsonl")]
+    assert P.main(args) == 0
     units = [json.loads(x) for x in (tmp_path / "units.jsonl").read_text().splitlines()]
-    assert len(units) == 1 and f"| boil/{units[0]['variation']} | easy | easy | 120 | 9 | 2 of 2 | 0 |" in capsys.readouterr().out
+    out = capsys.readouterr().out
+    assert len(units) == 1 and f"| boil/{units[0]['variation']} | easy | easy | 120 | 9 | 2 of 2 | 0 | - |" in out
+    bank.write_text("".join(json.dumps(dict(r, preset="none")) + "\n" for r in bank_rows))
+    assert P.main(args) == 2                                  # a bank of other settings than the dev rows
 
 
 def test_server_over_http():
