@@ -1,0 +1,408 @@
+{
+ "model": "Qwen/Qwen3.5-9B",
+ "gpu": "NVIDIA GeForce RTX 3090, 24576 MiB, 610.57.04\nNVIDIA GeForce RTX 3090, 24576 MiB, 610.57.04",
+ "stopped": null,
+ "jobs": {
+  "given_up_after_3_errors": 0,
+  "never_finished": 0,
+  "starts_without_an_end": 0
+ },
+ "games": 285,
+ "planned_games": 285,
+ "repeats_counted": 3,
+ "planned_repeats": 3,
+ "episodes": 3420,
+ "complete_games_by_repeat": {
+  "1": 285,
+  "2": 285,
+  "3": 285
+ },
+ "wins": {
+  "20 steps": {
+   "none": 400,
+   "placebo": 416,
+   "random_same_type": 580,
+   "retrieved_task": 649
+  },
+  "50 steps": {
+   "none": 555,
+   "placebo": 558,
+   "random_same_type": 724,
+   "retrieved_task": 738
+  }
+ },
+ "claims": [
+  {
+   "claim": "matching examples beat no memory, 20 steps",
+   "n": 285,
+   "rooms": 91,
+   "diff": 0.2912,
+   "ci": [
+    0.2217,
+    0.3607
+   ],
+   "sign": 1,
+   "better": 127,
+   "worse": 14,
+   "verdict": "confirmed"
+  },
+  {
+   "claim": "matching examples beat filler, 20 steps",
+   "n": 285,
+   "rooms": 91,
+   "diff": 0.2725,
+   "ci": [
+    0.1979,
+    0.3471
+   ],
+   "sign": 1,
+   "better": 123,
+   "worse": 20,
+   "verdict": "confirmed"
+  },
+  {
+   "claim": "matching examples beat random examples of the same task type, 20 steps",
+   "n": 285,
+   "rooms": 91,
+   "diff": 0.0807,
+   "ci": [
+    0.0239,
+    0.1375
+   ],
+   "sign": 1,
+   "better": 66,
+   "worse": 41,
+   "verdict": "confirmed"
+  },
+  {
+   "claim": "matching examples beat no memory, whole game of 50 steps",
+   "n": 285,
+   "rooms": 91,
+   "diff": 0.214,
+   "ci": [
+    0.1378,
+    0.2903
+   ],
+   "sign": 1,
+   "better": 102,
+   "worse": 16,
+   "verdict": "confirmed"
+  }
+ ],
+ "checks": [
+  {
+   "check": "matching examples beat no memory, 20 steps; every task type counts the same",
+   "n": 285,
+   "rooms": 91,
+   "diff": 0.3323,
+   "ci": [
+    0.2736,
+    0.3909
+   ],
+   "sign": 1,
+   "better": 127,
+   "worse": 14
+  },
+  {
+   "check": "matching examples beat no memory, 20 steps; without games whose object starts in two places",
+   "n": 278,
+   "rooms": 91,
+   "diff": 0.2854,
+   "ci": [
+    0.2313,
+    0.3395
+   ],
+   "sign": 1,
+   "better": 123,
+   "worse": 14
+  },
+  {
+   "check": "matching examples beat filler, 20 steps; every task type counts the same",
+   "n": 285,
+   "rooms": 91,
+   "diff": 0.3105,
+   "ci": [
+    0.2448,
+    0.3763
+   ],
+   "sign": 1,
+   "better": 123,
+   "worse": 20
+  },
+  {
+   "check": "matching examples beat filler, 20 steps; without games whose object starts in two places",
+   "n": 278,
+   "rooms": 91,
+   "diff": 0.2686,
+   "ci": [
+    0.2103,
+    0.3269
+   ],
+   "sign": 1,
+   "better": 118,
+   "worse": 18
+  },
+  {
+   "check": "matching examples beat random examples of the same task type, 20 steps; every task type counts the same",
+   "n": 285,
+   "rooms": 91,
+   "diff": 0.0691,
+   "ci": [
+    0.0161,
+    0.1221
+   ],
+   "sign": 1,
+   "better": 66,
+   "worse": 41
+  },
+  {
+   "check": "matching examples beat random examples of the same task type, 20 steps; without games whose object starts in two places",
+   "n": 278,
+   "rooms": 91,
+   "diff": 0.0851,
+   "ci": [
+    0.04,
+    0.1303
+   ],
+   "sign": 1,
+   "better": 65,
+   "worse": 39
+  },
+  {
+   "check": "matching examples beat no memory, whole game of 50 steps; every task type counts the same",
+   "n": 285,
+   "rooms": 91,
+   "diff": 0.2659,
+   "ci": [
+    0.1983,
+    0.3335
+   ],
+   "sign": 1,
+   "better": 102,
+   "worse": 16
+  },
+  {
+   "check": "matching examples beat no memory, whole game of 50 steps; without games whose object starts in two places",
+   "n": 278,
+   "rooms": 91,
+   "diff": 0.2098,
+   "ci": [
+    0.1504,
+    0.2693
+   ],
+   "sign": 1,
+   "better": 98,
+   "worse": 14
+  }
+ ],
+ "described": [
+  {
+   "first": "placebo",
+   "second": "none",
+   "steps": 20,
+   "n": 285,
+   "rooms": 91,
+   "diff": 0.0187,
+   "ci": [
+    -0.0088,
+    0.0462
+   ],
+   "sign": 0,
+   "better": 35,
+   "worse": 25
+  },
+  {
+   "first": "random_same_type",
+   "second": "none",
+   "steps": 20,
+   "n": 285,
+   "rooms": 91,
+   "diff": 0.2105,
+   "ci": [
+    0.1532,
+    0.2678
+   ],
+   "sign": 1,
+   "better": 110,
+   "worse": 27
+  },
+  {
+   "first": "random_same_type",
+   "second": "placebo",
+   "steps": 20,
+   "n": 285,
+   "rooms": 91,
+   "diff": 0.1918,
+   "ci": [
+    0.13,
+    0.2536
+   ],
+   "sign": 1,
+   "better": 102,
+   "worse": 29
+  },
+  {
+   "first": "placebo",
+   "second": "none",
+   "steps": 50,
+   "n": 285,
+   "rooms": 91,
+   "diff": 0.0035,
+   "ci": [
+    -0.0194,
+    0.0265
+   ],
+   "sign": 0,
+   "better": 35,
+   "worse": 28
+  },
+  {
+   "first": "random_same_type",
+   "second": "none",
+   "steps": 50,
+   "n": 285,
+   "rooms": 91,
+   "diff": 0.1977,
+   "ci": [
+    0.139,
+    0.2563
+   ],
+   "sign": 1,
+   "better": 96,
+   "worse": 15
+  },
+  {
+   "first": "random_same_type",
+   "second": "placebo",
+   "steps": 50,
+   "n": 285,
+   "rooms": 91,
+   "diff": 0.1942,
+   "ci": [
+    0.1366,
+    0.2517
+   ],
+   "sign": 1,
+   "better": 88,
+   "worse": 17
+  },
+  {
+   "first": "retrieved_task",
+   "second": "placebo",
+   "steps": 50,
+   "n": 285,
+   "rooms": 91,
+   "diff": 0.2105,
+   "ci": [
+    0.1522,
+    0.2688
+   ],
+   "sign": 1,
+   "better": 94,
+   "worse": 13
+  },
+  {
+   "first": "retrieved_task",
+   "second": "random_same_type",
+   "steps": 50,
+   "n": 285,
+   "rooms": 91,
+   "diff": 0.0164,
+   "ci": [
+    -0.0168,
+    0.0496
+   ],
+   "sign": 0,
+   "better": 38,
+   "worse": 36
+  }
+ ],
+ "wins_by_type": {
+  "20 steps": {
+   "pick_and_place_simple": {
+    "games": 106,
+    "none": 245,
+    "placebo": 244,
+    "random_same_type": 255,
+    "retrieved_task": 283
+   },
+   "pick_clean_then_place_in_recep": {
+    "games": 65,
+    "none": 67,
+    "placebo": 77,
+    "random_same_type": 129,
+    "retrieved_task": 155
+   },
+   "pick_cool_then_place_in_recep": {
+    "games": 46,
+    "none": 7,
+    "placebo": 7,
+    "random_same_type": 68,
+    "retrieved_task": 82
+   },
+   "pick_heat_then_place_in_recep": {
+    "games": 26,
+    "none": 1,
+    "placebo": 2,
+    "random_same_type": 32,
+    "retrieved_task": 35
+   },
+   "pick_two_obj_and_place": {
+    "games": 42,
+    "none": 80,
+    "placebo": 86,
+    "random_same_type": 96,
+    "retrieved_task": 94
+   }
+  },
+  "50 steps": {
+   "pick_and_place_simple": {
+    "games": 106,
+    "none": 288,
+    "placebo": 300,
+    "random_same_type": 298,
+    "retrieved_task": 305
+   },
+   "pick_clean_then_place_in_recep": {
+    "games": 65,
+    "none": 119,
+    "placebo": 114,
+    "random_same_type": 166,
+    "retrieved_task": 170
+   },
+   "pick_cool_then_place_in_recep": {
+    "games": 46,
+    "none": 18,
+    "placebo": 13,
+    "random_same_type": 103,
+    "retrieved_task": 97
+   },
+   "pick_heat_then_place_in_recep": {
+    "games": 26,
+    "none": 13,
+    "placebo": 13,
+    "random_same_type": 38,
+    "retrieved_task": 45
+   },
+   "pick_two_obj_and_place": {
+    "games": 42,
+    "none": 117,
+    "placebo": 118,
+    "random_same_type": 119,
+    "retrieved_task": 121
+   }
+  }
+ },
+ "length_against_matching_pair": {
+  "placebo": {
+   "episodes_counted": 855,
+   "largest": 0.0071,
+   "share_over_3_percent": 0.0
+  },
+  "random_same_type": {
+   "episodes_counted": 855,
+   "largest": 0.3843,
+   "share_over_3_percent": 0.1509
+  }
+ }
+}
