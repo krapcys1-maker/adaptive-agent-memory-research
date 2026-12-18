@@ -43,8 +43,9 @@ walkthrough from extra prompt text.
 Mean score 45.9 → 72.8. Turns 2,267 and 2,241; malformed or truncated answers 12 and 3. The interval resamples
 variations within each task (paired bootstrap).
 
-The gain sits in the melting-point tasks and in friction, where the procedure is long and fixed; conductivity and angle
-did not move.
+The gain sits in the melting-point tasks and in friction, where the procedure is long and fixed. In conductivity and
+angle the number solved stayed the same; in `test-conductivity` one variation was lost (688) and another gained (788),
+and the mean score fell from 56.5 to 48.1.
 
 ## Variations used
 
@@ -70,7 +71,7 @@ So that later studies can leave them out (#186 keeps `test` unused until the con
 | File | What it is |
 |---|---|
 | `per_episode.csv` | one row per episode: task, variation, condition, `solved`, final `score`, `turns`, `malformed` answers, the walkthrough's `train` variation and length, the gold path length of the tested variation |
-| `check.py` | recomputes every number above from `per_episode.csv`, standard library only |
+| `check.py` | recomputes the results (totals, difference, interval, exact test, table by task) from `per_episode.csv`, standard library only; the selection, the calibration and the replay check are described from the run's records and cannot be recomputed from this table |
 
 The actions, observations and answers of each episode and the costs are not published. A separate audit recomputed the
 paired result from the full records before this folder was written.

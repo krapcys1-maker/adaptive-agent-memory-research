@@ -29,6 +29,15 @@ def main():
         pair[key][r["condition"]] = r
     if len(pair) != 72 or any(set(v) != {"none", "walkthrough"} for v in pair.values()):
         fail("72 variations, each in both conditions")
+    by_task = defaultdict(set)
+    for key, v in pair.items():
+        a, b = v["none"], v["walkthrough"]
+        for col in ("task_id", "walkthrough_variation", "walkthrough_actions", "gold_steps"):
+            if a[col] != b[col]:
+                fail(f"{col} differs between the two conditions of {key}")
+        by_task[key[0]].add((a["walkthrough_variation"], a["walkthrough_actions"]))
+    if any(len(w) != 1 for w in by_task.values()):
+        fail("each task must use one walkthrough for all its variations")
 
     for cond in ("none", "walkthrough"):
         sel = [r for r in rows if r["condition"] == cond]
