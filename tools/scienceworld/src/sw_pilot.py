@@ -1,0 +1,475 @@
+r"""Pilot of #182: is Qwen3-4B above the floor on ScienceWorld, and a first look at walkthroughs there.
+
+    python sw_pilot.py pick    --dev runs/dev.jsonl --out runs/pilot_units.jsonl [--per-type 1]
+    python sw_pilot.py run     --units runs/pilot_units.jsonl --bank runs/train.jsonl --out runs/pilot.jsonl \
+                               --server http://127.0.0.1:8001 [--arms none placebo retrieved_task] [--seeds 0]
+    python sw_pilot.py summary --results runs/pilot.jsonl [--out runs/pilot.md]
+
+`runs/train.jsonl` and `runs/dev.jsonl` are the outputs of `sw_tools.py survey`. `run` needs scienceworld==1.2.3,
+Java and a vLLM server of the model (see README.md); `pick` and `summary` need neither.
+
+`pick` takes, for each task type, the `dev` variations whose gold path both replays solved, ordered by a sha256 of
+(PICK_SALT, task, variation), and keeps the first `--per-type`. The rule uses no model output.
+
+Arms (the block is chosen once per episode and shown at every step, as in the lab's ALFWorld runner):
+
+- none: no block;
+- retrieved_task: the two `train` walkthroughs whose goal is most similar to this variation's goal (experience_memory,
+  k = 2, goal Jaccard, walkthrough_v5b format), under a token budget (MEMORY_TOKEN_BUDGET): the lower-ranked
+  walkthrough is dropped whole if the block is over it, and both if the first alone is over it (then the prompt is the
+  no-memory prompt);
+- placebo: neutral filler in the same layout, token-matched to the retrieved_task block of the same variation and seed
+  (the filler arm of #182).
+
+`summary` gives the per-variation results, the none arm's verdict (floor, middle or ceiling, by VERDICT) and, marked
+as exploratory, the success and score of retrieved_task minus none and minus placebo on the same variations and seeds.
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import gzip
+import hashlib
+import json
+import sys
+import time
+import urllib.error
+import urllib.request
+from concurrent.futures import ProcessPoolExecutor, as_completed
+from dataclasses import dataclass
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import sciworld as W  # noqa: E402
+
+em = W.em
+
+MODEL = "Qwen/Qwen3-4B-Instruct-2507-FP8"
+MODEL_REVISION = "8591804019c8b22094c3b5b4454e0edc05dffc98"
+ARMS = ("none", "placebo", "retrieved_task")
+PICK_SALT = "aamr-182-scienceworld-pilot"
+
+# Sampling and prompt as the lab's ALFWorld runner (tools/alfworld_ladder/agent.py, V5B); memory budget is new here.
+CFG = {
+    "temperature": 0.7,
+    "max_tokens": 2048,
+    "min_tokens": 8,
+    "format_reminder": True,
+    "history_length": 50,
+    "k": 2,
+    "memory_token_budget": 16000,   # with --max-model-len 40960: block + 50 steps of history + answer fit
+    "episode_timeout": 5400,
+}
+MEMORY_TOKEN_BUDGET = CFG["memory_token_budget"]
+# The library's placebo stops at 399 filler lines (about 3,300 tokens of Qwen3, enough for ALFWorld). ScienceWorld
+# blocks reach the 16,000-token budget, so the filler may grow to 3,000 lines (about 25,000 tokens). The rule is
+# otherwise the same.
+PLACEBO_MAX_LINES = 3000
+
+# ExpRAG (Palmeira Ferraz et al. 2026, arXiv 2603.18272), appendix B.6, Table 7: steps per ScienceWorld task, set from
+# the steps of the rule-based expert; every other task has 50. An episode not solved within its budget is a failure.
+STEP_BUDGETS = {
+    "mendelian-genetics-known-plant": 150, "mendelian-genetics-unknown-plant": 150, "boil": 120, "freeze": 90,
+    "grow-fruit": 80, "change-the-state-of-matter-of": 70, "inclined-plane-determine-angle": 70,
+    "inclined-plane-friction-unnamed-surfaces": 70, "melt": 70,
+}
+DEFAULT_BUDGET = 50
+
+# Verdict on the none arm's success rate s: floor if s < 0.10, ceiling if s > 0.85, else middle.
+VERDICT = (0.10, 0.85)
+
+# AdaMEM's ALFWorld templates (yunx-z/AdaMEM, Apache-2.0), as the lab uses them, with three changes for ScienceWorld:
+# the environment's name; the task in both templates, because ScienceWorld's first observation does not contain it;
+# and the game's action forms for the episode in place of ALFWorld's admissible actions of the step.
+TEMPLATE_NO_HIS = """
+You are an expert agent operating in the ScienceWorld environment. Your task is to: {task_description}
+Your current observation is: {current_observation}
+Your action forms are: [{action_forms}], where OBJ is an object and LOC is a location. Focusing on the wrong object ends the task.
+"""
+TEMPLATE = """
+You are an expert agent operating in the ScienceWorld environment. Your task is to: {task_description}
+Prior to this step, you have already taken {step_count} step(s). Below are the most recent {history_length} observations and the corresponding actions you took: {action_history}
+You are now at step {current_step} and your current observation is: {current_observation}
+Your action forms are: [{action_forms}], where OBJ is an object and LOC is a location. Focusing on the wrong object ends the task.
+"""
+# The game lists "go OBJ" and "teleport OBJ"; its gold paths write "go to <room>" and the parser takes "teleport to".
+FORM_TEXT = {"go OBJ": "go to LOC", "teleport OBJ": "teleport to LOC"}
+
+
+def budget(task: str) -> int:
+    return STEP_BUDGETS.get(task, DEFAULT_BUDGET)
+
+
+def _h(*parts) -> int:
+    return int(hashlib.sha256("|".join(map(str, parts)).encode()).hexdigest()[:12], 16)
+
+
+def forms_text(forms) -> str:
+    return "\n ".join(f"'{FORM_TEXT.get(f, f)}'" for f in forms)
+
+
+def history_of(start: W.Start, moves: list) -> list:
+    """(observation before the action, action) for every step so far."""
+    before = [start.observation] + [m.turn.observation for m in moves[:-1]]
+    return [(o, m.turn.action) for o, m in zip(before, moves)]
+
+
+def build_prompt(start: W.Start, moves: list, observation: str, forms, block: em.MemoryBlock | None, *,
+                 history_length: int = CFG["history_length"], format_reminder: bool = CFG["format_reminder"]) -> str:
+    """The prompt of one step: the template, then the memory wrapper (or the plain action instruction), then the
+    format reminder, as `experience_memory.prompt_suffix`."""
+    if not moves:
+        head = TEMPLATE_NO_HIS.format(task_description=start.goal, current_observation=observation,
+                                      action_forms=forms_text(forms))
+    else:
+        hist = history_of(start, moves)
+        recent = hist[-history_length:]
+        first = len(hist) - len(recent)
+        lines = "\n".join(f"[Observation {first + j + 1}: '{o}', Action {first + j + 1}: '{a}']"
+                          for j, (o, a) in enumerate(recent))
+        head = TEMPLATE.format(task_description=start.goal, step_count=len(hist), history_length=len(recent),
+                               action_history=lines, current_step=len(hist) + 1, current_observation=observation,
+                               action_forms=forms_text(forms))
+    return head + em.prompt_suffix(block, format_reminder=format_reminder)
+
+
+# --- model server -----------------------------------------------------------------------------------------------
+class ServerError(RuntimeError):
+    """The server failed on every attempt: the episode is an error (run again), never an unsolved result."""
+
+
+@dataclass(frozen=True)
+class Reply:
+    text: str
+    prompt_tokens: int
+    completion_tokens: int
+    empty_retries: int
+    finish_reason: str | None
+
+
+class Server:
+    """A vLLM OpenAI-compatible server: chat as the lab's ALFWorld runner, token counts from /tokenize."""
+
+    def __init__(self, base_url: str, model: str = MODEL, cfg: dict | None = None, retry_wait: float = 5.0) -> None:
+        self.base_url, self.model, self.cfg, self.retry_wait = base_url.rstrip("/"), model, dict(cfg or CFG), retry_wait
+
+    def _post(self, path: str, body: dict, timeout: float) -> dict:
+        req = urllib.request.Request(self.base_url + path, method="POST", data=json.dumps(body).encode(),
+                                     headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return json.load(r)
+
+    def models(self) -> list:
+        with urllib.request.urlopen(self.base_url + "/v1/models", timeout=30) as r:
+            return [m["id"] for m in json.load(r)["data"]]
+
+    def count_tokens(self, text: str) -> int:
+        return int(self._post("/tokenize", {"model": self.model, "prompt": text}, 60)["count"])
+
+    def chat(self, prompt: str, seed: int) -> Reply:
+        """Empty answers are retried with a new seed and counted. If every attempt raised, ServerError."""
+        body = {"model": self.model, "messages": [{"role": "user", "content": prompt}],
+                "temperature": self.cfg["temperature"], "max_tokens": self.cfg["max_tokens"],
+                "min_tokens": self.cfg["min_tokens"], "seed": seed}
+        empty, last = 0, None
+        for attempt in range(4):
+            try:
+                j = self._post("/v1/chat/completions", body, 600)
+                text = j["choices"][0]["message"]["content"] or ""
+                if text.strip():
+                    u = j["usage"]
+                    return Reply(text, u["prompt_tokens"], u["completion_tokens"], empty,
+                                 j["choices"][0].get("finish_reason"))
+                empty += 1
+                body["seed"] = seed + 7919 * (attempt + 1)
+            except (urllib.error.URLError, OSError, KeyError, ValueError) as e:
+                last = e
+                time.sleep(self.retry_wait * (attempt + 1))
+        if empty == 0:
+            raise ServerError(f"model server failed 4 times: {last!r}"[:300])
+        return Reply("", 0, 0, empty, None)
+
+
+# --- memory -----------------------------------------------------------------------------------------------------
+def load_bank(rows) -> em.ExperienceBank:
+    """The train walkthroughs of a survey that both replays solved. Any other split is refused."""
+    items = []
+    for r in rows:
+        if r["split"] != "train" or "item" not in r:
+            raise ValueError(f"{r['task']}/{r['variation']} is a {r['split']} variation; only train walkthroughs")
+        if all(r["solved"]):
+            items.append(em.Trajectory.from_dict(r["item"]))
+    return em.ExperienceBank(items)
+
+
+def make_memory(bank: em.ExperienceBank, count_tokens, cfg: dict | None = None) -> em.ExperienceMemory:
+    c = cfg or CFG
+    return em.ExperienceMemory(bank, k=c["k"], token_budget=c["memory_token_budget"], count_tokens=count_tokens)
+
+
+def choose_memory(memory: em.ExperienceMemory, start: W.Start, arm: str, seed: int) -> tuple:
+    """The block of the episode (None for the none arm) and what to log about it."""
+    if arm == "none":
+        return None, {}
+    if arm not in ARMS:
+        raise ValueError(f"unknown arm {arm!r}; known: {ARMS}")
+    qid = f"{start.task}/{start.variation}"
+    shown = memory.for_task(start.goal, query_id=qid, query_family=qid, seed=seed)
+    record = shown.log_record()
+    if arm == "retrieved_task":
+        return (shown.block if shown.block.text else None), record
+    placebo = em.placebo_block(shown.block, memory.count_tokens, formatter=memory.formatter,
+                               max_lines=PLACEBO_MAX_LINES)
+    return (placebo if placebo.text else None), {
+        "matched_to": record["shown"], "dropped_for_budget": record["dropped_for_budget"],
+        "block_tokens": placebo.n_tokens, "target_tokens": placebo.target_tokens}
+
+
+# --- episodes ---------------------------------------------------------------------------------------------------
+def run_episode(game: W.Game, server, memory: em.ExperienceMemory, job: dict, cfg: dict | None = None) -> tuple:
+    """One episode of one (task, variation, arm, seed). Returns the result row and the transcript."""
+    c = cfg or CFG
+    task, variation, arm, seed = job["task"], int(job["variation"]), job["arm"], int(job["seed"])
+    unit, t0 = f"{task}/{variation}", time.time()
+    state: dict = {"block": None, "memory": {}, "forms": [], "replies": []}
+
+    def answer(start, moves, observation):
+        if time.time() - t0 > c["episode_timeout"]:
+            raise TimeoutError(f"episode over {c['episode_timeout']} s at step {len(moves)}")
+        if not moves:
+            if start.split != "dev":
+                raise ValueError(f"{unit} is a {start.split} variation; the pilot runs dev variations only")
+            state["block"], state["memory"] = choose_memory(memory, start, arm, seed)
+            state["forms"] = game.action_forms()
+        prompt = build_prompt(start, moves, observation, state["forms"], state["block"],
+                              history_length=c["history_length"], format_reminder=c["format_reminder"])
+        reply = server.chat(prompt, _h(unit, arm, seed, len(moves)) % (2 ** 31))
+        state["replies"].append(reply)
+        return reply.text
+
+    ep = W.play(game, task, variation, answer, budget(task))
+    replies, turns = state["replies"], [m.turn for m in ep.moves]
+    row = {"unit": unit, "task": task, "variation": variation, "split": ep.start.split, "preset": ep.start.preset,
+           "difficulty": ep.start.difficulty, "arm": arm, "seed": seed, "end": ep.end, "success": ep.success,
+           "score": ep.score, "best_score": max((t.score for t in turns), default=0), **ep.counts(),
+           "max_steps": budget(task), "truncated": sum(r.finish_reason == "length" for r in replies),
+           "empty_retries": sum(r.empty_retries for r in replies),
+           "prompt_tokens_max": max((r.prompt_tokens for r in replies), default=0),
+           "tokens": sum(r.prompt_tokens + r.completion_tokens for r in replies),
+           "memory": state["memory"], "actions": [t.action for t in turns], "scores": [t.score for t in turns],
+           "seconds": round(time.time() - t0, 1),
+           "settings": {"model": getattr(server, "model", None), "model_revision": job.get("model_revision"),
+                        "scienceworld": W.VERSION, **{k: c[k] for k in sorted(c)}}}
+    transcript = {"unit": unit, "arm": arm, "seed": seed, "description": ep.start.description,
+                  "observation": ep.start.observation, "forms": state["forms"],
+                  "steps": [{"answer": m.answer, "action": m.turn.action, "observation": m.turn.observation,
+                             "score": m.turn.score, "chosen": m.turn.chosen} for m in ep.moves]}
+    return row, transcript
+
+
+# --- pick -------------------------------------------------------------------------------------------------------
+def pick(dev_rows, per_type: int = 1, salt: str = PICK_SALT) -> list:
+    """`per_type` dev variations of every task type, by the sha256 order, among those both gold replays solved."""
+    by = collections.defaultdict(list)
+    for r in dev_rows:
+        if r["split"] != "dev":
+            raise ValueError(f"{r['task']}/{r['variation']} is a {r['split']} variation; pick takes dev rows only")
+        by[r["task"]].append(r)
+    units = []
+    for task in sorted(by):
+        good = [r for r in by[task] if all(r["solved"])]
+        good.sort(key=lambda r: hashlib.sha256(f"{salt}|{task}|{r['variation']}".encode()).hexdigest())
+        for r in good[:per_type]:
+            units.append({"task": task, "variation": r["variation"], "split": "dev", "preset": r["preset"],
+                          "difficulty": W.DIFFICULTY[task], "max_steps": budget(task), "gold_steps": r["steps"],
+                          "dev_variations": len(by[task]), "gold_solved": len(good)})
+    return units
+
+
+# --- summary ----------------------------------------------------------------------------------------------------
+def verdict(rate: float, cut=VERDICT) -> str:
+    return "floor" if rate < cut[0] else ("ceiling" if rate > cut[1] else "middle")
+
+
+def _mean(xs) -> float:
+    xs = list(xs)
+    return sum(xs) / len(xs) if xs else float("nan")
+
+
+def summarize(rows: list) -> str:
+    out = []
+    arms = [a for a in ARMS if any(r["arm"] == a for r in rows)]
+    by_arm = {a: [r for r in rows if r["arm"] == a] for a in arms}
+    out.append("## Per arm\n")
+    out.append("| arm | episodes | solved | success | mean score | mean best score | mean steps | invalid share | "
+               "untagged share | ended early | step limit |")
+    out.append("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
+    for a in arms:
+        rs = by_arm[a]
+        steps = sum(r["steps"] for r in rs)
+        out.append(f"| {a} | {len(rs)} | {sum(r['success'] for r in rs)} | {_mean(r['success'] for r in rs):.3f} | "
+                   f"{_mean(r['score'] for r in rs):.1f} | {_mean(r['best_score'] for r in rs):.1f} | "
+                   f"{_mean(r['steps'] for r in rs):.1f} | {sum(r['invalid'] for r in rs) / max(1, steps):.3f} | "
+                   f"{sum(r['untagged'] for r in rs) / max(1, steps):.3f} | "
+                   f"{sum(r['end'] == 'ended' for r in rs)} | {sum(r['end'] == 'step_limit' for r in rs)} |")
+    out.append("\n## Success by ExpRAG difficulty (task-type grouping, not the `easy` preset)\n")
+    out.append("| arm | " + " | ".join(f"{d} (n)" for d in ("easy", "hard")) + " |")
+    out.append("|---|---:|---:|")
+    for a in arms:
+        cells = []
+        for d in ("easy", "hard"):
+            rs = [r for r in by_arm[a] if r["difficulty"] == d]
+            cells.append(f"{_mean(r['success'] for r in rs):.3f} ({len(rs)})")
+        out.append(f"| {a} | " + " | ".join(cells) + " |")
+    if "none" in by_arm:
+        rate = _mean(r["success"] for r in by_arm["none"])
+        out.append(f"\n## Verdict (none arm only)\n\nsuccess {sum(r['success'] for r in by_arm['none'])}/"
+                   f"{len(by_arm['none'])} = {rate:.3f}: **{verdict(rate)}** (floor below {VERDICT[0]}, ceiling "
+                   f"above {VERDICT[1]}).")
+    if "retrieved_task" in by_arm:
+        out.append("\n## Walkthroughs: exploratory, a first look (no interval, no verdict)\n")
+        out.append("| comparison | pairs | success difference | mean score difference |")
+        out.append("|---|---:|---:|---:|")
+        key = {(r["unit"], r["seed"]): r for r in by_arm["retrieved_task"]}
+        for other in ("none", "placebo"):
+            if other not in by_arm:
+                continue
+            pairs = [(key[(r["unit"], r["seed"])], r) for r in by_arm[other] if (r["unit"], r["seed"]) in key]
+            out.append(f"| retrieved_task - {other} | {len(pairs)} | "
+                       f"{_mean(int(a['success']) - int(b['success']) for a, b in pairs):+.3f} | "
+                       f"{_mean(a['score'] - b['score'] for a, b in pairs):+.1f} |")
+    out.append("\n## Per variation\n")
+    out.append("| variation | difficulty | preset | max steps | arm | seed | end | score | steps | invalid | "
+               "memory shown (train) | block tokens |")
+    out.append("|---|---|---|---:|---|---:|---|---:|---:|---:|---|---:|")
+    order = {a: i for i, a in enumerate(ARMS)}
+    for r in sorted(rows, key=lambda r: (r["task"], r["variation"], r["seed"], order.get(r["arm"], 9))):
+        mem = r.get("memory") or {}
+        shown = mem.get("shown", mem.get("matched_to", []))
+        label = ", ".join(shown) if r["arm"] == "retrieved_task" else (
+            f"filler for {', '.join(shown)}" if r["arm"] == "placebo" and shown else "")
+        out.append(f"| {r['unit']} | {r['difficulty']} | {r['preset']} | {r['max_steps']} | {r['arm']} | {r['seed']} "
+                   f"| {r['end']} | {r['score']} | {r['steps']} | {r['invalid']} | {label} | "
+                   f"{mem.get('block_tokens', 0) or 0} |")
+    return "\n".join(out) + "\n"
+
+
+# --- command line -----------------------------------------------------------------------------------------------
+def read(path) -> list:
+    return [json.loads(line) for line in Path(path).read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+_W: dict = {}
+
+
+def _init(bank_path: str, server_url: str, model: str, preset: str, cfg: dict) -> None:
+    _W["game"] = W.open_game(preset=preset)
+    _W["server"] = Server(server_url, model, cfg)
+    _W["memory"] = make_memory(load_bank(read(bank_path)), _W["server"].count_tokens, cfg)
+    _W["cfg"], _W["preset"] = cfg, preset
+
+
+def _work(job: dict) -> dict:
+    try:
+        row, transcript = run_episode(_W["game"], _W["server"], _W["memory"], job, _W["cfg"])
+        return {"row": row, "transcript": transcript}
+    except Exception as e:  # an error is never a result: it is reported and the job runs again next time
+        try:
+            _W["game"].close()
+        except Exception:
+            pass
+        _W["game"] = W.open_game(preset=_W["preset"])  # a fresh game for the next job of this worker
+        return {"error": f"{job['task']}/{job['variation']} {job['arm']} seed {job['seed']}: {e!r}"[:400]}
+
+
+def cmd_pick(a) -> int:
+    units = pick(read(a.dev), a.per_type)
+    Path(a.out).write_text("".join(json.dumps(u) + "\n" for u in units), encoding="utf-8", newline="\n")
+    print("| variation | difficulty | preset | max steps | gold steps | gold-solved dev variations |")
+    print("|---|---|---|---:|---:|---:|")
+    for u in units:
+        print(f"| {u['task']}/{u['variation']} | {u['difficulty']} | {u['preset']} | {u['max_steps']} | "
+              f"{u['gold_steps']} | {u['gold_solved']} of {u['dev_variations']} |")
+    return 0
+
+
+def cmd_run(a) -> int:
+    units = read(a.units)
+    for u in units:
+        if u["split"] != "dev":
+            print(f"refusing: {u['task']}/{u['variation']} is a {u['split']} variation")
+            return 2
+        if u["preset"] != a.preset:
+            print(f"refusing: {u['task']}/{u['variation']} was picked with preset {u['preset']!r}, not {a.preset!r}")
+            return 2
+    cfg = dict(CFG)
+    server = Server(a.server, a.model, cfg)
+    if a.model not in server.models():
+        print(f"refusing: the server at {a.server} does not serve {a.model}")
+        return 2
+    out = Path(a.out)
+    done = {(r["unit"], r["arm"], r["seed"]) for r in read(out)} if out.exists() else set()
+    jobs = [{"task": u["task"], "variation": u["variation"], "arm": arm, "seed": s, "model_revision": a.model_revision}
+            for u in units for s in a.seeds for arm in a.arms
+            if (f"{u['task']}/{u['variation']}", arm, s) not in done]
+    print(f"{len(units)} variations x {len(a.arms)} arms x {len(a.seeds)} seeds; {len(done)} done, {len(jobs)} to run",
+          flush=True)
+    errors, n, t0 = 0, 0, time.time()
+    with ProcessPoolExecutor(a.workers, initializer=_init,
+                             initargs=(a.bank, a.server, a.model, a.preset, cfg)) as pool, \
+            open(out, "a", encoding="utf-8", newline="\n") as f:
+        futures = [pool.submit(_work, j) for j in jobs]
+        for fut in as_completed(futures):
+            res = fut.result()
+            if "error" in res:
+                errors += 1
+                print("episode error:", res["error"], file=sys.stderr, flush=True)
+                continue
+            f.write(json.dumps(res["row"]) + "\n")
+            f.flush()
+            if a.transcripts:
+                with gzip.open(a.transcripts, "at", encoding="utf-8") as g:
+                    g.write(json.dumps(res["transcript"]) + "\n")
+            n += 1
+            print(f"{n}/{len(jobs)} {res['row']['unit']} {res['row']['arm']} in {time.time() - t0:.0f} s", flush=True)
+    print(f"done: {n} episodes, {errors} errors (run again to retry them)")
+    return 0 if errors == 0 else 3
+
+
+def cmd_summary(a) -> int:
+    text = summarize(read(a.results))
+    if a.out:
+        Path(a.out).write_text(text, encoding="utf-8", newline="\n")
+    print(text, end="")
+    return 0
+
+
+def main(argv=None) -> int:
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(dest="cmd", required=True)
+    s = sub.add_parser("pick")
+    s.add_argument("--dev", required=True)
+    s.add_argument("--out", required=True)
+    s.add_argument("--per-type", type=int, default=1)
+    r = sub.add_parser("run")
+    r.add_argument("--units", required=True)
+    r.add_argument("--bank", required=True, help="train survey rows (sw_tools.py survey --split train)")
+    r.add_argument("--out", required=True)
+    r.add_argument("--server", required=True)
+    r.add_argument("--model", default=MODEL)
+    r.add_argument("--model-revision", default=MODEL_REVISION)
+    r.add_argument("--preset", choices=sorted(W.PRESETS), default="easy")
+    r.add_argument("--arms", nargs="+", choices=ARMS, default=list(ARMS))
+    r.add_argument("--seeds", nargs="+", type=int, default=[0])
+    r.add_argument("--workers", type=int, default=8)
+    r.add_argument("--transcripts", help="also append every episode's answers and observations here (.jsonl.gz)")
+    m = sub.add_parser("summary")
+    m.add_argument("--results", required=True)
+    m.add_argument("--out")
+    a = p.parse_args(argv)
+    return {"pick": cmd_pick, "run": cmd_run, "summary": cmd_summary}[a.cmd](a)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

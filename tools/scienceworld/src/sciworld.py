@@ -14,7 +14,10 @@ Readings, the same for every runner that uses this module:
 - invalid: the game does not parse the action ("No known action matches that input." or "Unknown action.");
 - ambiguous: the game asks which object is meant. The option whose text sorts first is chosen at once, inside the same
   step, and counted. In 1.2.3 the options come in a different order from run to run, so "option 0" would not be
-  reproducible.
+  reproducible;
+- blocked: "reset task" is never sent. It would wipe the progress of the episode ("You reset the goal progress and
+  focus.") and keep the episode going, so the steps before it would no longer count. It is answered with
+  BLOCKED_REPLY and counted as invalid.
 
 Two different things are called "easy". `preset` is ScienceWorld's simplification preset: `easy` adds teleport, open
 doors, self-watering flower pots and, outside the electricity tasks, no electrical actions; `none` adds nothing.
@@ -48,6 +51,8 @@ ROOMS = ("art studio", "bathroom", "bedroom", "foundry", "greenhouse", "hallway"
          "outside", "workshop")
 INVALID = ("No known action matches that input.", "Unknown action.")
 AMBIGUOUS = "Ambiguous request:"
+BLOCKED = ("reset task",)
+BLOCKED_REPLY = "This action is not available here."
 GOAL_MARK = "Your task is to "
 
 # ScienceWorld 1.2.3: variations per split (train, dev, test). A different count means a different game version.
@@ -101,6 +106,7 @@ class Backend(Protocol):
     def get_variations_dev(self) -> list: ...
     def get_variations_test(self) -> list: ...
     def get_gold_action_sequence(self) -> list: ...
+    def get_possible_actions(self) -> list: ...
     def close(self) -> None: ...
 
 
@@ -172,6 +178,7 @@ class Turn:
     invalid: bool
     ambiguous: bool = False
     chosen: str = ""      # the option chosen for an ambiguous action
+    blocked: bool = False  # a BLOCKED action, not sent to the game
 
 
 def solved(score: int, done: bool) -> bool:
@@ -227,11 +234,20 @@ class Game:
             raise RuntimeError("no gold path: start the variation with gold=True")
         return actions
 
+    def action_forms(self) -> list:
+        """The action forms the game offers for the started variation (they depend on the task and the preset),
+        without the BLOCKED ones."""
+        if self._current is None:
+            raise RuntimeError("start a variation first")
+        return [a for a in self.backend.get_possible_actions() if a.strip().lower() not in BLOCKED]
+
     def step(self, action: str) -> Turn:
         if self._current is None:
             raise RuntimeError("start a variation first")
         if self.done:
             raise RuntimeError("the episode is over")
+        if " ".join(action.lower().split()) in BLOCKED:
+            return Turn(action, BLOCKED_REPLY, self.score, False, True, blocked=True)
         observation, _reward, done, info = self.backend.step(action)
         ambiguous, chosen = False, ""
         if observation.startswith(AMBIGUOUS):
@@ -284,7 +300,8 @@ class Episode:
         n = len(self.moves)
         return {"steps": n, "invalid": sum(m.turn.invalid for m in self.moves),
                 "untagged": sum(not m.tagged for m in self.moves),
-                "ambiguous": sum(m.turn.ambiguous for m in self.moves)}
+                "ambiguous": sum(m.turn.ambiguous for m in self.moves),
+                "blocked": sum(m.turn.blocked for m in self.moves)}
 
 
 Answer = Callable[[Start, list, str], str]   # (start, moves so far, current observation) -> the model's answer

@@ -13,7 +13,9 @@ The adapter lives here and not inside `experience_memory`, because the package's
 |---|---|
 | `src/sciworld.py` | `Game` (start, step, gold path, split guard), `play` (one episode with any model), `walkthrough` (a gold path as a bank item), room names and masking. Standard library only |
 | `src/sw_tools.py` | CPU checks of the gold paths: `survey` and `overlap` (below). Needs the game |
+| `src/sw_pilot.py` | the #182 pilot: `pick` the `dev` variations, `run` the arms against a vLLM server, `summary` (below) |
 | `../../tests/test_scienceworld_adapter.py` | tests with a scripted fake game and one recorded episode of the real game. They need neither the game nor Java |
+| `../../tests/test_scienceworld_pilot.py` | tests of the pilot with the fake game and a fake model server |
 
 ## Install
 
@@ -44,6 +46,9 @@ replays it in two fresh loads and records whether the two replays agree.
 - **ambiguous**: the game asks which object is meant. The option whose text sorts first is chosen at once, in the same
   step, and counted. "Option 0" would not be reproducible in 1.2.3, because the options come in a different order from
   run to run.
+- **blocked**: `reset task` is never sent. In the game it wipes the progress ("You reset the goal progress and focus.")
+  and the episode goes on. It is answered with "This action is not available here." and counted as invalid. It is
+  also left out of the action forms that `Game.action_forms()` returns.
 
 ## Success or the graded score (a proposal for the maintainers)
 
@@ -84,6 +89,50 @@ Columns of its table: `dev` (all `dev` variations of the type), `dev_unsolved` (
 the other columns), `no_room_needed` (the gold path stays in its starting room), `all_rooms_shown` (of the others),
 `both_same_type` (both walkthroughs are of the same task type) and `leak`. It refuses inputs with other settings than
 each other or another version, repeated variations, and an `--out` that is one of its inputs.
+
+## Pilot runner (#182)
+
+```
+python src/sw_pilot.py pick    --dev runs/dev.jsonl --out runs/pilot_units.jsonl          # one dev variation per type
+python src/sw_pilot.py run     --units runs/pilot_units.jsonl --bank runs/train.jsonl --out runs/pilot.jsonl \
+                               --server http://127.0.0.1:8001 --transcripts runs/pilot_transcripts.jsonl.gz
+python src/sw_pilot.py summary --results runs/pilot.jsonl --out runs/pilot.md
+```
+
+The server (one RTX 3090 is enough):
+
+```
+python -m vllm.entrypoints.openai.api_server --model Qwen/Qwen3-4B-Instruct-2507-FP8 \
+  --revision 8591804019c8b22094c3b5b4454e0edc05dffc98 --port 8001 --max-model-len 40960 --seed 0
+```
+
+- **Variations.** `pick` keeps, per task type, the `dev` variations whose gold path both replays solved, orders them
+  by a sha256 of a fixed salt, the task and the variation, and takes the first. No model output enters the choice.
+  `run` refuses any variation that is not `dev`.
+- **Arms.** `none`: no memory. `retrieved_task`: the two `train` walkthroughs with the most similar goal, as
+  `experience_memory` shows them (k = 2, goal Jaccard, `walkthrough_v5b`). `placebo`: neutral filler in the same
+  layout and about the same number of tokens (the server's `/tokenize`) as the `retrieved_task` block of the same
+  variation and seed. Each row records the walkthroughs shown, or the ones the filler was matched to.
+- **Memory budget.** 16,000 tokens per block. Over it, the lower-ranked walkthrough is dropped whole; if the first
+  alone is over it, the arm gets the no-memory prompt. With Qwen3's tokenizer, two walkthroughs fit for every task type
+  but two: `inclined-plane-friction-named-surfaces` (126 of its 692 `train` walkthroughs are over 8,000 tokens, 36 over
+  16,000) and `inclined-plane-friction-unnamed-surfaces` (36 of 80 over 8,000). The measured ALFWorld configuration
+  had no budget.
+- **Prompt.** AdaMEM's ALFWorld templates as in the lab's runner, with the ScienceWorld name, the task in both
+  templates (the first observation does not contain it) and the game's action forms for the episode in place of
+  ALFWorld's admissible actions (`go to LOC` and `teleport to LOC` for the game's `go OBJ` and `teleport OBJ`), plus
+  one sentence: "Focusing on the wrong object ends the task." History: the last 50 steps. Then the memory wrapper or the
+  plain action instruction, and the format reminder (`experience_memory.prompt_suffix`).
+- **Sampling.** As the lab's ALFWorld runner: temperature 0.7, max_tokens 2048, min_tokens 8, a seed per (variation,
+  arm, seed, step), empty answers retried with a new seed.
+- **Steps.** ExpRAG's per-task budgets (arXiv 2603.18272, appendix B.6, Table 7): 150 for the two mendelian tasks,
+  120 boil, 90 freeze, 80 grow-fruit, 70 for change-the-state-of-matter-of, inclined-plane-determine-angle,
+  inclined-plane-friction-unnamed-surfaces and melt, 50 for the rest. Not solved within the budget is not solved.
+- **Errors.** A server or game failure is reported and not written; running `run` again retries it.
+- **Summary.** Per arm: success, mean raw score, mean best score, steps, invalid and untagged shares; success by
+  ExpRAG difficulty; per variation, the walkthroughs shown. The verdict uses the `none` arm alone: floor below 0.10
+  success, ceiling above 0.85, middle in between. The `retrieved_task` minus `none` and minus `placebo` differences are
+  a first look, marked exploratory, with no interval and no verdict.
 
 ## Licence
 

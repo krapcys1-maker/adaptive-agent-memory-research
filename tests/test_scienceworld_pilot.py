@@ -1,0 +1,347 @@
+"""CPU tests of the #182 pilot runner (tools/scienceworld/src/sw_pilot.py): a fake game and a fake model server, no GPU,
+no ScienceWorld install, no Java."""
+import json
+import pathlib
+import sys
+
+import pytest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools" / "scienceworld" / "src"))
+sys.path.insert(0, str(ROOT / "tests"))
+import sciworld as W  # noqa: E402
+import sw_pilot as P  # noqa: E402
+from test_scienceworld_adapter import GOLD, FakeScienceWorld  # noqa: E402
+
+em = W.em
+TASK = "find-animal"
+FORMS = ["activate OBJ", "focus on OBJ", "go OBJ", "look around", "move OBJ to OBJ", "pick up OBJ", "reset task",
+         "teleport OBJ", "wait1"]
+
+
+class Fake(FakeScienceWorld):
+    def get_possible_actions(self):
+        return list(FORMS)
+
+
+class FakeServer:
+    """Answers from a script; counts tokens as whitespace words."""
+
+    model = P.MODEL
+
+    def __init__(self, actions):
+        self.actions, self.prompts, self.seeds = list(actions), [], []
+
+    def chat(self, prompt, seed):
+        self.prompts.append(prompt)
+        self.seeds.append(seed)
+        action = self.actions[len(self.prompts) - 1] if len(self.prompts) <= len(self.actions) else "wait1"
+        return P.Reply(f"<think>ok</think><action>{action}</action>", len(prompt.split()), 5, 0, "stop")
+
+    @staticmethod
+    def count_tokens(text):
+        return len(text.split())
+
+
+def survey_row(game, variation, solved=(True, True)):
+    item, _ = W.walkthrough(game, TASK, variation)
+    row = {"task": TASK, "variation": variation, "split": item.metadata["split"], "preset": game.preset,
+           "goal": item.goal, "steps": len(item.steps), "solved": list(solved)}
+    if row["split"] == "train":
+        row["item"] = item.to_dict()
+    return row
+
+
+@pytest.fixture
+def game():
+    return W.Game(Fake())
+
+
+@pytest.fixture
+def memory(game):
+    bank = P.load_bank([survey_row(game, 0), survey_row(game, 1)])
+    return P.make_memory(bank, FakeServer.count_tokens)
+
+
+def job(arm, variation=2, seed=0):
+    return {"task": TASK, "variation": variation, "arm": arm, "seed": seed, "model_revision": P.MODEL_REVISION}
+
+
+# --- settings ---------------------------------------------------------------------------------------------------
+def test_step_budgets_are_exprag_table_7():
+    assert set(P.STEP_BUDGETS) <= set(W.TASKS)
+    assert P.budget("mendelian-genetics-unknown-plant") == 150 and P.budget("boil") == 120
+    assert P.budget("freeze") == 90 and P.budget("grow-fruit") == 80 and P.budget("melt") == 70
+    assert P.budget(TASK) == 50 and P.budget("inclined-plane-friction-named-surfaces") == 50
+
+
+def test_sampling_is_the_labs():
+    assert (P.CFG["temperature"], P.CFG["max_tokens"], P.CFG["min_tokens"]) == (0.7, 2048, 8)
+    assert P.CFG["history_length"] == 50 and P.CFG["k"] == 2 and P.CFG["format_reminder"]
+
+
+# --- adapter additions ------------------------------------------------------------------------------------------
+def test_action_forms_leave_out_reset_task(game):
+    game.start(TASK, 2)
+    assert "reset task" not in game.action_forms() and "teleport OBJ" in game.action_forms()
+    text = P.forms_text(game.action_forms())
+    assert "'go to LOC'" in text and "'teleport to LOC'" in text and "'focus on OBJ'" in text
+    assert "go OBJ" not in text and "reset" not in text
+
+
+def test_reset_task_is_blocked_and_counted(game):
+    game.start(TASK, 2)
+    game.step("teleport to outside")
+    game.step("focus on dove")
+    turn = game.step("Reset  Task")
+    assert turn.blocked and turn.invalid and not turn.done and turn.score == 50
+    assert turn.observation == W.BLOCKED_REPLY and "Reset  Task" not in game.backend.sent
+
+
+# --- prompt -----------------------------------------------------------------------------------------------------
+def test_first_prompt_has_the_task_observation_and_forms(game):
+    start = game.start(TASK, 2)
+    p = P.build_prompt(start, [], start.observation, game.action_forms(), None)
+    assert f"Your task is to: {start.goal}\n" in p and f"Your current observation is: {start.observation}" in p
+    assert "'teleport to LOC'" in p and "Prior to this step" not in p
+    assert p.endswith(em.ACTION_INSTR + em.FORMAT_REMINDER) and "Retrieved Experiences" not in p
+
+
+def test_history_pairs_each_action_with_the_observation_before_it(game):
+    start = game.start(TASK, 2)
+    moves = []
+    for a in ("teleport to outside", "focus on dove", "pick up dove"):
+        moves.append(W.Move(f"<action>{a}</action>", True, game.step(a)))
+    p = P.build_prompt(start, moves, moves[-1].turn.observation, game.action_forms(), None)
+    assert "already taken 3 step(s)" in p and "most recent 3 observations" in p and "now at step 4" in p
+    assert f"[Observation 1: '{start.observation}', Action 1: 'teleport to outside']" in p
+    assert "[Observation 2: 'You teleport to the outside.', Action 2: 'focus on dove']" in p
+    assert "[Observation 3: 'You focus on the dove.', Action 3: 'pick up dove']" in p
+    short = P.build_prompt(start, moves, moves[-1].turn.observation, game.action_forms(), None, history_length=2)
+    assert "most recent 2 observations" in short and "Observation 1:" not in short and "Action 3: 'pick up dove'" in short
+
+
+def test_memory_block_goes_in_the_wrapper(game, memory):
+    start = game.start(TASK, 2)
+    block, _ = P.choose_memory(memory, start, "retrieved_task", 0)
+    p = P.build_prompt(start, [], start.observation, game.action_forms(), block)
+    assert p.endswith(em.MEMORY_WRAPPER.format(retrieved_exp=block.text) + em.FORMAT_REMINDER)
+
+
+# --- memory -----------------------------------------------------------------------------------------------------
+def test_bank_takes_train_walkthroughs_solved_twice(game):
+    bank = P.load_bank([survey_row(game, 0), survey_row(game, 1, solved=(True, False))])
+    assert [it.item_id for it in bank] == [f"{TASK}/0"]
+    with pytest.raises(ValueError, match="only train"):
+        P.load_bank([survey_row(game, 2)])
+
+
+def test_retrieved_and_placebo_blocks(game, memory):
+    start = game.start(TASK, 2)
+    assert P.choose_memory(memory, start, "none", 0) == (None, {})
+    block, rec = P.choose_memory(memory, start, "retrieved_task", 0)
+    assert sorted(block.item_ids) == [f"{TASK}/0", f"{TASK}/1"] and sorted(rec["shown"]) == sorted(block.item_ids)
+    assert "focus on dove" in block.text
+    filler, frec = P.choose_memory(memory, start, "placebo", 0)
+    assert frec["matched_to"] == rec["shown"] and frec["target_tokens"] == FakeServer.count_tokens(block.text)
+    assert abs(filler.n_tokens - frec["target_tokens"]) <= 12 and filler.item_ids == ()
+    assert "dove" not in filler.text and "Retrieved Item 1:" in filler.text
+    with pytest.raises(ValueError, match="unknown arm"):
+        P.choose_memory(memory, start, "random_bank", 0)
+
+
+def test_placebo_can_match_a_long_block():
+    long = em.MemoryBlock(text=" ".join(["word"] * 9000), item_ids=("a", "b"), formatter="walkthrough_v5b")
+    filler = em.placebo_block(long, FakeServer.count_tokens, max_lines=P.PLACEBO_MAX_LINES)
+    assert abs(filler.n_tokens - 9000) <= 12
+
+
+def test_a_block_over_the_budget_falls_back_to_no_memory(game):
+    bank = P.load_bank([survey_row(game, 0), survey_row(game, 1)])
+    small = P.make_memory(bank, FakeServer.count_tokens, dict(P.CFG, memory_token_budget=10))
+    start = game.start(TASK, 2)
+    block, rec = P.choose_memory(small, start, "retrieved_task", 0)
+    assert block is None and rec["shown"] == [] and len(rec["dropped_for_budget"]) == 2
+    assert P.choose_memory(small, start, "placebo", 0)[0] is None
+
+
+# --- episodes ---------------------------------------------------------------------------------------------------
+def test_episode_solved_with_walkthroughs(game, memory):
+    server = FakeServer(GOLD)
+    row, transcript = P.run_episode(game, server, memory, job("retrieved_task"))
+    assert (row["end"], row["success"], row["score"], row["steps"], row["invalid"]) == ("solved", True, 100, 5, 0)
+    assert row["split"] == "dev" and row["preset"] == "easy" and row["difficulty"] == "easy"
+    assert row["max_steps"] == 50 and row["actions"] == GOLD[:5] and row["scores"][-1] == 100
+    assert sorted(row["memory"]["shown"]) == [f"{TASK}/0", f"{TASK}/1"]
+    assert row["settings"]["model_revision"] == P.MODEL_REVISION and row["settings"]["scienceworld"] == "1.2.3"
+    assert all("Retrieved Experiences" in p and "Retrieved Item 1:" in p for p in server.prompts)
+    assert len(transcript["steps"]) == 5 and "reset task" not in transcript["forms"]
+    assert len(set(server.seeds)) == 5
+
+
+def test_episode_without_memory_and_step_limit(game, memory):
+    server = FakeServer(["look around"] * 60)
+    row, _ = P.run_episode(game, server, memory, job("none"))
+    assert (row["end"], row["success"], row["steps"], row["memory"]) == ("step_limit", False, 50, {})
+    assert not any("Retrieved Experiences" in p for p in server.prompts)
+
+
+def test_wrong_focus_ends_the_episode(game, memory):
+    row, _ = P.run_episode(game, FakeServer(["teleport to outside", "focus on axe"]), memory, job("placebo"))
+    assert (row["end"], row["success"], row["score"], row["steps"]) == ("ended", False, -100, 2)
+    assert row["memory"]["matched_to"] and "shown" not in row["memory"]
+
+
+def test_seeds_depend_on_variation_arm_seed_and_step(game, memory):
+    a, b = FakeServer(GOLD), FakeServer(GOLD)
+    P.run_episode(game, a, memory, job("none"))
+    P.run_episode(game, b, memory, job("placebo"))
+    assert a.seeds != b.seeds and a.seeds[0] == P._h(f"{TASK}/2", "none", 0, 0) % (2 ** 31)
+
+
+def test_episode_refuses_train_and_test_variations(game, memory):
+    with pytest.raises(ValueError, match="dev variations only"):
+        P.run_episode(game, FakeServer(GOLD), memory, job("none", variation=0))
+    with pytest.raises(W.TestSplitError):
+        P.run_episode(game, FakeServer(GOLD), memory, job("none", variation=3))
+
+
+# --- server -----------------------------------------------------------------------------------------------------
+def test_chat_retries_empty_answers_with_a_new_seed(monkeypatch):
+    server, bodies = P.Server("http://x", retry_wait=0), []
+    replies = iter([{"choices": [{"message": {"content": "  "}}]},
+                    {"choices": [{"message": {"content": "<action>wait1</action>"}, "finish_reason": "stop"}],
+                     "usage": {"prompt_tokens": 7, "completion_tokens": 3}}])
+    monkeypatch.setattr(server, "_post", lambda path, body, timeout: (bodies.append(dict(body)), next(replies))[1])
+    r = server.chat("hi", 11)
+    assert (r.text, r.prompt_tokens, r.completion_tokens, r.empty_retries) == ("<action>wait1</action>", 7, 3, 1)
+    assert [b["seed"] for b in bodies] == [11, 11 + 7919]
+    assert bodies[0]["temperature"] == 0.7 and bodies[0]["max_tokens"] == 2048 and bodies[0]["min_tokens"] == 8
+
+
+def test_chat_raises_when_the_server_is_down(monkeypatch):
+    server = P.Server("http://x", retry_wait=0)
+
+    def down(path, body, timeout):
+        raise OSError("connection refused")
+    monkeypatch.setattr(server, "_post", down)
+    with pytest.raises(P.ServerError):
+        server.chat("hi", 1)
+
+
+def test_count_tokens_reads_the_tokenize_count(monkeypatch):
+    server = P.Server("http://x")
+    monkeypatch.setattr(server, "_post", lambda path, body, timeout: {"count": 42, "tokens": []})
+    assert server.count_tokens("some text") == 42
+
+
+# --- pick and summary -------------------------------------------------------------------------------------------
+def dev_row(task, variation, solved=(True, True), steps=9):
+    return {"task": task, "variation": variation, "split": "dev", "preset": "easy", "steps": steps,
+            "solved": list(solved)}
+
+
+def test_pick_is_fixed_and_skips_unsolved_gold_paths():
+    rows = [dev_row("boil", v) for v in (14, 15, 16)] + [dev_row(TASK, v, solved=(v != 151, True)) for v in (150, 151)]
+    units = P.pick(rows, per_type=1)
+    assert [u["task"] for u in units] == ["boil", TASK] and units == P.pick(list(reversed(rows)), per_type=1)
+    assert units[1]["variation"] == 150 and units[1]["gold_solved"] == 1 and units[1]["dev_variations"] == 2
+    assert units[0]["max_steps"] == 120 and units[0]["difficulty"] == "easy" and units[0]["preset"] == "easy"
+    assert len(P.pick(rows, per_type=5)) == 4
+    with pytest.raises(ValueError, match="dev rows only"):
+        P.pick([dict(dev_row("boil", 20), split="test")])
+
+
+def result(unit, arm, success, score, seed=0, steps=10, invalid=1, difficulty="easy", shown=()):
+    task, variation = unit.split("/")
+    mem = {} if arm == "none" else ({"shown": list(shown), "block_tokens": 300} if arm == "retrieved_task"
+                                    else {"matched_to": list(shown), "block_tokens": 301, "target_tokens": 300})
+    return {"unit": unit, "task": task, "variation": int(variation), "arm": arm, "seed": seed, "success": success,
+            "score": score, "best_score": max(score, 0), "steps": steps, "invalid": invalid, "untagged": 0,
+            "end": "solved" if success else "step_limit", "difficulty": difficulty, "preset": "easy",
+            "max_steps": 50, "memory": mem}
+
+
+def test_verdict_thresholds():
+    assert P.verdict(0.0) == "floor" and P.verdict(0.099) == "floor" and P.verdict(0.10) == "middle"
+    assert P.verdict(0.85) == "middle" and P.verdict(0.86) == "ceiling"
+
+
+def test_summary_tables():
+    rows = [result("boil/7", "none", False, 20), result("boil/7", "placebo", False, 25, shown=["boil/1", "melt/2"]),
+            result("boil/7", "retrieved_task", True, 100, shown=["boil/1", "melt/2"]),
+            result("grow-fruit/70", "none", True, 100, difficulty="hard"),
+            result("grow-fruit/70", "placebo", True, 100, difficulty="hard", shown=["grow-fruit/3"]),
+            result("grow-fruit/70", "retrieved_task", True, 100, difficulty="hard", shown=["grow-fruit/3"])]
+    text = P.summarize(rows)
+    assert "| none | 2 | 1 | 0.500 | 60.0 |" in text and "**middle**" in text
+    assert "| retrieved_task - none | 2 | +0.500 | +40.0 |" in text
+    assert "| retrieved_task - placebo | 2 | +0.500 | +37.5 |" in text
+    assert "| none | 0.000 (1) | 1.000 (1) |" in text   # easy = boil, hard = grow-fruit
+    assert "| boil/7 | easy | easy | 50 | retrieved_task | 0 | solved | 100 | 10 | 1 | boil/1, melt/2 | 300 |" in text
+    assert "filler for boil/1, melt/2 | 301 |" in text and "exploratory" in text
+
+
+def test_run_refuses_units_outside_dev(tmp_path):
+    units = tmp_path / "units.jsonl"
+    units.write_text(json.dumps({"task": TASK, "variation": 0, "split": "train", "preset": "easy"}) + "\n")
+    assert P.main(["run", "--units", str(units), "--bank", "b", "--out", str(tmp_path / "o"),
+                   "--server", "http://127.0.0.1:9"]) == 2
+    units.write_text(json.dumps({"task": TASK, "variation": 2, "split": "dev", "preset": "none"}) + "\n")
+    assert P.main(["run", "--units", str(units), "--bank", "b", "--out", str(tmp_path / "o"),
+                   "--server", "http://127.0.0.1:9"]) == 2
+
+
+def test_pick_command_writes_units(tmp_path, capsys):
+    dev = tmp_path / "dev.jsonl"
+    dev.write_text("".join(json.dumps(dev_row("boil", v)) + "\n" for v in (14, 15)))
+    assert P.main(["pick", "--dev", str(dev), "--out", str(tmp_path / "units.jsonl")]) == 0
+    units = [json.loads(x) for x in (tmp_path / "units.jsonl").read_text().splitlines()]
+    assert len(units) == 1 and f"| boil/{units[0]['variation']} | easy | easy | 120 | 9 | 2 of 2 |" in capsys.readouterr().out
+
+
+def test_server_over_http():
+    """The three endpoints the runner uses, over a real local HTTP connection, in vLLM's response format."""
+    import http.server
+    import threading
+
+    seen = []
+
+    class Handler(http.server.BaseHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+
+        def reply(self, obj):
+            data = json.dumps(obj).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+
+        def do_GET(self):
+            self.reply({"object": "list", "data": [{"id": P.MODEL, "object": "model"}]})
+
+        def do_POST(self):
+            body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            seen.append((self.path, body))
+            if self.path == "/tokenize":
+                self.reply({"count": len(body["prompt"].split()), "max_model_len": 40960, "tokens": []})
+            else:
+                self.reply({"choices": [{"message": {"content": "<action>look around</action>"},
+                                         "finish_reason": "stop"}],
+                            "usage": {"prompt_tokens": 12, "completion_tokens": 4}})
+
+    httpd = http.server.HTTPServer(("127.0.0.1", 0), Handler)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    try:
+        server = P.Server(f"http://127.0.0.1:{httpd.server_port}/", retry_wait=0)
+        assert server.models() == [P.MODEL] and server.count_tokens("a b c") == 3
+        r = server.chat("prompt", 5)
+        assert (r.text, r.prompt_tokens, r.completion_tokens, r.finish_reason) == ("<action>look around</action>",
+                                                                                    12, 4, "stop")
+        path, body = seen[-1]
+        assert path == "/v1/chat/completions" and body["messages"] == [{"role": "user", "content": "prompt"}]
+        assert body["model"] == P.MODEL and body["seed"] == 5
+    finally:
+        httpd.shutdown()

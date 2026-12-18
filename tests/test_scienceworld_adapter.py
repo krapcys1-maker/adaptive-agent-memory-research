@@ -235,7 +235,7 @@ def test_an_episode_cannot_go_on_after_the_game_ends_it():
 def test_play_solved():
     ep = W.play(W.Game(FakeScienceWorld()), "find-animal", 0, answers(*map(tagged, GOLD)), max_steps=50)
     assert ep.end == "solved" and ep.success and ep.score == 100
-    assert ep.counts() == {"steps": 5, "invalid": 0, "untagged": 0, "ambiguous": 0}
+    assert ep.counts() == {"steps": 5, "invalid": 0, "untagged": 0, "ambiguous": 0, "blocked": 0}
 
 
 def test_play_wrong_focus_ends_the_episode():
@@ -253,7 +253,7 @@ def test_play_step_limit_counts_answers():
 
 def test_untagged_answer_is_an_invalid_step():
     ep = W.play(W.Game(FakeScienceWorld()), "find-animal", 0, lambda s, m, o: "I would look around.", max_steps=3)
-    assert ep.counts() == {"steps": 3, "invalid": 3, "untagged": 3, "ambiguous": 0}
+    assert ep.counts() == {"steps": 3, "invalid": 3, "untagged": 3, "ambiguous": 0, "blocked": 0}
     assert {m.turn.action for m in ep.moves} == {"None"}
 
 
