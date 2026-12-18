@@ -8,7 +8,7 @@ repository-code: "https://github.com/krapcys1-maker/adaptive-agent-memory-resear
 license: [Apache-2.0, CC-BY-4.0]
 version: 0.1.0
 date-released: 2026-08-22
-abstract: "Controlled experiments on memory for LLM agents: when do examples from past tasks help an agent solve new ones? Paired studies in ALFWorld and TextCraft with no-memory and length-matched placebo controls, per-task outcomes of the lab studies, caveats, negative results and scripts that recompute their tables."
+abstract: "Controlled experiments on memory for LLM agents: when do examples from past tasks help an agent solve new ones? Paired studies in ALFWorld, TextCraft and ScienceWorld with no-memory and length-matched placebo controls, per-task outcomes of the lab studies, caveats, negative results and scripts that recompute their tables."
 keywords:
   - llm-agents
   - agent-memory
@@ -24,6 +24,7 @@ references:
     authors:
       - family-names: "Teodorowski"
         given-names: "Krzysztof"
+        orcid: "https://orcid.org/0009-0007-3369-6699"
     year: 2026
     doi: 10.5281/zenodo.25143782
     notes: "Preprint of the stale-notes side study (data/lab/stale-notes-v1)"
