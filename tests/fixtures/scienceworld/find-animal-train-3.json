@@ -1,0 +1,55 @@
+{
+ "source": "ScienceWorld 1.2.3 (allenai/ScienceWorld, Apache-2.0), recorded gold episode",
+ "task": "find-animal",
+ "variation": 3,
+ "split": "train",
+ "preset": "easy",
+ "description": "Your task is to find a(n) animal. First, focus on the thing. Then, move it to the orange box in the kitchen.",
+ "observation": "This outside location is called the outside. Here you see: \n\tthe agent\n\ta substance called air\n\tan axe\n\ta blue jay egg\n\ta butterfly egg\n\ta dove egg\n\ta fire pit (containing nothing)\n\ta fountain (containing nothing)\n\tthe ground\n\ta substance called wood\nYou also see:\n\tA door to the foundry (that is open)\n\tA door to the greenhouse (that is open)\n\tA door to the kitchen (that is open)",
+ "gold": [
+  "look around",
+  "focus on dove",
+  "pick up dove",
+  "open door to kitchen",
+  "go to kitchen",
+  "move egg dove egg in inventory to orange box"
+ ],
+ "steps": [
+  {
+   "action": "look around",
+   "observation": "This outside location is called the outside. Here you see: \n\tthe agent\n\ta substance called air\n\tan axe\n\ta blue jay egg\n\ta butterfly egg\n\ta dove egg\n\ta fire pit (containing nothing)\n\ta fountain (containing nothing)\n\tthe ground\n\ta substance called wood\nYou also see:\n\tA door to the foundry (that is open)\n\tA door to the greenhouse (that is open)\n\tA door to the kitchen (that is open)",
+   "score": 8,
+   "done": false
+  },
+  {
+   "action": "focus on dove",
+   "observation": "You focus on the dove egg.",
+   "score": 58,
+   "done": false
+  },
+  {
+   "action": "pick up dove",
+   "observation": "You move the dove to the inventory.",
+   "score": 67,
+   "done": false
+  },
+  {
+   "action": "open door to kitchen",
+   "observation": "The door is already open.",
+   "score": 67,
+   "done": false
+  },
+  {
+   "action": "go to kitchen",
+   "observation": "You move to the kitchen.",
+   "score": 83,
+   "done": false
+  },
+  {
+   "action": "move egg dove egg in inventory to orange box",
+   "observation": "You move the dove to the orange box.",
+   "score": 100,
+   "done": true
+  }
+ ]
+}
