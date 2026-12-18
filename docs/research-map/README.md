@@ -1,5 +1,17 @@
 # Research map: memory for agents that act
 
+## How much does the deadline matter?
+
+In RULE-V2, Qwen solved **142 vs 102** games with expert examples versus a bare rule by step 20. By step 50 the counts were **187 vs 185**. On TextCraft RT-SWAP the lead over placebo shrank from **60 to 11 tasks** as the deadline moved from 1.25 to 2 times the expert path. These are exploratory readings of existing runs.
+
+[See the curves, paired comparisons and heating-task caveat](../11-research-laboratory/2026-12-13-budget-controls.md) · [Recompute on a laptop](../../scripts/audit_budget_controls.py) · [Discuss step counts in #356](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/356)
+
+The [first preprint](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/342) is a working draft. [Review one section](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/344) or [check the build](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/345).
+
+[Which example should an agent see?](../11-research-laboratory/2026-12-13-memory-literature.md) compares the literature with three games that share a goal but favour different choices. Independently check [the heating result (#376)](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/376) or [TextCraft deadlines (#377)](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/377) on a laptop.
+
+## November research map
+
 Compiled 13–15 November 2026 for the change of direction. Possible next steps for the laboratory and for contributors are in [DIRECTIONS.md](DIRECTIONS.md). The rule is the project's usual one: a claim that shaped a decision was checked in the full paper or in the code; anything read only as an abstract is a lead, not a basis.
 
 Verification levels:
