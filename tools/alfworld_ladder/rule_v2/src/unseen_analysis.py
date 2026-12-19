@@ -221,22 +221,53 @@ def lead_difference(tabs: dict, needed: list) -> dict:
     return two_groups(mean_lead(tabs), needed)
 
 
-def prediction_report(tabs: dict) -> dict:
-    """tabs: model -> game -> arm -> share of wins within 20 steps. Only games complete for both models enter."""
+def verdict(test: dict, inside: dict, alone: dict) -> str:
+    """Held or wrong only if the difference has the same sign inside the kitchens and for each model alone."""
+    if test["n"] < MIN_GAMES or test["ci"] is None:
+        return "too few games, no verdict"
+    if not test["sign"]:
+        return "open"
+    if inside["diff"] is None or inside["diff"] * test["sign"] <= 0:
+        return "open: not the same sign inside the kitchens"
+    if not all(c["diff"] is not None and c["diff"] * test["sign"] > 0 for c in alone.values()):
+        return "open: not the same sign for each model"
+    return "the prediction holds" if test["sign"] > 0 else "the prediction is wrong"
+
+
+def gains(tab: dict, needed: list) -> dict:
+    """Described: the wins of both groups of task types, and the gain as a share of the room left above the rule."""
+    out = {}
+    for name, side in (("larger gain predicted", True), ("smaller gain predicted", False)):
+        vs = [v for t, v in tab.items() if (U.task_type(t) in needed) is side]
+        if not vs:                                                   # a run stopped early
+            continue
+        rule, ex = (sum(v[a] for v in vs) / len(vs) for a in ("type_rule", "retrieved_task"))
+        out[name] = {"type_rule": round(rule, 4), "retrieved_task": round(ex, 4), "gain": round(ex - rule, 4),
+                     "share_of_the_room_left": round((ex - rule) / (1 - rule), 4) if rule < 1 else None}
+    return out
+
+
+def prediction_report(tabs: dict, tabs_50: dict) -> dict:
+    """tabs, tabs_50: model -> game -> arm -> share of wins within 20 and within 50 steps. Only games complete for both
+    models enter."""
     plan = frozen()
     lab = {(m, ty): c["smallest_help"] for m, v in plan["cells"].items() for ty, c in v.items()}
     both = set.intersection(*(set(t) for t in tabs.values()))
     tabs = {m: {t: v for t, v in tab.items() if t in both} for m, tab in tabs.items()}
     test = lead_difference(tabs, plan["examples_needed"])
-    test["verdict"] = ("too few games, no verdict" if test["n"] < MIN_GAMES or test["ci"] is None else
-                       {1: "the prediction holds", -1: "the prediction is wrong", 0: "open"}[test["sign"]])
+    tabs_50 = {m: {t: v for t, v in tab.items() if t in both} for m, tab in tabs_50.items()}
     lead = mean_lead(tabs)
     kitchens = {U.room(t) for t in lead if U.task_type(t) in plan["examples_needed"]}
     inside = two_groups({t: d for t, d in lead.items() if U.room(t) in kitchens}, plan["examples_needed"])
+    alone = {m: lead_difference({m: tab}, plan["examples_needed"]) for m, tab in tabs.items()}
+    test["verdict"] = verdict(test, inside, alone)
     out = {"test": test, "inside_the_rooms_of_the_needed_types": inside, "checks": {
         what: two_groups({t: d for t, d in lead.items() if t not in drop}, plan["examples_needed"])
-        for what, drop in left_out().items()}, "each_model_alone": {m: lead_difference({m: tab}, plan["examples_needed"])
-                                              for m, tab in tabs.items()}, "cells": [], "policy": {}}
+        for what, drop in left_out().items()}, "each_model_alone": alone, "within_50_steps": {
+            **lead_difference(tabs_50, plan["examples_needed"]), "each_model_alone": {
+                m: lead_difference({m: tab}, plan["examples_needed"]) for m, tab in tabs_50.items()}},
+        "gains": {f"{m}, {lim} steps": gains(tab, plan["examples_needed"])
+                  for lim, x in ((20, tabs), (50, tabs_50)) for m, tab in x.items()}, "cells": [], "policy": {}}
     for m, tab in tabs.items():
         for ty, r in rates(tab).items():
             seen = smallest_help(r)
@@ -301,7 +332,7 @@ def power(runs: int = 1000, seed: int = 1) -> dict:
 
     def draw(pools, keep=1.0, pair=0.0, room=0.0):
         mu = {ty: sum(v) / len(v) for ty, v in pools.items()}        # the shared part moves games around their type's mean
-        sd = {ty: math.sqrt(sum((d - mu[ty]) ** 2 for d in v) / len(v)) for ty, v in pools.items()}
+        sd = {ty: math.sqrt(sum((d - mu[ty]).real ** 2 for d in v) / len(v)) for ty, v in pools.items()}
         f = collections.defaultdict(lambda: rng.gauss(0, 1))
         g = [rng.gauss(0, 1) for _ in range(4)]
         a, b, c = math.sqrt(1 - pair - room), math.sqrt(pair), math.sqrt(room)
@@ -340,12 +371,20 @@ def power(runs: int = 1000, seed: int = 1) -> dict:
                                for x in (0, 0.03, 0.10)}}
     last = CLAIMS[4][0]
     needed, both = prediction_from_train()["examples_needed"], leads["both", last]
-    p = types(both)
+    # one number for a game: the mean of its leads for the two models, and as imaginary part half of their difference
+    p = types({t: complex(d, (leads["qwen3-4b", last][t] - leads["qwen3.5-9b", last][t]) / 2) for t, d in both.items()})
     zero = {ty: [d - sum(v) / len(v) for d in v] for ty, v in p.items()}
-    names = [f"x/{ty}-{fam[1]}/{i}" for i, (ty, fam, _) in enumerate(plan)]
+    names = [f"x/{ty}-{fam[1]}-{r}/{i}" for i, (ty, fam, r) in enumerate(plan)]
+    kitchen = {t for t, r in zip(names, rooms) if r == 0}
 
     def test(**k):
-        return two_groups(dict(zip(names, draw(**k))), needed)["sign"]
+        z = dict(zip(names, draw(**k)))
+        out = two_groups({t: d.real for t, d in z.items()}, needed)
+        if not out["sign"]:
+            return 0
+        inside = two_groups({t: d.real for t, d in z.items() if t in kitchen}, needed)
+        alone = {s: two_groups({t: d.real + s * d.imag for t, d in z.items()}, needed) for s in (1, -1)}
+        return {"the prediction holds": 1, "the prediction is wrong": -1}.get(verdict(out, inside, alone), 0)
     out["both", "the prediction holds"] = {
         **{f"keep {k:.0%}": share(lambda: test(pools=p, keep=k) == 1) for k in (1, 0.75, 0.5)},
         "pairs alike": share(lambda: test(pools=p, pair=0.3) == 1),
@@ -397,6 +436,11 @@ def show(out: dict, path: str | None) -> int:
 
 def main(argv=None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] in ("report", "prediction"):
+        try:
+            U.check_fixed_files()
+        except (ValueError, KeyError) as e:
+            sys.exit(f"no report: {e}")
     if argv and argv[0] == "report":
         return S.main(argv)
     ap = argparse.ArgumentParser()
@@ -422,11 +466,12 @@ def main(argv=None) -> int:
             raise ValueError(f"one run of each model is needed, not {sorted(m for m, _, _ in runs)}")
     except (ValueError, KeyError, OSError) as e:
         sys.exit(f"no report: {e}")
-    planned, tabs, how = len(U.games()), {}, {}
+    planned, tabs, tabs_50, how = len(U.games()), {}, {}, {}
     for m, recs, missing in runs:
         k = S.full_repeats(recs, planned)
-        tabs[short[m]], how[short[m]] = S.table(recs, 20, k), {"repeats_counted": k, **missing}
-    return show({"stopped": a.stopped, "runs": how, **prediction_report(tabs)}, a.json)
+        tabs[short[m]], tabs_50[short[m]] = S.table(recs, 20, k), S.table(recs, 50, k)
+        how[short[m]] = {"repeats_counted": k, **missing}
+    return show({"stopped": a.stopped, "runs": how, **prediction_report(tabs, tabs_50)}, a.json)
 
 
 if __name__ == "__main__":
