@@ -200,5 +200,13 @@ checks the frozen pairs, the handling of missing and double answers, resuming, a
 
 `src/confirm_agent.py` plays four conditions (nothing, filler, random walkthroughs of the same task type, matching
 walkthroughs) on 285 games that no study of ours has used, three times each, on Qwen3-4B and Qwen3.5-9B. The claims and
-the rule for "confirmed" were fixed before the first game: [`CONFIRM_PLAN.md`](CONFIRM_PLAN.md). No result yet.
+the rule for "confirmed" were fixed before the first game: [`CONFIRM_PLAN.md`](CONFIRM_PLAN.md). All four claims were
+confirmed on both models: [Qwen3.5-9B](../../../data/lab/alfworld-confirm-285-qwen35-9b/README.md),
+[Qwen3-4B](../../../data/lab/alfworld-confirm-285-qwen3-4b/README.md).
 `tests/test_alfworld_ladder_confirm.py` (CPU only) checks the list of games, the safeguards and the analysis.
+
+## Do they hold in new rooms, and can we predict which help is enough?
+
+`src/unseen_agent.py` plays five conditions (the four above and the task-type rule) on the 134 `valid_unseen` games. The
+games are still closed. The claims, the frozen prediction and the simulated chances are in
+[`UNSEEN_PLAN.md`](UNSEEN_PLAN.md). No result yet. `tests/test_alfworld_ladder_unseen.py` (CPU only) uses invented games.

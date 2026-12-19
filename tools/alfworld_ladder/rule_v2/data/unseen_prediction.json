@@ -1,0 +1,142 @@
+{
+ "what": "which help is enough on ALFWorld valid_unseen, predicted from train results only, before the games were opened",
+ "source": {
+  "qwen3-4b": [
+   "rulev2-qwen3-4b-krapcys1-maker-b1-15/records.jsonl",
+   "rulev2-qwen3-4b-krapcys1-maker-seeds-1-2/records-s1.jsonl",
+   "rulev2-qwen3-4b-krapcys1-maker-seeds-1-2/records-s2.jsonl"
+  ],
+  "qwen3.5-9b": [
+   "rulev2-qwen35-9b-kangtegong-b1-15/records.jsonl",
+   "rulev2-qwen35-9b-kangtegong-seeds-1-2/records-s1.jsonl",
+   "rulev2-qwen35-9b-kangtegong-seeds-1-2/records-s2.jsonl"
+  ]
+ },
+ "wins_within_steps": 20,
+ "margin": 0.1,
+ "examples_needed": [
+  "pick_cool_then_place_in_recep",
+  "pick_heat_then_place_in_recep"
+ ],
+ "examples_needed_rule": "task types where matching examples beat the task-type rule by the margin or more in both models",
+ "help_order": [
+  "none",
+  "type_rule",
+  "retrieved_task"
+ ],
+ "smallest_help_rule": "the smallest help to which no larger help adds the margin or more",
+ "cells": {
+  "qwen3-4b": {
+   "look_at_obj_in_light": {
+    "smallest_help": "type_rule",
+    "train_games": 50,
+    "train_wins_20": {
+     "none": 0.2133,
+     "type_rule": 0.3733,
+     "retrieved_task": 0.46
+    }
+   },
+   "pick_and_place_simple": {
+    "smallest_help": "none",
+    "train_games": 46,
+    "train_wins_20": {
+     "none": 0.7319,
+     "type_rule": 0.7174,
+     "retrieved_task": 0.8261
+    }
+   },
+   "pick_clean_then_place_in_recep": {
+    "smallest_help": "type_rule",
+    "train_games": 53,
+    "train_wins_20": {
+     "none": 0.195,
+     "type_rule": 0.2956,
+     "retrieved_task": 0.3522
+    }
+   },
+   "pick_cool_then_place_in_recep": {
+    "smallest_help": "retrieved_task",
+    "train_games": 49,
+    "train_wins_20": {
+     "none": 0.0748,
+     "type_rule": 0.1701,
+     "retrieved_task": 0.5306
+    }
+   },
+   "pick_heat_then_place_in_recep": {
+    "smallest_help": "retrieved_task",
+    "train_games": 49,
+    "train_wins_20": {
+     "none": 0.3333,
+     "type_rule": 0.415,
+     "retrieved_task": 0.5578
+    }
+   },
+   "pick_two_obj_and_place": {
+    "smallest_help": "none",
+    "train_games": 53,
+    "train_wins_20": {
+     "none": 0.0503,
+     "type_rule": 0.0377,
+     "retrieved_task": 0.1258
+    }
+   }
+  },
+  "qwen3.5-9b": {
+   "look_at_obj_in_light": {
+    "smallest_help": "retrieved_task",
+    "train_games": 50,
+    "train_wins_20": {
+     "none": 0.64,
+     "type_rule": 0.7,
+     "retrieved_task": 0.86
+    }
+   },
+   "pick_and_place_simple": {
+    "smallest_help": "none",
+    "train_games": 46,
+    "train_wins_20": {
+     "none": 0.8406,
+     "type_rule": 0.8768,
+     "retrieved_task": 0.9348
+    }
+   },
+   "pick_clean_then_place_in_recep": {
+    "smallest_help": "type_rule",
+    "train_games": 53,
+    "train_wins_20": {
+     "none": 0.2075,
+     "type_rule": 0.4465,
+     "retrieved_task": 0.5094
+    }
+   },
+   "pick_cool_then_place_in_recep": {
+    "smallest_help": "retrieved_task",
+    "train_games": 49,
+    "train_wins_20": {
+     "none": 0.034,
+     "type_rule": 0.4082,
+     "retrieved_task": 0.6803
+    }
+   },
+   "pick_heat_then_place_in_recep": {
+    "smallest_help": "retrieved_task",
+    "train_games": 49,
+    "train_wins_20": {
+     "none": 0.0408,
+     "type_rule": 0.2177,
+     "retrieved_task": 0.4694
+    }
+   },
+   "pick_two_obj_and_place": {
+    "smallest_help": "retrieved_task",
+    "train_games": 53,
+    "train_wins_20": {
+     "none": 0.6164,
+     "type_rule": 0.6164,
+     "retrieved_task": 0.717
+    }
+   }
+  }
+ }
+}
