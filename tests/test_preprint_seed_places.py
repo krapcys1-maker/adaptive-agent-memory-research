@@ -60,6 +60,12 @@ def test_first_moves_of_448(values):
     assert values["Masked/reading"] == "the named place steers the first move"
 
 
+def test_seed_zero_of_404(values):
+    assert [values[f"PlacesZero/won/{a}"] for a in ("typerule", "retrievedtask", "placesonly", "ruleplaces")] \
+        == ["158", "199", "130", "198"]
+    assert (values["PlacesZero/t2/diff"], values["PlacesZero/t2/ci"]) == ("+0.065", "[+0.002, +0.128]")
+
+
 def test_places_on_qwen35_9b(values):
     assert [values[f"PlacesNine/won/{a}"] for a in ("placebo", "typerule", "retrievedtask", "placesonly", "ruleplaces")] \
         == ["233", "329", "423", "269", "395"]

@@ -1105,6 +1105,8 @@ def main():
 
     import stopped_programs  # registered programs that stopped before any game had an outcome
     extra.update(stopped_programs.run(sys.modules[__name__], progs))
+    n_int = int(extra["checks/intervals"])  # counted after the last check, so that the appendix and CHECKS.md agree
+    extra["checks/all"], extra["checks/other"] = str(len(CHECKS)), str(len(CHECKS) - n_int)
 
     dep_tex, dep_matrix = table_dependency(progs)
     os.makedirs(OUT_TABLES, exist_ok=True)

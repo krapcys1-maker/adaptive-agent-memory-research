@@ -74,8 +74,15 @@ two kinds of control disagreed for Haiku); and per-type results with a pre-speci
   games were among the rows of an earlier offline analysis of all \texttt{train} games, although no model had played them.
   They are the games that were left, so their mix of types differs from V6's and has no lamp inspection. The step that
   removed games of unpublished studies can be checked from outside only for the published files. The maintainer ran both
-  models; nobody else has repeated the runs. Rooms that the bank does not contain were not tested; that is the question of
-  the planned \texttt{valid\_unseen} run.
+  models; nobody else has repeated the runs. Only \ev{Conf/newrooms/games} games, in \ev{Conf/newrooms/rooms} rooms, lie in rooms
+  that the bank does not contain. There the similar walkthroughs won \ev{ConfFour/newrooms/rt} of \ev{Conf/newrooms/plays} plays
+  against \ev{ConfFour/newrooms/none} without memory (Qwen3-4B) and \ev{ConfNine/newrooms/rt} against \ev{ConfNine/newrooms/none}
+  (Qwen3.5-9B), too few games to judge new rooms. That is the question of the planned \texttt{valid\_unseen} run.
+  \item \textbf{A defect in the memory bank.} \ev{Conf/baddemos/n} of the \ev{Conf/baddemos/bank} walkthroughs in V6's bank were won
+  without the final move, because the game ended too early. In the confirmation they were shown in \ev{Conf/baddemos/games} games.
+  Without these games and the \ev{ConfFour/twoplaces} games whose object starts in two places, \ev{Conf/baddemos/left} games are left,
+  and the four differences are \ev{ConfFour/baddemos/diffs} (Qwen3-4B) and \ev{ConfNine/baddemos/diffs} (Qwen3.5-9B; point
+  estimates from the packages). We did not check the effect on the earlier runs that used this bank.
   \item \textbf{Generalisation.} The results cover two environments, one open model (Qwen3-4B) in most programs and a second one
   (Qwen3.5-9B) on V6's games and on the \ev{ConfFour/n} games of the confirmation, one small closed model (Claude Haiku 5.5), 200--300
   \texttt{train} games per program and one retrieval rule; in a third environment, ScienceWorld, we have one run without a
@@ -88,8 +95,10 @@ two kinds of control disagreed for Haiku); and per-type results with a pre-speci
   \item \textbf{Placebo not neutral for Qwen} (Section~\ref{sec:placebo}). Contrasts against \arm{none} are
   format-confounded for Qwen3-4B. The confirmation shows that this model wins more games with the walkthroughs than
   without any memory, but not how much of that difference goes through the format of the answers: its published tables count
-  invalid and cut-off answers (with Qwen3-4B \ev{ConfFour/invalid/none}\% of the steps were invalid without memory and
-  \ev{ConfFour/invalid/rt}\% with similar walkthroughs), not untagged ones. The format mechanism of
+  invalid and cut-off answers (with Qwen3-4B \ev{ConfFour/invalid/none}\% of the steps were invalid without memory,
+  \ev{ConfFour/invalid/placebo}\% with the placebo and \ev{ConfFour/invalid/rt}\% with similar walkthroughs), not untagged ones.
+  On these games the placebo was close to no memory (\ev{ConfFour/placebo-none/50/diff}, \ev{ConfFour/placebo-none/50/ci}, within 50
+  steps, described), so the small harm of V5B and V6 was not seen again. The format mechanism of
   the placebo harm is inferred from process counters, not tested by an arm. For Haiku the placebo was neutral in
   three samples and harmful in one (RULE-V2, \ev{RuleD/placebo-none/diff}); on the same \ev{HardA/n} games its
   estimates ranged from \ev{SelfC/placebo-none/diff} to \ev{RuleD/placebo-none/diff}. In Haiku's own tokens the
@@ -132,7 +141,7 @@ two kinds of control disagreed for Haiku); and per-type results with a pre-speci
   three of A's arms on the same games: walkthroughs $-$ placebo was \ev{HardA/retrieved_task-placebo/diff} in A and
   \ev{RuleD/retrieved_task-placebo/diff} in RULE-V2, placebo $-$ none \ev{HardA/placebo-none/diff} and
   \ev{RuleD/placebo-none/diff}, a measure of how much a single sample of the API model moves. The Qwen seed-1
-  re-runs are exploratory (Table~\ref{tab:side}). There are two exceptions. Four arms of RULE-V2 have three seeds on both
+  re-runs are exploratory (Table~\ref{tab:side}). There are three exceptions. The place-sentence arms of \rec{404} have two seeds on Qwen3.5-9B, and a later third one. Four arms of RULE-V2 have three seeds on both
   Qwen models, and with the walkthroughs a game had the same outcome in all three in \ev{RuleSeeds/agree3/retrievedtask} of
   \ev{RuleSeeds/n} games with Qwen3.5-9B and in \ev{RuleSeedsFour/agree3/retrievedtask} with Qwen3-4B. The confirmation
   played every game three times per arm, with the same shown walkthroughs each time.

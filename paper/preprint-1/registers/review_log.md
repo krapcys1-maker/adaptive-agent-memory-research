@@ -230,6 +230,14 @@ change was made. No co-author has reviewed these changes yet.
 | Y27 | The abstract was longer than arXiv allows (1,920 characters). | Rewritten; `tests/test_preprint_confirm_games.py` counts it with the numbers filled in. | 00 | fixed |
 | Y28 | The literature review of 19 December found close work that §2 did not mention. | Four sources added, three of them new in the bibliography. §2 names SkillRSI's random same-type trajectory, so no claim of a first comparison is made. | 02; `references.bib` | fixed |
 | Y29 | The list of cited records lacked 18 records used in the text. | Added. | 10 | fixed |
+| Y30 | Two merged contributions were missing: seed 0 of #404 on Qwen3.5-9B (#457, @kangtegong) and the check of HARD-V1's step-limit curve, task types and process counters (#414, @Yusyer174). | One descriptive sentence each in §5; §9 and the list of records. The §9 entry for #414 waits for the contributor. | `scripts/seed_places.py`; 05, 09, 10 | fixed |
+| Y31 | Independent review of the changes of 2026-12-19: the SkillRSI comparison named the wrong row of Table 11 (the set with the same token budget reaches 86.4%, not 74.3%), and a random walkthrough was added next to the procedure, not exchanged for a chosen one. | Both sentences corrected against the paper. UpliftMem's Qwen3-4B numbers added. | 02 | fixed |
+| Y32 | Same review: "rooms that the bank does not contain were not tested" was false; 16 of the 285 games lie in 7 such rooms. | Wins there are reported, with the note that they are too few; abstract, §5 and registers say "nearly all". | 00, 05, 07; `scripts/confirm_games.py` | fixed |
+| Y33 | Same review: §6 reports a small placebo harm on Qwen3-4B that the 285 games do not show. | Said in §7. The sentence in §6 is left to the author of that section. | 07; §6 open | partly |
+| Y34 | Same review: the defect of 11 of the 350 bank walkthroughs was in the package READMEs but not in the paper. | New limitation with the check without the 18 games concerned. | 07 | fixed |
+| Y35 | Same review: "that no file of ours had listed" contradicted §7 (an earlier offline analysis had these start states). | "that no study of ours had played, shown or reserved". | 04 | fixed |
+| Y36 | Same review: in 43 games the random pair differs from the similar pair by more than 3% in length. | Stated in §4; claim 3 without these games is in §5. | 04, 05 | fixed |
+| Y37 | Same review: the appendix counted the checks before the last ones ran; the introduction said every program has a placebo; the list of repeated seeds and the episode count in §9 were out of date. | Corrected; the count is now taken after the last check. | 01, 07, 09; `scripts/build_evidence.py` | fixed |
 
 ## Summary
 
@@ -248,7 +256,7 @@ H5–H8, from the review of §5 in #344, resolved).
 
 Comparison with the released data: 21 rows (D1–D21), 20 fixed and 1 partly (D19).
 
-Second audit: 29 rows (Y1–Y29), all fixed. Y14 to Y29 were added later.
+Second audit: 37 rows (Y1–Y37), fixed except the part of Y33 that waits for §6. Y14 to Y37 were added later.
 
 After the merge of #391 (@kangtegong, issue #376), Appendix B2 gained the difference between heating and the other types
 (`pooled/gap/*`), marked as added after the results were seen. The numbers were computed twice, by the contributor's

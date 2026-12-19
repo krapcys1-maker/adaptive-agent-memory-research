@@ -31,6 +31,7 @@ SEEDS_PKG = "data/contrib/rulev2-qwen35-9b-kangtegong-seeds-1-2"
 SEEDS_FOUR = "data/contrib/rulev2-qwen3-4b-krapcys1-maker-seeds-1-2"
 MASKED = "data/contrib/masked54-qwen35-9b-kangtegong"
 PLACES9 = "data/contrib/places404-qwen35-9b-kangtegong"
+PLACES9_ZERO = "data/contrib/places404-seed0-qwen35-9b-kangtegong"
 SHORT4 = "data/lab/alfworld-short-v1"
 SEED0 = "data/contrib/rulev2-qwen35-9b-kangtegong-b1-15/records.jsonl"
 SEED0_FOUR = "data/contrib/rulev2-qwen3-4b-krapcys1-maker-b1-15/records.jsonl"
@@ -46,6 +47,7 @@ def input_files():
                       "place_table_s1.csv", "place_table_s2.csv")] + [
         f"{MASKED}/{f}" for f in ("analysis.py", "analysis_output.txt", "records.jsonl")] + [
         f"{PLACES9}/{f}" for f in ("analysis.py", "analysis_output.txt", "records.jsonl", "summary.json")] + [
+        f"{PLACES9_ZERO}/{f}" for f in ("analysis.py", "records.jsonl", "README.md")] + [
         f"{SHORT4}/check.py", f"{SHORT4}/per_unit.csv", SEED0, SEED0_FOUR, STATES,
         "tools/alfworld_ladder/rule_v2/data/stale_pr_table.csv", "tools/alfworld_ladder/rule_v2/src/places_agent.py"]
 
@@ -217,6 +219,28 @@ def places_nine_part(be, out):
     return {B.task(u) for u in right}
 
 
+def places_zero_part(be, out):
+    """#457: the two arms of #404 with seed 0 on Qwen3.5-9B, next to the #399 run (descriptive)."""
+    A = load("aamr_pkg457_analysis", f"{PLACES9_ZERO}/analysis.py")
+    recs = A.read(A.BASE) + A.read(ROOT / PLACES9_ZERO / "records.jsonl")
+    won = {a: {A.task(r["unit"]): int(A.won(r, 20)) for r in recs if r["arm"] == a} for a in A.ARMS}
+    games = set(won["rule_places"])
+    be.check("#457: the same 300 games in all six arms, one record each", len(games) == 300 and all(
+        set(w) == games and sum(r["arm"] == a for r in recs) == 300 for a, w in won.items()), f"{len(games)} games")
+    for a in ("type_rule", "retrieved_task", "places_only", "rule_places"):
+        out[f"PlacesZero/won/{key(a)}"] = str(sum(won[a].values()))
+    pairs = [(u, won["rule_places"][u] - (won["type_rule"][u] + won["retrieved_task"][u]) / 2) for u in sorted(games)]
+    m = sum(d for _, d in pairs) / len(pairs)
+    se, _ = be.cluster_se(pairs, lambda u: u.split("/")[1].rsplit("-", 1)[1])
+    lo, hi = m - 2.394 * se, m + 2.394 * se
+    out["PlacesZero/t2/diff"], out["PlacesZero/t2/ci"] = be.f3(m), be.ci3([lo, hi])
+    readme = (ROOT / PLACES9_ZERO / "README.md").read_text(encoding="utf-8").replace("\u2212", "-")
+    be.check("#457: wins and the halfway contrast equal the README",
+             f"| `rule_places` | {out['PlacesZero/won/ruleplaces']} (" in readme
+             and f"{out['PlacesZero/t2/diff']} {out['PlacesZero/t2/ci']}" in readme,
+             f"{out['PlacesZero/won/ruleplaces']} wins, {out['PlacesZero/t2/diff']} {out['PlacesZero/t2/ci']}")
+
+
 def short_four_part(be, out, right9):
     """#404 on Qwen3-4B, laboratory run SHORT-4B: bare rule, rule and places, two walkthroughs, no memory."""
     L = load("aamr_short4b_check", f"{SHORT4}/check.py")
@@ -261,6 +285,7 @@ def run(be):
         out[f"models/seeds/{tag}diff"], out[f"models/seeds/{tag}ci"] = be.f3(m), be.ci3([lo, hi])
     masked_part(be, out)
     right9 = places_nine_part(be, out)
+    places_zero_part(be, out)
     short_four_part(be, out, right9)
     be.check("#448: its games are the games of #403 whose place label differs between the seeds",
              out["Masked/n"] == out["RuleSeeds/disc/n"], out["Masked/n"])

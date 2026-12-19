@@ -17,7 +17,7 @@ similar they are to the task \citep{verma2024brittle}, and in ALFWorld demonstra
 types, including the two-object task \citep{wang2025dice}. A randomly chosen trajectory can already carry much of the gain:
 on AppWorld it raised task completion from 35.1 to 58.9\%, and selection by similarity raised it further to 64.0\%
 \citep{gupta2025leveraging}. Gains in new rooms are not guaranteed: with Qwen3-8B an agent without memory solved 76.9\% of
-ALFWorld's \texttt{valid\_unseen} games, against 70.2\% with BM25 retrieval \citep{liang2026upliftmem}. Our results cover
+ALFWorld's \texttt{valid\_unseen} games, against 70.2\% with BM25 retrieval; with Qwen3-4B the two were close (50.0 and 52.2\%, \citealp{liang2026upliftmem}). Our results cover
 \texttt{train} games only. \citet{li2026mate} retrieve trajectories written in an
 outdated action syntax in ALFWorld and find that normalising the actions is the main step that restores their benefit.
 In TextCraft, ADaPT decomposes tasks recursively
@@ -35,8 +35,9 @@ families, while detailed trajectories are highly informative within a family; \c
 demonstrations. Counter-evidence that raw episodes are competitive with abstractions also exists
 \citep{zhang2026faulty,wang2026antipersistence}. The evidence on rules against trajectories is mixed: in ALFWorld,
 hand-written rules helped more than episodic memory when every arm, also the one without memory, already contained a
-demonstration \citep{yuan2026rpms}; and a trajectory cut to the token budget of a compiled procedure did much worse than the
-procedure, while up to eight whole trajectories did better (28.6, 74.3 and 79.7\% with Qwen3-8B, \citealp{yu2026skillrsi}).
+demonstration \citep{yuan2026rpms}; and one trajectory cut to the token budget of a compiled set of procedure and rules
+did much worse than that set, while up to eight whole trajectories came closer to it (28.6, 86.4 and 79.7\% with Qwen3-8B,
+\citealp{yu2026skillrsi}).
 Our card comparison pads the rule to the length of two whole walkthroughs instead. In our data the gain for Qwen3-4B is concentrated in convention-heavy task types, yet a
 type-level procedure card did not replace the walkthroughs for Claude Haiku 5.5, nor for Qwen3-4B or Qwen3.5-9B within 20 steps (Section~\ref{sec:pending}).
 
@@ -61,8 +62,9 @@ explicitly irrelevant filler matched in token count and found that no retrieval 
 comparison with no memory alone would have shown spurious gains. In ALFWorld itself, MemCryst compared crystallised memory with length-matched random records
 \citep{xu2026memcryst}. SkillRSI used a placebo of the same length and structure as its skills: it changed the solve rate by
 $+2.2$ points in ALFWorld and $-6.8$ in WebShop, and the real procedure was 20.6 points better than it in ALFWorld. That
-study also replaced its chosen example by a random successful trajectory of the same type, next to the procedure, and saw
-little change near the ceiling \citep{yu2026skillrsi}. Content does not dominate length everywhere: in web development an
+study also put a random successful trajectory of the same type next to its procedure and saw little change near the ceiling
+(97.8 to 96.1\%); its own method had attached an example in none of the 180 ALFWorld games, so this does not compare a chosen
+example with a random one \citep{yu2026skillrsi}. Content does not dominate length everywhere: in web development an
 equally long irrelevant skill accounted for most of the loss in two of four models \citep{yang2026signalnoise}. Further, a self-simulation study replaced its notes with placebo notes
 \citep{chen2026selfsimulation}. Length-matched controls also appear in \citet{fan2026statemem}, and
 \citet{hajimiri2026worth} match the compute budget. \citet{he2026memorytax} discuss how memory evaluations can mislead.

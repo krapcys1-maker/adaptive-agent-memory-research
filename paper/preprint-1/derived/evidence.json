@@ -11813,6 +11813,9 @@
   "data/contrib/places404-qwen35-9b-kangtegong/analysis_output.txt": "6aad467fb3c059a73b514c472e0d0d674bd19b0b009723aec6ac72e94a180ebc",
   "data/contrib/places404-qwen35-9b-kangtegong/records.jsonl": "6402dbb6832311fd788be4cf89e5896f637a8b2eeb4653b73e8e7dfa9fbaa11e",
   "data/contrib/places404-qwen35-9b-kangtegong/summary.json": "8a67f767bc006dd15c0745f1eb3b105af22a794f93da9e97ed49c2a54c798d9a",
+  "data/contrib/places404-seed0-qwen35-9b-kangtegong/analysis.py": "6bf498bb266c3652fe3cbc72267a1618bba3078c87bb4886ada11b5fe9a95bd4",
+  "data/contrib/places404-seed0-qwen35-9b-kangtegong/records.jsonl": "c094189c5ea65ace898ab6e99da0e778cd28d0578ebee9f36023178908138d97",
+  "data/contrib/places404-seed0-qwen35-9b-kangtegong/README.md": "2da30f275995cd7b57b2ff2ca91f3e8bda4552f02eb8d196194afc4211e0d158",
   "data/lab/alfworld-short-v1/check.py": "1eb65364d7a395bae70c8b9f99a7185b1f12f0564433034f7032ee88834c0760",
   "data/lab/alfworld-short-v1/per_unit.csv": "18b8d5875f27300e980ea10dc64ee180b06e55f27911db3c5630aaa102d56d3a",
   "data/contrib/rulev2-qwen35-9b-kangtegong-b1-15/records.jsonl": "0708e7e3a7d50887f0d866c0c19133abf25dd30c6bd9e8aa6ba2ff5f37a5a44b",
@@ -12439,6 +12442,12 @@
   "PlacesNine/drift/games": "40",
   "PlacesNine/drift/diff": "+0.025",
   "PlacesNine/drift/ci": "[-0.066, +0.116]",
+  "PlacesZero/won/typerule": "158",
+  "PlacesZero/won/retrievedtask": "199",
+  "PlacesZero/won/placesonly": "130",
+  "PlacesZero/won/ruleplaces": "198",
+  "PlacesZero/t2/diff": "+0.065",
+  "PlacesZero/t2/ci": "[+0.002, +0.128]",
   "ShortFour/n": "300",
   "ShortFour/won/none": "80",
   "ShortFour/T50/won/none": "154",
@@ -12846,6 +12855,24 @@
   "ConfNine/bothwon/steps/rt": "10.7",
   "Conf/bankrooms/games": "269",
   "Conf/bankrooms/rooms": "84",
+  "Conf/newrooms/games": "16",
+  "Conf/newrooms/rooms": "7",
+  "Conf/newrooms/plays": "48",
+  "Conf/pairs/same/offlength": "43",
+  "ConfFour/newrooms/none": "33",
+  "ConfFour/newrooms/rt": "36",
+  "ConfFour/t3/samelength/diff": "+0.135",
+  "ConfFour/t3/samelength/ci": "[+0.072, +0.198]",
+  "ConfNine/newrooms/none": "41",
+  "ConfNine/newrooms/rt": "45",
+  "ConfNine/t3/samelength/diff": "+0.074",
+  "ConfNine/t3/samelength/ci": "[+0.013, +0.136]",
+  "Conf/baddemos/n": "11",
+  "Conf/baddemos/bank": "350",
+  "Conf/baddemos/games": "18",
+  "Conf/baddemos/left": "265",
+  "ConfFour/baddemos/diffs": "+0.176, +0.192, +0.156, +0.094",
+  "ConfNine/baddemos/diffs": "+0.278, +0.262, +0.084, +0.201",
   "models/conf/rt-same/20/diff": "+0.067",
   "models/conf/rt-same/20/ci": "[+0.013, +0.120]",
   "models/conf/rt-same/50/diff": "+0.067",
@@ -13474,8 +13501,8 @@
   "TCS/noleak/mismatched_target-placebo/ci": "[-0.032, +0.113]",
   "TCS/noleak/mismatched_target-placebo/wl": "39/30",
   "checks/intervals": "65",
-  "checks/all": "211",
-  "checks/other": "146",
+  "checks/all": "219",
+  "checks/other": "154",
   "stopped/n": "14",
   "stopped/instrument": "8",
   "stopped/plan": "2",
@@ -14499,6 +14526,16 @@
    "detail": "+0.025 [-0.066, +0.116]"
   },
   {
+   "check": "#457: the same 300 games in all six arms, one record each",
+   "ok": true,
+   "detail": "300 games"
+  },
+  {
+   "check": "#457: wins and the halfway contrast equal the README",
+   "ok": true,
+   "detail": "198 wins, +0.065 [+0.002, +0.128]"
+  },
+  {
    "check": "#404 Qwen3-4B (SHORT-4B): test 1 as computed by the laboratory's check.py",
    "ok": true,
    "detail": "+18.0 points [+11.6, +24.4]  64/10"
@@ -14582,6 +14619,21 @@
    "check": "#456: both models played the same games",
    "ok": true,
    "detail": "285 games"
+  },
+  {
+   "check": "ConfFour: claim 3 stays above zero without the games whose random pair has another length",
+   "ok": true,
+   "detail": "242 games, +0.135 [+0.072, +0.198]"
+  },
+  {
+   "check": "ConfNine: claim 3 stays above zero without the games whose random pair has another length",
+   "ok": true,
+   "detail": "242 games, +0.074 [+0.013, +0.136]"
+  },
+  {
+   "check": "#456: without the games that were shown a defective walkthrough all eight differences stay positive (READMEs)",
+   "ok": true,
+   "detail": "+17.6, +19.2, +15.6, +9.4, +27.8, +26.2, +8.4, +20.1"
   },
   {
    "check": "textcraft-clear-v1: differences equal the README and its intervals are repeated within 0.6 points",

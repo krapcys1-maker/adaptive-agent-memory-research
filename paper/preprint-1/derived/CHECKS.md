@@ -1,6 +1,6 @@
 # Reproduction checks (generated)
 
-214 of 214 checks passed.
+219 of 219 checks passed.
 
 | ok | check | detail |
 |---|---|---|
@@ -173,6 +173,8 @@
 | yes | #404 Qwen3.5-9B: test 2 as printed by the package | +0.032 [-0.014, +0.078] |
 | yes | #404 Qwen3.5-9B: test 3 as printed by the package | +0.210 [+0.135, +0.285] |
 | yes | #404 Qwen3.5-9B: the drift check as printed by the package | +0.025 [-0.066, +0.116] |
+| yes | #457: the same 300 games in all six arms, one record each | 300 games |
+| yes | #457: wins and the halfway contrast equal the README | 198 wins, +0.065 [+0.002, +0.128] |
 | yes | #404 Qwen3-4B (SHORT-4B): test 1 as computed by the laboratory's check.py | +18.0 points [+11.6, +24.4]  64/10 |
 | yes | #404 Qwen3-4B (SHORT-4B): test 2 as computed by the laboratory's check.py | +5.3 points [-1.6, +12.3]  49/33 |
 | yes | #404: the list of places is right in the same games for both models | 235 games |
@@ -190,6 +192,9 @@
 | yes | ConfNine: the four lower limits stay above zero when wins without the object at the target count as losses | +0.216, +0.192, +0.020, +0.134 |
 | yes | ConfNine: the table of pairs covers the games played | 285 games |
 | yes | #456: both models played the same games | 285 games |
+| yes | ConfFour: claim 3 stays above zero without the games whose random pair has another length | 242 games, +0.135 [+0.072, +0.198] |
+| yes | ConfNine: claim 3 stays above zero without the games whose random pair has another length | 242 games, +0.074 [+0.013, +0.136] |
+| yes | #456: without the games that were shown a defective walkthrough all eight differences stay positive (READMEs) | +17.6, +19.2, +15.6, +9.4, +27.8, +26.2, +8.4, +20.1 |
 | yes | textcraft-clear-v1: differences equal the README and its intervals are repeated within 0.6 points | 5 rows |
 | yes | #427 Qwen3-4B: every game of the eight chunks was played once in all four conditions, every item twice | 4064 episodes, 1016 games, 508 items |
 | yes | #427 Qwen3.5-9B tune run: no-help games only, above the 85% limit of the plan | 77 of 80 |

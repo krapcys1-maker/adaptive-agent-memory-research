@@ -16,7 +16,8 @@ in agent-memory evaluations the controls that our search found are recent
 
 This report asks one question: \emph{when an agent is shown two expert walkthroughs retrieved by goal similarity,
 how much of the benefit comes from their content rather than from the presence of a block of text, and which part of
-the content matters?} Every program compares the memory arm with a \emph{placebo} -- content-free filler matched in
+the content matters?} Except for the short run of \rec{430} and the ScienceWorld run, which have no such arm, every memory program of the
+laboratory compares the memory arm with a \emph{placebo} -- content-free filler matched in
 token length (Qwen's tokenizer) to the memory block of the same game and placed in the same wrapper
 -- and with no memory. Most programs
 add content controls: walkthroughs of another task type or of unrelated crafting targets, and walkthroughs reduced to

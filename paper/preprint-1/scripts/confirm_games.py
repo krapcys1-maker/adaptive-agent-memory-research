@@ -16,6 +16,7 @@ import collections
 import csv
 import importlib.util
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -175,6 +176,33 @@ def run(be):
     bank = {room(json.loads(x)["task"]) for x in open(ROOT / BANK, encoding="utf-8")}
     out["Conf/bankrooms/games"] = str(sum(room(g) in bank for g in four[20]))
     out["Conf/bankrooms/rooms"] = str(len({room(g) for g in four[20]} & bank))
+    fresh = [g for g in four[20] if room(g) not in bank]
+    out["Conf/newrooms/games"], out["Conf/newrooms/rooms"] = str(len(fresh)), str(len({room(g) for g in fresh}))
+    out["Conf/newrooms/plays"] = str(3 * len(fresh))
+    # the random pair is not always as long as the similar pair: claim 3 without the games where it differs by over 3%
+    off = {r["task"] for r in pairs if r["arm"] == "random_same_type" and abs(float(r["length_diff"])) > 0.03}
+    out["Conf/pairs/same/offlength"] = str(len(off))
+    for (key, _), (_, tabs) in zip(RUNS, done):
+        for a in ("none", "retrieved_task"):
+            out[f"{key}/newrooms/{SHORT[a]}"] = str(round(sum(3 * tabs[20][g][a] for g in fresh)))
+        c = C.contrast({g: v for g, v in tabs[20].items() if g not in off}, "retrieved_task", "random_same_type", 0.9875)
+        out[f"{key}/t3/samelength/diff"], out[f"{key}/t3/samelength/ci"] = be.f3(c["diff"]), be.ci3(c["ci"])
+        be.check(f"{key}: claim 3 stays above zero without the games whose random pair has another length", c["ci"][0] > 0,
+                 f"{c['n']} games, {be.f3(c['diff'])} {be.ci3(c['ci'])}")
+    # walkthroughs in the bank that were won without the final move; the READMEs give the counts and the point estimates
+    texts = [" ".join((ROOT / pkg / "README.md").read_text(encoding="utf-8").split()) for _, pkg in RUNS]
+    bad = re.search(r"(\d+) of the (\d+) solved games in the memory bank have the same defect", texts[1])
+    shown = re.search(r"\((\d+) games in all\)[^(]*\((\d+) games left\)", texts[1])
+    out["Conf/baddemos/n"], out["Conf/baddemos/bank"] = bad.groups()
+    out["Conf/baddemos/games"], out["Conf/baddemos/left"] = shown.groups()
+    lows = []
+    for (key, _), t in zip(RUNS, texts):
+        tail = t[t.index(f"({shown.group(2)} games left)"):]
+        found = re.findall(r"\+(\d+\.\d)", tail)[:4]
+        lows += [float(x) for x in found]
+        out[f"{key}/baddemos/diffs"] = ", ".join(f"+{float(x) / 100:.3f}" for x in found)
+    be.check("#456: without the games that were shown a defective walkthrough all eight differences stay positive (READMEs)",
+             len(lows) == 8 and min(lows) > 0, ", ".join(f"+{x}" for x in lows))
     # the same contrast on Qwen3-4B minus Qwen3.5-9B, paired by game (95%, chosen after the results)
     for tag, x, y, lim in (("rt-same/20", "retrieved_task", "random_same_type", 20),
                            ("rt-same/50", "retrieved_task", "random_same_type", 50),

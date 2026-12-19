@@ -147,7 +147,10 @@ test leaves \ev{ConfFour/t3/copiedlost/diff} (\ev{ConfFour/t3/copiedlost/ci}). I
 \ev{ConfNine/notputdown} wins the agent never put the object at the target, because the game ends too early in some games
 whose object starts in two places; with these wins counted as losses all four claims stay confirmed on both models. All four
 differences also stay above zero (95\% intervals) without the \ev{ConfFour/twoplaces} games of that kind and with every task
-type counted the same. The limits of this run are in Section~\ref{sec:limitations}: above all, the games are new, but the rooms are not.
+type counted the same. Without the \ev{Conf/pairs/same/offlength} games whose random pair is more than 3\% longer or shorter than
+the similar pair, claim 3 is \ev{ConfFour/t3/samelength/diff} (\ev{ConfFour/t3/samelength/ci}) for Qwen3-4B and
+\ev{ConfNine/t3/samelength/diff} (\ev{ConfNine/t3/samelength/ci}) for Qwen3.5-9B. The limits of this run are in
+Section~\ref{sec:limitations}: above all, the games are new, but nearly all their rooms also occur in the bank.
 
 \subsection{RQ3: which content carries the gain}
 \paragraph{Goal-similar versus dissimilar other-type walkthroughs.} \textbf{For Qwen3-4B goal-similar walkthroughs
@@ -657,7 +660,9 @@ padded to the length of the walkthroughs, next to the arms of \rec{403}
 \ev{PlacesNine/t1/diff} (\ev{PlacesNine/t1/ci}) to the card, and the card added \ev{PlacesNine/t3/diff}
 (\ev{PlacesNine/t3/ci}) to the sentence. The second test asked whether the rule with the sentence closes more than half
 of the gap from the card to the walkthroughs. It was \ev{PlacesNine/t2/diff} (\ev{PlacesNine/t2/ci}) past the halfway
-point, so this stays open [C29].
+point, so this stays open. Seed 0, run later and only described (\rec{457}), came out further: the rule with the sentence
+won \ev{PlacesZero/won/ruleplaces} of \ev{ShortFour/n} games and the walkthroughs of \rec{399}
+\ev{PlacesZero/won/retrievedtask}, \ev{PlacesZero/t2/diff} (\ev{PlacesZero/t2/ci}, the same level) past the halfway point [C29].
 
 On both models the gain lies in the \ev{ShortFour/list/yes/n} games where the list names a kind of place that holds the
 object at the start. There the sentence added \ev{PlacesNine/list/yes/diff} (\ev{PlacesNine/list/yes/ci}) on
@@ -699,7 +704,8 @@ where Haiku often gets stuck, and point to a right kind of furniture. No arm tes
 \textbf{For Haiku the gain over the placebo was \ev{HardA/retrieved_task-placebo/diff} within $T^\ast=20$ steps and
 \ev{HardA/T50/retrieved_task-placebo/diff} within 50 steps in Haiku~A} (Table~\ref{tab:t50}; the 50-step outcome is
 descriptive). The paired shrinkage, \ev{HardA/T20minusT50/retrieved_task-placebo/diff}
-(\ev{HardA/T20minusT50/retrieved_task-placebo/ci}), includes zero, so the data do not separate faster solving from
+(\ev{HardA/T20minusT50/retrieved_task-placebo/ci}; a contributor's separate script gives the same two
+differences, \rec{414}), includes zero, so the data do not separate faster solving from
 solving more games [C10]. In RT-SWAP-V1 much of the lead disappears with more steps: the walkthroughs' lead over the
 placebo was \ev{swap/early/diff} at the registered limit of 1.25 times the expert path (\ev{swap/early/retrieved_task} against
 \ev{swap/early/placebo} of \ev{TCS/n} units) and \ev{swap/late/diff} at twice that path (\ev{swap/late/retrieved_task} against
