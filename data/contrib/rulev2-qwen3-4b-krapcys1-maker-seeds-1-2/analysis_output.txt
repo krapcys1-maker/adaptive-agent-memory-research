@@ -1,0 +1,62 @@
+== Checks
+seed 1: 1200 records, {'none': 300, 'placebo': 300, 'retrieved_task': 300, 'type_rule': 300}; seed 1 in every record: True; place table lists the walkthroughs shown in 300/300 retrieved_task records
+seed 2: 1200 records, {'none': 300, 'placebo': 300, 'retrieved_task': 300, 'type_rule': 300}; seed 2 in every record: True; place table lists the walkthroughs shown in 300/300 retrieved_task records
+
+== Games won within 20 steps (of 300); within 50 in brackets
+arm | seed 0 | seed 1 | seed 2
+none | 79 (154) | 76 (152) | 77 (146)
+placebo | 72 (151) | 73 (148) | 75 (139)
+type_rule | 95 (175) | 100 (176) | 99 (176)
+retrieved_task | 142 (187) | 138 (196) | 139 (181)
+
+== Test 1: retrieved_task - type_rule, seeds 1 and 2 averaged within each game (z = 2.241)
++0.130 [+0.072, +0.188] -> confirmed (interval above 0)
+  seed 0 (reported, not tested): +0.157 [+0.097, +0.216] (95%), games gained / lost 63 / 16
+  seed 1: +0.127 [+0.068, +0.186] (95%), games gained / lost 62 / 24
+  seed 2: +0.133 [+0.071, +0.195] (95%), games gained / lost 63 / 23
+
+== Test 2: the lead where a shown walkthrough points to a right kind of place, minus the lead elsewhere
+  seed 0: right place in 184 of 300 games
+  seed 1: right place in 182 of 300 games
+  seed 2: right place in 182 of 300 games
+unit = a game in one seed, labels of that seed: right +0.239 (364), other -0.038 (236); difference +0.277 [+0.172, +0.382] -> confirmed (z = 2.241)
+  one row per game, seeds averaged (the plan read literally): slope of the lead on the share of seeds with a right place (0, 1/2 or 1) +0.333 [+0.212, +0.454] (z = 2.241)
+  only the 246 games with the same label in both seeds, seeds averaged: right +0.284 (155), other -0.033 (91); difference +0.317 [+0.197, +0.437]
+  seed 0 labels for every game (#403 asks not to reuse them), seeds averaged: right +0.204 (184), other +0.013 (116); difference +0.191 [+0.075, +0.307]
+  seed 0 alone, its own labels (95%): right +0.217 (184), other +0.060 (116); difference +0.157 [+0.061, +0.253]
+  seed 1 alone, its own labels (95%): right +0.225 (182), other -0.025 (118); difference +0.251 [+0.138, +0.363]
+  seed 2 alone, its own labels (95%): right +0.253 (182), other -0.051 (118); difference +0.304 [+0.185, +0.423]
+
+== Descriptive: games whose label differs between seeds 1 and 2 (the same game, other walkthroughs)
+54 games; lead in the seed with a right place minus the lead in the other seed: +0.037 [-0.136, +0.210] (95%, clustered)
+  all (54 games), wins in the seed with a right place / in the other seed: none 10 / 13, placebo 12 / 10, type_rule 20 / 18, retrieved_task 19 / 15
+  first walkthrough the same in both seeds (26 games), wins in the seed with a right place / in the other seed: none 6 / 5, placebo 5 / 4, type_rule 8 / 8, retrieved_task 8 / 8
+  first walkthrough changes (28 games), wins in the seed with a right place / in the other seed: none 4 / 8, placebo 7 / 6, type_rule 12 / 10, retrieved_task 11 / 7
+  none: the first prompt is the same in both seeds in 54 of 54 games
+  placebo: the first prompt is the same in both seeds in 4 of 54 games
+  type_rule: the first prompt is the same in both seeds in 2 of 54 games
+  retrieved_task: the first prompt is the same in both seeds in 0 of 54 games
+
+== Descriptive: the same outcome in different seeds (won within 20 steps or not, 300 games)
+arm | seeds 1 and 2 agree | all three seeds agree | seed 0 won, lost in both new seeds | seed 0 lost, won in both
+none | 267 | 250 | 10 | 7
+placebo | 264 | 246 | 12 | 6
+type_rule | 263 | 244 | 11 | 8
+retrieved_task | 247 | 210 | 20 | 17
+games that retrieved_task gains over type_rule in all three seeds: 20; loses in all three: 5
+
+== Descriptive: within 50 steps, seeds 1 and 2 averaged (95%)
+retrieved_task - type_rule: +0.042 [-0.008, +0.092]
+
+== Descriptive: retrieved_task against filler and against no memory, seeds 1 and 2 averaged (95%)
+within 20 steps, retrieved_task - placebo: +0.215 [+0.166, +0.264]
+within 20 steps, retrieved_task - none: +0.207 [+0.161, +0.253]
+within 50 steps, retrieved_task - placebo: +0.150 [+0.100, +0.200]
+within 50 steps, retrieved_task - none: +0.132 [+0.082, +0.181]
+
+== Descriptive: answers per step (cut off by the token limit; untagged and not cut off)
+arm | seed 1 cut off | seed 1 untagged | seed 2 cut off | seed 2 untagged
+none | 0.049 | 0.0129 | 0.042 | 0.0128
+placebo | 0.040 | 0.0628 | 0.038 | 0.0548
+type_rule | 0.054 | 0.1049 | 0.048 | 0.1082
+retrieved_task | 0.067 | 0.0457 | 0.071 | 0.0491
