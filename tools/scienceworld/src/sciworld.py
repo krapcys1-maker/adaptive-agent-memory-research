@@ -82,6 +82,34 @@ _EXPRAG_HARD = {"chemistry-mix", "chemistry-mix-paint-secondary-color", "chemist
                 "test-conductivity-of-unknown-substances"}
 DIFFICULTY = {t: ("hard" if t in _EXPRAG_HARD else "easy") for t in TASKS}
 
+# ScienceWorld's own numbering of its tasks (the package's tasks.json, "1-1" boil to "10-2"): the number before the
+# dash is the topic. 1 changes of state, 2 thermometer and melting point, 3 circuits and conductivity, 4 finding a
+# living or non-living thing, a plant or an animal, 5 growing a plant or a fruit, 6 mixing, 7 lifespans, 8 life
+# stages, 9 inclined planes, 10 Mendelian genetics.
+TOPIC = {
+    "boil": 1, "melt": 1, "freeze": 1, "change-the-state-of-matter-of": 1,
+    "use-thermometer": 2, "measure-melting-point-known-substance": 2, "measure-melting-point-unknown-substance": 2,
+    "power-component": 3, "power-component-renewable-vs-nonrenewable-energy": 3, "test-conductivity": 3,
+    "test-conductivity-of-unknown-substances": 3,
+    "find-living-thing": 4, "find-non-living-thing": 4, "find-plant": 4, "find-animal": 4,
+    "grow-plant": 5, "grow-fruit": 5,
+    "chemistry-mix": 6, "chemistry-mix-paint-secondary-color": 6, "chemistry-mix-paint-tertiary-color": 6,
+    "lifespan-longest-lived": 7, "lifespan-shortest-lived": 7, "lifespan-longest-lived-then-shortest-lived": 7,
+    "identify-life-stages-1": 8, "identify-life-stages-2": 8,
+    "inclined-plane-determine-angle": 9, "inclined-plane-friction-named-surfaces": 9,
+    "inclined-plane-friction-unnamed-surfaces": 9,
+    "mendelian-genetics-known-plant": 10, "mendelian-genetics-unknown-plant": 10,
+}
+
+# Task types that end with a pick between two answers: a blue or an orange box, or one of two inclined planes. A right
+# pick scores 100 whether or not the measurement was done, so a success there can come from a lucky pick (#182 pilot).
+TWO_CHOICE = frozenset({
+    "inclined-plane-determine-angle", "inclined-plane-friction-named-surfaces",
+    "inclined-plane-friction-unnamed-surfaces", "measure-melting-point-known-substance",
+    "measure-melting-point-unknown-substance", "mendelian-genetics-known-plant", "mendelian-genetics-unknown-plant",
+    "test-conductivity", "test-conductivity-of-unknown-substances", "use-thermometer",
+})
+
 # Variations a model has already played in an earlier study of the project (ScienceWorld 1.3.0, no preset; NIA on #182,
 # data/lab/scienceworld-walkthrough-haiku-v1/). They go neither into the #182 pilot nor into the reserve for the
 # confirmation of #186.

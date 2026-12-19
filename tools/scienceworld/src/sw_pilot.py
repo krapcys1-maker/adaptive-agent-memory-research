@@ -3,7 +3,7 @@ r"""Pilot of #182: is Qwen3-4B above the floor on ScienceWorld, and a first look
     python sw_pilot.py pick    --dev runs/dev.jsonl --bank runs/train.jsonl --out runs/pilot_units.jsonl \
                                [--per-type 1] [--seeds 0]
     python sw_pilot.py run     --units runs/pilot_units.jsonl --bank runs/train.jsonl --out runs/pilot.jsonl \
-                               --server http://127.0.0.1:8001 [--arms none placebo retrieved_task] [--seeds 0]
+                               --server http://127.0.0.1:8001 [--arms none placebo mismatched retrieved_task] [--seeds 0]
     python sw_pilot.py summary --results runs/pilot.jsonl [--out runs/pilot.md]
 
 `runs/train.jsonl` and `runs/dev.jsonl` are the outputs of `sw_tools.py survey`. `run` needs scienceworld==1.2.3,
@@ -22,10 +22,20 @@ Arms (the block is chosen once per episode and shown at every step, as in the la
   walkthrough is dropped whole if the block is over it, and both if the first alone is over it (then the prompt is the
   no-memory prompt);
 - placebo: neutral filler in the same layout, token-matched to the retrieved_task block of the same variation and seed
-  (the filler arm of #182).
+  (the filler arm of #182);
+- mismatched: real `train` walkthroughs of another ScienceWorld topic (sciworld.TOPIC), as many as the retrieved_task
+  block shows and about as long (the rule of the lab's ALFWorld runner, `mismatched_items`; see mismatched_block).
+  The format of a walkthrough without its content: the placebo changed the answer format in the pilot.
 
-`summary` gives the per-variation results, the none arm's verdict (floor, middle or ceiling, by VERDICT) and, marked
-as exploratory, the success and score of retrieved_task minus none and minus placebo on the same variations and seeds.
+Each row counts the invalid moves that name an action (not the "None" of an untagged answer), how many of them are
+exactly an action of a walkthrough the episode was shown, and how many are exactly an action of the walkthroughs
+retrieved_task shows for the same variation and seed. The last count is taken in every arm, so in the arms that do not
+see those walkthroughs it is the chance level.
+
+`summary` gives the per-arm results, split by two-choice task types (sciworld.TWO_CHOICE: a lucky pick can win) and by
+ExpRAG difficulty, with the mean best score next to success; the none arm's verdict (floor, middle or ceiling, by
+VERDICT); the copied invalid moves; and, marked as exploratory, paired differences between the arms on the same
+variations and seeds.
 """
 from __future__ import annotations
 
@@ -33,6 +43,7 @@ import argparse
 import collections
 import gzip
 import hashlib
+import itertools
 import json
 import sys
 import time
@@ -51,7 +62,7 @@ em = W.em
 
 MODEL = "Qwen/Qwen3-4B-Instruct-2507-FP8"
 MODEL_REVISION = "8591804019c8b22094c3b5b4454e0edc05dffc98"
-ARMS = ("none", "placebo", "retrieved_task")
+ARMS = ("none", "placebo", "mismatched", "retrieved_task")
 PICK_SALT = "aamr-182-scienceworld-pilot"
 
 # Sampling and prompt as the lab's ALFWorld runner (tools/alfworld_ladder/agent.py, V5B); memory budget is new here.
@@ -82,6 +93,17 @@ DEFAULT_BUDGET = 50
 
 # Verdict on the none arm's success rate s: floor if s < 0.10, ceiling if s > 0.85, else middle.
 VERDICT = (0.10, 0.85)
+
+# The mismatched arm, as `mismatched_items` in tools/alfworld_ladder/agent.py: a set of walkthroughs within 3% of the
+# retrieved_task block's tokens is close enough; the least similar quarter (at least 20 walkthroughs) is searched
+# first, then the least similar half.
+MISMATCH_TOL = 0.03
+MISMATCH_MIN_POOL = 20
+MISMATCH_MAX_ITEMS = 8       # ScienceWorld only: see mismatched_block
+
+# Exploratory paired differences in the summary, (arm, minus arm).
+COMPARISONS = (("retrieved_task", "none"), ("retrieved_task", "placebo"), ("retrieved_task", "mismatched"),
+               ("mismatched", "placebo"), ("placebo", "none"))
 
 # AdaMEM's ALFWorld templates (yunx-z/AdaMEM, Apache-2.0), as the lab uses them, with three changes for ScienceWorld:
 # the environment's name; the task in both templates, because ScienceWorld's first observation does not contain it;
@@ -212,22 +234,159 @@ def make_memory(bank: em.ExperienceBank, count_tokens, cfg: dict | None = None) 
     return em.ExperienceMemory(bank, k=c["k"], token_budget=c["memory_token_budget"], count_tokens=count_tokens)
 
 
+def _cache(memory: em.ExperienceMemory, name: str) -> dict:
+    return memory.__dict__.setdefault(name, {})
+
+
+def bank_item(memory: em.ExperienceMemory, item_id: str) -> em.Trajectory:
+    items = _cache(memory, "_items_by_id")
+    if not items:
+        items.update((it.item_id, it) for it in memory.bank)
+    return items[item_id]
+
+
+def item_tokens(memory: em.ExperienceMemory, item: em.Trajectory) -> int:
+    """Tokens of one rendered walkthrough, counted once per memory."""
+    counts = _cache(memory, "_item_tokens")
+    if item.item_id not in counts:
+        counts[item.item_id] = memory.count_tokens(memory.formatter.render_item(item))
+    return counts[item.item_id]
+
+
+def retrieved(memory: em.ExperienceMemory, start: W.Start, seed: int) -> em.Shown:
+    qid = f"{start.task}/{start.variation}"
+    return memory.for_task(start.goal, query_id=qid, query_family=qid, seed=seed)
+
+
+def _closest_set(tokens: list, n: int, want: int, layout: int, budget, tie, refused) -> tuple | None:
+    """(difference, tie, indices) of the set of `n` pool walkthroughs whose estimated block (their token counts plus
+    the layout's) is closest to `want`, or None. One or two: every set is scored. Three or more: the n - 1
+    walkthroughs closest to an even share of `want`, then the one that brings the total closest to it."""
+    best = None
+    if n <= 2:
+        combos = itertools.combinations(range(len(tokens)), n)
+    else:
+        share = (want - layout) / n
+        order = sorted(range(len(tokens)), key=lambda i: (abs(tokens[i] - share), tie((i,))))
+        fixed = tuple(order[:n - 1])
+        combos = (tuple(sorted(fixed + (i,))) for i in order[n - 1:])
+    for combo in combos:
+        estimate = sum(tokens[i] for i in combo) + layout
+        if budget is not None and estimate > budget:
+            continue
+        diff = abs(estimate - want)
+        if best is not None and diff > best[0]:
+            continue
+        if combo in refused:
+            continue
+        key = (diff, tie(combo), combo)
+        if best is None or key[:2] < best[:2]:
+            best = key
+    return best
+
+
+def mismatched_block(memory: em.ExperienceMemory, start: W.Start, target: em.MemoryBlock, seed: int) -> tuple:
+    """Real walkthroughs of other topics in the layout of `target` (the retrieved_task block of the same variation and
+    seed) and about its length: `mismatched_items` of the lab's ALFWorld runner, with ScienceWorld's topics
+    (sciworld.TOPIC) in place of ALFWorld's task types, and one change for walkthrough lengths.
+
+    None if `target` shows nothing (then the prompt is the no-memory prompt, as for the other arms). Candidates: the
+    bank's walkthroughs of other topics, ordered by goal similarity to this variation (goal Jaccard), lowest first,
+    then by id. As in ALFWorld: as many walkthroughs as `target` shows; every set of the least similar quarter (at
+    least MISMATCH_MIN_POOL) is scored by its estimated token count (its walkthroughs' counts plus the layout's)
+    against `target`; if none is within MISMATCH_TOL, the least similar half. The change: ScienceWorld's walkthroughs
+    differ in length from topic to topic far more than ALFWorld's (a lifespan walkthrough is about 150 tokens, an
+    inclined-plane one up to 20,000), so if no set of that size in the half is within MISMATCH_TOL either, sets of 1 to
+    MISMATCH_MAX_ITEMS walkthroughs from the half are tried, and the closest is used (among those within MISMATCH_TOL,
+    the one whose size is nearest to `target`'s). Length goes before the number of walkthroughs, because the filler's
+    length is what the placebo matches and what can change the answer format. The pool never goes beyond the least
+    similar half, so the walkthroughs stay unrelated; the real difference is logged. No block over the memory's token
+    budget is used. Ties are broken by a sha256 of (variation, seed, ids)."""
+    n = len(target.item_ids)
+    want = target.n_tokens if target.n_tokens is not None else memory.count_tokens(target.text)
+    record = {"shown": [], "matched_to": list(target.item_ids), "dropped_for_budget": list(target.dropped_ids),
+              "topics": [], "pool": None, "block_tokens": 0, "target_tokens": want if n else 0, "length_diff": None}
+    if n == 0:
+        return None, record
+    if memory.count_tokens is None:
+        raise ValueError("the mismatched arm needs count_tokens (the tokenizer of the model under test)")
+    topic = W.TOPIC[start.task]
+    other = sorted((it for it in memory.bank if W.TOPIC.get(it.task_type) != topic),
+                   key=lambda it: (em.goal_jaccard(start.goal, it.goal), it.item_id))
+    if len(other) < n:
+        raise ValueError(f"the mismatched arm needs {n} walkthroughs of other topics; the bank has {len(other)}")
+    fmt, budget, unit = memory.formatter, memory.token_budget, f"{start.task}/{start.variation}"
+    pools = {"quarter": other[:max(MISMATCH_MIN_POOL, len(other) // 4)],
+             "half": other[:max(MISMATCH_MIN_POOL, len(other) // 2)]}
+    tokens = [item_tokens(memory, it) for it in pools["half"]]
+    one = memory.count_tokens("x")
+    layouts = {}
+
+    def layout(size: int) -> int:
+        if size not in layouts:
+            layouts[size] = memory.count_tokens(fmt.wrap(["x"] * size)) - size * one
+        return layouts[size]
+
+    def tie(combo) -> int:
+        return _h(unit, seed, "mismatched", *(pools["half"][i].item_id for i in combo))
+
+    refused: set = set()
+    while True:
+        found, level = None, None
+        for level in ("quarter", "half"):
+            size = len(pools[level])
+            found = _closest_set(tokens[:size], n, want, layout(n), budget, tie, refused)
+            if found is not None and found[0] <= MISMATCH_TOL * want:
+                break
+        if found is None or found[0] > MISMATCH_TOL * want:
+            level, tried = "half, other sizes", [] if found is None else [(found, n)]
+            for size in range(1, min(MISMATCH_MAX_ITEMS, len(tokens)) + 1):
+                if size != n:
+                    other_size = _closest_set(tokens, size, want, layout(size), budget, tie, refused)
+                    if other_size is not None:
+                        tried.append((other_size, size))
+            if not tried:
+                return None, record                  # no set of other topics fits the budget
+            close = MISMATCH_TOL * want              # within it, the size nearest to n; beyond it, the closest
+            found, size = min(tried, key=lambda t: (t[0][0] > close, abs(t[1] - n) if t[0][0] <= close else 0,
+                                                    t[0][:2]))
+            if size == n:
+                level = "half"
+        items = [pools["half"][i] for i in found[2]]
+        text = fmt.wrap([fmt.render_item(it) for it in items])
+        tokens_now = memory.count_tokens(text)
+        if budget is None or tokens_now <= budget:
+            break
+        refused.add(found[2])                        # the estimate was under the budget, the real count is not
+    block = em.MemoryBlock(text=text, item_ids=tuple(it.item_id for it in items), formatter=fmt.name,
+                           n_tokens=tokens_now, target_tokens=want)
+    record.update({"shown": list(block.item_ids), "topics": [W.TOPIC[it.task_type] for it in items], "pool": level,
+                   "block_tokens": tokens_now, "length_diff": round((tokens_now - want) / max(1, want), 4)})
+    return block, record
+
+
 def choose_memory(memory: em.ExperienceMemory, start: W.Start, arm: str, seed: int) -> tuple:
     """The block of the episode (None for the none arm) and what to log about it."""
     if arm == "none":
         return None, {}
     if arm not in ARMS:
         raise ValueError(f"unknown arm {arm!r}; known: {ARMS}")
-    qid = f"{start.task}/{start.variation}"
-    shown = memory.for_task(start.goal, query_id=qid, query_family=qid, seed=seed)
+    shown = retrieved(memory, start, seed)
     record = shown.log_record()
     if arm == "retrieved_task":
         return (shown.block if shown.block.text else None), record
+    if arm == "mismatched":
+        return mismatched_block(memory, start, shown.block, seed)
     placebo = em.placebo_block(shown.block, memory.count_tokens, formatter=memory.formatter,
                                max_lines=PLACEBO_MAX_LINES)
     return (placebo if placebo.text else None), {
         "matched_to": record["shown"], "dropped_for_budget": record["dropped_for_budget"],
         "block_tokens": placebo.n_tokens, "target_tokens": placebo.target_tokens}
+
+
+def walkthrough_actions(memory: em.ExperienceMemory, item_ids) -> set:
+    """Every action of the given walkthroughs of the bank, as written there."""
+    return {step.action for i in item_ids for step in bank_item(memory, i).steps}
 
 
 # --- episodes ---------------------------------------------------------------------------------------------------
@@ -236,7 +395,7 @@ def run_episode(game: W.Game, server, memory: em.ExperienceMemory, job: dict, cf
     c = cfg or CFG
     task, variation, arm, seed = job["task"], int(job["variation"]), job["arm"], int(job["seed"])
     unit, t0 = f"{task}/{variation}", time.time()
-    state: dict = {"block": None, "memory": {}, "forms": [], "replies": []}
+    state: dict = {"block": None, "memory": {}, "forms": [], "replies": [], "own": set(), "reference": set()}
 
     def answer(start, moves, observation):
         if time.time() - t0 > c["episode_timeout"]:
@@ -246,6 +405,8 @@ def run_episode(game: W.Game, server, memory: em.ExperienceMemory, job: dict, cf
                 raise ValueError(f"{unit} is a {start.split} variation; the pilot runs dev variations only")
             state["block"], state["memory"] = choose_memory(memory, start, arm, seed)
             state["forms"] = game.action_forms()
+            state["own"] = walkthrough_actions(memory, state["block"].item_ids if state["block"] else ())
+            state["reference"] = walkthrough_actions(memory, retrieved(memory, start, seed).block.item_ids)
         prompt = build_prompt(start, moves, observation, state["forms"], state["block"],
                               history_length=c["history_length"], format_reminder=c["format_reminder"])
         reply = server.chat(prompt, _h(unit, arm, seed, len(moves)) % (2 ** 31))
@@ -254,9 +415,12 @@ def run_episode(game: W.Game, server, memory: em.ExperienceMemory, job: dict, cf
 
     ep = W.play(game, task, variation, answer, budget(task))
     replies, turns = state["replies"], [m.turn for m in ep.moves]
+    named = [t for t in turns if t.invalid and t.action != "None"]
     row = {"unit": unit, "task": task, "variation": variation, "split": ep.start.split, "preset": ep.start.preset,
            "difficulty": ep.start.difficulty, "arm": arm, "seed": seed, "end": ep.end, "success": ep.success,
            "score": ep.score, "best_score": max((t.score for t in turns), default=0), **ep.counts(),
+           "invalid_named": len(named), "invalid_copied": sum(t.action in state["own"] for t in named),
+           "invalid_copied_retrieved": sum(t.action in state["reference"] for t in named),
            "max_steps": budget(task), "gold_steps": job.get("gold_steps"),
            "truncated": sum(r.finish_reason == "length" for r in replies),
            "empty_retries": sum(r.empty_retries for r in replies),
@@ -341,6 +505,18 @@ def _mean(xs) -> float:
     return sum(xs) / len(xs) if xs else float("nan")
 
 
+def _rate(rs) -> str:
+    return f"{sum(r['success'] for r in rs)}/{len(rs)} = {_mean(r['success'] for r in rs):.3f}" if rs else "-"
+
+
+def _best(rs) -> str:
+    return f"{_mean(r['best_score'] for r in rs):.1f}" if rs else "-"
+
+
+def kind(task: str) -> str:
+    return "two-choice" if task in W.TWO_CHOICE else "other"
+
+
 def summarize(rows: list) -> str:
     out = []
     arms = [a for a in ARMS if any(r["arm"] == a for r in rows)]
@@ -357,32 +533,65 @@ def summarize(rows: list) -> str:
                    f"{_mean(r['steps'] for r in rs):.1f} | {sum(r['invalid'] for r in rs) / max(1, steps):.3f} | "
                    f"{sum(r['untagged'] for r in rs) / max(1, steps):.3f} | "
                    f"{sum(r['end'] == 'ended' for r in rs)} | {sum(r['end'] == 'step_limit' for r in rs)} |")
-    out.append("\n## Success by ExpRAG difficulty (task-type grouping, not the `easy` preset)\n")
-    out.append("| arm | " + " | ".join(f"{d} (n)" for d in ("easy", "hard")) + " |")
-    out.append("|---|---:|---:|")
+    out.append("\n## Two-choice and other task types\n")
+    out.append(f"Two-choice: the {len(W.TWO_CHOICE)} task types that end with a pick between two boxes or two inclined "
+               "planes (sciworld.TWO_CHOICE). A right pick scores 100 whether or not the measurement was done.\n")
+    out.append("| arm | two-choice: solved | two-choice: mean best score | other: solved | other: mean best score |")
+    out.append("|---|---:|---:|---:|---:|")
+    for a in arms:
+        two = [r for r in by_arm[a] if kind(r["task"]) == "two-choice"]
+        rest = [r for r in by_arm[a] if kind(r["task"]) == "other"]
+        out.append(f"| {a} | {_rate(two)} | {_best(two)} | {_rate(rest)} | {_best(rest)} |")
+    out.append("\n## By ExpRAG difficulty (task-type grouping, not the `easy` preset)\n")
+    out.append("| arm | easy: solved | easy: mean best score | hard: solved | hard: mean best score |")
+    out.append("|---|---:|---:|---:|---:|")
     for a in arms:
         cells = []
         for d in ("easy", "hard"):
             rs = [r for r in by_arm[a] if r["difficulty"] == d]
-            cells.append(f"{_mean(r['success'] for r in rs):.3f} ({len(rs)})")
+            cells += [_rate(rs), _best(rs)]
         out.append(f"| {a} | " + " | ".join(cells) + " |")
     if "none" in by_arm:
-        rate = _mean(r["success"] for r in by_arm["none"])
-        out.append(f"\n## Verdict (none arm only)\n\nsuccess {sum(r['success'] for r in by_arm['none'])}/"
-                   f"{len(by_arm['none'])} = {rate:.3f}: **{verdict(rate)}** (floor below {VERDICT[0]}, ceiling "
-                   f"above {VERDICT[1]}).")
-    if "retrieved_task" in by_arm:
-        out.append("\n## Walkthroughs: exploratory, a first look (no interval, no verdict)\n")
-        out.append("| comparison | pairs | success difference | mean score difference |")
-        out.append("|---|---:|---:|---:|")
-        key = {(r["unit"], r["seed"]): r for r in by_arm["retrieved_task"]}
-        for other in ("none", "placebo"):
-            if other not in by_arm:
-                continue
-            pairs = [(key[(r["unit"], r["seed"])], r) for r in by_arm[other] if (r["unit"], r["seed"]) in key]
-            out.append(f"| retrieved_task - {other} | {len(pairs)} | "
-                       f"{_mean(int(a['success']) - int(b['success']) for a, b in pairs):+.3f} | "
-                       f"{_mean(a['score'] - b['score'] for a, b in pairs):+.1f} |")
+        rs = by_arm["none"]
+        rate = _mean(r["success"] for r in rs)
+        rest = [r for r in rs if kind(r["task"]) == "other"]
+        out.append(f"\n## Verdict (none arm only)\n\nsuccess {_rate(rs)}: **{verdict(rate)}** (floor below "
+                   f"{VERDICT[0]}, ceiling above {VERDICT[1]}). Without the two-choice task types: {_rate(rest)}.")
+    if any("invalid_named" in r for r in rows):
+        out.append("\n## Invalid moves that copy a walkthrough\n")
+        out.append("Invalid moves that name an action (not the \"None\" of an untagged answer), and how many of them are "
+                   "exactly an action of a walkthrough: of the block the episode was shown, and of the two "
+                   "walkthroughs retrieved_task shows for the same variation and seed. In the arms that do not see "
+                   "those two, the second count is the chance level.\n")
+        out.append("| arm | invalid moves naming an action | copy a shown walkthrough | games | copy the retrieved "
+                   "walkthroughs | games |")
+        out.append("|---|---:|---:|---:|---:|---:|")
+        for a in arms:
+            rs = [r for r in by_arm[a] if "invalid_named" in r]
+            out.append(f"| {a} | {sum(r['invalid_named'] for r in rs)} | {sum(r['invalid_copied'] for r in rs)} | "
+                       f"{sum(r['invalid_copied'] > 0 for r in rs)} | "
+                       f"{sum(r['invalid_copied_retrieved'] for r in rs)} | "
+                       f"{sum(r['invalid_copied_retrieved'] > 0 for r in rs)} |")
+    pairs_of = {}
+    for arm, other in COMPARISONS:
+        if arm in by_arm and other in by_arm:
+            key = {(r["unit"], r["seed"]): r for r in by_arm[arm]}
+            pairs_of[(arm, other)] = [(key[(r["unit"], r["seed"])], r) for r in by_arm[other]
+                                      if (r["unit"], r["seed"]) in key]
+    if pairs_of:
+        out.append("\n## Paired differences: exploratory, a first look (no interval, no verdict)\n")
+        out.append("| comparison | task types | pairs | success difference | mean score difference | "
+                   "mean best score difference |")
+        out.append("|---|---|---:|---:|---:|---:|")
+        for (arm, other), pairs in pairs_of.items():
+            for scope in ("all", "two-choice", "other"):
+                ps = [(x, y) for x, y in pairs if scope == "all" or kind(x["task"]) == scope]
+                if not ps:
+                    continue
+                out.append(f"| {arm} - {other} | {scope} | {len(ps)} | "
+                           f"{_mean(int(x['success']) - int(y['success']) for x, y in ps):+.3f} | "
+                           f"{_mean(x['score'] - y['score'] for x, y in ps):+.1f} | "
+                           f"{_mean(x['best_score'] - y['best_score'] for x, y in ps):+.1f} |")
     out.append("\n## Per variation\n")
     out.append("Gold steps: the length of the variation's gold path in 1.2.3. It can be over the step budget, because the "
                "gold path measures temperatures or watches the inclined plane one step at a time, where `wait` skips "
@@ -393,9 +602,15 @@ def summarize(rows: list) -> str:
     order = {a: i for i, a in enumerate(ARMS)}
     for r in sorted(rows, key=lambda r: (r["task"], r["variation"], r["seed"], order.get(r["arm"], 9))):
         mem = r.get("memory") or {}
-        shown = mem.get("shown", mem.get("matched_to", []))
-        label = ", ".join(shown) if r["arm"] == "retrieved_task" else (
-            f"filler for {', '.join(shown)}" if r["arm"] == "placebo" and shown else "")
+        shown, matched = mem.get("shown", []), mem.get("matched_to", [])
+        if r["arm"] == "retrieved_task":
+            label = ", ".join(shown)
+        elif r["arm"] == "placebo" and matched:
+            label = f"filler for {', '.join(matched)}"
+        elif r["arm"] == "mismatched" and shown:
+            label = f"{', '.join(shown)} (other topics, for {', '.join(matched)})"
+        else:
+            label = ""
         out.append(f"| {r['unit']} | {r['difficulty']} | {r['preset']} | {r['max_steps']} | {r.get('gold_steps', '')} "
                    f"| {r['arm']} | {r['seed']} "
                    f"| {r['end']} | {r['score']} | {r['steps']} | {r['invalid']} | {label} | "

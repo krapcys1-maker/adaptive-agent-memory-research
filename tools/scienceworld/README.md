@@ -119,7 +119,20 @@ python -m vllm.entrypoints.openai.api_server --model Qwen/Qwen3-4B-Instruct-2507
 - **Arms.** `none`: no memory. `retrieved_task`: the two `train` walkthroughs with the most similar goal, as
   `experience_memory` shows them (k = 2, goal Jaccard, `walkthrough_v5b`). `placebo`: neutral filler in the same
   layout and about the same number of tokens (the server's `/tokenize`) as the `retrieved_task` block of the same
-  variation and seed. Each row records the walkthroughs shown, or the ones the filler was matched to.
+  variation and seed. `mismatched`: real `train` walkthroughs of another ScienceWorld topic (`TOPIC` in
+  `sciworld.py`, the package's own task numbering), in the same layout and about as long, so the format of a
+  walkthrough without its content. It follows `mismatched_items` of the lab's ALFWorld runner: candidates ordered by
+  goal similarity, lowest first; the least similar quarter, then half; the set closest in tokens, within 3% if there
+  is one. One change: ScienceWorld's walkthroughs differ in length from topic to topic far more than ALFWorld's (about
+  150 tokens for a lifespan task, up to 20,000 for an inclined plane), so when no set of the same size comes within
+  3%, sets of 1 to 8 walkthroughs are tried and length goes first. On the 30 pilot variations this keeps 28 within 3%;
+  the two lifespan ones are 18% and 31% over, because no walkthrough of another topic in the pool is that short. Each
+  row records the walkthroughs shown, the ones the filler was matched to, and the length difference.
+- **Copied invalid moves.** Each row counts the invalid moves that name an action (not the "None" of an untagged
+  answer), how many are exactly an action of a walkthrough the episode was shown, and how many are exactly an action
+  of the walkthroughs `retrieved_task` shows for the same variation and seed. The last count is taken in every arm,
+  so where those walkthroughs are not shown it is the chance level. In the pilot, 279 of the 662 such moves with
+  walkthroughs were copies, against 28 of 327 with no memory and 121 of 368 with the placebo.
 - **Memory budget.** 16,000 tokens per block. Over it, the lower-ranked walkthrough is dropped whole; if the first
   alone is over it, the arm gets the no-memory prompt. With Qwen3's tokenizer, two walkthroughs fit for every task type
   but two: `inclined-plane-friction-named-surfaces` (126 of its 692 `train` walkthroughs are over 8,000 tokens, 36 over
@@ -136,10 +149,14 @@ python -m vllm.entrypoints.openai.api_server --model Qwen/Qwen3-4B-Instruct-2507
   120 boil, 90 freeze, 80 grow-fruit, 70 for change-the-state-of-matter-of, inclined-plane-determine-angle,
   inclined-plane-friction-unnamed-surfaces and melt, 50 for the rest. Not solved within the budget is not solved.
 - **Errors.** A server or game failure is reported and not written; running `run` again retries it.
-- **Summary.** Per arm: success, mean raw score, mean best score, steps, invalid and untagged shares; success by
-  ExpRAG difficulty; per variation, the walkthroughs shown. The verdict uses the `none` arm alone: floor below 0.10
-  success, ceiling above 0.85, middle in between. The `retrieved_task` minus `none` and minus `placebo` differences are
-  a first look, marked exploratory, with no interval and no verdict.
+- **Summary.** Per arm: success, mean raw score, mean best score, steps, invalid and untagged shares. Success and
+  mean best score for the two-choice task types (`TWO_CHOICE` in `sciworld.py`: the 10 types that end with a pick
+  between two boxes or two inclined planes, where a right pick scores 100 whether or not the measurement was done)
+  and for the others, and by ExpRAG difficulty. The verdict uses the `none` arm alone: floor below 0.10 success,
+  ceiling above 0.85, middle in between; the rate without the two-choice types is shown next to it. The copied invalid
+  moves per arm. Paired differences (success, score, best score) of `retrieved_task` against `none`, `placebo` and
+  `mismatched`, of `mismatched` against `placebo` and of `placebo` against `none`, pooled and per kind of task: a
+  first look, marked exploratory, with no interval and no verdict. Per variation, the walkthroughs shown.
 
 ## Licence
 

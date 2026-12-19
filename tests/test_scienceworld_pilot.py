@@ -166,6 +166,99 @@ def test_a_block_over_the_budget_falls_back_to_no_memory(game):
     assert P.choose_memory(small, start, "placebo", 0)[0] is None
 
 
+def other_item(task, i, steps, goal=None):
+    """A train walkthrough of another task type, `steps` steps long (word-count tokens grow with it)."""
+    return em.Trajectory(item_id=f"{task}/{i}", goal=goal or f"heat the {task} sample number {i} on the stove",
+                         task_type=task, family_id=f"{task}/{i}", initial_observation="This room is called the kitchen.",
+                         steps=tuple(em.Step(f"wait{j}", "You wait.") for j in range(steps)))
+
+
+def mixed_memory(game, extra, budget=16000):
+    own = [W.walkthrough(game, TASK, v)[0] for v in (0, 1)]
+    return em.ExperienceMemory(em.ExperienceBank(own + extra), k=2, token_budget=budget,
+                               count_tokens=FakeServer.count_tokens)
+
+
+def test_mismatched_block_shows_other_topics_of_the_same_length(game):
+    extra = [other_item(t, i, n) for i, (t, n) in enumerate(
+        [("boil", 3), ("melt", 9), ("use-thermometer", 14), ("grow-plant", 6), ("chemistry-mix", 2),
+         ("find-plant", 8), ("find-living-thing", 7)])]           # find-* share find-animal's topic
+    memory = mixed_memory(game, extra)
+    start = game.start(TASK, 2)
+    target = P.retrieved(memory, start, 0).block
+    block, rec = P.choose_memory(memory, start, "mismatched", 0)
+    assert len(block.item_ids) == len(target.item_ids) == 2
+    assert all(W.TOPIC[i.split("/")[0]] != W.TOPIC[TASK] for i in block.item_ids)
+    assert rec["shown"] == list(block.item_ids) and rec["matched_to"] == list(target.item_ids)
+    assert rec["target_tokens"] == target.n_tokens and rec["block_tokens"] == FakeServer.count_tokens(block.text)
+    assert block.n_tokens == rec["block_tokens"] and block.target_tokens == target.n_tokens
+    assert "Retrieved Item 1:" in block.text and "dove" not in block.text
+    allowed = [it for it in extra if W.TOPIC[it.task_type] != W.TOPIC[TASK]]
+    fmt = memory.formatter
+    closest = min(abs(FakeServer.count_tokens(fmt.wrap([fmt.render_item(a), fmt.render_item(b)])) - target.n_tokens)
+                  for a, b in __import__("itertools").combinations(allowed, 2))
+    assert abs(rec["block_tokens"] - target.n_tokens) == closest
+    assert P.choose_memory(memory, start, "mismatched", 0) == (block, rec)
+
+
+def test_mismatched_block_stays_in_the_least_similar_half(game):
+    start = game.start(TASK, 2)
+    goal = start.goal + " quickly"          # almost the task's goal, but below the task's own walkthroughs
+    target = P.retrieved(mixed_memory(game, []), start, 0).block
+    fmt = em.get_formatter()
+    size = lambda items: FakeServer.count_tokens(fmt.wrap([fmt.render_item(it) for it in items]))
+    # Two walkthroughs of another topic with almost the task's goal and the target's length, against 40 dissimilar
+    # short ones.
+    steps = next(n for n in range(200) if size([other_item("boil", 0, n, goal)] * 2) >= target.n_tokens)
+    near = [other_item("boil", 100 + i, steps, goal=goal) for i in range(2)]
+    far = [other_item("grow-plant", i, 1) for i in range(40)]
+    assert abs(size(near) - target.n_tokens) < abs(size(far[:2]) - target.n_tokens)
+    memory = mixed_memory(game, far + near)
+    assert P.retrieved(memory, start, 0).block == target          # the task's own walkthroughs are still retrieved
+    block, rec = P.choose_memory(memory, start, "mismatched", 0)
+    assert set(block.item_ids) <= {it.item_id for it in far} and rec["pool"] == "half, other sizes"
+    assert len(block.item_ids) == P.MISMATCH_MAX_ITEMS        # the short ones, as many as allowed, the closest found
+    assert rec["length_diff"] == round((block.n_tokens - target.n_tokens) / target.n_tokens, 4)
+
+
+def test_mismatched_block_changes_the_number_of_walkthroughs_only_for_the_length(game):
+    start = game.start(TASK, 2)
+    target = P.retrieved(mixed_memory(game, []), start, 0).block
+    fmt = em.get_formatter()
+    size = lambda items: FakeServer.count_tokens(fmt.wrap([fmt.render_item(it) for it in items]))
+    quarter = next(n for n in range(200) if size([other_item("boil", 0, n)] * 4) >= target.n_tokens) - 1
+    whole = next(n for n in range(400) if size([other_item("boil", 0, n)]) >= target.n_tokens)
+    # Only walkthroughs of about a quarter of the target's length (goals of 0 to 6 more words, so that a set can come
+    # within 3%): four of them.
+    short = [other_item("boil", 10 * steps + i, steps, goal="heat the boil sample" + " now" * i)
+             for steps in (quarter, quarter + 1) for i in range(7)]
+    block, rec = P.choose_memory(mixed_memory(game, short), start, "mismatched", 0)
+    assert len(block.item_ids) == 4 and abs(rec["length_diff"]) <= P.MISMATCH_TOL and rec["pool"] == "half, other sizes"
+    # One walkthrough as long as the target, the others short: the long one alone.
+    extra = [other_item("melt", 0, whole)] + [other_item("boil", i, 1) for i in range(5)]
+    block, rec = P.choose_memory(mixed_memory(game, extra), start, "mismatched", 0)
+    assert block.item_ids == ("melt/0",) and abs(rec["length_diff"]) <= P.MISMATCH_TOL
+    # Two of half the length are there as well: two, as the target shows.
+    half = next(n for n in range(300) if size([other_item("boil", 0, n)] * 2) >= target.n_tokens)
+    extra += [other_item("freeze", i, half) for i in range(2)]
+    block, rec = P.choose_memory(mixed_memory(game, extra), start, "mismatched", 0)
+    assert len(block.item_ids) == 2 and rec["pool"] in ("quarter", "half") and abs(rec["length_diff"]) <= P.MISMATCH_TOL
+
+
+def test_mismatched_block_keeps_to_the_budget_and_to_empty_targets(game):
+    extra = [other_item("boil", i, n) for i, n in enumerate((1, 2, 30, 31, 32))]
+    start = game.start(TASK, 2)
+    target = P.retrieved(mixed_memory(game, extra), start, 0).block
+    tight = mixed_memory(game, extra, budget=target.n_tokens)
+    block, rec = P.choose_memory(tight, start, "mismatched", 0)
+    assert block.n_tokens <= target.n_tokens == rec["target_tokens"]
+    small = mixed_memory(game, extra, budget=10)
+    assert P.choose_memory(small, start, "mismatched", 0) == (None, P.choose_memory(small, start, "mismatched", 0)[1])
+    assert P.choose_memory(small, start, "mismatched", 0)[1]["shown"] == []
+    with pytest.raises(ValueError, match="other topics"):
+        P.choose_memory(mixed_memory(game, extra[:1]), start, "mismatched", 0)
+
+
 # --- episodes ---------------------------------------------------------------------------------------------------
 def test_episode_solved_with_walkthroughs(game, memory):
     server = FakeServer(GOLD)
@@ -191,6 +284,25 @@ def test_wrong_focus_ends_the_episode(game, memory):
     row, _ = P.run_episode(game, FakeServer(["teleport to outside", "focus on axe"]), memory, job("placebo"))
     assert (row["end"], row["success"], row["score"], row["steps"]) == ("ended", False, -100, 2)
     assert row["memory"]["matched_to"] and "shown" not in row["memory"]
+
+
+class RawServer(FakeServer):
+    """As FakeServer, but an answer given as ("raw", text) is sent without the action tags."""
+
+    def chat(self, prompt, seed):
+        reply = super().chat(prompt, seed)
+        action = self.actions[len(self.prompts) - 1] if len(self.prompts) <= len(self.actions) else "wait1"
+        return P.Reply(action[1], reply.prompt_tokens, 5, 0, "stop") if isinstance(action, tuple) else reply
+
+
+def test_invalid_moves_that_copy_a_walkthrough_are_counted(game, memory):
+    # "move dove to red box" is a walkthrough action, invalid in the hallway; "dance" is in no walkthrough; the raw
+    # answer has no tag, so its action is "None" and it is left out.
+    actions = ["move dove to red box", "move dove to red box", "dance", ("raw", "I am not sure")] + ["look around"] * 50
+    rows = {arm: P.run_episode(game, RawServer(actions), memory, job(arm))[0] for arm in ("none", "retrieved_task")}
+    for arm, row in rows.items():
+        assert row["invalid"] == 4 and row["invalid_named"] == 3 and row["invalid_copied_retrieved"] == 2
+    assert rows["retrieved_task"]["invalid_copied"] == 2 and rows["none"]["invalid_copied"] == 0
 
 
 def test_seeds_depend_on_variation_arm_seed_and_step(game, memory):
@@ -322,14 +434,17 @@ def test_played_before_is_nias_list():
         assert all(n_train + n_dev <= v < n_train + n_dev + n_test for v in split["test"])
 
 
-def result(unit, arm, success, score, seed=0, steps=10, invalid=1, difficulty="easy", shown=()):
+def result(unit, arm, success, score, seed=0, steps=10, invalid=1, difficulty="easy", shown=(), copied=(0, 0)):
     task, variation = unit.split("/")
-    mem = {} if arm == "none" else ({"shown": list(shown), "block_tokens": 300} if arm == "retrieved_task"
-                                    else {"matched_to": list(shown), "block_tokens": 301, "target_tokens": 300})
+    mem = {"none": {}, "retrieved_task": {"shown": list(shown), "block_tokens": 300},
+           "placebo": {"matched_to": list(shown), "block_tokens": 301, "target_tokens": 300},
+           "mismatched": {"shown": ["boil/9", "melt/4"], "matched_to": list(shown), "block_tokens": 302,
+                          "target_tokens": 300}}[arm]
     return {"unit": unit, "task": task, "variation": int(variation), "arm": arm, "seed": seed, "success": success,
             "score": score, "best_score": max(score, 0), "steps": steps, "invalid": invalid, "untagged": 0,
             "end": "solved" if success else "step_limit", "difficulty": difficulty, "preset": "easy",
-            "max_steps": 50, "gold_steps": 61, "memory": mem}
+            "max_steps": 50, "gold_steps": 61, "memory": mem, "invalid_named": invalid,
+            "invalid_copied": copied[0], "invalid_copied_retrieved": copied[1]}
 
 
 def test_verdict_thresholds():
@@ -338,18 +453,41 @@ def test_verdict_thresholds():
 
 
 def test_summary_tables():
-    rows = [result("boil/7", "none", False, 20), result("boil/7", "placebo", False, 25, shown=["boil/1", "melt/2"]),
-            result("boil/7", "retrieved_task", True, 100, shown=["boil/1", "melt/2"]),
+    rows = [result("boil/7", "none", False, 20, copied=(0, 1)),
+            result("boil/7", "placebo", False, 25, shown=["boil/1", "melt/2"]),
+            result("boil/7", "retrieved_task", True, 100, shown=["boil/1", "melt/2"], copied=(1, 1)),
             result("grow-fruit/70", "none", True, 100, difficulty="hard"),
             result("grow-fruit/70", "placebo", True, 100, difficulty="hard", shown=["grow-fruit/3"]),
-            result("grow-fruit/70", "retrieved_task", True, 100, difficulty="hard", shown=["grow-fruit/3"])]
+            result("grow-fruit/70", "retrieved_task", True, 100, difficulty="hard", shown=["grow-fruit/3"]),
+            result("use-thermometer/300", "none", True, 100, copied=(0, 2)),
+            result("use-thermometer/300", "retrieved_task", False, 30, shown=["use-thermometer/1"], copied=(3, 3))]
     text = P.summarize(rows)
-    assert "| none | 2 | 1 | 0.500 | 60.0 |" in text and "**middle**" in text
-    assert "| retrieved_task - none | 2 | +0.500 | +40.0 |" in text
-    assert "| retrieved_task - placebo | 2 | +0.500 | +37.5 |" in text
-    assert "| none | 0.000 (1) | 1.000 (1) |" in text   # easy = boil, hard = grow-fruit
+    assert "| none | 3 | 2 | 0.667 | 73.3 |" in text and "**middle**" in text
+    assert "Without the two-choice task types: 1/2 = 0.500." in text
+    assert "| none | 1/1 = 1.000 | 100.0 | 1/2 = 0.500 | 60.0 |" in text            # two-choice, other
+    assert "| none | 1/2 = 0.500 | 60.0 | 1/1 = 1.000 | 100.0 |" in text            # easy, hard
+    assert "| retrieved_task - none | all | 3 | +0.000 | +3.3 | +3.3 |" in text
+    assert "| retrieved_task - none | two-choice | 1 | -1.000 | -70.0 | -70.0 |" in text
+    assert "| retrieved_task - none | other | 2 | +0.500 | +40.0 | +40.0 |" in text
+    assert "| retrieved_task - placebo | all | 2 | +0.500 | +37.5 | +37.5 |" in text
+    assert "| placebo - none | other | 2 | +0.000 | +2.5 | +2.5 |" in text
+    assert "retrieved_task - mismatched" not in text
+    assert "| none | 3 | 0 | 0 | 3 | 2 |" in text and "| retrieved_task | 3 | 4 | 2 | 4 | 2 |" in text
     assert "| boil/7 | easy | easy | 50 | 61 | retrieved_task | 0 | solved | 100 | 10 | 1 | boil/1, melt/2 | 300 |" in text
     assert "filler for boil/1, melt/2 | 301 |" in text and "exploratory" in text
+
+
+def test_summary_with_the_mismatched_arm_and_old_rows():
+    rows = [result("boil/7", "placebo", False, 25, shown=["boil/1"]),
+            result("boil/7", "mismatched", True, 100, shown=["boil/1"]),
+            result("boil/7", "retrieved_task", True, 100, shown=["boil/1"])]
+    text = P.summarize(rows)
+    assert "| retrieved_task - mismatched | all | 1 | +0.000 | +0.0 | +0.0 |" in text
+    assert "| mismatched - placebo | all | 1 | +1.000 | +75.0 | +75.0 |" in text
+    assert "| boil/7 | easy | easy | 50 | 61 | mismatched | 0 | solved | 100 | 10 | 1 | boil/9, melt/4 (other topics, " \
+           "for boil/1) | 302 |" in text
+    old = [{k: v for k, v in r.items() if not k.startswith("invalid_")} | {"invalid": 1} for r in rows]
+    assert "copy a walkthrough" not in P.summarize(old) and "| placebo | 1 |" in P.summarize(old)
 
 
 def test_run_refuses_a_bank_of_other_settings(tmp_path, game):
