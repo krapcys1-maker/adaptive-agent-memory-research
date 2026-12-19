@@ -13,7 +13,7 @@ Required fields:
 Provenance and relationships:
 
 - `source_refs`: URLs, DOI/arXiv identifiers, repository paths, commits, or experiment artifacts;
-- `supersedes`: the prior event ID when a conclusion is revised;
+- `supersedes`: the prior event ID when a conclusion is revised; a record is superseded at most once, so the store refuses a second supersession and `scripts/verify_memory_integrity.py` reports `multiple-successors`;
 - `supersession_reason`: why the revision was required;
 - `related_ids`: related memory IDs;
 - `tags`: retrieval facets, not substitutes for evidence.
