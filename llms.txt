@@ -4,7 +4,7 @@
 
 Key facts, with their limits:
 
-- On 285 ALFWorld train games that none of our studies had played or shown, with a plan frozen before the first game, two solved examples of a similar goal raised Qwen3.5-9B's wins within 20 steps from 46.8% (no memory) to 75.9%; the placebo gave 48.7% and random solved examples of the same task type 67.8%. The lead over those random examples holds within 20 steps only and is the least robust of the four planned claims.
+- On 285 ALFWorld train games that none of our studies had played or shown, with a plan frozen before the first game, two solved examples of a similar goal raised Qwen3.5-9B's wins within 20 steps from 46.8% (no memory) to 75.9%; the placebo gave 48.7% and random solved examples of the same task type 67.8%. The lead over those random examples holds within 20 steps only and is the least robust of the four planned claims. On the same games Qwen3-4B went from 34.3% (no memory) to 53.8%, random examples of the same type gave 39.1%, and all four claims were confirmed again.
 - Against the placebo, two similar examples gained about 13 to 26 percentage points in most earlier studies; against no memory the gain was often smaller, and with the released memory package on fresh games (V6-W2) Qwen3-4B showed no clear gain.
 - For Claude Haiku 5.5 in ALFWorld and TextCraft, examples mostly saved steps: over the whole game the gain was 5 to 7 points in ALFWorld and 2.5 points in one TextCraft study.
 - In ScienceWorld, one walkthrough of the same task raised Claude Haiku 5.5 from 44 to 57 solved of 72 test variations; that study had no placebo.
@@ -20,6 +20,7 @@ Key facts, with their limits:
 ## Data packages
 
 - [Confirmation on 285 unused games, Qwen3.5-9B](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/alfworld-confirm-285-qwen35-9b/README.md)
+- [Confirmation on 285 unused games, Qwen3-4B](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/alfworld-confirm-285-qwen3-4b/README.md)
 - [ScienceWorld walkthroughs, Claude Haiku 5.5](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/scienceworld-walkthrough-haiku-v1/README.md)
 - [ALFWorld V5B, Qwen3-4B](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/autolab-alfworld-ladder-r4-v5b/README.md)
 - [ALFWorld V6, Qwen3-4B](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/autolab-alfworld-ladder-r4-v6/README.md)
