@@ -295,6 +295,10 @@ class MemoryStore:
         self.initialize()
         encoded = json.dumps(event, ensure_ascii=False, sort_keys=True) + "\n"
         with self._exclusive_lock(self.lock_path):
+            # Re-read under the lock: a check made before it races with every
+            # other writer, and two successors of one record leave no current one.
+            if event.get("supersedes"):
+                self._active_event(event["supersedes"])
             with self.events_path.open("a", encoding="utf-8", newline="\n") as handle:
                 handle.write(encoded)
                 handle.flush()
@@ -370,12 +374,7 @@ class MemoryStore:
         valid_from: str = "",
     ) -> dict[str, Any]:
         memory_id = _clean_string(memory_id, "memory_id", True)
-        current = self.get(memory_id)
-        if not current:
-            raise MemoryError(f"unknown memory id: {memory_id}")
-        if not current["is_active"]:
-            raise MemoryError(f"memory is already superseded: {memory_id}")
-        previous = current["event"]
+        previous = self._active_event(memory_id)
         new_confidence = confidence.strip().lower() if confidence else previous["confidence"]
         if new_confidence not in ALLOWED_CONFIDENCE:
             raise MemoryError("confidence must be unknown, low, medium, or high")
@@ -445,6 +444,14 @@ class MemoryStore:
             if event.get("operation") in {"create", "supersede"}:
                 records[str(event["id"])] = event
         return records, superseded, errors
+
+    def _active_event(self, memory_id: str) -> dict[str, Any]:
+        current = self.get(memory_id)
+        if not current:
+            raise MemoryError(f"unknown memory id: {memory_id}")
+        if not current["is_active"]:
+            raise MemoryError(f"memory is already superseded: {memory_id}")
+        return current["event"]
 
     def get(self, memory_id: str) -> dict[str, Any] | None:
         records, superseded, _ = self.current_records()

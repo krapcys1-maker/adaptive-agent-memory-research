@@ -2,8 +2,10 @@ from __future__ import annotations
 
 import json
 import tempfile
+import threading
 import time
 import unittest
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from unittest.mock import patch
@@ -229,6 +231,38 @@ class ProjectMemoryTests(unittest.TestCase):
         self.assertEqual(12, len(set(identifiers)))
         self.assertEqual([], errors)
         self.assertEqual(12, self.store.status()["active_memories"])
+
+    def test_concurrent_supersedes_of_one_record_leave_one_successor(self) -> None:
+        """Every writer used to pass the is-active check before any of them took the lock."""
+        from tools.project_memory.memory_store import MemoryError
+
+        writers = 6
+        for attempt in range(10):
+            root = self.root / f"race-{attempt}"
+            original = MemoryStore(root).add(kind="decision", title="T", summary="S")["id"]
+            barrier = threading.Barrier(writers, timeout=10)
+
+            def supersede(number: int) -> str | Exception:
+                store = MemoryStore(root)
+                barrier.wait()
+                try:
+                    return store.supersede(memory_id=original, reason=f"writer {number}")["id"]
+                except MemoryError as exc:
+                    return exc
+
+            with ThreadPoolExecutor(max_workers=writers) as executor:
+                outcomes = list(executor.map(supersede, range(writers)))
+
+            succeeded = [outcome for outcome in outcomes if isinstance(outcome, str)]
+            refused = [outcome for outcome in outcomes if isinstance(outcome, MemoryError)]
+            events, errors = MemoryStore(root).load_events()
+            targets = Counter(event["supersedes"] for event in events if event.get("supersedes"))
+            self.assertEqual([], [target for target, count in targets.items() if count > 1])
+            self.assertEqual(1, len(succeeded), f"attempt {attempt}: {outcomes}")
+            self.assertEqual(writers - 1, len(refused), f"attempt {attempt}: {outcomes}")
+            self.assertTrue(all("already superseded" in str(exc) for exc in refused))
+            self.assertEqual([original, succeeded[0]], [event["id"] for event in events])
+            self.assertEqual([], errors)
 
     def test_mcp_surface_and_tool_call(self) -> None:
         server = McpServer(self.store)

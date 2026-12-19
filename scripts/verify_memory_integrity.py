@@ -342,11 +342,26 @@ def verify(events_path: Path) -> tuple[list[Violation], dict[str, Any]]:
                         )
                     )
 
-    superseded = {
-        str(event["supersedes"])
-        for _, event in events
-        if isinstance(event.get("supersedes"), str) and event.get("supersedes")
-    }
+    # Two successors of one record leave no rule for which of them is current. A
+    # fork is reported, never repaired: choosing the survivor is a judgement.
+    successors: dict[str, list[tuple[int, str]]] = {}
+    for line_number, event in events:
+        target = event.get("supersedes")
+        if isinstance(target, str) and target:
+            successors.setdefault(target, []).append((line_number, str(event.get("id", ""))))
+    for target, children in successors.items():
+        if len(children) > 1:
+            listed = ", ".join(f"{child_id or '<no id>'} (line {line})" for line, child_id in children)
+            violations.append(
+                Violation(
+                    id_to_line.get(target, children[0][0]),
+                    target,
+                    "multiple-successors",
+                    f"superseded by {len(children)} events: {listed}; a record has at most one successor",
+                )
+            )
+
+    superseded = set(successors)
 
     summary = {
         "events": len(events),
