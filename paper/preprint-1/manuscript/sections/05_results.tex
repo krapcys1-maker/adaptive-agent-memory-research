@@ -1,0 +1,591 @@
+\section{Results}
+\label{sec:results}
+
+Table~\ref{tab:headline} gives the solve rates and the three key contrasts of every memory program;
+Figure~\ref{fig:forest} plots them. All contrasts with their laboratory intervals and states are in
+Table~\ref{tab:contrasts} (Appendix). Our script reproduces all \ev{checks/intervals} Wald intervals in the
+laboratory's result objects and the three registered bootstrap intervals of EM7 (Appendix~\ref{app:checks}).
+
+\begin{table}[t]
+\centering\small
+\caption{Solve rates and paired contrasts (95\% Wald intervals, unadjusted) per program. Memory arm = the program's
+first registered treatment. V3, V4 and EM7 are flagged by the laboratory (measurement problems) and support no
+direction. Program names are shortened as in Figure~\ref{fig:forest}.}
+\label{tab:headline}
+\setlength{\tabcolsep}{3.5pt}
+\begin{adjustbox}{max width=\textwidth}\input{generated/tab_headline.tex}\end{adjustbox}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_forest.pdf}
+\caption{Memory $-$ placebo and memory $-$ none per program. Markers with error bars: 95\% Wald intervals,
+unadjusted. Light wide bands: the laboratory's intervals at each program's own cutoff (the critical value of the
+stopping look for V5B and V6, Bonferroni over the program's treatment arms elsewhere).
+For V5B and V6 memory $-$ none excludes zero by the first interval and includes it by the second. Dotted
+line: SESOI $0.12$. Hollow markers: programs the laboratory flagged as measurement problems.}
+\label{fig:forest}
+\end{figure}
+
+\subsection{RQ1: walkthroughs versus placebo in ALFWorld}
+\textbf{Walkthroughs raised the solve rate over the placebo for both models.} For Qwen3-4B, V6 -- the replication of
+V5B on fresh games, run to its final look -- gave \ev{VsixQ/retrieved_task-placebo/diff}
+(\ev{VsixQ/retrieved_task-placebo/ci}, \ev{VsixQ/retrieved_task-placebo/wl} games gained/lost; $n=\ev{VsixQ/n}$). The
+development program V5B gave \ev{VfiveB/retrieved_task-placebo/diff} (\ev{VfiveB/retrieved_task-placebo/ci};
+$n=\ev{VfiveB/n}$); it stopped at its second look once both primary contrasts were decided, so this estimate is biased
+upwards [C1]. Both intervals exclude zero under the laboratory's sequential critical values
+(\ev{VfiveB/retrieved_task-placebo/cilab}, \ev{VsixQ/retrieved_task-placebo/cilab}) and with clustering by floor plan
+(\ev{VfiveB/retrieved_task-placebo/cifp}, \ev{VsixQ/retrieved_task-placebo/cifp}), and in both programs the main arm
+and the placebo were balanced on the registered format criterion (Section~\ref{sec:placebofmt}).
+
+For Claude Haiku 5.5, under the HARD-mode, $T^\ast=20$ instrument on the same 300 games as V6, the contrast was
+\ev{HardA/retrieved_task-placebo/diff} (\ev{HardA/retrieved_task-placebo/ci}; laboratory interval at
+$z=\ev{HardA/zlab}$: \ev{HardA/retrieved_task-placebo/cilab}; exact McNemar $p=\ev{HardA/retrieved_task-placebo/p}$)
+[C2]. The interval excludes zero and contains the SESOI, so the laboratory's verdict on both registered hypotheses
+(\emph{practical} and \emph{positive below SESOI}) was \emph{inconclusive} (Table~\ref{tab:findings}). Neither V5B, V6
+nor Haiku~A reached the \emph{practical} threshold (lower bound $\ge 0.12$). V4 did
+(\ev{VfourQ/retrieved_task-placebo/diff}), but it is a measurement problem (Section~\ref{sec:failures}). In RULE-V2
+expert and own walkthroughs reached it against the placebo (Section~\ref{sec:pending}); those contrasts are secondary
+there, and in that run the placebo itself scored below no memory (\ev{RuleD/placebo-none/diff}).
+
+The volunteer placebo-check cells on the V4 pool are reported separately, as the volunteer analysis plan requires
+(\repo{docs/research-map/VOLUNTEER_COMPUTE.md}). The reference-class cell B07 gave
+\ev{BzeroSeven/retrieved_task-placebo/diff} (\ev{BzeroSeven/retrieved_task-placebo/wl} games gained/lost, Newcombe
+\ev{BzeroSeven/retrieved_task-placebo/cinc}; 20 games). The sensitivity-class cell B03 is a separate sensitivity
+result and is not pooled with B07: it gave \ev{BzeroThree/retrieved_task-placebo/diff}
+(\ev{BzeroThree/retrieved_task-placebo/wl}; 20 games), but its arms differed strongly in empty-response retries
+(\ev{BzeroThree/retry/retrieved_task} per step under \arm{retrieved\_task} against \ev{BzeroThree/retry/placebo} under
+\arm{placebo}), the imbalance that invalidated V3 (Table~\ref{tab:cells}, Appendix~\ref{app:inventory}) [C11]. Exploratory runs outside the laboratory
+pipeline with DeepSeek V4.1 Flash and Mistral Nemo 12B on V6 games also gave positive memory $-$ placebo differences
+(Table~\ref{tab:side}); their rules were not published before the data, so we list them without using them as
+evidence (their qualification pilots are in Appendix~\ref{app:inventory}).
+
+\subsection{RQ2: walkthroughs versus no memory}
+\textbf{For Haiku walkthroughs beat no memory; for Qwen3-4B this contrast is not established.} For Haiku~A the gain
+over \arm{none} was \ev{HardA/retrieved_task-none/diff} (\ev{HardA/retrieved_task-none/ci}) [C2]. For Qwen3-4B,
+\ev{VsixQ/retrieved_task-none/diff} (\ev{VsixQ/retrieved_task-none/ci}) in V6 and
+\ev{VfiveB/retrieved_task-none/diff} (\ev{VfiveB/retrieved_task-none/ci}) in V5B exclude zero with the unadjusted 95\% Wald interval, but the laboratory's intervals at the sequential
+critical values of the stopping looks include zero (\ev{VsixQ/retrieved_task-none/cilab},
+\ev{VfiveB/retrieved_task-none/cilab}), so these registered secondary contrasts are \emph{inconclusive}
+(Figure~\ref{fig:forest}); clustering by floor plan widens the V6
+interval to \ev{VsixQ/retrieved_task-none/cifp}; and in W2 the package gave \ev{WtwoQ/experience_memory-none/diff}
+(\ev{WtwoQ/experience_memory-none/ci}). Every Qwen memory arm also raised the rate of untagged answers about fourfold
+or more relative to \arm{none}, beyond the format tolerance, so this contrast is format-confounded for that model
+(Section~\ref{sec:placebofmt}) [C6].
+
+\subsection{RQ3: which content carries the gain}
+\paragraph{Goal-similar versus dissimilar other-type walkthroughs.} \textbf{For Qwen3-4B goal-similar walkthroughs
+beat dissimilar walkthroughs of other task types.}
+In V5B, walkthroughs of other task types were equivalent to the placebo
+(\ev{VfiveB/mismatched_type-placebo/diff}, \ev{VfiveB/mismatched_type-placebo/ci}, registered), and the retrieved ones
+beat them by \ev{VfiveB/retrieved_task-mismatched_type/diff} (\ev{VfiveB/retrieved_task-mismatched_type/ci}; not
+registered). This is consistent with reports that demonstrations similar to the task help more than others
+\citep{zhao2024expel,verma2024brittle}. The two arms differ in goal similarity as well as in type, and the retrieved
+pair was not always of the game's type (Section~\ref{sec:methods}): the games with fewer than two same-type
+walkthroughs gained \ev{VfiveB/sametype/fewer/gain/diff} (\ev{VfiveB/sametype/fewer/gain/ci},
+$n=\ev{VfiveB/sametype/fewer/gain/n}$) over the placebo in V5B and \ev{VsixQ/sametype/fewer/gain/diff}
+(\ev{VsixQ/sametype/fewer/gain/ci}, $n=\ev{VsixQ/sametype/fewer/gain/n}$) in V6, close to the rest. The contrast
+therefore does not isolate task type [C3]. \textbf{For Haiku~A the dissimilar other-type walkthroughs also helped.}
+Other-type walkthroughs beat the placebo by \ev{HardA/mismatched_type-placebo/diff}
+(\ev{HardA/mismatched_type-placebo/ci}), refuting the registered prediction \emph{equivalent}, and the goal-similar
+ones added
+\ev{HardA/retrieved_task-mismatched_type/diff} (\ev{HardA/retrieved_task-mismatched_type/ci}). A generic gain fits
+walkthroughs that demonstrate the command syntax in HARD mode, where no action list is given, and is compatible with
+evidence that action syntax decides whether trajectory memory helps in ALFWorld \citep{li2026mate}.
+
+\paragraph{Full walkthrough or actions only.} \textbf{In V6 the actions alone did as well as the full walkthroughs}
+(\ev{VsixQ/retrieved_steps-placebo/diff}, \ev{VsixQ/retrieved_steps-placebo/ci}; direct contrast
+\ev{VsixQ/retrieved_steps-retrieved_task/diff}, \ev{VsixQ/retrieved_steps-retrieved_task/ci}, within the equivalence
+margin), in agreement with \citet{li2026mate}. The actions-only arm passes the format rule in force since V5B and
+would have failed the rule used for V4 (Section~\ref{sec:methods}). The abstract-plan arm
+(\ev{VsixQ/retrieved_plan-placebo/diff}) is a format measurement problem and supports no conclusion [C3].
+
+\paragraph{Where the gain sits.} \textbf{For Qwen3-4B the gain is concentrated in the transform task types; in the
+two-object task the estimates were negative.} This breakdown was not registered (Table~\ref{tab:types}, Figure~\ref{fig:types};
+\ev{types/nmin}--\ev{types/nmax} games per point). In V6 the gain over the placebo was \ev{VsixQ/main/transform/diff}
+on \ev{VsixQ/main/transform/n} transform games and \ev{VsixQ/main/other/diff} on the \ev{VsixQ/main/other/n} others
+(difference \ev{VsixQ/main/trminusot/diff}, \ev{VsixQ/main/trminusot/ci}, $p=\ev{VsixQ/main/trminusot/p}$); in V5B it
+was \ev{VfiveB/main/transform/diff} against \ev{VfiveB/main/other/diff} ($p=\ev{VfiveB/main/trminusot/p}$). The
+transform grouping contains cleaning, heating and cooling. A contributor's per-task re-analysis of V5B, which first
+reported the pattern (\repo{data/contrib/2018cx-alfworld-ladder-r4-v5b-reanalysis}; \rec{239}), uses a different,
+descriptive grouping: cleaning, cooling and lamp inspection account for \ev{VfiveB/netgain/convention} of the
+\ev{VfiveB/netgain/all} net gains over the placebo (\ev{VfiveB/netgain/clean}, \ev{VfiveB/netgain/cool} and
+\ev{VfiveB/netgain/look}), which our build reproduces from the public per-game table. That tally includes lamp
+inspection and leaves out heating, so it is a description of V5B and not a test of the transform grouping. In the
+two-object task the estimated memory $-$ placebo effects were negative in both programs, with intervals spanning zero
+(V5B \ev{VfiveB/type/two/retrieved_task-placebo/diff}, \ev{VfiveB/type/two/retrieved_task-placebo/cinc}; V6
+\ev{VsixQ/type/two/retrieved_task-placebo/diff}, \ev{VsixQ/type/two/retrieved_task-placebo/cinc}). Against
+\arm{none} the V6 walkthroughs lowered the solve rate (\ev{VsixQ/type/two/retrieved_task-none/diff},
+\ev{VsixQ/type/two/retrieved_task-none/cinc}), but so did the placebo (\ev{VsixQ/type/two/placebo-none/diff},
+\ev{VsixQ/type/two/placebo-none/cinc}), so this drop is not specific to walkthroughs [C4].
+
+\textbf{The Haiku runs disagree on this split.} The transform-minus-other difference was
+\ev{HardA/main/trminusot/diff} (\ev{HardA/main/trminusot/ci}) in Haiku~A, \ev{RepB/main/trminusot/diff}
+(\ev{RepB/main/trminusot/ci}) in REP-T20-V1B, \ev{SelfC/main/trminusot/diff} (\ev{SelfC/main/trminusot/ci}) in
+SELFBANK-V1 and \ev{RuleD/main/trminusot/diff} (\ev{RuleD/main/trminusot/ci}) in RULE-V2, always for the expert
+walkthroughs; Haiku~A, SELFBANK-V1 and
+RULE-V2 used the same games. In Haiku~A effects differ between types (Cochran's
+$Q=\ev{HardA/main/cochranQ}$, $df=\ev{HardA/main/cochranQ/df}$, $p=\ev{HardA/main/cochranQ/p}$): transform
+\ev{HardA/main/transform/diff}, other \ev{HardA/main/other/diff}. The largest gains there were in lamp inspection
+(\ev{HardA/type/look/retrieved_task-placebo/diff}) and heating (\ev{HardA/type/heat/retrieved_task-placebo/diff}),
+and the two-object gain (\ev{HardA/type/two/retrieved_task-placebo/diff}) exceeded those in cleaning and cooling, as
+other ALFWorld setups have reported for demonstrations \citep{wang2025dice}. We therefore report the type pattern, as
+an exploratory result, only for Qwen3-4B.
+In a separate exploratory analysis pooling the four Haiku runs by distinct heating game
+(Appendix~\ref{app:budgetcontrols}), the expert advantage was \ev{pooled/heat/retrieved_task-placebo/diff}
+over placebo and only \ev{pooled/heat/retrieved_task-none/diff} (\ev{pooled/heat/retrieved_task-none/ci})
+over no memory.
+Headroom also differs between types: in V6 the placebo already solved
+\ev{VsixQ/type/simple/placebosolved} simple games but \ev{VsixQ/type/clean/placebosolved} cleaning games [C4].
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_types.pdf}
+\caption{Contrasts by ALFWorld task type (95\% Newcombe score intervals, \ev{types/nmin}--\ev{types/nmax} games per
+point; exploratory, unadjusted). For SELFBANK-V1 the memory arm is the agent's own bank, its first registered arm.}
+\label{fig:types}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{Paired differences by task type (point estimates; Newcombe intervals and gains/losses in
+\texttt{derived/evidence.json}). V4 is an invalid program, shown for completeness only.}
+\label{tab:types}
+\begin{adjustbox}{max width=\textwidth}\input{generated/tab_types.tex}\end{adjustbox}
+\end{table}
+
+\paragraph{Same goal words in the bank.}
+\label{sec:samegoal}
+\textbf{We found no consistent extra gain when the bank held the same goal words; this split is observational.}
+Family-disjointness allows a bank walkthrough with the same set of content words:
+the top-1 retrieved walkthrough had a goal-similarity of 1 in \ev{VsixQ/samegoal/n}
+of \ev{VsixQ/samegoal/N} V6 games, \ev{VfiveB/samegoal/n} of \ev{VfiveB/samegoal/N} in V5B and \ev{WtwoQ/samegoal/n}
+of \ev{WtwoQ/samegoal/N} in W2. In V6 the gain was \ev{VsixQ/samegoal/exact/diff} (\ev{VsixQ/samegoal/exact/ci}) on
+such games and \ev{VsixQ/samegoal/nonexact/diff} (\ev{VsixQ/samegoal/nonexact/ci}) on the rest, but same-goal games are
+mostly lamp-inspection and transform games: within the transform/other strata the difference shrinks to
+\ev{VsixQ/samegoal/stratified/diff} in V6 and \ev{VfiveB/samegoal/stratified/diff} in V5B, and for Haiku it reverses
+(\ev{HardA/samegoal/exact/diff} versus \ev{HardA/samegoal/nonexact/diff}). The literal goal text matched less often:
+the first walkthrough had it in \ev{VsixQ/literal/same/n} V6 games and \ev{VfiveB/literal/same/n} V5B games. Split
+that way, the gain was \ev{VsixQ/literal/same/diff} against \ev{VsixQ/literal/rest/diff} for the rest in V6, and
+\ev{VfiveB/literal/same/diff} against \ev{VfiveB/literal/rest/diff} in V5B. Goal overlap is a second way in which W2's
+pool differs from V6's.
+
+\subsection{RQ4: the released package}
+\label{sec:w2}
+\textbf{On the residual W2 pool the package was equivalent to the placebo, as the laboratory had predicted.} W2 tested
+the package on the 206 \texttt{train} games that remained fresh after V4--V6, disjoint by family from the bank: package
+$-$ placebo \ev{WtwoQ/experience_memory-placebo/diff} (\ev{WtwoQ/experience_memory-placebo/ci},
+\ev{WtwoQ/experience_memory-placebo/wl}), package $-$ none \ev{WtwoQ/experience_memory-none/diff}
+(\ev{WtwoQ/experience_memory-none/ci}; the published package classifies it as equivalent under the registered
+margin) [C7]. The pool was the remainder (\ev{Wtwo/mix}), its composition
+was known when V6 was designed, and the laboratory registered before the data a hypothesis (H2) predicting
+equivalence because the pool lacks heating, cooling and lamp-inspection games and has few cleaning games; H2 was
+supported (Table~\ref{tab:findings}). The per-type estimates match V6: cleaning \ev{Wtwo/match/clean/w2} in W2 against
+\ev{Wtwo/match/clean/v6} in V6, two-object \ev{Wtwo/match/two/w2} against \ev{Wtwo/match/two/v6}, simple
+\ev{Wtwo/match/simple/w2} against \ev{Wtwo/match/simple/v6}. Re-weighting V6's per-type effects to W2's proportions
+predicts \ev{Wtwo/v6weighted/diff} (\ev{Wtwo/v6weighted/ci}); the observed \ev{WtwoQ/experience_memory-placebo/diff}
+lies within that interval. W2's overall \ev{WtwoQ/experience_memory-placebo/diff} does not differ clearly from V6's
+overall \ev{VsixQ/retrieved_task-placebo/diff} (V6 $-$ W2 \ev{V6minusW2/diff}, $p=\ev{V6minusW2/p}$). W2 thus shows that a positive effect was not established on the residual W2 pool, which is dominated by two-object
+games (the observed package $-$ placebo difference was positive, but its interval includes zero); it does
+not test the package on a representative pool (Section~\ref{sec:limitations}). In Haiku~A, where all six types are
+present, the package arm -- built to be byte-identical to \arm{retrieved\_task} in the same state -- gave \ev{HardA/experience_memory-placebo/diff}
+(\ev{HardA/experience_memory-placebo/ci}); the difference between the two arms,
+\ev{HardA/experience_memory-retrieved_task/diff} (\ev{HardA/experience_memory-retrieved_task/ci}), reflects repeated sampling of the
+API model and the different states that follow once the first actions differ. An independent CPU re-check of the W2 package by a contributor \rec{311} reproduced its contrast and format
+counters and found a third process artefact, since added to the laboratory's erratum.
+
+\subsection{RQ5: TextCraft}
+\paragraph{Qwen3-4B (EM7).} \textbf{EM7 is a measurement problem and provides no evidence.} The registered binding
+analysis, which we recompute exactly, found that the pooled format-failure rate differed by more than the tolerance
+between the package arm and the wrong-target control, mostly through truncated answers. Without that failure the
+registered label would have been ``examples help, content unknown'': package $-$ placebo
+\ev{EMseven/registered/primary/diff} (\ev{EMseven/registered/primary/ci}), package $-$ none
+\ev{EMseven/registered/co_primary/diff}, package $-$ wrong target \ev{EMseven/registered/content/diff}
+(\ev{EMseven/registered/content/ci}, not met). The laboratory's automatic analysis, which reported EM7 as positive,
+did not execute the registered script (audit finding A14-C1); we follow the registered verdict [C8].
+
+\paragraph{Qwen3-4B, second run on EM7's tasks (LOOP-V1).} \textbf{The package scored above the placebo again, but no
+arm separates remembered content from command syntax.} In LOOP-V1 \rec{405} the package gained
+\ev{LoopV/experience_memory-placebo/diff} over the placebo (\ev{LoopV/planned/experience_memory-placebo/ci} at
+$z=2.2414$, \ev{LoopV/experience_memory-placebo/wl} tasks gained/lost). Averaged over both runs, post hoc and without
+changing EM7's verdict, the gain was \ev{repeat/qwen/experience_memory-placebo/diff}
+(\ev{repeat/qwen/experience_memory-placebo/ci}; Table~\ref{tab:repeats}) [C24].
+A public audit page \rec{417} sorts EM7's 57 games lost with the package: 19 had the right recipe in a wrong quantity, 12
+a misspelt item name. Under a lenient quantity rule the lead over the placebo shrinks by more than a third in both runs
+\rec{405}, \rec{417}, so part of it is probably command syntax. On that page the package beat unrelated examples only
+where an example makes an intermediate item the task needs. This split was made after the results and was weaker with
+LOOP-V1's sample: it is a hypothesis.
+
+\paragraph{Claude Haiku 5.5, compound tasks (COMPOUND-V1B).} \textbf{The package raised Haiku's solve rate by
+\ev{TCB/experience_memory-placebo/diff}, and walkthroughs of the right targets beat walkthroughs of other targets.} With two targets per
+unit and a step budget of 1.25 times the expert path, the solve rate rose from \ev{TCB/solve/placebo} (placebo) to
+\ev{TCB/solve/experience_memory} (unit-level Wald \ev{TCB/experience_memory-placebo/ci}) [C9].
+The placebo was neutral (\ev{TCB/placebo-none/diff}). The registered
+content contrast, package $-$ wrong-target walkthroughs, was \ev{TCB/experience_memory-mismatched_target/diff}
+(\ev{TCB/experience_memory-mismatched_target/ci}); wrong-target walkthroughs against the placebo, registered as
+descriptive, gave \ev{TCB/mismatched_target-placebo/diff} (\ev{TCB/mismatched_target-placebo/ci}). Units share
+targets, so the unit-level intervals are too narrow. The registered binding analysis, a bootstrap clustered by target,
+gives \ev{TCB/cl/experience_memory-placebo/ci} against the placebo, \ev{TCB/cl/experience_memory-none/ci} against no
+memory and \ev{TCB/cl/experience_memory-mismatched_target/ci} against wrong-target walkthroughs
+(Table~\ref{tab:cluster}); the binding label is \emph{\ev{TCB/cl/label}}.
+\ev{TCB/leak/twin_recipe/n} of \ev{TCB/n} units
+showed a walkthrough with a ``twin'' recipe. Without them the gain stays positive, but clustered by target its lower
+bound falls below the SESOI (\ev{TCB/strict/placebo/diff}, \ev{TCB/strict/placebo/ci}, \ev{TCB/strict/n} units; an added
+analysis that does not change the registered label; unit-level strata in Table~\ref{tab:leakage}).
+The calibration of this instrument is discussed in Section~\ref{sec:limitations}.
+
+\paragraph{Claude Haiku 5.5, swapped bank and test (RT-SWAP-V1).} \textbf{With the roles of bank and test swapped,
+two retrieved walkthroughs raised Haiku's solve rate by \ev{TCS/retrieved_task-placebo/diff}, and walkthroughs of
+other targets showed no established gain.}
+RT-SWAP-V1 repeated COMPOUND-V1B's design on \ev{TCS/n} new units, drawing the test targets from
+the side that had been the bank and the walkthroughs from the side that had been tested, with the package's retrieval
+rule ($k=2$) inserted by the instrument. The solve rate rose from \ev{TCS/solve/placebo} (placebo) to
+\ev{TCS/solve/retrieved_task} (\ev{TCS/retrieved_task-placebo/cilab} at the laboratory's $z=\ev{TCS/zlab}$,
+\ev{TCS/retrieved_task-placebo/wl} units gained/lost), and the laboratory's automatic analysis labelled it
+\emph{practical}
+[C18]. Walkthroughs of the right targets beat walkthroughs of other targets by
+\ev{TCS/retrieved_task-mismatched_target/diff} (\ev{TCS/retrieved_task-mismatched_target/ci}); wrong-target
+walkthroughs $-$ placebo was \ev{TCS/mismatched_target-placebo/diff}. The laboratory's unit-level label for it is
+\emph{equivalent} (\ev{TCS/mismatched_target-placebo/cilab}), but the interval clustered by target,
+\ev{TCS/cl/mismatched_target-placebo/ci}, extends beyond the margin, so equivalence is not established. Placebo $-$
+none was \ev{TCS/placebo-none/diff} (clustered \ev{TCS/cl/placebo-none/ci}). The
+laboratory had also registered a hypothesis that the swap would weaken the effect to below the SESOI; the result
+refutes it (Table~\ref{tab:findings}). As in COMPOUND-V1B, the binding label rests on the bootstrap clustered by
+target. It gives \ev{TCS/cl/retrieved_task-placebo/ci} against the placebo, \ev{TCS/cl/retrieved_task-none/ci} against
+no memory and \ev{TCS/cl/retrieved_task-mismatched_target/ci} against wrong-target walkthroughs, so the binding label
+is \emph{\ev{TCS/cl/label}}, with a lower bound only just above the SESOI. Before the main data, the
+laboratory disclosed that for some test targets a bank walkthrough contains the target's full solution as a
+sub-plan, shown in \ev{TCS/leak/n} of \ev{TCS/n} units, and registered that the verdict falls to inconclusive if a
+clustered lower bound reaches zero without those units. It does not: walkthroughs $-$ placebo is then
+\ev{TCS/noleak/retrieved_task-placebo/diff} (\ev{TCS/clnoleak/retrieved_task-placebo/ci}) and walkthroughs $-$ wrong
+target \ev{TCS/noleak/retrieved_task-mismatched_target/diff} (\ev{TCS/clnoleak/retrieved_task-mismatched_target/ci}).
+Without those units the label is \emph{\ev{TCS/clnoleak/label}}, not \emph{\ev{TCS/cl/label}}. Also leaving out the
+units with a ``twin'' recipe, as an added analysis, keeps the direction (\ev{TCS/strict/placebo/diff},
+\ev{TCS/strict/placebo/ci}, \ev{TCS/strict/n} units).
+The pilot and the main run used the same target set but never the same target
+pair, and pilot units are not in the analysis.
+
+\subsection{RQ6: rule, demonstration or own experience}
+\label{sec:pending}
+\textbf{For Claude Haiku 5.5, a type-level procedure card did not replace the walkthroughs, and the agent's own
+successful trajectories worked as well as expert ones.} RULE-V2 played the 300 games of Haiku~A again in six arms
+(fresh samples): \arm{none}, \arm{placebo}, \arm{retrieved\_task}, \arm{retrieved\_self} (two of Haiku's own successful
+trajectories), \arm{type\_rule} (the steps shared by at least 80\% of the expert walkthroughs of the goal's task type,
+written with symbols for objects and places, derived mechanically and frozen before any episode, padded with the
+placebo filler to the walkthrough block length) and \arm{type\_rule\_bare} (the same card without filler). Its
+registered primary analysis compares arms directly, at $z=2.394$ (Table~\ref{tab:rule}): walkthroughs beat the padded
+card by \ev{RuleD/rr/retrieved_task-type_rule/diff} (\ev{RuleD/rr/retrieved_task-type_rule/cilab},
+\ev{RuleD/rr/retrieved_task-type_rule/wl}) and the bare card by \ev{RuleD/rr/retrieved_task-type_rule_bare/diff}
+(\ev{RuleD/rr/retrieved_task-type_rule_bare/cilab}); the bare card was equivalent to no memory
+(\ev{RuleD/rr/type_rule_bare-none/diff}, \ev{RuleD/rr/type_rule_bare-none/cilab}; each arm solved
+\ev{RuleD/solved/none} games, so walkthroughs $-$ bare card has the same point estimate as walkthroughs $-$ none; the
+two arms had the same outcome in \ev{RuleD/bare_eq_none} games),
+and so was the padded card (\ev{RuleD/rr/type_rule-none/diff}, \ev{RuleD/rr/type_rule-none/cilab}). Own experience did
+as well as the expert walkthroughs (\ev{RuleD/rr/retrieved_self-retrieved_task/diff},
+\ev{RuleD/rr/retrieved_self-retrieved_task/cilab}; a descriptive contrast, equivalent) [C16].
+The laboratory's secondary arm $-$ placebo
+verdicts agree: walkthroughs \ev{RuleD/retrieved_task-placebo/diff} (\ev{RuleD/retrieved_task-placebo/cilab}) and
+own experience \ev{RuleD/retrieved_self-placebo/diff} (\ev{RuleD/retrieved_self-placebo/cilab}), both
+\emph{practical}; the padded card \ev{RuleD/type_rule-placebo/diff} (\ev{RuleD/type_rule-placebo/cilab},
+inconclusive). The equivalence power of this design was below 0.80, as the laboratory recorded before the data.
+
+\begin{table}[t]
+\centering\small
+\caption{RULE-V2 (Claude Haiku 5.5, ALFWorld HARD, $T^\ast=20$, \ev{RuleD/n} games): registered arm $-$ arm
+contrasts. The primary and conditioning contrasts form one intersection-union test; the secondary family has
+$k=3$; state from the plan interval and SESOI $0.12$.}
+\label{tab:rule}
+\begin{adjustbox}{max width=\textwidth}\input{generated/tab_rule.tex}\end{adjustbox}
+\end{table}
+
+\textbf{On Qwen3-4B the walkthroughs also scored above the padded card within 20 steps, and here the short card scored
+a little above no memory, but both contrasts are format-confounded; own against expert experience was inconclusive,
+with a lower bound just outside the equivalence margin.} A repeat of RULE-V2's six arms with Qwen3-4B on the same
+\ev{RuleQ/n} games (\repo{data/contrib/rulev2-qwen3-4b-krapcys1-maker-b1-15/}) had four planned comparisons; their
+intervals are clustered by floor plan (\ev{RuleQ/floorplans} plans) and adjusted for the four. An independent re-check
+by a co-author, with separate code and a replay of every episode, changed none of the four readings \rec{388}. As for Haiku, the
+walkthroughs scored above the padded card, by \ev{RuleQ/retrieved_task-type_rule/diff}
+(\ev{RuleQ/retrieved_task-type_rule/ci}, \ev{RuleQ/retrieved_task-type_rule/wl} games gained/lost), and beat the
+placebo, by \ev{RuleQ/retrieved_task-placebo/diff} (\ev{RuleQ/retrieved_task-placebo/ci}). Unlike for Haiku
+(\ev{RuleD/rr/type_rule_bare-none/diff}), the bare card scored above no memory, by \ev{RuleQ/type_rule_bare-none/diff}
+(\ev{RuleQ/type_rule_bare-none/ci}). Own experience $-$ expert walkthroughs was
+\ev{RuleQ/retrieved_self-retrieved_task/diff} (\ev{RuleQ/retrieved_self-retrieved_task/ci}), which shows neither a
+difference nor equivalence [C19]. The lower bound lies only just outside the margin of 0.12, so the different labels for
+Haiku (equivalent) and Qwen (inconclusive) do not show that the models differ.
+
+Two further results limit this reading. Within 50 steps (descriptive) the walkthroughs' lead was
+\ev{RuleQ/T50/retrieved_task-type_rule/diff} (\ev{RuleQ/T50/retrieved_task-type_rule/ci}) over the padded card and
+\ev{RuleQ/T50/retrieved_task-type_rule_bare/diff} (\ev{RuleQ/T50/retrieved_task-type_rule_bare/ci}) over the bare card,
+so for Qwen the lead is established only under the 20-step limit; own experience was below the expert walkthroughs there
+(\ev{RuleQ/T50/retrieved_self-retrieved_task/diff}, \ev{RuleQ/T50/retrieved_self-retrieved_task/ci}, unadjusted). The padded card also drew more untagged answers per
+step (\ev{RuleQ/untagged/type_rule}) than the walkthroughs (\ev{RuleQ/untagged/retrieved_task}), and the bare card
+(\ev{RuleQ/untagged/type_rule_bare}) more than no memory (\ev{RuleQ/untagged/none}); both gaps exceed the 0.03
+tolerance, so these two contrasts are format-confounded (Section~\ref{sec:placebofmt}). Walkthroughs $-$ bare card stays
+within it and was \ev{RuleQ/retrieved_task-type_rule_bare/diff} (\ev{RuleQ/retrieved_task-type_rule_bare/ci},
+descriptive) within 20 steps. Section~\ref{sec:failures} splits these losses by failure tag: within 20 steps most of the
+lead over the padded card lies in games lost without any \texttt{take} of the target \rec{384}. Haiku's run and this
+one can be compared in pattern, not in level: with the HARD prompt Qwen won
+\ev{RuleQ/hard/won} of \ev{RuleQ/hard/n} games before that attempt was stopped, so this run used V6's prompt with the
+admissible-action list and reasoning. The comparisons were written down before the run in a private note and were not
+registered publicly (Section~\ref{sec:limitations}).
+
+\textbf{On Qwen3.5-9B the walkthroughs again scored above the padded card, the bare card scored above no memory, and the
+model's own episodes did worse than the expert walkthroughs.} A co-author ran the same six arms on the same \ev{RuleNine/n} games with
+this larger and newer model on their own hardware (\rec{399}, \repo{data/contrib/rulev2-qwen35-9b-kangtegong-b1-15/}).
+Design, prompt rule and three of the four comparisons were public in \rec{359} before the run; the fourth, against the
+placebo, follows the Qwen3-4B repeat. Table~\ref{tab:qwenrule} shows both repeats, analysed in the same way. The
+walkthroughs led the padded card by \ev{RuleNine/retrieved_task-type_rule/diff}
+(\ev{RuleNine/retrieved_task-type_rule/ci}, \ev{RuleNine/retrieved_task-type_rule/wl} games gained/lost) within 20 steps
+and by \ev{RuleNine/T50/retrieved_task-type_rule/diff} (\ev{RuleNine/T50/retrieved_task-type_rule/ci}, descriptive)
+within 50 [C22]. The later lead is established here and not for Qwen3-4B, but the difference between the two models is not
+established either (\ev{models/T50/retrieved_task-type_rule/diff}, \ev{models/T50/retrieved_task-type_rule/ci}).
+
+Three points limit this reading. First, own against expert episodes compares two whole banks, not only who produced the
+episodes: the model's own bank holds \ev{bank/RuleNine/n} wins, \ev{bank/RuleNine/heatcool} of them heating or cooling
+games, against \ev{bank/expert/heatcool} of \ev{bank/expert/n} in the expert bank, and most own episodes were shortened to
+fit the block length. Second, untagged answers were almost absent (\ev{RuleNine/untaggedtotal} in all arms together), but
+answers cut off at the token limit were more common than with Qwen3-4B (\ev{RuleNine/cut/min} to \ev{RuleNine/cut/max} per
+step against \ev{RuleQ/cut/min} to \ev{RuleQ/cut/max}) and least common without memory (\ev{RuleNine/cut/none}). We do not
+know how this affects the contrasts. Third, as in the first repeat, the HARD prompt left too little room
+(\ev{RuleNine/hard/wontwenty} of
+\ev{RuleNine/hard/n} games won within 20 steps), so V6's prompt was used.
+
+\begin{table}[t]
+\centering\small
+\caption{RULE-V2 repeated on two Qwen models (the 300 games of V6, V6 prompt, one sample per game and arm). Intervals are
+clustered by floor plan. The four contrasts within 20 steps are adjusted for four comparisons; those within 50 steps are
+descriptive 95\% intervals. Both card contrasts of Qwen3-4B within 20 steps are format-confounded.}
+\label{tab:qwenrule}
+\begin{adjustbox}{max width=\textwidth}\input{generated/tab_qwen_rule.tex}\end{adjustbox}
+\end{table}
+
+\textbf{Exploratory: in both Qwen repeats the lead over the padded card lies mostly in games where a shown walkthrough
+points to a right kind of place.} We chose this split after seeing the results. For each shown walkthrough we took the kind
+of receptacle from which it takes its own object, and asked whether such a receptacle holds the object of the tested game
+at the start. This is so for at least one of the two walkthroughs in \ev{split/place/yes/n} games. There the
+walkthroughs won \ev{split/RuleNine/place/yes/net} games net against the card with Qwen3.5-9B and
+\ev{split/RuleQ/place/yes/net} with Qwen3-4B; in the other \ev{split/place/no/n} games the net gain was
+\ev{split/RuleNine/place/no/net} and \ev{split/RuleQ/place/no/net} (Table~\ref{tab:hintsplit}). The lead was
+larger in the first group by \ev{split/RuleNine/place/gap/diff} (\ev{split/RuleNine/place/gap/ci}) and
+\ev{split/RuleQ/place/gap/diff} (\ev{split/RuleQ/place/gap/ci}), unadjusted [C23]. One possible reading is that
+an example shows the agent where to look first, which fits the failure tags of the Qwen3-4B run in Section~\ref{sec:failures}. The split cannot
+show this: the groups are not randomised, and a correct hint may go together with a game that is easier in other ways.
+
+\textbf{Two more seeds on Qwen3.5-9B confirmed the lead over the padded card and its link to a right place.} A co-author
+played \arm{none}, \arm{placebo}, \arm{type\_rule} and \arm{retrieved\_task} on the same \ev{RuleSeeds/n} games again
+with seeds 1 and 2 (\rec{403}, \repo{data/contrib/rulev2-qwen35-9b-kangtegong-seeds-1-2/}). Two tests were public in
+\rec{403} before the run. They use only the new seeds, average them within each game, and have intervals clustered by
+floor plan and adjusted for two tests; seed 0 (\rec{399}) is shown next to them. The walkthroughs won
+\ev{RuleSeeds/s1/won/retrievedtask} and \ev{RuleSeeds/s2/won/retrievedtask} games, the padded card
+\ev{RuleSeeds/s1/won/typerule} and \ev{RuleSeeds/s2/won/typerule} (\ev{RuleSeeds/s0/won/retrievedtask} and
+\ev{RuleSeeds/s0/won/typerule} with seed 0), a lead of \ev{RuleSeeds/t1/diff} (\ev{RuleSeeds/t1/ci}); within 50 steps
+it was \ev{RuleSeeds/T50/diff} (\ev{RuleSeeds/T50/ci}, descriptive). The seed also breaks ties in retrieval, so the
+place labels were made again for each seed: a shown walkthrough points to a right kind of place in
+\ev{RuleSeeds/right/s1} games in seed 1 and \ev{RuleSeeds/right/s2} in seed 2, not always the same ones. The second test asked whether the
+lead is larger in these games, and it was, by \ev{RuleSeeds/t2/diff} (\ev{RuleSeeds/t2/ci}). The plan did not say how to
+count the \ev{RuleSeeds/disc/n} games whose label differs between the seeds; the co-author counted a game in one seed
+with that seed's label, a choice made after the run. Read literally, with one row per game and the share of seeds with
+a right place, the plan gives \ev{RuleSeeds/t2/literal/diff} (\ev{RuleSeeds/t2/literal/ci}). For Qwen3.5-9B this turns
+the split above into a planned result, but its groups are still not randomised [C28].
+
+\textbf{The direct test: in the same walkthroughs, the place where the object was found helped Qwen3-4B clearly and
+Qwen3.5-9B little, but a wrong place hurt Qwen3.5-9B. Within 20 steps a walkthrough with a wrong place still did
+better than filler and than no memory on both models.} A co-author ran five arms on the same \ev{RuleNine/n} games
+with both Qwen models (\rec{357}, arms built in \rec{390}, \repo{data/contrib/stale357-kangtegong-2026-12/}).
+Besides \arm{none}, \arm{placebo} and
+\arm{retrieved\_task}, two arms show the same two walkthroughs with one change: in \arm{loc\_masked} the receptacle
+where each walkthrough found its object is replaced by the symbol P, and in \arm{loc\_stale} by another receptacle of
+the same room. Design, arms and the three comparisons were public in \rec{357} before the run (Table~\ref{tab:stale}).
+With Qwen3-4B, \arm{retrieved\_task} $-$ \arm{loc\_masked} was \ev{StaleFour/rt-masked/diff}
+(\ev{StaleFour/rt-masked/ci}, adjusted for three comparisons), and a wrong place cost no more than a hidden one:
+\arm{loc\_stale} $-$ \arm{loc\_masked} was \ev{StaleFour/stale-masked/diff} (\ev{StaleFour/stale-masked/ci}).
+With Qwen3.5-9B it was the other way round. \arm{retrieved\_task} $-$ \arm{loc\_masked} was
+\ev{StaleNine/rt-masked/diff} (\ev{StaleNine/rt-masked/ci}). The upper limit is just below the margin of 0.12, so
+the planned reading is \emph{equivalent}; without the \ev{StaleNine/lenmatch/dropped} games in which a memory block
+differs in length from the walkthroughs by more than 3\%, the interval is \ev{StaleNine/lenmatch/rt-masked/ci}, just
+above it. We read this as at most a small effect. \arm{loc\_stale} $-$ \arm{loc\_masked} was
+\ev{StaleNine/stale-masked/diff} (\ev{StaleNine/stale-masked/ci}). So the cost of a wrong place differed between
+the models: \arm{loc\_stale} $-$ \arm{loc\_masked} on Qwen3-4B minus the same on Qwen3.5-9B was
+\ev{models/stale/stale-masked/diff} (\ev{models/stale/stale-masked/ci}; paired by game, 95\%, chosen after the
+results). Within 20 steps
+\arm{loc\_stale} won more games than \arm{placebo} on both models (\ev{StaleNine/stale-placebo/diff} with
+Qwen3.5-9B and \ev{StaleFour/stale-placebo/diff} with Qwen3-4B) and more than \arm{none}
+(\ev{StaleNine/stale-none/diff} and \ev{StaleFour/stale-none/diff}), all with adjusted intervals above zero.
+Within 50 steps this stays clear only for Qwen3.5-9B (\ev{StaleNine/T50/stale-placebo/diff} and
+\ev{StaleNine/T50/stale-none/diff}). For Qwen3-4B, \arm{loc\_stale} $-$ \arm{placebo} was then
+\ev{StaleFour/T50/stale-placebo/diff} (\ev{StaleFour/T50/stale-placebo/ci}) and \arm{loc\_stale} $-$
+\arm{none} \ev{StaleFour/T50/stale-none/diff} (\ev{StaleFour/T50/stale-none/ci}), with the same adjustment. A
+wrong place makes the walkthroughs less useful than they could be; it does not make them worse than filler or than no
+memory [C26].
+
+\textbf{The place mattered where it is right, and both models followed a wrong place.} The plan of \rec{357} also asked
+for every comparison split by whether a shown place is right, as in the split above. With the labels corrected in
+\rec{426}, which use no episode, \arm{retrieved\_task} $-$ \arm{loc\_masked} was \ev{StaleNine/rt-masked/yes/diff}
+with Qwen3.5-9B and \ev{StaleFour/rt-masked/yes/diff} with Qwen3-4B in the \ev{split/place/yes/n} games with a
+right place, and \ev{StaleNine/rt-masked/no/diff} and \ev{StaleFour/rt-masked/no/diff} in the other
+\ev{split/place/no/n} (unadjusted, Table~\ref{tab:stale}). Within one group both arms play the same games, so a game
+that is easier in other ways helps both of them; there the difference between the two arms comes from the place. This
+does not explain the difference between the groups, because the groups are not randomised. With
+the wrong place, the first \texttt{go to} led to the changed receptacle in \ev{StaleNine/stale/firstR} games with
+Qwen3.5-9B and in \ev{StaleFour/stale/firstR} with Qwen3-4B, against \ev{StaleNine/masked/firstR} and
+\ev{StaleFour/masked/firstR} with the place hidden, so the difference between the models is not that the smaller
+one ignores the wrong place. Qwen3.5-9B also often went back to it after the game had shown that the object was not
+there (\ev{StaleNine/stale/back} games, against \ev{StaleFour/stale/back} with Qwen3-4B; descriptive, from a
+replay of all episodes). Each arm was played once per game, so these runs cannot show how much the results vary between
+samples [C26]. A small test on Qwen3.5-9B, proposed after the results of \rec{403}, points the same way (\rec{448},
+\repo{data/contrib/masked54-qwen35-9b-kangtegong/}): in the \ev{Masked/n} games where a shown walkthrough points to a
+right kind of place in only one of the two new seeds, the first \texttt{go to} reached a right kind of place in \ev{Masked/first/retrievedtask/yes} games in
+that seed and in \ev{Masked/first/retrievedtask/no} in the other, and with the place hidden in the same walkthroughs in
+\ev{Masked/first/locmasked/yes} and \ev{Masked/first/locmasked/no}. By the rule fixed before this run, a gap of five
+games or fewer, the named place steers the first move [C26].
+
+\textbf{Which walkthroughs are shown mattered for Qwen3-4B but hardly for Qwen3.5-9B; on both, walkthroughs of the same
+task type did much better than those of other types.} \rec{409} compares four arms on the same games, each with two
+items in the prompt: filler (\arm{placebo}), random solved games of other task types (\arm{random\_other\_type}) or of
+the same type (\arm{random\_same\_type}), and the expert walkthroughs with the most similar goal
+(\arm{retrieved\_task}). The random arms come from \rec{332} and \rec{373}, and the plan was fixed before either run.
+The laboratory ran Qwen3-4B (\repo{data/lab/alfworld-relevance-v1/}) and a co-author Qwen3.5-9B (\rec{434},
+\repo{data/contrib/relevance-qwen35-9b-kangtegong/}); Table~\ref{tab:relevance} shows both. Similar goals beat random
+walkthroughs of the same type by \ev{RelFour/rt-same/diff} (\ev{RelFour/rt-same/ci}, adjusted for three
+comparisons) with Qwen3-4B, but only by \ev{RelNine/rt-same/diff} (\ev{RelNine/rt-same/ci}) with Qwen3.5-9B,
+where by the decision table of the plan a better choice by goal is not worth it. The task type mattered on both models:
+\arm{random\_same\_type} $-$ \arm{random\_other\_type} was \ev{RelFour/same-other/diff} and
+\ev{RelNine/same-other/diff}, while walkthroughs of other types were not clearly better than filler
+(\ev{RelFour/other-placebo/diff} and \ev{RelNine/other-placebo/diff}). The lead of similar goals over the same
+type was larger on Qwen3-4B by \ev{models/rel/rt-same/diff} (\ev{models/rel/rt-same/ci}, paired by game). This
+compares two separate runs, and the two models differ in family and precision as well as in size. Neither run has an arm
+without any text, so filler is the only floor within \rec{409} [C27].
+
+\textbf{On Qwen3.5-9B the lead of similar goals also follows the place, and walkthroughs of the right type show the
+procedure.} The plan of \rec{409} split the games by whether a similar walkthrough names a right kind of place, the same
+\ev{split/place/yes/n} and \ev{split/place/no/n} games as above. With Qwen3.5-9B, \arm{retrieved\_task} $-$
+\arm{random\_same\_type} was \ev{RelNine/rt-same/yes/diff} (\ev{RelNine/rt-same/yes/ci}) in the first group
+and \ev{RelNine/rt-same/no/diff} (\ev{RelNine/rt-same/no/ci}) in the second. The difference between the groups
+was \ev{RelNine/rt-same/gap/diff} (\ev{RelNine/rt-same/gap/ci}), against \ev{RelFour/rt-same/gap/diff}
+(\ev{RelFour/rt-same/gap/ci}) with Qwen3-4B. These groups may differ in more than the place. In the same games
+\rec{357} changes only the place, and the same split of its \arm{retrieved\_task} $-$ \arm{loc\_masked} gives a
+difference of \ev{StaleNine/rt-masked/gap/diff} (\ev{StaleNine/rt-masked/gap/ci}) for Qwen3.5-9B, about half
+of the one in \rec{409}; this comparison was chosen after the results. In the \ev{RelNine/hc/n} heating and cooling
+games, walkthroughs of other types led Qwen3.5-9B to pick up the object as often as those of the same type
+(\ev{RelNine/hc/pick/other} and \ev{RelNine/hc/pick/same} games, confirmed by a replay), but the agent then
+heated or cooled an object of the target type in \ev{RelNine/hc/did/other} against \ev{RelNine/hc/did/same}
+games and won \ev{RelNine/hc/won/other} against \ev{RelNine/hc/won/same}. In the \ev{RelNine/hc/both/n}
+of these games where both random arms picked up the object, walkthroughs of other types won
+\ev{RelNine/hc/both/won/other} and those of the same type \ev{RelNine/hc/both/won/same}. There the example shows
+the procedure; finding the object is not the difference. These counts were also chosen after the results, and each
+arm was
+played once per game with one draw of random walkthroughs [C27].
+
+\begin{table}[t]
+\centering\small
+\caption{The place test of \rec{357} on both Qwen models: games won within 20 steps, one sample per game and arm. The
+three planned comparisons are paired by game, clustered by floor plan and adjusted for three comparisons; the rows split
+by a right place are descriptive 95\% intervals, not adjusted.}
+\label{tab:stale}
+\begin{adjustbox}{max width=\textwidth}\input{generated/tab_stale.tex}\end{adjustbox}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\caption{Which walkthroughs are shown (\rec{409}): games won within 20 steps by Qwen3-4B (laboratory run) and Qwen3.5-9B
+(co-author run), one sample per game and arm. The three planned comparisons have 98.3\% intervals (three comparisons);
+the rows split by a right place are descriptive 95\% intervals.}
+\label{tab:relevance}
+\begin{adjustbox}{max width=\textwidth}\input{generated/tab_relevance.tex}\end{adjustbox}
+\end{table}
+
+A second split of the two Qwen repeats, also chosen after the results, asks how much the lead depends on familiar goals. In \ev{split/pair/no/n}
+games the expert bank has no walkthrough with the same pair of object and goal receptacle. There the walkthroughs and
+the card solved \ev{split/RuleNine/pair/no/retrieved_task} and \ev{split/RuleNine/pair/no/type_rule} games with
+Qwen3.5-9B, and \ev{split/RuleQ/pair/no/retrieved_task} and \ev{split/RuleQ/pair/no/type_rule} with Qwen3-4B. This group is
+small and has another mix of tasks (\ev{split/pair/no/heatcool} heating or cooling games, against
+\ev{split/pair/yes/heatcool} of the other \ev{split/pair/yes/n}). The lead was smaller in it by
+\ev{split/RuleNine/pair/gap/diff} (\ev{split/RuleNine/pair/gap/ci}) with Qwen3.5-9B, but by only
+\ev{split/RuleQ/pair/gap/diff} (\ev{split/RuleQ/pair/gap/ci}) with Qwen3-4B. These data therefore do not settle whether the
+lead carries over to new pairs.
+
+\begin{table}[t]
+\centering\small
+\caption{Exploratory splits of the two Qwen repeats, chosen after the results: games solved within 20 steps with the padded
+card and with two walkthroughs (walk.), and their difference with a descriptive 95\% interval clustered by floor plan, not
+adjusted.}
+\label{tab:hintsplit}
+\begin{adjustbox}{max width=\textwidth}\input{generated/tab_hint_split.tex}\end{adjustbox}
+\end{table}
+
+\textbf{For Qwen3-4B, in exploratory across-run comparisons, a one-sentence convention did not replace the walkthroughs
+either.} The laboratory ran a \emph{D8} arm, the \arm{none} prompt plus one sentence stating the ALFWorld convention
+for transform goals, on the V6 games and on V5B's transform games, and compared it game by game with those programs'
+arms (rules written before the data, published with an addendum). On V6's transform games the sentence gave
+\ev{DeightVsix/tr/d8-none/diff} (\ev{DeightVsix/tr/d8-none/ci}) against \arm{none}, and the walkthroughs beat the
+sentence by \ev{DeightVsix/tr/retrieved_task-d8/diff} (\ev{DeightVsix/tr/retrieved_task-d8/ci},
+$p=\ev{DeightVsix/tr/retrieved_task-d8/p}$). In the first pilot on V5B's transform games the sentence gained more
+(\ev{DeightVfive/tr/d8-none/diff}, \ev{DeightVfive/tr/d8-none/ci}) and the walkthroughs' margin over it was
+\ev{DeightVfive/tr/retrieved_task-d8/diff} (\ev{DeightVfive/tr/retrieved_task-d8/ci}). Haiku's card result and these
+runs therefore agree with
+prior work finding raw trajectories at least as good as a compiled per-type procedure in ALFWorld
+\citep{yu2026skillrsi} [C15].
+
+\textbf{Adding one sentence about usual places to the card helped both Qwen models; whether it can replace the
+walkthroughs is not settled.} \rec{404} proposed the arm \arm{rule\_places}: the card of RULE-V2 and one sentence that
+names up to three kinds of receptacle where objects of the goal's type were usually found in the expert bank. The
+laboratory ran it on Qwen3-4B on the same \ev{ShortFour/n} games, with a plan public in \rec{430} before the run
+(\repo{data/lab/alfworld-short-v1/}). In that run no memory is padded and there is no placebo. Within 20 steps the rule
+with the sentence won \ev{ShortFour/won/ruleplaces} games, the bare card \ev{ShortFour/won/rule}, the walkthroughs
+\ev{ShortFour/won/retrievedtask} and no memory \ev{ShortFour/won/none}. Both planned tests have 97.5\% intervals.
+The sentence added \ev{ShortFour/t1/diff} (\ev{ShortFour/t1/ci}) to the card. Within 50 steps the rule with the
+sentence was at \ev{ShortFour/t2/diff} (\ev{ShortFour/t2/ci}) against the walkthroughs, inside the laboratory's limit of a loss of at most 8 percentage points,
+so it is enough by the plan, not better. A co-author ran the two new arms on Qwen3.5-9B with seeds 1 and 2, every memory
+padded to the length of the walkthroughs, next to the arms of \rec{403}
+(\repo{data/contrib/places404-qwen35-9b-kangtegong/}). Of \ev{PlacesNine/plays} plays, the rule with the sentence won
+\ev{PlacesNine/won/ruleplaces}, the padded card \ev{PlacesNine/won/typerule}, the walkthroughs
+\ev{PlacesNine/won/retrievedtask}, the sentence alone \ev{PlacesNine/won/placesonly} and the placebo
+\ev{PlacesNine/won/placebo}. In the three tests of the plan, adjusted for three comparisons, the sentence added
+\ev{PlacesNine/t1/diff} (\ev{PlacesNine/t1/ci}) to the card, and the card added \ev{PlacesNine/t3/diff}
+(\ev{PlacesNine/t3/ci}) to the sentence. The second test asked whether the rule with the sentence closes more than half
+of the gap from the card to the walkthroughs. It was \ev{PlacesNine/t2/diff} (\ev{PlacesNine/t2/ci}) past the halfway
+point, so this stays open [C29].
+
+On both models the gain lies in the \ev{ShortFour/list/yes/n} games where the list names a kind of place that holds the
+object at the start. There the sentence added \ev{PlacesNine/list/yes/diff} (\ev{PlacesNine/list/yes/ci}) on
+Qwen3.5-9B, and \ev{PlacesNine/list/no/diff} (\ev{PlacesNine/list/no/ci}) in the other \ev{ShortFour/list/no/n}
+(descriptive, 95\%). On Qwen3-4B the rule with the sentence won \ev{ShortFour/list/yes/ruleplaces} games against
+\ev{ShortFour/list/yes/rule} for the card in the first group, and \ev{ShortFour/list/no/ruleplaces} against
+\ev{ShortFour/list/no/rule} in the second. Heating stayed behind on Qwen3.5-9B: the rule with the sentence won
+\ev{PlacesNine/heat/ruleplaces} of \ev{PlacesNine/heat/plays} plays there and the walkthroughs
+\ev{PlacesNine/heat/retrievedtask}. The two new arms ran in a second batch. The padded card, played again in it on
+\ev{PlacesNine/drift/games} games, differed from the first batch by \ev{PlacesNine/drift/diff}
+(\ev{PlacesNine/drift/ci}): no clear drift, but the interval cannot exclude one as large as the gain. The two runs
+differ in padding, in the end point of the second test and in the model, so only the direction can be compared [C29].
+
+\textbf{Two further Haiku programs ask which walkthroughs are enough.} REP-T20-V1B (\ev{RepB/n} games,
+\ev{RepB/shared/VfiveB} of them from V5B) compared two same-type walkthroughs that share no object or place with the
+goal against two other-type walkthroughs with the largest overlap (the overlap compares the goals of the source and
+the current game, not every word of the walkthrough). At the laboratory's cutoff both beat the placebo,
+by \ev{RepB/type_only-placebo/diff} (\ev{RepB/type_only-placebo/cilab}) and \ev{RepB/entity_only-placebo/diff}
+(\ev{RepB/entity_only-placebo/cilab}); the direct difference, \ev{RepB/type_only-entity_only/diff}
+(\ev{RepB/type_only-entity_only/cilab}), is not established [C20]. The same-type block still contained a word of the
+goal's objects or places in \ev{RepB/goalwords/with/n} games, for example in a room description. In the
+\ev{RepB/goalwords/without/n} games without any such word, same-type walkthroughs were also ahead of the placebo
+(\ev{RepB/goalwords/without/diff}, clustered 95\% interval \ev{RepB/goalwords/without/ci},
+\ev{RepB/goalwords/without/wl} games gained/lost); this split was chosen after the results. In SELFBANK-V1, on A's games, the agent's own
+successes gained \ev{SelfC/retrieved_self-placebo/diff} (\ev{SelfC/retrieved_self-placebo/cilab}) and the expert
+walkthroughs \ev{SelfC/retrieved_task-placebo/diff} (\ev{SelfC/retrieved_task-placebo/cilab}) over the placebo; own
+$-$ expert was \ev{SelfC/retrieved_self-retrieved_task/diff} (\ev{SelfC/retrieved_self-retrieved_task/cilab}) [C21].
+Averaged over all samples on these games, post hoc, own $-$ expert was \ev{repeat/haiku/pooled/own-expert/diff}
+(\ev{repeat/haiku/pooled/own-expert/ci}) and own $-$ none \ev{repeat/haiku/pooled/own-none/diff}
+(\ev{repeat/haiku/pooled/own-none/ci}; Table~\ref{tab:repeats}): an advantage over expert walkthroughs is not shown
+[C25]. \ev{repeat/selfbank/cut} of the \ev{repeat/selfbank/shown} own examples were cut to fit the expert block's length,
+so this does not show that a bank can be built without expert data. Heating gives \ev{repeat/selfbank/heat/net} of the
+\ev{repeat/selfbank/all/net} net games over the placebo, which solved \ev{repeat/selfbank/heat/placebo} of
+\ev{repeat/selfbank/heat/n} heating games against \ev{repeat/selfbank/heat/none} without memory. A public audit page
+\rec{410} suggests, from splits made after the results, that own examples show how to heat an object while holding it,
+where Haiku often gets stuck, and point to a right kind of furniture. No arm tests this.
+
+\subsection{Time budget}
+\textbf{For Haiku the gain over the placebo was \ev{HardA/retrieved_task-placebo/diff} within $T^\ast=20$ steps and
+\ev{HardA/T50/retrieved_task-placebo/diff} within 50 steps} (Table~\ref{tab:t50}; the 50-step outcome is
+descriptive). The paired shrinkage, \ev{HardA/T20minusT50/retrieved_task-placebo/diff}
+(\ev{HardA/T20minusT50/retrieved_task-placebo/ci}), includes zero, so the data do not separate faster solving from
+solving more games [C10]. Appendix~\ref{app:budgetcontrols} follows later wins in RULE-V2
+and RT-SWAP and examines the heating subgroup with both controls.

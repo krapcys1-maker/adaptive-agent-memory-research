@@ -1,0 +1,244 @@
+"""Two more seeds of RULE-V2 on Qwen3.5-9B (#403), the 54 games with the place hidden (#448) and the rule with one
+sentence about usual places on both Qwen models (#404), for Section 5 (standard library).
+
+Called by build_evidence.py. Wins are counted within 20 steps unless a key says T50. The functions of each package's
+own analysis.py and of the laboratory's check.py are called unchanged, and the results are checked against the
+printed outputs of the packages.
+
+#403 (data/contrib/rulev2-qwen35-9b-kangtegong-seeds-1-2/, PR #446): the two tests fixed in #403, on seeds 1 and 2
+only, the two seeds averaged within each game, clustered by floor plan at z = 2.241. Test 2 counts a game in one seed
+with that seed's place label (the unit was chosen after the run); the plan read literally, one row per game, is the
+slope on the share of seeds with a right place. Seed 0 is #399.
+#448 (data/contrib/masked54-qwen35-9b-kangtegong/): the rule fixed in the review of #446 before the run, on the 54
+games whose place label differs between seeds 1 and 2.
+#404 on Qwen3.5-9B (data/contrib/places404-qwen35-9b-kangtegong/, PR #447): the three tests of the plan at z = 2.394,
+the two seeds averaged within each game; the other arms come from #403. On Qwen3-4B (data/lab/alfworld-short-v1/,
+plan public in #430): the laboratory's two tests at 97.5%, the wider of Newcombe's paired interval and the interval
+clustered by floor plan, without filler.
+
+DESCRIPTIVE, chosen after the results: within 50 steps, the agreement between seeds, the wins in the 54 games, the
+split by whether the list of places is right, the heating games and the drift check of #404.
+"""
+import collections
+import importlib.util
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+SEEDS_PKG = "data/contrib/rulev2-qwen35-9b-kangtegong-seeds-1-2"
+MASKED = "data/contrib/masked54-qwen35-9b-kangtegong"
+PLACES9 = "data/contrib/places404-qwen35-9b-kangtegong"
+SHORT4 = "data/lab/alfworld-short-v1"
+SEED0 = "data/contrib/rulev2-qwen35-9b-kangtegong-b1-15/records.jsonl"
+STATES = "tools/alfworld_ladder/rule_v2/data/stale_initial_states.json"
+RULE_ARMS = ("none", "placebo", "type_rule", "retrieved_task")
+PLACE_ARMS = ("none", "placebo", "type_rule", "retrieved_task", "places_only", "rule_places")
+HEAT = "pick_heat_then_place_in_recep"
+
+
+def input_files():
+    return [f"{SEEDS_PKG}/{f}" for f in ("analysis.py", "analysis_output.txt", "records-s1.jsonl", "records-s2.jsonl",
+                                         "place_table_s1.csv", "place_table_s2.csv")] + [
+        f"{MASKED}/{f}" for f in ("analysis.py", "analysis_output.txt", "records.jsonl")] + [
+        f"{PLACES9}/{f}" for f in ("analysis.py", "analysis_output.txt", "records.jsonl", "summary.json")] + [
+        f"{SHORT4}/check.py", f"{SHORT4}/per_unit.csv", SEED0, STATES,
+        "tools/alfworld_ladder/rule_v2/data/stale_pr_table.csv", "tools/alfworld_ladder/rule_v2/src/places_agent.py"]
+
+
+def load(name, path):
+    spec = importlib.util.spec_from_file_location(name, ROOT / path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def printed(path):
+    return (ROOT / path).read_text(encoding="utf-8")
+
+
+def key(arm):
+    return arm.replace("_", "")
+
+
+def seeds_part(be, out):
+    """#403: seeds 1 and 2 of four RULE-V2 arms on Qwen3.5-9B."""
+    A = load("aamr_pkg446_analysis", f"{SEEDS_PKG}/analysis.py")
+    text = printed(f"{SEEDS_PKG}/analysis_output.txt")
+    recs = {s: A.read(ROOT / SEEDS_PKG / f"records-s{s}.jsonl") for s in (1, 2)}
+    recs[0] = A.read(ROOT / SEED0)
+    w = {s: A.wins(recs[s]) for s in (0, 1, 2)}
+    w50 = {s: A.wins(recs[s], 50) for s in (0, 1, 2)}
+    right = {s: A.right_place(ROOT / SEEDS_PKG / f"place_table_s{s}.csv")[0] for s in (1, 2)}
+    games = sorted(w[1]["retrieved_task"])
+    be.check("#403: seeds 1 and 2 have every arm on the same games, one record each, and a place label for each game",
+             all(sorted(w[s][a]) == games for s in (0, 1, 2) for a in RULE_ARMS)
+             and all(len(recs[s]) == len(RULE_ARMS) * len(games) for s in (1, 2))
+             and all(sorted(right[s]) == games for s in (1, 2)), f"{len(games)} games")
+    out["RuleSeeds/n"] = str(len(games))
+    for s in (0, 1, 2):
+        for a in RULE_ARMS:
+            out[f"RuleSeeds/s{s}/won/{key(a)}"] = str(sum(w[s][a].values()))
+    for s in (1, 2):
+        out[f"RuleSeeds/right/s{s}"] = str(sum(right[s].values()))
+
+    lead = {s: {g: w[s]["retrieved_task"][g] - w[s]["type_rule"][g] for g in games} for s in (1, 2)}
+    avg = {g: (lead[1][g] + lead[2][g]) / 2 for g in games}
+    m, lo, hi = A.mean_ci(list(avg.items()), A.Z2)
+    out["RuleSeeds/t1/diff"], out["RuleSeeds/t1/ci"] = be.f3(m), be.ci3([lo, hi])
+    be.check("#403 test 1 as printed by the package", f"{A.fmt(m, lo, hi)} -> confirmed" in text, A.fmt(m, lo, hi))
+
+    units = [(g, s) for g in games for s in (1, 2)]
+    _, _, _, _, m, lo, hi = A.gap(units, {(g, s): lead[s][g] for g, s in units},
+                                  {(g, s): right[s][g] for g, s in units}, A.Z2)
+    out["RuleSeeds/t2/diff"], out["RuleSeeds/t2/ci"] = be.f3(m), be.ci3([lo, hi])
+    be.check("#403 test 2 as printed by the package", f"difference {A.fmt(m, lo, hi)} -> confirmed" in text,
+             A.fmt(m, lo, hi))
+    share = {g: (right[1][g] + right[2][g]) / 2 for g in games}
+    m, lo, hi = A.slope(games, avg, share, A.Z2)
+    out["RuleSeeds/t2/literal/diff"], out["RuleSeeds/t2/literal/ci"] = be.f3(m), be.ci3([lo, hi])
+    be.check("#403 test 2 read literally as printed by the package", A.fmt(m, lo, hi) in text, A.fmt(m, lo, hi))
+
+    lead50 = {g: sum(w50[s]["retrieved_task"][g] - w50[s]["type_rule"][g] for s in (1, 2)) / 2 for g in games}
+    m, lo, hi = A.mean_ci(list(lead50.items()), A.Z95)
+    out["RuleSeeds/T50/diff"], out["RuleSeeds/T50/ci"] = be.f3(m), be.ci3([lo, hi])
+    for a in ("type_rule", "retrieved_task"):
+        out[f"RuleSeeds/agree3/{key(a)}"] = str(sum(w[0][a][g] == w[1][a][g] == w[2][a][g] for g in games))
+    out["RuleSeeds/disc/n"] = str(sum(right[1][g] != right[2][g] for g in games))
+
+
+def masked_part(be, out):
+    """#448: loc_masked with seeds 1 and 2 on the games whose place label differs between the seeds."""
+    M = load("aamr_pkg448_analysis", f"{MASKED}/analysis.py")
+    text = printed(f"{MASKED}/analysis_output.txt")
+    states = json.loads(printed(STATES))
+    right = {s: M.labels(ROOT / SEEDS_PKG / f"place_table_s{s}.csv") for s in (1, 2)}
+    games = sorted(g for g in right[1] if right[1][g] != right[2][g])
+    yes = {g: 1 if right[1][g] else 2 for g in games}
+    recs = {}
+    for s in (1, 2):
+        for r in M.read(ROOT / SEEDS_PKG / f"records-s{s}.jsonl"):
+            recs[(M.game(r["unit"]), r["arm"], s)] = r
+    new = M.read(ROOT / MASKED / "records.jsonl")
+    for r in new:
+        recs[(M.game(r["unit"]), r["arm"], int(r["seed"]))] = r
+    be.check("#448: the run has loc_masked with both seeds on exactly these games",
+             sorted((M.game(r["unit"]), int(r["seed"])) for r in new) == [(g, s) for g in games for s in (1, 2)]
+             and {r["arm"] for r in new} == {"loc_masked"}, f"{len(new)} records, {len(games)} games")
+
+    def right_first(g, arm, s):
+        place = M.first_go(recs[(g, arm, s)])
+        return place is not None and bool(M.S.holds_target(states[g], M.S.rtype(place)))
+
+    out["Masked/n"] = str(len(games))
+    for a in ("retrieved_task", "loc_masked"):
+        first = [sum(right_first(g, a, yes[g]) for g in games), sum(right_first(g, a, 3 - yes[g]) for g in games)]
+        won = [sum(M.won(recs[(g, a, yes[g])]) for g in games), sum(M.won(recs[(g, a, 3 - yes[g])]) for g in games)]
+        for part, f_, w_ in zip(("yes", "no"), first, won):
+            out[f"Masked/first/{key(a)}/{part}"], out[f"Masked/won/{key(a)}/{part}"] = str(f_), str(w_)
+        tag = "(this run)" if a == "loc_masked" else "(#403)"
+        line = f"{a} {tag} | {first[0]} | {first[1]} | {first[0] - first[1]:+d}"
+        be.check(f"#448: first moves of {a} as printed by the package", line in text, f"{first[0]} and {first[1]}")
+    gap = int(out["Masked/first/locmasked/yes"]) - int(out["Masked/first/locmasked/no"])
+    out["Masked/reading"] = M.reading(gap)
+    be.check("#448: the reading of the rule", out["Masked/reading"] == "the named place steers the first move",
+             out["Masked/reading"])
+
+
+def places_nine_part(be, out):
+    """#404 on Qwen3.5-9B: the two new arms with seeds 1 and 2; the other arms from #403."""
+    B = load("aamr_pkg447_analysis", f"{PLACES9}/analysis.py")
+    P = B.P
+    text = printed(f"{PLACES9}/analysis_output.txt")
+    main = B.read(ROOT / PLACES9 / "records.jsonl")
+    base = B.read(ROOT / SEEDS_PKG / "records-s1.jsonl") + B.read(ROOT / SEEDS_PKG / "records-s2.jsonl")
+    s = P.summarize(main, base)
+    be.check("#404 Qwen3.5-9B: summarize of the merged runner equals the package's summary.json",
+             s == json.loads(printed(f"{PLACES9}/summary.json")))
+    win = {T: collections.defaultdict(dict) for T in (20, 50)}
+    for src, recs in (("main", main), ("base", base)):
+        for r in recs:
+            if (src == "main") == (r["arm"] in P.NEW):
+                for T in win:
+                    win[T][r["arm"]][(r["unit"], int(r["seed"]))] = B.won(r, T)
+    games = sorted({u for u, _ in win[20]["rule_places"]})
+    be.check("#404 Qwen3.5-9B: every arm has both seeds of the same games",
+             all(sorted(win[20][a]) == [(u, x) for u in games for x in P.SEEDS] for a in PLACE_ARMS),
+             f"{len(games)} games")
+    score = {T: {a: {u: sum(win[T][a][(u, x)] for x in P.SEEDS) / len(P.SEEDS) for u in games} for a in PLACE_ARMS}
+             for T in win}
+    out["PlacesNine/plays"] = str(len(games) * len(P.SEEDS))
+    for a in PLACE_ARMS:
+        out[f"PlacesNine/won/{key(a)}"] = str(sum(win[20][a].values()))
+    for i, (name, weights) in enumerate(P.TESTS, 1):
+        c = B.combo(score[20], weights, games, P.Z3)
+        reading = P.sign(c["ci"]) if i < 3 else P.reading_357(c["ci"])
+        out[f"PlacesNine/t{i}/diff"], out[f"PlacesNine/t{i}/ci"] = be.f3(c["diff"]), be.ci3(c["ci"])
+        out[f"PlacesNine/t{i}/reading"] = reading
+        line = f"{name:48s} {B.fmt(c)}  {reading:12s} at 50 steps"
+        be.check(f"#404 Qwen3.5-9B: test {i} as printed by the package", line in text, B.fmt(c))
+    out["PlacesNine/outcome"] = s["outcome"]
+    # the list names a kind of place that holds the object at the start (right), or not, or there is no list
+    states = json.loads(printed(STATES))
+    lists = P.lists()
+    right = {u for u in games if set(B.PL.places(lists, states[B.task(u)]["target"])) & set(states[B.task(u)]["holding"])}
+    for part, gs in (("yes", [u for u in games if u in right]), ("no", [u for u in games if u not in right])):
+        c = B.combo(score[20], {"rule_places": 1.0, "type_rule": -1.0}, gs, P.Z)
+        out[f"PlacesNine/list/{part}/n"] = str(len(gs))
+        out[f"PlacesNine/list/{part}/diff"], out[f"PlacesNine/list/{part}/ci"] = be.f3(c["diff"]), be.ci3(c["ci"])
+    heat = [u for u in games if B.task_type(u) == HEAT]
+    out["PlacesNine/heat/plays"] = str(len(heat) * len(P.SEEDS))
+    for a in ("rule_places", "retrieved_task"):
+        out[f"PlacesNine/heat/{key(a)}"] = str(sum(win[20][a][(u, x)] for u in heat for x in P.SEEDS))
+    # drift: type_rule played again in the batch of the new arms on two blocks
+    mine = {(r["unit"], int(r["seed"])): int(B.won(r, 20)) for r in main if r["arm"] == "type_rule"}
+    pairs = sorted(mine)
+    c = B.combo({"d": {k: mine[k] - int(win[20]["type_rule"][k]) for k in pairs}}, {"d": 1.0}, pairs, P.Z,
+                cluster=lambda k: P.floor_plan(k[0]))
+    out["PlacesNine/drift/games"] = str(len({u for u, _ in pairs}))
+    out["PlacesNine/drift/diff"], out["PlacesNine/drift/ci"] = be.f3(c["diff"]), be.ci3(c["ci"])
+    be.check("#404 Qwen3.5-9B: the drift check as printed by the package", f"difference {B.fmt(c)}" in text, B.fmt(c))
+    return {B.task(u) for u in right}
+
+
+def short_four_part(be, out, right9):
+    """#404 on Qwen3-4B, laboratory run SHORT-4B: bare rule, rule and places, two walkthroughs, no memory."""
+    L = load("aamr_short4b_check", f"{SHORT4}/check.py")
+    d = L.load()
+    conds = {"none": L.NONE, "rule": L.RULE, "ruleplaces": L.PLACES, "retrievedtask": L.EXAMPLES}
+    out["ShortFour/n"] = str(len(d))
+    for k, c in conds.items():
+        out[f"ShortFour/won/{k}"] = str(sum(L.wins(d, c, 20).values()))
+        out[f"ShortFour/T50/won/{k}"] = str(sum(L.wins(d, c, 50).values()))
+
+    def contrast(x, y, z):
+        ts = sorted(x)
+        m, lo, hi, b, c = L.newcombe([x[t] for t in ts], [y[t] for t in ts], z)
+        e = z * L.room_error(x, y)
+        return m, [min(lo, m - e), max(hi, m + e)], b, c
+
+    for name, (x, y, limit) in (("t1", (L.PLACES, L.RULE, 20)), ("t2", (L.PLACES, L.EXAMPLES, 50))):
+        xw, yw = L.wins(d, x, limit), L.wins(d, y, limit)
+        m, ci, b, c = contrast(xw, yw, L.Z2)
+        out[f"ShortFour/{name}/diff"], out[f"ShortFour/{name}/ci"] = be.f3(m), be.ci3(ci)
+        out[f"ShortFour/{name}/wl"] = f"{b}/{c}"
+        be.check(f"#404 Qwen3-4B (SHORT-4B): test {name[1]} as computed by the laboratory's check.py",
+                 L.compare(xw, yw, L.Z2) == f"{100*m:+.1f} points [{100*ci[0]:+.1f}, {100*ci[1]:+.1f}]  {b}/{c}",
+                 L.compare(xw, yw, L.Z2))
+    for part, v in (("yes", "1"), ("no", "0")):
+        keep = (lambda g, v=v: g[L.NONE]["list_right"] == v)
+        out[f"ShortFour/list/{part}/n"] = str(sum(map(keep, d.values())))
+        for k, c in (("rule", L.RULE), ("ruleplaces", L.PLACES)):
+            out[f"ShortFour/list/{part}/{k}"] = str(sum(L.wins(d, c, 20, keep).values()))
+    be.check("#404: the list of places is right in the same games for both models",
+             {t for t, g in d.items() if g[L.NONE]["list_right"] == "1"} == right9, f"{len(right9)} games")
+
+
+def run(be):
+    out = {}
+    seeds_part(be, out)
+    masked_part(be, out)
+    right9 = places_nine_part(be, out)
+    short_four_part(be, out, right9)
+    be.check("#448: its games are the games of #403 whose place label differs between the seeds",
+             out["Masked/n"] == out["RuleSeeds/disc/n"], out["Masked/n"])
+    return out

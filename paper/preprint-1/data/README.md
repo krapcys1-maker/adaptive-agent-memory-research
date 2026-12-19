@@ -1,0 +1,78 @@
+# TextCraft addendum: which units share a target
+
+`textcraft_unit_targets.csv` adds one thing that the frozen packages do not contain: which two crafting targets each
+unit of the two compound TextCraft programs asks for. Without it the registered analysis of these programs cannot be
+recomputed. The frozen packages in `data/lab/` are unchanged.
+
+| Column | Meaning |
+|---|---|
+| `program` | laboratory program id |
+| `unit` | unit id, equal to the `unit` column of the package's `per_unit.csv` without its `<hash>~` prefix |
+| `target_1`, `target_2` | anonymous ids of the unit's two targets |
+
+The ids `t001` to `t111` replace the item names. They are numbered once over both programs, in the alphabetical order of
+the names. The order matters: the registered bootstrap sorts the targets before it draws, so another numbering would
+give slightly different intervals. The programs share no target (60 in COMPOUND-V1B, 51 in RT-SWAP-V1).
+
+The map was made from the unit files that the laboratory pinned before the measurement. Their SHA-256 values are in the
+`program` and `run` objects of each package's `knowledge.jsonl`:
+
+| Program | Package | SHA-256 of the source unit file |
+|---|---|---|
+| TEXTCRAFT-API-HAIKU-COMPOUND-V1B | `data/lab/autolab-textcraft-api-haiku-compound-v1b/` | `618050ac8f5321d1600b4d34b590473a9e616e5a7481f6e2246d51f95efbe585` |
+| TEXTCRAFT-API-HAIKU-RT-SWAP-V1 | `data/lab/autolab-textcraft-api-haiku-rt-swap-v1/` | `e9730a1aa274aca83f0ff8f12244efb0bc1241fb2c31e37a6a794b086e08f8fc` |
+
+The source files are public in `tools/api_studies/textcraft`. `python paper/preprint-1/scripts/check_target_map.py` checks
+their digests and rebuilds this map from them.
+
+Recompute the registered analysis with the standard library only:
+
+```bash
+python paper/preprint-1/scripts/textcraft_cluster.py
+```
+
+It writes `derived/textcraft_cluster.json`. `scripts/build_evidence.py` runs the same code.
+
+# ALFWorld games whose target object starts in two places
+
+`double_placement_games.csv` lists 17 of the 600 games of Appendix B2. They are left out in one sensitivity check.
+
+| Column | Meaning |
+|---|---|
+| `game` | game id, equal to the `unit` column of the packages' `per_unit.csv` without its `<hash>~` prefix |
+| `object` | type of the object that starts in two or more places |
+| `receptacles` | types of these places |
+| `game_sha256` | SHA-256 of the game's `game.tw-pddl` |
+
+Rule: in the initial state of the game file, an object of the goal's type has an `inReceptacle` fact for two or more
+receptacles, and at least one of them is of the goal's receptacle type. Picking the object up removes only one of these
+facts. The agent can then clean, heat or cool the object in its hand, and the goal is already satisfied. By the rules
+of the game this is a correct win. In all 17 games the reference solution in the game file ends with the clean, heat
+or cool command and never puts the object down. The list says nothing about how often the evaluated models won this way.
+
+Source: the `train` game files that `alfworld-download` installs in the folder `json_2.1.1` (archive
+`json_2.1.2_tw-pddl.zip`). To rebuild the list (standard library only):
+
+```bash
+python paper/preprint-1/scripts/double_placement.py --find "$ALFWORLD_DATA/json_2.1.1"
+```
+
+Without `--find` the script prints the three contrasts of Appendix B2 without these games.
+
+`double_placement_all_programs.csv` applies the same rule to all 1,163 `train` games of the paper's ALFWorld programs.
+It lists 32 games: the 17 above, 12 from V4, 2 from W2 and 1 from K0P. The extra column `programs` names the programs
+that use each game. `--find-all` rebuilds it. The 100 `valid_seen` games of V3 were not checked.
+
+# Programs that stopped before measuring
+
+`stopped_programs.csv` lists the programs of this line that the laboratory registered and stopped before any game had a
+recorded outcome. It is copied from the laboratory's private program record. The reasons are summaries in English.
+
+| Column | Meaning |
+|---|---|
+| `program` | laboratory program id |
+| `registered_utc`, `stopped_utc` | time of the registration and of the last stop decision |
+| `stage` | `instrument review`, `plan review` (reviewer and auditor roles) or `coordinator` (the coordinator agent) |
+| `reason` | why it stopped |
+| `followed_by` | the next program of the same series |
+| `program_record`, `stop_record` | identifiers of the two objects in the laboratory's record |

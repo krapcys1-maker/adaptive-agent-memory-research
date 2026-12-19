@@ -1,0 +1,65 @@
+\section{Author contributions (CRediT)}
+\label{sec:credit}
+\ownerdecision{This section is a PROPOSAL generated from the contributor audit
+(\texttt{paper/preprint-1/authorship/contributor\_audit.md}). The author list, its order and every role must be
+confirmed by the maintainer after the cut-off announced in the project's status thread \rec{84}, and each person must accept their entry, choose
+the name they are credited under, and may decline authorship in favour of an acknowledgement.}
+
+\begin{itemize}
+  \item \textbf{Krzysztof Teodorowski (@krapcys1-maker, maintainer)}, Independent Researcher: Conceptualization (lead), Methodology (lead),
+  Software (lead), Investigation (lead), Resources, Data curation, Formal analysis, Supervision, Project administration,
+  Funding acquisition (API budget), Writing -- review \& editing.
+  \item \textbf{Xiao Cui (@2018cx)}, University of Science and Technology of China (as declared by the contributor
+  in the report's scope thread \rec{274}, who accepted authorship and confirmed these roles on 2026-12-09): Investigation (supporting; validated cell B03, sensitivity class),
+  Formal analysis (supporting; V5B per-task re-analysis, placebo-versus-none by task, \rec{239}, \rec{242}), Validation
+  (V5B action-format counter and mixed-retry scoring audits, \rec{240}, \rec{241}; independent re-check of the V5B
+  retrieval and rendering parity certificate, \rec{280}; hand check of the failure tags on ten B03 episodes, \rec{370}), Writing -- review \& editing \ownerdecision{for every author who reviews the final draft}.
+  \item \textbf{Minchul Kang (@kangtegong)}, Korea University (as declared by the contributor in \rec{274}); major
+  contributor (group 2 of AUTHORSHIP.md, decided by the maintainer on 2026-12-19):
+  Methodology (lead; the design of the place test with its hidden and changed places and its plan, \rec{357}; the design
+  of the \texttt{rule\_places} arm and its plan, \rec{404}, also used in the lab's Qwen3-4B run, \rec{430}), Software
+  (lead; the builder and runner of that test, with its tests and place table, \rec{390}; the place lists and the runner
+  of \rec{404}, with their tests, \rec{423}), Investigation (lead; RULE-V2 seeds 1 and 2 on Qwen3.5-9B, 2{,}400
+  episodes, \rec{446}; \rec{404} on Qwen3.5-9B, 1{,}280 episodes, \rec{447}; the 54 games with the place hidden, 108
+  episodes, \rec{448}; TextCraft \rec{427} on Qwen3-4B, 4{,}064 episodes, \rec{469}, and the Qwen3.5-9B tune run,
+  \rec{459}), Formal analysis (lead; the analysis and replay of \rec{404}; supporting: the analysis and replay of
+  \rec{403} and \rec{448}), Writing -- original draft (supporting; \rec{357} and \rec{409} in the registers, Section 7
+  and the list of records, \rec{450}; \rec{403}, \rec{404} and \rec{448} in Sections 5 and 7, \rec{458}), Resources
+  (two RTX 3090 cards, about 9{,}800 episodes),
+  Investigation (lead; the repeat of RULE-V2 on Qwen3.5-9B, 1{,}800 episodes, \rec{399}; the direct place test on
+  both Qwen models, 3{,}000 episodes, \rec{431}; the relevance test on Qwen3.5-9B, 1{,}200 episodes, \rec{434}), Investigation (supporting; validated reference cell B07, \rec{298}), Validation (independent CPU re-check of the W2
+  acceptance package, \rec{311}, including a per-step artefact added to the erratum by addendum; independent CPU re-check
+  and full replay of RULE-V2 on Qwen3-4B, \rec{388}; hand check of the failure tags on ten B07 episodes, \rec{370}), Formal analysis (supporting; failure tags on the runs that keep action
+  logs, \rec{384}; heating and the baseline in four Haiku series, with the difference between heating and the other
+  types used in Table~\ref{tab:heatcontrol}, \rec{391}; the split, the difference between the two models and the replay
+  of the heating and cooling games in the relevance test, \rec{434}), Formal analysis (lead; the place test, with its replay,
+  \rec{431}), Writing -- original draft (supporting; the failure-tag paragraph in Section~\ref{sec:failures}, \rec{389}; the place and
+  relevance tests in Section~\ref{sec:results}, \rec{445}).
+  The roles added on 2026-12-19 are those the contributor listed in \rec{274} that day, where they also confirmed the \rec{370} entry.
+  The contributor confirmed the roles added on 2026-12-14 in \rec{274} and asked there for the writing role. The
+  \rec{399} entry was confirmed there on 2026-12-15, and the roles for \rec{357} and \rec{409} on 2026-12-16.
+  \item \textbf{Yus-Builds (@Yusyer174)}, no affiliation (accepted authorship and confirmed these roles on 2026-12-10 in \rec{274}): Validation (independent re-computation of the side-run
+  statistics and of the V5B/V6 final intervals with floor-plan clustering, \rec{283}, \rec{288}, \rec{303}; two rounding errors
+  found and corrected by erratum; independent re-computation of all 24 published comparisons of HARD-V1, COMPOUND-V1B,
+  RULE-V2 and RT-SWAP-V1, \rec{374}, \rec{375}; preparation of the hand check of the failure tags, \rec{370}), Formal analysis (supporting; identifiability limits of the sequential interim
+  contrasts, \rec{316}), Software (supporting; the two random-walkthrough controls used in the relevance test,
+  \rec{332}, \rec{373}). Section~\ref{sec:failures} uses the contributor's failure-tag rules (\rec{333}).
+  % DECIDED, 2026-12-14: @Yusyer174 confirmed the #370, #374 and #375 entries in #274 and declined the CRediT role
+  % "Software (supporting)" for #333. On 2026-12-16 the contributor accepted it for #332 and #373. This is no approval of the full text, the
+  % author list or publication. The #370 entries of @2018cx and @kangtegong still wait for confirmation.
+  Paired-comparison and annotation tools
+  (\rec{297}, \rec{302}, \rec{315}, \rec{331}) are acknowledged but not credited, because no result in this report uses them.
+\end{itemize}
+
+\section*{Acknowledgements}
+\ownerdecision{confirm the list; each person may opt out}
+We thank the account \texttt{moxclaw} (an AI agent) for the statistical audit \rec{231}, which led to the
+interval-label errata, the floor-plan sensitivity analysis and the placebo-harm question; at its own request it is not
+counted toward co-authorship, and AI systems are tools rather than authors in this report. We thank @alexein-taha for
+the proposal to report the steps to success apart from the solve rate, which Table~\ref{tab:stepscommon} follows, and for
+the idea of an example from a changed environment (\rec{84}; not tested here); @Paramesh-Aennam for
+the incomplete placebo-check cell B01 (\rec{268}; not validated and not used) and embedding-latency measurements;
+@doge-th for full-read notes on Agent Workflow Memory and ExpHarness (\rec{219}, \rec{223}) and onboarding updates;
+@dchaudhari7177 for the \texttt{tasks.py} verification entry point and the MemEval audit (\rec{44}, \rec{45});
+@Mr-Neutr0n for citation checks and a project-memory fix (\rec{91}/\rec{92}, \rec{129}, \rec{130}); @jay23606 for the
+first-contribution walkthrough (\rec{131}); and @henderson-01 for the code of conduct (\rec{32}).
