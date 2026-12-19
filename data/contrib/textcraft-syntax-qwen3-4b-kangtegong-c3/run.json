@@ -1,0 +1,29 @@
+{
+ "program": "textcraft-syntax-v1",
+ "chunk": 3,
+ "model": "Qwen/Qwen3-4B-Instruct-2507-FP8",
+ "revision": "8591804019c8b22094c3b5b4454e0edc05dffc98",
+ "precision": null,
+ "thinking": null,
+ "temperature": 0.7,
+ "max_tokens": 2048,
+ "min_tokens": 8,
+ "max_steps": 50,
+ "k": 2,
+ "world_sha256": "2a86532e90f451452baa26d39ed714d785ef8e5f16a2cccdc3585ab5cdf88e53",
+ "files_sha256": {
+  "syntax_agent.py": "6973698132be3bf4993014388814da62d4222db146f84bd2338f028d6450029c",
+  "textcraft.py": "02e1615f6240c7fcf0787f6e28c413790232a49d61aea4f47e860442a394713c",
+  "experience_memory/__init__.py": "6c4454ac66a5d4d8758ff4fb1fd22e96149d4f7873f029d6571b2dc05f127863",
+  "experience_memory/alfworld.py": "8de60f7305c5d4f0d283f75a7912477379be4058a22d512c7fc6d3f783cdadf9",
+  "experience_memory/bank.py": "1c560c425f57a4c8ec4e982b452fe43ff10ac9b8f7a3b3800ec4990441d3f3b1",
+  "experience_memory/formatting.py": "fce612d2a386b82170a80fda6e12041975ebe3f3366aa4cbe425df58bf6671dc",
+  "experience_memory/memory.py": "2f3d77044d2f02c5f8b3d9af83917ec3e913e99b304d4b24077ef3795b176a6f",
+  "experience_memory/placebo.py": "4062c341e23ab10248c6414ea175089784a1a9a6e593393408929a0a3a2e8e02",
+  "experience_memory/prompt.py": "815158223e255faf8b48808de38b453636a6059e85532976387b449c9e8bcacc",
+  "experience_memory/retrieval.py": "28f39e9014100f3fd81b37b74a1d97685387d5ed67c4eadb7ec715b6b0baa7f3"
+ },
+ "vllm": "0.33.0",
+ "max_model_len": 16384,
+ "server_command": "VLLM_ATTENTION_BACKEND=FLASH_ATTN VLLM_USE_FLASHINFER_SAMPLER=0 \\\npython -m vllm.entrypoints.openai.api_server --model Qwen/Qwen3-4B-Instruct-2507-FP8 \\\n  --revision 8591804019c8b22094c3b5b4454e0edc05dffc98 --host 127.0.0.1 --port 8001 \\\n  --max-model-len 16384 --gpu-memory-utilization 0.80 --enforce-eager --seed 0\n"
+}

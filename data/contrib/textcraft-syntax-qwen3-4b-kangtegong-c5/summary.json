@@ -1,0 +1,777 @@
+{
+ "episodes": 508,
+ "conditions": {
+  "none": {
+   "solved": "104/127",
+   "solved_by_crafting_stages": {
+    "1": "32/36",
+    "2": "52/57",
+    "3": "20/32",
+    "4": "0/2"
+   },
+   "solved_if_target_comes_in_batches": "48/61",
+   "solved_if_target_comes_single": "56/66",
+   "solved_if_memory_shows_a_needed_step": "50/60",
+   "solved_if_memory_shows_none": "54/67",
+   "accepted_craft_in_first_five_steps": 87,
+   "lost_by_main_cause": {
+    "an item that does not exist": 7,
+    "wrong spelling of a name": 4,
+    "right recipe, ingredients missing": 3,
+    "tried to get an item that must be crafted": 2,
+    "looked at the inventory": 2,
+    "an invented or other recipe": 2,
+    "right recipe, wrong amount": 1,
+    "no command in the answer": 1,
+    "several items in one get": 1
+   },
+   "commands_with_invented_items": 0,
+   "refused_per_step": 0.5047,
+   "cut_off_per_step": 0.0713,
+   "untagged_not_cut_off_per_step": 0.0005,
+   "mean_steps": 15.9134
+  },
+  "placebo": {
+   "solved": "101/127",
+   "solved_by_crafting_stages": {
+    "1": "34/36",
+    "2": "48/57",
+    "3": "19/32",
+    "4": "0/2"
+   },
+   "solved_if_target_comes_in_batches": "50/61",
+   "solved_if_target_comes_single": "51/66",
+   "solved_if_memory_shows_a_needed_step": "44/60",
+   "solved_if_memory_shows_none": "57/67",
+   "accepted_craft_in_first_five_steps": 86,
+   "lost_by_main_cause": {
+    "an item that does not exist": 8,
+    "right recipe, ingredients missing": 5,
+    "wrong spelling of a name": 4,
+    "right recipe, wrong amount": 3,
+    "an invented or other recipe": 3,
+    "tried to get an item that must be crafted": 1,
+    "several items in one get": 1,
+    "looked at the inventory": 1
+   },
+   "commands_with_invented_items": 0,
+   "refused_per_step": 0.5802,
+   "cut_off_per_step": 0.0831,
+   "untagged_not_cut_off_per_step": 0.0092,
+   "mean_steps": 17.1417
+  },
+  "syntax_hint": {
+   "solved": "118/127",
+   "solved_by_crafting_stages": {
+    "1": "35/36",
+    "2": "53/57",
+    "3": "29/32",
+    "4": "1/2"
+   },
+   "solved_if_target_comes_in_batches": "55/61",
+   "solved_if_target_comes_single": "63/66",
+   "solved_if_memory_shows_a_needed_step": "55/60",
+   "solved_if_memory_shows_none": "63/67",
+   "accepted_craft_in_first_five_steps": 96,
+   "lost_by_main_cause": {
+    "right recipe, ingredients missing": 3,
+    "an invented or other recipe": 3,
+    "wrong spelling of a name": 2,
+    "no command in the answer": 1
+   },
+   "commands_with_invented_items": 0,
+   "refused_per_step": 0.4331,
+   "cut_off_per_step": 0.1091,
+   "untagged_not_cut_off_per_step": 0.0057,
+   "mean_steps": 13.7087
+  },
+  "experience_memory": {
+   "solved": "118/127",
+   "solved_by_crafting_stages": {
+    "1": "33/36",
+    "2": "56/57",
+    "3": "29/32",
+    "4": "0/2"
+   },
+   "solved_if_target_comes_in_batches": "57/61",
+   "solved_if_target_comes_single": "61/66",
+   "solved_if_memory_shows_a_needed_step": "58/60",
+   "solved_if_memory_shows_none": "60/67",
+   "accepted_craft_in_first_five_steps": 106,
+   "lost_by_main_cause": {
+    "no command in the answer": 3,
+    "right recipe, ingredients missing": 2,
+    "wrong spelling of a name": 2,
+    "right recipe, wrong amount": 1,
+    "looked at the inventory": 1
+   },
+   "commands_with_invented_items": 0,
+   "refused_per_step": 0.4729,
+   "cut_off_per_step": 0.1062,
+   "untagged_not_cut_off_per_step": 0.0014,
+   "mean_steps": 11.3386
+  }
+ },
+ "cut_off_per_step": {
+  "none": 0.0713,
+  "placebo": 0.0831,
+  "syntax_hint": 0.1091,
+  "experience_memory": 0.1062,
+  "experience_memory - syntax_hint": -0.0029,
+  "syntax_hint - placebo": 0.026,
+  "experience_memory - placebo": 0.0231,
+  "syntax_hint - none": 0.0379,
+  "experience_memory - none": 0.035,
+  "placebo - none": 0.0119
+ },
+ "failed_starts": {},
+ "interrupted_starts": 0,
+ "lost_games": [
+  {
+   "cond": "experience_memory",
+   "target": "brick stairs",
+   "useless_steps": {
+    "right recipe, ingredients missing": 33,
+    "wrong spelling of a name": 5,
+    "an invented or other recipe": 3,
+    "looked at the inventory": 2,
+    "no command in the answer": 2
+   }
+  },
+  {
+   "cond": "experience_memory",
+   "target": "brown banner",
+   "useless_steps": {
+    "wrong spelling of a name": 40,
+    "looked at the inventory": 4,
+    "no command in the answer": 2
+   }
+  },
+  {
+   "cond": "experience_memory",
+   "target": "brown dye",
+   "useless_steps": {
+    "wrong spelling of a name": 46,
+    "looked at the inventory": 4
+   }
+  },
+  {
+   "cond": "experience_memory",
+   "target": "cyan concrete powder",
+   "useless_steps": {
+    "right recipe, ingredients missing": 21,
+    "tried to get an item that must be crafted": 19,
+    "no command in the answer": 4,
+    "right recipe, wrong amount": 2
+   }
+  },
+  {
+   "cond": "experience_memory",
+   "target": "jack o lantern",
+   "useless_steps": {
+    "right recipe, wrong amount": 30,
+    "no command in the answer": 5,
+    "right recipe, ingredients missing": 3,
+    "wrong spelling of a name": 1
+   }
+  },
+  {
+   "cond": "experience_memory",
+   "target": "lodestone",
+   "useless_steps": {
+    "no command in the answer": 33,
+    "right recipe, ingredients missing": 2,
+    "right recipe, wrong amount": 1,
+    "an invented or other recipe": 1
+   }
+  },
+  {
+   "cond": "experience_memory",
+   "target": "purple banner",
+   "useless_steps": {
+    "no command in the answer": 15,
+    "right recipe, ingredients missing": 5,
+    "right recipe, wrong amount": 2
+   }
+  },
+  {
+   "cond": "experience_memory",
+   "target": "red sandstone slab",
+   "useless_steps": {
+    "no command in the answer": 16,
+    "right recipe, ingredients missing": 7,
+    "right recipe, wrong amount": 6,
+    "an invented or other recipe": 5,
+    "looked at the inventory": 1
+   }
+  },
+  {
+   "cond": "experience_memory",
+   "target": "sandstone slab",
+   "useless_steps": {
+    "looked at the inventory": 27,
+    "right recipe, wrong amount": 6,
+    "no command in the answer": 5,
+    "an invented or other recipe": 2,
+    "right recipe, ingredients missing": 2
+   }
+  },
+  {
+   "cond": "none",
+   "target": "activator rail",
+   "useless_steps": {
+    "an item that does not exist": 33,
+    "no command in the answer": 5,
+    "looked at the inventory": 4,
+    "several items in one get": 1,
+    "right recipe, ingredients missing": 1
+   }
+  },
+  {
+   "cond": "none",
+   "target": "brick stairs",
+   "useless_steps": {
+    "an invented or other recipe": 24,
+    "looked at the inventory": 15,
+    "tried to get an item that must be crafted": 4
+   }
+  },
+  {
+   "cond": "none",
+   "target": "brown dye",
+   "useless_steps": {
+    "wrong spelling of a name": 35,
+    "looked at the inventory": 15
+   }
+  },
+  {
+   "cond": "none",
+   "target": "chiseled stone bricks",
+   "useless_steps": {
+    "an invented or other recipe": 41,
+    "wrong spelling of a name": 2,
+    "right recipe, wrong amount": 2
+   }
+  },
+  {
+   "cond": "none",
+   "target": "cut red sandstone slab",
+   "useless_steps": {
+    "right recipe, ingredients missing": 18,
+    "right recipe, wrong amount": 13,
+    "no command in the answer": 3
+   }
+  },
+  {
+   "cond": "none",
+   "target": "cyan concrete powder",
+   "useless_steps": {
+    "an item that does not exist": 32,
+    "right recipe, ingredients missing": 13,
+    "looked at the inventory": 2,
+    "no command in the answer": 1
+   }
+  },
+  {
+   "cond": "none",
+   "target": "detector rail",
+   "useless_steps": {
+    "several items in one get": 43,
+    "an item that does not exist": 3,
+    "looked at the inventory": 1,
+    "no command in the answer": 1
+   }
+  },
+  {
+   "cond": "none",
+   "target": "end stone brick wall",
+   "useless_steps": {
+    "looked at the inventory": 40,
+    "wrong spelling of a name": 9
+   }
+  },
+  {
+   "cond": "none",
+   "target": "fishing rod",
+   "useless_steps": {
+    "an item that does not exist": 35,
+    "looked at the inventory": 10,
+    "no command in the answer": 2
+   }
+  },
+  {
+   "cond": "none",
+   "target": "gray stained glass pane",
+   "useless_steps": {
+    "right recipe, ingredients missing": 19,
+    "right recipe, wrong amount": 19,
+    "no command in the answer": 4
+   }
+  },
+  {
+   "cond": "none",
+   "target": "iron trapdoor",
+   "useless_steps": {
+    "an item that does not exist": 24,
+    "looked at the inventory": 21,
+    "no command in the answer": 1
+   }
+  },
+  {
+   "cond": "none",
+   "target": "lime stained glass",
+   "useless_steps": {
+    "an item that does not exist": 29,
+    "looked at the inventory": 9,
+    "no command in the answer": 7
+   }
+  },
+  {
+   "cond": "none",
+   "target": "lodestone",
+   "useless_steps": {
+    "an item that does not exist": 19,
+    "no command in the answer": 11,
+    "an invented or other recipe": 9,
+    "looked at the inventory": 2,
+    "tried to get an item that must be crafted": 1
+   }
+  },
+  {
+   "cond": "none",
+   "target": "melon",
+   "useless_steps": {
+    "wrong spelling of a name": 37,
+    "looked at the inventory": 12,
+    "no command in the answer": 1
+   }
+  },
+  {
+   "cond": "none",
+   "target": "pink carpet",
+   "useless_steps": {
+    "right recipe, ingredients missing": 16,
+    "an invented or other recipe": 9,
+    "no command in the answer": 8,
+    "tried to get an item that must be crafted": 4,
+    "right recipe, wrong amount": 1
+   }
+  },
+  {
+   "cond": "none",
+   "target": "purple banner",
+   "useless_steps": {
+    "no command in the answer": 24,
+    "right recipe, ingredients missing": 6,
+    "right recipe, wrong amount": 1
+   }
+  },
+  {
+   "cond": "none",
+   "target": "rabbit stew",
+   "useless_steps": {
+    "an item that does not exist": 23,
+    "right recipe, wrong amount": 9,
+    "looked at the inventory": 7,
+    "no command in the answer": 5,
+    "right recipe, ingredients missing": 1
+   }
+  },
+  {
+   "cond": "none",
+   "target": "sandstone slab",
+   "useless_steps": {
+    "tried to get an item that must be crafted": 21,
+    "looked at the inventory": 9,
+    "an invented or other recipe": 6,
+    "right recipe, wrong amount": 1,
+    "no command in the answer": 1
+   }
+  },
+  {
+   "cond": "none",
+   "target": "spruce button",
+   "useless_steps": {
+    "wrong spelling of a name": 46,
+    "looked at the inventory": 1,
+    "other command": 1
+   }
+  },
+  {
+   "cond": "none",
+   "target": "warped button",
+   "useless_steps": {
+    "wrong spelling of a name": 24,
+    "an invented or other recipe": 5,
+    "right recipe, wrong amount": 3,
+    "no command in the answer": 2,
+    "looked at the inventory": 1,
+    "tried to get an item that must be crafted": 1,
+    "right recipe, ingredients missing": 1
+   }
+  },
+  {
+   "cond": "none",
+   "target": "warped sign",
+   "useless_steps": {
+    "right recipe, wrong amount": 20,
+    "no command in the answer": 4,
+    "an invented or other recipe": 4
+   }
+  },
+  {
+   "cond": "none",
+   "target": "warped stairs",
+   "useless_steps": {
+    "tried to get an item that must be crafted": 33,
+    "looked at the inventory": 9,
+    "no command in the answer": 1,
+    "wrong spelling of a name": 1
+   }
+  },
+  {
+   "cond": "none",
+   "target": "yellow carpet",
+   "useless_steps": {
+    "looked at the inventory": 24,
+    "wrong spelling of a name": 20,
+    "no command in the answer": 2
+   }
+  },
+  {
+   "cond": "placebo",
+   "target": "acacia button",
+   "useless_steps": {
+    "wrong spelling of a name": 36,
+    "looked at the inventory": 8,
+    "no command in the answer": 2
+   }
+  },
+  {
+   "cond": "placebo",
+   "target": "blast furnace",
+   "useless_steps": {
+    "an item that does not exist": 39,
+    "no command in the answer": 4,
+    "looked at the inventory": 4
+   }
+  },
+  {
+   "cond": "placebo",
+   "target": "brick stairs",
+   "useless_steps": {
+    "right recipe, ingredients missing": 41,
+    "looked at the inventory": 3,
+    "tried to get an item that must be crafted": 1,
+    "right recipe, wrong amount": 1
+   }
+  },
+  {
+   "cond": "placebo",
+   "target": "brown banner",
+   "useless_steps": {
+    "several items in one get": 48,
+    "wrong spelling of a name": 2
+   }
+  },
+  {
+   "cond": "placebo",
+   "target": "brown dye",
+   "useless_steps": {
+    "wrong spelling of a name": 36,
+    "looked at the inventory": 12,
+    "no command in the answer": 2
+   }
+  },
+  {
+   "cond": "placebo",
+   "target": "brown wool",
+   "useless_steps": {
+    "an invented or other recipe": 30,
+    "looked at the inventory": 7,
+    "wrong spelling of a name": 5,
+    "no command in the answer": 1
+   }
+  },
+  {
+   "cond": "placebo",
+   "target": "cut red sandstone slab",
+   "useless_steps": {
+    "right recipe, ingredients missing": 32,
+    "right recipe, wrong amount": 9,
+    "no command in the answer": 4
+   }
+  },
+  {
+   "cond": "placebo",
+   "target": "cyan concrete powder",
+   "useless_steps": {
+    "tried to get an item that must be crafted": 42,
+    "no command in the answer": 3,
+    "right recipe, ingredients missing": 2,
+    "looked at the inventory": 1
+   }
+  },
+  {
+   "cond": "placebo",
+   "target": "diamond chestplate",
+   "useless_steps": {
+    "an item that does not exist": 37,
+    "looked at the inventory": 6,
+    "an invented or other recipe": 5
+   }
+  },
+  {
+   "cond": "placebo",
+   "target": "fishing rod",
+   "useless_steps": {
+    "an item that does not exist": 34,
+    "no command in the answer": 8,
+    "looked at the inventory": 2,
+    "right recipe, ingredients missing": 1,
+    "wrong spelling of a name": 1,
+    "tried to get an item that must be crafted": 1
+   }
+  },
+  {
+   "cond": "placebo",
+   "target": "gray stained glass pane",
+   "useless_steps": {
+    "right recipe, ingredients missing": 16,
+    "right recipe, wrong amount": 3,
+    "no command in the answer": 3
+   }
+  },
+  {
+   "cond": "placebo",
+   "target": "jack o lantern",
+   "useless_steps": {
+    "an invented or other recipe": 15,
+    "no command in the answer": 12,
+    "right recipe, wrong amount": 6,
+    "looked at the inventory": 2,
+    "right recipe, ingredients missing": 1
+   }
+  },
+  {
+   "cond": "placebo",
+   "target": "lime concrete powder",
+   "useless_steps": {
+    "an item that does not exist": 38,
+    "right recipe, ingredients missing": 6,
+    "no command in the answer": 2,
+    "looked at the inventory": 1
+   }
+  },
+  {
+   "cond": "placebo",
+   "target": "lime stained glass",
+   "useless_steps": {
+    "an item that does not exist": 40,
+    "looked at the inventory": 4,
+    "no command in the answer": 3,
+    "right recipe, ingredients missing": 1
+   }
+  },
+  {
+   "cond": "placebo",
+   "target": "lodestone",
+   "useless_steps": {
+    "an item that does not exist": 16,
+    "no command in the answer": 12,
+    "an invented or other recipe": 10,
+    "looked at the inventory": 2,
+    "tried to get an item that must be crafted": 1
+   }
+  },
+  {
+   "cond": "placebo",
+   "target": "orange bed",
+   "useless_steps": {
+    "wrong spelling of a name": 36,
+    "looked at the inventory": 3,
+    "several items in one get": 2,
+    "no command in the answer": 1
+   }
+  },
+  {
+   "cond": "placebo",
+   "target": "orange stained glass pane",
+   "useless_steps": {
+    "right recipe, wrong amount": 34,
+    "no command in the answer": 4,
+    "looked at the inventory": 2,
+    "right recipe, ingredients missing": 1
+   }
+  },
+  {
+   "cond": "placebo",
+   "target": "pink banner",
+   "useless_steps": {
+    "right recipe, ingredients missing": 16,
+    "no command in the answer": 9,
+    "right recipe, wrong amount": 9
+   }
+  },
+  {
+   "cond": "placebo",
+   "target": "prismarine brick slab",
+   "useless_steps": {
+    "right recipe, wrong amount": 11,
+    "no command in the answer": 4,
+    "looked at the inventory": 1,
+    "right recipe, ingredients missing": 1
+   }
+  },
+  {
+   "cond": "placebo",
+   "target": "purple banner",
+   "useless_steps": {
+    "right recipe, wrong amount": 22,
+    "no command in the answer": 11,
+    "right recipe, ingredients missing": 3
+   }
+  },
+  {
+   "cond": "placebo",
+   "target": "purpur stairs",
+   "useless_steps": {
+    "looked at the inventory": 18,
+    "wrong spelling of a name": 11,
+    "no command in the answer": 8,
+    "right recipe, wrong amount": 2,
+    "an invented or other recipe": 1
+   }
+  },
+  {
+   "cond": "placebo",
+   "target": "rabbit stew",
+   "useless_steps": {
+    "an item that does not exist": 33,
+    "looked at the inventory": 16,
+    "right recipe, ingredients missing": 1
+   }
+  },
+  {
+   "cond": "placebo",
+   "target": "spruce button",
+   "useless_steps": {
+    "wrong spelling of a name": 47,
+    "looked at the inventory": 1
+   }
+  },
+  {
+   "cond": "placebo",
+   "target": "warped button",
+   "useless_steps": {
+    "an invented or other recipe": 19,
+    "looked at the inventory": 11,
+    "no command in the answer": 8,
+    "right recipe, ingredients missing": 3
+   }
+  },
+  {
+   "cond": "placebo",
+   "target": "warped sign",
+   "useless_steps": {
+    "an item that does not exist": 42,
+    "no command in the answer": 3,
+    "an invented or other recipe": 2
+   }
+  },
+  {
+   "cond": "placebo",
+   "target": "yellow carpet",
+   "useless_steps": {
+    "right recipe, ingredients missing": 17,
+    "no command in the answer": 7,
+    "right recipe, wrong amount": 3
+   }
+  },
+  {
+   "cond": "syntax_hint",
+   "target": "brick stairs",
+   "useless_steps": {
+    "right recipe, ingredients missing": 37,
+    "looked at the inventory": 2,
+    "tried to get an item that must be crafted": 1,
+    "no command in the answer": 1
+   }
+  },
+  {
+   "cond": "syntax_hint",
+   "target": "brown banner",
+   "useless_steps": {
+    "an invented or other recipe": 15,
+    "no command in the answer": 11,
+    "wrong spelling of a name": 3,
+    "right recipe, ingredients missing": 3,
+    "looked at the inventory": 1
+   }
+  },
+  {
+   "cond": "syntax_hint",
+   "target": "brown wool",
+   "useless_steps": {
+    "wrong spelling of a name": 45,
+    "looked at the inventory": 3
+   }
+  },
+  {
+   "cond": "syntax_hint",
+   "target": "cyan concrete powder",
+   "useless_steps": {
+    "right recipe, ingredients missing": 24,
+    "no command in the answer": 9,
+    "looked at the inventory": 3,
+    "right recipe, wrong amount": 1
+   }
+  },
+  {
+   "cond": "syntax_hint",
+   "target": "end stone brick wall",
+   "useless_steps": {
+    "wrong spelling of a name": 23,
+    "looked at the inventory": 20,
+    "no command in the answer": 3,
+    "right recipe, ingredients missing": 1
+   }
+  },
+  {
+   "cond": "syntax_hint",
+   "target": "gray stained glass pane",
+   "useless_steps": {
+    "right recipe, ingredients missing": 41,
+    "right recipe, wrong amount": 2,
+    "no command in the answer": 2
+   }
+  },
+  {
+   "cond": "syntax_hint",
+   "target": "light blue stained glass pane",
+   "useless_steps": {
+    "an invented or other recipe": 44
+   }
+  },
+  {
+   "cond": "syntax_hint",
+   "target": "lodestone",
+   "useless_steps": {
+    "no command in the answer": 26,
+    "right recipe, wrong amount": 4,
+    "wrong spelling of a name": 3,
+    "an invented or other recipe": 1,
+    "right recipe, ingredients missing": 1
+   }
+  },
+  {
+   "cond": "syntax_hint",
+   "target": "red sandstone slab",
+   "useless_steps": {
+    "an invented or other recipe": 17,
+    "no command in the answer": 10,
+    "right recipe, wrong amount": 1
+   }
+  }
+ ]
+}
