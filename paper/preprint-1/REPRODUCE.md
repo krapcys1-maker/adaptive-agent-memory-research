@@ -23,7 +23,7 @@ Run from the repository root.
 # 1. Recompute every number, table and figure from the published packages, and cross-check them against the
 #    laboratory's own result objects. Takes about 40 s on an idle machine.
 python paper/preprint-1/scripts/build_evidence.py
-#    Expected last line: "157/157 checks passed; outputs in paper/preprint-1"
+#    Expected last line: "214/214 checks passed; outputs in paper/preprint-1"
 
 # 2. Static checks on the LaTeX sources: undefined evidence keys, missing citations, unbalanced braces, stray
 #    control characters, unescaped underscores, references to undefined labels, and decimals typed by hand
@@ -52,6 +52,9 @@ pdflatex main && bibtex main && pdflatex main && pdflatex main
 | `split/*`, `models/*`, `bank/*`, `tab_qwen_rule.tex`, `tab_hint_split.tex` (section 5, RQ6) | `scripts/hint_split.py`, called by `build_evidence.py` | episode records and own banks of the two Qwen repeats, `tools/alfworld_ladder/v6/data/bank.jsonl`, `tools/alfworld_ladder/rule_v2/data/stale_pr_table.csv` |
 | `StaleFour/*`, `StaleNine/*`, `RelFour/*`, `RelNine/*`, `models/stale/*`, `models/rel/*`, `tab_stale.tex`, `tab_relevance.tex` (section 5, RQ6) | `scripts/place_tests.py`, called by `build_evidence.py` | `data/contrib/stale357-kangtegong-2026-12/`, `data/contrib/relevance-qwen35-9b-kangtegong/`, `data/lab/alfworld-relevance-v1/per_unit.csv`, `tools/alfworld_ladder/rule_v2/src/relevance_analysis.py`, `tools/alfworld_ladder/rule_v2/data/stale_pr_table.csv` |
 | `RuleSeeds/*`, `Masked/*`, `PlacesNine/*`, `ShortFour/*` (section 5, RQ6; section 7) | `scripts/seed_places.py`, called by `build_evidence.py` | `data/contrib/rulev2-qwen35-9b-kangtegong-seeds-1-2/`, `data/contrib/masked54-qwen35-9b-kangtegong/`, `data/contrib/places404-qwen35-9b-kangtegong/` (each with its `analysis.py`), `data/lab/alfworld-short-v1/` (with its `check.py`), `tools/alfworld_ladder/rule_v2/src/places_agent.py` |
+| `RuleSeedsFour/*`, `models/seeds/*` (section 5, RQ6; section 7) | `scripts/seed_places.py`, called by `build_evidence.py` | `data/contrib/rulev2-qwen3-4b-krapcys1-maker-seeds-1-2/` (with its `analysis.py`), seed 0 in `data/contrib/rulev2-qwen3-4b-krapcys1-maker-b1-15/` |
+| `ConfFour/*`, `ConfNine/*`, `Conf/*`, `models/conf/*`, `tab_confirm.tex`, `tab_confirm_wins.tex` (section 5, the confirmation) | `scripts/confirm_games.py`, called by `build_evidence.py` | `data/lab/alfworld-confirm-285-qwen3-4b/`, `data/lab/alfworld-confirm-285-qwen35-9b/` (each with its `check.py`), `tools/alfworld_ladder/rule_v2/data/confirm_blocks.csv` |
+| `Clear/*`, `Science/*` (section 5, RQ5) and `Syntax/*` (#427 and #459, not yet in the text) | `scripts/other_tasks.py`, called by `build_evidence.py` | `data/lab/textcraft-clear-v1/` (with its `check.py`), `data/lab/scienceworld-walkthrough-haiku-v1/`, `data/contrib/textcraft-syntax-qwen3-4b-kangtegong-c1/` to `-c8/`, `data/contrib/textcraft-syntax-qwen35-9b-kangtegong-tune/`; the intervals of `Clear/*` are read from the package README and repeated within 0.6 points |
 | `LoopV/*`, `repeat/*`, `tab_repeats.tex` (section 5, RQ5 and RQ6; section 6) | `scripts/repeated_runs.py`, called by `build_evidence.py` | `per_unit.csv` of SELFBANK-V1, RULE-V2, HARD-V1, EM7 and `data/lab/textcraft-loop-v1/` |
 | `derived/CHECKS.md` | `build_evidence.py` | our estimates compared with the laboratory's frozen result objects; EM7 bootstrap recomputation; protocol timing; the two Qwen repeats of RULE-V2 compared with their package READMEs |
 | `derived/replay_two_object_games.txt` | `scripts/replay_two_object_games.py` (needs `alfworld` and its train games) | the recorded actions of B07 L45 and L57, run again in the environment |

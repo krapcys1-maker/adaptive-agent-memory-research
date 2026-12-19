@@ -14,8 +14,10 @@ memory in ALFWorld and TextCraft*
 | `scripts/double_placement.py` | Appendix B2 without the games whose target object starts in two places; also rebuilds the list of these games |
 | `scripts/hint_split.py` | Exploratory split of the two Qwen repeats of RULE-V2, and the table that compares them |
 | `scripts/place_tests.py` | The place test of #357 and the random-walkthrough test of #409 on both Qwen models, and their two tables |
-| `scripts/seed_places.py` | Two more seeds of RULE-V2 on Qwen3.5-9B (#403), the 54 games with the place hidden (#448) and the card with one sentence about usual places on both Qwen models (#404) |
+| `scripts/seed_places.py` | Two more seeds of RULE-V2 on both Qwen models (#403), the 54 games with the place hidden (#448) and the card with one sentence about usual places on both Qwen models (#404) |
 | `data/` | Anonymised unit-to-target map of those programs and two lists of those games (Appendix B2; all ALFWorld programs), with descriptions |
+| `scripts/confirm_games.py` | The confirmation on 285 games that no earlier study had played, both Qwen models (#456), and its two tables |
+| `scripts/other_tasks.py` | TextCraft with a clearer message (#452), one sentence against remembered wins (#427) and ScienceWorld (#462) |
 | `scripts/check_manuscript.py` | Static checks on the sources |
 | `derived/` | `evidence.json` (all estimates) and `CHECKS.md` (cross-checks against the lab's result objects) |
 | `registers/claims_evidence.md` | Each claim, its evidence and its status, and the claims not made |

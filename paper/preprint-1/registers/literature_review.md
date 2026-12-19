@@ -334,3 +334,18 @@ None contributes observations to the pooled estimates.
 | kim2026bmem | [B-MEM](https://arxiv.org/abs/2612.16400) | Check skill applicability against inferred state. |
 | zhou2026spem | [SPEM](https://arxiv.org/abs/2610.26995) | Account for tokens and runtime of composed skills. |
 | teodorowski2026stale | [Tested, Empty, Built Anyway](https://doi.org/10.5281/zenodo.25143782) | Separate observations, acknowledgements and subsequent actions. This preprint covers a single synthetic task family. |
+
+## Supplement of 19 December 2026
+
+Added after a wider search (OpenAlex, arXiv, citations in both directions). The bibliography now has 87 entries.
+
+| BibTeX key | Source checked | Use in section 2 |
+|---|---|---|
+| liang2026upliftmem | [UpliftMem](https://arxiv.org/abs/2609.36805), method and tables | On `valid_unseen` an agent without memory scored above BM25 retrieval with Qwen3-8B. |
+| yuan2026rpms | [RPMS](https://arxiv.org/abs/2603.17831), full text | Hand-written rules above episodic memory, where every arm already had a demonstration. |
+| yang2026signalnoise | [Signal or Noise?](https://arxiv.org/abs/2608.23067), method and tables | An equally long irrelevant skill caused most of the loss in two of four models. |
+| wang2022scienceworld | [ScienceWorld](https://arxiv.org/abs/2203.07540), abstract page | The environment of the run in section 5. |
+
+Two sources already cited are now quoted with numbers: SkillRSI (placebo, a trajectory cut to the budget of a procedure, a
+random trajectory of the same type next to the procedure) and Gupta et al. (a random trajectory on AppWorld).
+No sentence says that a comparison of this paper is the first of its kind.
