@@ -62,6 +62,9 @@ The order follows AUTHORSHIP.md §3:
      #357 and #404, wrote their analyses, drafted parts of §5–§7). Comes first in this group.
    - Xiao Cui (2018cx): decided by the maintainer on 2026-12-19 in reply to the request in #274 (the V5B task-type
      analysis of #239, which the report uses to explain where the gain came from). Second in this group.
+   - Yus-Builds (Yusyer174): offered on 2026-12-19 in #274 (designed the two random controls #332 and #373, the arm the
+     relevance test and claim 3 of the 285-game confirmation stand on). Third in this group if accepted; otherwise
+     stays in group 3. **Waiting for the answer.**
 3. **Alphabetical**, by credited name once chosen; by login as a placeholder:
    - Yus-Builds (Yusyer174): **accepted** on 2026-12-10, credited name "Yus-Builds", no affiliation, and confirmed the
      proposed roles ([#274 comment](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/274#issuecomment-7586602156)).
@@ -71,7 +74,8 @@ The order follows AUTHORSHIP.md §3:
 
 Borderline: Paramesh-Aennam. Invited on 2026-12-09 through path 2, because the draft shows the counts of the merged
 cell B01 as an unvalidated sensitivity cell (`community/posted/INV-P.md`, comment in #268); path 1 applies only if the
-lab spot-check runs before the cut-off. The maintainer confirms at the cut-off.
+lab spot-check runs before the cut-off. **Decided by the maintainer on 2026-12-19: acknowledgement** (told in #274),
+with authorship still open if B01 is completed and validated before the cut-off.
 
 Cut-off: 2027-01-06 23:59 UTC, announced in #84 on 2026-12-09.
 
@@ -89,7 +93,7 @@ Changes after the reviewer roles (`registers/review_log.md`, A1–A14):
 - Yusyer174's Software role was removed because the report does not use the tools (A4); #283, #288, #303 and #316
   are now cited in the text where relied on, as are 2018cx's #242 and #280.
 - Writing – review & editing is to be given to every author who reviews the final draft (A8).
-- B01 (Paramesh-Aennam) stays an **owner decision** (A2): the table shows its counts as incomplete and not pooled;
+- B01 (Paramesh-Aennam): **decided 2026-12-19, acknowledgement** unless completed and validated before the cut-off (A2): the table shows its counts as incomplete and not pooled;
   whether that counts as reliance under path 2 is the maintainer's call. Path 1 is not offered, because lab GPU
   spot-checks are paused and the B01 card is off the reference configuration (A3).
 
