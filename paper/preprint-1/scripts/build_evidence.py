@@ -46,6 +46,7 @@ Z95 = 1.959964
 BOOT_REPS = 10000
 BOOT_SEED = 20261209
 PENDING = "PENDING"
+HORIZON = {"RepB": 30}  # last step of a recorded game in the Haiku ALFWorld programs; 50 in the others
 
 CHECKS: list[dict] = []
 
@@ -334,7 +335,8 @@ def analyse_program(p: dict) -> dict:
         out["floorplans"] = len({floor_plan(u) for u in units})
         out["types_present"] = len(bytype)
 
-    # Haiku: T* = 20 primary endpoint; solved within 50 steps from won_step (descriptive)
+    # Haiku: T* = 20 primary endpoint; solved by the end of the recorded game from won_step (descriptive). The game ended
+    # at 50 steps in three programs and at 30 in REP-T20-V1B, so the T50/ keys of RepB mean 30 steps (`horizon`).
     if rows and "won_step" in rows[0] and "t_star" in rows[0]:
         u50: dict[str, dict] = collections.defaultdict(dict)
         for r in rows:
@@ -347,6 +349,12 @@ def analyse_program(p: dict) -> dict:
             if c:
                 c50[f"{a}-{b}"] = {"diff": c["diff"], "ci95": c["ci95"], "n": c["n"]}
         out["contrasts50"] = c50
+        out["horizon"] = max(int(float(r["steps"])) for r in rows)
+        declared = {int(x) for x in re.findall(r'"max_steps":\s*(\d+)', open(
+            os.path.join(pkg, "knowledge.jsonl"), encoding="utf-8").read())}
+        check(f"{p['program']}: the longest recorded game is the step limit of the program",
+              declared <= {out["horizon"]} and out["horizon"] == HORIZON.get(p["key"], 50),
+              f"{out['horizon']} steps; max_steps in the package: {sorted(declared) or 'not stated'}")
 
     # TextCraft leakage strata (descriptive)
     if rows and "twin_recipe" in rows[0]:
@@ -751,8 +759,8 @@ def table_leakage(progs):
 
 
 def table_t50(progs):
-    lines = [HEADER, r"\begin{tabular}{@{}lllll@{}}", r"\toprule",
-             r"Program & Contrast & $T^\ast=20$ (primary) & $T=50$ (descriptive) & Ratio \\", r"\midrule"]
+    lines = [HEADER, r"\begin{tabular}{@{}lllrll@{}}", r"\toprule",
+             r"Program & Contrast & $T^\ast=20$ (primary) & Last step & By the last step (descriptive) & Ratio \\", r"\midrule"]
     for p in progs:
         if p.get("contrasts50"):
             for k in [f"{p['memory_arms'][0]}-placebo", f"{p['memory_arms'][0]}-none", "placebo-none"]:
@@ -761,7 +769,7 @@ def table_t50(progs):
                     ratio = f"{b['diff']/a['diff']:.2f}" if abs(a["diff"]) > 0.02 else "--"
                     x, y = k.split("-", 1)
                     lines.append(f"{tex_escape(p['program'])} & {arm(x)} $-$ {arm(y)} & {f3(a['diff'])} {ci3(a['ci95'])} & "
-                                 f"{f3(b['diff'])} {ci3(b['ci95'])} & {ratio} \\\\")
+                                 f"{p['horizon']} & {f3(b['diff'])} {ci3(b['ci95'])} & {ratio} \\\\")
     lines += [r"\bottomrule", r"\end{tabular}", ""]
     return "\n".join(lines)
 
@@ -1080,6 +1088,10 @@ def main():
 
     import seed_places  # Section 5: two more seeds of #403, the 54 games of #448 and #404 on both Qwen models
     extra.update(seed_places.run(sys.modules[__name__]))
+    import confirm_games  # Section 5: the 285-game confirmation of #456 on both Qwen models
+    extra.update(confirm_games.run(sys.modules[__name__]))
+    import other_tasks  # Section 5: TextCraft with a clearer message, #427 and ScienceWorld
+    extra.update(other_tasks.run(sys.modules[__name__]))
 
     import repeated_runs  # post hoc: contrasts averaged over repeated runs on the same tasks
     repeats = repeated_runs.run(sys.modules[__name__], progs)
@@ -1112,6 +1124,8 @@ def main():
     write(os.path.join(OUT_TABLES, "tab_stale.tex"), place_tests.table_stale(extra))
     write(os.path.join(OUT_TABLES, "tab_stopped.tex"), stopped_programs.table(sys.modules[__name__]))
     write(os.path.join(OUT_TABLES, "tab_relevance.tex"), place_tests.table_relevance(extra))
+    write(os.path.join(OUT_TABLES, "tab_confirm.tex"), confirm_games.table_claims(extra))
+    write(os.path.join(OUT_TABLES, "tab_confirm_wins.tex"), confirm_games.table_wins(extra))
     em = next(p for p in progs if p["key"] == "EMseven")["contrasts"]
     em = {f"EMseven/{k}/{x}": v for k, c in em.items() for x, v in (("diff", f3(c["diff"])), ("ci", ci3(c["ci95"])))}
     write(os.path.join(OUT_TABLES, "tab_repeats.tex"), repeated_runs.table({**repeats, **em}))
@@ -1129,6 +1143,7 @@ def main():
                                  consistency_analyses.input_files() + audit_supplement.input_files()
                                  + double_placement.input_files() + hint_split.input_files()
                                  + repeated_runs.input_files() + place_tests.input_files() + seed_places.input_files()
+                                 + confirm_games.input_files() + other_tasks.input_files()
                                  + stopped_programs.input_files()},
                 "extra": extra, "unit_overlap": dep_matrix, "checks": CHECKS}
     write(os.path.join(OUT_DERIVED, "evidence.json"), json.dumps(evidence, indent=1, ensure_ascii=False, sort_keys=False))

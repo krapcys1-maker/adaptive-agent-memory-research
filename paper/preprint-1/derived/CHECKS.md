@@ -1,6 +1,6 @@
 # Reproduction checks (generated)
 
-188 of 188 checks passed.
+214 of 214 checks passed.
 
 | ok | check | detail |
 |---|---|---|
@@ -43,6 +43,7 @@
 | yes | ALFWORLD-API-HAIKU-HARD-V1: mismatched_type-none diff and lab interval reproduced | ours +0.053333 [-0.014916, +0.121582] vs published +0.053333 [-0.014916, +0.121582] (z=2.39398) |
 | yes | ALFWORLD-API-HAIKU-HARD-V1: placebo-none diff and lab interval reproduced | ours -0.030000 [-0.097112, +0.037112] vs published -0.030000 [-0.097112, +0.037112] (z=2.39398) |
 | yes | ALFWORLD-API-HAIKU-HARD-V1: retrieved_task-none diff and lab interval reproduced | ours +0.103333 [+0.031162, +0.175505] vs published +0.103333 [+0.031162, +0.175505] (z=2.39398) |
+| yes | ALFWORLD-API-HAIKU-HARD-V1: the longest recorded game is the step limit of the program | 50 steps; max_steps in the package: not stated |
 | yes | ALFWORLD-API-HAIKU-REP-T20-V1B: protocol object precedes end of measurement | 2026-12-08T19:56:17.544858+00:00 < 2026-12-08T23:23:14.164061+00:00 |
 | yes | ALFWORLD-API-HAIKU-REP-T20-V1B: entity_only-placebo diff and lab interval reproduced | ours +0.070000 [+0.002509, +0.137491] vs published +0.070000 [+0.002509, +0.137491] (z=2.39398) |
 | yes | ALFWORLD-API-HAIKU-REP-T20-V1B: retrieved_task-placebo diff and lab interval reproduced | ours +0.140000 [+0.066810, +0.213190] vs published +0.140000 [+0.066810, +0.213190] (z=2.39398) |
@@ -51,12 +52,14 @@
 | yes | ALFWORLD-API-HAIKU-REP-T20-V1B: placebo-none diff and lab interval reproduced | ours -0.033333 [-0.100888, +0.034222] vs published -0.033333 [-0.100888, +0.034222] (z=2.39398) |
 | yes | ALFWORLD-API-HAIKU-REP-T20-V1B: retrieved_task-none diff and lab interval reproduced | ours +0.106667 [+0.037749, +0.175584] vs published +0.106667 [+0.037749, +0.175584] (z=2.39398) |
 | yes | ALFWORLD-API-HAIKU-REP-T20-V1B: type_only-none diff and lab interval reproduced | ours +0.103333 [+0.031162, +0.175505] vs published +0.103333 [+0.031162, +0.175505] (z=2.39398) |
+| yes | ALFWORLD-API-HAIKU-REP-T20-V1B: the longest recorded game is the step limit of the program | 30 steps; max_steps in the package: [30] |
 | yes | ALFWORLD-API-HAIKU-SELFBANK-V1: protocol object precedes end of measurement | 2026-12-08T20:41:37.203365+00:00 < 2026-12-09T00:46:32.924137+00:00 |
 | yes | ALFWORLD-API-HAIKU-SELFBANK-V1: retrieved_self-placebo diff and lab interval reproduced | ours +0.176667 [+0.110835, +0.242498] vs published +0.176667 [+0.110835, +0.242498] (z=2.241403) |
 | yes | ALFWORLD-API-HAIKU-SELFBANK-V1: retrieved_task-placebo diff and lab interval reproduced | ours +0.143333 [+0.078700, +0.207967] vs published +0.143333 [+0.078700, +0.207967] (z=2.241403) |
 | yes | ALFWORLD-API-HAIKU-SELFBANK-V1: placebo-none diff and lab interval reproduced | ours +0.006667 [-0.056724, +0.070057] vs published +0.006667 [-0.056724, +0.070057] (z=2.241403) |
 | yes | ALFWORLD-API-HAIKU-SELFBANK-V1: retrieved_self-none diff and lab interval reproduced | ours +0.183333 [+0.121309, +0.245357] vs published +0.183333 [+0.121309, +0.245357] (z=2.241403) |
 | yes | ALFWORLD-API-HAIKU-SELFBANK-V1: retrieved_task-none diff and lab interval reproduced | ours +0.150000 [+0.081422, +0.218578] vs published +0.150000 [+0.081422, +0.218578] (z=2.241403) |
+| yes | ALFWORLD-API-HAIKU-SELFBANK-V1: the longest recorded game is the step limit of the program | 50 steps; max_steps in the package: not stated |
 | yes | ALFWORLD-API-HAIKU-RULE-V2: protocol object precedes end of measurement | 2026-12-09T05:31:13.998236+00:00 < 2026-12-09T07:38:51.956259+00:00 |
 | yes | ALFWORLD-API-HAIKU-RULE-V2: retrieved_self-placebo diff and lab interval reproduced | ours +0.213333 [+0.140045, +0.286621] vs published +0.213333 [+0.140045, +0.286621] (z=2.39398) |
 | yes | ALFWORLD-API-HAIKU-RULE-V2: retrieved_task-placebo diff and lab interval reproduced | ours +0.223333 [+0.154670, +0.291996] vs published +0.223333 [+0.154670, +0.291996] (z=2.39398) |
@@ -65,6 +68,7 @@
 | yes | ALFWORLD-API-HAIKU-RULE-V2: retrieved_self-none diff and lab interval reproduced | ours +0.113333 [+0.043699, +0.182968] vs published +0.113333 [+0.043699, +0.182968] (z=2.39398) |
 | yes | ALFWORLD-API-HAIKU-RULE-V2: retrieved_task-none diff and lab interval reproduced | ours +0.123333 [+0.056361, +0.190306] vs published +0.123333 [+0.056361, +0.190306] (z=2.39398) |
 | yes | ALFWORLD-API-HAIKU-RULE-V2: type_rule-none diff and lab interval reproduced | ours -0.033333 [-0.095998, +0.029332] vs published -0.033333 [-0.095998, +0.029332] (z=2.39398) |
+| yes | ALFWORLD-API-HAIKU-RULE-V2: the longest recorded game is the step limit of the program | 50 steps; max_steps in the package: not stated |
 | yes | TEXTCRAFT-M5-EM7: protocol object precedes end of measurement | 2026-12-02T22:41:28.028855+00:00 < 2026-12-03T16:03:04.028972+00:00 |
 | yes | TEXTCRAFT-M5-EM7: experience_memory-placebo diff and lab interval reproduced | ours +0.100000 [+0.042612, +0.157388] vs published +0.100000 [+0.042612, +0.157388] (z=2.241403) |
 | yes | TEXTCRAFT-M5-EM7: mismatched_target-placebo diff and lab interval reproduced | ours +0.060000 [+0.004631, +0.115369] vs published +0.060000 [+0.004631, +0.115369] (z=2.241403) |
@@ -154,6 +158,11 @@
 | yes | #403 test 1 as printed by the package | +0.157 [+0.100, +0.213] |
 | yes | #403 test 2 as printed by the package | +0.195 [+0.076, +0.315] |
 | yes | #403 test 2 read literally as printed by the package | +0.181 [+0.043, +0.318] |
+| yes | #403 on Qwen3-4B: seeds 1 and 2 have every arm on the same games, one record each, and a place label for each game | 300 games |
+| yes | #403 on Qwen3-4B test 1 as printed by the package | +0.130 [+0.072, +0.188] |
+| yes | #403 on Qwen3-4B test 2 as printed by the package | +0.277 [+0.172, +0.382] |
+| yes | #403 on Qwen3-4B test 2 read literally as printed by the package | +0.333 [+0.212, +0.454] |
+| yes | #403: both models have the same games and the same place labels in seeds 1 and 2 | 300 games |
 | yes | #448: the run has loc_masked with both seeds on exactly these games | 108 records, 54 games |
 | yes | #448: first moves of retrieved_task as printed by the package | 31 and 13 |
 | yes | #448: first moves of loc_masked as printed by the package | 21 and 24 |
@@ -168,6 +177,23 @@
 | yes | #404 Qwen3-4B (SHORT-4B): test 2 as computed by the laboratory's check.py | +5.3 points [-1.6, +12.3]  49/33 |
 | yes | #404: the list of places is right in the same games for both models | 235 games |
 | yes | #448: its games are the games of #403 whose place label differs between the seeds | 54 |
+| yes | ConfFour: wins per condition equal report.json |  |
+| yes | ConfFour: the four claims, their intervals and verdicts equal report.json |  |
+| yes | ConfFour: the described comparisons and the checks of the plan equal report.json | 20 rows |
+| yes | ConfFour: every game has one of the five task types |  |
+| yes | ConfFour: the four lower limits stay above zero when wins without the object at the target count as losses | +0.130, +0.145, +0.085, +0.046 |
+| yes | ConfFour: the table of pairs covers the games played | 285 games |
+| yes | ConfNine: wins per condition equal report.json |  |
+| yes | ConfNine: the four claims, their intervals and verdicts equal report.json |  |
+| yes | ConfNine: the described comparisons and the checks of the plan equal report.json | 20 rows |
+| yes | ConfNine: every game has one of the five task types |  |
+| yes | ConfNine: the four lower limits stay above zero when wins without the object at the target count as losses | +0.216, +0.192, +0.020, +0.134 |
+| yes | ConfNine: the table of pairs covers the games played | 285 games |
+| yes | #456: both models played the same games | 285 games |
+| yes | textcraft-clear-v1: differences equal the README and its intervals are repeated within 0.6 points | 5 rows |
+| yes | #427 Qwen3-4B: every game of the eight chunks was played once in all four conditions, every item twice | 4064 episodes, 1016 games, 508 items |
+| yes | #427 Qwen3.5-9B tune run: no-help games only, above the 85% limit of the plan | 77 of 80 |
+| yes | ScienceWorld: every variation was played in both conditions, and solved means score 100 | 72 variations |
 | yes | repeated runs: SELFBANK-V1, RULE-V2 and Haiku A have the same games | 300 games |
 | yes | LOOP-V1: solved tasks per arm match the package README | {'experience_memory': 246, 'placebo_loop_note': 218, 'placebo': 200, 'none': 183} |
 | yes | repeated runs: LOOP-V1 and EM7 have the same tasks | 300 tasks |

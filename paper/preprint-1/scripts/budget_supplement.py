@@ -41,6 +41,9 @@ def run(be, programs):
         out[f"swap/early/{a}"] = str(tc["curve"][a][1])
         for k, v in tc["transitions"][a].items():
             out[f"swap/{a}/{k}"] = str(v)
+    for when, i in (("early", 1), ("late", -1)):
+        gap = (tc["curve"][audit.R][i] - tc["curve"][audit.P][i]) / 240
+        out[f"swap/{when}/diff"] = be.f3(gap)
     units = next(p["_units"] for p in programs if p["key"] == "TCS")
     be.check("RT-SWAP: re-scored early transitions agree with binary outcomes",
              all(tc["transitions"][a]["only"] == sum(x[a] > x[b] for x in units.values())
