@@ -212,19 +212,24 @@ def cmd_unseal(a) -> int:
         commit = merged_commit()
     except ValueError as e:
         sys.exit(f"nothing opened: {e}")
-    from tokenizers import Tokenizer                     # before any game is opened: a missing package costs nothing then
-    tok = Tokenizer.from_file(a.tokenizer)
+    try:                                                 # before the first look: what is missing here costs nothing then
+        import alfworld  # noqa: F401
+        import textworld  # noqa: F401
+        from tokenizers import Tokenizer
+        tok, pool = Tokenizer.from_file(a.tokenizer), get_context("fork").Pool
+    except (ImportError, ValueError) as e:
+        sys.exit(f"nothing opened: this needs Linux or WSL with alfworld, textworld and tokenizers ({e})")
     log_attempt(event="start", approved=a.approved, commit=commit)
     try:
-        code = open_games(a, tok, commit)
+        code = open_games(a, tok, pool, commit)
     except BaseException as e:                           # also Ctrl-C and sys.exit: the log says how the attempt ended
-        log_attempt(event="end", opened=False, reason=f"{type(e).__name__}: {e}"[:500])
+        log_attempt(event="end", list_written=False, reason=f"{type(e).__name__}: {e}"[:500])
         raise
-    log_attempt(event="end", opened=True, games_sha256=R.sha256(GAMES))
+    log_attempt(event="end", list_written=True, games_sha256=R.sha256(GAMES))
     return code
 
 
-def open_games(a, tok, commit: str) -> int:
+def open_games(a, tok, pool, commit: str) -> int:
     """Their goals, start places and file digests, and the pairs of walkthroughs to be shown."""
     tasks = find_games(a.data_root)
     n = dict(collections.Counter(task_type(t) for t in tasks))
@@ -233,7 +238,7 @@ def open_games(a, tok, commit: str) -> int:
     A.count_tokens = lambda text: len(tok.encode(text).ids)
     A.init("unused", R.V6_BANK, None)
     try:
-        with get_context("fork").Pool(8, maxtasksperchild=V.EPISODES_PER_WORKER) as p:
+        with pool(8, maxtasksperchild=V.EPISODES_PER_WORKER) as p:
             found = p.starmap(read_game, [(a.data_root, t) for t in tasks], chunksize=1)
         check_games(found)
     except ValueError as e:

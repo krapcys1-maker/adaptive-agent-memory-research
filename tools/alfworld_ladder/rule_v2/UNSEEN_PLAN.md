@@ -61,8 +61,8 @@ We had expected cleaning to need examples too, because it also has a step on the
 otherwise, and the prediction follows them.
 
 **The choice is not stable.** With one seed alone, the same rule picks lamp and cooling (seed 0), cooling and heating (seed 1), or
-lamp, cooling and heating (seed 2). Within 50 steps, all seeds together, it picks only the lamp: with more time the rule
-catches up in cooling and heating. On `train` the difference between the two groups is +16.7 points within 20 steps and +6.7 within 50.
+lamp, cooling and heating (seed 2). Within 50 steps, all seeds together, it picks only the lamp. The lead of the examples shrinks
+there, it does not disappear: cooling +10.2 (Qwen3-4B) and +9.5 (Qwen3.5-9B), heating +2.7 and +21.1. On `train` the difference between the two groups is +16.7 points within 20 steps and +6.7 within 50.
 
 **The test.** The mean lead of examples over the rule in cooling and heating games, minus the mean lead in the other
 games. Each game enters once, with its lead averaged over the two models; 95% interval; its own 5% error.
@@ -143,9 +143,10 @@ the object, file digests) and the table of pairs to be shown, drawn with the sam
 It works only from a clean checkout of a commit that is in `origin/main`. The list names this commit and the SHA-256 of this plan and of
 both analysis programs; `report` and `prediction` refuse to run if one of the three has changed since. Every attempt that reaches the
 names of the games writes a line before and a line after into `data/unseen_attempts.jsonl`, also if it fails, and a failed attempt has to be
-published before the next one can start. It writes no list if a goal matches no single rule, if a game is not marked solvable, or if a room is also in the bank
+published before the next one (save the log before a machine or a checkout is deleted). It writes no list if a goal matches no single rule, if a game is not marked solvable, or if a room is also in the bank
 or in our earlier games. All files are committed before the first episode. Nobody changes the plan, the prediction or the
-code in between; if a technical fault forces a change, the report says what and why.
+code in between; if a technical fault in other code forces a
+change, the report says what and why.
 
 ## The runs
 

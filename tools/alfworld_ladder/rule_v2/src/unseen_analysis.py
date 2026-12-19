@@ -239,6 +239,8 @@ def gains(tab: dict, needed: list) -> dict:
     out = {}
     for name, side in (("larger gain predicted", True), ("smaller gain predicted", False)):
         vs = [v for t, v in tab.items() if (U.task_type(t) in needed) is side]
+        if not vs:                                                   # a run stopped early
+            continue
         rule, ex = (sum(v[a] for v in vs) / len(vs) for a in ("type_rule", "retrieved_task"))
         out[name] = {"type_rule": round(rule, 4), "retrieved_task": round(ex, 4), "gain": round(ex - rule, 4),
                      "share_of_the_room_left": round((ex - rule) / (1 - rule), 4) if rule < 1 else None}

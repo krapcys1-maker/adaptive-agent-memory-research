@@ -77,7 +77,9 @@ def test_unseal_stops_before_it_opens_a_wrong_set_of_games(tmp_path, monkeypatch
     monkeypatch.setattr(U, "ATTEMPTS", str(tmp_path / "log.jsonl"))
     monkeypatch.setattr(U, "read_game", lambda *a: pytest.fail("a game was opened"))
     tok = types.SimpleNamespace(Tokenizer=types.SimpleNamespace(from_file=lambda p: None))
-    monkeypatch.setitem(sys.modules, "tokenizers", tok)
+    for name, mod in (("tokenizers", tok), ("alfworld", None), ("textworld", types.ModuleType("textworld"))):
+        monkeypatch.setitem(sys.modules, name, mod)
+    monkeypatch.setattr(U, "get_context", lambda kind: types.SimpleNamespace(Pool=None))
     for t in FAKE[1:] + ["valid_unseen/pick_and_place_with_movable_recep-A-B-C-1/trial_T1"]:
         (tmp_path / "root" / t).mkdir(parents=True)
         (tmp_path / "root" / t / "game.tw-pddl").write_text("", encoding="utf-8")
@@ -95,14 +97,61 @@ def test_unseal_stops_before_it_opens_a_wrong_set_of_games(tmp_path, monkeypatch
         U.main(argv)
     assert not (tmp_path / "log.jsonl").exists()                 # nothing was looked at so far
     monkeypatch.setattr(U, "merged_commit", lambda: "c1")
+    with pytest.raises(SystemExit, match="nothing opened: this needs Linux"):
+        U.main(argv)                                             # alfworld is missing
+    assert not (tmp_path / "log.jsonl").exists()
+    monkeypatch.setitem(sys.modules, "alfworld", types.ModuleType("alfworld"))
     with pytest.raises(SystemExit, match="nothing opened: the names give"):
         U.main(argv)
     log = [json.loads(x) for x in (tmp_path / "log.jsonl").read_text(encoding="utf-8").splitlines()]
-    assert [x["event"] for x in log] == ["start", "end"] and log[0]["commit"] == "c1" and log[1]["opened"] is False
+    assert [x["event"] for x in log] == ["start", "end"] and log[0]["commit"] == "c1" and log[1]["list_written"] is False
     assert "the names give" in log[1]["reason"] and not (tmp_path / "g.json").exists()
     with pytest.raises(SystemExit):
         U.main(argv[:-2])                                        # without the approval
     (tmp_path / "g.json").write_text("{}", encoding="utf-8")
+    with pytest.raises(SystemExit, match="opened before"):
+        U.main(argv)
+
+
+def test_unseal_writes_the_list_once_and_logs_it(tmp_path, monkeypatch):
+    """The whole command on invented games, with words counted instead of tokens."""
+    for name in ("GAMES", "TABLE", "ATTEMPTS"):
+        monkeypatch.setattr(U, name, str(tmp_path / name))
+    monkeypatch.setattr(U, "_DOC", {})
+    monkeypatch.setattr(U.V, "_STATES", dict(U.V._STATES))
+    monkeypatch.setattr(U.A, "count_tokens", U.A.count_tokens)
+    monkeypatch.setattr(U, "merged_commit", lambda: "c1")
+    monkeypatch.setattr(U, "check_games", lambda found: None)    # tested on its own
+    words = types.SimpleNamespace(encode=lambda text: types.SimpleNamespace(ids=text.split()))
+    tok = types.SimpleNamespace(Tokenizer=types.SimpleNamespace(from_file=lambda p: words))
+    for name, mod in (("tokenizers", tok), ("alfworld", types.ModuleType("a")), ("textworld", types.ModuleType("t"))):
+        monkeypatch.setitem(sys.modules, name, mod)
+
+    class Pool:
+        def __init__(self, *a, **k): pass
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def starmap(self, f, xs, chunksize): return [f(*x) for x in xs]
+    monkeypatch.setattr(U, "get_context", lambda kind: types.SimpleNamespace(Pool=Pool))
+    monkeypatch.setattr(U, "read_game", lambda root, t: {"task": t, "goal": "put some mug in shelf", "target": "mug",
+                                                         "holding": [], "two_places": False, "solvable": True})
+    for t in FAKE:
+        (tmp_path / "root" / t).mkdir(parents=True)
+        (tmp_path / "root" / t / "game.tw-pddl").write_text(t, encoding="utf-8")
+    (tmp_path / "x").write_text("tok", encoding="utf-8")
+    monkeypatch.setattr(U, "TOKENIZER_SHA256", U.R.sha256(str(tmp_path / "x")))
+    argv = ["unseal", "--data-root", str(tmp_path / "root"), "--tokenizer", str(tmp_path / "x"), "--approved", "test"]
+    assert U.main(argv) == 0
+    doc = json.loads((tmp_path / "GAMES").read_text(encoding="utf-8"))
+    assert doc["commit"] == "c1" and doc["approved"] == "test" and len(doc["games"]) == 134
+    assert doc["fixed_files_sha256"] == U.file_digests()
+    log = [json.loads(x) for x in (tmp_path / "ATTEMPTS").read_text(encoding="utf-8").splitlines()]
+    assert [x["event"] for x in log] == ["start", "end"] and log[1]["list_written"] is True
+    assert log[1]["games_sha256"] == U.R.sha256(U.GAMES)
+    U._DOC.clear()
+    U.check_fixed_files()                                        # what it wrote is accepted by the run and the reports
+    U.C.check_files(str(tmp_path / "root"))
+    assert sorted(U.C.units()) == sorted(FAKE)
     with pytest.raises(SystemExit, match="opened before"):
         U.main(argv)
 
@@ -298,6 +347,12 @@ def test_fifty_steps_and_the_share_of_the_room_left_are_described(opened):
     assert g["qwen3-4b, 50 steps"]["larger gain predicted"]["gain"] == 0
 
 
+def test_a_run_that_stopped_at_once_is_reported_without_a_verdict(opened):
+    one = {m: dict(list(t.items())[:1]) for m, t in tables(AS_PREDICTED).items()}
+    for tabs in (one, {m: {} for m in one}):
+        assert Z.prediction_report(tabs, tabs)["test"]["verdict"] == "too few games, no verdict"
+
+
 def test_smallest_help_counts_a_gain_of_exactly_the_margin():
     f = lambda *x: Z.smallest_help(dict(zip(Z.HELP, x)))
     assert f(0.5, 0.55, 0.59) == "none" and f(0.5, 0.6, 0.69) == "type_rule" and f(0.5, 0.5, 0.6) == "retrieved_task"
@@ -325,7 +380,7 @@ def test_prediction_needs_two_finished_runs(opened, monkeypatch, capsys):
     U.opened()
 
     def write(name, model, drop):
-        recs = records(AS_PREDICTED, model)
+        recs = records(lambda a, t, r: AS_PREDICTED(a, t, r) or (30 if a == "type_rule" else None), model)
         recs = recs[:len(recs) - drop]
         card, path = opened / f"{name}.card.json", opened / name
         card.write_text(json.dumps({"settings": {**U.C.FIXED, "model": model}, "runner": "r1", "batch_sha256": batch,
@@ -343,7 +398,10 @@ def test_prediction_needs_two_finished_runs(opened, monkeypatch, capsys):
     with pytest.raises(SystemExit, match="700 jobs"):
         go(c, cc)
     capsys.readouterr()
-    assert go(b, cb) == 0 and json.loads(capsys.readouterr().out)["test"]["verdict"] == "the prediction holds"
+    assert go(b, cb) == 0
+    out = json.loads(capsys.readouterr().out)
+    assert out["test"]["verdict"] == "the prediction holds"
+    assert out["gains"]["qwen3-4b, 50 steps"] != out["gains"]["qwen3-4b, 20 steps"]     # the second table is the one of 50 steps
     assert go(c, cc, "--stopped", "time") == 0
     out = json.loads(capsys.readouterr().out)
     assert out["stopped"] == "time" and out["runs"]["qwen3.5-9b"] == {"repeats_counted": 1, "given_up": 0,
