@@ -26,7 +26,8 @@ All our ALFWorld results come from rooms of the `train` split, the same rooms as
 | 5 | `retrieved_task` | the rule for the task type, padded to the same length (`type_rule`) | 20 steps |
 
 Claims 1 to 4 are those of the [285-game confirmation](CONFIRM_PLAN.md). Claim 5 is the comparison of RULE-V2 (#403). The
-five share a 5% error, so each interval has a 99% level. Each model is judged alone.
+five share a 5% error, so each interval has a 99% level. Each model is judged alone, with its own 5%: over both models the chance
+of one wrong verdict is up to 10%.
 
 - **confirmed**: the interval lies above 0, and the mean lead stays above 0 when any one room is left out;
 - **contradicted**: the same, below 0;
@@ -42,12 +43,15 @@ games if the file has another digest.
 > **Prediction.** Solved examples add most over the rule for **cooling** and **heating**. In the other four task types they
 > add less.
 
+A hit means: **examples speed up cooling and heating, so that more of these games are won within 20 steps.** It does not mean
+that examples are needed there, nor that the smallest sufficient help can be predicted in general.
+
 How it was chosen: the task types where examples beat the rule by 10 points or more in **both** models.
 
 | Examples − rule on `train`, 20 steps | Qwen3-4B | Qwen3.5-9B | Predicted |
 |---|---:|---:|---|
-| cool, then place | +36.1 | +27.2 | larger gain: examples needed |
-| heat, then place | +14.3 | +25.2 | larger gain: examples needed |
+| cool, then place | +36.1 | +27.2 | larger gain |
+| heat, then place | +14.3 | +25.2 | larger gain |
 | look at an object under a lamp | +8.7 | +16.0 | smaller gain |
 | place an object | +10.9 | +5.8 | smaller gain |
 | place two objects | +8.8 | +10.1 | smaller gain |
@@ -56,19 +60,29 @@ How it was chosen: the task types where examples beat the rule by 10 points or m
 We had expected cleaning to need examples too, because it also has a step on the way. The `train` results say
 otherwise, and the prediction follows them.
 
+**The choice is not stable.** With one seed alone, the same rule picks lamp and cooling (seed 0), cooling and heating (seed 1), or
+lamp, cooling and heating (seed 2). Within 50 steps, all seeds together, it picks only the lamp: with more time the rule
+catches up in cooling and heating. On `train` the difference between the two groups is +16.7 points within 20 steps and +6.7 within 50.
+
 **The test.** The mean lead of examples over the rule in cooling and heating games, minus the mean lead in the other
 games. Each game enters once, with its lead averaged over the two models; 95% interval; its own 5% error.
-Above 0: **the prediction holds**. Below 0: **the prediction is wrong**. Otherwise: **open**. It needs both models.
+Above 0: **the prediction holds**. Below 0: **the prediction is wrong**. Otherwise: **open**. It needs both models. A verdict
+also needs the same sign of the difference (its value, without an interval) in two more places, otherwise it is open:
+
+- inside the rooms that have cooling or heating games, the kitchens (on `train`: +20 points);
+- for each of the two models alone (on `train`: +16.8 and +16.6).
 
 The test is about the difference between the two groups. It does not show that the rule equals the examples in the other
 types: there the examples led by 6 to 16 points on `train`.
 
-**What the test cannot separate.** Cooling and heating happen only in kitchens, so most or all of these 44 games share one
-room. A kitchen where examples help more for another reason would look the same. The report therefore also shows the same difference
-inside the rooms that have cooling or heating games, without a verdict. If games of one room are alike in their lead (correlation 0.03 or
-0.10), the test gives a wrong verdict in about 10% or 22% of cases instead of 5%; on `train` this correlation was 0.07.
+**What the test cannot separate.** Cooling and heating happen only in kitchens, and the split has 4 rooms. Read the test as one
+kitchen against the rest: all 44 games in one room. The condition inside the kitchens helps against a kitchen where examples help
+more with everything. It does not turn one kitchen into many. If games of one room are alike in their lead (correlation 0.03 or 0.10),
+the test gives a wrong verdict in about 10% or 19% of cases instead of 5%. On `train` this correlation was 0.07, an imprecise number
+(about 3 games in a room), so a wrong verdict of this kind is a real possibility.
 
-**Described next to it, without a verdict:** for each model and task type the smallest help to which no larger help adds
+**Described next to it, without a verdict:** the same difference within 50 steps; for both groups the gain as a share of the room
+that the rule leaves, (examples − rule) / (1 − rule), because a gain is easier where the rule wins little; for each model and task type the smallest help to which no larger help adds
 10 points, predicted and observed; and the wins of an agent that gets this predicted help against one that always gets examples.
 The frozen file predicts for each model alone:
 
@@ -126,8 +140,11 @@ fridge. We ran no model on the games. Neither source enters the prediction, whic
 
 `unseen_agent.py unseal` runs once, after the approval. It writes the list of games (goal line, kinds of places that hold
 the object, file digests) and the table of pairs to be shown, drawn with the same method, seed and tokenizer as for the 285 games.
-It stops without writing anything if a goal matches no single rule, if a game is not marked solvable, or if a room is also in the bank
-or in our earlier games. Both files are committed before the first episode. Nobody changes the plan, the prediction or the
+It works only from a clean checkout of a commit that is in `origin/main`. The list names this commit and the SHA-256 of this plan and of
+both analysis programs; `report` and `prediction` refuse to run if one of the three has changed since. Every attempt that reaches the
+names of the games writes a line before and a line after into `data/unseen_attempts.jsonl`, also if it fails, and a failed attempt has to be
+published before the next one can start. It writes no list if a goal matches no single rule, if a game is not marked solvable, or if a room is also in the bank
+or in our earlier games. All files are committed before the first episode. Nobody changes the plan, the prediction or the
 code in between; if a technical fault forces a change, the report says what and why.
 
 ## The runs
@@ -158,7 +175,8 @@ leads (correlation 0.3, assumed).
 | the prediction (both models) | 82 / 65 / 42% | 72% | | |
 
 - **The chance for the prediction is too good at 82%.** The two task types were chosen on the same games. Chosen on one
-  random half of the games and measured on the other half, the difference is +11 points, not +17. So expect about a half.
+  random half of the games and measured on the other half, the difference is +11 points, not +17. The choice also changes with the seed, the simulation assumes that a whole room never
+  shifts, and it leaves out a lower general level of wins in new rooms. So expect 40 to 50%.
 - Claim 3 for Qwen3.5-9B will most likely stay open. It is kept because dropping it now would hide that.
 - The random pairs (claim 3) come from the 285 games, which have no lamp games; for those the lead was drawn from all types.
 
@@ -168,7 +186,7 @@ leads (correlation 0.3, assumed).
 cd tools/alfworld_ladder/rule_v2/src
 python unseen_analysis.py power                                             # CPU, about a minute
 python unseen_agent.py unseal --approved "<who, when>" --data-root $ALFWORLD_DATA/json_2.1.1 --tokenizer <Qwen3-4B>/tokenizer.json
-# commit ../data/unseen_games.json and ../data/unseen_blocks.csv, then for each model, with LADDER_* set as in CONFIRM_PLAN.md:
+# commit the three files in ../data (unseen_games.json, unseen_blocks.csv, unseen_attempts.jsonl), then for each model, with LADDER_* set as in CONFIRM_PLAN.md:
 python unseen_agent.py batch --out batch.jsonl
 python unseen_agent.py card --batch batch.jsonl --out card.json
 python unseen_agent.py run --batch batch.jsonl --card card.json --out records.jsonl --data-root $ALFWORLD_DATA/json_2.1.1

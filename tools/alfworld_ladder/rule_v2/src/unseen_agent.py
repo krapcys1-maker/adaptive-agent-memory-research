@@ -9,8 +9,9 @@ are fixed while the games are still closed.
     python unseen_agent.py card|run|status|replay ...                      # as in confirm_agent.py
 
 `unseal` is the only command that opens the games before the run. It runs once, after the maintainer approved it, and
-writes ../data/unseen_games.json and ../data/unseen_blocks.csv. Both are committed before the first episode. No other
-command works before that.
+writes ../data/unseen_games.json and ../data/unseen_blocks.csv, from a clean checkout of origin/main only. Every attempt that
+reaches the games leaves a line in ../data/unseen_attempts.jsonl. All three are committed before the first episode. No
+other command works before that.
 """
 from __future__ import annotations
 
@@ -23,6 +24,7 @@ import json
 import os
 import random
 import re
+import subprocess
 import sys
 from multiprocessing import get_context
 
@@ -40,6 +42,7 @@ ARMS = ("none", "placebo", "type_rule", "random_same_type", "retrieved_task")
 SPLIT = "valid_unseen"
 GAMES = os.path.join(DATA, "unseen_games.json")           # written by `unseal`
 TABLE = os.path.join(DATA, "unseen_blocks.csv")           # written by `unseal`
+ATTEMPTS = os.path.join(DATA, "unseen_attempts.jsonl")    # a line before and a line after every attempt to open the games
 PREDICTION = os.path.join(DATA, "unseen_prediction.json")
 PREDICTION_SHA256 = "c56874533e9455f2edbdc55545c5e1d43ef48d2248a9eafce2a886c418ec2f2a"
 CONFIRM_SHA256 = "622e1182a43c80215861d99628abfa9714c55a6f8c5911cd28894d1319abd372"
@@ -47,6 +50,9 @@ TOKENIZER_SHA256 = "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492
 # games per task type as published: ALFWorld paper (arXiv 2010.03768), Table 1, column "unseen"
 PUBLISHED = {"pick_and_place_simple": 24, "look_at_obj_in_light": 18, "pick_clean_then_place_in_recep": 31,
              "pick_heat_then_place_in_recep": 23, "pick_cool_then_place_in_recep": 21, "pick_two_obj_and_place": 17}
+
+# the plan and the analysis: their digests go into the list of games, and the reports refuse other versions
+FIXED_FILES = ("UNSEEN_PLAN.md", "src/unseen_analysis.py", "src/confirm_analysis.py")
 
 _DOC: dict = {}
 
@@ -81,6 +87,16 @@ def opened() -> dict:
 
 def games() -> list:
     return opened()["games"]
+
+
+def file_digests() -> dict:
+    return {f: R.sha256(os.path.join(os.path.dirname(HERE), *f.split("/"))) for f in FIXED_FILES}
+
+
+def check_fixed_files() -> None:
+    changed = [f for f, h in file_digests().items() if opened()["fixed_files_sha256"].get(f) != h]
+    if changed:
+        raise ValueError(f"changed since the games were opened: {changed}")
 
 
 def check_instrument() -> str:
@@ -165,19 +181,55 @@ def check_games(found: list) -> None:
         raise ValueError(f"no goal, not solvable, or a goal that no single rule matches: {bad}")
 
 
+def merged_commit() -> str:
+    """HEAD of this checkout, if nothing in it differs from a commit that is already in origin/main."""
+    def git(*x):
+        return subprocess.run(["git", "-C", HERE, *x], capture_output=True, text=True)
+    head, state = git("rev-parse", "HEAD"), git("status", "--porcelain", "--untracked-files=all")
+    if head.returncode or state.returncode:
+        raise ValueError(f"git does not work here: {(head.stderr + state.stderr).strip()[:200]}")
+    if state.stdout.strip():
+        raise ValueError(f"the checkout has changes that are not committed: {state.stdout.strip()[:200]}")
+    if git("merge-base", "--is-ancestor", "HEAD", "origin/main").returncode:
+        raise ValueError(f"{head.stdout.strip()} is not in origin/main")
+    return head.stdout.strip()
+
+
+def log_attempt(**what) -> None:
+    with open(ATTEMPTS, "a", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps({"utc": V._now(), **what}) + "\n")
+
+
 def cmd_unseal(a) -> int:
-    """Open the games: their goals, start places and file digests, and the pairs of walkthroughs to be shown."""
+    """Open the games. A refusal before the first look at their names leaves no trace; from there on every attempt is
+    logged. The log makes the checkout differ from origin/main, so a failed attempt is published before the next one."""
     check_prediction()
     if R.sha256(a.tokenizer) != TOKENIZER_SHA256:
         sys.exit("nothing opened: not the tokenizer of the plan")
     if os.path.exists(GAMES) or os.path.exists(TABLE):
         sys.exit("the games were opened before: the list is never made twice")
+    try:
+        commit = merged_commit()
+    except ValueError as e:
+        sys.exit(f"nothing opened: {e}")
+    from tokenizers import Tokenizer                     # before any game is opened: a missing package costs nothing then
+    tok = Tokenizer.from_file(a.tokenizer)
+    log_attempt(event="start", approved=a.approved, commit=commit)
+    try:
+        code = open_games(a, tok, commit)
+    except BaseException as e:                           # also Ctrl-C and sys.exit: the log says how the attempt ended
+        log_attempt(event="end", opened=False, reason=f"{type(e).__name__}: {e}"[:500])
+        raise
+    log_attempt(event="end", opened=True, games_sha256=R.sha256(GAMES))
+    return code
+
+
+def open_games(a, tok, commit: str) -> int:
+    """Their goals, start places and file digests, and the pairs of walkthroughs to be shown."""
     tasks = find_games(a.data_root)
     n = dict(collections.Counter(task_type(t) for t in tasks))
     if n != PUBLISHED:
         sys.exit(f"nothing opened: the names give {n}, the plan expects {PUBLISHED}")
-    from tokenizers import Tokenizer                     # before any game is opened: a missing package costs nothing then
-    tok = Tokenizer.from_file(a.tokenizer)
     A.count_tokens = lambda text: len(tok.encode(text).ids)
     A.init("unused", R.V6_BANK, None)
     try:
@@ -195,11 +247,11 @@ def cmd_unseal(a) -> int:
     with open(TABLE, "w", encoding="utf-8", newline="") as f:
         f.write(text)
     with open(GAMES, "w", encoding="utf-8", newline="\n") as f:
-        json.dump({"approved": a.approved, "opened_utc": V._now(), "prediction_sha256": PREDICTION_SHA256,
-                   "files_sha256": files.hexdigest(), "blocks_sha256": R.sha256(TABLE), "games": found}, f, indent=0)
+        json.dump({"approved": a.approved, "opened_utc": V._now(), "commit": commit, "fixed_files_sha256": file_digests(),
+                   "prediction_sha256": PREDICTION_SHA256, "files_sha256": files.hexdigest(), "blocks_sha256": R.sha256(TABLE), "games": found}, f, indent=0)
     print(f"{len(found)} games, {len({V.family(t) for t in tasks})} goals and rooms, rooms "
           f"{dict(collections.Counter(map(room, tasks)))}, object in two places {sum(g['two_places'] for g in found)}")
-    print(f"{GAMES} sha256 {R.sha256(GAMES)}\n{TABLE} sha256 {R.sha256(TABLE)}\ncommit both before the first episode")
+    print(f"{GAMES} sha256 {R.sha256(GAMES)}\n{TABLE} sha256 {R.sha256(TABLE)}\ncommit both and {ATTEMPTS} before the first episode")
     return 0
 
 

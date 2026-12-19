@@ -5,7 +5,9 @@ import hashlib
 import importlib.util
 import json
 import pathlib
+import subprocess
 import sys
+import types
 
 import pytest
 
@@ -38,7 +40,8 @@ def opened(tmp_path, monkeypatch):
     bad = sorted(Z.unfinished_wins())[0]
     (tmp_path / "t.csv").write_text("task,arm,source_1,source_2\n" + "".join(
         f"{t},retrieved_task,{bad if i in (1, 2) else 'x'},y\n" for i, t in enumerate(FAKE)), encoding="utf-8")
-    doc = {"prediction_sha256": U.PREDICTION_SHA256, "files_sha256": "f", "blocks_sha256": U.R.sha256(str(tmp_path / "t.csv")),
+    doc = {"prediction_sha256": U.PREDICTION_SHA256, "files_sha256": "f", "fixed_files_sha256": U.file_digests(),
+           "blocks_sha256": U.R.sha256(str(tmp_path / "t.csv")),
            "games": [{"task": t, "goal": "g", "target": "mug", "holding": [], "two_places": i < 2}
                      for i, t in enumerate(FAKE)]}
     (tmp_path / "g.json").write_text(json.dumps(doc), encoding="utf-8")
@@ -71,7 +74,10 @@ def test_nothing_runs_while_the_games_are_closed(tmp_path, monkeypatch):
 def test_unseal_stops_before_it_opens_a_wrong_set_of_games(tmp_path, monkeypatch):
     monkeypatch.setattr(U, "GAMES", str(tmp_path / "g.json"))
     monkeypatch.setattr(U, "TABLE", str(tmp_path / "t.csv"))
+    monkeypatch.setattr(U, "ATTEMPTS", str(tmp_path / "log.jsonl"))
     monkeypatch.setattr(U, "read_game", lambda *a: pytest.fail("a game was opened"))
+    tok = types.SimpleNamespace(Tokenizer=types.SimpleNamespace(from_file=lambda p: None))
+    monkeypatch.setitem(sys.modules, "tokenizers", tok)
     for t in FAKE[1:] + ["valid_unseen/pick_and_place_with_movable_recep-A-B-C-1/trial_T1"]:
         (tmp_path / "root" / t).mkdir(parents=True)
         (tmp_path / "root" / t / "game.tw-pddl").write_text("", encoding="utf-8")
@@ -81,13 +87,59 @@ def test_unseal_stops_before_it_opens_a_wrong_set_of_games(tmp_path, monkeypatch
         U.main(argv)
     monkeypatch.setattr(U, "TOKENIZER_SHA256", U.R.sha256(str(tmp_path / "x")))
     assert len(U.find_games(str(tmp_path / "root"))) == 133
-    with pytest.raises(SystemExit, match="nothing opened"):
+
+    def refuse():
+        raise ValueError("not in origin/main")
+    monkeypatch.setattr(U, "merged_commit", refuse)
+    with pytest.raises(SystemExit, match="nothing opened: not in origin/main"):
         U.main(argv)
+    assert not (tmp_path / "log.jsonl").exists()                 # nothing was looked at so far
+    monkeypatch.setattr(U, "merged_commit", lambda: "c1")
+    with pytest.raises(SystemExit, match="nothing opened: the names give"):
+        U.main(argv)
+    log = [json.loads(x) for x in (tmp_path / "log.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert [x["event"] for x in log] == ["start", "end"] and log[0]["commit"] == "c1" and log[1]["opened"] is False
+    assert "the names give" in log[1]["reason"] and not (tmp_path / "g.json").exists()
     with pytest.raises(SystemExit):
         U.main(argv[:-2])                                        # without the approval
     (tmp_path / "g.json").write_text("{}", encoding="utf-8")
     with pytest.raises(SystemExit, match="opened before"):
         U.main(argv)
+
+
+def test_unseal_needs_a_clean_checkout_of_a_merged_commit(tmp_path, monkeypatch):
+    def git(*x):
+        subprocess.run(["git", "-C", str(tmp_path), "-c", "user.name=t", "-c", "user.email=t@example.org", *x], check=True,
+                       capture_output=True)
+    monkeypatch.setattr(U, "HERE", str(tmp_path))
+    git("init", "-q")
+    (tmp_path / "a").write_text("1", encoding="utf-8")
+    with pytest.raises(ValueError):                              # no commit yet
+        U.merged_commit()
+    git("add", "a")
+    git("commit", "-q", "-m", "one")
+    with pytest.raises(ValueError, match="not in origin/main"):
+        U.merged_commit()
+    git("update-ref", "refs/remotes/origin/main", "HEAD")
+    assert len(U.merged_commit()) == 40
+    for name in ("a", "new"):                                    # a changed file, then a file git does not know
+        (tmp_path / name).write_text("2", encoding="utf-8")
+        with pytest.raises(ValueError, match="not committed"):
+            U.merged_commit()
+        git("add", name)
+        git("commit", "-q", "-m", "more")
+        with pytest.raises(ValueError, match="not in origin/main"):
+            U.merged_commit()
+        git("update-ref", "refs/remotes/origin/main", "HEAD")
+
+
+def test_reports_refuse_a_changed_plan_or_analysis(opened, monkeypatch):
+    U.check_fixed_files()
+    assert set(U.opened()["fixed_files_sha256"]) == {"UNSEEN_PLAN.md", "src/unseen_analysis.py", "src/confirm_analysis.py"}
+    monkeypatch.setitem(U.opened()["fixed_files_sha256"], "UNSEEN_PLAN.md", "other")
+    for argv in (["report", "--records", "r", "--card", "c"], ["prediction", "--records", "a", "b", "--cards", "c", "d"]):
+        with pytest.raises(SystemExit, match="changed since the games were opened: .'UNSEEN_PLAN.md'"):
+            Z.main(argv)
 
 
 def test_games_that_cannot_be_played_as_planned_are_refused():
@@ -159,7 +211,7 @@ def test_known_defects_are_left_out_in_the_checks(opened):
     assert (two, shown, both) == (set(FAKE[:2]), set(FAKE[1:3]), set(FAKE[:3]))
     out = S.analyse(records(AS_PREDICTED))
     assert [c["n"] for c in out["checks"][-10:]] == [132] * 5 + [131] * 5 and len(out["checks"]) == 20
-    assert [c["n"] for c in Z.prediction_report(tables(AS_PREDICTED))["checks"].values()] == [132, 132, 131]
+    assert [c["n"] for c in report(AS_PREDICTED)["checks"].values()] == [132, 132, 131]
 
 
 def AS_PREDICTED(a, t, r):
@@ -199,22 +251,51 @@ def test_equal_arms_give_no_verdict_on_either_side(opened):
     assert {c["verdict"] for c in out["claims"]} == {"not confirmed, open"}
 
 
-def tables(won):
-    return {m: S.table(records(won, full), 20, 3) for m, full in Z.MODELS.items()}
+def tables(won, lim=20):
+    return {m: S.table(records(won, full), lim, 3) for m, full in Z.MODELS.items()}
+
+
+def report(won):
+    return Z.prediction_report(tables(won), tables(won, 50))
 
 
 def test_prediction_holds_is_wrong_or_open(opened):
-    out = Z.prediction_report(tables(AS_PREDICTED))
+    out = report(AS_PREDICTED)
     assert out["test"]["verdict"] == "the prediction holds" and out["test"]["games_examples_needed"] == 44
     assert len(out["cells"]) == 12 and out["test"]["lead_elsewhere"] == 0
     assert all(c["observed"] == "retrieved_task" for c in out["cells"] if kind("x/" + c["type"] + "-") in ("heat", "cool"))
-    flip = Z.prediction_report(tables(lambda a, t, r: 9 if a == "retrieved_task" and kind(t) not in ("heat", "cool")
-                                      and int(t.rsplit("T", 1)[1]) % 5 else None))
+    flip = report(lambda a, t, r: 9 if a == "retrieved_task" and kind(t) not in ("heat", "cool")
+                  and int(t.rsplit("T", 1)[1]) % 5 else None)
     assert flip["test"]["verdict"] == "the prediction is wrong"
-    same = Z.prediction_report(tables(lambda a, t, r: 9 if a == "retrieved_task" and int(t[-1]) % 2 else None))
+    same = report(lambda a, t, r: 9 if a == "retrieved_task" and int(t[-1]) % 2 else None)
     assert same["test"]["verdict"] == "open"
     few = {m: dict(list(t.items())[:119]) for m, t in tables(AS_PREDICTED).items()}
-    assert Z.prediction_report(few)["test"]["verdict"] == "too few games, no verdict"
+    assert Z.prediction_report(few, few)["test"]["verdict"] == "too few games, no verdict"
+
+
+def test_prediction_stays_open_if_the_kitchen_or_one_model_disagrees(opened):
+    home = lambda t: U.room(t) == "1"                            # all cooling and heating games and some others are there
+    out = report(lambda a, t, r: 9 if a == "retrieved_task" and home(t) and (
+        kind(t) not in ("heat", "cool") or int(t.rsplit("T", 1)[1]) % 5) else None)
+    assert out["test"]["sign"] == 1 and out["inside_the_rooms_of_the_needed_types"]["diff"] < 0
+    assert out["test"]["verdict"] == "open: not the same sign inside the kitchens"
+    against = lambda a, t, r: 9 if a == "retrieved_task" and kind(t) not in ("heat", "cool") and int(t[-1]) % 5 == 0 else None
+    mix = {lim: {"qwen3-4b": tables(AS_PREDICTED, lim)["qwen3-4b"], "qwen3.5-9b": tables(against, lim)["qwen3.5-9b"]}
+           for lim in (20, 50)}
+    out = Z.prediction_report(mix[20], mix[50])
+    assert out["test"]["sign"] == 1 and out["each_model_alone"]["qwen3.5-9b"]["diff"] < 0
+    assert out["test"]["verdict"] == "open: not the same sign for each model"
+
+
+def test_fifty_steps_and_the_share_of_the_room_left_are_described(opened):
+    """Wins in step 9 with examples, in step 30 with the rule: a lead within 20 steps, none within 50."""
+    out = report(lambda a, t, r: {"retrieved_task": 9, "type_rule": 30}.get(a) if int(t[-1]) % 2 else None)
+    assert out["test"]["lead_examples_needed"] > 0.4 and out["within_50_steps"]["lead_examples_needed"] == 0
+    g = out["gains"]
+    assert set(g) == {f"{m}, {lim} steps" for m in Z.MODELS for lim in (20, 50)}
+    part = g["qwen3-4b, 20 steps"]["larger gain predicted"]
+    assert part["type_rule"] == 0 and part["gain"] == part["share_of_the_room_left"] == part["retrieved_task"]
+    assert g["qwen3-4b, 50 steps"]["larger gain predicted"]["gain"] == 0
 
 
 def test_smallest_help_counts_a_gain_of_exactly_the_margin():
