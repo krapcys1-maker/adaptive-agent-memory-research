@@ -1,0 +1,223 @@
+"""The valid_unseen confirmation: the frozen prediction, the closed games, the jobs and the analysis (no model, no game).
+The games here are invented names; nothing of `valid_unseen` is read."""
+import collections
+import hashlib
+import importlib.util
+import json
+import pathlib
+
+import pytest
+
+SRC = pathlib.Path(__file__).resolve().parents[1] / "tools" / "alfworld_ladder" / "rule_v2" / "src"
+DATA = SRC.parent / "data"
+
+
+def load(name):
+    spec = importlib.util.spec_from_file_location(f"t_{name}", SRC / f"{name}.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+Z = load("unseen_analysis")
+U, S = Z.U, Z.S
+ROOMS = {"pick_heat_then_place_in_recep": "1", "pick_cool_then_place_in_recep": "1"}
+FAKE = [f"valid_unseen/{ty}-Mug{i // 2}-None-Shelf-{ROOMS.get(ty, str(i % 4 + 1))}/trial_T{i}"
+        for ty, n in U.PUBLISHED.items() for i in range(n)]
+SMALL, NINE = Z.MODELS["qwen3-4b"], Z.MODELS["qwen3.5-9b"]
+
+
+@pytest.fixture()
+def opened(tmp_path, monkeypatch):
+    """The state after `unseal`, with invented games."""
+    (tmp_path / "t.csv").write_text("x\n", encoding="utf-8")
+    doc = {"prediction_sha256": U.PREDICTION_SHA256, "files_sha256": "f", "blocks_sha256": U.R.sha256(str(tmp_path / "t.csv")),
+           "games": [{"task": t, "goal": "g", "target": "mug", "holding": [], "two_places": i < 2}
+                     for i, t in enumerate(FAKE)]}
+    (tmp_path / "g.json").write_text(json.dumps(doc), encoding="utf-8")
+    monkeypatch.setattr(U, "GAMES", str(tmp_path / "g.json"))
+    monkeypatch.setattr(U, "TABLE", str(tmp_path / "t.csv"))
+    monkeypatch.setattr(U, "_DOC", {})
+    return tmp_path
+
+
+def test_prediction_is_frozen_and_is_the_one_from_train(tmp_path):
+    U.check_prediction()
+    out = tmp_path / "p.json"
+    assert Z.main(["predict-from-train", "--out", str(out)]) == 0
+    assert out.read_bytes() == (DATA / "unseen_prediction.json").read_bytes()
+    plan = Z.frozen()
+    assert plan["examples_needed"] == ["pick_cool_then_place_in_recep", "pick_heat_then_place_in_recep"]
+    assert {len(c) for c in plan["cells"].values()} == {6}
+    assert U.PREDICTION_SHA256 in (SRC.parent / "UNSEEN_PLAN.md").read_text(encoding="utf-8")
+
+
+def test_nothing_runs_while_the_games_are_closed(tmp_path, monkeypatch):
+    monkeypatch.setattr(U, "GAMES", str(tmp_path / "none.json"))
+    monkeypatch.setattr(U, "_DOC", {})
+    for cmd in ("batch", "card", "run", "status", "replay"):
+        with pytest.raises(SystemExit, match="still closed"):
+            U.main([cmd, "--out", str(tmp_path / "x")])
+    assert not (tmp_path / "x").exists()
+
+
+def test_unseal_stops_before_it_opens_a_wrong_set_of_games(tmp_path, monkeypatch):
+    monkeypatch.setattr(U, "GAMES", str(tmp_path / "g.json"))
+    monkeypatch.setattr(U, "TABLE", str(tmp_path / "t.csv"))
+    monkeypatch.setattr(U, "read_game", lambda *a: pytest.fail("a game was opened"))
+    for t in FAKE[1:] + ["valid_unseen/pick_and_place_with_movable_recep-A-B-C-1/trial_T1"]:
+        (tmp_path / "root" / t).mkdir(parents=True)
+        (tmp_path / "root" / t / "game.tw-pddl").write_text("", encoding="utf-8")
+    argv = ["unseal", "--data-root", str(tmp_path / "root"), "--tokenizer", "x", "--approved", "test"]
+    assert len(U.find_games(str(tmp_path / "root"))) == 133
+    with pytest.raises(SystemExit, match="nothing opened"):
+        U.main(argv)
+    with pytest.raises(SystemExit):
+        U.main(argv[:-2])                                        # without the approval
+    (tmp_path / "g.json").write_text("{}", encoding="utf-8")
+    with pytest.raises(SystemExit, match="opened before"):
+        U.main(argv)
+
+
+def test_games_that_cannot_be_played_as_planned_are_refused():
+    good = {"task": "valid_unseen/pick_heat_then_place_in_recep-Egg-None-Shelf-9999/trial_T1", "solvable": True,
+            "goal": "heat some egg and put it in shelf"}
+    U.check_games([good])
+    for change in ({"goal": ""}, {"goal": "put a clean egg in shelf"}, {"solvable": False},
+                   {"task": good["task"].replace("9999", U.room(U.C.R_UNITS()[0]))}):
+        with pytest.raises(ValueError):
+            U.check_games([{**good, **change}])
+
+
+def test_the_list_must_belong_to_the_prediction_and_the_table(opened):
+    assert U.C.units() == FAKE and U.C.GAMES_SHA256 == U.R.sha256(U.GAMES) and U.C.FILES_SHA256 == "f"
+    U.check_instrument()
+    for name, old in (("t.csv", "x\n"), ("g.json", U.PREDICTION_SHA256)):
+        p = opened / name
+        before = p.read_text(encoding="utf-8")
+        p.write_text(before.replace(old, "other"), encoding="utf-8")
+        U._DOC.clear()
+        with pytest.raises(ValueError):
+            U.opened()
+        p.write_text(before, encoding="utf-8", newline="\n")
+
+
+def test_jobs(opened):
+    jobs = U.jobs_for(FAKE, list(U.ARMS))
+    U.C.V.check_jobs(jobs)
+    assert len(jobs) == 134 * 5 * 3
+    for i in range(0, len(jobs), 5):
+        assert len({j["unit"] for j in jobs[i:i + 5]}) == 1 and {j["arm"] for j in jobs[i:i + 5]} == set(U.ARMS)
+    for bad in ({"arm": "type_rule_bare"}, {"seed": 1}, {"unit": "cf1~" + jobs[0]["task"]},
+                {"task": U.C.R_UNITS()[0], "unit": "vu1~" + U.C.R_UNITS()[0]}):
+        with pytest.raises(ValueError):
+            U.check_jobs([{**jobs[0], **bad}])
+    out = opened / "b.jsonl"
+    assert U.main(["batch", "--out", str(out)]) == 0
+    assert out.read_text(encoding="utf-8") == U.C.batch_text(jobs)
+
+
+def test_the_rule_arm_shows_the_rule_of_the_games_type_at_the_length_of_the_examples(opened, monkeypatch):
+    """The whole choice of the block, with words counted instead of tokens."""
+    monkeypatch.setattr(U.A, "count_tokens", lambda text: len(text.split()))
+    monkeypatch.setattr(U.A, "_BLOCK_CACHE", {}, raising=False)
+    U.A.init("unused", U.R.V6_BANK, None)
+    U.R.load_rules()
+    task = next(t for t in FAKE if "heat" in t)
+    monkeypatch.setitem(U.V._STATES, task, {"target": "mug0", "holding": []})
+    sel = U.V.select(task, "heat some mug and put it in shelf", "type_rule", 0, "v6")
+    assert "heat O with microwave" in sel["block"] and sel["sources"] == []
+    assert sel["metrics"]["rule_type_matches_task"] == 1 and abs(sel["metrics"]["block_length_diff"]) < 0.05
+
+
+def records(won, model=NINE, repeats=3):
+    """won(arm, task, repeat) -> step of the win or None"""
+    m = {**U.C.FIXED, "model": model, "runner": "r1", "stage": U.PROGRAM, "block_length_diff": 0.0}
+    return [{"unit": f"vu{r}~{t}", "arm": a, "seed": 0, "metrics": {**m, "won_step": won(a, t, r)}}
+            for r in range(1, repeats + 1) for t in FAKE for a in U.ARMS]
+
+
+def kind(t):
+    return U.task_type(t).split("_")[1]
+
+
+def AS_PREDICTED(a, t, r):
+    if a == "retrieved_task":
+        return 9 if int(t.rsplit("T", 1)[1]) % 5 else None
+    return 9 if a == "type_rule" and kind(t) not in ("heat", "cool") and int(t.rsplit("T", 1)[1]) % 5 else None
+
+
+def test_five_claims_share_the_error_and_rooms_are_shown(opened):
+    assert len(S.CLAIMS) == 5 and S.ALPHA == pytest.approx(0.01) and S.CLAIMS[:4] == Z._load("confirm_analysis").CLAIMS
+    assert len(S.DESCRIBED) == 13 and not set(S.DESCRIBED) & {c[1:] for c in S.CLAIMS}
+    out = S.analyse(records(AS_PREDICTED))
+    assert out["games"] == 134 and [c["verdict"] for c in out["claims"]][:4] == ["confirmed"] * 4
+    last = out["claims"][4]                                      # the lead over the rule is all in room 1 here
+    assert last["sign"] == 1 and last["verdict"] == "not confirmed, open: one room decides"
+    assert set(last["by_room"]) == {"1", "2", "3", "4"} and last["goals_and_rooms"] < 134 and "rooms" not in last
+    assert sum(r["games"] for r in last["by_room"].values()) == 134
+
+
+def test_a_lead_that_one_room_makes_alone_is_not_confirmed(opened):
+    """Strong lead in room 1, a small loss elsewhere: the interval is above 0, the verdict stays open."""
+    def won(a, t, r):
+        home = U.room(t) == "1"
+        loses = not home and t.endswith(("T5", "T6", "T7"))
+        return 9 if (a == "retrieved_task" and home) or (a != "retrieved_task" and loses) else None
+    c = S.analyse(records(won))["claims"][0]
+    assert c["sign"] == 1 and c["without_room"]["1"] < 0 and c["verdict"].startswith("not confirmed, open")
+
+
+def test_equal_arms_give_no_verdict_on_either_side(opened):
+    out = S.analyse(records(lambda a, t, r: 9 if (int(t.rsplit("T", 1)[1]) + r + U.ARMS.index(a)) % 2 else None))
+    assert {c["verdict"] for c in out["claims"]} == {"not confirmed, open"}
+
+
+def tables(won):
+    return {m: S.table(records(won, full), 20, 3) for m, full in Z.MODELS.items()}
+
+
+def test_prediction_holds_is_wrong_or_open(opened):
+    out = Z.prediction_report(tables(AS_PREDICTED))
+    assert out["test"]["verdict"] == "the prediction holds" and out["test"]["games_examples_needed"] == 44
+    assert len(out["cells"]) == 12 and out["test"]["lead_elsewhere"] == 0
+    assert all(c["observed"] == "retrieved_task" for c in out["cells"] if kind("x/" + c["type"] + "-") in ("heat", "cool"))
+    flip = Z.prediction_report(tables(lambda a, t, r: 9 if a == "retrieved_task" and kind(t) not in ("heat", "cool")
+                                      and int(t.rsplit("T", 1)[1]) % 5 else None))
+    assert flip["test"]["verdict"] == "the prediction is wrong"
+    same = Z.prediction_report(tables(lambda a, t, r: 9 if a == "retrieved_task" and int(t[-1]) % 2 else None))
+    assert same["test"]["verdict"] == "open"
+    few = {m: dict(list(t.items())[:119]) for m, t in tables(AS_PREDICTED).items()}
+    assert Z.prediction_report(few)["test"]["verdict"] == "too few games, no verdict"
+
+
+def test_smallest_help_counts_a_gain_of_exactly_the_margin():
+    f = lambda *x: Z.smallest_help(dict(zip(Z.HELP, x)))
+    assert f(0.5, 0.55, 0.59) == "none" and f(0.5, 0.6, 0.69) == "type_rule" and f(0.5, 0.5, 0.6) == "retrieved_task"
+    assert f(0.1, 0.2, 0.3) == "retrieved_task" and f(0.6, 0.5, 0.4) == "none"
+
+
+def test_records_are_checked_against_this_plan(opened):
+    recs = records(AS_PREDICTED)
+    batch = U.C.batch_text(U.jobs_for(FAKE, list(U.ARMS)))
+    card = {"settings": {**U.C.FIXED, "model": NINE}, "runner": "r1", "games_sha256": U.C.GAMES_SHA256,
+            "batch_sha256": hashlib.sha256(batch.encode()).hexdigest()}
+    back = [{"unit": r["unit"], "arm": r["arm"], "ok": True, "record_sha256": U.C.record_digest(r)} for r in recs]
+    S.check_records(recs, card, back)
+    for c, b in (({**card, "games_sha256": "x"}, back), ({**card, "batch_sha256": "x"}, back), (card, back[1:])):
+        with pytest.raises(ValueError):
+            S.check_records(recs, c, b)
+    old = [{**recs[0], "metrics": {**recs[0]["metrics"], "stage": "confirm-v1"}}]
+    with pytest.raises(ValueError):
+        S.check_records(old, card, back[:1])
+
+
+def test_prediction_needs_one_run_of_each_model(opened, monkeypatch):
+    monkeypatch.setattr(Z, "checked", lambda r, c: (NINE, []))
+    with pytest.raises(SystemExit, match="one run of each model"):
+        Z.main(["prediction", "--records", "a", "b", "--cards", "c", "d"])
+
+
+def test_published_counts():
+    assert sum(U.PUBLISHED.values()) == 134 == len(FAKE)
+    assert collections.Counter(map(U.task_type, FAKE)) == U.PUBLISHED
