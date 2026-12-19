@@ -103,7 +103,7 @@ and room, and the leave-one-room-out condition guards against a result that come
 lead in every room. How much would a claim about rooms in general risk? On `train`, after the task type is taken out, the leads of
 two games in one room correlate between −0.07 and +0.11 (17 comparisons, all printed by `power`); most are near 0, the largest is
 examples − filler for Qwen3.5-9B on the 300 games. With a true correlation of 0.03 or 0.10, a wrong verdict about rooms in general would come up in
-6 to 10% or 20 to 24% of cases for each claim instead of 1%.
+7 to 10% or 20 to 24% of cases for each claim instead of 1%.
 
 **Two known defects, kept and shown.** Some games count a win although the object never reached the target, all seen so far with
 a mug and a coffee machine or a similar pair.
@@ -152,10 +152,10 @@ leads (correlation 0.3, assumed).
 |---|---|---:|---|---:|
 | 1 examples − nothing, 20 steps | 100 / 99 / 93% | 99% | 100 / 100 / 100% | 100% |
 | 2 examples − filler, 20 steps | 100 / 100 / 97% | 100% | 100 / 100 / 100% | 100% |
-| 3 examples − random of the type, 20 steps | 88 / 76 / 49% | 83% | **32 / 21 / 12%** | 26% |
-| 4 examples − nothing, 50 steps | 80 / 62 / 39% | 70% | 99 / 98 / 94% | 98% |
-| 5 examples − rule, 20 steps | 90 / 77 / 51% | 79% | 95 / 85 / 63% | 83% |
-| the prediction (both models) | 82 / 65 / 42% | 59% | | |
+| 3 examples − random of the type, 20 steps | 88 / 76 / 49% | 81% | **32 / 21 / 12%** | 24% |
+| 4 examples − nothing, 50 steps | 80 / 62 / 39% | 70% | 99 / 98 / 94% | 99% |
+| 5 examples − rule, 20 steps | 90 / 77 / 51% | 80% | 95 / 85 / 63% | 85% |
+| the prediction (both models) | 82 / 65 / 42% | 72% | | |
 
 - **The chance for the prediction is too good at 82%.** The two task types were chosen on the same games. Chosen on one
   random half of the games and measured on the other half, the difference is +11 points, not +17. So expect about a half.

@@ -289,8 +289,8 @@ def power(runs: int = 1000, seed: int = 1) -> dict:
     """Games drawn with replacement from the train games of the same task type, as many as `valid_unseen` has, two to a
     goal and room (assumed). `keep`: the share of games that keep their measured lead; in the others it is 0. The random
     pairs were not played three times on lamp games, so those are drawn from all types there. `alike`: a shift shared by
-    the two games of a goal and room (0.3) or by the games of a room (0.03, 0.10), with the variance unchanged; heating,
-    cooling and two thirds of cleaning are put in one kitchen (assumed). `wrong`: verdicts when the true lead is 0."""
+    the two games of a goal and room (0.3) or by the games of a room (0.03, 0.10), with the mean and variance of each type unchanged;
+    heating, cooling and two thirds of cleaning are put in one kitchen (assumed). `wrong`: verdicts when the true lead is 0."""
     rng, leads, out = random.Random(seed), train_leads(), {}
     put = {"pick_heat_then_place_in_recep": (0,), "pick_cool_then_place_in_recep": (0,), "look_at_obj_in_light": (1, 2),
            "pick_clean_then_place_in_recep": (0, 0, 3)}
@@ -300,14 +300,13 @@ def power(runs: int = 1000, seed: int = 1) -> dict:
     crit, crit_pairs = (S.t_quantile(1 - ALPHA / 2, k - 1) for k in (n, len({f for _, f, _ in plan})))
 
     def draw(pools, keep=1.0, pair=0.0, room=0.0):
-        flat = [d for ty, _, _ in plan for d in pools[ty]]
-        mu = sum(flat) / len(flat)
-        sd = math.sqrt(sum((d - mu) ** 2 for d in flat) / len(flat))
+        mu = {ty: sum(v) / len(v) for ty, v in pools.items()}        # the shared part moves games around their type's mean
+        sd = {ty: math.sqrt(sum((d - mu[ty]) ** 2 for d in v) / len(v)) for ty, v in pools.items()}
         f = collections.defaultdict(lambda: rng.gauss(0, 1))
         g = [rng.gauss(0, 1) for _ in range(4)]
-        a, b, c = math.sqrt(1 - pair - room), sd * math.sqrt(pair), sd * math.sqrt(room)
-        return [mu + a * ((rng.choice(pools[ty]) if rng.random() < keep else 0.0) - mu) + b * f[fam] + c * g[r]
-                for ty, fam, r in plan]
+        a, b, c = math.sqrt(1 - pair - room), math.sqrt(pair), math.sqrt(room)
+        return [mu[ty] + a * ((rng.choice(pools[ty]) if rng.random() < keep else 0.0) - mu[ty])
+                + sd[ty] * (b * f[fam] + c * g[r]) for ty, fam, r in plan]
 
     def claim(ds, by_room=False):
         m = sum(ds) / n
