@@ -3,7 +3,7 @@
 Played on 17–18 December 2026 on two rented RTX 3090 cards. Model: Qwen3.5-9B (BF16, thinking off). Game: ALFWorld. The
 [plan](../../../tools/alfworld_ladder/rule_v2/CONFIRM_PLAN.md) (#456) was fixed before the first game: 285 games that no
 study of ours had played, shown or reserved, four conditions, three repeats, 3,420 episodes. The run for Qwen3-4B on
-the same games is still going; each model is judged alone. One caveat on "unused": the start states of these games
+the same games is in [its own folder](../alfworld-confirm-285-qwen3-4b/README.md); each model is judged alone. One caveat on "unused": the start states of these games
 (where objects lie) were among the rows of an earlier offline analysis of all `train` start states that we ran on
 12 December; no model played or saw them there.
 
