@@ -125,8 +125,9 @@ python -m vllm.entrypoints.openai.api_server --model Qwen/Qwen3-4B-Instruct-2507
   goal similarity, lowest first; the least similar quarter, then half; the set closest in tokens, within 3% if there
   is one. One change: ScienceWorld's walkthroughs differ in length from topic to topic far more than ALFWorld's (about
   150 tokens for a lifespan task, up to 20,000 for an inclined plane), so when no set of the same size comes within
-  3%, sets of 1 to 8 walkthroughs are tried and length goes first. On the 30 pilot variations this keeps 28 within 3%;
-  the two lifespan ones are 18% and 31% over, because no walkthrough of another topic in the pool is that short. Each
+  3%, sets of 1 to 8 walkthroughs are tried and length goes first. On the 30 pilot variations (Qwen3's tokenizer) this kept
+  28 within 3%; the two lifespan ones were 11% and 24% over, because no walkthrough of another topic in the pool is
+  that short. Each
   row records the walkthroughs shown, the ones the filler was matched to, and the length difference.
 - **Copied invalid moves.** Each row counts the invalid moves that name an action (not the "None" of an untagged
   answer), how many are exactly an action of a walkthrough the episode was shown, and how many are exactly an action

@@ -488,6 +488,7 @@ def test_summary_with_the_mismatched_arm_and_old_rows():
            "for boil/1) | 302 |" in text
     old = [{k: v for k, v in r.items() if not k.startswith("invalid_")} | {"invalid": 1} for r in rows]
     assert "copy a walkthrough" not in P.summarize(old) and "| placebo | 1 |" in P.summarize(old)
+    assert "| placebo | - | - | - | - | - |" in P.summarize(old[:1] + rows[1:])     # old and new rows together
 
 
 def test_run_refuses_a_bank_of_other_settings(tmp_path, game):

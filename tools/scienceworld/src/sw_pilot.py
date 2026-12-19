@@ -568,6 +568,9 @@ def summarize(rows: list) -> str:
         out.append("|---|---:|---:|---:|---:|---:|")
         for a in arms:
             rs = [r for r in by_arm[a] if "invalid_named" in r]
+            if not rs:                                   # rows written before these counts existed
+                out.append(f"| {a} | - | - | - | - | - |")
+                continue
             out.append(f"| {a} | {sum(r['invalid_named'] for r in rs)} | {sum(r['invalid_copied'] for r in rs)} | "
                        f"{sum(r['invalid_copied'] > 0 for r in rs)} | "
                        f"{sum(r['invalid_copied_retrieved'] for r in rs)} | "
