@@ -40,7 +40,7 @@ are not randomised, so it does not show why the examples help. One sentence abou
 helped both Qwen models without settling whether it can replace the walkthroughs. The type pattern
 itself is not consistent across the Haiku runs.
 In the laboratory's D8 runs a one-sentence statement of the convention did not match the walkthroughs on V6's transform
-games, and a system study found raw trajectories at least as good as a compiled per-type procedure
+games, and a system study found eight raw trajectories better than a compiled per-type procedure alone
 \citep{yu2026skillrsi}. Hu et al.\ report that detailed trajectories are highly informative within the same task
 family, while abstractions transfer better across families \citep{hu2026experiencereuse}; our retrieval ranks by goal
 similarity and mostly, but not always, returns walkthroughs of the same type. ``Memory'' in our results therefore
@@ -76,13 +76,13 @@ two kinds of control disagreed for Haiku); and per-type results with a pre-speci
   removed games of unpublished studies can be checked from outside only for the published files. The maintainer ran both
   models; nobody else has repeated the runs. Only \ev{Conf/newrooms/games} games, in \ev{Conf/newrooms/rooms} rooms, lie in rooms
   that the bank does not contain. There the similar walkthroughs won \ev{ConfFour/newrooms/rt} of \ev{Conf/newrooms/plays} plays
-  against \ev{ConfFour/newrooms/none} without memory (Qwen3-4B) and \ev{ConfNine/newrooms/rt} against \ev{ConfNine/newrooms/none}
+  against \ev{ConfFour/newrooms/none} without memory (Qwen3-4B, within 20 steps) and \ev{ConfNine/newrooms/rt} against \ev{ConfNine/newrooms/none}
   (Qwen3.5-9B), too few games to judge new rooms. That is the question of the planned \texttt{valid\_unseen} run.
   \item \textbf{A defect in the memory bank.} \ev{Conf/baddemos/n} of the \ev{Conf/baddemos/bank} walkthroughs in V6's bank were won
   without the final move, because the game ended too early. In the confirmation they were shown in \ev{Conf/baddemos/games} games.
   Without these games and the \ev{ConfFour/twoplaces} games whose object starts in two places, \ev{Conf/baddemos/left} games are left,
   and the four differences are \ev{ConfFour/baddemos/diffs} (Qwen3-4B) and \ev{ConfNine/baddemos/diffs} (Qwen3.5-9B; point
-  estimates from the packages). We did not check the effect on the earlier runs that used this bank.
+  estimates). We did not check the effect on the earlier runs that used this bank.
   \item \textbf{Generalisation.} The results cover two environments, one open model (Qwen3-4B) in most programs and a second one
   (Qwen3.5-9B) on V6's games and on the \ev{ConfFour/n} games of the confirmation, one small closed model (Claude Haiku 5.5), 200--300
   \texttt{train} games per program and one retrieval rule; in a third environment, ScienceWorld, we have one run without a
@@ -141,7 +141,8 @@ two kinds of control disagreed for Haiku); and per-type results with a pre-speci
   three of A's arms on the same games: walkthroughs $-$ placebo was \ev{HardA/retrieved_task-placebo/diff} in A and
   \ev{RuleD/retrieved_task-placebo/diff} in RULE-V2, placebo $-$ none \ev{HardA/placebo-none/diff} and
   \ev{RuleD/placebo-none/diff}, a measure of how much a single sample of the API model moves. The Qwen seed-1
-  re-runs are exploratory (Table~\ref{tab:side}). There are three exceptions. The place-sentence arms of \rec{404} have two seeds on Qwen3.5-9B, and a later third one. Four arms of RULE-V2 have three seeds on both
+  re-runs are exploratory (Table~\ref{tab:side}). There are four exceptions. The replayed games of \rec{452} were continued
+  with two seeds per condition. The place-sentence arms of \rec{404} have two seeds on Qwen3.5-9B, and a later third one. Four arms of RULE-V2 have three seeds on both
   Qwen models, and with the walkthroughs a game had the same outcome in all three in \ev{RuleSeeds/agree3/retrievedtask} of
   \ev{RuleSeeds/n} games with Qwen3.5-9B and in \ev{RuleSeedsFour/agree3/retrievedtask} with Qwen3-4B. The confirmation
   played every game three times per arm, with the same shown walkthroughs each time.

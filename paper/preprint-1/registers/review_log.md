@@ -238,6 +238,8 @@ change was made. No co-author has reviewed these changes yet.
 | Y35 | Same review: "that no file of ours had listed" contradicted §7 (an earlier offline analysis had these start states). | "that no study of ours had played, shown or reserved". | 04 | fixed |
 | Y36 | Same review: in 43 games the random pair differs from the similar pair by more than 3% in length. | Stated in §4; claim 3 without these games is in §5. | 04, 05 | fixed |
 | Y37 | Same review: the appendix counted the checks before the last ones ran; the introduction said every program has a placebo; the list of repeated seeds and the episode count in §9 were out of date. | Corrected; the count is now taken after the last check. | 01, 07, 09; `scripts/build_evidence.py` | fixed |
+| Y38 | Second round of the same review: the introduction's list of runs without a placebo or without an empty arm was incomplete (#409); the list of runs with more than one seed lacked #452; §5 and §7 cited SkillRSI for a wider statement than §2. | All three corrected. | 01, 02, 05, 07 | fixed |
+| Y39 | Second round: the check of the bank defect read the README and could not see a negative difference. | The 11 walkthroughs, the 18 games and the eight differences are now computed from the public files and compared with the READMEs. | `scripts/confirm_games.py` | fixed |
 
 ## Summary
 
@@ -256,7 +258,7 @@ H5–H8, from the review of §5 in #344, resolved).
 
 Comparison with the released data: 21 rows (D1–D21), 20 fixed and 1 partly (D19).
 
-Second audit: 37 rows (Y1–Y37), fixed except the part of Y33 that waits for §6. Y14 to Y37 were added later.
+Second audit: 39 rows (Y1–Y39), fixed except the part of Y33 that waits for §6. Y14 to Y39 were added later.
 
 After the merge of #391 (@kangtegong, issue #376), Appendix B2 gained the difference between heating and the other types
 (`pooled/gap/*`), marked as added after the results were seen. The numbers were computed twice, by the contributor's

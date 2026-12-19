@@ -16,7 +16,6 @@ import collections
 import csv
 import importlib.util
 import json
-import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -33,7 +32,7 @@ APPLIANCE = ("clean", "cool", "heat")
 
 
 def input_files():
-    return [f"{p}/{f}" for _, p in RUNS for f in ("check.py", "per_episode.csv", "report.json")] + [BLOCKS, BANK]
+    return [f"{p}/{f}" for _, p in RUNS for f in ("check.py", "per_episode.csv", "report.json", "README.md")] + [BLOCKS, BANK]
 
 
 def load(name, path):
@@ -182,6 +181,7 @@ def run(be):
     # the random pair is not always as long as the similar pair: claim 3 without the games where it differs by over 3%
     off = {r["task"] for r in pairs if r["arm"] == "random_same_type" and abs(float(r["length_diff"])) > 0.03}
     out["Conf/pairs/same/offlength"] = str(len(off))
+    out["Conf/pairs/same/maxlength"] = f"{100 * max(abs(float(r['length_diff'])) for r in pairs if r['arm'] == 'random_same_type'):.0f}"
     for (key, _), (_, tabs) in zip(RUNS, done):
         for a in ("none", "retrieved_task"):
             out[f"{key}/newrooms/{SHORT[a]}"] = str(round(sum(3 * tabs[20][g][a] for g in fresh)))
@@ -189,20 +189,25 @@ def run(be):
         out[f"{key}/t3/samelength/diff"], out[f"{key}/t3/samelength/ci"] = be.f3(c["diff"]), be.ci3(c["ci"])
         be.check(f"{key}: claim 3 stays above zero without the games whose random pair has another length", c["ci"][0] > 0,
                  f"{c['n']} games, {be.f3(c['diff'])} {be.ci3(c['ci'])}")
-    # walkthroughs in the bank that were won without the final move; the READMEs give the counts and the point estimates
+    # walkthroughs in the bank that were won without the final move: their last action cleans, heats or cools the object
+    walks = [json.loads(x) for x in open(ROOT / BANK, encoding="utf-8")]
+    bad = {w["task"] for w in walks if w["steps"][-1]["action"].split()[0] in ("clean", "heat", "cool")}
+    shown = {r["task"] for r in pairs if {r["source_1"], r["source_2"]} & bad}
+    two = {r["task"] for r in csv.DictReader(open(ROOT / RUNS[0][1] / "per_episode.csv", encoding="utf-8")) if r["two_places"] == "1"}
+    left = [g for g in four[20] if g not in shown | two]
+    out["Conf/baddemos/n"], out["Conf/baddemos/bank"] = str(len(bad)), str(len(walks))
+    out["Conf/baddemos/games"], out["Conf/baddemos/left"] = str(len(shown)), str(len(left))
     texts = [" ".join((ROOT / pkg / "README.md").read_text(encoding="utf-8").split()) for _, pkg in RUNS]
-    bad = re.search(r"(\d+) of the (\d+) solved games in the memory bank have the same defect", texts[1])
-    shown = re.search(r"\((\d+) games in all\)[^(]*\((\d+) games left\)", texts[1])
-    out["Conf/baddemos/n"], out["Conf/baddemos/bank"] = bad.groups()
-    out["Conf/baddemos/games"], out["Conf/baddemos/left"] = shown.groups()
-    lows = []
-    for (key, _), t in zip(RUNS, texts):
-        tail = t[t.index(f"({shown.group(2)} games left)"):]
-        found = re.findall(r"\+(\d+\.\d)", tail)[:4]
-        lows += [float(x) for x in found]
-        out[f"{key}/baddemos/diffs"] = ", ".join(f"+{float(x) / 100:.3f}" for x in found)
-    be.check("#456: without the games that were shown a defective walkthrough all eight differences stay positive (READMEs)",
-             len(lows) == 8 and min(lows) > 0, ", ".join(f"+{x}" for x in lows))
+    be.check("#456: the defective walkthroughs, the games that were shown one and the games left equal the README",
+             f"{len(bad)} of the {len(walks)} solved games in the memory bank have the same defect" in texts[1]
+             and f"({len(shown)} games in all)" in texts[1] and f"({len(left)} games left)" in texts[1],
+             f"{len(bad)} of {len(walks)}, {len(shown)} games, {len(left)} left")
+    for (key, _), (_, tabs), t in zip(RUNS, done, texts):
+        mine = [C.contrast({g: tabs[lim][g] for g in left}, x, y, 0.95)["diff"] for _, x, y, lim in C.CLAIMS]
+        out[f"{key}/baddemos/diffs"] = ", ".join(be.f3(d) for d in mine)
+        said = "{:+.1f}, {:+.1f}, {:+.1f} and {:+.1f} points".format(*(100 * d for d in mine))
+        be.check(f"{key}: the four differences without these games equal the README and stay positive",
+                 said in t and min(mine) > 0, said)
     # the same contrast on Qwen3-4B minus Qwen3.5-9B, paired by game (95%, chosen after the results)
     for tag, x, y, lim in (("rt-same/20", "retrieved_task", "random_same_type", 20),
                            ("rt-same/50", "retrieved_task", "random_same_type", 50),

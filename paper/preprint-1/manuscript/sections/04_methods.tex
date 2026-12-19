@@ -152,7 +152,7 @@ targets and recompute the analysis (Table~\ref{tab:cluster}, Appendix~\ref{app:c
 \paragraph{The confirmation on 285 games.} The plan of \rec{456} and its code were fixed in the public repository before the
 first game. Four arms (\arm{none}, \arm{placebo}, \arm{retrieved\_task} and two random walkthroughs of the same task type)
 were played three times per game with different sampling seeds and the same shown walkthroughs. The random pair was chosen
-to be about as long as the similar pair; in \ev{Conf/pairs/same/offlength} games it differs by more than 3\%. The unit is a game and its
+to be about as long as the similar pair; in \ev{Conf/pairs/same/offlength} games it differs by more than 3\%, at most by \ev{Conf/pairs/same/maxlength}\%. The unit is a game and its
 value the share of wins over the three samples. The four claims of each model share a 5\% error, so each interval has a
 98.75\% level; it is the wider of two, one with games independent and one with games grouped by room. A claim is
 \emph{confirmed} if the interval lies above zero. This asks for a difference, not for one of at least the SESOI. The plan

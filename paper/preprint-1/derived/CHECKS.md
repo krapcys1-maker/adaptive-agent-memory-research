@@ -1,6 +1,6 @@
 # Reproduction checks (generated)
 
-219 of 219 checks passed.
+221 of 221 checks passed.
 
 | ok | check | detail |
 |---|---|---|
@@ -194,7 +194,9 @@
 | yes | #456: both models played the same games | 285 games |
 | yes | ConfFour: claim 3 stays above zero without the games whose random pair has another length | 242 games, +0.135 [+0.072, +0.198] |
 | yes | ConfNine: claim 3 stays above zero without the games whose random pair has another length | 242 games, +0.074 [+0.013, +0.136] |
-| yes | #456: without the games that were shown a defective walkthrough all eight differences stay positive (READMEs) | +17.6, +19.2, +15.6, +9.4, +27.8, +26.2, +8.4, +20.1 |
+| yes | #456: the defective walkthroughs, the games that were shown one and the games left equal the README | 11 of 350, 18 games, 265 left |
+| yes | ConfFour: the four differences without these games equal the README and stay positive | +17.6, +19.2, +15.6 and +9.4 points |
+| yes | ConfNine: the four differences without these games equal the README and stay positive | +27.8, +26.2, +8.4 and +20.1 points |
 | yes | textcraft-clear-v1: differences equal the README and its intervals are repeated within 0.6 points | 5 rows |
 | yes | #427 Qwen3-4B: every game of the eight chunks was played once in all four conditions, every item twice | 4064 episodes, 1016 games, 508 items |
 | yes | #427 Qwen3.5-9B tune run: no-help games only, above the 85% limit of the plan | 77 of 80 |

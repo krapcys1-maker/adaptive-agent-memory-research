@@ -11825,9 +11825,11 @@
   "data/lab/alfworld-confirm-285-qwen3-4b/check.py": "1adba74add19346ee163c85b18419aa72b75a58ddb9115f49791e39d15624f1f",
   "data/lab/alfworld-confirm-285-qwen3-4b/per_episode.csv": "8fb31818c1e37dd04431fb07dc71bd79c97e942162acd4b44b7fbe437ca75a9c",
   "data/lab/alfworld-confirm-285-qwen3-4b/report.json": "3e98f8bf6caa29e03536ec320477dba61dfcd639677dc04443c9c7ada84ba84a",
+  "data/lab/alfworld-confirm-285-qwen3-4b/README.md": "00fdd71d5266b781682ce80c9f843c785d8c48effe7c51bc3e41097a065f2030",
   "data/lab/alfworld-confirm-285-qwen35-9b/check.py": "04355affd0087928cebcfe26818791ab4d1eb9659a1bbda4616dc4dffa6130b3",
   "data/lab/alfworld-confirm-285-qwen35-9b/per_episode.csv": "3bbe224475976524a11d751f946188cc159279ad0e431d8f2eb4905c111472ac",
   "data/lab/alfworld-confirm-285-qwen35-9b/report.json": "d6d1bbd6d1d69806ec3208bd3f3a247ee05579df9030d63ce50b8579ead5e4a1",
+  "data/lab/alfworld-confirm-285-qwen35-9b/README.md": "e8618dc1004a0ca7860925d7e5444b0627d2c5650f70b42f79ffff3ec4e7555a",
   "tools/alfworld_ladder/rule_v2/data/confirm_blocks.csv": "8868270cbf343dd1bd385bcf6a86353394b1f4878fadd9af1d51bd184c082067",
   "data/lab/textcraft-clear-v1/README.md": "8028a59c8c462deb350296128852863d0940fe681ddb102c146fa95cf91013cf",
   "data/lab/textcraft-clear-v1/check.py": "814ddc824c2c18bfb98fb7da5a92dbf1200c8ef65474ffc637519c654537776d",
@@ -12859,6 +12861,7 @@
   "Conf/newrooms/rooms": "7",
   "Conf/newrooms/plays": "48",
   "Conf/pairs/same/offlength": "43",
+  "Conf/pairs/same/maxlength": "40",
   "ConfFour/newrooms/none": "33",
   "ConfFour/newrooms/rt": "36",
   "ConfFour/t3/samelength/diff": "+0.135",
@@ -13501,8 +13504,8 @@
   "TCS/noleak/mismatched_target-placebo/ci": "[-0.032, +0.113]",
   "TCS/noleak/mismatched_target-placebo/wl": "39/30",
   "checks/intervals": "65",
-  "checks/all": "219",
-  "checks/other": "154",
+  "checks/all": "221",
+  "checks/other": "156",
   "stopped/n": "14",
   "stopped/instrument": "8",
   "stopped/plan": "2",
@@ -14631,9 +14634,19 @@
    "detail": "242 games, +0.074 [+0.013, +0.136]"
   },
   {
-   "check": "#456: without the games that were shown a defective walkthrough all eight differences stay positive (READMEs)",
+   "check": "#456: the defective walkthroughs, the games that were shown one and the games left equal the README",
    "ok": true,
-   "detail": "+17.6, +19.2, +15.6, +9.4, +27.8, +26.2, +8.4, +20.1"
+   "detail": "11 of 350, 18 games, 265 left"
+  },
+  {
+   "check": "ConfFour: the four differences without these games equal the README and stay positive",
+   "ok": true,
+   "detail": "+17.6, +19.2, +15.6 and +9.4 points"
+  },
+  {
+   "check": "ConfNine: the four differences without these games equal the README and stay positive",
+   "ok": true,
+   "detail": "+27.8, +26.2, +8.4 and +20.1 points"
   },
   {
    "check": "textcraft-clear-v1: differences equal the README and its intervals are repeated within 0.6 points",

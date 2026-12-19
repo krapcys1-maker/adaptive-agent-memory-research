@@ -36,8 +36,8 @@ demonstrations. Counter-evidence that raw episodes are competitive with abstract
 \citep{zhang2026faulty,wang2026antipersistence}. The evidence on rules against trajectories is mixed: in ALFWorld,
 hand-written rules helped more than episodic memory when every arm, also the one without memory, already contained a
 demonstration \citep{yuan2026rpms}; and one trajectory cut to the token budget of a compiled set of procedure and rules
-did much worse than that set, while up to eight whole trajectories came closer to it (28.6, 86.4 and 79.7\% with Qwen3-8B,
-\citealp{yu2026skillrsi}).
+did much worse than that set, while up to eight whole trajectories came closer to it (28.6, 86.4 and 79.7\% with Qwen3-8B on
+seen games, \citealp{yu2026skillrsi}).
 Our card comparison pads the rule to the length of two whole walkthroughs instead. In our data the gain for Qwen3-4B is concentrated in convention-heavy task types, yet a
 type-level procedure card did not replace the walkthroughs for Claude Haiku 5.5, nor for Qwen3-4B or Qwen3.5-9B within 20 steps (Section~\ref{sec:pending}).
 
@@ -76,7 +76,7 @@ every arm, two model families on the same games, and a confirmation on other gam
 We follow recommendations to report paired differences and clustered standard errors \citep{miller2024errorbars},
 and we report score (Newcombe) intervals and exact McNemar tests next to Wald intervals because Wald intervals are
 unreliable for small subsets \citep{bowyer2025clt}. Concerns about seeds and reporting practice in deep RL
-\citep{henderson2018deep,agarwal2021precipice,dodge2019show} apply: every laboratory program here uses a single seed; the runs of \rec{403} and \rec{456} use three.
+\citep{henderson2018deep,agarwal2021precipice,dodge2019show} apply: the laboratory's programs use a single seed; \rec{452} uses two, and \rec{403}, \rec{404} on Qwen3.5-9B and \rec{456} use three.
 
 \paragraph{Open, many-author science.}
 Our authorship rule follows BIG-bench's cut-off-based inclusion \citep{srivastava2022bigbench}, and contributions are

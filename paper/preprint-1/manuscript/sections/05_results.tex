@@ -149,7 +149,7 @@ whose object starts in two places; with these wins counted as losses all four cl
 differences also stay above zero (95\% intervals) without the \ev{ConfFour/twoplaces} games of that kind and with every task
 type counted the same. Without the \ev{Conf/pairs/same/offlength} games whose random pair is more than 3\% longer or shorter than
 the similar pair, claim 3 is \ev{ConfFour/t3/samelength/diff} (\ev{ConfFour/t3/samelength/ci}) for Qwen3-4B and
-\ev{ConfNine/t3/samelength/diff} (\ev{ConfNine/t3/samelength/ci}) for Qwen3.5-9B. The limits of this run are in
+\ev{ConfNine/t3/samelength/diff} (\ev{ConfNine/t3/samelength/ci}) for Qwen3.5-9B (98.75\% intervals; checked after the results). The limits of this run are in
 Section~\ref{sec:limitations}: above all, the games are new, but nearly all their rooms also occur in the bank.
 
 \subsection{RQ3: which content carries the gain}
@@ -639,8 +639,8 @@ $p=\ev{DeightVsix/tr/retrieved_task-d8/p}$). In the first pilot on V5B's transfo
 (\ev{DeightVfive/tr/d8-none/diff}, \ev{DeightVfive/tr/d8-none/ci}) and the walkthroughs' margin over it was
 \ev{DeightVfive/tr/retrieved_task-d8/diff} (\ev{DeightVfive/tr/retrieved_task-d8/ci}). Haiku's card result and these
 runs therefore agree with
-prior work finding raw trajectories at least as good as a compiled per-type procedure in ALFWorld
-\citep{yu2026skillrsi} [C15].
+prior work in which eight raw trajectories did better in ALFWorld than the compiled procedure alone, though not better than
+the procedure with its other components \citep{yu2026skillrsi} [C15].
 
 \textbf{Adding one sentence about usual places to the card helped both Qwen models; whether it can replace the
 walkthroughs is not settled.} \rec{404} proposed the arm \arm{rule\_places}: the card of RULE-V2 and one sentence that
@@ -704,8 +704,8 @@ where Haiku often gets stuck, and point to a right kind of furniture. No arm tes
 \textbf{For Haiku the gain over the placebo was \ev{HardA/retrieved_task-placebo/diff} within $T^\ast=20$ steps and
 \ev{HardA/T50/retrieved_task-placebo/diff} within 50 steps in Haiku~A} (Table~\ref{tab:t50}; the 50-step outcome is
 descriptive). The paired shrinkage, \ev{HardA/T20minusT50/retrieved_task-placebo/diff}
-(\ev{HardA/T20minusT50/retrieved_task-placebo/ci}; a contributor's separate script gives the same two
-differences, \rec{414}), includes zero, so the data do not separate faster solving from
+(\ev{HardA/T20minusT50/retrieved_task-placebo/ci}; a contributor's separate script gives the differences
+within 20 and 50 steps, \rec{414}), includes zero, so the data do not separate faster solving from
 solving more games [C10]. In RT-SWAP-V1 much of the lead disappears with more steps: the walkthroughs' lead over the
 placebo was \ev{swap/early/diff} at the registered limit of 1.25 times the expert path (\ev{swap/early/retrieved_task} against
 \ev{swap/early/placebo} of \ev{TCS/n} units) and \ev{swap/late/diff} at twice that path (\ev{swap/late/retrieved_task} against
