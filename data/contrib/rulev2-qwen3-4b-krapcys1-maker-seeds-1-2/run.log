@@ -1,0 +1,94 @@
+2026-12-17T06:07:33Z waiting for the previous study on this card to end
+2026-12-17T07:26:26Z vLLM server up
+20 games x 4 arms -> b1-s1.jsonl
+80 jobs, 0 already in records-s1.jsonl, running 80
+2026-12-17T09:28:51Z block 1 seed 1 exit 0, total 80 + 
+20 games x 4 arms -> b1-s2.jsonl
+80 jobs, 0 already in records-s2.jsonl, running 80
+2026-12-17T11:29:57Z block 1 seed 2 exit 0, total 80 + 80
+20 games x 4 arms -> b2-s1.jsonl
+80 jobs, 0 already in records-s1.jsonl, running 80
+2026-12-17T13:11:35Z block 2 seed 1 exit 0, total 160 + 80
+20 games x 4 arms -> b2-s2.jsonl
+80 jobs, 0 already in records-s2.jsonl, running 80
+2026-12-17T14:52:52Z block 2 seed 2 exit 0, total 160 + 160
+20 games x 4 arms -> b3-s1.jsonl
+80 jobs, 0 already in records-s1.jsonl, running 80
+2026-12-17T15:47:04Z block 3 seed 1 exit 0, total 240 + 160
+20 games x 4 arms -> b3-s2.jsonl
+80 jobs, 0 already in records-s2.jsonl, running 80
+2026-12-17T16:47:41Z block 3 seed 2 exit 0, total 240 + 240
+20 games x 4 arms -> b4-s1.jsonl
+80 jobs, 0 already in records-s1.jsonl, running 80
+2026-12-17T17:30:37Z block 4 seed 1 exit 0, total 320 + 240
+20 games x 4 arms -> b4-s2.jsonl
+80 jobs, 0 already in records-s2.jsonl, running 80
+2026-12-17T18:15:17Z block 4 seed 2 exit 0, total 320 + 320
+20 games x 4 arms -> b5-s1.jsonl
+80 jobs, 0 already in records-s1.jsonl, running 80
+2026-12-17T19:21:10Z block 5 seed 1 exit 0, total 400 + 320
+20 games x 4 arms -> b5-s2.jsonl
+80 jobs, 0 already in records-s2.jsonl, running 80
+2026-12-17T20:26:46Z block 5 seed 2 exit 0, total 400 + 400
+20 games x 4 arms -> b6-s1.jsonl
+80 jobs, 0 already in records-s1.jsonl, running 80
+2026-12-17T22:38:55Z block 6 seed 1 exit 0, total 480 + 400
+20 games x 4 arms -> b6-s2.jsonl
+80 jobs, 0 already in records-s2.jsonl, running 80
+2026-12-18T00:49:16Z block 6 seed 2 exit 0, total 480 + 480
+20 games x 4 arms -> b7-s1.jsonl
+80 jobs, 0 already in records-s1.jsonl, running 80
+2026-12-18T02:36:14Z block 7 seed 1 exit 0, total 560 + 480
+20 games x 4 arms -> b7-s2.jsonl
+80 jobs, 0 already in records-s2.jsonl, running 80
+2026-12-18T04:15:36Z block 7 seed 2 exit 0, total 560 + 560
+20 games x 4 arms -> b8-s1.jsonl
+80 jobs, 0 already in records-s1.jsonl, running 80
+2026-12-18T06:04:13Z block 8 seed 1 exit 0, total 640 + 560
+20 games x 4 arms -> b8-s2.jsonl
+80 jobs, 0 already in records-s2.jsonl, running 80
+2026-12-18T07:58:31Z block 8 seed 2 exit 0, total 640 + 640
+20 games x 4 arms -> b9-s1.jsonl
+80 jobs, 0 already in records-s1.jsonl, running 80
+2026-12-18T09:38:19Z block 9 seed 1 exit 0, total 720 + 640
+20 games x 4 arms -> b9-s2.jsonl
+80 jobs, 0 already in records-s2.jsonl, running 80
+2026-12-18T11:23:48Z block 9 seed 2 exit 0, total 720 + 720
+20 games x 4 arms -> b10-s1.jsonl
+80 jobs, 0 already in records-s1.jsonl, running 80
+2026-12-18T13:24:36Z block 10 seed 1 exit 0, total 800 + 720
+20 games x 4 arms -> b10-s2.jsonl
+80 jobs, 0 already in records-s2.jsonl, running 80
+2026-12-18T15:27:54Z block 10 seed 2 exit 0, total 800 + 800
+20 games x 4 arms -> b11-s1.jsonl
+80 jobs, 0 already in records-s1.jsonl, running 80
+2026-12-18T16:59:40Z block 11 seed 1 exit 0, total 880 + 800
+20 games x 4 arms -> b11-s2.jsonl
+80 jobs, 0 already in records-s2.jsonl, running 80
+2026-12-18T18:35:33Z block 11 seed 2 exit 0, total 880 + 880
+20 games x 4 arms -> b12-s1.jsonl
+80 jobs, 0 already in records-s1.jsonl, running 80
+2026-12-18T20:18:25Z block 12 seed 1 exit 0, total 960 + 880
+20 games x 4 arms -> b12-s2.jsonl
+80 jobs, 0 already in records-s2.jsonl, running 80
+2026-12-18T21:59:16Z block 12 seed 2 exit 0, total 960 + 960
+20 games x 4 arms -> b13-s1.jsonl
+80 jobs, 0 already in records-s1.jsonl, running 80
+2026-12-19T00:29:11Z block 13 seed 1 exit 0, total 1040 + 960
+20 games x 4 arms -> b13-s2.jsonl
+80 jobs, 0 already in records-s2.jsonl, running 80
+2026-12-19T02:57:09Z block 13 seed 2 exit 0, total 1040 + 1040
+20 games x 4 arms -> b14-s1.jsonl
+80 jobs, 0 already in records-s1.jsonl, running 80
+2026-12-19T06:03:59Z block 14 seed 1 exit 0, total 1120 + 1040
+20 games x 4 arms -> b14-s2.jsonl
+80 jobs, 0 already in records-s2.jsonl, running 80
+2026-12-19T08:59:26Z block 14 seed 2 exit 0, total 1120 + 1120
+20 games x 4 arms -> b15-s1.jsonl
+80 jobs, 0 already in records-s1.jsonl, running 80
+2026-12-19T12:13:41Z block 15 seed 1 exit 0, total 1200 + 1120
+20 games x 4 arms -> b15-s2.jsonl
+80 jobs, 0 already in records-s2.jsonl, running 80
+2026-12-19T15:44:18Z block 15 seed 2 exit 0, total 1200 + 1200
+2026-12-19T15:44:18Z KONIEC
+2026-12-19T15:44:52Z server stopped
