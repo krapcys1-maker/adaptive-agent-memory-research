@@ -142,6 +142,7 @@ def one_model(be, out, key, pkg, right):
     total = {a: [sum(int(r[f]) for r in rows if r["arm"] == a) for f in ("tokens", "steps")] for a in ARMS}
     for a in ARMS:
         out[f"{key}/tokensperwin/{SHORT[a]}"] = f"{total[a][0] / wins[50][a] / 1000:.1f}"
+        out[f"{key}/tokensperplay/{SHORT[a]}"] = f"{total[a][0] / sum(r['arm'] == a for r in rows) / 1000:.1f}"
         out[f"{key}/tokensperstep/{SHORT[a]}"] = f"{total[a][0] / total[a][1]:,.0f}".replace(",", "{,}")
     out[f"{key}/tokensperwin/change"] = (
         f"{100 * (1 - (total['retrieved_task'][0] / wins[50]['retrieved_task']) / (total['none'][0] / wins[50]['none'])):.0f}")

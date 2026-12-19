@@ -139,6 +139,21 @@ without memory and \ev{ConfFour/tokensperwin/rt} thousand with similar goals for
 without any caching; descriptive, without an interval). With the placebo a win cost \ev{ConfFour/tokensperwin/placebo} and
 \ev{ConfNine/tokensperwin/placebo} thousand [C30].
 
+\textbf{Published costs per win point both ways.} We divided the published tokens per game by the share of wins. In one ALFWorld study,
+where GPT-4.1-mini saw short examples from a stronger model at every step, a win became cheaper, as in our data: about 72 instead of 237 thousand tokens
+\citep{sarukkai2025distillation}. In another, where Qwen3.5-4B saw two earlier trajectories found by plain retrieval, it became more expensive: about 321
+instead of 145 thousand \citep[their Table~16]{he2026memorytax}, although there too more games were won and in fewer steps. In a third study all 13
+memory methods used more tokens per game than the same model without memory, and 12 of them more per win, by our calculation; plain BM25
+retrieval used 2.5 times as many per game \citep{wang2026evomembench}. Per game, our walkthroughs cost \ev{ConfFour/tokensperplay/rt} against \ev{ConfFour/tokensperplay/none}
+thousand tokens with Qwen3-4B and \ev{ConfNine/tokensperplay/rt} against \ev{ConfNine/tokensperplay/none} thousand with Qwen3.5-9B.
+
+\textbf{Our count leaves out the cost of building the memory.} \citeauthor{he2026memorytax} include it, spread over their 134 test games, but do not
+report it separately. If it consists of playing their 300 training games once without memory, it is about 170 of their 235 thousand tokens per
+game, and a win would take about 89 thousand tokens without it. This is our estimate, not their result. It does not explain the BM25 result of the third study,
+where plain retrieval alone raised the cost. So our lower cost per win holds for these two models, for two short walkthroughs and for a
+bank that already exists. Ours came from the environment's own planner and cost no model tokens. An agent that must first play to fill its bank pays
+for that, and whether it gets this back depends on how many games the bank then serves.
+
 \textbf{Claim 3 on Qwen3.5-9B is the least robust one.} In \ev{ConfNine/copied/episodes} of its wins with similar goals
 (\ev{ConfNine/copied/games} games) the actions are exactly those of a shown walkthrough. Without these games the lead over
 random walkthroughs is \ev{ConfNine/t3/nocopied/diff} (\ev{ConfNine/t3/nocopied/ci}); with these wins counted as losses, a
@@ -204,7 +219,7 @@ two-object task the estimated memory $-$ placebo effects were negative in both p
 SELFBANK-V1 and \ev{RuleD/main/trminusot/diff} (\ev{RuleD/main/trminusot/ci}) in RULE-V2, always for the expert
 walkthroughs; Haiku~A, SELFBANK-V1 and
 RULE-V2 used the same games. In Haiku~A effects differ between types (Cochran's
-$Q=\ev{HardA/main/cochranQ}$, $df=\ev{HardA/main/cochranQ/df}$, $p=\ev{HardA/main/cochranQ/p}$): transform
+$Q=\ev{HardA/main/cochranQ}$, \citealp{cochran1954combination}; $df=\ev{HardA/main/cochranQ/df}$, $p=\ev{HardA/main/cochranQ/p}$): transform
 \ev{HardA/main/transform/diff}, other \ev{HardA/main/other/diff}. The largest gains there were in lamp inspection
 (\ev{HardA/type/look/retrieved_task-placebo/diff}) and heating (\ev{HardA/type/heat/retrieved_task-placebo/diff}),
 and the two-object gain (\ev{HardA/type/two/retrieved_task-placebo/diff}) exceeded those in cleaning and cooling, as
@@ -297,7 +312,8 @@ LOOP-V1's sample: it is a hypothesis.
 
 \paragraph{Qwen3-4B, the same tasks with a clearer message (\rec{452}).} \textbf{A clearer message from the game raised every
 condition tested, and the walkthroughs still helped.} For the right ingredients in wrong amounts the game used to answer that
-it could not find a valid recipe, although the recipe stood in the prompt. The laboratory replayed \ev{Clear/replayed} games
+it could not find a valid recipe, although the recipe stood in the prompt. Problems in task set-up or scoring have been
+reported for many agent benchmarks \citep{zhu2025abc}. The laboratory replayed \ev{Clear/replayed} games
 of LOOP-V1 up to the first such mistake and played them on, twice with the old message and twice with one that says the
 quantities are wrong (\repo{data/lab/textcraft-clear-v1/}; plan and analysis fixed before the first game, but not public).
 All \ev{Clear/n} tasks stay in each count, and a replayed task counts as the mean of its two samples. With the clear message
@@ -548,7 +564,9 @@ Qwen3.5-9B and in \ev{StaleFour/stale/firstR} with Qwen3-4B, against \ev{StaleNi
 one ignores the wrong place. Qwen3.5-9B also often went back to it after the game had shown that the object was not
 there (\ev{StaleNine/stale/back} games, against \ev{StaleFour/stale/back} with Qwen3-4B; descriptive, from a
 replay of all episodes). Each arm was played once per game, so these runs cannot show how much the results vary between
-samples [C26]. A small test on Qwen3.5-9B, proposed after the results of \rec{403}, points the same way (\rec{448},
+samples [C26]. That agents act on a retrieved memory even when it is wrong has been reported before: they follow entries
+closely when the new task looks similar \citep{xiong2025experiencefollowing}, and in web tasks they adopted a conflicting memory
+at similar rates across models, which cost the stronger ones more \citep{chen2026compliance}. A small test on Qwen3.5-9B, proposed after the results of \rec{403}, points the same way (\rec{448},
 \repo{data/contrib/masked54-qwen35-9b-kangtegong/}): in the \ev{Masked/n} games where a shown walkthrough points to a
 right kind of place in only one of the two new seeds, the first \texttt{go to} reached a right kind of place in \ev{Masked/first/retrievedtask/yes} games in
 that seed and in \ev{Masked/first/retrievedtask/no} in the other, and with the place hidden in the same walkthroughs in

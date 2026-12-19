@@ -349,3 +349,39 @@ Added after a wider search (OpenAlex, arXiv, citations in both directions). The 
 Two sources already cited are now quoted with numbers: SkillRSI (placebo, a trajectory cut to the budget of a procedure, a
 random trajectory of the same type next to the procedure) and Gupta et al. (a random trajectory on AppWorld).
 No sentence says that a comparison of this paper is the first of its kind.
+
+## Second supplement of 19 December 2026: citations sentence by sentence
+
+Every claim about method, control, result and novelty was compared with published work. OpenAlex search without a key had
+used up its daily limit, so the search ran on a local OpenAlex corpus of 13,961 works, the arXiv API and a web search; each
+new entry was then looked up in OpenAlex by DOI or on its arXiv page. The bibliography now has 114 entries.
+
+| BibTeX key | Source checked | Use |
+|---|---|---|
+| he2026memorytax (already cited) | [Memory Tax](https://arxiv.org/abs/2610.34073), Table 16 and Appendix C.6.1 | Contradicts our cost per win (section 5). |
+| sarukkai2025distillation | [Inference-Time Distillation](https://arxiv.org/abs/2512.02543), Table 4, Appendix C.3.4 | Agrees with our cost per win; counts the demonstrations separately. |
+| wang2026evomembench | [EvoMemBench](https://arxiv.org/abs/2605.18421), Tables 6, 10 | 13 of 13 memory methods use more tokens per ALFWorld game than no memory, BM25 2.5 times as many (93.1 against 37.2 thousand). The building cost cannot explain the BM25 result. Per win we get 55.1 thousand without memory and 52.5 (MemEvolve) to 138.0 with it, 12 of 13 above 55.1: success by type from Table 6, weighted by 19/46/37/28/25/45 games, sizes inferred from the percentages; they reproduce every weighted token average of Table 10. |
+| zhu2026uce | [UCE](https://arxiv.org/abs/2606.02304), section 4, Tables 2, 3, Appendices E, G | With stored procedures only, 97.0% (best cycle chosen by result); ExpeL with retrieved trajectories 85.1%; the agent's prompt already had few-shot examples. Speaks against a general "rules do not help". |
+| narashiman2026workflows | [From Trajectories to Workflows](https://doi.org/10.18653/2026.realm-1.78), Table 1 | Workflows about as good as trajectory-level memory, with fewer memory tokens. |
+| lei2026skillevolbench | [SkillEvolBench](https://arxiv.org/abs/2605.24117), abstract, introduction | Raw trajectories often used better than skills distilled from them. |
+| allard2026erl | [ERL](https://arxiv.org/abs/2603.24639), results | On Gaia2 heuristics helped and raw trajectories did not, also at equal length. |
+| zhang2026faulty, wang2026antipersistence, zhao2024expel (already cited) | [Table 21](https://arxiv.org/abs/2605.12978), [Table 1](https://arxiv.org/abs/2610.27406), [Table 2](https://arxiv.org/abs/2308.10144) | Now quoted with numbers: trajectories against lessons, choosing the form per task, the lead after repeated attempts. |
+| zhao2026faithful | [Faithful Self-Evolvers](https://arxiv.org/abs/2601.22436), Appendix D.5 | Multi-agent system: irrelevant reference trajectories hurt; filler in place of insights hardly matters. |
+| chen2026compliance | [Compliance Trap](https://arxiv.org/abs/2607.10608), introduction, Tables 1-3 | Agents adopt conflicting memory. |
+| dong2026memarbiter | [MemArbiter](https://arxiv.org/abs/2608.02113), Table 3 | The lead of a memory of the current game grows with the step limit. |
+| sclar2024quantifying, atil2024nondeterminism, zhu2025abc | arXiv abstracts | Prompt format, variance between runs, flaws of benchmark tasks. |
+| lu2024aiscientist, schmidgall2025agentlaboratory, vanmiltenburg2021preregistering | abstracts | Research run by language models; preregistration. |
+| kwon2023vllm, yang2025qwen3 | abstracts | Tools and model. No report for Qwen3.5 was found; the text gives its revision. |
+| newcombe1998improved, mcnemar1947note, efron1979bootstrap, owen2012bootstrapping, dunn1961multiple, holm1979simple, obrien1979multiple, cochran1954combination, bassler2010stopping, lakens2017equivalence | OpenAlex records | Statistical methods used but not cited before. |
+
+**The estimate in section 5.** Memory Tax, Table 16, ALFWorld, Qwen3.5-4B: 75.9 thousand tokens per task and 52.2% without memory,
+234.8 thousand and 73.1% with naive RAG, so 75.9/0.522 = 145 and 234.8/0.731 = 321 thousand per win. The table includes the cost of
+building the library, spread over the test tasks (300 experience tasks, 134 test tasks), and does not split it off. If building means playing the
+experience tasks once without memory, it is 300/134 x 75.9 = 170 thousand per task; the rest, 64.9 thousand, gives 64.9/0.731 = 89
+thousand per win. The size of the other numbers is compatible with the assumption: the rest per step is then 0.9 to 2.0 times the no-memory cost per step in the five
+benchmarks of the table where it can be computed (ALFWorld 1.2, WebShop 1.6, AppWorld 1.1, tau2-Bench 0.9, BigCodeBench 2.0),
+against 1.4 to 8.7 times with the building cost left in. Two cases fit less well: in tau2-Bench a step would be cheaper than without memory although two
+trajectories are shown, so the estimate may be too high there, and in Mind2Web, where the number of steps is fixed, the ratio is about 2.2. The authors do not say this, so the text calls it our estimate.
+
+Softened on the same day: the filler result of Jia & Li holds for the strongest of several fillers, not for every filler; the set in SkillRSI also holds
+statistics; "our design adds" became "our design combines"; the section on rules says that the result is about our cards.

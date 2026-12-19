@@ -31,9 +31,10 @@ For a contrast $A-B$ over $n$ paired units with differences $d_u\in\{-1,0,1\}$, 
 $\bar d$ and the Wald standard error is $\sqrt{\tfrac1n\sum(d_u-\bar d)^2/n}$ (variance divided by $n$, as in the
 laboratory and the community re-checks). The floor-plan-clustered standard error sums the centred differences by floor
 plan $g$ and uses $\sqrt{G/(G-1)\sum_g(\sum_{u\in g}(d_u-\bar d))^2}/n$. The score interval is Newcombe's method~10 for
-paired proportions (its correlation term uses $\max(AD-BC-n/2,\,0)$ when $AD>BC$); the exact McNemar test is two-sided on the discordant pairs. The unit bootstrap uses 10{,}000
+paired proportions (\citealp{newcombe1998improved}; its correlation term uses $\max(AD-BC-n/2,\,0)$ when $AD>BC$); the exact McNemar test \citep{mcnemar1947note} is two-sided on the discordant pairs. The unit bootstrap \citep{efron1979bootstrap} uses 10{,}000
 resamples with seed 20261209. The analysis clustered by target is described in Appendix~\ref{app:cluster}. The
-laboratory's family-wise $z$ is $\Phi^{-1}(1-0.025/k)$ for $k$ treatment arms.
+laboratory's family-wise $z$ is $\Phi^{-1}(1-0.025/k)$ for $k$ treatment arms. Adjusted $p$-values over task types use Holm's method
+\citep{holm1979simple}.
 
 \section{TextCraft: registered analysis clustered by target}
 \label{app:cluster}

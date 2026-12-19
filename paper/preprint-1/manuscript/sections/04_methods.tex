@@ -26,7 +26,7 @@ calibrated by a pilot so that \arm{none} solves about half of the units. The 300
 used in up to 10 units; the plan had foreseen at most three units per target and the laboratory changed this to
 balanced reuse before measurement (program object, \texttt{target\_reuse}). Test units are disjoint from the bank by
 target item.
-\paragraph{Models and decoding.} Qwen3-4B-Instruct-2507-FP8 (revision \texttt{8591804}), served with vLLM 0.33.0
+\paragraph{Models and decoding.} Qwen3-4B-Instruct-2507-FP8 (revision \texttt{8591804}; \citealp{yang2025qwen3}), served with vLLM 0.33.0 \citep{kwon2023vllm}
 (Marlin FP8 kernel) on one RTX~3060, ALFWorld 0.4.2 and TextWorld 1.7.0: the laboratory's reference configuration
 published in \repo{docs/research-map/VOLUNTEER_COMPUTE.md}. Sampling: temperature 0.7, \texttt{max\_tokens} 2048,
 \texttt{min\_tokens}~8 from V4 on, other sampling parameters at the server defaults, vLLM \texttt{--seed 0} and a
@@ -95,7 +95,8 @@ Each program is a within-game paired design: every unit is played once in every 
 the laboratory's language-model roles write a protocol object (arms, hypotheses with expected states, SESOI $=0.12$,
 family size, number of units from a power simulation) and pin instrument files by SHA-256; the package's
 \texttt{knowledge.jsonl} records the protocol, the run, the result and the code audit. We call this \emph{internal}
-pre-registration: the timestamps are the laboratory's own, not externally attested. Our build script checks that the
+pre-registration: the timestamps are the laboratory's own, not externally attested, so it is weaker than registration on an
+outside site that sets its own time stamp, as discussed for NLP research \citep{vanmiltenburg2021preregistering}. Our build script checks that the
 protocol object precedes the estimated \emph{start} of measurement (end time minus recorded work time) where the run
 records its work time: it did so by \ev{protocolgap/min} to \ev{protocolgap/max} minutes in the
 \ev{protocolgap/programs} packages that record it;
@@ -106,15 +107,15 @@ we report states and intervals instead. In V5B, V6 and Haiku~A the laboratory's 
 although reviewers' remaining objection was statistical power (decision \texttt{run\_despite\_power\_block}).
 
 The laboratory's primary analysis is a paired Wald interval on the per-unit difference with a family-wise $z$
-(Bonferroni over the treatment arms; $z=2.394$ for three arms) or, in V5B and V6, the critical value of the
-sequential look at which the program stopped (2.7777 and 2.4166). V5B's registered power calibration was a single-look
+(Bonferroni over the treatment arms, \citealp{dunn1961multiple}; $z=2.394$ for three arms) or, in V5B and V6, the critical value of the
+sequential look at which the program stopped (2.7777 and 2.4166; registered as O'Brien--Fleming looks, \citealp{obrien1979multiple}). V5B's registered power calibration was a single-look
 rule; the sequential schedule it actually executed was not calibrated before measurement (V5B README, caveats). V5B
 stopped early at its second of three looks because both primary contrasts were decided, so its point estimate is
-biased upwards and its unadjusted 95\% interval does not have nominal coverage; V6 ran to its final look, and we use
+biased upwards \citep{bassler2010stopping} and its unadjusted 95\% interval does not have nominal coverage; V6 ran to its final look, and we use
 V6 as the main Qwen estimate. An external statistical audit pointed out that intervals computed at sequential critical values had been
 labelled as 95\% intervals \rec{231}; the laboratory's intervals are now labelled by their critical value in errata rather than as ``95\%'' intervals. A contrast is \emph{practical} if its lower bound reaches the SESOI; otherwise \emph{positive} if the
 lower bound is above 0, \emph{negative} if the upper bound is below 0, and \emph{equivalent} if the interval contains 0 and
-lies within $\pm$SESOI; the rest is \emph{inconclusive}. The rules are applied in this order. The SESOI is 0.12 in every
+lies within $\pm$SESOI \citep{lakens2017equivalence}; the rest is \emph{inconclusive}. The rules are applied in this order. The SESOI is 0.12 in every
 program except V3, which registered 0.18.
 With a SESOI of 0.12, close to the main effects themselves, ``equivalent'' cannot exclude effects about half the size
 of the headline ones.
@@ -144,7 +145,8 @@ a unit-identifier adapter applied after the data; we reproduce its intervals fro
 (Appendix~\ref{app:checks}). In COMPOUND-V1B and
 RT-SWAP-V1 each unit has two targets and a target recurs in up to 10 units. Both programs registered, as binding for
 every label, a bootstrap clustered by target: the targets are resampled, a unit's weight is the product of the draw
-counts of its two targets, and the interval is the percentile interval of 2000 resamples. \emph{Practical} then needs
+counts of its two targets, similar to the bootstrap of \citet{owen2012bootstrapping} for crossed factors, and the interval is the percentile
+interval of 2000 resamples. \emph{Practical} then needs
 a lower bound of at least 0.12 against the placebo, above 0 against wrong-target walkthroughs and above $-0.05$
 against no memory. The frozen packages do not say which units share a target, so we release that map with anonymised
 targets and recompute the analysis (Table~\ref{tab:cluster}, Appendix~\ref{app:cluster}).

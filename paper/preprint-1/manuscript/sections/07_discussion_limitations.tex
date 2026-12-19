@@ -43,7 +43,8 @@ In the laboratory's D8 runs a one-sentence statement of the convention did not m
 games, and a system study found eight raw trajectories better than a compiled per-type procedure alone
 \citep{yu2026skillrsi}. Hu et al.\ report that detailed trajectories are highly informative within the same task
 family, while abstractions transfer better across families \citep{hu2026experiencereuse}; our retrieval ranks by goal
-similarity and mostly, but not always, returns walkthroughs of the same type. ``Memory'' in our results therefore
+similarity and mostly, but not always, returns walkthroughs of the same type. Our cards are one form of a rule; procedures written by a
+language model did very well in ALFWorld elsewhere \citep{zhu2026uce}, so our result is about these cards, not about rules in general. ``Memory'' in our results therefore
 means ``two demonstrations with similar goals'', and for Haiku the
 demonstrations can be the agent's own successes: in RULE-V2 they did as well as expert walkthroughs, in a descriptive
 contrast. For Qwen3-4B that comparison was inconclusive, and for Qwen3.5-9B the own bank did worse, but there the two
@@ -59,8 +60,9 @@ package's acceptance on a representative pool remains open; a registered test on
 our results give a concrete reason: a length-matched filler can change the \emph{format} of a small model's answers,
 so that contrasts against no memory fail the format checks that contrasts against the placebo pass. We recommend
 reporting both baselines with process counters for each; a real-but-irrelevant walkthrough control in addition to a
-content-free one (irrelevant-trajectory controls exist \citep{zhao2024expel,ferraz2026exprag,xu2026memcryst}, and the
-two kinds of control disagreed for Haiku); and per-type results with a pre-specified type grouping.
+content-free one (irrelevant-trajectory controls exist \citep{zhao2024expel,verma2024brittle,ferraz2026exprag,xu2026memcryst,zhao2026faithful}, and the
+two kinds of control disagreed for Haiku); per-type results with a pre-specified type grouping; and the cost of playing apart from
+the cost of building the memory, because the two can change the answer to whether memory saves tokens (Section~\ref{sec:confirm}).
 
 \section{Limitations}
 \label{sec:limitations}
@@ -181,7 +183,10 @@ two kinds of control disagreed for Haiku); and per-type results with a pre-speci
   In the Qwen3-4B repeat of RULE-V2, which has the same end point, the walkthroughs' lead over the cards is not
   established at $T=50$; in the Qwen3.5-9B repeat it is smaller at $T=50$ but still above zero, also with the two new
   seeds (\ev{RuleSeeds/T50/diff}, \ev{RuleSeeds/T50/ci}). Against no memory the gain at $T=50$ was confirmed on both Qwen
-  models (Section~\ref{sec:confirm}).
+  models (Section~\ref{sec:confirm}). A similar shrinkage is known for repeated attempts: in ALFWorld ExpeL
+  led an agent without its memory by 59.0 to 40.3\% at the first attempt and by 64.2 to 54.4\% after three more \citep{zhao2024expel}. It is not
+  general: for a memory of the current ALFWorld game with GPT-5.4,
+  the lead over plain retrieval grew from 1.5 to 12.7 points between 15 and 50 steps \citep{dong2026memarbiter}.
   \item \textbf{Late release of the instruments.} The agent and environment code, banks, unit lists and placebo texts of
   the Haiku programs were pinned by hash before the measurement but published only afterwards
   (Table~\ref{tab:instruments}). Some files of other programs are still hash-only, and model outputs and server logs

@@ -240,6 +240,12 @@ change was made. No co-author has reviewed these changes yet.
 | Y37 | Same review: the appendix counted the checks before the last ones ran; the introduction said every program has a placebo; the list of repeated seeds and the episode count in §9 were out of date. | Corrected; the count is now taken after the last check. | 01, 07, 09; `scripts/build_evidence.py` | fixed |
 | Y38 | Second round of the same review: the introduction's list of runs without a placebo or without an empty arm was incomplete (#409); the list of runs with more than one seed lacked #452; §5 and §7 cited SkillRSI for a wider statement than §2. | All three corrected. | 01, 02, 05, 07 | fixed |
 | Y39 | Second round: the check of the bank defect read the README and could not see a negative difference. | The 11 walkthroughs, the 18 games and the eight differences are now computed from the public files and compared with the READMEs. | `scripts/confirm_games.py` | fixed |
+| Y40 | Citation review (owner's request): methods and tools were used without a source (vLLM, Qwen3, Newcombe, McNemar, bootstrap, weights by the product of draws, Bonferroni, Holm, O'Brien-Fleming, Cochran's Q, equivalence, early stopping, preregistration). | Sources added, each checked in OpenAlex or on arXiv. | 02, 04, 05, 10; `references.bib` | fixed |
+| Y41 | Same review: "fewer tokens per win" stood without the published result that says the opposite (Memory Tax, Table 16). | §5 reports it, two further studies and one possible reason (the cost of building the bank), which does not cover the BM25 result of the third study; §7 asks for both costs. | 02, 05, 07 | fixed |
+| Y42 | Same review: published work where a written procedure is enough was missing. | Two studies added; §7 limits the claim to our cards. | 02, 07 | fixed |
+| Y43 | Same review: Jia & Li and SkillRSI were described slightly too strongly, and "our design adds" read as a claim of novelty. | Reworded. | 02 | fixed |
+| Y44 | Independent review of Y40 to Y43: "no arm showed trajectories" was false for UCE; the tokens per win and per game of different studies were mixed; the settings of Hu et al. and Zhao et al. were incomplete; preregistration and the product weights were described too closely to our case. | All corrected against the papers; our own tokens per game added. | 02, 04, 05, 07; `scripts/confirm_games.py` | fixed |
+| Y45 | A search meant to refute our readings found published results on trajectories against lessons in both directions, on choosing the form per task and on a lead that shrinks with more attempts. | Quoted with numbers in §2 and §7. No third review round was run on these sentences. | 02, 07 | fixed |
 
 ## Summary
 
@@ -258,7 +264,7 @@ H5–H8, from the review of §5 in #344, resolved).
 
 Comparison with the released data: 21 rows (D1–D21), 20 fixed and 1 partly (D19).
 
-Second audit: 39 rows (Y1–Y39), fixed except the part of Y33 that waits for §6. Y14 to Y39 were added later.
+Second audit: 45 rows (Y1–Y45), fixed except the part of Y33 that waits for §6. Y14 to Y45 were added later.
 
 After the merge of #391 (@kangtegong, issue #376), Appendix B2 gained the difference between heating and the other types
 (`pooled/gap/*`), marked as added after the results were seen. The numbers were computed twice, by the contributor's
