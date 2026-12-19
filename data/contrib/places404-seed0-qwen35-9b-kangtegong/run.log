@@ -1,0 +1,14 @@
+== 2026-12-17T05:29:28Z code 11f265230ea7ed31f7e1e4187bed30f9c4115dd3, 600 jobs
+== 2026-12-17T05:29:28Z chunk c000 (120 jobs), free disk / 14 GB
+120 jobs, 0 already in records.jsonl, running 120
+== 2026-12-17T06:06:48Z chunk c001 (120 jobs), free disk / 14 GB
+120 jobs, 0 already in records.jsonl, running 120
+== 2026-12-17T06:43:32Z chunk c002 (120 jobs), free disk / 14 GB
+120 jobs, 0 already in records.jsonl, running 120
+== 2026-12-17T07:49:31Z chunk c003 (120 jobs), free disk / 14 GB
+120 jobs, 0 already in records.jsonl, running 120
+== 2026-12-17T09:16:51Z chunk c004 (120 jobs), free disk / 14 GB
+120 jobs, 0 already in records.jsonl, running 120
+== 2026-12-17T10:07:10Z last pass over the whole batch
+600 jobs, 600 already in records.jsonl, running 0
+== 2026-12-17T10:07:10Z all done, 600 records, 0 error lines

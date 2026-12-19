@@ -1,0 +1,109 @@
+{
+ "t_star": 20,
+ "arms": {
+  "none": {
+   "n": 300,
+   "solved": 0.2533,
+   "solved_10": 0.1367,
+   "solved_20": 0.2533,
+   "solved_30": 0.3667,
+   "solved_40": 0.4667,
+   "solved_50": 0.5067,
+   "invalid_actions_per_step": 0.136,
+   "truncated_per_step": 0.0486,
+   "block_length_diff_max_abs": null,
+   "haiku_solved_t20": 0.67
+  },
+  "placebo": {
+   "n": 300,
+   "solved": 0.2433,
+   "solved_10": 0.13,
+   "solved_20": 0.2433,
+   "solved_30": 0.38,
+   "solved_40": 0.4467,
+   "solved_50": 0.4933,
+   "invalid_actions_per_step": 0.1986,
+   "truncated_per_step": 0.0401,
+   "block_length_diff_max_abs": 0.0084,
+   "haiku_solved_t20": 0.57
+  },
+  "retrieved_task": {
+   "n": 300,
+   "solved": 0.46,
+   "solved_10": 0.3233,
+   "solved_20": 0.46,
+   "solved_30": 0.56,
+   "solved_40": 0.6133,
+   "solved_50": 0.6533,
+   "invalid_actions_per_step": 0.2902,
+   "truncated_per_step": 0.0675,
+   "block_length_diff_max_abs": 0.0,
+   "haiku_solved_t20": 0.793
+  },
+  "type_rule": {
+   "n": 300,
+   "solved": 0.3333,
+   "solved_10": 0.2133,
+   "solved_20": 0.3333,
+   "solved_30": 0.44,
+   "solved_40": 0.51,
+   "solved_50": 0.5867,
+   "invalid_actions_per_step": 0.2338,
+   "truncated_per_step": 0.0539,
+   "block_length_diff_max_abs": 0.0101,
+   "haiku_solved_t20": 0.637
+  }
+ },
+ "contrasts": {
+  "retrieved_task - type_rule": {
+   "n": 300,
+   "diff": 0.1267,
+   "ci95_wald": [
+    0.0677,
+    0.1856
+   ],
+   "gains": 62,
+   "losses": 24
+  },
+  "type_rule - none": {
+   "n": 300,
+   "diff": 0.08,
+   "ci95_wald": [
+    0.0346,
+    0.1254
+   ],
+   "gains": 37,
+   "losses": 13
+  },
+  "retrieved_task - placebo": {
+   "n": 300,
+   "diff": 0.2167,
+   "ci95_wald": [
+    0.1593,
+    0.2741
+   ],
+   "gains": 78,
+   "losses": 13
+  },
+  "retrieved_task - none": {
+   "n": 300,
+   "diff": 0.2067,
+   "ci95_wald": [
+    0.1507,
+    0.2627
+   ],
+   "gains": 74,
+   "losses": 12
+  },
+  "placebo - none": {
+   "n": 300,
+   "diff": -0.01,
+   "ci95_wald": [
+    -0.0529,
+    0.0329
+   ],
+   "gains": 20,
+   "losses": 23
+  }
+ }
+}
