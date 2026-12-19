@@ -39,19 +39,19 @@ The prediction is in [`data/unseen_prediction.json`](data/unseen_prediction.json
 (`unseen_analysis.py predict-from-train`, RULE-V2, 300 games, three seeds, both models). The runner refuses to open the
 games if the file has another digest.
 
-> **Prediction.** Solved examples are needed for **cooling** and **heating**. In the other four task types the rule does
-> nearly as well.
+> **Prediction.** Solved examples add most over the rule for **cooling** and **heating**. In the other four task types they
+> add less.
 
 How it was chosen: the task types where examples beat the rule by 10 points or more in **both** models.
 
 | Examples − rule on `train`, 20 steps | Qwen3-4B | Qwen3.5-9B | Predicted |
 |---|---:|---:|---|
-| cool, then place | +36.1 | +27.2 | examples needed |
-| heat, then place | +14.3 | +25.2 | examples needed |
-| look at an object under a lamp | +8.7 | +16.0 | rule nearly as good |
-| place an object | +10.9 | +5.8 | rule nearly as good |
-| place two objects | +8.8 | +10.1 | rule nearly as good |
-| clean, then place | +5.7 | +6.3 | rule nearly as good |
+| cool, then place | +36.1 | +27.2 | larger gain: examples needed |
+| heat, then place | +14.3 | +25.2 | larger gain: examples needed |
+| look at an object under a lamp | +8.7 | +16.0 | smaller gain |
+| place an object | +10.9 | +5.8 | smaller gain |
+| place two objects | +8.8 | +10.1 | smaller gain |
+| clean, then place | +5.7 | +6.3 | smaller gain |
 
 We had expected cleaning to need examples too, because it also has a step on the way. The `train` results say
 otherwise, and the prediction follows them.
@@ -63,13 +63,26 @@ Above 0: **the prediction holds**. Below 0: **the prediction is wrong**. Otherwi
 The test is about the difference between the two groups. It does not show that the rule equals the examples in the other
 types: there the examples led by 6 to 16 points on `train`.
 
+**What the test cannot separate.** Cooling and heating happen only in kitchens, so most or all of these 44 games share one
+room. A kitchen where examples help more for another reason would look the same. The report therefore also shows the same difference
+inside the rooms that have cooling or heating games, without a verdict. If games of one room are alike in their lead (correlation 0.03 or
+0.10), the test gives a wrong verdict in about 10% or 22% of cases instead of 5%; on `train` this correlation was 0.07.
+
 **Described next to it, without a verdict:** for each model and task type the smallest help to which no larger help adds
-10 points (nothing, rule, examples), predicted and observed, 12 cells; and the wins of an agent that gets the predicted help
-against one that always gets examples. With 17 to 31 games in a cell, several of the 12 labels would change by chance
-even if nothing differed from `train`.
+10 points, predicted and observed; and the wins of an agent that gets this predicted help against one that always gets examples.
+The frozen file predicts for each model alone:
+
+| | place | lamp | clean | heat | cool | two objects |
+|---|---|---|---|---|---|---|
+| Qwen3-4B | nothing | rule | rule | examples | examples | nothing |
+| Qwen3.5-9B | nothing | **examples** | rule | examples | examples | **examples** |
+
+In two cells (bold) the prediction for one model is "examples", although the type is not in the group of the test, because
+Qwen3-4B missed the 10 points there. The verdict on the prediction comes from the test only, never from these 12 cells. With 17 to
+31 games in a cell, several labels would change by chance even if nothing differed from `train`.
 
 **What we expect.** Claims 1, 2 and 5 confirmed for both models. Claim 4 confirmed for Qwen3.5-9B, likely for Qwen3-4B.
-Claim 3 confirmed for Qwen3-4B, open for Qwen3.5-9B, whose chance is low (below). **The rival view:** part of the gain was
+Claim 3 likely for Qwen3-4B, open for Qwen3.5-9B, whose chance is low (below). **The rival view:** part of the gain was
 knowledge of familiar rooms. Then all leads shrink, and those of claims 3 and 5 first.
 
 We publish the result whatever it is. No claim is dropped, added or reworded after the games are opened.
@@ -82,23 +95,37 @@ they differ. No game is left out.
 
 **Four rooms.** ALFRED, the source of the games, has 4 rooms in this split (arXiv 1912.01734, Table 2). The 285 games
 came from 91 rooms, and their plan grouped the interval by room. That cannot be done with 4 rooms: the interval would have
-3 degrees of freedom. In a trial calculation with one room of each kind, the chance to confirm claim 1 fell from about
-100% to 41% for Qwen3-4B and to 9% for Qwen3.5-9B. Here the interval is the wider of two, games independent or games grouped by goal and room,
-and the leave-one-room-out condition guards against a result that comes from one room.
+3 degrees of freedom. If every type had the rooms we assume in the simulation, the chance to confirm claim 1 would fall from about
+100% to 39% for Qwen3-4B and to 9% for Qwen3.5-9B. Here the interval is the wider of two, games independent or games grouped by goal
+and room, and the leave-one-room-out condition guards against a result that comes from one room.
 
-On `train`, leads within a room resembled each other no more than leads between rooms (correlation −0.04 to +0.05 after removing the task
-type, in eight comparisons). If there were a correlation of 0.03 here, a wrong verdict would come up in 6 to 10% of
-cases per claim instead of 1%. So the verdicts are about **the games of these four rooms**. They do not cover new rooms in general, and
-the report shows the lead in every room.
+**So the verdicts are about the games of these four rooms.** They do not cover new rooms in general, and the report shows the
+lead in every room. How much would a claim about rooms in general risk? On `train`, after the task type is taken out, the leads of
+two games in one room correlate between −0.07 and +0.11 (17 comparisons, all printed by `power`); most are near 0, the largest is
+examples − filler for Qwen3.5-9B on the 300 games. With a true correlation of 0.03 or 0.10, a wrong verdict about rooms in general would come up in
+6 to 10% or 20 to 24% of cases for each claim instead of 1%.
 
-**Limits.** ALFWorld is public; the models may have seen these games in training. That would help all conditions. An
-early script of ours, [`goal_phrasing.py`](../../alfworld_cpu/goal_phrasing.py), counted how goals are worded in all
-splits (25% of `valid_unseen` goals have the form "put a cool egg in ..."). No model was run on them and no choice here uses it.
+**Two known defects, kept and shown.** Some games count a win although the object never reached the target, all seen so far with
+a mug and a coffee machine or a similar pair.
+
+- *In the tested games:* games whose object starts in two places are marked when the games are opened.
+- *In the memory bank:* we promised to check the bank before its next use. The check finds the 11 walkthroughs reported earlier, of 350, that
+  end without the last move (4 clean, 3 cool, 4 heat; 10 with a mug and a coffee machine, 1 with a pan and a stove burner). The bank
+  stays as it is, so that this run can be compared with the earlier ones.
+
+The report shows every claim and the test of the prediction without the marked games, without the games that were shown one of the 11
+walkthroughs, and without both.
+
+**Limits.** ALFWorld is public; the models may have seen these games in training. That would help all conditions. We had
+contact with this split twice before. [`goal_phrasing.py`](../../alfworld_cpu/goal_phrasing.py) counted how goals are worded in all
+splits (25% of `valid_unseen` goals have the form "put a cool egg in ..."). And we read the published logs of another agent,
+Reflexion, on the 134 tasks ([section G](../../../docs/research-map/README.md)), including its notes about the microwave and the
+fridge. We ran no model on the games. Neither source enters the prediction, which a program makes from `train` records only.
 
 ## Opening the games
 
 `unseen_agent.py unseal` runs once, after the approval. It writes the list of games (goal line, kinds of places that hold
-the object, file digests) and the table of pairs to be shown, drawn with the same method and seed as for the 285 games.
+the object, file digests) and the table of pairs to be shown, drawn with the same method, seed and tokenizer as for the 285 games.
 It stops without writing anything if a goal matches no single rule, if a game is not marked solvable, or if a room is also in the bank
 or in our earlier games. Both files are committed before the first episode. Nobody changes the plan, the prediction or the
 code in between; if a technical fault forces a change, the report says what and why.
@@ -117,20 +144,21 @@ before it stops, and the report names the reason.
 ## Chances to confirm, simulated
 
 `unseen_analysis.py power` draws games from our `train` results, as many of each task type as `valid_unseen` has, and applies the
-rules above. "Keeps 75%" means that a quarter of the games lose their lead, as could happen in new rooms.
+rules above, with two games to each goal and room (assumed; the real number is not known before opening). "Keeps 75%" means that a quarter of the
+games lose their lead, as could happen in new rooms. "Pairs alike" means that the two games of a goal and room have similar
+leads (correlation 0.3, assumed).
 
-| | Qwen3-4B, keeps 100 / 75 / 50% | Qwen3.5-9B, keeps 100 / 75 / 50% |
-|---|---|---|
-| 1 examples − nothing, 20 steps | 100 / 100 / 95% | 100 / 100 / 100% |
-| 2 examples − filler, 20 steps | 100 / 100 / 98% | 100 / 100 / 99% |
-| 3 examples − random of the type, 20 steps | 92 / 77 / 55% | **37 / 24 / 13%** |
-| 4 examples − nothing, 50 steps | 82 / 68 / 42% | 99 / 97 / 94% |
-| 5 examples − rule, 20 steps | 90 / 78 / 55% | 97 / 89 / 66% |
-| the prediction (both models) | 83 / 65 / 47% | |
+| | Qwen3-4B: keeps 100 / 75 / 50% | pairs alike | Qwen3.5-9B: keeps 100 / 75 / 50% | pairs alike |
+|---|---|---:|---|---:|
+| 1 examples − nothing, 20 steps | 100 / 99 / 93% | 99% | 100 / 100 / 100% | 100% |
+| 2 examples − filler, 20 steps | 100 / 100 / 97% | 100% | 100 / 100 / 100% | 100% |
+| 3 examples − random of the type, 20 steps | 88 / 76 / 49% | 83% | **32 / 21 / 12%** | 26% |
+| 4 examples − nothing, 50 steps | 80 / 62 / 39% | 70% | 99 / 98 / 94% | 98% |
+| 5 examples − rule, 20 steps | 90 / 77 / 51% | 79% | 95 / 85 / 63% | 83% |
+| the prediction (both models) | 82 / 65 / 42% | 59% | | |
 
-- **The chance for the prediction is too good at 83%.** The two task types were chosen on the same games. Chosen on one random half of
-  the games and measured on the other half, the difference is +11 points, not +17. That puts the chance between
-  about 50 and 60%, and lower if the effect shrinks in new rooms.
+- **The chance for the prediction is too good at 82%.** The two task types were chosen on the same games. Chosen on one
+  random half of the games and measured on the other half, the difference is +11 points, not +17. So expect about a half.
 - Claim 3 for Qwen3.5-9B will most likely stay open. It is kept because dropping it now would hide that.
 - The random pairs (claim 3) come from the 285 games, which have no lamp games; for those the lead was drawn from all types.
 
@@ -138,7 +166,7 @@ rules above. "Keeps 75%" means that a quarter of the games lose their lead, as c
 
 ```sh
 cd tools/alfworld_ladder/rule_v2/src
-python unseen_analysis.py power                                             # CPU, seconds
+python unseen_analysis.py power                                             # CPU, about a minute
 python unseen_agent.py unseal --approved "<who, when>" --data-root $ALFWORLD_DATA/json_2.1.1 --tokenizer <Qwen3-4B>/tokenizer.json
 # commit ../data/unseen_games.json and ../data/unseen_blocks.csv, then for each model, with LADDER_* set as in CONFIRM_PLAN.md:
 python unseen_agent.py batch --out batch.jsonl
@@ -149,6 +177,8 @@ python unseen_analysis.py report --records records.jsonl --card card.json
 # after both models
 python unseen_analysis.py prediction --records <4B records> <9B records> --cards <4B card> <9B card>
 ```
+
+Both reports refuse an unfinished run unless `--stopped` gives the reason, and name what is missing.
 
 `unseal` needs the packages `alfworld` and `tokenizers` in one environment. `tests/test_alfworld_ladder_unseen.py` checks
 the frozen prediction, the closed state, the jobs and both analyses with invented games.

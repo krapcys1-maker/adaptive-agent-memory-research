@@ -5,6 +5,7 @@ import hashlib
 import importlib.util
 import json
 import pathlib
+import sys
 
 import pytest
 
@@ -19,7 +20,11 @@ def load(name):
     return mod
 
 
+# confirm_agent.py registers its episode runner by name for its worker pool; another test file needs its own copy there
+_before = sys.modules.get("confirm_relevance_agent")
 Z = load("unseen_analysis")
+if _before is not None:
+    sys.modules["confirm_relevance_agent"] = _before
 U, S = Z.U, Z.S
 ROOMS = {"pick_heat_then_place_in_recep": "1", "pick_cool_then_place_in_recep": "1"}
 FAKE = [f"valid_unseen/{ty}-Mug{i // 2}-None-Shelf-{ROOMS.get(ty, str(i % 4 + 1))}/trial_T{i}"
@@ -30,7 +35,9 @@ SMALL, NINE = Z.MODELS["qwen3-4b"], Z.MODELS["qwen3.5-9b"]
 @pytest.fixture()
 def opened(tmp_path, monkeypatch):
     """The state after `unseal`, with invented games."""
-    (tmp_path / "t.csv").write_text("x\n", encoding="utf-8")
+    bad = sorted(Z.unfinished_wins())[0]
+    (tmp_path / "t.csv").write_text("task,arm,source_1,source_2\n" + "".join(
+        f"{t},retrieved_task,{bad if i in (1, 2) else 'x'},y\n" for i, t in enumerate(FAKE)), encoding="utf-8")
     doc = {"prediction_sha256": U.PREDICTION_SHA256, "files_sha256": "f", "blocks_sha256": U.R.sha256(str(tmp_path / "t.csv")),
            "games": [{"task": t, "goal": "g", "target": "mug", "holding": [], "two_places": i < 2}
                      for i, t in enumerate(FAKE)]}
@@ -68,7 +75,11 @@ def test_unseal_stops_before_it_opens_a_wrong_set_of_games(tmp_path, monkeypatch
     for t in FAKE[1:] + ["valid_unseen/pick_and_place_with_movable_recep-A-B-C-1/trial_T1"]:
         (tmp_path / "root" / t).mkdir(parents=True)
         (tmp_path / "root" / t / "game.tw-pddl").write_text("", encoding="utf-8")
-    argv = ["unseal", "--data-root", str(tmp_path / "root"), "--tokenizer", "x", "--approved", "test"]
+    (tmp_path / "x").write_text("tok", encoding="utf-8")
+    argv = ["unseal", "--data-root", str(tmp_path / "root"), "--tokenizer", str(tmp_path / "x"), "--approved", "test"]
+    with pytest.raises(SystemExit, match="not the tokenizer"):
+        U.main(argv)
+    monkeypatch.setattr(U, "TOKENIZER_SHA256", U.R.sha256(str(tmp_path / "x")))
     assert len(U.find_games(str(tmp_path / "root"))) == 133
     with pytest.raises(SystemExit, match="nothing opened"):
         U.main(argv)
@@ -92,7 +103,7 @@ def test_games_that_cannot_be_played_as_planned_are_refused():
 def test_the_list_must_belong_to_the_prediction_and_the_table(opened):
     assert U.C.units() == FAKE and U.C.GAMES_SHA256 == U.R.sha256(U.GAMES) and U.C.FILES_SHA256 == "f"
     U.check_instrument()
-    for name, old in (("t.csv", "x\n"), ("g.json", U.PREDICTION_SHA256)):
+    for name, old in (("t.csv", "task,arm"), ("g.json", U.PREDICTION_SHA256)):
         p = opened / name
         before = p.read_text(encoding="utf-8")
         p.write_text(before.replace(old, "other"), encoding="utf-8")
@@ -141,6 +152,16 @@ def kind(t):
     return U.task_type(t).split("_")[1]
 
 
+def test_known_defects_are_left_out_in_the_checks(opened):
+    bad = Z.unfinished_wins()
+    assert len(bad) == 11 and sum("Mug-None-CoffeeMachine" in t for t in bad) == 10
+    two, shown, both = Z.left_out().values()
+    assert (two, shown, both) == (set(FAKE[:2]), set(FAKE[1:3]), set(FAKE[:3]))
+    out = S.analyse(records(AS_PREDICTED))
+    assert [c["n"] for c in out["checks"][-10:]] == [132] * 5 + [131] * 5 and len(out["checks"]) == 20
+    assert [c["n"] for c in Z.prediction_report(tables(AS_PREDICTED))["checks"].values()] == [132, 132, 131]
+
+
 def AS_PREDICTED(a, t, r):
     if a == "retrieved_task":
         return 9 if int(t.rsplit("T", 1)[1]) % 5 else None
@@ -166,6 +187,11 @@ def test_a_lead_that_one_room_makes_alone_is_not_confirmed(opened):
         return 9 if (a == "retrieved_task" and home) or (a != "retrieved_task" and loses) else None
     c = S.analyse(records(won))["claims"][0]
     assert c["sign"] == 1 and c["without_room"]["1"] < 0 and c["verdict"].startswith("not confirmed, open")
+
+
+def test_too_few_games_stay_too_few(opened):
+    c = S.analyse([r for r in records(AS_PREDICTED) if r["unit"].split("~")[1] in FAKE[-95:]])["claims"][4]
+    assert c["n"] == 95 and c["verdict"] == "too few games, no verdict"
 
 
 def test_equal_arms_give_no_verdict_on_either_side(opened):
@@ -212,10 +238,35 @@ def test_records_are_checked_against_this_plan(opened):
         S.check_records(old, card, back[:1])
 
 
-def test_prediction_needs_one_run_of_each_model(opened, monkeypatch):
-    monkeypatch.setattr(Z, "checked", lambda r, c: (NINE, []))
+def test_prediction_needs_two_finished_runs(opened, monkeypatch, capsys):
+    """The command on files: one run of each model, and a reason if a run is not finished."""
+    batch = hashlib.sha256(U.C.batch_text(U.jobs_for(FAKE, list(U.ARMS))).encode()).hexdigest()
+    U.opened()
+
+    def write(name, model, drop):
+        recs = records(AS_PREDICTED, model)
+        recs = recs[:len(recs) - drop]
+        card, path = opened / f"{name}.card.json", opened / name
+        card.write_text(json.dumps({"settings": {**U.C.FIXED, "model": model}, "runner": "r1", "batch_sha256": batch,
+                                    "games_sha256": U.C.GAMES_SHA256}), encoding="utf-8")
+        path.write_text("".join(json.dumps(r) + "\n" for r in recs), encoding="utf-8")
+        (opened / f"{name}.card").write_text(U.R.sha256(str(card)), encoding="utf-8")
+        (opened / f"{name}.replay.jsonl").write_text("".join(json.dumps(
+            {"unit": r["unit"], "arm": r["arm"], "ok": True, "record_sha256": U.C.record_digest(r)}) + "\n" for r in recs),
+            encoding="utf-8")
+        return str(path), str(card)
+    (a, ca), (b, cb), (c, cc) = write("a", SMALL, 0), write("b", NINE, 0), write("c", NINE, 700)
+    go = lambda x, y, *more: Z.main(["prediction", "--records", a, x, "--cards", ca, y, *more])
     with pytest.raises(SystemExit, match="one run of each model"):
-        Z.main(["prediction", "--records", "a", "b", "--cards", "c", "d"])
+        go(a, ca)
+    with pytest.raises(SystemExit, match="700 jobs"):
+        go(c, cc)
+    capsys.readouterr()
+    assert go(b, cb) == 0 and json.loads(capsys.readouterr().out)["test"]["verdict"] == "the prediction holds"
+    assert go(c, cc, "--stopped", "time") == 0
+    out = json.loads(capsys.readouterr().out)
+    assert out["stopped"] == "time" and out["runs"]["qwen3.5-9b"] == {"repeats_counted": 1, "given_up": 0,
+                                                                      "never_finished": 700}
 
 
 def test_published_counts():

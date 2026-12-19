@@ -43,6 +43,7 @@ TABLE = os.path.join(DATA, "unseen_blocks.csv")           # written by `unseal`
 PREDICTION = os.path.join(DATA, "unseen_prediction.json")
 PREDICTION_SHA256 = "c56874533e9455f2edbdc55545c5e1d43ef48d2248a9eafce2a886c418ec2f2a"
 CONFIRM_SHA256 = "622e1182a43c80215861d99628abfa9714c55a6f8c5911cd28894d1319abd372"
+TOKENIZER_SHA256 = "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"     # Qwen3-4B: it measures the pairs
 # games per task type as published: ALFWorld paper (arXiv 2010.03768), Table 1, column "unseen"
 PUBLISHED = {"pick_and_place_simple": 24, "look_at_obj_in_light": 18, "pick_clean_then_place_in_recep": 31,
              "pick_heat_then_place_in_recep": 23, "pick_cool_then_place_in_recep": 21, "pick_two_obj_and_place": 17}
@@ -167,6 +168,8 @@ def check_games(found: list) -> None:
 def cmd_unseal(a) -> int:
     """Open the games: their goals, start places and file digests, and the pairs of walkthroughs to be shown."""
     check_prediction()
+    if R.sha256(a.tokenizer) != TOKENIZER_SHA256:
+        sys.exit("nothing opened: not the tokenizer of the plan")
     if os.path.exists(GAMES) or os.path.exists(TABLE):
         sys.exit("the games were opened before: the list is never made twice")
     tasks = find_games(a.data_root)
