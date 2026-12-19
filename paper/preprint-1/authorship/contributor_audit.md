@@ -60,10 +60,9 @@ The order follows AUTHORSHIP.md §3:
 2. **Major contributors**, ordered by the size of their contribution (rule added to AUTHORSHIP.md §3 on 2026-12-19):
    - Minchul Kang (kangtegong): decided by the maintainer on 2026-12-19 in reply to the request in #274 (designed
      #357 and #404, wrote their analyses, drafted parts of §5–§7). Comes first in this group.
-   - 2018cx stays a candidate (see above); this is an owner decision.
+   - Xiao Cui (2018cx): decided by the maintainer on 2026-12-19 in reply to the request in #274 (the V5B task-type
+     analysis of #239, which the report uses to explain where the gain came from). Second in this group.
 3. **Alphabetical**, by credited name once chosen; by login as a placeholder:
-   - Xiao Cui (2018cx): **accepted** on 2026-12-09 and confirmed the proposed CRediT roles
-     ([#274 comment](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/274#issuecomment-7539493364))
    - Yus-Builds (Yusyer174): **accepted** on 2026-12-10, credited name "Yus-Builds", no affiliation, and confirmed the
      proposed roles ([#274 comment](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/274#issuecomment-7586602156)).
      On 2026-12-14 they confirmed the entries for #370, #374 and #375 and declined the role Software (supporting) for #333
