@@ -48,6 +48,8 @@ posted.
 
 1. The maintainer.
 2. Major contributors: people who designed an experiment, wrote a substantial part of the analysis, or drafted a
+   section. When there is more than one, they are ordered by the size of their contribution to the paper (experiments
+   designed and run, analyses written, sections drafted), as set by the maintainer and shown in the contributions
    section.
 3. Everyone else, in alphabetical order.
 
