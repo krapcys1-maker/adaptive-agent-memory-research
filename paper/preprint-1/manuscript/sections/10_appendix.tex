@@ -71,7 +71,9 @@ shown bank walkthrough contains a target's full solution (RT-SWAP-V1 only; COMPO
 \section{Time budget, leakage strata, community cells and exploratory runs}
 \begin{table}[H]
 \centering\scriptsize
-\caption{The four Haiku ALFWorld programs at the primary end point ($T^\ast=20$) and within 50 steps (descriptive).}
+\caption{The four Haiku ALFWorld programs at the primary end point ($T^\ast=20$) and by the end of the recorded game
+(descriptive). REP-T20-V1B stopped its games at step 30, the other three at step 50, so its late column is not comparable
+with theirs.}
 \label{tab:t50}
 \begin{adjustbox}{max width=\textwidth}\input{generated/tab_t50.tex}\end{adjustbox}
 \end{table}
@@ -219,7 +221,7 @@ its permanent address on GitHub.
   \item[\rec{242}] Pull request by @2018cx: Placebo versus no memory in V5B, by task type.
   \item[\rec{268}] Pull request by @Paramesh-Aennam: Incomplete volunteer placebo-check cell B01 (not validated, not used).
   \item[\rec{274}] Issue by project bot: Scope, inclusion criteria and cut-off of this report; contributors' affiliations and acceptance.
-  \item[\rec{276}] Issue by project bot: Decision rule and power for the three-seed \texttt{valid\_unseen} confirmation (simulation only).
+  \item[\rec{276}] Issue by project bot: Decision rule and power for the \texttt{valid\_unseen} confirmation; its plan is in \rec{477} and \rec{478}.
   \item[\rec{280}] Pull request by @2018cx: CPU re-check of the V5B retrieval and rendering parity certificate.
   \item[\rec{283}] Pull request by @Yusyer174: Re-computation of the side-run statistics; found two rounding errors.
   \item[\rec{288}] Pull request by @Yusyer174: Supplemental re-check of side-run cohorts and descriptive counts.
@@ -249,12 +251,30 @@ its permanent address on GitHub.
   \item[\rec{390}] Pull request by @kangtegong: Walkthrough arms with a hidden or changed place, with tests (merged; run in \rec{357}).
   \item[\rec{391}] Pull request by @kangtegong: Independent CPU check of heating and the baseline in four Haiku series; proposed the difference between heating and the other types (merged).
   \item[\rec{399}] Pull request by @kangtegong: RULE-V2 on Qwen3.5-9B, all 300 games and six arms (merged).
+  \item[\rec{403}] Issue by maintainer: Repeat of four RULE-V2 arms with two new seeds, with two tests fixed before the runs; run on both Qwen models.
+  \item[\rec{404}] Issue by maintainer: Can the rule with one sentence about usual places replace full walkthroughs; holds @kangtegong's plan.
   \item[\rec{405}] Pull request by maintainer: Per-task results of TEXTCRAFT-LOOP-V1, the second run on EM7's tasks (merged).
   \item[\rec{409}] Issue by maintainer: Does a relevant walkthrough beat a random one; plan fixed before the runs, run by the laboratory on Qwen3-4B.
   \item[\rec{410}] Discussion by project bot: Audit page of SELFBANK-V1, with all runs on the same games.
   \item[\rec{417}] Pull request by maintainer: Audit page of EM7, with the causes of the lost games (merged).
+  \item[\rec{423}] Pull request by @kangtegong: The place lists and the runner of \rec{404}, with tests (merged).
   \item[\rec{426}] Pull request by maintainer: Place labels read from the start state only, not from the goal (merged).
+  \item[\rec{427}] Issue by maintainer: Is a memory better than one sentence about the commands in TextCraft; plan with eight independent chunks.
+  \item[\rec{430}] Pull request by maintainer: Plan and runner of the laboratory's Qwen3-4B run for \rec{404} (merged).
   \item[\rec{431}] Pull request by @kangtegong: \rec{357} on Qwen3.5-9B and Qwen3-4B (merged).
   \item[\rec{434}] Pull request by @kangtegong: \rec{409} on Qwen3.5-9B (merged).
   \item[\rec{445}] Pull request by @kangtegong: The text and tables of \rec{357} and \rec{409} in Section~\ref{sec:results} (merged into the draft).
+  \item[\rec{446}] Pull request by @kangtegong: \rec{403} on Qwen3.5-9B, seeds 1 and 2 (merged).
+  \item[\rec{447}] Pull request by @kangtegong: \rec{404} on Qwen3.5-9B, seeds 1 and 2 (merged).
+  \item[\rec{448}] Pull request by @kangtegong: The 54 games of \rec{403} whose place label differs between the seeds, with the place hidden (merged).
+  \item[\rec{450}] Pull request by @kangtegong: \rec{357} and \rec{409} in the registers, Section~\ref{sec:limitations} and this list (merged into the draft).
+  \item[\rec{452}] Pull request by maintainer: TextCraft with a clearer message for wrong amounts (merged).
+  \item[\rec{456}] Pull request by maintainer: Plan, code and frozen list of games for the confirmation on 285 games (merged before the first game).
+  \item[\rec{458}] Pull request by @kangtegong: \rec{403}, \rec{404} and \rec{448} in Sections~\ref{sec:results} and \ref{sec:limitations} (merged into the draft).
+  \item[\rec{459}] Pull request by @kangtegong: The Qwen3.5-9B tune run of \rec{427}; no main chunk was started (merged).
+  \item[\rec{462}] Pull request by maintainer: One solved walkthrough for Claude Haiku 5.5 in ScienceWorld (merged).
+  \item[\rec{469}] Pull request by @kangtegong: \rec{427} on Qwen3-4B, all eight chunks (merged).
+  \item[\rec{476}] Pull request by maintainer: \rec{403} on Qwen3-4B, seeds 1 and 2 (merged).
+  \item[\rec{477}] Pull request by maintainer: Plan, frozen prediction and runner for the confirmation on \texttt{valid\_unseen} (merged).
+  \item[\rec{478}] Pull request by maintainer: Corrections to that plan before the games were opened (merged).
 \end{description}

@@ -16,7 +16,9 @@ exclude a bank walkthrough with the same goal words, which is common
 (Section~\ref{sec:samegoal}). In V6 the roles of bank and test were swapped relative
 to V5B: V6 tests on the V5B bank families and its bank is re-generated from V5B's test games; with the V5B bank only
 206 fresh games of three types would have remained, and these became W2. V3 used \texttt{valid\_seen}; the sealed
-\texttt{valid\_unseen} split was never used.
+\texttt{valid\_unseen} split is not used in this report. The confirmation of Section~\ref{sec:confirm} has its own pool:
+\ev{ConfFour/n} \texttt{train} games that no file of ours had listed, one per family, after leaving out every family with a
+game in V6's bank or among V6's 300 games.
 \paragraph{TextCraft.} A re-implementation of the crafting environment of ADaPT \citep{prasad2024adapt} on
 Minecraft~1.16.5 recipes. EM7 uses single targets. COMPOUND-V1B uses compound units with two targets of depth 3--4,
 at least 30 distractor recipes and a step budget of $\lceil 1.25\times\rceil$ the expert path; its difficulty was
@@ -31,7 +33,8 @@ published in \repo{docs/research-map/VOLUNTEER_COMPUTE.md}. Sampling: temperatur
 per-request seed derived from (unit, arm, seed, step); 50 steps; AdaMEM prompt with an admissible-action list
 (``normal'' mode). The co-author's runs on Qwen3.5-9B in Section~\ref{sec:pending} used revision \texttt{c202236} (BF16, vLLM
 0.33.0 on two RTX~3090, the model's own thinking mode switched off) with the same sampling settings and prompt; ``Qwen'' without a
-version means Qwen3-4B. Claude Haiku 5.5 through the Anthropic Messages API (model alias \texttt{claude-haiku-5-5}, not a
+version means Qwen3-4B. For the confirmation (Section~\ref{sec:confirm}) the maintainer served the same two model revisions
+with the same prompt and sampling settings on rented RTX~3090 cards. Claude Haiku 5.5 through the Anthropic Messages API (model alias \texttt{claude-haiku-5-5}, not a
 dated snapshot), \texttt{max\_tokens} 2048, API-default sampling, no seed. In ALFWorld: thinking disabled, effort
 medium, ``HARD'' mode (command grammar, no admissible-action list). In TextCraft the program requested adaptive
 thinking, but the model returned no thinking block in \ev{TCB/nothink} of \ev{TCB/answers} answers, so in practice
@@ -146,6 +149,16 @@ a lower bound of at least 0.12 against the placebo, above 0 against wrong-target
 against no memory. The frozen packages do not say which units share a target, so we release that map with anonymised
 targets and recompute the analysis (Table~\ref{tab:cluster}, Appendix~\ref{app:cluster}).
 
+\paragraph{The confirmation on 285 games.} The plan of \rec{456} and its code were fixed in the public repository before the
+first game. Four arms (\arm{none}, \arm{placebo}, \arm{retrieved\_task} and two random walkthroughs of the same task type)
+were played three times per game with different sampling seeds and the same shown walkthroughs. The unit is a game and its
+value the share of wins over the three samples. The four claims of each model share a 5\% error, so each interval has a
+98.75\% level; it is the wider of two, one with games independent and one with games grouped by room. A claim is
+\emph{confirmed} if the interval lies above zero. This asks for a difference, not for one of at least the SESOI. The plan
+fixed in advance to publish the result whatever it was, to show each claim without the games whose object starts in two
+places and with every task type counted the same, and to replay every episode without the model (all \ev{ConfFour/episodes}
+per model gave the same result). Episodes that ended in a server error were played again, as the plan says.
+
 \subsection{Evidence classes}
 \label{sec:classes}
 Table~\ref{tab:programs} lists every published program of this line with the class we assign,
@@ -157,9 +170,13 @@ designed iteratively on related game pools. A \emph{replication} repeats an earl
 new games: V6, whose \arm{retrieved\_task} arm was registered as the V5B replication on fresh games. An
 \emph{acceptance} test checks a released artefact (W2). \emph{Extensions} ask the question under a different model,
 instrument or environment (the Haiku programs and COMPOUND-V1B). The laboratory itself rates every finding in every
-package as developmental. No program is confirmatory in the strict sense: protocols are registered inside the
-laboratory, not with an external registry, and the reserved confirmation on the held-out \texttt{valid\_unseen} games (three seeds; its decision rule is
-still being simulated \rec{276}) has not been run. Other public runs of this line that we do not use as evidence (pilots, side runs, the one-sentence
+package as developmental. No laboratory program is confirmatory in the strict sense: protocols are registered inside the
+laboratory, not with an external registry. The runs of \rec{403} and \rec{456} come closer, because their tests were public
+before the first game: \rec{403} repeats two findings with new seeds on the same games, and \rec{456} tests four claims on
+other games. We call \rec{456} a \emph{confirmation} in this sense only: it ran in our own project and it uses rooms of the
+\texttt{train} split. A confirmation on the held-out \texttt{valid\_unseen} games, with rooms the bank does not contain, is
+planned; its claims, a prediction and the analysis were fixed in public before the first episode (\rec{276}, \rec{477},
+\rec{478}), and this report contains no result of it. Other public runs of this line that we do not use as evidence (pilots, side runs, the one-sentence
 convention arm, screens) are listed in Appendix~\ref{app:inventory}.
 The laboratory also registered \ev{stopped/n} programs of this line that it stopped before any game had a recorded
 outcome. Table~\ref{tab:stopped} lists them all, with the reason and the program that followed.

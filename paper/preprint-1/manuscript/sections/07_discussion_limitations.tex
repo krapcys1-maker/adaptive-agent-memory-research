@@ -6,11 +6,22 @@ about the same length does not. For Qwen3-4B in ALFWorld they raised the solve r
 \ev{VsixQ/retrieved_task-placebo/diff} in the replication program V6, and in V5B dissimilar walkthroughs of other task
 types scored about the same as the placebo, consistent with earlier evidence that task similarity matters
 \citep{zhao2024expel,verma2024brittle}. For Claude Haiku 5.5, under an instrument chosen for headroom, the gain was of
-similar size, and the dissimilar walkthroughs also beat the placebo.
+similar size, and the dissimilar walkthroughs also beat the placebo. On \ev{ConfFour/n} other ALFWorld games, with the
+claims fixed before the first game, the gain over the placebo was \ev{ConfFour/t2/diff} for Qwen3-4B and
+\ev{ConfNine/t2/diff} for Qwen3.5-9B, and both models also beat no memory over the whole game of 50 steps
+(Section~\ref{sec:confirm}).
 In compound TextCraft the gain for Haiku was larger still, \ev{TCB/experience_memory-placebo/diff}, and it held
 at \ev{TCS/retrieved_task-placebo/diff} when the roles of bank and test were swapped, with no established gain from
 walkthroughs of other targets. Both TextCraft gains are \emph{practical} in the registered analysis clustered by
 target, the second only just.
+
+\paragraph{The right type or the right goal.} Part of the gain comes from seeing any solved game of the right task type, and
+part from choosing a similar goal, and the two Qwen models split these parts differently. On the \ev{ConfFour/n} new games
+random walkthroughs of the same type gave Qwen3.5-9B most of its gain over no memory (\ev{ConfNine/same-none/20/diff} of
+\ev{ConfNine/t1/diff}), and Qwen3-4B little of its own (\ev{ConfFour/same-none/20/diff} of \ev{ConfFour/t1/diff}). The same
+pattern appeared before on V6's games \rec{409}. So the value of better retrieval depends on the model and on the step
+limit: within 50 steps the choice by goal is not shown to matter for Qwen3.5-9B. The two models differ in generation and
+precision as well as in size, so this is no statement about size.
 
 \paragraph{Demonstrations, not rules.} For Qwen, in an exploratory split, the gain was larger in the transform task
 types, where a goal implies an appliance step, as expected
@@ -19,11 +30,12 @@ Six results show that the walkthroughs are more than a carrier for a rule. In th
 type-level procedure card, padded or bare, was equivalent to no memory for Haiku, and walkthroughs beat it by
 \ev{RuleD/rr/retrieved_task-type_rule/diff}. In a repeat on Qwen3-4B they scored above the padded card by
 \ev{RuleQ/retrieved_task-type_rule/diff} within 20 steps, although there the bare card scored a little above no
-memory, both contrasts are format-confounded, and the lead was not established within 50 steps. In a co-author's
+memory, both contrasts are format-confounded, and the lead was not established within 50 steps; two more seeds gave
+\ev{RuleSeedsFour/t1/diff} with the same limits. In a co-author's
 repeat on Qwen3.5-9B the lead was
 \ev{RuleNine/retrieved_task-type_rule/diff} within 20 steps and above zero within 50, although there the bare card helped
 as well, and two more seeds gave \ev{RuleSeeds/t1/diff}. In both Qwen repeats the lead lies mostly in games where an
-example points to a right kind of place; for Qwen3.5-9B the two new seeds confirmed this in a planned test, but the groups
+example points to a right kind of place; on both models two new seeds confirmed this in a planned test, but the groups
 are not randomised, so it does not show why the examples help. One sentence about usual places, added to the card,
 helped both Qwen models without settling whether it can replace the walkthroughs. The type pattern
 itself is not consistent across the Haiku runs.
@@ -41,7 +53,7 @@ shared objects scored above other-type walkthroughs with shared objects, but the
 \paragraph{The released package.} W2 ran on the pool left after V4--V6, and the laboratory's registered hypothesis
 predicted equivalence there because the pool lacks the task types that carried the gain. That is what W2 found. The
 package's acceptance on a representative pool remains open; a registered test on a type-balanced pool, or on
-\texttt{valid\_unseen}, would settle it.
+\texttt{valid\_unseen}, would settle it. The confirmation used the retrieval rule of \arm{retrieved\_task}, not the package.
 
 \paragraph{For evaluators of agent memory.} A no-memory baseline alone can mislead \citep{jia2026drivingmemory,he2026memorytax};
 our results give a concrete reason: a length-matched filler can change the \emph{format} of a small model's answers,
@@ -53,19 +65,31 @@ two kinds of control disagreed for Haiku); and per-type results with a pre-speci
 \section{Limitations}
 \label{sec:limitations}
 \begin{enumerate}
-  \item \textbf{Not confirmatory.} Protocols are pre-registered inside the laboratory, by language-model roles, with
-  internal timestamps and hashes, not in an external registry. V5B and V6 were designed after V3/V4 on related pools,
-  and the sealed confirmation set has not been used. The laboratory rates all findings as developmental.
+  \item \textbf{Only one confirmation, and from our own project.} Protocols are pre-registered inside the laboratory, by
+  language-model roles, with internal timestamps and hashes, not in an external registry. V5B and V6 were designed after
+  V3/V4 on related pools. The laboratory rates all its findings as developmental. The exception is the confirmation on
+  \ev{ConfFour/n} games (Section~\ref{sec:confirm}), whose claims were public before the first game. It has limits of its own.
+  The games are new, but \ev{Conf/bankrooms/games} of them lie in rooms that also occur in the memory bank, and in
+  \ev{Conf/pairs/rt/samepair} games a similar walkthrough had the same object and destination. The start states of these
+  games were among the rows of an earlier offline analysis of all \texttt{train} games, although no model had played them.
+  They are the games that were left, so their mix of types differs from V6's and has no lamp inspection. The step that
+  removed games of unpublished studies can be checked from outside only for the published files. The maintainer ran both
+  models; nobody else has repeated the runs. Rooms that the bank does not contain were not tested; that is the question of
+  the planned \texttt{valid\_unseen} run.
   \item \textbf{Generalisation.} The results cover two environments, one open model (Qwen3-4B) in most programs and a second one
-  (Qwen3.5-9B) only on V6's games (RULE-V2 and the tests that followed it), one small closed model (Claude Haiku 5.5), 200--300
-  \texttt{train} games per program and one retrieval rule. They do not establish the
+  (Qwen3.5-9B) on V6's games and on the \ev{ConfFour/n} games of the confirmation, one small closed model (Claude Haiku 5.5), 200--300
+  \texttt{train} games per program and one retrieval rule; in a third environment, ScienceWorld, we have one run without a
+  placebo. They do not establish the
   benefit for other environments, other open models or other retrieval rules, and we did not compare with published
   memory systems under the same harness.
   \item \textbf{Instrument changes.} The format rule changed after V4 failed; the Haiku end point was set by a pilot
   rule revised before measurement; the TextCraft instrument was calibrated for headroom. Each program therefore
   measured with a somewhat different instrument (Section~\ref{sec:methods}).
   \item \textbf{Placebo not neutral for Qwen} (Section~\ref{sec:placebo}). Contrasts against \arm{none} are
-  format-confounded for that model, so a benefit over no text is not established for it, and the format mechanism of
+  format-confounded for Qwen3-4B. The confirmation shows that this model wins more games with the walkthroughs than
+  without any memory, but not how much of that difference goes through the format of the answers: its published tables count
+  invalid and cut-off answers (with Qwen3-4B \ev{ConfFour/invalid/none}\% of the steps were invalid without memory and
+  \ev{ConfFour/invalid/rt}\% with similar walkthroughs), not untagged ones. The format mechanism of
   the placebo harm is inferred from process counters, not tested by an arm. For Haiku the placebo was neutral in
   three samples and harmful in one (RULE-V2, \ev{RuleD/placebo-none/diff}); on the same \ev{HardA/n} games its
   estimates ranged from \ev{SelfC/placebo-none/diff} to \ev{RuleD/placebo-none/diff}. In Haiku's own tokens the
@@ -80,21 +104,22 @@ two kinds of control disagreed for Haiku); and per-type results with a pre-speci
   \item \textbf{Rule versus demonstration.} For Claude Haiku 5.5 the registered within-run test (RULE-V2) covers one
   mechanically derived procedure card per task type, and its equivalence power was below 0.80; other rule formats
   are untested. The Qwen3-4B repeat uses the same cards, and its plan was written before the run in a private note, not
-  registered publicly. It used V6's prompt instead of the HARD one, so only the pattern can be compared with Haiku. It
-  has one sample per game and arm, and it reuses V6's games and expert bank. The run was interrupted during its last block;
+  registered publicly; only its two later seeds, under the plan of \rec{403}, had public tests. It used V6's prompt instead of the HARD one, so only the pattern can be compared with Haiku. It
+  has one sample per game and arm for the two arms without new seeds, and it reuses V6's games and expert bank. The run was interrupted during its last block;
   the four planned readings are the same on the \ev{RuleQ/nbeforepause} games finished before that. The maintainer ran it
   on their own hardware. A co-author recomputed its numbers and replayed every episode \rec{388}, but nobody has repeated
   the model runs. The Qwen3.5-9B repeat had a public plan, and two more seeds of four of its arms confirmed both tests
   planned for them in \rec{403}. They were run by the same co-author on the same games, bank and hardware, so they show
   how much one run moves, not how the result carries over to other games, and nobody else has repeated these model runs.
-  The Qwen3-4B repeat still has one seed per arm; the laboratory is running seeds 1 and 2. The three models cannot show
+  The same holds for seeds 1 and 2 on Qwen3-4B, which the maintainer ran; there the lead over the padded card is also
+  format-confounded. The card was not an arm of the confirmation on other games. The three models cannot show
   whether model capability decides if a rule helps
   or how long the lead lasts: they also differ in vendor or generation, precision, prompt and own bank. How the
   walkthroughs help was tested only on these games and this bank: \rec{357} changes only the place in the same
   walkthroughs, \rec{409} shows random ones instead, \rec{448} hides the place in \ev{Masked/n} games, and \rec{404}
   gives the card one sentence about usual places (Section~\ref{sec:pending}). These runs have one sample per game, arm
   and seed, their splits by a right place are not randomised, the split of the Qwen repeats was chosen after the
-  results (for Qwen3.5-9B it was then tested with two new seeds), and the two models of \rec{409} come from separate
+  results (it was then tested with two new seeds on each model), and the two models of \rec{409} come from separate
   runs that also differ in family and precision. \rec{404} tests the sentence as a whole, not only the place names in
   it; the laboratory's Qwen3-4B run has no filler, and on Qwen3.5-9B the new arms ran in a second batch, whose check
   for drift could not exclude a change as large as the gain. In
@@ -107,9 +132,10 @@ two kinds of control disagreed for Haiku); and per-type results with a pre-speci
   three of A's arms on the same games: walkthroughs $-$ placebo was \ev{HardA/retrieved_task-placebo/diff} in A and
   \ev{RuleD/retrieved_task-placebo/diff} in RULE-V2, placebo $-$ none \ev{HardA/placebo-none/diff} and
   \ev{RuleD/placebo-none/diff}, a measure of how much a single sample of the API model moves. The Qwen seed-1
-  re-runs are exploratory (Table~\ref{tab:side}). RULE-V2 on Qwen3.5-9B is the exception: four of its arms have three
-  seeds, and with the walkthroughs a game had the same outcome in all three in \ev{RuleSeeds/agree3/retrievedtask} of
-  \ev{RuleSeeds/n} games.
+  re-runs are exploratory (Table~\ref{tab:side}). There are two exceptions. Four arms of RULE-V2 have three seeds on both
+  Qwen models, and with the walkthroughs a game had the same outcome in all three in \ev{RuleSeeds/agree3/retrievedtask} of
+  \ev{RuleSeeds/n} games with Qwen3.5-9B and in \ev{RuleSeedsFour/agree3/retrievedtask} with Qwen3-4B. The confirmation
+  played every game three times per arm, with the same shown walkthroughs each time.
   \item \textbf{Small samples and multiplicity.} Per-type estimates rest on \ev{types/nmin}--\ev{types/nmax} games and
   each volunteer cell on 20, too few to decide anything alone. The 95\% intervals are unadjusted: only the registered
   primary contrasts are inferential, and the per-type results, the pooled placebo effect, the same-goal split, the W2
@@ -117,7 +143,7 @@ two kinds of control disagreed for Haiku); and per-type results with a pre-speci
   program; the series of \ev{findings/programs} programs and \ev{findings/n} recorded hypothesis verdicts has no joint
   error guarantee.
   \item \textbf{Shared and unrepresentative games.} V6, Haiku~A, SELFBANK-V1 and RULE-V2 share the same \ev{VsixQ/n}
-  games, so their agreement says nothing about other games. The other memory pools are V5B, W2 and, for Haiku,
+  games, so their agreement says nothing about other games; the confirmation was made for this reason. The other memory pools are V5B, W2 and, for Haiku,
   REP-T20-V1B, which takes \ev{RepB/shared/VfiveB} of its \ev{RepB/n} games from V5B and shares none with A.
   V5B, V6 and W2 are disjoint, but W2's pool is not representative, so the
   released package has not been tested on a representative pool. In \ev{double/n} games of Appendix~B2 the engine
@@ -139,12 +165,13 @@ two kinds of control disagreed for Haiku); and per-type results with a pre-speci
   units both registered lower bounds stay above zero, but the label is \emph{\ev{TCS/clnoleak/label}} instead of
   \emph{\ev{TCS/cl/label}}. All TextCraft programs of this report also used a vague message: for the right
   ingredients in wrong amounts the game answered that it could not find a valid recipe, although the recipe stood in
-  the prompt. In a later test with Qwen3-4B (\rec{452}) a clearer message raised every condition tested, and the
-  walkthroughs still led the filler and no memory. Its effect on the programs of this report was not measured.
+  the prompt. In a later test with Qwen3-4B (\rec{452}, Section~\ref{sec:results}) a clearer message raised every condition
+  tested, and the walkthroughs still led the filler and no memory. Its effect on the two Haiku programs was not measured.
   \item \textbf{Time budget.} The Haiku end point $T^\ast=20$ rewards speed; at $T=50$ the point estimate is smaller.
   In the Qwen3-4B repeat of RULE-V2, which has the same end point, the walkthroughs' lead over the cards is not
   established at $T=50$; in the Qwen3.5-9B repeat it is smaller at $T=50$ but still above zero, also with the two new
-  seeds (\ev{RuleSeeds/T50/diff}, \ev{RuleSeeds/T50/ci}).
+  seeds (\ev{RuleSeeds/T50/diff}, \ev{RuleSeeds/T50/ci}). Against no memory the gain at $T=50$ was confirmed on both Qwen
+  models (Section~\ref{sec:confirm}).
   \item \textbf{Late release of the instruments.} The agent and environment code, banks, unit lists and placebo texts of
   the Haiku programs were pinned by hash before the measurement but published only afterwards
   (Table~\ref{tab:instruments}). Some files of other programs are still hash-only, and model outputs and server logs

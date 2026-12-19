@@ -29,6 +29,10 @@ invalid programs, an uninformative acceptance test and corrections, all reported
 cells on their own hardware and re-analysed the published tables; the errors they found are corrected in published
 errata.
 
+Most of the ALFWorld results come from the same 300 games. We therefore repeated the main comparisons on
+\ev{ConfFour/n} games that no earlier study of ours had played, with the claims fixed in public before the first game, three
+samples per game and arm, and two models (Section~\ref{sec:confirm}).
+
 \paragraph{Contributions.} Retrieving trajectories for an agent is established practice (Section~\ref{sec:related});
 our contributions are empirical and methodological:
 \begin{enumerate}
@@ -38,7 +42,10 @@ our contributions are empirical and methodological:
   games and by \ev{HardA/retrieved_task-placebo/diff} for Claude Haiku 5.5 on the same games [C1, C2], and by
   \ev{TCB/experience_memory-placebo/diff} for Claude Haiku 5.5 in compound TextCraft tasks [C9], and by
   \ev{TCS/retrieved_task-placebo/diff} there with the roles of bank and test swapped, while walkthroughs of other
-  targets showed no established gain [C18]. For Qwen3-4B, walkthroughs retrieved by goal similarity beat dissimilar
+  targets showed no established gain [C18]. On \ev{ConfFour/n} other ALFWorld games all four claims fixed in advance were
+  confirmed for Qwen3-4B and Qwen3.5-9B: the walkthroughs beat no memory within 20 and within 50 steps, the placebo
+  (\ev{ConfFour/t2/diff} and \ev{ConfNine/t2/diff}) and random walkthroughs of the same task type (\ev{ConfFour/t3/diff} and
+  \ev{ConfNine/t3/diff}) [C30]. For Qwen3-4B, walkthroughs retrieved by goal similarity beat dissimilar
   walkthroughs of other task types, which is consistent with \citet{zhao2024expel} and \citet{verma2024brittle}; for
   Claude Haiku 5.5 the dissimilar walkthroughs also beat the placebo. In an exploratory split Qwen's gain was larger
   in the task types that need an appliance step; the Haiku runs disagree on that split [C3, C4]. For Claude Haiku 5.5,

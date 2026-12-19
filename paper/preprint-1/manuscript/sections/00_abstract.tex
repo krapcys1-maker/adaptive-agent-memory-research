@@ -1,28 +1,18 @@
+% arXiv takes at most 1920 characters of abstract; tests/test_preprint_confirm_games.py counts them with the macros filled in.
 \begin{abstract}
-Retrieving earlier trajectories into an agent's prompt is a common form of ``experience memory'', but its benefit is
-often measured against an agent that sees no extra text, which confounds what the memory says with the fact that the
-prompt grew. In a series of paired experiments, internally pre-registered and run by an open, partly autonomous
-laboratory, an agent receives two expert walkthroughs retrieved by goal similarity, content-free filler in the same
-wrapper, matched in length with Qwen's tokenizer (the placebo; about \ev{HardA/placebolength/pct}\% longer than the
-walkthroughs in Haiku's ALFWorld tokens), or nothing. In ALFWorld, walkthroughs raised Qwen3-4B's solve rate over
-the placebo by \ev{VsixQ/retrieved_task-placebo/diff} (95\% interval \ev{VsixQ/retrieved_task-placebo/ci}) in a
-replication on \ev{VsixQ/n} fresh games, while in the development program dissimilar walkthroughs of other task types
-scored about the same as the placebo. For Claude Haiku 5.5,
-under a harder instrument on the same games, the gain was \ev{HardA/retrieved_task-placebo/diff}
-(\ev{HardA/retrieved_task-placebo/ci}), and dissimilar walkthroughs of other task types also beat the placebo. In an
-exploratory split, Qwen's gain was larger in task types that need an appliance step; the four Haiku runs disagree on
-this split. The placebo is not neutral for Qwen3-4B: filler and full walkthroughs each roughly quadrupled its rate of
-untagged answers, so contrasts against no memory are format-confounded, while full walkthroughs and the placebo are
-balanced on this measure. For Haiku the placebo was neutral in two runs on these games and lowered the solve rate in a
-third (\ev{RuleD/placebo-none/diff}). In a registered within-run test on the same games,
-walkthroughs beat a type-level procedure card by \ev{RuleD/rr/retrieved_task-type_rule/diff}
-(\ev{RuleD/rr/retrieved_task-type_rule/cilab}), and the card was equivalent to no memory; descriptively, the agent's
-own successful trajectories did as well as expert walkthroughs.
-The released memory package was equivalent to the placebo on a residual pool that, as the
-laboratory had registered in advance, had few of the task types carrying the gain. In compound TextCraft tasks
-walkthroughs raised Haiku's solve rate by \ev{TCB/experience_memory-placebo/diff} (registered interval, clustered by
-target: \ev{TCB/cl/experience_memory-placebo/ci}), and by \ev{TCS/retrieved_task-placebo/diff}
-(\ev{TCS/cl/retrieved_task-placebo/ci}) with the roles of bank and test swapped; walkthroughs of other targets showed
-no established gain. All per-game outcomes are public, and a build script recomputes every
-published Wald interval and the registered bootstraps of the three TextCraft programs.
+Showing an agent earlier trajectories is a common form of ``experience memory''. It is often compared only with an agent
+that sees no extra text, which mixes what the memory says with the fact that the prompt grew. An open, partly autonomous
+laboratory compared two expert walkthroughs, retrieved by goal similarity, with content-free filler of about the same length
+(a placebo) and with no memory. In ALFWorld the walkthroughs raised the solve rate over the placebo within 50 steps for Qwen3-4B
+(\ev{VsixQ/retrieved_task-placebo/diff}) and within 20 for Claude Haiku 5.5 (\ev{HardA/retrieved_task-placebo/diff}). We then
+fixed four claims and \ev{ConfFour/n} other games before playing them, three times per arm. All four were confirmed on both
+Qwen models. Within 20 steps the walkthroughs beat the placebo by \ev{ConfFour/t2/diff} (Qwen3-4B) and
+\ev{ConfNine/t2/diff} (Qwen3.5-9B), and random walkthroughs of the same task type by \ev{ConfFour/t3/diff} and
+\ev{ConfNine/t3/diff}; they beat no memory within 20 and 50 steps. For Qwen3.5-9B most of the gain came from any walkthrough of
+the right type. These games are new, but their rooms are not. Within 20 steps the walkthroughs also scored above a procedure
+card for the task type on all three models; for Qwen3-4B answer format confounds this comparison. In compound TextCraft they
+raised Haiku's solve rate by \ev{TCB/experience_memory-placebo/diff}, and by \ev{TCS/retrieved_task-placebo/diff} with bank and
+test swapped, a lead that mostly vanished with more steps. The placebo is not always neutral: it changed the format of
+Qwen3-4B's answers and lowered Haiku's solve rate in one run. The released memory package was equivalent to the placebo on a
+pool with few of the task types that carry the gain. All per-game outcomes are public, and a script rebuilds every table.
 \end{abstract}
