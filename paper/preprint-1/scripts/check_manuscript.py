@@ -22,7 +22,7 @@ def main():
     defined = set(re.findall(re.escape(BS + "csname ev@") + r"(.+?)" + re.escape(BS + "endcsname"), macros))
     bib = set(re.findall(r"@\w+\{([^,]+),", open(os.path.join(MS, "references.bib"), encoding="utf-8").read()))
     ev_re = re.compile(re.escape(BS + "ev{") + r"([^}]+)\}")
-    cite_re = re.compile(re.escape(BS) + r"cite[tp]?\{([^}]+)\}")
+    cite_re = re.compile(re.escape(BS) + r"cite(?:alp|[tp])?\{([^}]+)\}")
     num_re = re.compile(r"(?<![\w.{\-])[+\-−]?0\.\d{2,}")
     failed = False
     used_cites = set()
@@ -58,7 +58,7 @@ def main():
                     continue  # registered design constants
                 print(f"WARN {name}:{ln}: number outside a macro: {m}  | {line.strip()[:100]}")
     # unescaped underscores outside commands that take raw arguments, and outside math
-    raw_re = re.compile(re.escape(BS) + r"(ev|repo|ref|label|cite[tp]?|input|includegraphics|href|url)(\[[^\]]*\])?\{[^}]*\}")
+    raw_re = re.compile(re.escape(BS) + r"(ev|repo|ref|label|cite(?:alp|[tp])?|input|includegraphics|href|url)(\[[^\]]*\])?\{[^}]*\}")
     labels, refs = set(), []
     for p in sorted(glob.glob(os.path.join(MS, "sections", "*.tex"))) + [os.path.join(MS, "main.tex")]:
         s = open(p, encoding="utf-8").read()
