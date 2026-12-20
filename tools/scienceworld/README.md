@@ -82,13 +82,18 @@ and the rooms visited. Every row carries `scienceworld` (the version) and `prese
 rows were played with other settings or of another split, or that has a variation twice; `--tasks` refuses a name given
 twice. It refuses `test`.
 
+`survey` creates a lock next to the output before checking for rows to resume. For example, a second survey
+writing to `runs/dev.jsonl` refuses to start while `runs/dev.jsonl.lock` exists. The lock is removed on exit,
+including on errors. If a crash leaves it behind, first confirm that no survey is still writing to that file.
+Remove only the `.lock` file, then rerun the same command to resume.
+
 `overlap` takes the two `train` walkthroughs the measured memory would show for each `dev` variation (k = 2, goal
 similarity, only walkthroughs that both replays solved). Per task type it counts how often they visit every room the
 `dev` gold path goes to after its starting room, and how often one of them has exactly the `dev` gold path's actions.
 Columns of its table: `dev` (all `dev` variations of the type), `dev_unsolved` (a replay did not solve it; left out of
 the other columns), `no_room_needed` (the gold path stays in its starting room), `all_rooms_shown` (of the others),
 `both_same_type` (both walkthroughs are of the same task type) and `leak`. It refuses inputs with other settings than
-each other or another version, repeated variations, and an `--out` that is one of its inputs.
+each other or another version, missing or unknown presets, repeated variations, and an `--out` that is one of its inputs.
 
 ## Pilot runner (#182)
 

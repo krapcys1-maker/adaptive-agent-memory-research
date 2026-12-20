@@ -379,7 +379,7 @@ def walkthrough(game: Game, task: str, variation: int, actions=None) -> tuple:
     """Replay a gold path of one variation, in a fresh load, up to the step where the game ends it.
 
     The variation is loaded with its gold path. Without `actions` that path is replayed; with `actions` (for example
-    `game.gold_actions()` read after a first replay) the given path is replayed instead. In 1.2.3 two loads of one
+    the full path from `walkthrough_with_path`) the given path is replayed instead. In 1.2.3 two loads of one
     variation can give different gold paths (another animal of the same kind, for example), so a second replay of the
     same path needs `actions`. `metadata["own_gold_path"]` says whether the replayed path is the gold path of this
     load.
@@ -387,6 +387,12 @@ def walkthrough(game: Game, task: str, variation: int, actions=None) -> tuple:
     Returns the walkthrough as a Trajectory and the turns. The Trajectory is flagged as test data unless the variation
     is a `train` variation, and as unsolved unless the game ended it with score 100; the bank refuses both.
     """
+    item, turns, _ = walkthrough_with_path(game, task, variation, actions)
+    return item, turns
+
+
+def walkthrough_with_path(game: Game, task: str, variation: int, actions=None) -> tuple:
+    """Like walkthrough, also returning the full action list, even if the episode ends early."""
     start = game.start(task, variation, gold=True)
     own = game.gold_actions()
     path = own if actions is None else list(actions)
@@ -403,7 +409,7 @@ def walkthrough(game: Game, task: str, variation: int, actions=None) -> tuple:
         metadata={"split": start.split, "preset": start.preset, "difficulty": start.difficulty,
                   "scienceworld": VERSION, "score": last.score, "ambiguous": sum(t.ambiguous for t in turns),
                   "own_gold_path": path == own})
-    return item, turns
+    return item, turns, path
 
 
 def walkthrough_rooms(item: em.Trajectory) -> tuple:
