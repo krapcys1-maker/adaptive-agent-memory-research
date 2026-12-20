@@ -20,6 +20,7 @@ memory in ALFWorld and TextCraft*
 | `scripts/confirm_format.py` | Answers without an action tag in that confirmation, and their table; `--records` makes the data file again from the full records |
 | `scripts/other_tasks.py` | TextCraft with a clearer message (#452), one sentence against remembered wins (#427) and ScienceWorld (#462) |
 | `scripts/textcraft_syntax.py` | The registered intervals and answer of #427 on Qwen3-4B (#469) and the Qwen3.5-9B tune run (#459), with the runner's own `decide` code, checked against `other_tasks.py`; `--recipes` makes its two data files again |
+| `scripts/section6.py` | Section 6: answer format, wasted steps and copied commands in the Qwen runs (#466, #483) and the failure tags of the five other RULE-V2 runs (#487), checked against the two packages' output |
 | `scripts/check_manuscript.py` | Static checks on the sources |
 | `derived/` | `evidence.json` (all estimates) and `CHECKS.md` (cross-checks against the lab's result objects) |
 | `registers/claims_evidence.md` | Each claim, its evidence and its status, and the claims not made |

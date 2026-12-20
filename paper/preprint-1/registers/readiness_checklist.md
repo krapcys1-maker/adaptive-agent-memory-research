@@ -23,7 +23,7 @@ Legend: [x] done · [ ] open · [~] partly done · **(O)** needs the owner's dec
 - [x] Answers without an action tag in the confirmation are released and described, and the four claims are shown apart for the games with and without a shown example of the same object and destination (§5, §7; C30).
 - [x] Seeds 1 and 2 of #403 on Qwen3-4B (C31), TextCraft with a clearer message (C32) and ScienceWorld (C33) are described in §5, with numbers from `scripts/seed_places.py` and `scripts/other_tasks.py`.
 - [x] TEXTCRAFT-SYNTAX-V1 (#427) on Qwen3-4B (PR #469) and the Qwen3.5-9B tune run (PR #459) are described in §5 RQ5 (C34), with one sentence each in the abstract and §1, §3, §4, §6 and §8 and limits in §7; numbers from `scripts/other_tasks.py` and, for the registered intervals and answer, `scripts/textcraft_syntax.py`.
-- [ ] §6: @kangtegong leads it (changes announced in #274 for 26 December).
+- [x] §6, led by @kangtegong (#274): the counts of #466 (PR #483) on answer format, wasted steps and copied commands (C35), the failure tags of all six RULE-V2 runs (PR #487, C36) and the confirmation next to the pooled placebo harm (Y33), with numbers from `scripts/section6.py`.
 - [x] The dependency and overlap between programs is tabulated (`tab_dependency`).
 - [x] The REP-T20-V1B and SELFBANK-V1 packages are published (M1, M2).
 - [x] The rule test is published as RULE-V2 (M3, PR #351) and described in §5 RQ6.

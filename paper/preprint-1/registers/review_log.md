@@ -233,7 +233,7 @@ change was made. No co-author has reviewed these changes yet.
 | Y30 | Two merged contributions were missing: seed 0 of #404 on Qwen3.5-9B (#457, @kangtegong) and the check of HARD-V1's step-limit curve, task types and process counters (#414, @Yusyer174). | One descriptive sentence each in §5; §9 and the list of records. The §9 entry for #414 waits for the contributor. | `scripts/seed_places.py`; 05, 09, 10 | fixed |
 | Y31 | Independent review of the changes of 2026-12-19: the SkillRSI comparison named the wrong row of Table 11 (the set with the same token budget reaches 86.4%, not 74.3%), and a random walkthrough was added next to the procedure, not exchanged for a chosen one. | Both sentences corrected against the paper. UpliftMem's Qwen3-4B numbers added. | 02 | fixed |
 | Y32 | Same review: "rooms that the bank does not contain were not tested" was false; 16 of the 285 games lie in 7 such rooms. | Wins there are reported, with the note that they are too few; abstract, §5 and registers say "nearly all". | 00, 05, 07; `scripts/confirm_games.py` | fixed |
-| Y33 | Same review: §6 reports a small placebo harm on Qwen3-4B that the 285 games do not show. | Said in §7. The sentence in §6 is left to the author of that section. | 07; §6 open | partly |
+| Y33 | Same review: §6 reports a small placebo harm on Qwen3-4B that the 285 games do not show. | Said in §7, and now in §6 next to the pooled harm: on the 285 games the placebo was in the same direction, smaller, with intervals that contain zero (text by @kangtegong). | 06, 07 | fixed |
 | Y34 | Same review: the defect of 11 of the 350 bank walkthroughs was in the package READMEs but not in the paper. | New limitation with the check without the 18 games concerned. | 07 | fixed |
 | Y35 | Same review: "that no file of ours had listed" contradicted §7 (an earlier offline analysis had these start states). | "that no study of ours had played, shown or reserved". | 04 | fixed |
 | Y36 | Same review: in 43 games the random pair differs from the similar pair by more than 3% in length. | Stated in §4; claim 3 without these games is in §5. | 04, 05 | fixed |
@@ -256,6 +256,7 @@ change was made. No co-author has reviewed these changes yet.
 | Y53 | A review of the changes of Y50 and Y51 (Opus) recomputed every number and found all of them right, but 5 important and 7 minor points: a sentence in RQ2 that was no longer true, "not shown" without the 98.75% level, "same task" for a label of object and destination, the cut-off answers of Qwen3.5-9B, the invalid answers missing from the limitations, weak tests. | All corrected. | 01, 05, 07; C30; tests | fixed |
 | Y54 | A review of the order of authors (Opus): the rule on shared first place came after the results and did not say so; unused work was named beside used work; #480 and #481 were missing in §9; the audit held decided questions as open; "two claims are not shown" was true of one model each. | All corrected; §9 and AUTHORSHIP.md state when the rules on the order were added. | 01, 05, 07, 09, 10; audit | fixed |
 | Y55 | The length of RULE-V2's padded card in Haiku's own tokens was not stated (literature review session); a check of the new text (Opus) found that it named only the favourable content controls. | §5 gives the length of both cards and says that neither contrast is matched in length. §7 names the comparisons without the placebo, with the ALFWorld content control that is not established. | `scripts/consistency_analyses.py`; 05, 07; C16 | fixed |
+| Y56 | §6 still said that no arm tested the format mechanism and gave no counts beyond the untagged rate per step, that the Qwen3.5-9B repeat was not tagged, and that the copying explanation of the two-object losses was untested at the level of episodes. | §6 now reports the counts of #466 (PR #483): untagged answers per episode, an estimate of how much of the placebo harm the wasted steps explain, and the refused commands that copy a shown walkthrough, from a CPU replay of the 8,400 RULE-V2 episodes. It also reports the failure tags of the five other RULE-V2 runs (PR #487), with claims C35 and C36, and M16 points to the design in #466. Text by @kangtegong. Not claimed: that the placebo harm is a format effect, that copying explains the two-object losses, or why the walkthroughs help the search. | `scripts/section6.py`; 06, 10; C35, C36; M16 | fixed |
 
 ## Summary
 
@@ -274,7 +275,7 @@ H5–H8, from the review of §5 in #344, resolved).
 
 Comparison with the released data: 21 rows (D1–D21), 20 fixed and 1 partly (D19).
 
-Second audit: 55 rows (Y1–Y55), fixed except the part of Y33 that waits for §6. Y14 to Y55 were added later.
+Second audit: 56 rows (Y1–Y56), all fixed. Y14 to Y56 were added later.
 
 After the merge of #391 (@kangtegong, issue #376), Appendix B2 gained the difference between heating and the other types
 (`pooled/gap/*`), marked as added after the results were seen. The numbers were computed twice, by the contributor's
