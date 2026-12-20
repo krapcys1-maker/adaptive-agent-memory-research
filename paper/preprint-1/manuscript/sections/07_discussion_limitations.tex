@@ -184,7 +184,8 @@ the cost of building the memory, because the two can change the answer to whethe
   established at $T=50$; in the Qwen3.5-9B repeat it is smaller at $T=50$ but still above zero, also with the two new
   seeds (\ev{RuleSeeds/T50/diff}, \ev{RuleSeeds/T50/ci}). Against no memory the gain at $T=50$ was confirmed on both Qwen
   models (Section~\ref{sec:confirm}). A similar shrinkage is known for repeated attempts: in ALFWorld ExpeL
-  led an agent without its memory by 59.0 to 40.3\% at the first attempt and by 64.2 to 54.4\% after three more \citep{zhao2024expel}. It is not
+  led a ReAct agent by 59.0 to 40.3\% at the first attempt and by 64.2 to 54.4\% after three more, both with Reflexion between
+  the attempts \citep{zhao2024expel}. It is not
   general: for a memory of the current ALFWorld game with GPT-5.4,
   the lead over plain retrieval grew from 1.5 to 12.7 points between 15 and 50 steps \citep{dong2026memarbiter}.
   \item \textbf{Late release of the instruments.} The agent and environment code, banks, unit lists and placebo texts of

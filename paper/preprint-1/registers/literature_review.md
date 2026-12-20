@@ -385,3 +385,22 @@ trajectories are shown, so the estimate may be too high there, and in Mind2Web, 
 
 Softened on the same day: the filler result of Jia & Li holds for the strongest of several fillers, not for every filler; the set in SkillRSI also holds
 statistics; "our design adds" became "our design combines"; the section on rules says that the result is about our cards.
+
+## Third supplement, 20 December 2026: the search repeated in OpenAlex
+
+The search of the second supplement was repeated with full access to OpenAlex: 38 queries on the claims of sections 1 to 7, five
+sweeps (all works since June 2026 that name ALFWorld; placebo, length-matched and token-matched controls with language models), and the
+works that cite 25 of the closest papers. Seven papers were read in the parts used here and added; 18 entries that the text never cited were removed
+(they stay described above). The bibliography now has 103 entries, all cited.
+
+| BibTeX key | Source checked | Use |
+|---|---|---|
+| schwalb2026controlled | [Controlled Evaluation](https://arxiv.org/abs/2612.21549), Table I, section VII-A | `valid_unseen`, Qwen3-14B: 11.4% without memory, 50.5% with notes, 33.8% when the ranked places are removed; a procedural memory reached 21.9%. Agrees with C29; memory helps in new rooms there. |
+| lu2026experiencereader | [ExperienceReaderBench](https://arxiv.org/abs/2612.16090), results | Stated rule 78.9%, past cases 34.6% (GPT-5.2, the largest gap of nine models; three models do about as well with cases). Speaks against a general "examples beat rules". |
+| huang2026skills | [LLM-Generated Skills](https://arxiv.org/abs/2607.07504), section 4.3 | Skill, irrelevant text of the same length and no skill alike. |
+| iscan2026scaffold | [Scaffold, Not Vocabulary?](https://arxiv.org/abs/2606.06454), abstract | Pre-registered, with a length-matched placebo. |
+| dwivedi2026ideagap | [The Idea Gap](https://arxiv.org/abs/2612.08999), results on 146 levels | Same-length text recovered about 38% of the gain (91 against 81 levels, p 0.12; with the idea 107). |
+| vaccaro2026preregistration | [Preregistration for Experiments with AI Agents](https://arxiv.org/abs/2606.11217) | Preregistration proposed for agents. |
+| lee2026wikitrace | [WikiTrace](https://arxiv.org/abs/2611.14320), section 3.2 | 52% of the failures on tasks solved without memory were traced to an entry the agent followed (judged by a model). |
+
+No work was found that makes a sentence of the text about what is new wrong; the text claims no first. Length-matched placebos are by now common, which the text says.

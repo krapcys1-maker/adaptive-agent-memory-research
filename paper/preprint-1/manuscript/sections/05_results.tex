@@ -566,7 +566,8 @@ there (\ev{StaleNine/stale/back} games, against \ev{StaleFour/stale/back} with Q
 replay of all episodes). Each arm was played once per game, so these runs cannot show how much the results vary between
 samples [C26]. That agents act on a retrieved memory even when it is wrong has been reported before: they follow entries
 closely when the new task looks similar \citep{xiong2025experiencefollowing}, and in web tasks they adopted a conflicting memory
-at similar rates across models, which cost the stronger ones more \citep{chen2026compliance}. A small test on Qwen3.5-9B, proposed after the results of \rec{403}, points the same way (\rec{448},
+at similar rates across models, which cost the stronger ones more \citep{chen2026compliance}. Where agents failed with a memory on tasks that they had always solved
+without it, a language-model judge traced 52\% of the failures to an entry that the agent had followed; in 20\% the entry itself was wrong \citep{lee2026wikitrace}. A small test on Qwen3.5-9B, proposed after the results of \rec{403}, points the same way (\rec{448},
 \repo{data/contrib/masked54-qwen35-9b-kangtegong/}): in the \ev{Masked/n} games where a shown walkthrough points to a
 right kind of place in only one of the two new seeds, the first \texttt{go to} reached a right kind of place in \ev{Masked/first/retrievedtask/yes} games in
 that seed and in \ev{Masked/first/retrievedtask/no} in the other, and with the place hidden in the same walkthroughs in
@@ -693,6 +694,13 @@ Qwen3.5-9B, and \ev{PlacesNine/list/no/diff} (\ev{PlacesNine/list/no/ci}) in the
 \ev{PlacesNine/drift/games} games, differed from the first batch by \ev{PlacesNine/drift/diff}
 (\ev{PlacesNine/drift/ci}): no clear drift, but the interval cannot exclude one as large as the gain. The two runs
 differ in padding, in the end point of the second test and in the model, so only the direction can be compared [C29].
+
+A study by another group, with another memory and model, points the same way. Its memory, built from 500 \texttt{train} games, gives
+the agent notes written by the model and up to three kinds of place to search first, ranked by counts of where such objects were seen. Removing only this ranking lowered the success of Qwen3-14B on the 134
+\texttt{valid\_unseen} games from 50.5 to 33.8\%, against 11.4\% without memory \citep{schwalb2026controlled}. So part of the gain remained
+there without the ranking, though the notes may still have named places. Here, too, the card without the sentence won more games than no memory on both
+Qwen models (\ev{ShortFour/won/rule} against \ev{ShortFour/won/none} of \ev{ShortFour/n} games, and \ev{PlacesNine/won/typerule} against
+\ev{PlacesNine/won/none} of \ev{PlacesNine/plays} plays; descriptive), but not with Claude Haiku 5.5 in RULE-V2.
 
 \textbf{Two further Haiku programs ask which walkthroughs are enough.} REP-T20-V1B (\ev{RepB/n} games,
 \ev{RepB/shared/VfiveB} of them from V5B) compared two same-type walkthroughs that share no object or place with the

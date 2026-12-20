@@ -245,7 +245,9 @@ change was made. No co-author has reviewed these changes yet.
 | Y42 | Same review: published work where a written procedure is enough was missing. | Two studies added; §7 limits the claim to our cards. | 02, 07 | fixed |
 | Y43 | Same review: Jia & Li and SkillRSI were described slightly too strongly, and "our design adds" read as a claim of novelty. | Reworded. | 02 | fixed |
 | Y44 | Independent review of Y40 to Y43: "no arm showed trajectories" was false for UCE; the tokens per win and per game of different studies were mixed; the settings of Hu et al. and Zhao et al. were incomplete; preregistration and the product weights were described too closely to our case. | All corrected against the papers; our own tokens per game added. | 02, 04, 05, 07; `scripts/confirm_games.py` | fixed |
-| Y45 | A search meant to refute our readings found published results on trajectories against lessons in both directions, on choosing the form per task and on a lead that shrinks with more attempts. | Quoted with numbers in §2 and §7. No third review round was run on these sentences. | 02, 07 | fixed |
+| Y45 | A search meant to refute our readings found published results on trajectories against lessons in both directions, on choosing the form per task and on a lead that shrinks with more attempts. | Quoted with numbers in §2 and §7. Checked by a separate reviewer on 20 December, see Y47. | 02, 07 | fixed |
+| Y46 | The OpenAlex search of Y40 had run without full access, and 18 bibliography entries were not cited. | Search repeated in OpenAlex; seven sources added, one of them a direct parallel to C29 on `valid_unseen`; the 18 entries removed. | 02, 04, 05, bib | fixed |
+| Y47 | A check of the sentences of Y45 and Y46 only (Opus) found every number right, but 5 important and 4 minor points of wording: missing model names, a procedural memory left out, the largest gap quoted alone, who ranked the places. | All corrected after a look at the sources. | 02, 05, 07, bib | fixed |
 
 ## Summary
 
@@ -264,7 +266,7 @@ H5–H8, from the review of §5 in #344, resolved).
 
 Comparison with the released data: 21 rows (D1–D21), 20 fixed and 1 partly (D19).
 
-Second audit: 45 rows (Y1–Y45), fixed except the part of Y33 that waits for §6. Y14 to Y45 were added later.
+Second audit: 47 rows (Y1–Y47), fixed except the part of Y33 that waits for §6. Y14 to Y47 were added later.
 
 After the merge of #391 (@kangtegong, issue #376), Appendix B2 gained the difference between heating and the other types
 (`pooled/gap/*`), marked as added after the results were seen. The numbers were computed twice, by the contributor's

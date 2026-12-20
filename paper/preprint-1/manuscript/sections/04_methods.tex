@@ -96,7 +96,8 @@ the laboratory's language-model roles write a protocol object (arms, hypotheses 
 family size, number of units from a power simulation) and pin instrument files by SHA-256; the package's
 \texttt{knowledge.jsonl} records the protocol, the run, the result and the code audit. We call this \emph{internal}
 pre-registration: the timestamps are the laboratory's own, not externally attested, so it is weaker than registration on an
-outside site that sets its own time stamp, as discussed for NLP research \citep{vanmiltenburg2021preregistering}. Our build script checks that the
+outside site that sets its own time stamp, as discussed for NLP research \citep{vanmiltenburg2021preregistering}
+and proposed for experiments with agents \citep{vaccaro2026preregistration}. Our build script checks that the
 protocol object precedes the estimated \emph{start} of measurement (end time minus recorded work time) where the run
 records its work time: it did so by \ev{protocolgap/min} to \ev{protocolgap/max} minutes in the
 \ev{protocolgap/programs} packages that record it;

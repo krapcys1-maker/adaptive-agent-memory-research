@@ -41,8 +41,7 @@ Legend: [x] done · [ ] open · [~] partly done · **(O)** needs the owner's dec
 
 ## Scope and novelty
 
-- [x] Literature review on OpenAlex/arXiv (`registers/literature_review.md`), with 114 verified BibTeX entries (18 not
-  yet cited; prune before submission).
+- [x] Literature review on OpenAlex/arXiv (`registers/literature_review.md`), with 103 verified BibTeX entries, all cited.
 - [x] No priority claim for retrieved walkthroughs or for placebo controls. Jia & Li, MemCryst, SkillRSI and the
   self-simulation study are cited as prior work.
 - [x] Claims, and the claims deliberately not made, are listed in `registers/claims_evidence.md`.
