@@ -465,13 +465,13 @@ def test_survey_reads_each_load_once_before_stepping(monkeypatch):
     reads = []
 
     def gold():
-        reads.append(len(fake.sent))
+        reads.append((len(fake.loads), len(fake.sent)))
         return list(GOLD)
 
     monkeypatch.setattr(fake, "get_gold_action_sequence", gold)
     monkeypatch.setattr(sw_tools, "_GAME", W.Game(fake))
     row = sw_tools.survey_one(("find-animal", 0))
-    assert reads == [0, 5]   # first path to play, second load's own path for comparison only
+    assert reads == [(1, 0), (2, 5)]   # first path to play, second load's own path for comparison only
     assert row["actions"] == GOLD[:-1] and row["gold_same"]   # compare even the unplayed final action
 
 
@@ -548,12 +548,20 @@ def test_survey_excludes_another_process_before_resume(tmp_path, monkeypatch):
     monkeypatch.setattr(sw_tools, "read", read_while_contended)
     assert sw_tools.main(args) == 2
     assert len(refusals) == 1 and "refusing: survey lock" in refusals[0]
+    assert "dev.jsonl.lock" in refusals[0]
     assert read(out) == [{"split": "train"}]
     assert list(tmp_path.iterdir()) == [out]   # released even on a refused resume
 
 
-def test_survey_releases_lock_on_read_error(tmp_path):
+def test_survey_releases_lock_on_read_error(tmp_path, monkeypatch):
     out = tmp_path / "dev.jsonl"
+    read = sw_tools.read
+
+    def read_locked(path):
+        assert (tmp_path / "dev.jsonl.lock").is_file()
+        return read(path)
+
+    monkeypatch.setattr(sw_tools, "read", read_locked)
     out.write_text("{", encoding="utf-8")
     with pytest.raises(json.JSONDecodeError):
         sw_tools.main(["survey", "--split", "dev", "--out", str(out)])
