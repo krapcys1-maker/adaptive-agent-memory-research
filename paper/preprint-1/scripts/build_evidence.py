@@ -1099,6 +1099,8 @@ def main():
     extra.update(other_tasks.run(sys.modules[__name__]))
     import textcraft_syntax  # Section 5: the registered intervals and answer of #427, checked against other_tasks.py
     extra.update(textcraft_syntax.run(sys.modules[__name__], extra))
+    import section6  # Section 6: answer format, copied commands and failure tags in the Qwen runs (#466, #483, #487)
+    extra.update(section6.run(sys.modules[__name__]))
 
     import repeated_runs  # post hoc: contrasts averaged over repeated runs on the same tasks
     repeats = repeated_runs.run(sys.modules[__name__], progs)
@@ -1155,7 +1157,8 @@ def main():
                                  + double_placement.input_files() + hint_split.input_files()
                                  + repeated_runs.input_files() + place_tests.input_files() + seed_places.input_files()
                                  + confirm_games.input_files() + confirm_format.input_files() + other_tasks.input_files()
-                                 + textcraft_syntax.input_files() + stopped_programs.input_files()},
+                                 + textcraft_syntax.input_files() + section6.input_files()
+                                 + stopped_programs.input_files()},
                 "extra": extra, "unit_overlap": dep_matrix, "checks": CHECKS}
     write(os.path.join(OUT_DERIVED, "evidence.json"), json.dumps(evidence, indent=1, ensure_ascii=False, sort_keys=False))
     failed = [c for c in CHECKS if not c["ok"]]

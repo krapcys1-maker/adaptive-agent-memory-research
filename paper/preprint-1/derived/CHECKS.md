@@ -1,6 +1,6 @@
 # Reproduction checks (generated)
 
-255 of 255 checks passed.
+268 of 268 checks passed.
 
 | ok | check | detail |
 |---|---|---|
@@ -235,6 +235,19 @@
 | yes | #459: the Qwen3.5-9B tune run is chunk 0 of the registered model, 80 games without help | 80 games |
 | yes | #459: by the runner's tune rule the share is outside the band, so no chunk was started on Qwen3.5-9B | Without help this model solves 0.96 of the tuning games. That is outside 0.15-0.85: these games are too easy for it. Do not start a chunk with this model. Post the number. |
 | yes | #427: the keys of this script are new to the build | 56 keys |
+| yes | #466 answer format, RULE-V2 on Qwen3-4B: untagged answers per episode are fewest without memory and fewer with walkthroughs than with the placebo |  |
+| yes | #466 answer format, RULE-V2 on Qwen3-4B: counts per condition equal the package output | 6 conditions, data/contrib/kangtegong-format-466-2026-12/output.txt |
+| yes | #466 answer format, RULE-V2 on Qwen3.5-9B: counts per condition equal the package output | 6 conditions, data/contrib/kangtegong-format-466-2026-12/output.txt |
+| yes | #466 wasted steps: games, net loss, lost and gained equal the package output | | all | 1607 | -0.035 (-56 games) | 209 / 153 | |
+| yes | #466 wasted steps: wins past the limit and those the placebo lost equal the package output | 20 of 56 |
+| yes | #466 replay: all 8,400 RULE-V2 episodes reproduce their record | 8400 episodes |
+| yes | #466 copies: the paired differences, the chance shares and the 'use desklamp' count equal the package output | data/contrib/kangtegong-format-466-2026-12/output.txt |
+| yes | #466 copies: the 'use desklamp' commands carry more than half of Qwen3-4B's extra exact copies (the text) | 0.70 of +1.28 |
+| yes | #466 copies, Qwen3-4B two-object games: exact copies and copies of the same form are less than half of the extra refused commands (the text: less than half) | {'named': 2.79, 'exact': 0.77, 'form': 1.17} |
+| yes | failure tags of the five RULE-V2 repeats: every contrast used here equals the package output | data/contrib/kangtegong-failure-tags-repeats-2026-12/output.txt |
+| yes | failure tags, six RULE-V2 runs: within 20 steps every interval of retrieved_task - type_rule in failed searches lies below zero (the text: the lead lies in failed searches in all six runs) |  |
+| yes | failure tags: for Qwen3-4B the walkthroughs leave more skipped transforms than the card in every seed and window, for Qwen3.5-9B as few or fewer | +0.027 to +0.037; -0.033 to -0.003 |
+| yes | failure tags: for Qwen3.5-9B no 50-step interval of retrieved_task - type_rule in failures contains zero |  |
 | yes | repeated runs: SELFBANK-V1, RULE-V2 and Haiku A have the same games | 300 games |
 | yes | LOOP-V1: solved tasks per arm match the package README | {'experience_memory': 246, 'placebo_loop_note': 218, 'placebo': 200, 'none': 183} |
 | yes | repeated runs: LOOP-V1 and EM7 have the same tasks | 300 tasks |

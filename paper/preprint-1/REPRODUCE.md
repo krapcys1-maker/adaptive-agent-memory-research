@@ -23,7 +23,7 @@ Run from the repository root.
 # 1. Recompute every number, table and figure from the published packages, and cross-check them against the
 #    laboratory's own result objects. Takes about 40 s on an idle machine.
 python paper/preprint-1/scripts/build_evidence.py
-#    Expected last line: "255/255 checks passed; outputs in paper/preprint-1"
+#    Expected last line: "268/268 checks passed; outputs in paper/preprint-1"
 
 # 2. Static checks on the LaTeX sources: undefined evidence keys, missing citations, unbalanced braces, stray
 #    control characters, unescaped underscores, references to undefined labels, and decimals typed by hand
@@ -57,6 +57,7 @@ pdflatex main && bibtex main && pdflatex main && pdflatex main
 | `ConfFour/format/*`, `ConfNine/format/*`, `tab_confirm_format.tex` (section 5, the confirmation) | `scripts/confirm_format.py`, called by `build_evidence.py` | the same two packages and `paper/preprint-1/data/confirm_answer_format.csv` |
 | `Clear/*`, `Science/*` and the counts, differences and item-clustered intervals of `Syntax/*` (section 5, RQ5) | `scripts/other_tasks.py`, called by `build_evidence.py` | `data/lab/textcraft-clear-v1/` (with its `check.py`), `data/lab/scienceworld-walkthrough-haiku-v1/`, `data/contrib/textcraft-syntax-qwen3-4b-kangtegong-c1/` to `-c8/`, `data/contrib/textcraft-syntax-qwen35-9b-kangtegong-tune/`; the intervals of `Clear/*` are read from the package README and repeated within 0.6 points |
 | the registered intervals (`Syntax/*/ci`), answer, groups and needed-step split of `Syntax/*` (#427 on Qwen3-4B) and the share of the Qwen3.5-9B tune run (#459) (section 5, RQ5; sections 6 and 7) | `scripts/textcraft_syntax.py`, called by `build_evidence.py` after `other_tasks.py` | `data/contrib/textcraft-syntax-qwen3-4b-kangtegong-c1/` to `-c8/` and `data/contrib/textcraft-syntax-qwen35-9b-kangtegong-tune/` (`run.json`, `records.jsonl`), `paper/preprint-1/data/textcraft_syntax_groups.csv` and `textcraft_syntax_decide_4b.json`, `tools/textcraft_syntax/src/syntax_agent.py`; with the Minecraft recipes, `--recipes` makes both data files again |
+| `Fmt/*`, `Waste/*`, `Copy/*`, `FailRep/*` (section 6) | `scripts/section6.py`, called by `build_evidence.py` | `data/contrib/kangtegong-format-466-2026-12/` (its `counts.py`, `wasted_steps.py`, `copies.py` and the CPU replay `replay_steps.jsonl.gz`), `data/contrib/kangtegong-failure-tags-repeats-2026-12/`, the `failure_analysis.py` of `data/contrib/kangtegong-failure-tags-2026-12/`, and the records of the six RULE-V2 runs; every number is checked against the packages' `output.txt` |
 | `LoopV/*`, `repeat/*`, `tab_repeats.tex` (section 5, RQ5 and RQ6; section 6) | `scripts/repeated_runs.py`, called by `build_evidence.py` | `per_unit.csv` of SELFBANK-V1, RULE-V2, HARD-V1, EM7 and `data/lab/textcraft-loop-v1/` |
 | `derived/CHECKS.md` | `build_evidence.py` | our estimates compared with the laboratory's frozen result objects; EM7 bootstrap recomputation; protocol timing; the two Qwen repeats of RULE-V2 compared with their package READMEs |
 | `derived/replay_two_object_games.txt` | `scripts/replay_two_object_games.py` (needs `alfworld` and its train games) | the recorded actions of B07 L45 and L57, run again in the environment |
