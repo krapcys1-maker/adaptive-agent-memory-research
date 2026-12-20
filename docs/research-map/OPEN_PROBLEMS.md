@@ -198,9 +198,10 @@ substantive pull request it relies on, or a written review or independent replic
   mix hides it.
 - **Test, part 1 (CPU):** add intervals to the break-even shares from the public aggregates or from simulation, and say how
   many tasks a direct test needs.
-- **Test, part 2 (GPU):** ALFWorld with valid and stale walkthroughs reported separately, after a plan is accepted in
-  [#357](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/357); the overlay that makes bank entries
-  stale is [#170](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/170).
+- **Test, part 2 (GPU):** ALFWorld with valid and stale walkthroughs reported separately. A first run, where every stale
+  walkthrough names a wrong place, is done on two models
+  ([package](../../data/contrib/stale357-kangtegong-2026-12/README.md)). A memory that mixes valid and stale entries is still
+  open: write a short plan in a new issue first.
 - **What would refute it:** stale walkthroughs cost no more than the placebo, or the break-even share is above one half.
 - **Why it matters:** it tells a memory system when to withhold a note instead of adding a warning to it.
 
