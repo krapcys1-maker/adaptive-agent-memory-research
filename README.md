@@ -234,35 +234,35 @@ We write decision rules before measuring, retain run fingerprints and keep ALFWo
 <details>
 <summary>Why do retrieved walkthroughs show no clear net gain for Qwen3-4B in <code>pick_two</code> games?</summary>
 
-Unexplained. This type is 122 of V6-W2's 206 games, which is enough to account for its smaller effect. Compare gained and lost games, then check the episode records. [Task-type note](docs/11-research-laboratory/2026-12-13-w2-task-type-mix.md) · [W2 per-game table](data/lab/autolab-alfworld-ladder-r4-v6-w2/per_unit.csv) · [process-balance erratum](docs/11-research-laboratory/errata/2026-12-01-alfworld-ladder-r4-v6-w2-process-balance.md) · [recheck (#289)](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/289)
+Unexplained. This type is 122 of V6-W2's 206 games, which is enough to account for its smaller effect. Compare gained and lost games, then check the episode records. [Task-type note](docs/11-research-laboratory/2026-12-13-w2-task-type-mix.md) · [W2 per-game table](data/lab/autolab-alfworld-ladder-r4-v6-w2/per_unit.csv) · [process-balance erratum](docs/11-research-laboratory/errata/2026-12-01-alfworld-ladder-r4-v6-w2-process-balance.md)
 
 </details>
 
 <details>
-<summary>Does retrieval beat a random walkthrough of the same kind of task?</summary>
+<summary>When is a similar example better than a random one of the same task type?</summary>
 
-The two controls are built but not measured: a random walkthrough from the whole bank and a random one of the same task type, both by @Yusyer174 ([#332](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/332), [#373](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/373)). [How the controls work](tools/alfworld_ladder/README.md) · [Open ideas](docs/research-map/DIRECTIONS.md#9-open-ideas-from-contributors)
+It depends on the model, and we do not know why. On the same 300 ALFWorld games, similar examples won 138 and random ones 102 with Qwen3-4B, but 203 and 197 with Qwen3.5-9B. A larger model may need only the right type of game. [Qwen3-4B](data/lab/alfworld-relevance-v1/README.md) · [Qwen3.5-9B, by @kangtegong](data/contrib/relevance-qwen35-9b-kangtegong/README.md)
 
 </details>
 
 <details>
-<summary>Can the same V6 setup work with a model from a different family?</summary>
+<summary>Do these results hold for another open model family?</summary>
 
-Keep games and instrument fixed, then check whether the positive control works on the second model. [Second-model check](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/255)
+The published ALFWorld and TextCraft runs use two Qwen models and, through an API, Claude Haiku 5.5. A Gemma, Llama or Mistral run is missing. [The frozen plan](tools/alfworld_ladder/rule_v2/CONFIRM_PLAN.md) · [What two Qwen models did](data/lab/alfworld-confirm-285-qwen35-9b/README.md)
 
 </details>
 
 <details>
 <summary>When does an outdated memory cost more than it gives, and can a check at the moment of action prevent it?</summary>
 
-Read the stale-notes results, then take P9 or P10 from the catalogue or help plan the ALFWorld version. [Stale notes](data/lab/stale-notes-v1/README.md) · [Plan for stale experience (#357)](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/357)
+Two runs are done. In ALFWorld a wrong place in the walkthrough cost Qwen3.5-9B 15 points against the same walkthrough with the place hidden, and cost Qwen3-4B nothing measurable. A memory that mixes valid and outdated entries, and a check before acting, are still open. [Wrong places in ALFWorld, by @kangtegong](data/contrib/stale357-kangtegong-2026-12/README.md) · [Stale notes](data/lab/stale-notes-v1/README.md) · P9 and P10 in the [catalogue](docs/research-map/OPEN_PROBLEMS.md)
 
 </details>
 
 <details>
 <summary>Can the best method hold up on reserved tasks?</summary>
 
-Simulate the decision rule and its power before the three-seed confirmation. [Confirmation design](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/276)
+ALFWorld's `valid_unseen` games are kept for one final confirmation, with the decision rule fixed before the first game. [Where this stands](ROADMAP.md)
 
 </details>
 
@@ -270,11 +270,30 @@ Simulate the decision rule and its power before the three-seed confirmation. [Co
 
 ## Where to help now
 
-- **A few minutes.** Read the [W2 per-game table](data/lab/autolab-alfworld-ladder-r4-v6-w2/per_unit.csv) and [its caveats](data/lab/autolab-alfworld-ladder-r4-v6-w2/README.md#caveats).
-- **Laptop or browser.** Open a [CPU-only Codespace](https://codespaces.new/krapcys1-maker/adaptive-agent-memory-research?quickstart=1) or follow [Start here](START_HERE.md). Run `python scripts/verify_autolab_packages.py` to recheck the published results.
-- **GPU with about 12 GB.** To volunteer, ask for a [placebo-check cell](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/179). Assignment is random. A cell covers 20 frozen games across three conditions and typically takes about two hours.
+New here? Open a [CPU-only Codespace](https://codespaces.new/krapcys1-maker/adaptive-agent-memory-research?quickstart=1) in your browser and run `python scripts/verify_autolab_packages.py` to recheck our published numbers, or follow [Start here](START_HERE.md). To take a task, comment on its issue, so that two people do not do the same work.
 
-For a first contribution, try [the stratified development split](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/176), [subgoal grouping](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/183) or the [fresh-clone walkthrough check](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/113).
+<!-- aamr-tasks:start (generated from the open issues; edits here are replaced by the next update) -->
+Open and free as of 2026-12-20, read from our issues:
+
+**Start in a few minutes, in a browser.**
+
+- [Does a complex memory engine beat simple search? Check our Hindsight re-test](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/436) (#436, an hour or two, good first task)
+- [Run reuse lint on the repository and report the result](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/115) (#115, an hour or two)
+
+**A laptop, no GPU.**
+
+- [ScienceWorld survey: three small fixes](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/464) (#464, an hour or two, good first task)
+- [Failure tags: cases the rules still miss](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/401) (#401, an hour or two, good first task)
+- [When does the gain from memory shrink on TextCraft as the step limit grows? (RT-SWAP)](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/377) (#377, an hour or two, good first task)
+
+**Your own GPU.**
+
+- [Placebo check: does a block of meaningless text help your model too? (one cell, about 2 hours)](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/193) (#193, an hour or two)
+- [Does the 285-game result hold on another model family? (Gemma, Llama or Mistral)](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/463) (#463, multiple sessions)
+- [Do wins from 300 games help an agent more than wins from 50? (8 independent chunks)](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/415) (#415, multiple sessions)
+
+All 22 free tasks, 3 taken and 3 on hold: [full list](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/84). GPU jobs: [cell board](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/179).
+<!-- aamr-tasks:end -->
 
 [Contribution guide](CONTRIBUTING.md) · [Contributors](CONTRIBUTORS.md) · [Credit and authorship](AUTHORSHIP.md) · [How to cite](CITATION.cff)
 

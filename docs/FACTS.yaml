@@ -52,8 +52,6 @@ facts:
         quote: '# Placebo check: does a meaningless block help your model too?'
       - path: docs/research-map/VOLUNTEER_COMPUTE.md
         quote: 'one cell type works, the placebo check.'
-      - path: README.md
-        quote: 'ask for a [placebo-check cell]'
   - id: frozen_files
     statement: 'A file pinned by a preregistered experiment''s manifest is frozen and is not edited: a fix goes in a new version or a dated amendment. `python scripts/pinned_files.py PATH` lists the manifests that pin a file, and `--check` exits 1 for a frozen one.'
     sources:

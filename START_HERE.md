@@ -47,20 +47,26 @@ For every important research claim:
 
 ### 3. About two hours on a 12 GB GPU: run a cell or the placebo check
 
-- **A cell** is the arms of one pre-registered comparison (three for the placebo check) on a block of 20 frozen tasks, with one seed, run on your own machine and submitted as a small pull request (a configuration card plus per-episode results). The protocol, including which jobs are open right now, is in [VOLUNTEER_COMPUTE.md](docs/research-map/VOLUNTEER_COMPUTE.md).
+- **A cell** is the arms of one pre-registered comparison (three for the placebo check) on a block of 20 frozen tasks, with one seed, run on your own machine and submitted as a small pull request (a configuration card plus per-episode results). The protocol is in [VOLUNTEER_COMPUTE.md](docs/research-map/VOLUNTEER_COMPUTE.md). The [cell board](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/179) lists the GPU jobs that are open right now.
 - **The placebo check** asks: does a meaningless block of the same length help *your* model too? What to run and what to submit: [placebo-check.md](docs/challenges/placebo-check.md). Accepted rows go into the [public results table](docs/challenges/RESULTS.md).
 - To offer compute, use the [lend-a-GPU issue template](.github/ISSUE_TEMPLATE/07-lend-a-gpu.md), or look at issues labelled [`gpu-volunteer`](https://github.com/krapcys1-maker/adaptive-agent-memory-research/labels/gpu-volunteer).
 
 ## Where to help now
 
-See [Where to help now](README.md#where-to-help-now) for open CPU tasks and the [cell board](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/179) for GPU contributions.
+The README also lists [GPU tasks](README.md#where-to-help-now). The [status board](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/84) shows every task and who has it.
 
-| Issue | Task | Size |
-|---|---|---|
-| [#176](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/176) | Ladder: freeze a stratified 60-task development list (task type × goal phrasing) | small; no GPU |
-| [#183](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/183) | Ladder D11: rule-based subgoal grouping of retrieved entries | small; no GPU |
-| [#113](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/113) | Fresh-clone onboarding test: follow the README from zero and log every friction point | small |
-| [#114](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/114) | Add an advisory Markdown link check to CI (frozen files excluded) | small |
+<!-- aamr-tasks:start (generated from the open issues; edits here are replaced by the next update) -->
+Open and free as of 2026-12-20, no GPU needed:
+
+| Task | Size |
+|---|---|
+| [ScienceWorld survey: three small fixes](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/464) (#464) | an hour or two; good first task |
+| [Does a complex memory engine beat simple search? Check our Hindsight re-test](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/436) (#436) | an hour or two; good first task |
+| [Failure tags: cases the rules still miss](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/401) (#401) | an hour or two; good first task |
+| [When does the gain from memory shrink on TextCraft as the step limit grows? (RT-SWAP)](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/377) (#377) | an hour or two; good first task |
+| [Add an advisory check of Markdown links to CI](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/114) (#114) | an hour or two; good first task |
+| [Follow the README from a fresh clone and log every friction point](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/113) (#113) | an hour or two; good first task |
+<!-- aamr-tasks:end -->
 
 ## How credit works
 

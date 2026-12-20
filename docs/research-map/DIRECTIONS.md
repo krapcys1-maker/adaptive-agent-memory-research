@@ -301,7 +301,7 @@ The cost figures above assume one GPU. **With volunteers, cost turns into calend
 
 **Cell counts are larger than one run per arm**, because each cell repeats its reference arm and every comparison a decision rule uses needs its own cells (VOLUNTEER_COMPUTE.md). That is why the D1 row exceeds the 2.5–3 days of section 4.
 
-**What volunteers without a GPU can do in parallel:** #169, #170, #176–#178 and #183 (#166, #167, #168, #171 and #173 are done). All of these are CPU work: the frozen list, failure tags, banks, the viewer, paper summaries.
+**What volunteers without a GPU can do in parallel:** the open tasks and their state are on the status board, #84.
 
 ## 5. What we would not do now, and why
 
