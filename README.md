@@ -272,27 +272,9 @@ ALFWorld's `valid_unseen` games are kept for one final confirmation, with the de
 
 New here? Open a [CPU-only Codespace](https://codespaces.new/krapcys1-maker/adaptive-agent-memory-research?quickstart=1) in your browser and run `python scripts/verify_autolab_packages.py` to recheck our published numbers, or follow [Start here](START_HERE.md). To take a task, comment on its issue, so that two people do not do the same work.
 
-<!-- aamr-tasks:start (generated from the open issues; edits here are replaced by the next update) -->
-Open and free as of 2026-12-20, read from our issues:
+**[Open tasks](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/84)**: every free task with its size, from a few minutes in a browser to several sessions, and who works on the rest.
 
-**Start in a few minutes, in a browser.**
-
-- [Does a complex memory engine beat simple search? Check our Hindsight re-test](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/436) (#436, an hour or two, good first task)
-- [Run reuse lint on the repository and report the result](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/115) (#115, an hour or two)
-
-**A laptop, no GPU.**
-
-- [Failure tags: cases the rules still miss](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/401) (#401, an hour or two, good first task)
-- [When does the gain from memory shrink on TextCraft as the step limit grows? (RT-SWAP)](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/377) (#377, an hour or two, good first task)
-
-**Your own GPU.**
-
-- [Placebo check: does a block of meaningless text help your model too? (one cell, about 2 hours)](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/193) (#193, an hour or two)
-- [Does the 285-game result hold on another model family? (Gemma, Llama or Mistral)](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/463) (#463, multiple sessions)
-- [Do wins from 300 games help an agent more than wins from 50? (8 independent chunks)](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/415) (#415, multiple sessions)
-
-All 22 free tasks, 3 taken and 3 on hold: [full list](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/84). GPU jobs: [cell board](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/179).
-<!-- aamr-tasks:end -->
+**Have a GPU?** The [cell board](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/179) has the jobs that are ready to run.
 
 [Contribution guide](CONTRIBUTING.md) · [Contributors](CONTRIBUTORS.md) · [Credit and authorship](AUTHORSHIP.md) · [How to cite](CITATION.cff)
 
