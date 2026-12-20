@@ -137,15 +137,16 @@ its interval excludes zero). All later programs use the new rule. Under V4's rul
 ``imbalanced'' in the process table of \repo{data/lab/autolab-alfworld-ladder-r4-v6/README.md}) and its main arm would
 be unresolved ($+0.025$ $[+0.011, +0.039]$); our pooled per-step recomputation gives \ev{VsixQ/v4rule/retrieved_steps/diff}
 and \ev{VsixQ/v4rule/retrieved_task/diff}. The criteria are checked only for each arm
-against the placebo. Applied to contrasts against \arm{none} they would fail for every Qwen program
+against the placebo. Applied to contrasts against \arm{none} they would fail for every Qwen3-4B program
 (Section~\ref{sec:placebofmt}).
 
 \paragraph{What we report.} For comparability across programs we report \textbf{95\% paired Wald intervals}
 ($z=1.96$) together with the laboratory's interval and its critical value, a floor-plan-clustered interval for ALFWorld
 (games on the same floor plan share layout), a Newcombe score interval and an exact McNemar test
 (Appendix~\ref{app:stats}). The 95\% intervals are per comparison and not adjusted for multiplicity: inferential
-claims rest on the laboratory's family-wise or sequential intervals for the registered primary contrasts, and
-everything else, including all per-type results, is descriptive. EM7 has a separately registered binding analysis
+claims rest on the laboratory's family-wise or sequential intervals for the registered primary contrasts and on the
+tests fixed in public plans before their runs (the confirmation \rec{456}, \rec{357}, \rec{403}, \rec{404}, \rec{409}
+and SYNTAX-V1), each within its own plan; everything else, including all per-type results, is descriptive. EM7 has a separately registered binding analysis
 (paired bootstrap with a pooled process criterion), fixed during its measurement but before any result was seen, with
 a unit-identifier adapter applied after the data; we reproduce its intervals from the public table
 (Appendix~\ref{app:checks}). In COMPOUND-V1B and
@@ -187,8 +188,9 @@ before the first game: \rec{403} repeats two findings with new seeds on the same
 other games. We call \rec{456} a \emph{confirmation} in this sense only: it ran in our own project and it uses rooms of the
 \texttt{train} split. A confirmation on the held-out \texttt{valid\_unseen} games, with rooms the bank does not contain, is
 planned; its claims, a prediction and the analysis were fixed in public before the first episode (\rec{276}, \rec{477},
-\rec{478}), and this report contains no result of it. Other public runs of this line that we do not use as evidence (pilots, side runs, the one-sentence
-convention arm, screens) are listed in Appendix~\ref{app:inventory}.
+\rec{478}), and this report contains no result of it. Other public runs of this line that we do not use as evidence (pilots, side runs, screens) are listed in
+Appendix~\ref{app:inventory}. The one-sentence convention arm (D8) is listed there too; we use it only as
+exploratory, across-run evidence (Section~\ref{sec:pending}).
 The laboratory also registered \ev{stopped/n} programs of this line that it stopped before any game had a recorded
 outcome. Table~\ref{tab:stopped} lists them all, with the reason and the program that followed.
 

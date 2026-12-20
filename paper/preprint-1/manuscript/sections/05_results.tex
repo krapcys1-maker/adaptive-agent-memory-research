@@ -424,8 +424,8 @@ unit and a step budget of 1.25 times the expert path, the solve rate rose from \
 \ev{TCB/solve/experience_memory} (unit-level Wald \ev{TCB/experience_memory-placebo/ci}) [C9].
 The placebo was neutral (\ev{TCB/placebo-none/diff}). The registered
 content contrast, package $-$ wrong-target walkthroughs, was \ev{TCB/experience_memory-mismatched_target/diff}
-(\ev{TCB/experience_memory-mismatched_target/ci}); wrong-target walkthroughs against the placebo, registered as
-descriptive, gave \ev{TCB/mismatched_target-placebo/diff} (\ev{TCB/mismatched_target-placebo/ci}). Units share
+(\ev{TCB/experience_memory-mismatched_target/ci}); wrong-target walkthroughs against the placebo, registered with
+hypotheses H3 and H4, both inconclusive (Table~\ref{tab:findings}), gave \ev{TCB/mismatched_target-placebo/diff} (\ev{TCB/mismatched_target-placebo/ci}). Units share
 targets, so the unit-level intervals are too narrow. The registered binding analysis, a bootstrap clustered by target,
 gives \ev{TCB/cl/experience_memory-placebo/ci} against the placebo, \ev{TCB/cl/experience_memory-none/ci} against no
 memory and \ev{TCB/cl/experience_memory-mismatched_target/ci} against wrong-target walkthroughs
@@ -762,8 +762,8 @@ runs therefore agree with
 prior work in which eight raw trajectories did better in ALFWorld than the compiled procedure alone, though not better than
 the procedure with its other components \citep{yu2026skillrsi} [C15].
 
-\textbf{Adding one sentence about usual places to the card helped both Qwen models; whether it can replace the
-walkthroughs is not settled.} \rec{404} proposed the arm \arm{rule\_places}: the card of RULE-V2 and one sentence that
+\textbf{Adding one sentence about usual places to the card helped both Qwen models; on Qwen3-4B it was enough by its
+plan's 8-point limit (no padding, no placebo), and on Qwen3.5-9B whether it can replace the walkthroughs is open.} \rec{404} proposed the arm \arm{rule\_places}: the card of RULE-V2 and one sentence that
 names up to three kinds of receptacle where objects of the goal's type were usually found in the expert bank. The
 laboratory ran it on Qwen3-4B on the same \ev{ShortFour/n} games, with a plan public in \rec{430} before the run
 (\repo{data/lab/alfworld-short-v1/}). In that run no memory is padded and there is no placebo. Within 20 steps the rule

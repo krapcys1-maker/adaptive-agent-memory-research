@@ -19,11 +19,11 @@ on AppWorld it raised task completion from 35.1 to 58.9\%, and selection by simi
 \citep{gupta2025leveraging}. Gains in new rooms are not guaranteed: with Qwen3-8B an agent without memory solved 76.9\% of
 ALFWorld's \texttt{valid\_unseen} games, against 70.2\% with BM25 retrieval; with Qwen3-4B the two were close (50.0 and 52.2\%, \citealp{liang2026upliftmem}). In contrast,
 two of three memories built from 500 \texttt{train} games raised Qwen3-14B from 11.4 to about 50\% on the same split, and the third, a procedural memory,
-to 21.9\%; the prompt explained no rules of the game \citep{schwalb2026controlled}. Our results cover
-\texttt{train} games only. \citet{li2026mate} retrieve trajectories written in an
+to 21.9\%; the prompt explained no rules of the game \citep{schwalb2026controlled}. Apart from the invalid V3, our ALFWorld
+results cover \texttt{train} games only. \citet{li2026mate} retrieve trajectories written in an
 outdated action syntax in ALFWorld and find that normalising the actions is the main step that restores their benefit.
 Memory raised the tokens per game in the three ALFWorld studies of cost that we found
-\citep{sarukkai2025distillation,he2026memorytax,wang2026evomembench}; only in the first did a win become much cheaper (Section~\ref{sec:confirm}).
+\citep{sarukkai2025distillation,he2026memorytax,wang2026evomembench}; only in \citet{sarukkai2025distillation} did a win become much cheaper (Section~\ref{sec:confirm}).
 In TextCraft, ADaPT decomposes tasks recursively
 \citep{prasad2024adapt} and dual-memory agents have been proposed \citep{wen2026dualmemory}. The effect we measure -- retrieved trajectories help in ALFWorld --
 is therefore not new; what we add is an estimate of how much of it survives a length-matched control and where it
