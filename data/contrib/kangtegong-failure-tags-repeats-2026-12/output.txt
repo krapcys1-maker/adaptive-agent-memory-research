@@ -1,0 +1,364 @@
+
+######## Qwen3-4B seed 1 (#403): 1200 records
+
+== Qwen3-4B seed 1 (#403), within 20 steps: games out of 300 that failed, and that failed with each tag (tags overlap)
+arm | failed | search_exhausted | skipped_transform | loop | two_object_bookkeeping | desklamp_procedure | format
+none | 224 | 145 | 16 | 13 | 8 | 21 | 68
+placebo | 227 | 146 | 18 | 11 | 16 | 23 | 142
+type_rule | 200 | 136 | 1 | 9 | 8 | 9 | 182
+retrieved_task | 162 | 83 | 11 | 18 | 5 | 21 | 106
+
+== Qwen3-4B seed 1 (#403), within 20 steps: paired differences in the share of games failing (with the tag), clustered 95% interval | games more / fewer
+fail | retrieved_task - type_rule | -0.127 [-0.186, -0.068] | 24 / 62
+fail | retrieved_task - none | -0.207 [-0.257, -0.156] | 12 / 74
+fail | type_rule - none | -0.080 [-0.126, -0.034] | 13 / 37
+fail | placebo - none | +0.010 [-0.033, +0.053] | 23 / 20
+search_exhausted | retrieved_task - type_rule | -0.177 [-0.245, -0.109] | 20 / 73
+search_exhausted | retrieved_task - none | -0.207 [-0.267, -0.146] | 14 / 76
+search_exhausted | type_rule - none | -0.030 [-0.074, +0.014] | 20 / 29
+search_exhausted | placebo - none | +0.003 [-0.045, +0.052] | 26 / 25
+skipped_transform | retrieved_task - type_rule | +0.033 [+0.012, +0.054] | 10 / 0
+skipped_transform | retrieved_task - none | -0.017 [-0.043, +0.010] | 6 / 11
+skipped_transform | type_rule - none | -0.050 [-0.079, -0.021] | 1 / 16
+skipped_transform | placebo - none | +0.007 [-0.012, +0.025] | 6 / 4
+two_object_bookkeeping | retrieved_task - type_rule | -0.010 [-0.032, +0.012] | 3 / 6
+two_object_bookkeeping | retrieved_task - none | -0.010 [-0.032, +0.012] | 4 / 7
+two_object_bookkeeping | type_rule - none | +0.000 [-0.021, +0.021] | 5 / 5
+two_object_bookkeeping | placebo - none | +0.027 [+0.002, +0.051] | 12 / 4
+
+== Qwen3-4B seed 1 (#403), within 20 steps: by task type, fail / search_exhausted / skipped_transform
+type | games | none | placebo | type_rule | retrieved_task
+look_at_obj_in_light | 50 | 38/25/0 | 42/32/0 | 31/18/0 | 31/18/0
+pick_and_place_simple | 46 | 14/13/0 | 13/10/0 | 11/10/0 | 9/6/0
+pick_clean_then_place_in_recep | 53 | 43/31/9 | 43/30/9 | 37/34/1 | 33/18/10
+pick_cool_then_place_in_recep | 49 | 45/40/3 | 43/38/3 | 39/36/0 | 24/18/0
+pick_heat_then_place_in_recep | 49 | 32/25/4 | 34/22/6 | 30/24/0 | 21/12/1
+pick_two_obj_and_place | 53 | 52/11/0 | 52/14/0 | 52/14/0 | 44/11/0
+
+== games retrieved_task won and type_rule lost within 20 steps: 62; tags of the type_rule episode
+search_exhausted: 41
+skipped_transform: 0
+loop: 4
+two_object_bookkeeping: 3
+desklamp_procedure: 1
+format: 57
+
+== Qwen3-4B seed 1 (#403), within 50 steps: games out of 300 that failed, and that failed with each tag (tags overlap)
+arm | failed | search_exhausted | skipped_transform | loop | two_object_bookkeeping | desklamp_procedure | format
+none | 148 | 58 | 42 | 51 | 8 | 15 | 115
+placebo | 152 | 68 | 44 | 51 | 5 | 17 | 146
+type_rule | 124 | 63 | 3 | 25 | 12 | 5 | 124
+retrieved_task | 104 | 39 | 11 | 39 | 7 | 14 | 100
+
+== Qwen3-4B seed 1 (#403), within 50 steps: paired differences in the share of games failing (with the tag), clustered 95% interval | games more / fewer
+fail | retrieved_task - type_rule | -0.067 [-0.125, -0.008] | 38 / 58
+fail | retrieved_task - none | -0.147 [-0.206, -0.088] | 24 / 68
+fail | type_rule - none | -0.080 [-0.140, -0.020] | 31 / 55
+fail | placebo - none | +0.013 [-0.040, +0.067] | 32 / 28
+search_exhausted | retrieved_task - type_rule | -0.080 [-0.130, -0.030] | 17 / 41
+search_exhausted | retrieved_task - none | -0.063 [-0.108, -0.019] | 15 / 34
+search_exhausted | type_rule - none | +0.017 [-0.037, +0.071] | 30 / 25
+search_exhausted | placebo - none | +0.033 [-0.005, +0.072] | 26 / 16
+skipped_transform | retrieved_task - type_rule | +0.027 [+0.005, +0.048] | 9 / 1
+skipped_transform | retrieved_task - none | -0.103 [-0.149, -0.058] | 2 / 33
+skipped_transform | type_rule - none | -0.130 [-0.183, -0.077] | 2 / 41
+skipped_transform | placebo - none | +0.007 [-0.014, +0.027] | 10 / 8
+two_object_bookkeeping | retrieved_task - type_rule | -0.017 [-0.042, +0.008] | 5 / 10
+two_object_bookkeeping | retrieved_task - none | -0.003 [-0.027, +0.020] | 6 / 7
+two_object_bookkeeping | type_rule - none | +0.013 [-0.009, +0.036] | 9 / 5
+two_object_bookkeeping | placebo - none | -0.010 [-0.030, +0.010] | 4 / 7
+
+######## Qwen3-4B seed 2 (#403): 1200 records
+
+== Qwen3-4B seed 2 (#403), within 20 steps: games out of 300 that failed, and that failed with each tag (tags overlap)
+arm | failed | search_exhausted | skipped_transform | loop | two_object_bookkeeping | desklamp_procedure | format
+none | 223 | 139 | 15 | 17 | 12 | 21 | 70
+placebo | 225 | 148 | 19 | 12 | 10 | 24 | 140
+type_rule | 201 | 136 | 0 | 6 | 4 | 8 | 179
+retrieved_task | 161 | 91 | 10 | 11 | 6 | 21 | 100
+
+== Qwen3-4B seed 2 (#403), within 20 steps: paired differences in the share of games failing (with the tag), clustered 95% interval | games more / fewer
+fail | retrieved_task - type_rule | -0.133 [-0.195, -0.071] | 23 / 63
+fail | retrieved_task - none | -0.207 [-0.266, -0.147] | 14 / 76
+fail | type_rule - none | -0.073 [-0.121, -0.026] | 16 / 38
+fail | placebo - none | +0.007 [-0.034, +0.047] | 20 / 18
+search_exhausted | retrieved_task - type_rule | -0.150 [-0.220, -0.080] | 24 / 69
+search_exhausted | retrieved_task - none | -0.160 [-0.217, -0.103] | 18 / 66
+search_exhausted | type_rule - none | -0.010 [-0.056, +0.036] | 26 / 29
+search_exhausted | placebo - none | +0.030 [-0.015, +0.075] | 32 / 23
+skipped_transform | retrieved_task - type_rule | +0.033 [+0.012, +0.054] | 10 / 0
+skipped_transform | retrieved_task - none | -0.017 [-0.043, +0.010] | 5 / 10
+skipped_transform | type_rule - none | -0.050 [-0.078, -0.022] | 0 / 15
+skipped_transform | placebo - none | +0.013 [-0.009, +0.036] | 9 / 5
+two_object_bookkeeping | retrieved_task - type_rule | +0.007 [-0.009, +0.023] | 6 / 4
+two_object_bookkeeping | retrieved_task - none | -0.020 [-0.045, +0.005] | 5 / 11
+two_object_bookkeeping | type_rule - none | -0.027 [-0.047, -0.006] | 1 / 9
+two_object_bookkeeping | placebo - none | -0.007 [-0.033, +0.020] | 8 / 10
+
+== Qwen3-4B seed 2 (#403), within 20 steps: by task type, fail / search_exhausted / skipped_transform
+type | games | none | placebo | type_rule | retrieved_task
+look_at_obj_in_light | 50 | 40/27/0 | 41/30/0 | 32/20/0 | 25/19/0
+pick_and_place_simple | 46 | 11/9/0 | 14/12/0 | 12/11/0 | 8/7/0
+pick_clean_then_place_in_recep | 53 | 44/30/8 | 46/32/8 | 38/33/0 | 38/20/9
+pick_cool_then_place_in_recep | 49 | 45/37/4 | 45/35/5 | 41/38/0 | 23/17/1
+pick_heat_then_place_in_recep | 49 | 32/25/3 | 31/24/6 | 28/23/0 | 20/17/0
+pick_two_obj_and_place | 53 | 51/11/0 | 48/15/0 | 50/11/0 | 47/11/0
+
+== games retrieved_task won and type_rule lost within 20 steps: 63; tags of the type_rule episode
+search_exhausted: 47
+skipped_transform: 0
+loop: 2
+two_object_bookkeeping: 1
+desklamp_procedure: 0
+format: 52
+
+== Qwen3-4B seed 2 (#403), within 50 steps: games out of 300 that failed, and that failed with each tag (tags overlap)
+arm | failed | search_exhausted | skipped_transform | loop | two_object_bookkeeping | desklamp_procedure | format
+none | 154 | 62 | 38 | 57 | 5 | 15 | 124
+placebo | 161 | 73 | 39 | 51 | 7 | 16 | 149
+type_rule | 124 | 63 | 2 | 21 | 8 | 3 | 124
+retrieved_task | 119 | 43 | 13 | 41 | 13 | 15 | 115
+
+== Qwen3-4B seed 2 (#403), within 50 steps: paired differences in the share of games failing (with the tag), clustered 95% interval | games more / fewer
+fail | retrieved_task - type_rule | -0.017 [-0.087, +0.054] | 45 / 50
+fail | retrieved_task - none | -0.117 [-0.179, -0.054] | 31 / 66
+fail | type_rule - none | -0.100 [-0.174, -0.026] | 33 / 63
+fail | placebo - none | +0.023 [-0.039, +0.086] | 37 / 30
+search_exhausted | retrieved_task - type_rule | -0.067 [-0.130, -0.004] | 21 / 41
+search_exhausted | retrieved_task - none | -0.063 [-0.114, -0.013] | 21 / 40
+search_exhausted | type_rule - none | +0.003 [-0.050, +0.056] | 29 / 28
+search_exhausted | placebo - none | +0.037 [-0.006, +0.080] | 31 / 20
+skipped_transform | retrieved_task - type_rule | +0.037 [+0.016, +0.058] | 12 / 1
+skipped_transform | retrieved_task - none | -0.083 [-0.122, -0.044] | 3 / 28
+skipped_transform | type_rule - none | -0.120 [-0.167, -0.073] | 1 / 37
+skipped_transform | placebo - none | +0.003 [-0.029, +0.036] | 11 / 10
+two_object_bookkeeping | retrieved_task - type_rule | +0.017 [-0.011, +0.044] | 11 / 6
+two_object_bookkeeping | retrieved_task - none | +0.027 [-0.001, +0.055] | 12 / 4
+two_object_bookkeeping | type_rule - none | +0.010 [-0.012, +0.032] | 7 / 4
+two_object_bookkeeping | placebo - none | +0.007 [-0.014, +0.027] | 6 / 4
+
+######## Qwen3.5-9B seed 0 (#399): 1800 records
+
+== Qwen3.5-9B seed 0 (#399), within 20 steps: games out of 300 that failed, and that failed with each tag (tags overlap)
+arm | failed | search_exhausted | skipped_transform | loop | two_object_bookkeeping | desklamp_procedure | format
+none | 191 | 107 | 44 | 10 | 18 | 14 | 93
+placebo | 179 | 102 | 46 | 7 | 9 | 8 | 101
+type_rule | 142 | 88 | 15 | 5 | 16 | 7 | 103
+type_rule_bare | 140 | 91 | 13 | 4 | 15 | 2 | 98
+retrieved_self | 135 | 65 | 27 | 5 | 11 | 8 | 96
+retrieved_task | 101 | 56 | 11 | 2 | 11 | 7 | 80
+
+== Qwen3.5-9B seed 0 (#399), within 20 steps: paired differences in the share of games failing (with the tag), clustered 95% interval | games more / fewer
+fail | retrieved_task - type_rule | -0.137 [-0.198, -0.075] | 22 / 63
+fail | retrieved_task - none | -0.300 [-0.371, -0.229] | 12 / 102
+fail | type_rule - none | -0.163 [-0.218, -0.108] | 15 / 64
+fail | placebo - none | -0.040 [-0.079, -0.001] | 11 / 23
+search_exhausted | retrieved_task - type_rule | -0.107 [-0.155, -0.058] | 10 / 42
+search_exhausted | retrieved_task - none | -0.170 [-0.245, -0.095] | 18 / 69
+search_exhausted | type_rule - none | -0.063 [-0.129, +0.003] | 20 / 39
+search_exhausted | placebo - none | -0.017 [-0.068, +0.035] | 24 / 29
+skipped_transform | retrieved_task - type_rule | -0.013 [-0.031, +0.004] | 7 / 11
+skipped_transform | retrieved_task - none | -0.110 [-0.155, -0.065] | 3 / 36
+skipped_transform | type_rule - none | -0.097 [-0.140, -0.053] | 3 / 32
+skipped_transform | placebo - none | +0.007 [-0.029, +0.043] | 13 / 11
+two_object_bookkeeping | retrieved_task - type_rule | -0.017 [-0.042, +0.009] | 5 / 10
+two_object_bookkeeping | retrieved_task - none | -0.023 [-0.052, +0.005] | 5 / 12
+two_object_bookkeeping | type_rule - none | -0.007 [-0.031, +0.018] | 6 / 8
+two_object_bookkeeping | placebo - none | -0.030 [-0.055, -0.005] | 2 / 11
+
+== Qwen3.5-9B seed 0 (#399), within 20 steps: by task type, fail / search_exhausted / skipped_transform
+type | games | none | placebo | type_rule | type_rule_bare | retrieved_self | retrieved_task
+look_at_obj_in_light | 50 | 19/13/0 | 16/9/0 | 16/7/0 | 13/5/0 | 13/7/0 | 10/3/0
+pick_and_place_simple | 46 | 8/7/0 | 9/9/0 | 5/5/0 | 8/6/0 | 6/3/0 | 4/3/0
+pick_clean_then_place_in_recep | 53 | 43/31/8 | 40/29/10 | 32/29/0 | 33/28/0 | 24/17/5 | 28/19/4
+pick_cool_then_place_in_recep | 49 | 48/31/15 | 48/24/19 | 27/26/1 | 30/29/0 | 34/21/8 | 14/11/0
+pick_heat_then_place_in_recep | 49 | 49/22/21 | 49/26/17 | 39/18/14 | 36/19/13 | 43/15/14 | 30/16/7
+pick_two_obj_and_place | 53 | 24/3/0 | 17/5/0 | 23/3/0 | 20/4/0 | 15/2/0 | 15/4/0
+
+== games retrieved_task won and type_rule lost within 20 steps: 63; tags of the type_rule episode
+search_exhausted: 36
+skipped_transform: 7
+loop: 2
+two_object_bookkeeping: 9
+desklamp_procedure: 4
+format: 43
+
+== Qwen3.5-9B seed 0 (#399), within 50 steps: games out of 300 that failed, and that failed with each tag (tags overlap)
+arm | failed | search_exhausted | skipped_transform | loop | two_object_bookkeeping | desklamp_procedure | format
+none | 134 | 45 | 68 | 33 | 4 | 6 | 121
+placebo | 133 | 48 | 71 | 29 | 3 | 6 | 126
+type_rule | 82 | 41 | 19 | 14 | 3 | 4 | 80
+type_rule_bare | 82 | 52 | 12 | 10 | 4 | 3 | 81
+retrieved_self | 86 | 33 | 27 | 12 | 3 | 4 | 84
+retrieved_task | 59 | 26 | 11 | 2 | 3 | 2 | 58
+
+== Qwen3.5-9B seed 0 (#399), within 50 steps: paired differences in the share of games failing (with the tag), clustered 95% interval | games more / fewer
+fail | retrieved_task - type_rule | -0.077 [-0.125, -0.029] | 19 / 42
+fail | retrieved_task - none | -0.250 [-0.324, -0.176] | 10 / 85
+fail | type_rule - none | -0.173 [-0.238, -0.109] | 13 / 65
+fail | placebo - none | -0.003 [-0.044, +0.038] | 17 / 18
+search_exhausted | retrieved_task - type_rule | -0.050 [-0.080, -0.020] | 10 / 25
+search_exhausted | retrieved_task - none | -0.063 [-0.106, -0.020] | 14 / 33
+search_exhausted | type_rule - none | -0.013 [-0.055, +0.028] | 13 / 17
+search_exhausted | placebo - none | +0.010 [-0.025, +0.045] | 19 / 16
+skipped_transform | retrieved_task - type_rule | -0.027 [-0.051, -0.002] | 9 / 17
+skipped_transform | retrieved_task - none | -0.190 [-0.247, -0.133] | 1 / 58
+skipped_transform | type_rule - none | -0.163 [-0.215, -0.112] | 4 / 53
+skipped_transform | placebo - none | +0.010 [-0.024, +0.044] | 16 / 13
+two_object_bookkeeping | retrieved_task - type_rule | +0.000 [+0.000, +0.000] | 0 / 0
+two_object_bookkeeping | retrieved_task - none | -0.003 [-0.010, +0.003] | 0 / 1
+two_object_bookkeeping | type_rule - none | -0.003 [-0.010, +0.003] | 0 / 1
+two_object_bookkeeping | placebo - none | -0.003 [-0.010, +0.003] | 0 / 1
+
+######## Qwen3.5-9B seed 1 (#446): 1200 records
+
+== Qwen3.5-9B seed 1 (#446), within 20 steps: games out of 300 that failed, and that failed with each tag (tags overlap)
+arm | failed | search_exhausted | skipped_transform | loop | two_object_bookkeeping | desklamp_procedure | format
+none | 181 | 97 | 47 | 13 | 11 | 11 | 95
+placebo | 185 | 100 | 43 | 13 | 11 | 11 | 105
+type_rule | 138 | 93 | 11 | 1 | 13 | 6 | 88
+retrieved_task | 85 | 50 | 10 | 2 | 8 | 2 | 67
+
+== Qwen3.5-9B seed 1 (#446), within 20 steps: paired differences in the share of games failing (with the tag), clustered 95% interval | games more / fewer
+fail | retrieved_task - type_rule | -0.177 [-0.241, -0.112] | 20 / 73
+fail | retrieved_task - none | -0.320 [-0.385, -0.255] | 9 / 105
+fail | type_rule - none | -0.143 [-0.203, -0.084] | 17 / 60
+fail | placebo - none | +0.013 [-0.025, +0.051] | 20 / 16
+search_exhausted | retrieved_task - type_rule | -0.143 [-0.193, -0.094] | 8 / 51
+search_exhausted | retrieved_task - none | -0.157 [-0.209, -0.104] | 12 / 59
+search_exhausted | type_rule - none | -0.013 [-0.063, +0.037] | 22 / 26
+search_exhausted | placebo - none | +0.010 [-0.041, +0.061] | 28 / 25
+skipped_transform | retrieved_task - type_rule | -0.003 [-0.036, +0.029] | 9 / 10
+skipped_transform | retrieved_task - none | -0.123 [-0.174, -0.072] | 3 / 40
+skipped_transform | type_rule - none | -0.120 [-0.165, -0.075] | 4 / 40
+skipped_transform | placebo - none | -0.013 [-0.051, +0.024] | 11 / 15
+two_object_bookkeeping | retrieved_task - type_rule | -0.017 [-0.040, +0.007] | 3 / 8
+two_object_bookkeeping | retrieved_task - none | -0.010 [-0.032, +0.012] | 4 / 7
+two_object_bookkeeping | type_rule - none | +0.007 [-0.020, +0.033] | 8 / 6
+two_object_bookkeeping | placebo - none | +0.000 [-0.019, +0.019] | 4 / 4
+
+== Qwen3.5-9B seed 1 (#446), within 20 steps: by task type, fail / search_exhausted / skipped_transform
+type | games | none | placebo | type_rule | retrieved_task
+look_at_obj_in_light | 50 | 18/11/0 | 16/12/0 | 15/8/0 | 4/2/0
+pick_and_place_simple | 46 | 7/6/0 | 9/7/0 | 7/6/0 | 3/3/0
+pick_clean_then_place_in_recep | 53 | 43/30/9 | 43/29/10 | 28/28/0 | 25/17/3
+pick_cool_then_place_in_recep | 49 | 46/27/19 | 49/28/17 | 31/26/0 | 18/13/2
+pick_heat_then_place_in_recep | 49 | 47/20/19 | 46/21/16 | 38/22/11 | 20/10/5
+pick_two_obj_and_place | 53 | 20/3/0 | 22/3/0 | 19/3/0 | 15/5/0
+
+== games retrieved_task won and type_rule lost within 20 steps: 73; tags of the type_rule episode
+search_exhausted: 42
+skipped_transform: 9
+loop: 0
+two_object_bookkeeping: 6
+desklamp_procedure: 4
+format: 50
+
+== Qwen3.5-9B seed 1 (#446), within 50 steps: games out of 300 that failed, and that failed with each tag (tags overlap)
+arm | failed | search_exhausted | skipped_transform | loop | two_object_bookkeeping | desklamp_procedure | format
+none | 127 | 54 | 55 | 34 | 3 | 5 | 112
+placebo | 124 | 47 | 61 | 35 | 4 | 6 | 118
+type_rule | 80 | 44 | 13 | 7 | 4 | 4 | 78
+retrieved_task | 55 | 27 | 9 | 6 | 7 | 1 | 55
+
+== Qwen3.5-9B seed 1 (#446), within 50 steps: paired differences in the share of games failing (with the tag), clustered 95% interval | games more / fewer
+fail | retrieved_task - type_rule | -0.083 [-0.132, -0.034] | 20 / 45
+fail | retrieved_task - none | -0.240 [-0.309, -0.171] | 11 / 83
+fail | type_rule - none | -0.157 [-0.215, -0.098] | 20 / 67
+fail | placebo - none | -0.010 [-0.049, +0.029] | 21 / 24
+search_exhausted | retrieved_task - type_rule | -0.057 [-0.093, -0.021] | 8 / 25
+search_exhausted | retrieved_task - none | -0.090 [-0.129, -0.051] | 10 / 37
+search_exhausted | type_rule - none | -0.033 [-0.073, +0.006] | 15 / 25
+search_exhausted | placebo - none | -0.023 [-0.062, +0.016] | 14 / 21
+skipped_transform | retrieved_task - type_rule | -0.013 [-0.041, +0.014] | 7 / 11
+skipped_transform | retrieved_task - none | -0.153 [-0.207, -0.100] | 3 / 49
+skipped_transform | type_rule - none | -0.140 [-0.191, -0.089] | 7 / 49
+skipped_transform | placebo - none | +0.020 [-0.020, +0.060] | 21 / 15
+two_object_bookkeeping | retrieved_task - type_rule | +0.010 [-0.005, +0.025] | 5 / 2
+two_object_bookkeeping | retrieved_task - none | +0.013 [+0.000, +0.026] | 4 / 0
+two_object_bookkeeping | type_rule - none | +0.003 [-0.008, +0.015] | 2 / 1
+two_object_bookkeeping | placebo - none | +0.003 [-0.003, +0.010] | 1 / 0
+
+######## Qwen3.5-9B seed 2 (#446): 1200 records
+
+== Qwen3.5-9B seed 2 (#446), within 20 steps: games out of 300 that failed, and that failed with each tag (tags overlap)
+arm | failed | search_exhausted | skipped_transform | loop | two_object_bookkeeping | desklamp_procedure | format
+none | 174 | 93 | 47 | 10 | 8 | 12 | 97
+placebo | 182 | 95 | 44 | 3 | 10 | 10 | 107
+type_rule | 133 | 85 | 10 | 2 | 15 | 6 | 86
+retrieved_task | 92 | 51 | 9 | 4 | 9 | 6 | 65
+
+== Qwen3.5-9B seed 2 (#446), within 20 steps: paired differences in the share of games failing (with the tag), clustered 95% interval | games more / fewer
+fail | retrieved_task - type_rule | -0.137 [-0.193, -0.080] | 21 / 62
+fail | retrieved_task - none | -0.273 [-0.340, -0.207] | 14 / 96
+fail | type_rule - none | -0.137 [-0.192, -0.082] | 16 / 57
+fail | placebo - none | +0.027 [-0.004, +0.058] | 21 / 13
+search_exhausted | retrieved_task - type_rule | -0.113 [-0.168, -0.058] | 14 / 48
+search_exhausted | retrieved_task - none | -0.140 [-0.193, -0.087] | 19 / 61
+search_exhausted | type_rule - none | -0.027 [-0.075, +0.021] | 21 / 29
+search_exhausted | placebo - none | +0.007 [-0.038, +0.051] | 25 / 23
+skipped_transform | retrieved_task - type_rule | -0.003 [-0.018, +0.011] | 6 / 7
+skipped_transform | retrieved_task - none | -0.127 [-0.168, -0.086] | 4 / 42
+skipped_transform | type_rule - none | -0.123 [-0.163, -0.084] | 5 / 42
+skipped_transform | placebo - none | -0.010 [-0.046, +0.026] | 16 / 19
+two_object_bookkeeping | retrieved_task - type_rule | -0.020 [-0.044, +0.004] | 4 / 10
+two_object_bookkeeping | retrieved_task - none | +0.003 [-0.020, +0.027] | 7 / 6
+two_object_bookkeeping | type_rule - none | +0.023 [+0.004, +0.043] | 9 / 2
+two_object_bookkeeping | placebo - none | +0.007 [-0.009, +0.023] | 6 / 4
+
+== Qwen3.5-9B seed 2 (#446), within 20 steps: by task type, fail / search_exhausted / skipped_transform
+type | games | none | placebo | type_rule | retrieved_task
+look_at_obj_in_light | 50 | 17/9/0 | 17/9/0 | 14/7/0 | 7/4/0
+pick_and_place_simple | 46 | 7/7/0 | 8/8/0 | 5/4/0 | 2/2/0
+pick_clean_then_place_in_recep | 53 | 40/27/10 | 40/28/8 | 28/25/0 | 25/14/1
+pick_cool_then_place_in_recep | 49 | 48/26/17 | 48/29/17 | 29/27/0 | 15/13/1
+pick_heat_then_place_in_recep | 49 | 45/22/20 | 47/19/19 | 38/21/10 | 28/14/7
+pick_two_obj_and_place | 53 | 17/2/0 | 22/2/0 | 19/1/0 | 15/4/0
+
+== games retrieved_task won and type_rule lost within 20 steps: 62; tags of the type_rule episode
+search_exhausted: 36
+skipped_transform: 6
+loop: 1
+two_object_bookkeeping: 7
+desklamp_procedure: 3
+format: 39
+
+== Qwen3.5-9B seed 2 (#446), within 50 steps: games out of 300 that failed, and that failed with each tag (tags overlap)
+arm | failed | search_exhausted | skipped_transform | loop | two_object_bookkeeping | desklamp_procedure | format
+none | 127 | 44 | 65 | 25 | 4 | 4 | 124
+placebo | 126 | 42 | 69 | 26 | 3 | 3 | 121
+type_rule | 85 | 50 | 18 | 9 | 4 | 4 | 84
+retrieved_task | 55 | 25 | 8 | 5 | 4 | 2 | 55
+
+== Qwen3.5-9B seed 2 (#446), within 50 steps: paired differences in the share of games failing (with the tag), clustered 95% interval | games more / fewer
+fail | retrieved_task - type_rule | -0.100 [-0.150, -0.050] | 16 / 46
+fail | retrieved_task - none | -0.240 [-0.303, -0.177] | 12 / 84
+fail | type_rule - none | -0.140 [-0.199, -0.081] | 20 / 62
+fail | placebo - none | -0.003 [-0.045, +0.039] | 18 / 19
+search_exhausted | retrieved_task - type_rule | -0.083 [-0.124, -0.043] | 6 / 31
+search_exhausted | retrieved_task - none | -0.063 [-0.097, -0.030] | 11 / 30
+search_exhausted | type_rule - none | +0.020 [-0.014, +0.054] | 16 / 10
+search_exhausted | placebo - none | -0.007 [-0.037, +0.024] | 13 / 15
+skipped_transform | retrieved_task - type_rule | -0.033 [-0.060, -0.006] | 4 / 14
+skipped_transform | retrieved_task - none | -0.190 [-0.252, -0.128] | 3 / 60
+skipped_transform | type_rule - none | -0.157 [-0.211, -0.102] | 9 / 56
+skipped_transform | placebo - none | +0.013 [-0.027, +0.053] | 21 / 17
+two_object_bookkeeping | retrieved_task - type_rule | +0.000 [-0.016, +0.016] | 3 / 3
+two_object_bookkeeping | retrieved_task - none | +0.000 [-0.013, +0.013] | 2 / 2
+two_object_bookkeeping | type_rule - none | +0.000 [-0.013, +0.013] | 2 / 2
+two_object_bookkeeping | placebo - none | -0.003 [-0.010, +0.003] | 0 / 1
+
+######## The six runs side by side: retrieved_task - type_rule, clustered 95% interval
+run | window | failed | failed without picking up the target | failed after skipping a transform | games only retrieved_task won: type_rule episode without a pickup
+Qwen3-4B seed 0 | 20 | -0.157 [-0.216, -0.097] | -0.173 [-0.233, -0.113] | +0.027 [+0.010, +0.043] | 46 of 63
+Qwen3-4B seed 0 | 50 | -0.040 [-0.097, +0.017] | -0.120 [-0.175, -0.065] | +0.037 [+0.016, +0.058] | 31 of 49
+Qwen3-4B seed 1 | 20 | -0.127 [-0.186, -0.068] | -0.177 [-0.245, -0.109] | +0.033 [+0.012, +0.054] | 41 of 62
+Qwen3-4B seed 1 | 50 | -0.067 [-0.125, -0.008] | -0.080 [-0.130, -0.030] | +0.027 [+0.005, +0.048] | 29 of 58
+Qwen3-4B seed 2 | 20 | -0.133 [-0.195, -0.071] | -0.150 [-0.220, -0.080] | +0.033 [+0.012, +0.054] | 47 of 63
+Qwen3-4B seed 2 | 50 | -0.017 [-0.087, +0.054] | -0.067 [-0.130, -0.004] | +0.037 [+0.016, +0.058] | 24 of 50
+Qwen3.5-9B seed 0 | 20 | -0.137 [-0.198, -0.075] | -0.107 [-0.155, -0.058] | -0.013 [-0.031, +0.004] | 36 of 63
+Qwen3.5-9B seed 0 | 50 | -0.077 [-0.125, -0.029] | -0.050 [-0.080, -0.020] | -0.027 [-0.051, -0.002] | 20 of 42
+Qwen3.5-9B seed 1 | 20 | -0.177 [-0.241, -0.112] | -0.143 [-0.193, -0.094] | -0.003 [-0.036, +0.029] | 42 of 73
+Qwen3.5-9B seed 1 | 50 | -0.083 [-0.132, -0.034] | -0.057 [-0.093, -0.021] | -0.013 [-0.041, +0.014] | 20 of 45
+Qwen3.5-9B seed 2 | 20 | -0.137 [-0.193, -0.080] | -0.113 [-0.168, -0.058] | -0.003 [-0.018, +0.011] | 36 of 62
+Qwen3.5-9B seed 2 | 50 | -0.100 [-0.150, -0.050] | -0.083 [-0.124, -0.043] | -0.033 [-0.060, -0.006] | 24 of 46
