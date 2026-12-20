@@ -86,7 +86,10 @@ the cost of building the memory, because the two can change the answer to whethe
   V3/V4 on related pools. The laboratory rates all its findings as developmental. The exception is the confirmation on
   \ev{ConfFour/n} games (Section~\ref{sec:confirm}), whose claims were public before the first game. It has limits of its own.
   The games are new, but \ev{Conf/bankrooms/games} of them lie in rooms that also occur in the memory bank, and in
-  \ev{Conf/pairs/rt/samepair} games a similar walkthrough had the same object and destination. The start states of these
+  \ev{Conf/pairs/rt/samepair} games a similar walkthrough had the same object and destination. In the other
+  \ev{Conf/pairs/rt/othergoal} games, a split chosen after the results, the gain over the placebo stays above zero on both models, but two claims are not shown at the 98.75\% level of the claims:
+  Qwen3-4B over no memory in the whole game of 50 steps, and Qwen3.5-9B over random walkthroughs of the same type
+  (Table~\ref{tab:confirmpairs}). The start states of these
   games were among the rows of an earlier offline analysis of all \texttt{train} games, although no model had played them.
   They are the games that were left, so their mix of types differs from V6's and has no lamp inspection. The step that
   removed games of unpublished studies can be checked from outside only for the published files. The maintainer ran both
@@ -111,12 +114,15 @@ the cost of building the memory, because the two can change the answer to whethe
   measured with a somewhat different instrument (Section~\ref{sec:methods}).
   \item \textbf{Placebo not neutral for Qwen} (Section~\ref{sec:placebo}). Contrasts against \arm{none} are
   format-confounded for Qwen3-4B. The confirmation shows that this model wins more games with the walkthroughs than
-  without any memory, but not how much of that difference goes through the format of the answers: its published tables count
-  invalid and cut-off answers (with Qwen3-4B \ev{ConfFour/invalid/none}\% of the steps were invalid without memory,
-  \ev{ConfFour/invalid/placebo}\% with the placebo and \ev{ConfFour/invalid/rt}\% with similar walkthroughs), not untagged ones.
-  An invalid step is one whose answer gave no action that the game allowed at that point, so it covers a wrong command as well as a missing tag.
+  without any memory, but not how much of that difference goes through the format of the answers: answers without a tag were
+  \ev{ConfFour/format/untagged/rt-none/diff} per step more frequent with walkthroughs than without memory, beyond the
+  tolerance of 0.03. Against the placebo they were balanced, but Qwen3-4B gave \ev{ConfFour/format/invalid/rt-placebo/diff} more answers per step that the
+  game did not accept, and \ev{ConfFour/format/cut/rt-placebo/diff} more cut-off ones, with walkthroughs than with the placebo; the laboratory's rule does not count these
+  as format failures. Qwen3.5-9B almost never left out the tag in an answer that was not cut off
+  (Table~\ref{tab:confirmformat}; counted after the results, without a criterion in the plan).
   On these games the placebo was close to no memory (\ev{ConfFour/placebo-none/50/diff}, \ev{ConfFour/placebo-none/50/ci}, within 50
-  steps, described), so the small harm of V5B and V6 was not seen again. The format mechanism of
+  steps, described), so the small harm of V5B and V6 was not seen again, although the placebo raised the answers without a tag by
+  \ev{ConfFour/format/untagged/placebo-none/diff} per step, at least as much as in V6. The format mechanism of
   the placebo harm is inferred from process counters, not tested by an arm. For Haiku the placebo was neutral in
   three samples and harmful in one (RULE-V2, \ev{RuleD/placebo-none/diff}); on the same \ev{HardA/n} games its
   estimates ranged from \ev{SelfC/placebo-none/diff} to \ev{RuleD/placebo-none/diff}. In heating games it scored below no memory
@@ -207,7 +213,7 @@ the cost of building the memory, because the two can change the answer to whethe
   In the Qwen3-4B repeat of RULE-V2, which has the same end point, the walkthroughs' lead over the cards is not
   established at $T=50$; in the Qwen3.5-9B repeat it is smaller at $T=50$ but still above zero, also with the two new
   seeds (\ev{RuleSeeds/T50/diff}, \ev{RuleSeeds/T50/ci}). Against no memory the gain at $T=50$ was confirmed on both Qwen
-  models (Section~\ref{sec:confirm}). A similar shrinkage is known for repeated attempts: in ALFWorld ExpeL
+  models, but for Qwen3-4B it is not shown, at the level of the claims, in games where no shown walkthrough had the same object and destination (Section~\ref{sec:confirm}). A similar shrinkage is known for repeated attempts: in ALFWorld ExpeL
   led a ReAct agent by 59.0 to 40.3\% at the first attempt and by 64.2 to 54.4\% after three more, both with Reflexion between
   the attempts \citep{zhao2024expel}. It is not
   general: for a memory of the current ALFWorld game with GPT-5.4,

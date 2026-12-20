@@ -1093,6 +1093,8 @@ def main():
     extra.update(seed_places.run(sys.modules[__name__]))
     import confirm_games  # Section 5: the 285-game confirmation of #456 on both Qwen models
     extra.update(confirm_games.run(sys.modules[__name__]))
+    import confirm_format  # Section 5 and limitations: answers without an action tag in that confirmation
+    extra.update(confirm_format.run(sys.modules[__name__]))
     import other_tasks  # Section 5: TextCraft with a clearer message, #427 and ScienceWorld
     extra.update(other_tasks.run(sys.modules[__name__]))
     import textcraft_syntax  # Section 5: the registered intervals and answer of #427, checked against other_tasks.py
@@ -1133,6 +1135,8 @@ def main():
     write(os.path.join(OUT_TABLES, "tab_relevance.tex"), place_tests.table_relevance(extra))
     write(os.path.join(OUT_TABLES, "tab_confirm.tex"), confirm_games.table_claims(extra))
     write(os.path.join(OUT_TABLES, "tab_confirm_wins.tex"), confirm_games.table_wins(extra))
+    write(os.path.join(OUT_TABLES, "tab_confirm_pairs.tex"), confirm_games.table_pairs(extra))
+    write(os.path.join(OUT_TABLES, "tab_confirm_format.tex"), confirm_format.table(extra))
     em = next(p for p in progs if p["key"] == "EMseven")["contrasts"]
     em = {f"EMseven/{k}/{x}": v for k, c in em.items() for x, v in (("diff", f3(c["diff"])), ("ci", ci3(c["ci95"])))}
     write(os.path.join(OUT_TABLES, "tab_repeats.tex"), repeated_runs.table({**repeats, **em}))
@@ -1150,7 +1154,7 @@ def main():
                                  consistency_analyses.input_files() + audit_supplement.input_files()
                                  + double_placement.input_files() + hint_split.input_files()
                                  + repeated_runs.input_files() + place_tests.input_files() + seed_places.input_files()
-                                 + confirm_games.input_files() + other_tasks.input_files()
+                                 + confirm_games.input_files() + confirm_format.input_files() + other_tasks.input_files()
                                  + textcraft_syntax.input_files() + stopped_programs.input_files()},
                 "extra": extra, "unit_overlap": dep_matrix, "checks": CHECKS}
     write(os.path.join(OUT_DERIVED, "evidence.json"), json.dumps(evidence, indent=1, ensure_ascii=False, sort_keys=False))

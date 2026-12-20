@@ -15,8 +15,9 @@ memory in ALFWorld and TextCraft*
 | `scripts/hint_split.py` | Exploratory split of the two Qwen repeats of RULE-V2, and the table that compares them |
 | `scripts/place_tests.py` | The place test of #357 and the random-walkthrough test of #409 on both Qwen models, and their two tables |
 | `scripts/seed_places.py` | Two more seeds of RULE-V2 on both Qwen models (#403), the 54 games with the place hidden (#448) and the card with one sentence about usual places on both Qwen models (#404) |
-| `data/` | Anonymised unit-to-target map of those programs, two lists of those games (Appendix B2; all ALFWorld programs) and the two files that stand in for the Minecraft recipes in SYNTAX-V1, with descriptions |
-| `scripts/confirm_games.py` | The confirmation on 285 games that no earlier study had played, both Qwen models (#456), and its two tables |
+| `data/` | Anonymised unit-to-target map of those programs, two lists of those games (Appendix B2; all ALFWorld programs), the answer-format counts of the confirmation, and the two files that stand in for the Minecraft recipes in SYNTAX-V1, with descriptions |
+| `scripts/confirm_games.py` | The confirmation on 285 games that no earlier study had played, both Qwen models (#456), and three of its tables |
+| `scripts/confirm_format.py` | Answers without an action tag in that confirmation, and their table; `--records` makes the data file again from the full records |
 | `scripts/other_tasks.py` | TextCraft with a clearer message (#452), one sentence against remembered wins (#427) and ScienceWorld (#462) |
 | `scripts/textcraft_syntax.py` | The registered intervals and answer of #427 on Qwen3-4B (#469) and the Qwen3.5-9B tune run (#459), with the runner's own `decide` code, checked against `other_tasks.py`; `--recipes` makes its two data files again |
 | `scripts/check_manuscript.py` | Static checks on the sources |

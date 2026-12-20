@@ -73,8 +73,8 @@ interval to \ev{VsixQ/retrieved_task-none/cifp}; and in W2 the package gave \ev{
 (\ev{WtwoQ/experience_memory-none/ci}). Every Qwen memory arm also raised the rate of untagged answers about fourfold
 or more relative to \arm{none}, beyond the format tolerance, so this contrast is format-confounded for that model
 (Section~\ref{sec:placebofmt}) [C6]. The confirmation on other games shows that Qwen3-4B wins more games with the
-walkthroughs than without any memory; it does not remove this confound, because its published tables do not count untagged
-answers.
+walkthroughs than without any memory; it does not remove this confound: there too answers
+without a tag were more frequent with walkthroughs than without memory, by \ev{ConfFour/format/untagged/rt-none/diff} per step (Table~\ref{tab:confirmformat}).
 
 \subsection{Confirmation on 285 other games, both Qwen models}
 \label{sec:confirm}
@@ -166,6 +166,57 @@ type counted the same. Without the \ev{Conf/pairs/same/offlength} games whose ra
 the similar pair, claim 3 is \ev{ConfFour/t3/samelength/diff} (\ev{ConfFour/t3/samelength/ci}) for Qwen3-4B and
 \ev{ConfNine/t3/samelength/diff} (\ev{ConfNine/t3/samelength/ci}) for Qwen3.5-9B (98.75\% intervals; checked after the results). The limits of this run are in
 Section~\ref{sec:limitations}: above all, the games are new, but nearly all their rooms also occur in the bank.
+
+\textbf{Two of the claims are not shown in games without a shown example of the same object and destination.} In \ev{Conf/pairs/rt/samepair} of the
+\ev{ConfFour/n} games a similar walkthrough had the same object and the same destination as the game (in \ev{Conf/pairs/rt/samepairothertype} of them
+only walkthroughs of another task type did). After the results we split
+the games by this label, which was in the table of pairs before the run (Table~\ref{tab:confirmpairs}). In the other
+\ev{Conf/pairs/rt/othergoal} games the lead over the placebo stays above zero with both models (\ev{ConfFour/t2/samepair/no/diff}
+with Qwen3-4B, \ev{ConfNine/t2/samepair/no/diff} with Qwen3.5-9B), and so does the lead over no memory within 20 steps. At the
+98.75\% level of the claims two intervals there include zero: Qwen3-4B against no memory within 50 steps (\ev{ConfFour/t4/samepair/no/diff}, \ev{ConfFour/t4/samepair/no/ci})
+and Qwen3.5-9B against random walkthroughs (\ev{ConfNine/t3/samepair/no/diff}, \ev{ConfNine/t3/samepair/no/ci}). Their 95\% intervals lie above zero (\ev{ConfFour/t4/samepair/no/ci95} and
+\ev{ConfNine/t3/samepair/no/ci95}). Half as many games
+also give wider intervals, and for neither of these two claims is a difference between the two groups shown (\ev{ConfFour/t4/samepair/gap/diff},
+95\% interval \ev{ConfFour/t4/samepair/gap/ci}, and \ev{ConfNine/t3/samepair/gap/diff}, \ev{ConfNine/t3/samepair/gap/ci}). The split is
+descriptive, and the groups are not randomised [C30].
+
+\begin{table}[t]
+\centering\small
+\caption{The four claims of Table~\ref{tab:confirm}, apart for the \ev{Conf/pairs/rt/samepair} games in which a similar walkthrough
+had the same object and destination (``same'') and the \ev{Conf/pairs/rt/othergoal} others. The split was chosen after the
+results. Intervals as in Table~\ref{tab:confirm}, at the 98.75\% level of the claims.}
+\label{tab:confirmpairs}
+\begin{adjustbox}{max width=\textwidth}\input{generated/tab_confirm_pairs.tex}\end{adjustbox}
+\end{table}
+
+\textbf{By the laboratory's format rule, walkthroughs and placebo are balanced in this run.} The plan set no format criterion, and the
+packages do not give the answers without an action tag that were not cut off, on which that rule rests (Section~\ref{sec:methods}). We
+took the count of every episode from the records afterwards and release it (Table~\ref{tab:confirmformat}); the rule's other counter, requests repeated
+after an empty answer, was zero in every episode. With Qwen3-4B it is
+\ev{ConfFour/format/untagged/rt} per step with similar walkthroughs and \ev{ConfFour/format/untagged/placebo} with the placebo, a
+difference of \ev{ConfFour/format/untagged/rt-placebo/diff} (\ev{ConfFour/format/untagged/rt-placebo/ci}), well inside the
+tolerance of 0.03. Under the older rule of V4, which also counts cut-off answers without a tag, it is
+\ev{ConfFour/format/notag/rt-placebo/diff} (\ev{ConfFour/format/notag/rt-placebo/ci}), inside it too. Against no memory the difference is
+\ev{ConfFour/format/untagged/rt-none/diff} (\ev{ConfFour/format/untagged/rt-none/ci}), beyond the tolerance, so for this model the
+claims against no memory stay format-confounded. Qwen3.5-9B almost never left out the tag in an answer that was not cut off (at most
+\ev{ConfNine/format/untagged/placebo/n} answers in an arm). About one answer in ten was cut off at the token limit in every arm, mostly before any
+tag; under V4's rule, which counts these, both differences stay inside the tolerance (\ev{ConfNine/format/notag/rt-placebo/diff} against the
+placebo, \ev{ConfNine/format/notag/rt-none/diff} against no memory). Its answers that the game did not accept were
+\ev{ConfNine/format/invalid/rt-none/diff} per step more frequent than without memory. The walkthroughs did
+bring Qwen3-4B more answers that the game did not accept (\ev{ConfFour/format/invalid/rt-placebo/diff} per step against the
+placebo), mostly commands that the game did not allow at that point, and slightly more cut-off ones
+(\ev{ConfFour/format/cut/rt-placebo/diff}). The laboratory's rule does not count wrong commands as a format failure, and such
+answers use up steps of the walkthrough arm [C30].
+
+\begin{table}[t]
+\centering\small
+\caption{Answers without a tag, cut off or not accepted in the confirmation, per step, pooled over all steps of an arm; differences with 95\% intervals (the
+wider of two, with games independent and with games grouped by room). Counted after the results. The groups overlap, and some cut-off answers still gave an allowed action; the last
+row of each model counts every answer that gave no action the game allowed at that point, also a wrong command. With
+Qwen3.5-9B each arm had fewer than ten answers without a tag that were not cut off.}
+\label{tab:confirmformat}
+\begin{adjustbox}{max width=\textwidth}\input{generated/tab_confirm_format.tex}\end{adjustbox}
+\end{table}
 
 \subsection{RQ3: which content carries the gain}
 \paragraph{Goal-similar versus dissimilar other-type walkthroughs.} \textbf{For Qwen3-4B goal-similar walkthroughs

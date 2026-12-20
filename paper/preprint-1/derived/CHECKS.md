@@ -1,6 +1,6 @@
 # Reproduction checks (generated)
 
-243 of 243 checks passed.
+250 of 250 checks passed.
 
 | ok | check | detail |
 |---|---|---|
@@ -179,6 +179,7 @@
 | yes | #404 Qwen3-4B (SHORT-4B): test 2 as computed by the laboratory's check.py | +5.3 points [-1.6, +12.3]  49/33 |
 | yes | #404: the list of places is right in the same games for both models | 235 games |
 | yes | #448: its games are the games of #403 whose place label differs between the seeds | 54 |
+| yes | #456: the label 'same object and destination' equals the game ids | 149 games |
 | yes | ConfFour: wins per condition equal report.json |  |
 | yes | ConfFour: the four claims, their intervals and verdicts equal report.json |  |
 | yes | ConfFour: the described comparisons and the checks of the plan equal report.json | 20 rows |
@@ -197,6 +198,12 @@
 | yes | #456: the defective walkthroughs, the games that were shown one and the games left equal the README | 11 of 350, 18 games, 265 left |
 | yes | ConfFour: the four differences without these games equal the README and stay positive | +17.6, +19.2, +15.6 and +9.4 points |
 | yes | ConfNine: the four differences without these games equal the README and stay positive | +27.8, +26.2, +8.4 and +20.1 points |
+| yes | ConfFour: the file of answer formats covers the published episodes | 3420 episodes |
+| yes | ConfFour: the answers without a tag fit the published counters of every episode |  |
+| yes | ConfFour: no request was repeated after an empty answer |  |
+| yes | ConfNine: the file of answer formats covers the published episodes | 3420 episodes |
+| yes | ConfNine: the answers without a tag fit the published counters of every episode |  |
+| yes | ConfNine: no request was repeated after an empty answer |  |
 | yes | textcraft-clear-v1: differences equal the README and its intervals are repeated within 0.6 points | 5 rows |
 | yes | #427 Qwen3-4B: every game of the eight chunks was played once in all four conditions, every item twice | 4064 episodes, 1016 games, 508 items |
 | yes | #427 Qwen3.5-9B tune run: no-help games only, above the 85% limit of the plan | 77 of 80 |

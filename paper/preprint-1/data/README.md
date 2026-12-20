@@ -99,3 +99,23 @@ says), this command runs `check` on every folder and makes both files again:
 ```bash
 python paper/preprint-1/scripts/textcraft_syntax.py --recipes <data/minecraft>
 ```
+
+# The confirmation on 285 games: answers without an action tag
+
+`confirm_answer_format.csv` adds three counters to the packages `data/lab/alfworld-confirm-285-qwen3-4b/` and
+`data/lab/alfworld-confirm-285-qwen35-9b/`, which publish invalid and cut-off answers but not these. The packages are unchanged.
+
+| Column | Meaning |
+|---|---|
+| `model` | `qwen3-4b` or `qwen35-9b` |
+| `task`, `repeat`, `arm` | the episode, as in the package's `per_episode.csv` |
+| `untagged_not_truncated` | answers without a complete `<action>...</action>` pair that were not cut off at the token limit |
+| `invalid_no_action_tag` | answers without an `<action>` tag that gave no allowed action, cut off or not (the counter of V4's rule) |
+| `empty_retries` | requests repeated after an empty answer (zero in every episode) |
+
+The runner counted them during the run (`classify_answer` in `tools/alfworld_ladder/agent.py`, summed in `rule_v2/src/rule_agent.py`). They were taken from the full records, which are not public because they hold the
+model's actions and parts of its answers. Every record agrees with the published row of its episode in steps, tokens, invalid and cut-off answers:
+
+```bash
+python paper/preprint-1/scripts/confirm_format.py --records <Qwen3-4B records.jsonl> <Qwen3.5-9B records.jsonl>
+```

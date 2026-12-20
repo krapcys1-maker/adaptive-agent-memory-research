@@ -10,12 +10,14 @@ PLANNED in #456 before the first game: the four claims (98.75% each), the two ch
 comparisons (95%).
 DESCRIPTIVE, chosen after the results: the wins by task type without a place to act on them, the wins whose object was
 never put at the target, the episodes that copy a shown example, the split by a right place (its labels were in the
-table of pairs before the run), the difference between the two models, and the steps and tokens.
+table of pairs before the run), the split by a shown example with the same object and destination (labels in the same
+table), the difference between the two models, and the steps and tokens.
 """
 import collections
 import csv
 import importlib.util
 import json
+import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -46,7 +48,22 @@ def room(game):
     return game.split("/")[1].rsplit("-", 1)[1]
 
 
-def one_model(be, out, key, pkg, right):
+def part_difference(C, tab, x, y, inside, level=0.95):
+    """x minus y in the games of `inside` minus the same in the other games; wider of games independent and grouped by room."""
+    d = {g: v[x] - v[y] for g, v in tab.items()}
+    parts = [[g for g in d if (g in inside) == flag] for flag in (True, False)]
+    means = [sum(d[g] for g in part) / len(part) for part in parts]
+    share = {g: sign * (d[g] - m) / len(part) for part, m, sign in zip(parts, means, (1, -1)) for g in part}
+    rooms = collections.defaultdict(float)
+    for g, s in share.items():
+        rooms[room(g)] += s
+    half = max(C.t_quantile(1 - (1 - level) / 2, len(v) - 1) * math.sqrt(len(v) / (len(v) - 1) * sum(s * s for s in v))
+               for v in (share.values(), rooms.values()))
+    diff = means[0] - means[1]
+    return diff, [diff - half, diff + half]
+
+
+def one_model(be, out, key, pkg, right, near):
     C = load(f"aamr_{key}_check", f"{pkg}/check.py")
     rows = C.load()
     report = json.loads((ROOT / pkg / "report.json").read_text(encoding="utf-8"))
@@ -138,6 +155,18 @@ def one_model(be, out, key, pkg, right):
         for y in ("none", "random_same_type"):
             put(f"rt-{SHORT[y]}/place/{part}", C.contrast(sub, "retrieved_task", y, 0.95))
 
+    # the four claims apart for games where a goal-similar example had the same object and destination, and for the rest
+    for part, flag in (("yes", True), ("no", False)):
+        for tag, (_, x, y, lim) in zip(CLAIMS, C.CLAIMS):
+            c = C.contrast({g: v for g, v in tabs[lim].items() if (g in near) == flag}, x, y, 0.9875)
+            put(f"{tag}/samepair/{part}", c)
+            out[f"{key}/{tag}/samepair/{part}/n"] = str(c["n"])
+            out[f"{key}/{tag}/samepair/{part}/ci95"] = be.ci3(
+                C.contrast({g: v for g, v in tabs[lim].items() if (g in near) == flag}, x, y, 0.95)["ci"])
+    for tag, (_, x, y, lim) in zip(CLAIMS, C.CLAIMS):
+        d, ci = part_difference(C, tabs[lim], x, y, near)
+        out[f"{key}/{tag}/samepair/gap/diff"], out[f"{key}/{tag}/samepair/gap/ci"] = be.f3(d), be.ci3(ci)
+
     # steps and tokens (prompt and answers of the whole episode), described
     total = {a: [sum(int(r[f]) for r in rows if r["arm"] == a) for f in ("tokens", "steps")] for a in ARMS}
     for a in ARMS:
@@ -165,12 +194,22 @@ def run(be):
     out = {}
     pairs = list(csv.DictReader(open(ROOT / BLOCKS, encoding="utf-8", newline="")))
     right = {r["task"]: int(r["place_right"]) > 0 for r in pairs if r["arm"] == "retrieved_task"}
+    near = {r["task"] for r in pairs if r["arm"] == "retrieved_task" and int(r["same_pair"]) > 0}
+    thing = lambda g: tuple(g.split("/")[1].split("-")[i] for i in (1, 3))  # object and destination in a game id
+    be.check("#456: the label 'same object and destination' equals the game ids", near == {
+        r["task"] for r in pairs if r["arm"] == "retrieved_task" and thing(r["task"]) in (thing(r["source_1"]), thing(r["source_2"]))},
+        f"{len(near)} games")
+    kind = lambda g: g.split("/")[1].split("-")[0]
+    out["Conf/pairs/rt/samepairothertype"] = str(sum(not any(
+        thing(r[s]) == thing(r["task"]) and kind(r[s]) == kind(r["task"]) for s in ("source_1", "source_2"))
+        for r in pairs if r["arm"] == "retrieved_task" and r["task"] in near))
+    out["Conf/pairs/rt/othergoal"] = str(sum(r["arm"] == "retrieved_task" for r in pairs) - len(near))
     for arm, s in (("retrieved_task", "rt"), ("random_same_type", "same")):
         mine = [r for r in pairs if r["arm"] == arm]
         out[f"Conf/pairs/{s}/samepair"] = str(sum(int(r["same_pair"]) > 0 for r in mine))
         out[f"Conf/pairs/{s}/sameroom"] = str(sum(int(r["same_floor_plan"]) > 0 for r in mine))
         out[f"Conf/pairs/{s}/placeright"] = str(sum(int(r["place_right"]) > 0 for r in mine))
-    done = [one_model(be, out, key, pkg, right) for key, pkg in RUNS]
+    done = [one_model(be, out, key, pkg, right, near) for key, pkg in RUNS]
     (C, four), (_, nine) = done
     be.check("#456: both models played the same games", set(four[20]) == set(nine[20]), f"{len(four[20])} games")
     bank = {room(json.loads(x)["task"]) for x in open(ROOT / BANK, encoding="utf-8")}
@@ -257,4 +296,15 @@ def table_wins(v):
                     ("heat", "heat, then place"), ("two", "place two objects")):
         lines.append(_row([f"{text}, 20 steps", str(3 * int(v[f"ConfFour/type/{s}/n"])),
                            *(v[c.format(f"type/{s}/20")] for c in cols)]))
+    return "\n".join([HEADER, *lines, r"\bottomrule", r"\end{tabular}", ""])
+
+
+def table_pairs(v):
+    """The four claims, apart for games with and without a shown example about the same object and destination."""
+    head = [f"same ({v['Conf/pairs/rt/samepair']})", f"other ({v['Conf/pairs/rt/othergoal']})"]
+    lines = [r"\begin{tabular}{@{}llllll@{}}", r"\toprule", r" & & \multicolumn{2}{l}{Qwen3-4B} & \multicolumn{2}{l}{Qwen3.5-9B} \\",
+             _row(["Difference (98.75\\%)", "Won within", *head, *head]), r"\midrule"]
+    for tag, x, y, lim in (("t1", "rt", "none", 20), ("t2", "rt", "placebo", 20), ("t3", "rt", "same", 20), ("t4", "rt", "none", 50)):
+        lines.append(_row([f"{NAME[x]} $-$ {NAME[y]}", f"{lim} steps"]
+                          + [f"{v[f'{k}/{tag}/samepair/{p}/diff']} {v[f'{k}/{tag}/samepair/{p}/ci']}" for k, _ in RUNS for p in ("yes", "no")]))
     return "\n".join([HEADER, *lines, r"\bottomrule", r"\end{tabular}", ""])
