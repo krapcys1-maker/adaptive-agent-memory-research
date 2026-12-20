@@ -46,7 +46,9 @@ posted.
 
 ## 3. Order of authors
 
-1. The maintainer.
+1. The maintainer. The maintainer may share first place with a contributor whose part in the paper is equal to their own,
+   as judged by the maintainer and shown in the contributions section. Both are then joint first authors, a note on the
+   title page says that they contributed equally, and everyone else follows. This needs the contributor's consent.
 2. Major contributors: people who designed an experiment, wrote a substantial part of the analysis, or drafted a
    section. When there is more than one, they are ordered by the size of their contribution to the paper (experiments
    designed and run, analyses written, sections drafted), as set by the maintainer and shown in the contributions
@@ -54,6 +56,12 @@ posted.
 3. Everyone else, in alphabetical order.
 
 A contributions section lists each person's roles.
+
+For the first preprint, the maintainer decided on 2026-12-20 to offer Minchul Kang (@kangtegong) joint first authorship;
+it takes effect if they agree. Two rules on the order of authors were added after the results in that draft were known:
+the order among major contributors (2026-12-19) and shared first place (2026-12-20). They are not corrections of an
+error, so they are an exception to the sentence in section 1 that the criteria are not changed after results are seen.
+They change only the order. Who qualifies for authorship did not change. The report says this too.
 
 ## 4. Consent
 
