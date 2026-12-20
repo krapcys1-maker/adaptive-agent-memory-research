@@ -39,14 +39,14 @@ $ python data/contrib/kangtegong-format-466-2026-12/counts.py
 | RULE-V2, Qwen3.5-9B, seeds 0-2 | 50 | type_rule_bare | 300 | 25.2 | 0.00 / 0.000 | 3.64 / 0.145 | 4.74 / 0.188 |
 
 $ python data/contrib/kangtegong-format-466-2026-12/wasted_steps.py
-| run | games | placebo − none | extra wasted steps per game | games the extra steps could cost | share |
-|---|---:|---:|---:|---:|---:|
-| V5B | 201 | -0.060 (-12 games) | 2.54 | 3 | 0.015 |
-| V6 | 300 | -0.057 (-17 games) | 2.01 | 4 | 0.013 |
-| W2 | 206 | -0.063 (-13 games) | 2.90 | 7 | 0.034 |
-| RULE-V2 seed 0 | 300 | -0.010 (-3 games) | 2.45 | 3 | 0.010 |
-| RULE-V2 seeds 1-2 | 600 | -0.018 (-11 games) | 2.17 | 3 | 0.005 |
-| all | 1607 | -0.035 (-56 games) | 2.33 | 20 | 0.012 |
+| run | games | placebo − none | lost / gained | extra wasted steps per game | wins without memory past the limit | of them lost with the placebo | share of the net loss |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| V5B | 201 | -0.060 (-12 games) | 31 / 19 | 2.54 | 3 | 3 | 25% |
+| V6 | 300 | -0.057 (-17 games) | 42 / 25 | 2.01 | 4 | 4 | 24% |
+| W2 | 206 | -0.063 (-13 games) | 32 / 19 | 2.90 | 7 | 6 | 54% |
+| RULE-V2 seed 0 | 300 | -0.010 (-3 games) | 35 / 32 | 2.45 | 3 | 1 | 100% |
+| RULE-V2 seeds 1-2 | 600 | -0.018 (-11 games) | 69 / 58 | 2.17 | 3 | 3 | 27% |
+| all | 1607 | -0.035 (-56 games) | 209 / 153 | 2.33 | 20 | 17 | 36% |
 
 $ python data/contrib/kangtegong-format-466-2026-12/copies.py
 
@@ -86,15 +86,17 @@ $ python data/contrib/kangtegong-format-466-2026-12/copies.py
 
 ## Paired by game and seed: retrieved_task minus another condition, per episode
 
-| model | games × seeds | against | named refused | exact copies | same form |
-|---|---:|---|---:|---:|---:|
-| Qwen3-4B | 900 | none | +2.08 [+1.42, +2.75] | +1.28 [+0.71, +1.85] | +1.71 [+1.13, +2.30] |
-| Qwen3-4B | 900 | placebo | +1.74 [+1.10, +2.38] | +1.25 [+0.68, +1.82] | +1.77 [+1.19, +2.35] |
-| Qwen3-4B, two-object games | 159 | none | +2.79 [+1.01, +4.57] | +0.77 [+0.15, +1.40] | +1.17 [+0.22, +2.12] |
-| Qwen3-4B, two-object games | 159 | placebo | +2.95 [+1.33, +4.57] | +0.69 [+0.19, +1.20] | +1.23 [+0.49, +1.98] |
-| Qwen3.5-9B | 900 | none | +0.31 [-0.01, +0.63] | +0.39 [+0.19, +0.59] | +0.41 [+0.20, +0.62] |
-| Qwen3.5-9B | 900 | placebo | +0.10 [-0.23, +0.44] | +0.42 [+0.23, +0.60] | +0.42 [+0.23, +0.61] |
-| Qwen3.5-9B, two-object games | 159 | none | -0.01 [-0.41, +0.38] | +0.16 [-0.10, +0.41] | +0.07 [-0.15, +0.29] |
-| Qwen3.5-9B, two-object games | 159 | placebo | +0.04 [-0.38, +0.45] | +0.17 [-0.08, +0.42] | +0.16 [-0.10, +0.43] |
+| model | games × seeds | against | named refused | exact copies | same form | named refused without "use desklamp" | exact copies without "use desklamp" | different named refused commands | different exact copies |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3-4B | 900 | none | +2.08 [+1.42, +2.75] | +1.28 [+0.71, +1.85] | +1.71 [+1.13, +2.30] | +1.39 [+0.78, +1.99] | +0.58 [+0.35, +0.81] | +0.05 [-0.06, +0.15] | +0.15 [+0.10, +0.19] |
+| Qwen3-4B | 900 | placebo | +1.74 [+1.10, +2.38] | +1.25 [+0.68, +1.82] | +1.77 [+1.19, +2.35] | +1.04 [+0.41, +1.68] | +0.54 [+0.32, +0.76] | +0.03 [-0.09, +0.15] | +0.14 [+0.10, +0.18] |
+| Qwen3-4B, two-object games | 159 | none | +2.79 [+1.01, +4.57] | +0.77 [+0.15, +1.40] | +1.17 [+0.22, +2.12] | +2.79 [+1.01, +4.57] | +0.77 [+0.15, +1.40] | +0.39 [+0.09, +0.69] | +0.21 [+0.07, +0.36] |
+| Qwen3-4B, two-object games | 159 | placebo | +2.95 [+1.33, +4.57] | +0.69 [+0.19, +1.20] | +1.23 [+0.49, +1.98] | +2.95 [+1.33, +4.57] | +0.69 [+0.19, +1.20] | +0.35 [+0.06, +0.63] | +0.18 [+0.05, +0.31] |
+| Qwen3.5-9B | 900 | none | +0.31 [-0.01, +0.63] | +0.39 [+0.19, +0.59] | +0.41 [+0.20, +0.62] | +0.27 [-0.05, +0.60] | +0.35 [+0.16, +0.55] | -0.07 [-0.20, +0.07] | +0.11 [+0.06, +0.17] |
+| Qwen3.5-9B | 900 | placebo | +0.10 [-0.23, +0.44] | +0.42 [+0.23, +0.60] | +0.42 [+0.23, +0.61] | +0.07 [-0.27, +0.40] | +0.38 [+0.20, +0.56] | -0.14 [-0.28, +0.01] | +0.11 [+0.06, +0.16] |
+| Qwen3.5-9B, two-object games | 159 | none | -0.01 [-0.41, +0.38] | +0.16 [-0.10, +0.41] | +0.07 [-0.15, +0.29] | -0.01 [-0.41, +0.38] | +0.16 [-0.10, +0.41] | -0.15 [-0.37, +0.07] | +0.03 [-0.07, +0.12] |
+| Qwen3.5-9B, two-object games | 159 | placebo | +0.04 [-0.38, +0.45] | +0.17 [-0.08, +0.42] | +0.16 [-0.10, +0.43] | +0.04 [-0.38, +0.45] | +0.17 [-0.08, +0.42] | -0.06 [-0.24, +0.12] | +0.02 [-0.07, +0.11] |
+
+Qwen3-4B, retrieved_task: 641 of 4507 named refused commands are "use desklamp ..."
 
 8400 episodes; 0 whose replay differs from the record

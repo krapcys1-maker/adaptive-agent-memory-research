@@ -5,8 +5,10 @@ public per-episode files of the Qwen ALFWorld runs (#466, part 1). Standard libr
     python data/contrib/kangtegong-format-466-2026-12/counts.py
 
 Untagged: an answer without an action tag that was not cut (`untagged_not_truncated`). Cut: an answer stopped at the
-token limit (`truncated`). Refused: an answer whose command was not admissible (`invalid_actions`; it includes the
-other two). The 285-game runs have no untagged counter, and #409 stops at 20 steps and has no arm without memory.
+token limit (`truncated`). Refused: an answer the runner did not play, because it had no readable command or a command
+outside the admissible list (`invalid_actions`). It includes the untagged answers and the cut answers without a
+complete admissible command; a cut answer that already had one is played and not refused. The 285-game runs have no
+untagged counter, and #409 stops at 20 steps and has no arm without memory.
 """
 import collections
 import csv
