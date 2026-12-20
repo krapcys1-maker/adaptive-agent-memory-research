@@ -569,3 +569,101 @@ def test_server_over_http():
         assert body["model"] == P.MODEL and body["seed"] == 5
     finally:
         httpd.shutdown()
+
+
+# --- review of #473 ---------------------------------------------------------------------------------------------
+class StartsOutside(Fake):
+    """The fake game, but the agent starts next to the axe, so a wrong focus can be its first action."""
+
+    def reset(self):
+        observation, info = super().reset()
+        self.room = "outside"
+        return self.look(), info
+
+
+def test_best_score_counts_the_starting_score(memory):
+    """A game that ends on its first action with a wrong focus scores -100, but its best score is the starting 0."""
+    row, _ = P.run_episode(W.Game(StartsOutside()), FakeServer(["focus on axe"]), memory, job("placebo"))
+    assert (row["end"], row["score"], row["steps"], row["scores"], row["best_score"]) == ("ended", -100, 1, [-100], 0)
+    assert P.best_of({"scores": [-100]}) == 0 and P.best_of({"scores": [25, -100]}) == 25
+    assert P.best_of({"best_score": -100}) == 0                # an old row without `scores`
+
+
+def test_summary_reads_the_best_score_from_the_scores():
+    old = dict(result("boil/18", "placebo", False, -100), best_score=-100, scores=[-100])   # as an earlier runner wrote
+    rows = [old, result("boil/18", "none", False, -100), result("melt/4", "placebo", True, 100),
+            result("melt/4", "none", True, 100)]
+    rows[1]["best_score"] = -100
+    text = P.summarize(rows)
+    line = next(x for x in text.splitlines() if x.startswith("| placebo |"))
+    assert "| 50.0 |" in line and "-50.0" not in line
+
+
+def test_summary_refuses_rows_of_different_runs(tmp_path, capsys):
+    a = dict(result("boil/18", "none", False, 0), settings={"model": "m1"}, bank="b1")
+    for other in (dict(a, settings={"model": "m2"}), dict(a, preset="none"), dict(a, bank="b2")):
+        with pytest.raises(ValueError, match="2 runs"):
+            P.summarize([a, dict(other, arm="placebo")])
+    path = tmp_path / "rows.jsonl"
+    path.write_text(json.dumps(a) + "\n" + json.dumps(dict(a, arm="placebo", bank="b2")) + "\n")
+    assert P.main(["summary", "--results", str(path)]) == 2 and "refusing" in capsys.readouterr().out
+
+
+def test_rows_carry_the_banks_fingerprint(game, memory):
+    row, _ = P.run_episode(game, FakeServer(GOLD), memory, dict(job("none"), bank="abc"))
+    assert row["bank"] == "abc"
+
+
+def test_run_resumes_only_a_file_of_the_same_settings_preset_and_bank(tmp_path, bank_rows, bank):
+    units = tmp_path / "units.jsonl"
+    units.write_text("".join(json.dumps(u) + "\n" for u in P.pick([dev_row(TASK, 152)], bank)))
+    path = tmp_path / "bank.jsonl"
+    path.write_text("".join(json.dumps(r) + "\n" for r in bank_rows))
+    out = tmp_path / "o.jsonl"
+    args = ["run", "--units", str(units), "--bank", str(path), "--out", str(out), "--server", "http://127.0.0.1:9"]
+    same = {"unit": f"{TASK}/152", "arm": "none", "seed": 0, "preset": "easy", "bank": P.bank_id(bank),
+            "settings": {"model": P.MODEL, "model_revision": P.MODEL_REVISION, "scienceworld": W.VERSION, **P.CFG}}
+    for other in (dict(same, settings=dict(same["settings"], model="Qwen/Qwen3.5-9B")), dict(same, preset="none"),
+                  dict(same, bank="0" * 16), {k: v for k, v in same.items() if k != "bank"}):
+        out.write_text(json.dumps(other) + "\n")
+        assert P.main(args) == 2
+    out.write_text(json.dumps(same) + "\n")
+    with pytest.raises(OSError):                              # the check passes; nothing listens on port 9
+        P.main(args)
+
+
+def test_bank_id_covers_the_walkthroughs_content(bank_rows, bank):
+    changed = json.loads(json.dumps(bank_rows))
+    changed[0]["item"]["steps"][0]["action"] = "look around"
+    other = P.load_bank(changed)
+    assert [i.item_id for i in other] == [i.item_id for i in bank] and P.bank_id(other) != P.bank_id(bank)
+
+
+def test_repeated_seeds_and_arms_are_refused(tmp_path, capsys):
+    assert P.main(["pick", "--dev", "d", "--bank", "b", "--out", str(tmp_path / "u"), "--seeds", "0", "0"]) == 2
+    run = ["run", "--units", "u", "--bank", "b", "--out", str(tmp_path / "o"), "--server", "http://127.0.0.1:9"]
+    assert P.main(run + ["--seeds", "0", "1", "0"]) == 2
+    assert P.main(run + ["--arms", "none", "placebo", "none"]) == 2
+    assert capsys.readouterr().out.count("given more than once") == 3
+
+
+def test_chat_raises_when_an_empty_answer_is_followed_by_failures(monkeypatch):
+    server = P.Server("http://x", retry_wait=0)
+    calls = []
+
+    def post(path, body, timeout):
+        calls.append(body["seed"])
+        if len(calls) == 1:
+            return {"choices": [{"message": {"content": ""}}]}
+        raise OSError("connection refused")
+    monkeypatch.setattr(server, "_post", post)
+    with pytest.raises(P.ServerError, match="3 of 4"):
+        server.chat("hi", 1)
+    assert len(calls) == 4
+
+
+def test_chat_returns_an_empty_reply_only_after_four_empty_answers(monkeypatch):
+    server = P.Server("http://x", retry_wait=0)
+    monkeypatch.setattr(server, "_post", lambda path, body, timeout: {"choices": [{"message": {"content": " "}}]})
+    r = server.chat("hi", 1)
+    assert (r.text, r.empty_retries, r.finish_reason) == ("", 4, None)

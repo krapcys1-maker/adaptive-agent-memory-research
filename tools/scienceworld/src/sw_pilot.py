@@ -194,7 +194,9 @@ class Server:
         return int(self._post("/tokenize", {"model": self.model, "prompt": text}, 60)["count"])
 
     def chat(self, prompt: str, seed: int) -> Reply:
-        """Empty answers are retried with a new seed and counted. If every attempt raised, ServerError."""
+        """Empty answers are retried with a new seed and counted. An empty reply is returned only if every attempt
+        answered and all four answers were empty; if any attempt failed, ServerError, so that a server outage never
+        counts as an untagged step."""
         body = {"model": self.model, "messages": [{"role": "user", "content": prompt}],
                 "temperature": self.cfg["temperature"], "max_tokens": self.cfg["max_tokens"],
                 "min_tokens": self.cfg["min_tokens"], "seed": seed}
@@ -212,8 +214,8 @@ class Server:
             except (urllib.error.URLError, OSError, KeyError, ValueError) as e:
                 last = e
                 time.sleep(self.retry_wait * (attempt + 1))
-        if empty == 0:
-            raise ServerError(f"model server failed 4 times: {last!r}"[:300])
+        if last is not None:
+            raise ServerError(f"model server failed {4 - empty} of 4 times ({empty} empty answers): {last!r}"[:300])
         return Reply("", 0, 0, empty, None)
 
 
@@ -418,7 +420,7 @@ def run_episode(game: W.Game, server, memory: em.ExperienceMemory, job: dict, cf
     named = [t for t in turns if t.invalid and t.action != "None"]
     row = {"unit": unit, "task": task, "variation": variation, "split": ep.start.split, "preset": ep.start.preset,
            "difficulty": ep.start.difficulty, "arm": arm, "seed": seed, "end": ep.end, "success": ep.success,
-           "score": ep.score, "best_score": max((t.score for t in turns), default=0), **ep.counts(),
+           "score": ep.score, "best_score": best_of({"scores": [t.score for t in turns]}), **ep.counts(),
            "invalid_named": len(named), "invalid_copied": sum(t.action in state["own"] for t in named),
            "invalid_copied_retrieved": sum(t.action in state["reference"] for t in named),
            "max_steps": budget(task), "gold_steps": job.get("gold_steps"),
@@ -427,7 +429,7 @@ def run_episode(game: W.Game, server, memory: em.ExperienceMemory, job: dict, cf
            "prompt_tokens_max": max((r.prompt_tokens for r in replies), default=0),
            "tokens": sum(r.prompt_tokens + r.completion_tokens for r in replies),
            "memory": state["memory"], "actions": [t.action for t in turns], "scores": [t.score for t in turns],
-           "seconds": round(time.time() - t0, 1),
+           "seconds": round(time.time() - t0, 1), "bank": job.get("bank"),
            "settings": {"model": getattr(server, "model", None), "model_revision": job.get("model_revision"),
                         "scienceworld": W.VERSION, **{k: c[k] for k in sorted(c)}}}
     transcript = {"unit": unit, "arm": arm, "seed": seed, "description": ep.start.description,
@@ -439,9 +441,17 @@ def run_episode(game: W.Game, server, memory: em.ExperienceMemory, job: dict, cf
 
 # --- pick -------------------------------------------------------------------------------------------------------
 def bank_id(bank: em.ExperienceBank) -> str:
-    """A fingerprint of the bank's items in bank order. Retrieval breaks ties in bank order, so another bank (even one
-    walkthrough more) can show other walkthroughs."""
-    return hashlib.sha256("\n".join(item.item_id for item in bank).encode()).hexdigest()[:16]
+    """A fingerprint of the bank's items, with their whole content, in bank order. Retrieval breaks ties in bank order,
+    so another bank (even one walkthrough more) can show other walkthroughs, and a walkthrough with the same id but
+    other actions shows other text."""
+    return hashlib.sha256("\n".join(json.dumps(item.to_dict(), sort_keys=True) for item in bank).encode()).hexdigest()[:16]
+
+
+def best_of(row: dict) -> float:
+    """The best score of an episode: the largest of the starting score 0 and the scores after each step, so that a game
+    that ends on its first action with a wrong focus (score -100) counts 0, not -100. Read from `scores`, so rows of
+    earlier versions of this file, which left out the starting score, are counted the same way."""
+    return max((0, *row["scores"])) if "scores" in row else max(0, row["best_score"])
 
 
 def copied_at(memory: em.ExperienceMemory, actions: dict, row: dict, seeds) -> list:
@@ -510,14 +520,24 @@ def _rate(rs) -> str:
 
 
 def _best(rs) -> str:
-    return f"{_mean(r['best_score'] for r in rs):.1f}" if rs else "-"
+    return f"{_mean(best_of(r) for r in rs):.1f}" if rs else "-"
 
 
 def kind(task: str) -> str:
     return "two-choice" if task in W.TWO_CHOICE else "other"
 
 
+def run_of(row: dict) -> tuple:
+    """What makes rows comparable: the settings (model, revision, ScienceWorld version, sampling), the preset and the
+    bank's fingerprint."""
+    return json.dumps(row.get("settings"), sort_keys=True), row.get("preset"), row.get("bank")
+
+
 def summarize(rows: list) -> str:
+    runs = {run_of(r) for r in rows}
+    if len(runs) > 1:
+        raise ValueError(f"the rows come from {len(runs)} runs with other settings, presets or banks; "
+                         "summarize each run on its own")
     out = []
     arms = [a for a in ARMS if any(r["arm"] == a for r in rows)]
     by_arm = {a: [r for r in rows if r["arm"] == a] for a in arms}
@@ -529,7 +549,7 @@ def summarize(rows: list) -> str:
         rs = by_arm[a]
         steps = sum(r["steps"] for r in rs)
         out.append(f"| {a} | {len(rs)} | {sum(r['success'] for r in rs)} | {_mean(r['success'] for r in rs):.3f} | "
-                   f"{_mean(r['score'] for r in rs):.1f} | {_mean(r['best_score'] for r in rs):.1f} | "
+                   f"{_mean(r['score'] for r in rs):.1f} | {_mean(best_of(r) for r in rs):.1f} | "
                    f"{_mean(r['steps'] for r in rs):.1f} | {sum(r['invalid'] for r in rs) / max(1, steps):.3f} | "
                    f"{sum(r['untagged'] for r in rs) / max(1, steps):.3f} | "
                    f"{sum(r['end'] == 'ended' for r in rs)} | {sum(r['end'] == 'step_limit' for r in rs)} |")
@@ -594,7 +614,7 @@ def summarize(rows: list) -> str:
                 out.append(f"| {arm} - {other} | {scope} | {len(ps)} | "
                            f"{_mean(int(x['success']) - int(y['success']) for x, y in ps):+.3f} | "
                            f"{_mean(x['score'] - y['score'] for x, y in ps):+.1f} | "
-                           f"{_mean(x['best_score'] - y['best_score'] for x, y in ps):+.1f} |")
+                           f"{_mean(best_of(x) - best_of(y) for x, y in ps):+.1f} |")
     out.append("\n## Per variation\n")
     out.append("Gold steps: the length of the variation's gold path in 1.2.3. It can be over the step budget, because the "
                "gold path measures temperatures or watches the inclined plane one step at a time, where `wait` skips "
@@ -649,7 +669,17 @@ def _work(job: dict) -> dict:
         return {"error": f"{job['task']}/{job['variation']} {job['arm']} seed {job['seed']}: {e!r}"[:400]}
 
 
+def repeated(name: str, values: list) -> str | None:
+    """A refusal if a value is given twice: the same episode would be played and counted twice."""
+    twice = sorted({v for v in values if values.count(v) > 1}, key=str)
+    return f"refusing: {name} {', '.join(map(str, twice))} given more than once" if twice else None
+
+
 def cmd_pick(a) -> int:
+    why = repeated("seed", a.seeds)
+    if why:
+        print(why)
+        return 2
     bank_rows = read(a.bank)
     dev_rows = read(a.dev)
     if dev_rows:
@@ -672,6 +702,11 @@ def cmd_pick(a) -> int:
 
 
 def cmd_run(a) -> int:
+    for name, values in (("seed", a.seeds), ("arm", a.arms)):
+        why = repeated(name, values)
+        if why:
+            print(why)
+            return 2
     units = read(a.units)
     for u in units:
         if u["split"] != "dev":
@@ -697,14 +732,22 @@ def cmd_run(a) -> int:
                   "run pick again with this bank and these seeds")
             return 2
     cfg = dict(CFG)
+    out = Path(a.out)
+    old = read(out) if out.exists() else []
+    want = run_of({"settings": {"model": a.model, "model_revision": a.model_revision, "scienceworld": W.VERSION,
+                                **{k: cfg[k] for k in sorted(cfg)}}, "preset": a.preset, "bank": fingerprint})
+    for r in old:
+        if run_of(r) != want:
+            print(f"refusing: {out} already holds {r['unit']} {r['arm']} seed {r['seed']} played with other settings, "
+                  f"preset or bank ({run_of(r)}, not {want}); write this run to another file")
+            return 2
     server = Server(a.server, a.model, cfg)
     if a.model not in server.models():
         print(f"refusing: the server at {a.server} does not serve {a.model}")
         return 2
-    out = Path(a.out)
-    done = {(r["unit"], r["arm"], r["seed"]) for r in read(out)} if out.exists() else set()
+    done = {(r["unit"], r["arm"], r["seed"]) for r in old}
     jobs = [{"task": u["task"], "variation": u["variation"], "arm": arm, "seed": s, "model_revision": a.model_revision,
-             "gold_steps": u.get("gold_steps")}
+             "gold_steps": u.get("gold_steps"), "bank": fingerprint}
             for u in units for s in a.seeds for arm in a.arms
             if (f"{u['task']}/{u['variation']}", arm, s) not in done]
     print(f"{len(units)} variations x {len(a.arms)} arms x {len(a.seeds)} seeds; {len(done)} done, {len(jobs)} to run",
@@ -732,7 +775,11 @@ def cmd_run(a) -> int:
 
 
 def cmd_summary(a) -> int:
-    text = summarize(read(a.results))
+    try:
+        text = summarize(read(a.results))
+    except ValueError as e:
+        print(f"refusing: {e}")
+        return 2
     if a.out:
         Path(a.out).write_text(text, encoding="utf-8", newline="\n")
     print(text, end="")

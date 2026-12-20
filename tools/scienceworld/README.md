@@ -112,10 +112,11 @@ python -m vllm.entrypoints.openai.api_server --model Qwen/Qwen3-4B-Instruct-2507
   and the variation, and takes the first whose shown walkthroughs do not copy it: if one of the two walkthroughs the
   memory would show (at any seed of the run, before the token budget) has exactly the actions of the variation's gold
   path, the variation is skipped and listed. No model output enters the choice. Which walkthroughs are shown among
-  equal goals depends on the seed and on the bank, down to its order, so the units record the bank's fingerprint and
-  the seeds checked. `pick` refuses rows of more than one survey (another version or preset, a variation twice).
-  `run` refuses any variation that is not `dev` or was played before, a bank played with another version or preset,
-  and units checked with another bank or other seeds.
+  equal goals depends on the seed and on the bank, down to its order, so the units record the bank's fingerprint (a
+  sha256 of every walkthrough's whole content, in bank order) and the seeds checked. `pick` refuses rows of more than
+  one survey (another version or preset, a variation twice). `run` refuses any variation that is not `dev` or was
+  played before, a bank played with another version or preset, units checked with another bank or other seeds, and a
+  seed or arm given twice.
 - **Arms.** `none`: no memory. `retrieved_task`: the two `train` walkthroughs with the most similar goal, as
   `experience_memory` shows them (k = 2, goal Jaccard, `walkthrough_v5b`). `placebo`: neutral filler in the same
   layout and about the same number of tokens (the server's `/tokenize`) as the `retrieved_task` block of the same
@@ -145,12 +146,18 @@ python -m vllm.entrypoints.openai.api_server --model Qwen/Qwen3-4B-Instruct-2507
   one sentence: "Focusing on the wrong object ends the task." History: the last 50 steps. Then the memory wrapper or the
   plain action instruction, and the format reminder (`experience_memory.prompt_suffix`).
 - **Sampling.** As the lab's ALFWorld runner: temperature 0.7, max_tokens 2048, min_tokens 8, a seed per (variation,
-  arm, seed, step), empty answers retried with a new seed.
+  arm, seed, step), empty answers retried with a new seed. An empty reply counts as an untagged step only if all four
+  attempts answered empty; if any attempt fails, the episode is an error.
 - **Steps.** ExpRAG's per-task budgets (arXiv 2603.18272, appendix B.6, Table 7): 150 for the two mendelian tasks,
   120 boil, 90 freeze, 80 grow-fruit, 70 for change-the-state-of-matter-of, inclined-plane-determine-angle,
   inclined-plane-friction-unnamed-surfaces and melt, 50 for the rest. Not solved within the budget is not solved.
-- **Errors.** A server or game failure is reported and not written; running `run` again retries it.
-- **Summary.** Per arm: success, mean raw score, mean best score, steps, invalid and untagged shares. Success and
+- **Errors and resuming.** A server or game failure is reported and not written; running `run` again retries it.
+  Every row records its settings (model, revision, ScienceWorld version, sampling), preset and bank fingerprint.
+  `run` continues an `--out` only if every row there has the same three; otherwise it refuses, and `summary` refuses
+  rows of more than one run.
+- **Summary.** Per arm: success, mean raw score, mean best score, steps, invalid and untagged shares. The best score
+  of an episode is the largest of the starting score 0 and the scores after each step, read from the row's `scores`,
+  so a game that ends on its first action with a wrong focus counts 0, not −100. Success and
   mean best score for the two-choice task types (`TWO_CHOICE` in `sciworld.py`: the 10 types that end with a pick
   between two boxes or two inclined planes, where a right pick scores 100 whether or not the measurement was done)
   and for the others, and by ExpRAG difficulty. The verdict uses the `none` arm alone: floor below 0.10 success,
