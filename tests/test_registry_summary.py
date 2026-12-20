@@ -81,3 +81,14 @@ def test_the_autolab_alfworld_programs_are_registered() -> None:
         assert row["artifact_path"] == f"data/lab/{folder}/"
         assert (ROOT / row["artifact_path"] / "PUBLISHED_FILES.json").is_file()
         assert (ROOT / row["manifest_path"]).is_file()
+
+
+def test_every_published_result_table_has_a_registry_row() -> None:
+    """Seven December studies were published without a row, so readers of the registry never saw them."""
+    tables = [p.parent for name in ("per_episode.csv", "per_unit.csv", "per_run.csv")
+              for p in (ROOT / "data" / "lab").glob(f"*/{name}")]
+    with (ROOT / "data" / "lab" / "experiment-registry.csv").open(encoding="utf-8-sig", newline="") as handle:
+        listed = " ".join(row["artifact_path"] for row in csv.DictReader(handle))
+    # the lab's exporter does not write rows itself: its packages are entered after the export, not in the same commit
+    missing = sorted(p.name for p in tables if not p.name.startswith("autolab-") and f"data/lab/{p.name}/" not in listed)
+    assert tables and not missing, missing
