@@ -131,7 +131,7 @@ object of the tested game (\ev{ConfFour/place/yes/n} games): there similar goals
 \ev{ConfFour/rt-none/place/no/diff} and \ev{ConfNine/rt-none/place/no/diff} in the other \ev{ConfFour/place/no/n} games.
 These groups are not randomised, and this split, like the one by type, is descriptive [C30].
 
-\textbf{Per win, similar walkthroughs cost fewer tokens than no memory.} A step with walkthroughs takes more tokens than one without
+\textbf{In these plays, similar walkthroughs cost fewer tokens per win than no memory (described, not tested).} A step with walkthroughs takes more tokens than one without
 memory (\ev{ConfFour/tokensperstep/change}\% more with Qwen3-4B, \ev{ConfNine/tokensperstep/change}\% with Qwen3.5-9B), but
 the games end sooner. Over 50 steps all plays of an arm together cost \ev{ConfFour/tokensperwin/none} thousand tokens per win
 without memory and \ev{ConfFour/tokensperwin/rt} thousand with similar goals for Qwen3-4B, and
@@ -265,8 +265,9 @@ pool differs from V6's.
 
 \subsection{RQ4: the released package}
 \label{sec:w2}
-\textbf{On the residual W2 pool the package was equivalent to the placebo, as the laboratory had predicted.} W2 tested
-the package on the 206 \texttt{train} games that remained fresh after V4--V6, disjoint by family from the bank: package
+\textbf{On the residual W2 pool the package was equivalent to the placebo within the margin of 0.12, as one of the
+registered hypotheses (H2) had predicted.} W2 tested
+the package on a reserved set of 206 \texttt{train} games, one per family, that shares no family with V4--V6 or with the bank: package
 $-$ placebo \ev{WtwoQ/experience_memory-placebo/diff} (\ev{WtwoQ/experience_memory-placebo/ci},
 \ev{WtwoQ/experience_memory-placebo/wl}), package $-$ none \ev{WtwoQ/experience_memory-none/diff}
 (\ev{WtwoQ/experience_memory-none/ci}; the published package classifies it as equivalent under the registered
@@ -379,7 +380,8 @@ gives \ev{TCB/cl/experience_memory-placebo/ci} against the placebo, \ev{TCB/cl/e
 memory and \ev{TCB/cl/experience_memory-mismatched_target/ci} against wrong-target walkthroughs
 (Table~\ref{tab:cluster}); the binding label is \emph{\ev{TCB/cl/label}}.
 \ev{TCB/leak/twin_recipe/n} of \ev{TCB/n} units
-showed a walkthrough with a ``twin'' recipe. Without them the gain stays positive, but clustered by target its lower
+showed a walkthrough with a ``twin'' recipe: another item whose recipe has the same output count,
+ingredient counts and depth as that of one of the unit's targets (for example, birch stairs for oak stairs). Without them the gain stays positive, but clustered by target its lower
 bound falls below the SESOI (\ev{TCB/strict/placebo/diff}, \ev{TCB/strict/placebo/ci}, \ev{TCB/strict/n} units; an added
 analysis that does not change the registered label; unit-level strata in Table~\ref{tab:leakage}).
 The calibration of this instrument is discussed in Section~\ref{sec:limitations}.
