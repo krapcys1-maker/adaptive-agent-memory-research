@@ -282,7 +282,6 @@ Open and free as of 2026-12-20, read from our issues:
 
 **A laptop, no GPU.**
 
-- [ScienceWorld survey: three small fixes](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/464) (#464, an hour or two, good first task)
 - [Failure tags: cases the rules still miss](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/401) (#401, an hour or two, good first task)
 - [When does the gain from memory shrink on TextCraft as the step limit grows? (RT-SWAP)](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/377) (#377, an hour or two, good first task)
 

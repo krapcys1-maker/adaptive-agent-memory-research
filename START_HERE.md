@@ -60,7 +60,6 @@ Open and free as of 2026-12-20, no GPU needed:
 
 | Task | Size |
 |---|---|
-| [ScienceWorld survey: three small fixes](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/464) (#464) | an hour or two; good first task |
 | [Does a complex memory engine beat simple search? Check our Hindsight re-test](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/436) (#436) | an hour or two; good first task |
 | [Failure tags: cases the rules still miss](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/401) (#401) | an hour or two; good first task |
 | [When does the gain from memory shrink on TextCraft as the step limit grows? (RT-SWAP)](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/377) (#377) | an hour or two; good first task |
