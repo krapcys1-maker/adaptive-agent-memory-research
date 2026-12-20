@@ -419,7 +419,7 @@ mistakes behind the sentence. On Qwen3.5-9B, the plan's second model, the tune r
 run \rec{459}.
 
 \paragraph{Claude Haiku 5.5, compound tasks (COMPOUND-V1B).} \textbf{The package raised Haiku's solve rate by
-\ev{TCB/experience_memory-placebo/diff}, and walkthroughs of the right targets beat walkthroughs of other targets.} With two targets per
+\ev{TCB/experience_memory-placebo/diff}, and goal-similar walkthroughs beat walkthroughs of other targets.} With two targets per
 unit and a step budget of 1.25 times the expert path, the solve rate rose from \ev{TCB/solve/placebo} (placebo) to
 \ev{TCB/solve/experience_memory} (unit-level Wald \ev{TCB/experience_memory-placebo/ci}) [C9].
 The placebo was neutral (\ev{TCB/placebo-none/diff}). The registered
@@ -446,7 +446,7 @@ rule ($k=2$) inserted by the instrument. The solve rate rose from \ev{TCS/solve/
 \ev{TCS/solve/retrieved_task} (\ev{TCS/retrieved_task-placebo/cilab} at the laboratory's $z=\ev{TCS/zlab}$,
 \ev{TCS/retrieved_task-placebo/wl} units gained/lost), and the laboratory's automatic analysis labelled it
 \emph{practical}
-[C18]. Walkthroughs of the right targets beat walkthroughs of other targets by
+[C18]. Goal-similar walkthroughs beat walkthroughs of other targets by
 \ev{TCS/retrieved_task-mismatched_target/diff} (\ev{TCS/retrieved_task-mismatched_target/ci}); wrong-target
 walkthroughs $-$ placebo was \ev{TCS/mismatched_target-placebo/diff}. The laboratory's unit-level label for it is
 \emph{equivalent} (\ev{TCS/mismatched_target-placebo/cilab}), but the interval clustered by target,
@@ -501,6 +501,11 @@ verdicts agree: walkthroughs \ev{RuleD/retrieved_task-placebo/diff} (\ev{RuleD/r
 own experience \ev{RuleD/retrieved_self-placebo/diff} (\ev{RuleD/retrieved_self-placebo/cilab}), both
 \emph{practical}; the padded card \ev{RuleD/type_rule-placebo/diff} (\ev{RuleD/type_rule-placebo/cilab},
 inconclusive). The equivalence power of this design was below 0.80, as the laboratory recorded before the data.
+Neither card had the length of the walkthroughs in Haiku's own tokens. The padding was matched with the Qwen3 tokenizer, and for Haiku the
+padded card was longer than the walkthroughs in \ev{RuleD/haikublock/type_rule/gameslonger} of \ev{RuleD/n} games,
+by \ev{RuleD/haikublock/type_rule/pctlonger}\% on average (\ev{RuleD/haikublock/type_rule} against
+\ev{RuleD/haikublock/retrieved_task} tokens); the bare card was much shorter (\ev{RuleD/haikublock/type_rule_bare} tokens). The
+walkthroughs beat both the longer and the shorter card, but neither contrast is matched in length for this model.
 
 \begin{table}[t]
 \centering\small

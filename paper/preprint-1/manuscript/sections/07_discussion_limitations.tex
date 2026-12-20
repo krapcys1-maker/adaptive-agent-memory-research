@@ -129,8 +129,22 @@ the cost of building the memory, because the two can change the answer to whethe
   in all four samples (pooled, chosen after the results: \ev{pooled/heat/placebo-none/diff}, \ev{pooled/heat/placebo-none/ci};
   Appendix~\ref{app:budgetcontrols}), so there the gain over the placebo overstates the gain over no memory; in Haiku~A alone this drop is within noise
   (Section~\ref{sec:placebo}). In Haiku's own tokens the
-  ALFWorld placebo was about \ev{HardA/placebolength/pct}\% longer than the walkthroughs, so for that model length is
-  matched only approximately.
+  ALFWorld placebo was about \ev{HardA/placebolength/pct}\% longer than the walkthroughs, and the padded card of RULE-V2
+  \ev{RuleD/haikublock/type_rule/pctlonger}\% longer, so for that model length is
+  matched only approximately. No arm isolates a difference of this size; the closest contrast is the same card without and with about a thousand tokens of
+  filler (\ev{RuleD/rr/type_rule_bare-type_rule/diff}, \ev{RuleD/rr/type_rule_bare-type_rule/cilab}, equivalent within 0.12).
+  Some comparisons do not use the placebo. Against no memory
+  Haiku's gain was \ev{HardA/retrieved_task-none/diff}, \ev{RepB/retrieved_task-none/diff}, \ev{SelfC/retrieved_task-none/diff} and
+  \ev{RuleD/retrieved_task-none/diff} in the four ALFWorld programs (three of them on the same games); these gains also contain
+  the effect of showing any block at all. Against other walkthroughs of nearly equal mean length in Haiku's tokens the result
+  depends on the environment. In Haiku~A the goal-similar walkthroughs led those of other task types by only
+  \ev{HardA/retrieved_task-mismatched_type/diff} (\ev{HardA/retrieved_task-mismatched_type/ci};
+  \ev{HardA/haikublock/retrieved_task} and \ev{HardA/haikublock/mismatched_type} tokens), which is not established. In the two
+  compound TextCraft programs the goal-similar walkthroughs led wrong-target walkthroughs by
+  \ev{TCB/experience_memory-mismatched_target/diff} (clustered by target \ev{TCB/cl/experience_memory-mismatched_target/ci};
+  \ev{TCB/haikublock/experience_memory} and \ev{TCB/haikublock/mismatched_target} tokens) and
+  \ev{TCS/retrieved_task-mismatched_target/diff} (\ev{TCS/cl/retrieved_task-mismatched_target/ci};
+  \ev{TCS/haikublock/retrieved_task} and \ev{TCS/haikublock/mismatched_target} tokens).
   \item \textbf{Content controls.} The retrieved and the other-type walkthroughs differ in goal similarity as well as
   in task type, so their contrast does not isolate type. With
   an equivalence margin of 0.12, close to the gains over the placebo in V6 and Haiku~A, ``equivalent''

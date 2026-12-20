@@ -11952,6 +11952,17 @@
   "RuleD/placebolength/pct": "14",
   "TCB/placebolength/pct": "3",
   "TCS/placebolength/pct": "3",
+  "RuleD/haikublock/retrieved_task": "1049",
+  "RuleD/haikublock/type_rule": "1163",
+  "RuleD/haikublock/type_rule/pctlonger": "11",
+  "RuleD/haikublock/type_rule/gameslonger": "300",
+  "RuleD/haikublock/type_rule_bare": "148",
+  "HardA/haikublock/retrieved_task": "1049",
+  "HardA/haikublock/mismatched_type": "1037",
+  "TCB/haikublock/experience_memory": "786",
+  "TCB/haikublock/mismatched_target": "788",
+  "TCS/haikublock/retrieved_task": "808",
+  "TCS/haikublock/mismatched_target": "806",
   "VfiveB/untaggedratio/mismatched_type": "3.7",
   "VfiveB/untaggedratio/placebo": "4.6",
   "VfiveB/untaggedratio/retrieved_task": "3.6",
@@ -13840,8 +13851,8 @@
   "TCS/noleak/mismatched_target-placebo/ci": "[-0.032, +0.113]",
   "TCS/noleak/mismatched_target-placebo/wl": "39/30",
   "checks/intervals": "65",
-  "checks/all": "250",
-  "checks/other": "185",
+  "checks/all": "255",
+  "checks/other": "190",
   "stopped/n": "14",
   "stopped/instrument": "8",
   "stopped/plan": "2",
@@ -14633,6 +14644,31 @@
    "check": "Haiku's placebo block is longer by the same rounded percentage in its four ALFWorld programs",
    "ok": true,
    "detail": "HardA +14.4%, RepB +14.4%, SelfC +14.4%, RuleD +14.4%, TCB +3.1%, TCS +2.9%"
+  },
+  {
+   "check": "RuleD: the length of the type_rule block in Haiku's tokens is as the text says",
+   "ok": true,
+   "detail": "+10.9%"
+  },
+  {
+   "check": "RuleD: the length of the type_rule_bare block in Haiku's tokens is as the text says",
+   "ok": true,
+   "detail": "-85.9%"
+  },
+  {
+   "check": "HardA: the length of the mismatched_type block in Haiku's tokens is as the text says",
+   "ok": true,
+   "detail": "-1.2%"
+  },
+  {
+   "check": "TCB: the length of the mismatched_target block in Haiku's tokens is as the text says",
+   "ok": true,
+   "detail": "+0.2%"
+  },
+  {
+   "check": "TCS: the length of the mismatched_target block in Haiku's tokens is as the text says",
+   "ok": true,
+   "detail": "-0.3%"
   },
   {
    "check": "Haiku A, SELFBANK-V1, RULE-V2 and V6 use the same games",

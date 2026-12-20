@@ -65,7 +65,7 @@ about the order of authors. Details are in
 | [`claims_evidence.md`](registers/claims_evidence.md) | Maintainer; @kangtegong for the studies they wrote up | Maintainer (#450, #458, #481) | done up to C34; C30 narrowed on 20 December |
 | [`literature_review.md`](registers/literature_review.md) | Maintainer | no contributor yet | done: 103 sources, all cited |
 | [`missing_experiments.md`](registers/missing_experiments.md) | Maintainer; @kangtegong for the studies they wrote up | Maintainer (#450, #481) | done; next change with the next result |
-| [`review_log.md`](registers/review_log.md) | Maintainer; @kangtegong for Y48 and their studies | reviewers, for their own rows | done up to Y54; grows with each review |
+| [`review_log.md`](registers/review_log.md) | Maintainer; @kangtegong for Y48 and their studies | reviewers, for their own rows | done up to Y55; grows with each review |
 | [`readiness_checklist.md`](registers/readiness_checklist.md) | Maintainer; @kangtegong for the studies they wrote up | – | in progress until posting |
 | [`contributor_audit.md`](authorship/contributor_audit.md) | Maintainer | each person, their own entry | waiting, see below |
 

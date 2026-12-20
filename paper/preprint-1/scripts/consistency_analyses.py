@@ -185,6 +185,24 @@ def run(be, progs, sides, cluster) -> dict:
     be.check("Haiku's placebo block is longer by the same rounded percentage in its four ALFWorld programs",
              len({out[f"{k}/placebolength/pct"] for k in ("HardA", "RepB", "SelfC", "RuleD")}) == 1,
              ", ".join(f"{k} {v:+.1f}%" for k, v in ratios.items()))
+    # other blocks in Haiku's own tokens, game by game: the two cards of RULE-V2 and the content controls
+    for key, mem, others in (("RuleD", "retrieved_task", ("type_rule", "type_rule_bare")),
+                             ("HardA", "retrieved_task", ("mismatched_type",)),
+                             ("TCB", "experience_memory", ("mismatched_target",)),
+                             ("TCS", "retrieved_task", ("mismatched_target",))):
+        tok = collections.defaultdict(dict)
+        for r in rows[key]:
+            tok[r["unit"]][r["arm"]] = float(r["api_step0_input_tokens"])
+        block = {a: sum(x[a] - x["none"] for x in tok.values()) / len(tok) for a in (mem, *others)}
+        out[f"{key}/haikublock/{mem}"] = f"{block[mem]:.0f}"
+        for a in others:
+            out[f"{key}/haikublock/{a}"] = f"{block[a]:.0f}"
+            rel = 100 * (block[a] / block[mem] - 1)
+            be.check(f"{key}: the length of the {a} block in Haiku's tokens is as the text says",
+                     {"type_rule": rel > 5, "type_rule_bare": rel < -50}.get(a, abs(rel) < 2), f"{rel:+.1f}%")
+            if a == "type_rule":
+                out[f"{key}/haikublock/{a}/pctlonger"] = f"{rel:.0f}"
+                out[f"{key}/haikublock/{a}/gameslonger"] = str(sum(x[a] > x[mem] for x in tok.values()))
 
     # ---------------------------------------------------------------- 5. untagged answers per step, ratio to none
     for key in ("VfiveB", "VsixQ", "WtwoQ"):

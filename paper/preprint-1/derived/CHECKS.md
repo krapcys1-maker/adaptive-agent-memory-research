@@ -1,6 +1,6 @@
 # Reproduction checks (generated)
 
-250 of 250 checks passed.
+255 of 255 checks passed.
 
 | ok | check | detail |
 |---|---|---|
@@ -127,6 +127,11 @@
 | yes | ALFWORLD-LADDER-R4-V6: replayed retrieval gives the published similarities | 300 of 300 games |
 | yes | ALFWORLD-LADDER-R4-V6: no test game shares its family key with a bank game | 0 shared |
 | yes | Haiku's placebo block is longer by the same rounded percentage in its four ALFWorld programs | HardA +14.4%, RepB +14.4%, SelfC +14.4%, RuleD +14.4%, TCB +3.1%, TCS +2.9% |
+| yes | RuleD: the length of the type_rule block in Haiku's tokens is as the text says | +10.9% |
+| yes | RuleD: the length of the type_rule_bare block in Haiku's tokens is as the text says | -85.9% |
+| yes | HardA: the length of the mismatched_type block in Haiku's tokens is as the text says | -1.2% |
+| yes | TCB: the length of the mismatched_target block in Haiku's tokens is as the text says | +0.2% |
+| yes | TCS: the length of the mismatched_target block in Haiku's tokens is as the text says | -0.3% |
 | yes | Haiku A, SELFBANK-V1, RULE-V2 and V6 use the same games | 300 games |
 | yes | REP-T20-V1B shares no game with Haiku A |  |
 | yes | every recorded DS-HARD-1 game is a V6 game | 195 games |
