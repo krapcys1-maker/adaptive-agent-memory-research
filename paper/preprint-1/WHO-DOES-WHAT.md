@@ -3,8 +3,10 @@
 State on 20 December 2026, after the merge of #480 and #481. Sources: the commits on this branch, the comments in #342, #274,
 #344 and #345, and the registers. If a line about you is wrong, please say so in #274.
 
-**This is not an author list.** The author list and the order of authors are not final; they wait for the maintainer's decision
-after the cut-off. The order of names and rows here says nothing about the order of authors. The proposal is in
+**The order of authors was decided by the maintainer on 20 December 2026:** Krzysztof Teodorowski and Minchul Kang (@kangtegong) as
+joint first authors with equal contribution, then Xiao Cui (@2018cx), then Yus-Builds (@Yusyer174), whose group still depends on their answer to the offer
+of 19 December. Everyone else follows AUTHORSHIP.md. New authors can join until the cut-off. The order of names and rows in the tables below says nothing
+about the order of authors. Details are in
 [`authorship/contributor_audit.md`](authorship/contributor_audit.md), the rules are in [AUTHORSHIP.md](../../AUTHORSHIP.md).
 
 ## Dates
@@ -63,7 +65,7 @@ after the cut-off. The order of names and rows here says nothing about the order
 | [`claims_evidence.md`](registers/claims_evidence.md) | Maintainer; @kangtegong for the studies they wrote up | Maintainer (#450, #458, #481) | done up to C34; C30 narrowed on 20 December |
 | [`literature_review.md`](registers/literature_review.md) | Maintainer | no contributor yet | done: 103 sources, all cited |
 | [`missing_experiments.md`](registers/missing_experiments.md) | Maintainer; @kangtegong for the studies they wrote up | Maintainer (#450, #481) | done; next change with the next result |
-| [`review_log.md`](registers/review_log.md) | Maintainer; @kangtegong for Y48 and their studies | reviewers, for their own rows | done up to Y53; grows with each review |
+| [`review_log.md`](registers/review_log.md) | Maintainer; @kangtegong for Y48 and their studies | reviewers, for their own rows | done up to Y54; grows with each review |
 | [`readiness_checklist.md`](registers/readiness_checklist.md) | Maintainer; @kangtegong for the studies they wrote up | – | in progress until posting |
 | [`contributor_audit.md`](authorship/contributor_audit.md) | Maintainer | each person, their own entry | waiting, see below |
 
@@ -71,7 +73,8 @@ after the cut-off. The order of names and rows here says nothing about the order
 
 | Who | What | Where |
 |---|---|---|
-| Maintainer | The author list and the order of authors, after the cut-off | #274 |
+| @kangtegong | Consent to joint first authorship, and the form of the note on the title page | #274 |
+| Maintainer | The final author list, after the cut-off (the order is decided) | #274 |
 | @Yusyer174 | The offer of 19 December (major contributors, Methodology), and the §9 entry for #414 | #274 |
 | @jay23606 | The second build from a clean clone | #345 |
 | Everyone on the list | Reading the frozen text and approving it | #342 |

@@ -36,7 +36,6 @@ Legend: [x] done · [ ] open · [~] partly done · **(O)** needs the owner's dec
 - [x] RT-SWAP-V1 (PR #353) is described in §5 RQ5 (C18), with the B1 no-leak analysis.
 - [x] The TextCraft unit-to-target map is released with this draft, with anonymised targets (M4).
 - [x] @Yusyer174 confirmed the lines for #370, #374 and #375 (2026-12-14, #274); @kangtegong and @2018cx named their #370 work there on 2026-12-19.
-- [ ] @Yusyer174 has answered the offer of 2026-12-19 in #274 (group 2, third; Methodology, supporting).
 - [ ] The co-authors have checked the changes of 2026-12-13 (review log, D1–D21).
 - [x] The unpublished predecessor programs that measured zero units are disclosed (§4, §9, Appendix H, `data/stopped_programs.csv`); the maintainer decided this on 2026-12-17.
 
@@ -60,7 +59,10 @@ Legend: [x] done · [ ] open · [~] partly done · **(O)** needs the owner's dec
 ## Authorship and community
 
 - [x] Contributor audit (`authorship/contributor_audit.md`).
-- [ ] **(O)** Author list and order, confirmed by the maintainer after the cut-off.
+- [x] Order of authors, decided by the maintainer on 2026-12-20: Krzysztof Teodorowski and Minchul Kang (kangtegong) as joint first authors with equal contribution, then Xiao Cui (2018cx), then Yus-Builds (Yusyer174), then everyone else by AUTHORSHIP.md §3.
+- [ ] Minchul Kang's consent to joint first authorship and to the note on the title page (#274).
+- [ ] Yus-Builds's answer to the offer of 2026-12-19 (group 2 with Methodology, supporting, or group 3; #274).
+- [ ] **(O)** Final author list, confirmed by the maintainer after the cut-off; contributions merged before it can add authors.
 - [x] The "major contributor" question of 2018cx: decided by the maintainer on 2026-12-19 (group 2, #274).
 - [x] Paramesh-Aennam: acknowledgement, decided by the maintainer on 2026-12-19; authorship stays open if B01 is completed and validated before the cut-off (#274).
 - [x] The maintainer's credited name and affiliation: Krzysztof Teodorowski, Independent Researcher (2026-12-12).

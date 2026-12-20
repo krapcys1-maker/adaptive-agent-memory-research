@@ -254,6 +254,7 @@ change was made. No co-author has reviewed these changes yet.
 | Y51 | The same review: in 149 of the 285 games a shown example had the same object and destination. | The four claims apart for the 149 and the other 136 games, chosen after the results, in a table in §5. Claim 4 on Qwen3-4B and claim 3 on Qwen3.5-9B are not shown in the 136. C30 is narrowed and the limitations say it. The text also says that no difference between the two groups is shown. | `scripts/confirm_games.py`; 05, 07; C30 | fixed |
 | Y52 | §9 named sections by the numbers of the files, which differ from the numbers in the PDF. | Replaced by references. | 09 | fixed |
 | Y53 | A review of the changes of Y50 and Y51 (Opus) recomputed every number and found all of them right, but 5 important and 7 minor points: a sentence in RQ2 that was no longer true, "not shown" without the 98.75% level, "same task" for a label of object and destination, the cut-off answers of Qwen3.5-9B, the invalid answers missing from the limitations, weak tests. | All corrected. | 01, 05, 07; C30; tests | fixed |
+| Y54 | A review of the order of authors (Opus): the rule on shared first place came after the results and did not say so; unused work was named beside used work; #480 and #481 were missing in §9; the audit held decided questions as open; "two claims are not shown" was true of one model each. | All corrected; §9 and AUTHORSHIP.md state when the rules on the order were added. | 01, 05, 07, 09, 10; audit | fixed |
 
 ## Summary
 
@@ -272,7 +273,7 @@ H5–H8, from the review of §5 in #344, resolved).
 
 Comparison with the released data: 21 rows (D1–D21), 20 fixed and 1 partly (D19).
 
-Second audit: 53 rows (Y1–Y53), fixed except the part of Y33 that waits for §6. Y14 to Y53 were added later.
+Second audit: 54 rows (Y1–Y54), fixed except the part of Y33 that waits for §6. Y14 to Y54 were added later.
 
 After the merge of #391 (@kangtegong, issue #376), Appendix B2 gained the difference between heating and the other types
 (`pooled/gap/*`), marked as added after the results were seen. The numbers were computed twice, by the contributor's

@@ -1,22 +1,26 @@
 \section{Author contributions (CRediT)}
 \label{sec:credit}
 \ownerdecision{This section is a PROPOSAL generated from the contributor audit
-(\texttt{paper/preprint-1/authorship/contributor\_audit.md}). The author list, its order and every role must be
-confirmed by the maintainer after the cut-off announced in the project's status thread \rec{84}, and each person must accept their entry, choose
+(\texttt{paper/preprint-1/authorship/contributor\_audit.md}). The maintainer decided the order
+on 2026-12-20; the list stays open until the cut-off announced in the project's status thread \rec{84}, and each person must accept their entry, choose
 the name they are credited under, and may decline authorship in favour of an acknowledgement.}
+
+\textbf{Krzysztof Teodorowski and Minchul Kang contributed equally and are joint first authors} \pending{Minchul Kang's consent}.
+Minchul Kang designed and analysed the place test \rec{357}. The arm with one sentence about usual places came from their failure
+analysis (\rec{384}); they wrote its plan and analysed it on Qwen3.5-9B (\rec{404}, \rec{447}, \rec{457}). They ran every Qwen3.5-9B
+experiment of this report except the confirmation on 285 games, and SYNTAX-V1 on Qwen3-4B (\rec{427}, \rec{469}; tune run on
+Qwen3.5-9B, \rec{459}). Without their runs this report would have only that confirmation for a second open model. They also lead
+the revision of Sections~\ref{sec:placebo} and~\ref{sec:failures} \pending{their changes, announced for 26 December}.
+
+The rules for the order of authors were completed on 19 and 20 December 2026, after the results in this report were known; the
+rules on who qualifies as an author did not change.
 
 \begin{itemize}
   \item \textbf{Krzysztof Teodorowski (@krapcys1-maker, maintainer)}, Independent Researcher: Conceptualization (lead), Methodology (lead),
   Software (lead), Investigation (lead), Resources, Data curation, Formal analysis, Supervision, Project administration,
   Funding acquisition (API budget), Writing -- review \& editing.
-  \item \textbf{Xiao Cui (@2018cx)}, University of Science and Technology of China (as declared by the contributor
-  in the report's scope thread \rec{274}, who accepted authorship and confirmed these roles on 2026-12-09); major
-  contributor (group 2 of AUTHORSHIP.md, second, decided by the maintainer on 2026-12-19): Investigation (supporting; validated cell B03, sensitivity class),
-  Formal analysis (V5B per-task re-analysis, used in the report to show where the gain came from, and placebo-versus-none by task, \rec{239}, \rec{242}), Validation
-  (V5B action-format counter and mixed-retry scoring audits, \rec{240}, \rec{241}; independent re-check of the V5B
-  retrieval and rendering parity certificate, \rec{280}; hand check of the failure tags on ten B03 episodes, \rec{370}), Writing -- review \& editing \ownerdecision{for every author who reviews the final draft}.
-  \item \textbf{Minchul Kang (@kangtegong)}, Korea University (as declared by the contributor in \rec{274}); major
-  contributor (group 2 of AUTHORSHIP.md, decided by the maintainer on 2026-12-19):
+  \item \textbf{Minchul Kang (@kangtegong)}, Korea University (as declared by the contributor in \rec{274}); joint first
+  author with the maintainer (decided by the maintainer on 2026-12-20):
   Methodology (lead; the design of the place test with its hidden and changed places and its plan, \rec{357}; the design
   of the \texttt{rule\_places} arm and its plan, \rec{404}, also used in the lab's Qwen3-4B run, \rec{430}), Software
   (lead; the builder and runner of that test, with its tests and place table, \rec{390}; the place lists and the runner
@@ -25,7 +29,7 @@ the name they are credited under, and may decline authorship in favour of an ack
   episodes, \rec{448}; TextCraft \rec{427} on Qwen3-4B, 4{,}064 episodes, \rec{469}, and the Qwen3.5-9B tune run,
   \rec{459}), Formal analysis (lead; the analysis and replay of \rec{404}; supporting: the analysis and replay of
   \rec{403} and \rec{448}), Writing -- original draft (supporting; \rec{357} and \rec{409} in the registers, Section~\ref{sec:limitations}
-  and the list of records, \rec{450}; \rec{403}, \rec{404} and \rec{448} in Sections~\ref{sec:results}, \ref{sec:discussion} and~\ref{sec:limitations}, \rec{458}), Resources
+  and the list of records, \rec{450}; \rec{403}, \rec{404} and \rec{448} in Sections~\ref{sec:results}, \ref{sec:discussion} and~\ref{sec:limitations}, \rec{458}; SYNTAX-V1 in the text, \rec{481}), Resources
   (two RTX 3090 cards, more than 14{,}400 episodes),
   Investigation (lead; the repeat of RULE-V2 on Qwen3.5-9B, 1{,}800 episodes, \rec{399}; the direct place test on
   both Qwen models, 3{,}000 episodes, \rec{431}; the relevance test on Qwen3.5-9B, 1{,}200 episodes, \rec{434}), Investigation (supporting; validated reference cell B07, \rec{298}), Validation (independent CPU re-check of the W2
@@ -39,6 +43,13 @@ the name they are credited under, and may decline authorship in favour of an ack
   The roles added on 2026-12-19 are those the contributor listed in \rec{274} that day, where they also confirmed the \rec{370} entry.
   The contributor confirmed the roles added on 2026-12-14 in \rec{274} and asked there for the writing role. The
   \rec{399} entry was confirmed there on 2026-12-15, and the roles for \rec{357} and \rec{409} on 2026-12-16.
+  \item \textbf{Xiao Cui (@2018cx)}, University of Science and Technology of China (as declared by the contributor
+  in the report's scope thread \rec{274}, who accepted authorship and confirmed these roles on 2026-12-09); major
+  contributor (group 2 of AUTHORSHIP.md, decided by the maintainer on 2026-12-19; first in that group and third author since 2026-12-20): Investigation (supporting; validated cell B03, sensitivity class),
+  Formal analysis (V5B per-task re-analysis, used in the report to show where the gain came from, and placebo-versus-none by task, \rec{239}, \rec{242}), Validation
+  (V5B action-format counter and mixed-retry scoring audits, \rec{240}, \rec{241}; independent re-check of the V5B
+  retrieval and rendering parity certificate, \rec{280}; hand check of the failure tags on ten B03 episodes, \rec{370}), Writing -- review \& editing (edits to Section~\ref{sec:results}
+  and to the discussion of the released package, \rec{480}) \ownerdecision{\rec{480} to be confirmed by the contributor; the role goes to every author who reviews the final draft}.
   \item \textbf{Yus-Builds (@Yusyer174)}, no affiliation (accepted authorship and confirmed these roles on 2026-12-10 in \rec{274}): Validation (independent re-computation of the side-run
   statistics and of the V5B/V6 final intervals with floor-plan clustering, \rec{283}, \rec{288}, \rec{303}; two rounding errors
   found and corrected by erratum; independent re-computation of all 24 published comparisons of HARD-V1, COMPOUND-V1B,
@@ -46,7 +57,7 @@ the name they are credited under, and may decline authorship in favour of an ack
   \ownerdecision{entry added on 2026-12-19, to be confirmed by the contributor}; preparation of the hand check of the failure tags, \rec{370}), Formal analysis (supporting; identifiability limits of the sequential interim
   contrasts, \rec{316}), Software (supporting; the two random-walkthrough controls used in the relevance test,
   \rec{332}, \rec{373}; the second is also the fourth arm of the confirmation in Section~\ref{sec:confirm}).
-  \ownerdecision{On 2026-12-19 the maintainer offered a place among the major contributors, third in group 2, with Methodology
+  \ownerdecision{On 2026-12-19 the maintainer offered a place among the major contributors, after Xiao Cui, with Methodology
   (supporting) for the two controls; waiting for the contributor's answer in \rec{274}.} Section~\ref{sec:failures} uses the contributor's failure-tag rules (\rec{333}).
   % DECIDED, 2026-12-14: @Yusyer174 confirmed the #370, #374 and #375 entries in #274 and declined the CRediT role
   % "Software (supporting)" for #333. On 2026-12-16 the contributor accepted it for #332 and #373. This is no approval of the full text, the
