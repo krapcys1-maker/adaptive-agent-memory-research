@@ -1,0 +1,100 @@
+$ python data/contrib/kangtegong-format-466-2026-12/counts.py
+| run | steps | condition | episodes | steps per episode | untagged: per episode / per step | cut: per episode / per step | refused: per episode / per step |
+|---|---:|---|---:|---:|---:|---:|---:|
+| V5B, Qwen3-4B | 50 | none | 201 | 37.0 | 0.50 / 0.013 | 1.31 / 0.035 | 4.98 / 0.135 |
+| V5B, Qwen3-4B | 50 | placebo | 201 | 38.3 | 2.37 / 0.062 | 1.37 / 0.036 | 7.44 / 0.194 |
+| V5B, Qwen3-4B | 50 | retrieved_task | 201 | 28.3 | 1.39 / 0.049 | 1.79 / 0.063 | 7.51 / 0.266 |
+| V5B, Qwen3-4B | 50 | mismatched_type | 201 | 36.7 | 1.83 / 0.050 | 1.69 / 0.046 | 8.00 / 0.218 |
+| V6, Qwen3-4B | 50 | none | 300 | 35.3 | 0.45 / 0.013 | 1.43 / 0.040 | 4.68 / 0.133 |
+| V6, Qwen3-4B | 50 | placebo | 300 | 36.6 | 1.93 / 0.053 | 1.44 / 0.039 | 7.22 / 0.197 |
+| V6, Qwen3-4B | 50 | retrieved_task | 300 | 28.5 | 1.43 / 0.050 | 1.92 / 0.067 | 9.19 / 0.322 |
+| V6, Qwen3-4B | 50 | retrieved_steps | 300 | 28.9 | 1.43 / 0.049 | 2.17 / 0.075 | 7.83 / 0.271 |
+| V6, Qwen3-4B | 50 | retrieved_plan | 300 | 31.8 | 3.00 / 0.095 | 1.38 / 0.043 | 6.78 / 0.214 |
+| W2, Qwen3-4B | 50 | none | 206 | 34.6 | 0.39 / 0.011 | 3.11 / 0.090 | 8.17 / 0.236 |
+| W2, Qwen3-4B | 50 | placebo | 206 | 35.1 | 1.96 / 0.056 | 3.47 / 0.099 | 9.74 / 0.278 |
+| W2, Qwen3-4B | 50 | experience_memory | 206 | 31.7 | 1.66 / 0.052 | 3.66 / 0.116 | 11.35 / 0.358 |
+| #409, Qwen3-4B | 20 | placebo | 300 | 17.8 | 0.82 / 0.046 | 0.39 / 0.022 | 1.93 / 0.108 |
+| #409, Qwen3-4B | 20 | retrieved_task | 300 | 15.0 | 0.59 / 0.039 | 0.77 / 0.051 | 2.79 / 0.186 |
+| #409, Qwen3-4B | 20 | random_other_type | 300 | 17.9 | 0.69 / 0.038 | 0.69 / 0.039 | 2.38 / 0.133 |
+| #409, Qwen3-4B | 20 | random_same_type | 300 | 16.6 | 0.55 / 0.033 | 0.86 / 0.052 | 2.61 / 0.157 |
+| 285 games, Qwen3-4B | 50 | none | 855 | 32.2 | – | 1.12 / 0.035 | 4.46 / 0.139 |
+| 285 games, Qwen3-4B | 50 | placebo | 855 | 32.7 | – | 1.05 / 0.032 | 6.07 / 0.186 |
+| 285 games, Qwen3-4B | 50 | retrieved_task | 855 | 25.1 | – | 1.32 / 0.053 | 7.03 / 0.280 |
+| 285 games, Qwen3-4B | 50 | random_same_type | 855 | 30.3 | – | 1.65 / 0.055 | 7.90 / 0.261 |
+| 285 games, Qwen3.5-9B | 50 | none | 855 | 28.3 | – | 2.48 / 0.088 | 3.29 / 0.116 |
+| 285 games, Qwen3.5-9B | 50 | placebo | 855 | 27.5 | – | 2.71 / 0.099 | 3.81 / 0.139 |
+| 285 games, Qwen3.5-9B | 50 | retrieved_task | 855 | 16.5 | – | 1.58 / 0.096 | 2.43 / 0.147 |
+| 285 games, Qwen3.5-9B | 50 | random_same_type | 855 | 19.2 | – | 2.03 / 0.106 | 2.96 / 0.154 |
+| RULE-V2, Qwen3-4B, seeds 0-2 | 50 | none | 900 | 35.8 | 0.44 / 0.012 | 1.56 / 0.044 | 4.93 / 0.138 |
+| RULE-V2, Qwen3-4B, seeds 0-2 | 50 | placebo | 900 | 36.3 | 2.21 / 0.061 | 1.40 / 0.039 | 6.94 / 0.191 |
+| RULE-V2, Qwen3-4B, seeds 0-2 | 50 | retrieved_task | 900 | 28.0 | 1.35 / 0.048 | 1.91 / 0.068 | 8.34 / 0.297 |
+| RULE-V2, Qwen3-4B, seeds 0-2 | 50 | retrieved_self | 300 | 30.7 | 1.37 / 0.045 | 2.09 / 0.068 | 8.64 / 0.282 |
+| RULE-V2, Qwen3-4B, seeds 0-2 | 50 | type_rule | 900 | 32.9 | 3.60 / 0.110 | 1.62 / 0.049 | 7.79 / 0.237 |
+| RULE-V2, Qwen3-4B, seeds 0-2 | 50 | type_rule_bare | 300 | 32.6 | 2.39 / 0.073 | 1.39 / 0.043 | 6.27 / 0.192 |
+| RULE-V2, Qwen3.5-9B, seeds 0-2 | 50 | none | 900 | 31.1 | 0.00 / 0.000 | 3.31 / 0.107 | 4.24 / 0.136 |
+| RULE-V2, Qwen3.5-9B, seeds 0-2 | 50 | placebo | 900 | 31.3 | 0.00 / 0.000 | 3.57 / 0.114 | 4.82 / 0.154 |
+| RULE-V2, Qwen3.5-9B, seeds 0-2 | 50 | retrieved_task | 900 | 19.1 | 0.01 / 0.000 | 2.60 / 0.136 | 3.88 / 0.203 |
+| RULE-V2, Qwen3.5-9B, seeds 0-2 | 50 | retrieved_self | 300 | 24.8 | 0.01 / 0.000 | 3.12 / 0.126 | 4.76 / 0.192 |
+| RULE-V2, Qwen3.5-9B, seeds 0-2 | 50 | type_rule | 900 | 24.8 | 0.01 / 0.000 | 3.12 / 0.126 | 4.49 / 0.181 |
+| RULE-V2, Qwen3.5-9B, seeds 0-2 | 50 | type_rule_bare | 300 | 25.2 | 0.00 / 0.000 | 3.64 / 0.145 | 4.74 / 0.188 |
+
+$ python data/contrib/kangtegong-format-466-2026-12/wasted_steps.py
+| run | games | placebo − none | extra wasted steps per game | games the extra steps could cost | share |
+|---|---:|---:|---:|---:|---:|
+| V5B | 201 | -0.060 (-12 games) | 2.54 | 3 | 0.015 |
+| V6 | 300 | -0.057 (-17 games) | 2.01 | 4 | 0.013 |
+| W2 | 206 | -0.063 (-13 games) | 2.90 | 7 | 0.034 |
+| RULE-V2 seed 0 | 300 | -0.010 (-3 games) | 2.45 | 3 | 0.010 |
+| RULE-V2 seeds 1-2 | 600 | -0.018 (-11 games) | 2.17 | 3 | 0.005 |
+| all | 1607 | -0.035 (-56 games) | 2.33 | 20 | 0.012 |
+
+$ python data/contrib/kangtegong-format-466-2026-12/copies.py
+
+## All games
+
+| model | condition | episodes | refused: per episode / per step | named: per episode | copy own walkthroughs: per episode (share of named) | copy retrieved_task's walkthroughs: per episode (share) | same form as own: per episode (share) | same form as retrieved_task's: per episode (share) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3-4B | none | 900 | 4.93 / 0.138 | 2.93 | – | 0.24 (8.1%) | – | 0.58 (19.7%) |
+| Qwen3-4B | placebo | 900 | 6.94 / 0.191 | 3.27 | – | 0.26 (8.1%) | – | 0.52 (16.0%) |
+| Qwen3-4B | type_rule_bare | 300 | 6.27 / 0.192 | 2.47 | – | 0.32 (13.0%) | – | 0.56 (22.8%) |
+| Qwen3-4B | type_rule | 900 | 7.79 / 0.237 | 2.55 | – | 0.39 (15.5%) | – | 0.66 (25.8%) |
+| Qwen3-4B | retrieved_self | 300 | 8.64 / 0.282 | 5.17 | 1.63 (31.6%) | 0.81 (15.6%) | 2.12 (41.1%) | 1.29 (25.0%) |
+| Qwen3-4B | retrieved_task | 900 | 8.34 / 0.297 | 5.01 | 1.52 (30.3%) | 1.52 (30.3%) | 2.29 (45.8%) | 2.29 (45.8%) |
+| Qwen3.5-9B | none | 900 | 4.24 / 0.136 | 0.94 | – | 0.16 (17.2%) | – | 0.27 (28.6%) |
+| Qwen3.5-9B | placebo | 900 | 4.82 / 0.154 | 1.15 | – | 0.14 (11.8%) | – | 0.26 (22.3%) |
+| Qwen3.5-9B | type_rule_bare | 300 | 4.74 / 0.188 | 1.13 | – | 0.32 (28.0%) | – | 0.42 (37.2%) |
+| Qwen3.5-9B | type_rule | 900 | 4.49 / 0.181 | 1.34 | – | 0.20 (14.9%) | – | 0.33 (24.6%) |
+| Qwen3.5-9B | retrieved_self | 300 | 4.76 / 0.192 | 1.53 | 0.72 (47.3%) | 0.53 (34.6%) | 0.89 (58.2%) | 0.70 (45.5%) |
+| Qwen3.5-9B | retrieved_task | 900 | 3.88 / 0.203 | 1.25 | 0.55 (44.1%) | 0.55 (44.1%) | 0.68 (54.3%) | 0.68 (54.3%) |
+
+## Two-object games only
+
+| model | condition | episodes | refused: per episode / per step | named: per episode | copy own walkthroughs: per episode (share of named) | copy retrieved_task's walkthroughs: per episode (share) | same form as own: per episode (share) | same form as retrieved_task's: per episode (share) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3-4B | none | 159 | 12.13 / 0.288 | 6.55 | – | 0.79 (12.0%) | – | 1.77 (27.0%) |
+| Qwen3-4B | placebo | 159 | 14.29 / 0.335 | 6.38 | – | 0.87 (13.6%) | – | 1.70 (26.7%) |
+| Qwen3-4B | type_rule_bare | 53 | 13.13 / 0.319 | 5.79 | – | 0.60 (10.4%) | – | 1.64 (28.3%) |
+| Qwen3-4B | type_rule | 159 | 17.26 / 0.390 | 6.67 | – | 1.11 (16.7%) | – | 2.13 (32.0%) |
+| Qwen3-4B | retrieved_self | 53 | 18.09 / 0.424 | 9.72 | 3.89 (40.0%) | 1.17 (12.0%) | 4.64 (47.8%) | 2.08 (21.4%) |
+| Qwen3-4B | retrieved_task | 159 | 17.48 / 0.422 | 9.33 | 1.56 (16.7%) | 1.56 (16.7%) | 2.94 (31.5%) | 2.94 (31.5%) |
+| Qwen3.5-9B | none | 159 | 3.07 / 0.143 | 0.99 | – | 0.16 (16.5%) | – | 0.37 (37.3%) |
+| Qwen3.5-9B | placebo | 159 | 3.23 / 0.150 | 0.94 | – | 0.15 (16.0%) | – | 0.28 (29.3%) |
+| Qwen3.5-9B | type_rule_bare | 53 | 3.77 / 0.174 | 0.94 | – | 0.25 (26.0%) | – | 0.34 (36.0%) |
+| Qwen3.5-9B | type_rule | 159 | 3.02 / 0.145 | 0.97 | – | 0.11 (11.0%) | – | 0.30 (30.3%) |
+| Qwen3.5-9B | retrieved_self | 53 | 3.09 / 0.159 | 1.34 | 0.57 (42.3%) | 0.49 (36.6%) | 0.68 (50.7%) | 0.66 (49.3%) |
+| Qwen3.5-9B | retrieved_task | 159 | 2.74 / 0.141 | 0.98 | 0.32 (32.7%) | 0.32 (32.7%) | 0.44 (44.9%) | 0.44 (44.9%) |
+
+## Paired by game and seed: retrieved_task minus another condition, per episode
+
+| model | games × seeds | against | named refused | exact copies | same form |
+|---|---:|---|---:|---:|---:|
+| Qwen3-4B | 900 | none | +2.08 [+1.42, +2.75] | +1.28 [+0.71, +1.85] | +1.71 [+1.13, +2.30] |
+| Qwen3-4B | 900 | placebo | +1.74 [+1.10, +2.38] | +1.25 [+0.68, +1.82] | +1.77 [+1.19, +2.35] |
+| Qwen3-4B, two-object games | 159 | none | +2.79 [+1.01, +4.57] | +0.77 [+0.15, +1.40] | +1.17 [+0.22, +2.12] |
+| Qwen3-4B, two-object games | 159 | placebo | +2.95 [+1.33, +4.57] | +0.69 [+0.19, +1.20] | +1.23 [+0.49, +1.98] |
+| Qwen3.5-9B | 900 | none | +0.31 [-0.01, +0.63] | +0.39 [+0.19, +0.59] | +0.41 [+0.20, +0.62] |
+| Qwen3.5-9B | 900 | placebo | +0.10 [-0.23, +0.44] | +0.42 [+0.23, +0.60] | +0.42 [+0.23, +0.61] |
+| Qwen3.5-9B, two-object games | 159 | none | -0.01 [-0.41, +0.38] | +0.16 [-0.10, +0.41] | +0.07 [-0.15, +0.29] |
+| Qwen3.5-9B, two-object games | 159 | placebo | +0.04 [-0.38, +0.45] | +0.17 [-0.08, +0.42] | +0.16 [-0.10, +0.43] |
+
+8400 episodes; 0 whose replay differs from the record
