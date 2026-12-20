@@ -73,7 +73,6 @@ about the order of authors. Details are in
 
 | Who | What | Where |
 |---|---|---|
-| @kangtegong | Consent to joint first authorship, and the form of the note on the title page | #274 |
 | Maintainer | The final author list, after the cut-off (the order is decided) | #274 |
 | @Yusyer174 | The offer of 19 December (major contributors, Methodology), and the §9 entry for #414 | #274 |
 | @jay23606 | The second build from a clean clone | #345 |

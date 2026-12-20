@@ -59,7 +59,8 @@ The order follows AUTHORSHIP.md §3:
    - Krzysztof Teodorowski (krapcys1-maker, the maintainer), Independent Researcher (supplied by the maintainer on 2026-12-12).
    - Minchul Kang (kangtegong), Korea University. Decided on 2026-12-19 as the first major contributor in reply to the request in #274
      (designed #357 and #404, wrote their analyses, drafted parts of §5–§7), and on 2026-12-20 as joint first author.
-     Also SYNTAX-V1 on Qwen3-4B (#469), its text (#481), and the lead on §6. **Waiting for their consent.**
+     Also SYNTAX-V1 on Qwen3-4B (#469), its text (#481), and the lead on §6. **Accepted** on 2026-12-20, with the
+     note as worded ([#274 comment](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/274#issuecomment-7884351109)); the approval of the frozen text is still to come.
 2. **Major contributors**, ordered by the size of their contribution (rule added to AUTHORSHIP.md §3 on 2026-12-19):
    - Xiao Cui (2018cx): decided by the maintainer on 2026-12-19 in reply to the request in #274 (the V5B task-type
      analysis of #239, which the report uses to explain where the gain came from). First in this group and third author; the place on the list is the one given on 2026-12-19.

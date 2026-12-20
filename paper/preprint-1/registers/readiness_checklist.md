@@ -60,7 +60,7 @@ Legend: [x] done · [ ] open · [~] partly done · **(O)** needs the owner's dec
 
 - [x] Contributor audit (`authorship/contributor_audit.md`).
 - [x] Order of authors, decided by the maintainer on 2026-12-20: Krzysztof Teodorowski and Minchul Kang (kangtegong) as joint first authors with equal contribution, then Xiao Cui (2018cx), then Yus-Builds (Yusyer174), then everyone else by AUTHORSHIP.md §3.
-- [ ] Minchul Kang's consent to joint first authorship and to the note on the title page (#274).
+- [x] Minchul Kang's consent to joint first authorship and to the note on the title page (given on 2026-12-20, [#274 comment](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/274#issuecomment-7884351109)). The approval of the frozen text is a separate step.
 - [ ] Yus-Builds's answer to the offer of 2026-12-19 (group 2 with Methodology, supporting, or group 3; #274).
 - [ ] **(O)** Final author list, confirmed by the maintainer after the cut-off; contributions merged before it can add authors.
 - [x] The "major contributor" question of 2018cx: decided by the maintainer on 2026-12-19 (group 2, #274).
