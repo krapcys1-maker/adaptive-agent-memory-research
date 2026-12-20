@@ -82,7 +82,11 @@ walkthroughs, RULE-V2's three seeds on Qwen3-4B gave \ev{Fmt/four/none/untagged/
 memory, \ev{Fmt/four/placebo/untagged/ep} with the placebo and \ev{Fmt/four/rt/untagged/ep} with walkthroughs. For missing
 tags, then, the contrast against no memory works against the memory, and the walkthroughs break the format less often
 than the placebo. Qwen3.5-9B left out the tag in no condition (at most \ev{Fmt/nine/untagged/max/ep} per episode), showed
-no placebo harm and had the largest gain over no memory, so its gain cannot come from fewer broken answers. The wasted
+no placebo harm and had the largest gain over no memory, so its gain cannot come from fewer answers without a tag. Its cut
+answers need their own reading, because the order depends on the count: without memory it had more of them per episode
+than with walkthroughs (\ev{Fmt/nine/none/cut/ep} against \ev{Fmt/nine/rt/cut/ep}) but fewer per step
+(\ev{Fmt/nine/none/cut/step} against \ev{Fmt/nine/rt/cut/step}), since its episodes with walkthroughs are shorter
+(\ev{Fmt/nine/rt/steps} against \ev{Fmt/nine/none/steps} steps). The wasted
 steps explain only part of the placebo harm. Over V5B, V6, W2 and RULE-V2 (\ev{Waste/n} games of Qwen3-4B) the placebo lost
 \ev{Waste/lost} games that no memory won and won \ev{Waste/gained} that no memory lost. Had each of its extra untagged or
 cut answers only cost a step, about \ev{Waste/past} wins without memory would have passed the step limit, \ev{Waste/share}\%
