@@ -23,23 +23,23 @@ every step ([2607.10608](https://arxiv.org/abs/2607.10608)). We found no such te
 | `retrieved_first5` | two solved bank games with the most similar goal | the prompt of `none` |
 | `retrieved_task` | the same two examples | the same two examples |
 
-The agent always sees its own earlier actions and observations. So from step 6 the only difference is the block of examples.
+The agent always sees its own earlier actions and observations. So from step 6, for the same history, the only difference is the block of examples.
 
-**Why five?** In two earlier runs, the agent with examples held the right object after five steps in 133 and 139 of 300 games, and had
-won only 36 and 34. So the cut falls where about half of the searches are over and most of the later work is still to do.
+**Why five?** In two earlier runs, the agent with examples had picked up the right kind of object by step five in 133 and 139 of 300 games,
+and had won only 36 and 34. So the cut falls where about half of the searches are over and most of the later work is still to do.
 The number was chosen from runs on these same games, not from this test.
 
 The 300 RULE-V2 games, 50 steps, Qwen3-4B-Instruct-2507-FP8, all settings as in [SHORT_PLAN](SHORT_PLAN.md). No tested game and
 none of its family is in the bank. These are games of the training split. No `valid_unseen` game is used.
 
-- **Round 1:** every game once in all three conditions, 900 episodes in one mixed order.
+- **Round 1:** every game once in all three conditions, 900 episodes in one mixed order. It alone gives the answer and all tables.
 - **Round 2:** the two conditions with examples once more, in the same order of games, with new sampling seeds. It is played as far as the
-  rented time allows. The end is set by the clock and the cost; nobody looks at wins before it.
+  rented time allows; nobody looks at wins before the end. It adds one more estimate and no verdict. The reason: how far it gets depends
+  on how long round 1 took, and won games are shorter.
 
 ## Two tests, fixed now
 
-Both use games won within 50 steps and share a 5% error, so each interval has a 97.5% level. The unit is the game. A second play is
-averaged with the first. We take the wider of two intervals: games as independent, and games clustered by floor plan.
+Both use games won within 50 steps and share a 5% error, so each interval has a 97.5% level. The unit is the game. We take the wider of two intervals: games as independent, and games clustered by floor plan.
 
 1. **Are five steps enough?** `retrieved_first5` − `retrieved_task`. Enough if the whole interval is above **−8 points**. Worse if it is
    not enough and lies wholly below 0. Otherwise open.
@@ -49,8 +49,8 @@ averaged with the first. We take the wider of two intervals: games as independen
 |---|---|---|---|
 | enough | yes | five steps are enough | repeat on another model and on other games before it becomes advice |
 | enough | no | little is lost, but no gain over no memory was shown | change nothing |
-| worse | yes | part of the gain comes early, part needs the examples later | next: show them again when the object is in hand |
-| worse | no | the examples are needed after step five | keep them in every step |
+| worse | yes | five steps help, but less than every step | next: show them again when the object is in hand |
+| worse | no | five steps are worse than every step, and no gain over no memory was shown | keep them in every step |
 | open | yes | the first steps help; enough or not is open | keep them in every step, report the estimate |
 | open | no | this run cannot tell | report it, change nothing |
 
@@ -61,8 +61,8 @@ report always gives the estimate and the interval next to the word.
 result, or if round 1 is not complete. An incomplete round 1 can be continued later with the same code, model and server version.
 
 **Always reported, descriptive:** all pairs at 20 and 50 steps, results by task type, tokens per game and per win, format errors, and
-the results of games in which the object was or was not in hand at step five. Until then the two conditions with examples have the same prompt,
-so this split is fair between them. It is not fair against `none`.
+the results of games in which the object had or had not been picked up by step five (it may have been put down again). Until then the two
+conditions with examples build the prompt in the same way, so this split is fair between them. It is not fair against `none`.
 
 ## Predictions
 
@@ -78,18 +78,19 @@ We do not trust our own view much. It also has an awkward result: at −4 points
 
 ## Power
 
-Standard errors from pairs of conditions in three earlier runs of this model on these games (`python first_steps_analysis.py power`).
+Approximate, for each test on its own, with an assumed standard error of 3.3 points. That is the typical error of examples − no memory
+in four earlier runs of this model on these games (`python first_steps_analysis.py power`).
 
-| True difference, test 1 | one round: enough / worse | two rounds: enough / worse |
+| True difference, test 1 | "enough" | "worse" |
 |---:|---:|---:|
-| −12 | 0.00 / 0.92 | 0.00 / 0.99 |
-| −8 | 0.01 / 0.57 | 0.01 / 0.76 |
-| −4 | 0.15 / 0.15 | 0.22 / 0.22 |
-| 0 | 0.57 / 0.01 | 0.76 / 0.01 |
-| +3 | 0.86 / 0.00 | 0.97 / 0.00 |
+| −12 | 0.00 | 0.92 |
+| −8 | 0.01 | 0.57 |
+| −4 | 0.15 | 0.15 |
+| 0 | 0.57 | 0.01 |
+| +3 | 0.86 | 0.00 |
 
-Test 2 shows a true gain of 8 points with 0.57 (one round) or 0.70 (two), and 12 points with 0.92 or 0.97. The run separates
-"nothing is lost" from "all is lost". It is weak in between.
+Test 2 shows a true gain of 8 points with 0.57 and of 12 points with 0.92. So a loss of the whole gain would usually be seen. A small loss, or
+none, will often stay open. This is a small study for a machine that is already rented, not a final answer.
 
 ## What could fool us
 

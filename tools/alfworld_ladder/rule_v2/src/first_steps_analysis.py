@@ -34,9 +34,9 @@ SETTINGS = {"prompt": "v6", "max_steps": LATE, "t_star": EARLY, "model": "Qwen/Q
             "temperature": 0.7, "max_tokens": 2048, "min_tokens": 8}
 ROWS = {("enough", True): "five steps with the examples are enough, and the examples help",
         ("enough", False): "five steps with the examples lose little, but a gain over no memory was not shown",
-        ("worse", True): "the examples help from the first steps alone, but less than in every step",
-        ("worse", False): "the examples are needed after step five",
-        ("open", True): "the examples help from the first steps alone; whether that is enough is open",
+        ("worse", True): "five steps with the examples help, but less than in every step",
+        ("worse", False): "five steps with the examples are worse than every step; no gain over no memory was shown",
+        ("open", True): "five steps with the examples help; whether that is enough is open",
         ("open", False): "this run cannot tell"}
 
 
@@ -80,18 +80,10 @@ def plays(recs: list, limit: int) -> dict:
     return out
 
 
-def pairs(w: dict, a: str, b: str) -> dict:
-    """game -> mean of a - b. With the examples in both arms the plays of a round are paired, and a round in which a game
-    has only one of them is left out. Against `none`, which has one play, the plays of `a` are averaged."""
-    out = {}
-    for t in w["first1~", NONE]:
-        if b == NONE:
-            v = [w[p, a][t] for p in ROUNDS if t in w[p, a]]
-            out[t] = sum(v) / len(v) - w["first1~", NONE][t]
-        else:
-            v = [w[p, a][t] - w[p, b][t] for p in ROUNDS if t in w[p, a] and t in w[p, b]]
-            out[t] = sum(v) / len(v)
-    return out
+def pairs(w: dict, a: str, b: str, prefix: str = "first1~") -> dict:
+    """game -> a - b in one round, for the games that have both."""
+    x, y = w[prefix, a], w[prefix, b]
+    return {t: x[t] - y[t] for t in x if t in y}
 
 
 def interval(d: dict, z: float) -> tuple:
@@ -111,14 +103,16 @@ def enough(ci: tuple) -> str:
 
 
 def analyse(recs: list, replay: list, card: dict, card_sha: str) -> dict:
+    """The answer and every table come from round 1, where each game counts once in each arm. Round 2 only adds an estimate:
+    how far it gets depends on how long the games of round 1 took, and won games are shorter."""
     check_records(recs, replay, card, card_sha)
     at = {T: plays(recs, T) for T in (EARLY, LATE)}
     late = at[LATE]
-    if len({frozenset(late["first1~", a]) for a in ARMS}) != 1 or not late["first1~", NONE]:
-        raise ValueError("round 1 needs all three arms of every game that is read")
+    games = set(late["first1~", NONE])
+    if any(set(late["first1~", a]) != games for a in ARMS) or len(games) < 2:
+        raise ValueError("round 1 needs all three arms of every game that is read, and at least two games")
     bad = [x for x in replay if not x["ok"]]
     out: dict = {"won": {p + a: {"games": len(late[p, a]), **{str(T): sum(at[T][p, a].values()) for T in at}} for p, a in late},
-                 "games_with_a_second_pair": len(late["first2~", NEW].keys() & late["first2~", FULL].keys()),
                  "replay": {"episodes": len(replay), "not_reproduced": len(bad)}}
     known = interval(pairs(at[EARLY], FULL, NONE), Z95)
     one, two = interval(pairs(late, NEW, FULL), Z2), interval(pairs(late, NEW, NONE), Z2)
@@ -129,24 +123,29 @@ def analyse(recs: list, replay: list, card: dict, card_sha: str) -> dict:
     out["answer"] = ROWS[enough(one[1:]), two[1] > 0] if valid else "not read: the known effect or the replay failed"
     out["descriptive_95"] = {f"{a} - {b}, {T} steps": shown(pairs(at[T], a, b), Z95)
                              for T in at for a, b in ((NEW, FULL), (NEW, NONE), (FULL, NONE))}
-    types = sorted({X.task_type(t) for t in late["first1~", NONE]})
-    rate = lambda w, a, keep: [sum(v for p in ROUNDS if (p, a) in w for t, v in w[p, a].items() if keep(p, t)),
-                               sum(1 for p in ROUNDS if (p, a) in w for t in w[p, a] if keep(p, t))]
-    out["won_and_played_by_type"] = {k: {str(T): {a: rate(at[T], a, lambda p, t: X.task_type(t) == k) for a in ARMS} for T in at}
-                                     for k in types}
+    again = pairs(late, NEW, FULL, "first2~")
+    if len(again) > 1:
+        first = pairs(late, NEW, FULL)
+        both = {t: (first[t] + again[t]) / 2 if t in again else first[t] for t in first}
+        out["round_2_no_verdict"] = {"round 2 alone, first five - every step, 50 steps": shown(again, Z95),
+                                     "both rounds, mean per game": shown(both, Z95)}
+
+    def rate(w: dict, arm: str, keep) -> list:
+        v = [x for t, x in w["first1~", arm].items() if keep(t)]
+        return [sum(v), len(v)]
+    out["won_and_played_by_type"] = {k: {str(T): {a: rate(at[T], a, lambda t: X.task_type(t) == k) for a in ARMS} for T in at}
+                                     for k in sorted(set(map(X.task_type, games)))}
     got = {(x["unit"], x["arm"]): x["target_pickup_step"] for x in replay}
-    held = lambda p, a, t: (got[p + t, a] or 99) <= SHOWN
-    out["won_and_played_by_object_in_hand_at_step_5"] = {
-        name: {a: rate(late, a, lambda p, t, a=a: held(p, a, t) is want) for a in ARMS}
+    out["won_and_played_by_object_picked_up_by_step_5"] = {     # picked up once; it may have been put down again
+        name: {a: rate(late, a, lambda t, a=a: ((got["first1~" + t, a] or 99) <= SHOWN) is want) for a in ARMS}
         for name, want in (("yes", True), ("no", False))}
     cost = {}
-    for a in ARMS:                                  # the two arms with examples: over both rounds
-        m = [r["metrics"] for r in recs if r["arm"] == a]
-        won = sum(x["won_step"] is not None for x in m)
-        steps = sum(x["steps"] for x in m)
-        cost[a] = {"plays": len(m), "tokens_per_play": round(sum(x["tokens"] for x in m) / len(m)),
+    for a in ARMS:
+        m = [r["metrics"] for r in recs if r["arm"] == a and prefix_of(r["unit"]) == "first1~"]
+        won, steps = sum(x["won_step"] is not None for x in m), sum(x["steps"] for x in m)
+        cost[a] = {"tokens_per_game": round(sum(x["tokens"] for x in m) / len(m)),
                    "tokens_per_win": round(sum(x["tokens"] for x in m) / won) if won else None,
-                   "steps_per_play": round(steps / len(m), 1),
+                   "steps_per_game": round(steps / len(m), 1),
                    **{k + "_per_step": round(sum(x[k] for x in m) / steps, 4)
                       for k in ("untagged_not_truncated", "truncated", "invalid_actions")}}
     out["cost_and_format"] = cost
@@ -154,16 +153,13 @@ def analyse(recs: list, replay: list, card: dict, card_sha: str) -> dict:
 
 
 def power() -> list:
-    """Normal approximation. Standard errors at 50 steps from pairs of arms of three earlier runs of Qwen3-4B on these games."""
-    n = NormalDist()
-    lines = []
-    for label, s1, s2 in (("one round", .033, .033), ("two rounds", .027, .029)):
-        lines.append(f"{label}, standard errors {s1} (test 1) and {s2} (test 2)")
-        for d in (-.12, -.08, -.04, 0., .03):
-            e, w = n.cdf((d + MARGIN) / s1 - Z2), n.cdf(-d / s1 - Z2)
-            lines.append(f"  first five - every step {d:+.2f}: enough {e:.2f}, worse {w:.2f}")
-        lines += [f"  first five - no memory {d:+.2f}: shown {n.cdf(d / s2 - Z2):.2f}" for d in (.04, .08, .12)]
-    return lines
+    """Normal approximation, each test on its own. The standard error is assumed: it is that of `retrieved_task` - `none`
+    at 50 steps in the earlier runs of Qwen3-4B on these games (0.030 to 0.038 in four runs)."""
+    n, s = NormalDist(), .033
+    lines = [f"assumed standard error {s}"]
+    for d in (-.12, -.08, -.04, 0., .03):
+        lines.append(f"first five - every step {d:+.2f}: enough {n.cdf((d + MARGIN) / s - Z2):.2f}, worse {n.cdf(-d / s - Z2):.2f}")
+    return lines + [f"first five - no memory {d:+.2f}: shown {n.cdf(d / s - Z2):.2f}" for d in (.04, .08, .12)]
 
 
 def cmd_report(a) -> int:
@@ -178,6 +174,8 @@ def cmd_report(a) -> int:
         sys.exit(f"{missing} of {len(first)} episodes of round 1 are missing. Results are read only when round 1 is complete.")
     if missing:                                     # described on the games that have all three arms
         whole = {t for t in units() if all(("first1~" + t, arm) in known for arm in ARMS)}
+        if len(whole) < 2:
+            sys.exit(f"{len(have)} episodes, {len(whole)} games with all three arms: nothing to describe")
         recs = [r for r in recs if X.task_of(r["unit"]) in whole]
     names = {(r["unit"], r["arm"]) for r in recs}
     with open(a.card, "rb") as f:

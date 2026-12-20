@@ -170,15 +170,19 @@ def test_a_failed_control_or_replay_is_not_read():
     assert X.analyse(recs, rep, CARD, "c")["answer"].startswith("not read")
 
 
-def test_a_second_round_that_stopped_in_the_middle_counts_only_whole_pairs():
+def test_round_two_never_changes_the_answer_or_a_table():
+    keys = lambda o: {k: v for k, v in o.items() if k not in ("won", "replay", "round_2_no_verdict")}
+    alone = X.analyse(*records(BASE, second=0), CARD, "c")
     recs, rep = records(BASE, second=40)
-    half = next(i for i, r in enumerate(recs) if r["unit"].startswith("first2~") and r["arm"] == F.FULL)
-    recs, rep = recs[:half] + recs[half + 1:], rep[:half] + rep[half + 1:]
-    o = X.analyse(recs, rep, CARD, "c")
-    assert o["games_with_a_second_pair"] == 39 and o["test 1: first five steps - every step, 50 steps"]["games"] == 300
-    w = X.plays(recs, 50)
-    t = X.X.task_of(records(BASE, second=40)[0][half]["unit"])
-    assert X.pairs(w, F.NEW, F.FULL)[t] == w["first1~", F.NEW][t] - w["first1~", F.FULL][t]
+    for r, x in list(zip(recs, rep))[900:]:                              # round 2 says the opposite
+        r["metrics"].update(won_step=None if r["arm"] == F.NEW else 9, steps=50 if r["arm"] == F.NEW else 9,
+                            memory_steps=5 if r["arm"] == F.NEW else 9, tokens=10 ** 6)
+        x["record_sha256"] = F.record_sha(r)
+    last = max(i for i, r in enumerate(recs) if r["arm"] == F.FULL)       # and stopped in the middle of a pair
+    o = X.analyse(recs[:last] + recs[last + 1:], rep[:last] + rep[last + 1:], CARD, "c")
+    assert keys(o) == keys(alone) and "round_2_no_verdict" not in alone
+    extra = o["round_2_no_verdict"]
+    assert [v["games"] for v in extra.values()] == [39, 300] and list(extra.values())[0]["diff"] == -1
 
 
 @pytest.mark.parametrize("change", [{"unit": "short1~" + UNITS[0]}, {"seed": 1}, {"stage": "short-v1"}, {"runner": "other"},
@@ -209,3 +213,6 @@ def test_report_refuses_an_incomplete_first_round(tmp_path, capsys):
         X.main(args)
     assert X.main(args + ["--incomplete", "stopped"]) == 0
     assert json.loads(capsys.readouterr().out)["answer"].startswith("none")
+    dump("r", recs[:4]), dump("p", rep[:4])
+    with pytest.raises(SystemExit, match="1 games with all three arms: nothing to describe"):
+        X.main(args + ["--incomplete", "stopped"])

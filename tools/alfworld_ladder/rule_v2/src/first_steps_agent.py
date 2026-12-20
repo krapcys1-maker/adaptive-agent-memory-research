@@ -6,8 +6,10 @@ Arms, on the 300 RULE-V2 games, 50 steps each:
 - `none`, `retrieved_task`: as in RULE-V2, in the relevance test and in the short-memory test;
 - `retrieved_first5`: the same two examples in steps 1 to 5. From step 6 on, the prompt is that of `none`.
 
-Round 1 plays every game once in all three arms. Round 2 repeats the two arms with examples, in the same order of games,
-with new sampling seeds and as far as the time allows. The rounds differ in the unit prefix (`first1~`, `first2~`).
+Round 1 plays every game once in all three arms and gives the answer. Round 2 repeats the two arms with examples, in the same
+order of games, with new sampling seeds and as far as the time allows; it only adds an estimate. The rounds differ in the unit
+prefix (`first1~`, `first2~`). To end a run by the clock, use `--max-hours` (counted anew at every start) or put a file
+`records.jsonl.STOP` next to the records: the running games are finished, no new one starts.
 
 Everything else is `relevance_agent.py`, loaded here as a private copy and not edited: its answers, errors, card, resuming,
 status and replay. The model and the settings are fixed by the plan.
