@@ -16,6 +16,11 @@ any solve-rate contrast interval published by the laboratory cannot be reproduce
 and the registered bootstrap clustered by target of the two compound TextCraft programs. The latter needs to know
 which units share a target; the packages do not say, so this paper releases that map with anonymised targets
 (\repo{paper/preprint-1/data/textcraft_unit_targets.csv}).
+For SYNTAX-V1 it runs the runner's own analysis code on the episode records. Three of its parts need the Minecraft
+recipes: which items are made of the same raw materials, the replay of every game and the descriptive splits. This
+paper releases the first as group numbers, without the materials, and the runner's printed output on the eight chunks,
+which holds the splits (\repo{paper/preprint-1/data/}); the build checks every registered number against that output.
+With the recipes, one command replays every game and makes both files again.
 The laboratory's process-criterion (format) bootstrap intervals are copied from the packages and not recomputed,
 because their bootstrap parameters are not all stated there (REPRODUCE.md). \textbf{The analyses are
 reproducible; the experiments can be repeated for the six Claude Haiku programs, whose instrument we release in}

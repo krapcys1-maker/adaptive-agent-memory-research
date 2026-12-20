@@ -1,6 +1,6 @@
 # Reproduction checks (generated)
 
-221 of 221 checks passed.
+243 of 243 checks passed.
 
 | ok | check | detail |
 |---|---|---|
@@ -201,6 +201,28 @@
 | yes | #427 Qwen3-4B: every game of the eight chunks was played once in all four conditions, every item twice | 4064 episodes, 1016 games, 508 items |
 | yes | #427 Qwen3.5-9B tune run: no-help games only, above the 85% limit of the plan | 77 of 80 |
 | yes | ScienceWorld: every variation was played in both conditions, and solved means score 100 | 72 variations |
+| yes | #427 Qwen3-4B: eight chunks of 508 episodes, each item once per condition in its chunk, of one program | 4064 episodes, 508 items |
+| yes | #427 Qwen3-4B: every measured item has a group of raw materials | 255 groups |
+| yes | #427 Qwen3-4B: program as printed by decide | textcraft-syntax-v1 |
+| yes | #427 Qwen3-4B: model as printed by decide | Qwen/Qwen3-4B-Instruct-2507-FP8 |
+| yes | #427 Qwen3-4B: chunks as printed by decide | [1, 2, 3, 4, 5, 6, 7, 8] |
+| yes | #427 Qwen3-4B: problems as printed by decide | [] |
+| yes | #427 Qwen3-4B: answer as printed by decide | the hint is enough: memory leads by less than 5 points |
+| yes | #427 Qwen3-4B: decision as printed by decide | build no memory for this environment, write the rule into the prompt |
+| yes | #427 Qwen3-4B: control as printed by decide | the hint beats the filler |
+| yes | #427 Qwen3-4B: the six differences and their intervals as printed by decide |  |
+| yes | #427 Qwen3-4B: cut-off answers per step as printed by decide |  |
+| yes | #427 Qwen3-4B: games solved per condition as printed by decide | {'none': '836/1016', 'placebo': '823/1016', 'syntax_hint': '892/1016', 'experience_memory': '902/1016'} |
+| yes | #427 Qwen3-4B: decide's six differences and games gained/lost equal those of other_tasks.py | 6 of 6 |
+| yes | #427 Qwen3-4B: games and solved counts equal those of other_tasks.py |  |
+| yes | #427 Qwen3-4B: the games with and without a shown needed step add up to all games and solved counts | (498, 518) games |
+| yes | #427 Qwen3-4B: the games split by crafting stages add up to all games and solved counts | (282, 462, 250, 22) games |
+| yes | #427 Qwen3-4B: the games split by batch recipes add up to all games and solved counts | (518, 498) games |
+| yes | #427 Qwen3-4B: the registered answer is that the hint is enough | the hint is enough: memory leads by less than 5 points |
+| yes | #427: 300 of the 508 items are EM7's tasks (PLAN.md) | 300 |
+| yes | #459: the Qwen3.5-9B tune run is chunk 0 of the registered model, 80 games without help | 80 games |
+| yes | #459: by the runner's tune rule the share is outside the band, so no chunk was started on Qwen3.5-9B | Without help this model solves 0.96 of the tuning games. That is outside 0.15-0.85: these games are too easy for it. Do not start a chunk with this model. Post the number. |
+| yes | #427: the keys of this script are new to the build | 56 keys |
 | yes | repeated runs: SELFBANK-V1, RULE-V2 and Haiku A have the same games | 300 games |
 | yes | LOOP-V1: solved tasks per arm match the package README | {'experience_memory': 246, 'placebo_loop_note': 218, 'placebo': 200, 'none': 183} |
 | yes | repeated runs: LOOP-V1 and EM7 have the same tasks | 300 tasks |

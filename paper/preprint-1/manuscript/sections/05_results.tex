@@ -323,6 +323,49 @@ memory by \ev{Clear/memory-none/diff} (\ev{Clear/memory-none/ci}). So part of th
 does not come down to this flaw; that the gain became smaller is not shown. The message was tested as a whole, on one model
 and on tasks used before [C32].
 
+\paragraph{Qwen3-4B, a memory against one sentence about commands (SYNTAX-V1).} \textbf{Two retrieved solved games did
+no better than one sentence and two invented examples: by the registered rule, the hint is enough.} TEXTCRAFT-SYNTAX-V1
+\rec{427} asks whether the gain of LOOP-V1 needs a memory at all. Its plan, with the decision table, was fixed on 14
+December 2026 and public before the first counted episode, and the clearer message of \rec{452} was in place by then.
+Every item was played with no help, with filler, with the hint (the sentence ``Rule: the number after craft must be a
+full batch of the recipe or a multiple of it, even if you need only one; copy names exactly, with spaces, and get one
+kind of raw item at a time.'' and two worked examples that craft invented items, then filler) and with the package's
+two goal-similar solved games, which a fixed program had solved, as in the earlier studies; the three blocks have the
+same length. The \ev{Syntax/items} items left after tuning form two halves, each measured with a memory of the other;
+\ev{Syntax/chunks} chunks played every item twice, \ev{Syntax/games} games per condition and \ev{Syntax/episodes}
+episodes, run by a co-author \rec{469}.
+The registered number is memory $-$ hint with a 95\% interval in which items made of the same raw materials count as
+dependent (\ev{Syntax/groups} groups); if its upper end is below \ev{Syntax/margin}, the hint is enough. It was
+\ev{Syntax/memory-hint/diff} (\ev{Syntax/memory-hint/ci}, \ev{Syntax/memory-hint/wl} games gained/lost), while the hint
+beat the filler by \ev{Syntax/hint-placebo/diff} (\ev{Syntax/hint-placebo/ci}) and no help by \ev{Syntax/hint-none/diff}
+(\ev{Syntax/hint-none/ci}). The memory still beat the filler (\ev{Syntax/memory-placebo/diff},
+\ev{Syntax/memory-placebo/ci}) and no help (\ev{Syntax/memory-none/diff}, \ev{Syntax/memory-none/ci}), but it added
+nothing measurable over the hint [C34]. The registered checks all passed: answer format, difficulty (without help
+\ev{Syntax/solve/none} of the games were solved, inside the planned \ev{Syntax/band}) and the memory's gain over filler.
+Unlike in EM7 and LOOP-V1, the filler did not score above no help (\ev{Syntax/placebo-none/diff},
+\ev{Syntax/placebo-none/ci}).
+The plan also named three descriptive splits before the run. In two of them memory and hint were close: by the number
+of crafting stages (one to four) the memory solved \ev{Syntax/stage/1/won/memory}, \ev{Syntax/stage/2/won/memory},
+\ev{Syntax/stage/3/won/memory} and \ev{Syntax/stage/4/won/memory} games and the hint \ev{Syntax/stage/1/won/hint},
+\ev{Syntax/stage/2/won/hint}, \ev{Syntax/stage/3/won/hint} and \ev{Syntax/stage/4/won/hint}, of
+\ev{Syntax/stage/1/n}, \ev{Syntax/stage/2/n}, \ev{Syntax/stage/3/n} and \ev{Syntax/stage/4/n}; where the target
+comes in batches, \ev{Syntax/batch/won/memory} against \ev{Syntax/batch/won/hint} of \ev{Syntax/batch/n}, and where it
+comes single, \ev{Syntax/single/won/memory} against \ev{Syntax/single/won/hint} of \ev{Syntax/single/n}. The third split
+is where the memory still differs: in the \ev{Syntax/step/n} games in which a shown solved game crafts an intermediate
+item that the task needs, the memory solved \ev{Syntax/step/won/memory} and the hint \ev{Syntax/step/won/hint} (memory
+$-$ hint \ev{Syntax/step/memory-hint/diff}); in the other \ev{Syntax/nostep/n} games, \ev{Syntax/nostep/won/memory} and
+\ev{Syntax/nostep/won/hint} (\ev{Syntax/nostep/memory-hint/diff}). The audit of EM7 found a similar pattern after the
+results, against unrelated examples \rec{417}; here the split was named in advance, but it has no interval and decides
+nothing. Chosen after the run: in the \ev{Syntax/allwon/n} games that all four conditions won, the memory took
+\ev{Syntax/allwon/steps/memory} steps on average, against \ev{Syntax/allwon/steps/hint} with the hint and
+\ev{Syntax/allwon/steps/none} without help, and it used the fewest tokens per win (\ev{Syntax/tokensperwin/memory}
+thousand, against \ev{Syntax/tokensperwin/hint} thousand with the hint). The game lists every recipe that a task needs,
+so there is little to remember: the result does not show that memory is useless where knowledge is missing. Of the
+\ev{Syntax/items} items, \ev{Syntax/earlier} are the tasks of EM7 and LOOP-V1, whose lost games gave the list of
+mistakes behind the sentence. On Qwen3.5-9B, the plan's second model, the tune run solved \ev{Syntax/tune/won} of
+\ev{Syntax/tune/n} games without help (\ev{Syntax/tune/share}, outside \ev{Syntax/band}), so by the plan no chunk was
+run \rec{459}.
+
 \paragraph{Claude Haiku 5.5, compound tasks (COMPOUND-V1B).} \textbf{The package raised Haiku's solve rate by
 \ev{TCB/experience_memory-placebo/diff}, and walkthroughs of the right targets beat walkthroughs of other targets.} With two targets per
 unit and a step budget of 1.25 times the expert path, the solve rate rose from \ev{TCB/solve/placebo} (placebo) to

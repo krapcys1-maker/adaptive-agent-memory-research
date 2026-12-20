@@ -35,7 +35,7 @@ Priority scale:
 | M15 | Exposure-matched wrong-type control (sample other-type walkthroughs uniformly instead of the least similar ones) | Methodology review M11: `mismatched_type` repeats a few walkthroughs | P2 | 0 USD API on Qwen; about 1.6 USD per 300-game arm on Haiku | Separates relevance from exposure in RQ3 | not registered |
 | M16 | Format-balanced placebo for Qwen against `none` (a placebo whose untagged-answer rate matches `none`, or a format-repair step applied to all arms) | Every Qwen contrast against `none` is format-confounded (§6) | P1 | 0 USD API; about 1 lab GPU day | Separates content from format in the benefit over no memory, which C30 showed as a higher solve rate | not registered |
 | M18 | A placebo arm in ScienceWorld | The ScienceWorld run (C33) has no placebo, so it cannot separate the walkthrough from added text | P1 | volunteer hardware | Outside check in a third environment | in preparation by @kangtegong (#473) |
-| M19 | One sentence about the commands against remembered wins in TextCraft (#427) | C24 does not separate remembered content from command syntax | P1 | volunteer hardware | Tells whether the TextCraft gain of Qwen3-4B needs a memory | run by @kangtegong on Qwen3-4B (#469); on Qwen3.5-9B the tune run was too easy and no chunk was started (#459). Numbers ready (`Syntax/*`); text by @kangtegong |
+| M19 | One sentence about the commands against remembered wins in TextCraft (#427) | C24 does not separate remembered content from command syntax | P1 | volunteer hardware | Tells whether the TextCraft gain of Qwen3-4B needs a memory | run by @kangtegong on Qwen3-4B (#469); on Qwen3.5-9B the tune run was too easy and no chunk was started (#459). Described in §5 RQ5 (C34), with its limits in §7 |
 | M17 | Walkthroughs with the place of the object hidden or changed, everything else the same (#357, @kangtegong; arms merged in #390) | C23 is a post hoc split: place hints and easy games may go together | P1 | volunteer hardware | Tests directly whether examples help by showing where to look | **done.** Run by @kangtegong on Qwen3.5-9B and Qwen3-4B (#431). §5 RQ6 (#445), C26 |
 
 ## What the paper says while these are missing
@@ -44,6 +44,6 @@ Priority scale:
 - M4: the paper quotes the registered interval clustered by target, recomputed from the released map, and shows the
   unit-level interval next to it.
 - M5, M6, M8–M11 and M18: listed as limitations in §7.
-- M19: run; the text is being written.
+- M19: run; §5 RQ5 reports it (C34) and §7 its limits.
 - M7 and M17: run; §5 RQ6 reports them (C27, C26) and §7 their limits. Random walkthroughs from the whole bank,
   as M7 was first written, have not been measured.

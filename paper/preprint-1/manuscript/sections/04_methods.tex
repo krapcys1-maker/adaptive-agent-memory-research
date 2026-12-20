@@ -20,7 +20,9 @@ to V5B: V6 tests on the V5B bank families and its bank is re-generated from V5B'
 \ev{ConfFour/n} \texttt{train} games that no study of ours had played, shown or reserved, one per family, after leaving out every family with a
 game in V6's bank or among V6's 300 games.
 \paragraph{TextCraft.} A re-implementation of the crafting environment of ADaPT \citep{prasad2024adapt} on
-Minecraft~1.16.5 recipes. EM7 uses single targets. COMPOUND-V1B uses compound units with two targets of depth 3--4,
+Minecraft~1.16.5 recipes. EM7 and SYNTAX-V1 use single targets; SYNTAX-V1 plays the \ev{Syntax/items} items of the game
+not used for tuning, each twice, with the clearer answer to right ingredients in wrong amounts (\rec{452}).
+COMPOUND-V1B uses compound units with two targets of depth 3--4,
 at least 30 distractor recipes and a step budget of $\lceil 1.25\times\rceil$ the expert path; its difficulty was
 calibrated by a pilot so that \arm{none} solves about half of the units. The 300 units draw on 60 target items, each
 used in up to 10 units; the plan had foreseen at most three units per target and the laboratory changed this to
@@ -32,7 +34,9 @@ published in \repo{docs/research-map/VOLUNTEER_COMPUTE.md}. Sampling: temperatur
 \texttt{min\_tokens}~8 from V4 on, other sampling parameters at the server defaults, vLLM \texttt{--seed 0} and a
 per-request seed derived from (unit, arm, seed, step); 50 steps; AdaMEM prompt with an admissible-action list
 (``normal'' mode). The co-author's runs on Qwen3.5-9B in Section~\ref{sec:pending} used revision \texttt{c202236} (BF16, vLLM
-0.33.0 on two RTX~3090, the model's own thinking mode switched off) with the same sampling settings and prompt; ``Qwen'' without a
+0.33.0 on two RTX~3090, the model's own thinking mode switched off) with the same sampling settings and prompt. The
+co-author's SYNTAX-V1 run served Qwen3-4B at revision \texttt{8591804} with vLLM 0.33.0 on two RTX~3090, with the
+prompt and sampling settings of its plan (\rec{469}). ``Qwen'' without a
 version means Qwen3-4B. For the confirmation (Section~\ref{sec:confirm}) the maintainer served the same two model revisions
 with the same prompt and sampling settings on rented RTX~3090 cards. Claude Haiku 5.5 through the Anthropic Messages API (model alias \texttt{claude-haiku-5-5}, not a
 dated snapshot), \texttt{max\_tokens} 2048, API-default sampling, no seed. In ALFWorld: thinking disabled, effort
@@ -167,6 +171,8 @@ per model gave the same result). Episodes that ended in a server error were play
 \label{sec:classes}
 Table~\ref{tab:programs} lists every published program of this line with the class we assign,
 except LOOP-V1, a second run on EM7's tasks: its package has no protocol object yet, so we treat it as descriptive.
+SYNTAX-V1 is not in the table either: a co-author ran it outside the laboratory pipeline, from a plan with a fixed
+decision table that the laboratory made public before the run (\rec{427}), and we report its registered answer.
 \emph{Instrument}
 programs test the measurement, not memory. \emph{Invalid} programs are memory tests that the laboratory's own
 registered criteria flag; we report them and never use them as support. \emph{Development} programs are valid but were

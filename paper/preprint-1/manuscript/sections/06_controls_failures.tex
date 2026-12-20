@@ -42,7 +42,9 @@ Haiku 5.5 it was neutral in Haiku~A but harmful when RULE-V2 played the same gam
   \ev{TCS/cl/placebo-none/ci}).
   \item \textbf{Qwen3-4B, TextCraft.} The placebo scored above no memory in EM7
   (\ev{EMseven/placebo-none/diff}, \ev{EMseven/placebo-none/ci}; descriptive, as EM7 is a measurement problem) and again
-  in LOOP-V1 on the same tasks (\ev{LoopV/placebo-none/diff}, \ev{LoopV/placebo-none/ci}).
+  in LOOP-V1 on the same tasks (\ev{LoopV/placebo-none/diff}, \ev{LoopV/placebo-none/ci}). In SYNTAX-V1, which
+  used the clearer answer to wrong amounts, it was close to no memory
+  (\ev{Syntax/placebo-none/diff}, \ev{Syntax/placebo-none/ci}).
   \item \textbf{V3 decoder artefact.} In the first program the placebo appeared to help strongly
   (\ev{VthreeQ/placebo-none/diff}) because the decoder returned empty answers in most no-memory episodes; this was found
   by the laboratory's own audit, corrected in V4 by \texttt{min\_tokens}=8 (erratum CORR-V3), and later seen again

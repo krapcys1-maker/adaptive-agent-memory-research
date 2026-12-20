@@ -76,3 +76,26 @@ recorded outcome. It is copied from the laboratory's private program record. The
 | `reason` | why it stopped |
 | `followed_by` | the next program of the same series |
 | `program_record`, `stop_record` | identifiers of the two objects in the laboratory's record |
+
+# TextCraft SYNTAX-V1: two files made with the Minecraft recipes
+
+The runner of #427 (`tools/textcraft_syntax/src/syntax_agent.py`) needs the Minecraft 1.16.5 recipes for three parts of
+`decide`: the groups of items made of the same raw materials, which its registered interval counts as dependent, the
+replay of every game by `check`, and the descriptive splits. The repository does not hold the recipes, so two files made
+with them stand in for these parts. The episode records in `data/contrib/textcraft-syntax-qwen3-4b-kangtegong-c1/` to
+`-c8/` are unchanged.
+
+| File | Content |
+|---|---|
+| `textcraft_syntax_groups.csv` | `target`: each of the 508 measured items, sorted; `group`: a number from 1 to 255. Items with the same number are made of the same raw materials (`textcraft.World.materials`); the numbers follow the order of the items. The file does not say what the materials are. |
+| `textcraft_syntax_decide_4b.json` | the printed output of `syntax_agent.py decide` on the eight folders, with the recipes |
+
+`scripts/textcraft_syntax.py`, called by `build_evidence.py` after `scripts/other_tasks.py`, computes the registered
+intervals and answer from the records and the groups with the runner's own functions, and checks them against the second
+file and the differences against `other_tasks.py`. The descriptive split by a shown needed step is read from the second
+file; the build checks that its two parts add up. With the recipes (fetched as the README of `tools/textcraft_syntax`
+says), this command runs `check` on every folder and makes both files again:
+
+```bash
+python paper/preprint-1/scripts/textcraft_syntax.py --recipes <data/minecraft>
+```
