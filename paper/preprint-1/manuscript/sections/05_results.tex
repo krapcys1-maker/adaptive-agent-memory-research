@@ -51,10 +51,10 @@ there, and in that run the placebo itself scored below no memory (\ev{RuleD/plac
 The volunteer placebo-check cells on the V4 pool are reported separately, as the volunteer analysis plan requires
 (\repo{docs/research-map/VOLUNTEER_COMPUTE.md}). The reference-class cell B07 gave
 \ev{BzeroSeven/retrieved_task-placebo/diff} (\ev{BzeroSeven/retrieved_task-placebo/wl} games gained/lost, Newcombe
-\ev{BzeroSeven/retrieved_task-placebo/cinc}; 20 games). In the sensitivity-class cell B03, walkthroughs yielded a paired effect of
+\ev{BzeroSeven/retrieved_task-placebo/cinc}; 20 games). The sensitivity-class cell B03 gave a paired contrast of
 \ev{BzeroThree/retrieved_task-placebo/diff} (\ev{BzeroThree/retrieved_task-placebo/wl} games gained/lost; 20 games).
 The empty-response retry rates differed substantially between arms (\ev{BzeroThree/retry/retrieved_task} per step under
-\arm{retrieved\_task} and \ev{BzeroThree/retry/placebo} under \arm{placebo}). We report B03 separately from the
+\arm{retrieved\_task} and \ev{BzeroThree/retry/placebo} under \arm{placebo}). B03 is not pooled with the
 reference cell B07; the same kind of imbalance invalidated V3 (Table~\ref{tab:cells}, Appendix~\ref{app:inventory}) [C11]. Exploratory runs outside the laboratory
 pipeline with DeepSeek V4.1 Flash and Mistral Nemo 12B on V6 games also gave positive memory $-$ placebo differences
 (Table~\ref{tab:side}); their rules were not published before the data, so we list them without using them as
@@ -198,8 +198,8 @@ would have failed the rule used for V4 (Section~\ref{sec:methods}). The abstract
 The paired re-analysis (\repo{data/contrib/2018cx-alfworld-ladder-r4-v5b-reanalysis}; \rec{239}) found that cleaning
 (\ev{VfiveB/netgain/clean}), cooling (\ev{VfiveB/netgain/cool}), and lamp inspection (\ev{VfiveB/netgain/look}) together
 accounted for \ev{VfiveB/netgain/convention} of \ev{VfiveB/netgain/all} net gains. Here net gains count games solved only
-with walkthroughs minus games solved only with placebo. This descriptive tally is distinct from the exploratory
-transform-versus-other comparison, which includes heating instead of lamp inspection (Table~\ref{tab:types},
+with walkthroughs minus games solved only with placebo. This per-type breakdown was not preregistered. It is distinct from the
+exploratory transform-versus-other comparison, which includes heating instead of lamp inspection (Table~\ref{tab:types},
 Figure~\ref{fig:types}; \ev{types/nmin}--\ev{types/nmax} games per point). In V6, the gain over placebo was
 \ev{VsixQ/main/transform/diff} on \ev{VsixQ/main/transform/n} transform games and \ev{VsixQ/main/other/diff} on
 \ev{VsixQ/main/other/n} other games (difference \ev{VsixQ/main/trminusot/diff}, \ev{VsixQ/main/trminusot/ci},
