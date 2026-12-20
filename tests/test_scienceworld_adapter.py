@@ -152,6 +152,20 @@ def test_task_table_is_scienceworld_1_2_3():
     assert [sum(s[i] for s in sizes) for i in range(3)] == [3592, 1796, 1819]
 
 
+def test_topics_are_scienceworlds_numbering():
+    assert set(W.TOPIC) == set(W.TASKS)
+    sizes = [sum(v == t for v in W.TOPIC.values()) for t in range(1, 11)]
+    assert sizes == [4, 3, 4, 4, 2, 3, 3, 2, 3, 2]
+    assert W.TOPIC["boil"] == W.TOPIC["melt"] != W.TOPIC["use-thermometer"]
+    assert W.TOPIC["mendelian-genetics-known-plant"] == 10 and W.TOPIC["inclined-plane-determine-angle"] == 9
+
+
+def test_two_choice_task_types():
+    assert W.TWO_CHOICE <= set(W.TASKS) and len(W.TWO_CHOICE) == 10
+    assert sum(W.SPLIT_SIZES[t][1] for t in W.TWO_CHOICE) == 1272      # of the 1,796 dev variations (#182)
+    assert "use-thermometer" in W.TWO_CHOICE and "find-animal" not in W.TWO_CHOICE and "boil" not in W.TWO_CHOICE
+
+
 def test_exprag_difficulty_is_its_own_field():
     assert sorted(W.DIFFICULTY.values()).count("hard") == 13 and len(W.DIFFICULTY) == 30
     assert W.DIFFICULTY["boil"] == "easy" and W.DIFFICULTY["grow-plant"] == "hard"
@@ -235,7 +249,7 @@ def test_an_episode_cannot_go_on_after_the_game_ends_it():
 def test_play_solved():
     ep = W.play(W.Game(FakeScienceWorld()), "find-animal", 0, answers(*map(tagged, GOLD)), max_steps=50)
     assert ep.end == "solved" and ep.success and ep.score == 100
-    assert ep.counts() == {"steps": 5, "invalid": 0, "untagged": 0, "ambiguous": 0}
+    assert ep.counts() == {"steps": 5, "invalid": 0, "untagged": 0, "ambiguous": 0, "blocked": 0}
 
 
 def test_play_wrong_focus_ends_the_episode():
@@ -253,7 +267,7 @@ def test_play_step_limit_counts_answers():
 
 def test_untagged_answer_is_an_invalid_step():
     ep = W.play(W.Game(FakeScienceWorld()), "find-animal", 0, lambda s, m, o: "I would look around.", max_steps=3)
-    assert ep.counts() == {"steps": 3, "invalid": 3, "untagged": 3, "ambiguous": 0}
+    assert ep.counts() == {"steps": 3, "invalid": 3, "untagged": 3, "ambiguous": 0, "blocked": 0}
     assert {m.turn.action for m in ep.moves} == {"None"}
 
 
@@ -450,6 +464,8 @@ def test_survey_refuses_test_variations_and_repeated_tasks():
     assert sw_tools.main(["survey", "--split", "test", "--out", "unused.jsonl"]) == 2
     assert sw_tools.main(["survey", "--split", "dev", "--out", "unused.jsonl", "--tasks", "find-animal",
                           "find-animal"]) == 2
+    assert sw_tools.main(["survey", "--split", "dev", "--out", "unused.jsonl", "--tasks", "find-animal",
+                          "--tasks", "find-animal"]) == 2   # a repeated flag adds to the list
     with pytest.raises(SystemExit):
         sw_tools.main(["survey", "--split", "dev", "--out", "unused.jsonl", "--tasks", "find-bird"])
 
