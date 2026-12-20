@@ -2,8 +2,8 @@
 \label{sec:placebo}
 
 The placebo was meant to be inert relative to no text. For Qwen3-4B it was not: in ALFWorld it lowered the solve rate slightly
-and changed the format of the answers. The format change may explain part of the drop: by an estimate made after the
-results, the steps it wastes could account for about a third of it; no arm tested this mechanism [C5, C35]. For Claude
+and changed the format of the answers. The format change may explain part of the drop: a rough count after the results puts
+the wasted steps at about a third of it (\ev{Waste/past} of a net \ev{Waste/net}, very uncertain); no arm tested this [C5, C35]. For Claude
 Haiku 5.5 it was neutral in Haiku~A but harmful when RULE-V2 played the same games again [C17].
 
 \subsection{Placebo against no memory}
@@ -59,7 +59,7 @@ Haiku 5.5 it was neutral in Haiku~A but harmful when RULE-V2 played the same gam
 
 \subsection{A format mechanism for Qwen}
 \label{sec:placebofmt}
-\textbf{Any block in the wrapper -- filler or walkthroughs -- changed the format of Qwen's answers.} The Qwen filler is
+\textbf{Any block in the wrapper -- filler or walkthroughs -- changed the format of Qwen3-4B's answers.} The Qwen filler is
 a short meta-text repeated to length. The rate of untagged, non-truncated answers per step was
 \ev{VsixQ/untagged/none} without a block, \ev{VsixQ/untagged/placebo} with the placebo and
 \ev{VsixQ/untagged/retrieved_task} with walkthroughs in V6 (V5B: \ev{VfiveB/untagged/none}, \ev{VfiveB/untagged/placebo},
@@ -80,39 +80,50 @@ better}, and solve rates there are descriptive.
 
 \paragraph{What the public counts add.} \textbf{Without memory Qwen3-4B left out the tag least; the walkthroughs
 added some answers without a tag and, above all, refused commands, many of them copied.} These counts were made after the
-results, from every public Qwen run with a format counter (\rec{466}, \rec{483}). Counted per episode rather than per step
-(episodes with walkthroughs are shorter), RULE-V2's three seeds on Qwen3-4B gave \ev{Fmt/four/none/untagged/ep} untagged answers per episode without
-memory, \ev{Fmt/four/placebo/untagged/ep} with the placebo and \ev{Fmt/four/rt/untagged/ep} with walkthroughs. For missing
-tags, then, the contrast against no memory works against the memory, and the walkthroughs break the format less often
-than the placebo. Qwen3.5-9B left out the tag in no condition (at most \ev{Fmt/nine/untagged/max/ep} per episode), showed
-no placebo harm and had the largest gain over no memory, so its gain cannot come from fewer answers without a tag. Its cut
-answers need their own reading, because the order depends on the count: without memory it had more of them per episode
-than with walkthroughs (\ev{Fmt/nine/none/cut/ep} against \ev{Fmt/nine/rt/cut/ep}) but fewer per step
-(\ev{Fmt/nine/none/cut/step} against \ev{Fmt/nine/rt/cut/step}), since its episodes with walkthroughs are shorter
-(\ev{Fmt/nine/rt/steps} against \ev{Fmt/nine/none/steps} steps). The wasted
-steps could account for part of the placebo harm. Over V5B, V6, W2 and RULE-V2's three seeds (\ev{Waste/n} paired plays of
-Qwen3-4B; V6 and RULE-V2 share their 300 games) the placebo lost \ev{Waste/lost} plays that no memory won and won
-\ev{Waste/gained} that no memory lost. Had each of its extra untagged or cut answers only cost a step, about
-\ev{Waste/past} wins without memory would have passed the step limit, \ev{Waste/share}\% of the net loss, and the placebo
-lost \ev{Waste/past_lost} of those plays. This is an estimate, not a bound: it rests on a net loss, it assumes that a
-wasted step only delays a win, and it leaves out waste after the end of the placebo episode. In a CPU replay of every RULE-V2 episode, walkthroughs changed Qwen3-4B's
-refused commands per episode by \ev{Copy/four/named/diff} against no memory (\ev{Copy/four/named/ci}, paired by game and
-seed), its exact copies of an action of a shown walkthrough by \ev{Copy/four/exact/diff} (\ev{Copy/four/exact/ci}), and its
-copies with other object numbers allowed by \ev{Copy/four/form/diff} (\ev{Copy/four/form/ci}). Without memory,
-\ev{Copy/four/share/none}\% of the refused commands matched those walkthroughs by chance, against \ev{Copy/four/share/rt}\%
-with them. Counted once per episode, the number of different refused commands hardly changed
-(\ev{Copy/four/distinct/diff}, \ev{Copy/four/distinct/ci}): the walkthroughs make the agent repeat a refused command, often a
-copied one such as ``use desklamp 1'' (\ev{Copy/four/lamp} of the \ev{Copy/four/lamp/of} refused commands that name an
-action with walkthroughs), rather than try more of them. For Qwen3.5-9B the change was small (\ev{Copy/nine/named/diff},
-\ev{Copy/nine/named/ci}) and about as large as that of the copies (\ev{Copy/nine/exact/diff}). A format repair applied the same way in every condition would test the mechanism
-directly; \rec{466} gives a design, and no run of it is decided [C35].
+results, from the public files of V5B, V6, W2, the two 285-game runs and the six runs of RULE-V2 (\rec{466}, \rec{483}); the
+co-author runs \rec{357}, \rec{434} and \rec{447} were not counted. RULE-V2's three seeds on Qwen3-4B gave
+\ev{Fmt/four/none/untagged/step} untagged answers per step without memory, \ev{Fmt/four/rt/untagged/step} with walkthroughs
+and \ev{Fmt/four/placebo/untagged/step} with the placebo. Per step corrects for the shorter episodes with walkthroughs, and
+per episode the order is the same (\ev{Fmt/four/none/untagged/ep}, \ev{Fmt/four/rt/untagged/ep} and
+\ev{Fmt/four/placebo/untagged/ep}). For missing tags, then, the contrast against no memory works against the memory, and
+the walkthroughs break the format less often than the placebo. Qwen3.5-9B left out the tag in no condition (at most
+\ev{Fmt/nine/untagged/max/ep} per episode), showed no placebo harm and had the largest gain over no memory, so its gain
+cannot come from fewer answers without a tag. Its cut answers need their own reading, because the order depends on the
+count: without memory it had more of them per episode than with walkthroughs (\ev{Fmt/nine/none/cut/ep} against
+\ev{Fmt/nine/rt/cut/ep}) but fewer per step (\ev{Fmt/nine/none/cut/step} against \ev{Fmt/nine/rt/cut/step}), since its
+episodes with walkthroughs are shorter (\ev{Fmt/nine/rt/steps} against \ev{Fmt/nine/none/steps} steps).
+
+A rough count puts the wasted steps at about a third of the placebo harm, and it is very uncertain. Over V5B, V6, W2 and
+RULE-V2's three seeds there are \ev{Waste/n} pairs of a placebo and a no-memory episode of Qwen3-4B on \ev{Waste/games}
+different games, since RULE-V2 plays V6's 300 games again. The placebo lost \ev{Waste/lost} pairs that no memory won and
+won \ev{Waste/gained} that no memory lost, a net loss of \ev{Waste/net}. Had each of its extra untagged or cut answers
+only cost a step, about \ev{Waste/past} wins without memory would have passed the step limit, and the placebo lost
+\ev{Waste/past_lost} of them; by run the share is \ev{Waste/share/min}\% to \ev{Waste/share/max}\%. The count
+rests on a net loss, assumes that a wasted step only delays a win, and leaves out waste after the end of the placebo
+episode.
+
+In a CPU replay of every RULE-V2 episode, walkthroughs raised Qwen3-4B's refused answers, those without a readable command
+or with one the game did not allow, by \ev{Copy/four/refused/diff} per episode against no memory (\ev{Copy/four/refused/ci},
+paired by game and seed). Refused commands, the refused answers with a readable command, rose by \ev{Copy/four/named/diff}
+(\ev{Copy/four/named/ci}); exact copies of an action of a shown walkthrough among them by \ev{Copy/four/exact/diff}
+(\ev{Copy/four/exact/ci}), and copies with other object numbers allowed by \ev{Copy/four/form/diff} (\ev{Copy/four/form/ci}).
+Without memory, \ev{Copy/four/share/none}\% of the refused commands matched those walkthroughs by chance, against
+\ev{Copy/four/share/rt}\% with them. One command carries more than half of the copy effect: all \ev{Copy/four/lamp} refused
+``use desklamp'' commands with walkthroughs come from \ev{Copy/four/lamp/episodes} of the \ev{Copy/four/episodes} episodes,
+and without them the increases are \ev{Copy/four/nolamp/named/diff} refused commands and \ev{Copy/four/nolamp/exact/diff}
+exact copies. Counted once per episode, the number of different refused commands hardly changed (\ev{Copy/four/distinct/diff},
+\ev{Copy/four/distinct/ci}): the walkthroughs make the agent repeat refused commands rather than try more of them, and
+\ev{Copy/four/repeats/exact} of the \ev{Copy/four/repeats} repeats are exact copies. For Qwen3.5-9B the change in refused
+commands was small (\ev{Copy/nine/named/diff}, \ev{Copy/nine/named/ci}) and about as large as that of the copies
+(\ev{Copy/nine/exact/diff}). A format repair applied the same way in every condition would test the mechanism directly;
+\rec{466} gives a design, and no run of it is decided [C35].
 
 \paragraph{Consequences for interpretation.} The placebo-controlled contrast answers ``does the content help, given a
 block of this length in this wrapper?''; for full walkthroughs it is format-balanced per step on the registered counter,
 and it is our primary evidence. Per episode the walkthroughs left out the tag less often than the placebo but had more
 refused commands, so this balance does not cover every way an answer can waste a step.
 The no-memory contrast
-answers ``does adding this block help?''; for Qwen it is format-confounded. The two differ in size, and we report both. Comparable observations exist elsewhere: a same-length placebo moved a ReAct agent up in ALFWorld and
+answers ``does adding this block help?''; for Qwen3-4B it is format-confounded. The two differ in size, and we report both. Comparable observations exist elsewhere: a same-length placebo moved a ReAct agent up in ALFWorld and
 ScienceWorld and down in WebShop \citep{yu2026skillrsi}. Random walkthroughs separate ``any real
 walkthrough'' from ``a retrieved walkthrough'' without the filler problem. The relevance test in Section~\ref{sec:results} uses two such controls, built with
 the samplers of \rec{332} and \rec{373}: the same task type, and the other task types. Random walkthroughs from the whole bank have not been measured.
@@ -183,7 +194,7 @@ walkthroughs lost \ev{fail/BzeroThree/retrieved_task/lost} (B03) and \ev{fail/Bz
 \textbf{The same pattern holds in the five other runs of RULE-V2, and the models differ in one tag} (\rec{487}). Within
 20 steps the walkthroughs' lead over the card lies in failed searches, the games lost without a \texttt{take} of the
 target, in all six runs (\ev{FailRep/20/rt-card/search/min} to \ev{FailRep/20/rt-card/search/max} in the share of games).
-The card removes skipped transforms, the games lost after a transform step was left out, on both models (card $-$ no memory, \ev{FailRep/four/20/card-none/skipped/min} to
+The card reduces skipped transforms, the games lost after a transform step was left out, on both models (card $-$ no memory, \ev{FailRep/four/20/card-none/skipped/min} to
 \ev{FailRep/four/20/card-none/skipped/max} for Qwen3-4B and \ev{FailRep/nine/20/card-none/skipped/min} to
 \ev{FailRep/nine/20/card-none/skipped/max} for Qwen3.5-9B). The models differ in what the walkthroughs do for transforms:
 for Qwen3-4B they leave more skipped transforms than the card in every seed, within 20 and within 50 steps
@@ -205,5 +216,7 @@ laboratory's registered W2 hypothesis attributes this to longer context and copy
 walkthrough. W2's actions are not in the public package, but RULE-V2's are. In its two-object games walkthroughs changed
 Qwen3-4B's refused commands per episode by \ev{Copy/four/two/named/diff} against no memory (\ev{Copy/four/two/named/ci}),
 its exact copies of a shown walkthrough by \ev{Copy/four/two/exact/diff} (\ev{Copy/four/two/exact/ci}), and its copies
-with other object numbers allowed by \ev{Copy/four/two/form/diff} (\ev{Copy/four/two/form/ci}). Copies thus make up
-less than half of the extra refused commands in these games; whether copying causes the losses was not tested [C35].
+with other object numbers allowed by \ev{Copy/four/two/form/diff} (\ev{Copy/four/two/form/ci}). Copies make up
+\ev{Copy/four/two/exact/share}\% (exact) to \ev{Copy/four/two/form/share}\% (same form) of the extra refused commands
+there, and unlike in the other games the number of different refused commands rose too (\ev{Copy/four/two/distinct/diff},
+\ev{Copy/four/two/distinct/ci}). This does not show why the games were lost [C35].

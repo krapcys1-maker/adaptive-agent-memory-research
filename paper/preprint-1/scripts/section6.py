@@ -7,8 +7,11 @@ library only). Called by build_evidence.py. All descriptive and chosen after the
 2. data/contrib/kangtegong-failure-tags-repeats-2026-12/ (PR #487): failure tags on the five RULE-V2 repeats that
    kangtegong-failure-tags-2026-12 did not tag, with that package's functions unchanged.
 
-The package scripts are loaded unchanged; intervals use the build's cluster_se by floor plan; every number is checked
-against the package's output.txt.
+The package scripts are loaded unchanged and intervals use the build's cluster_se by floor plan. Checked against the
+packages' output.txt: the counts per condition, the wasted-steps totals, the paired copy differences, the two chance
+shares, the "use desklamp" count and every printed failure-tag contrast. The per-run waste shares, the repeats and the
+counts per episode of all refused answers and of the "use desklamp" episodes are computed here from the same files and
+have no printed counterpart.
 """
 from __future__ import annotations
 
@@ -92,10 +95,19 @@ def answer_format(be, out):
 def wasted(be, out):
     W = _load(be, f"{FMT}/wasted_steps.py", "aamr_fmt_wasted")
     tot = collections.Counter()
+    shares, games = [], set()
     for _name, rows in W.runs():
+        games |= {"/".join(r[0].split("|")[0].split("~", 1)[-1].split("/")[-2:]) for r in rows}
         g = collections.defaultdict(dict)
         for unit, arm, won, steps, waste in rows:
             g[unit][arm] = (won, steps, waste)
+        run = collections.Counter()
+        for v in (v for v in g.values() if len(v) == 2):
+            w = max(0, v["placebo"][2] - v["none"][2])
+            run.update(net=int(v["none"][0] and not v["placebo"][0]) - int(v["placebo"][0] and not v["none"][0]),
+                       past=int(v["none"][0] and v["none"][1] + w > 50))
+        if run["net"] > 0:
+            shares.append(100 * run["past"] / run["net"])
         for v in (v for v in g.values() if len(v) == 2):
             w = max(0, v["placebo"][2] - v["none"][2])
             past = v["none"][0] and v["none"][1] + w > 50
@@ -105,6 +117,8 @@ def wasted(be, out):
     for k in ("n", "lost", "gained", "past", "past_lost"):
         out[f"Waste/{k}"] = f"{tot[k]:,}".replace(",", "{,}")
     out["Waste/net"], out["Waste/share"] = str(net), f"{100 * tot['past'] / net:.0f}"
+    out["Waste/share/min"], out["Waste/share/max"] = f"{min(shares):.0f}", f"{max(shares):.0f}"
+    out["Waste/games"] = str(len(games))
     printed = open(os.path.join(be.REPO, FMT, "output.txt"), encoding="utf-8").read()
     row = (f"| all | {tot['n']} | {-net / tot['n']:+.3f} ({-net:+d} games) | {tot['lost']} / {tot['gained']} |")
     be.check("#466 wasted steps: games, net loss, lost and gained equal the package output", row in printed, row)
@@ -129,13 +143,15 @@ def copies(be, out):
                           and (part == "all" or by[(m, a, k)]["two"]))
             w = {k: by[(name, "retrieved_task", k)] for k in keys}
             o = {k: by[(name, "none", k)] for k in keys}
-            fields = {"named": ("named", "named"), "exact": ("own", "chance"), "form": ("own_form", "chance_form"),
+            fields = {"refused": ("refused", "refused"), "named": ("named", "named"), "exact": ("own", "chance"),
+                      "form": ("own_form", "chance_form"),
                       "nolamp/named": ("named_nolamp", "named_nolamp"), "nolamp/exact": ("own_nolamp", "chance_nolamp"),
                       "distinct": ("distinct", "distinct"), "distinct/exact": ("distinct_own", "distinct_chance")}
             cells = []
             for k, (fw, fo) in fields.items():
                 diff, ci, _ = _ci(be, [(u, w[u][fw] - o[u][fo]) for u in keys], _plan, digits=2)
-                cells.append(f"{diff} {ci}")
+                if k != "refused":
+                    cells.append(f"{diff} {ci}")
                 pre = f"Copy/{model}" + ("" if part == "all" else "/two")
                 out[f"{pre}/{k}/diff"], out[f"{pre}/{k}/ci"] = diff, ci
             label = name if part == "all" else f"{name}, two-object games"
@@ -144,13 +160,59 @@ def copies(be, out):
         none = [e for e in episodes if e["model"] == name and e["arm"] == "none"]
         out[f"Copy/{model}/share/rt"] = f"{100 * sum(e['own'] for e in rt) / sum(e['named'] for e in rt):.1f}"
         out[f"Copy/{model}/share/none"] = f"{100 * sum(e['chance'] for e in none) / sum(e['named'] for e in none):.1f}"
+        same = same and f"{out[f'Copy/{model}/share/rt']}%)" in printed and f"{out[f'Copy/{model}/share/none']}%)" in printed
         if model == "four":
-            out["Copy/four/lamp"] = f"{sum(e['named'] - e['named_nolamp'] for e in rt):,}".replace(",", "{,}")
-            out["Copy/four/lamp/of"] = f"{sum(e['named'] for e in rt):,}".replace(",", "{,}")
-    be.check("#466 copies: the paired differences equal the package output", same, f"{FMT}/output.txt")
+            lamp, of = sum(e['named'] - e['named_nolamp'] for e in rt), sum(e['named'] for e in rt)
+            out["Copy/four/lamp"], out["Copy/four/lamp/of"] = f"{lamp:,}".replace(",", "{,}"), f"{of:,}".replace(",", "{,}")
+            out["Copy/four/lamp/episodes"] = str(sum(e['named'] > e['named_nolamp'] for e in rt))
+            out["Copy/four/episodes"] = str(len(rt))
+            same = same and f"{lamp} of {of} named refused commands are" in printed
+            repeats(be, out)
+    be.check("#466 copies: the paired differences, the chance shares and the 'use desklamp' count equal the package output",
+             same, f"{FMT}/output.txt")
+    for k in ("exact", "form"):
+        out[f"Copy/four/two/{k}/share"] = f"{100 * float(out[f'Copy/four/two/{k}/diff']) / float(out['Copy/four/two/named/diff']):.0f}"
+    lamp_part = float(out["Copy/four/exact/diff"]) - float(out["Copy/four/nolamp/exact/diff"])
+    be.check("#466 copies: the 'use desklamp' commands carry more than half of Qwen3-4B's extra exact copies (the text)",
+             lamp_part > float(out["Copy/four/exact/diff"]) / 2, f"{lamp_part:.2f} of {out['Copy/four/exact/diff']}")
     two = {k: float(out[f"Copy/four/two/{k}/diff"]) for k in ("named", "exact", "form")}
     be.check("#466 copies, Qwen3-4B two-object games: exact copies and copies of the same form are less than half of the "
              "extra refused commands (the text: less than half)", two["exact"] < two["form"] < two["named"] / 2, str(two))
+
+
+def repeats(be, out):
+    """Qwen3-4B with walkthroughs: named refused commands that repeat one refused earlier in the same episode, and how
+    many of them are exact copies of a shown walkthrough."""
+    import gzip
+    import json
+    P = _load(be, f"{FMT}/copies.py", "aamr_fmt_copies_rep")
+    expert = {}
+    for line in open(os.path.join(be.REPO, *P.BANK.split("/")), encoding="utf-8"):
+        e = json.loads(line)
+        expert[e["task"]] = {st["action"] for st in e["steps"]}
+    recs = {}
+    for pkg in (k for k, v in P.MODEL.items() if v == "Qwen3-4B"):
+        d = os.path.join(be.REPO, "data", "contrib", pkg)
+        for f in sorted(os.listdir(d)):
+            if f.startswith("records") and f.endswith(".jsonl"):
+                for i, line in enumerate(open(os.path.join(d, f), encoding="utf-8")):
+                    recs[(pkg, f, i)] = json.loads(line)
+    rep = rep_copy = 0
+    with gzip.open(os.path.join(be.REPO, FMT, "replay_steps.jsonl.gz"), "rt", encoding="utf-8") as fh:
+        for line in fh:
+            x = json.loads(line)
+            r = recs.get((x["package"], x["file"], x["line"]))
+            if r is None or r["arm"] != "retrieved_task":
+                continue
+            shown = set().union(*(expert[s] for s in r["memory_sources"]))
+            seen = set()
+            for a in (a for a, ok in x["steps"] if not ok and a != "None"):
+                if a in seen:
+                    rep += 1
+                    rep_copy += a in shown
+                seen.add(a)
+    out["Copy/four/repeats"] = f"{rep:,}".replace(",", "{,}")
+    out["Copy/four/repeats/exact"] = f"{rep_copy:,}".replace(",", "{,}")
 
 
 def failure_tags(be, out):
@@ -172,13 +234,14 @@ def failure_tags(be, out):
                     vals[(model, w, pair, short)].append(m)
                     zero[(model, w, pair, short)] += _lo <= 0 <= _hi
             if seed or model == "nine":
-                line = f"{tag_line(FA, ind, 'retrieved_task', 'type_rule', 'search_exhausted')}"
-                same = same and line in printed
+                for tag in ("fail", "search_exhausted", "skipped_transform"):
+                    for x, y in (("retrieved_task", "type_rule"), ("type_rule", "none")):
+                        same = same and tag_line(FA, ind, x, y, tag) in printed
             won = [u for u in ind["fail"]["retrieved_task"]
                    if not ind["fail"]["retrieved_task"][u] and ind["fail"]["type_rule"][u]]
             out[f"FailRep/{model}/{seed}/{w}/won"] = str(len(won))
             out[f"FailRep/{model}/{seed}/{w}/won/nopickup"] = str(sum(ind["search_exhausted"]["type_rule"][u] for u in won))
-    be.check("failure tags of the five RULE-V2 repeats: the search contrasts equal the package output", same,
+    be.check("failure tags of the five RULE-V2 repeats: every contrast used here equals the package output", same,
              f"{REP}/output.txt")
     for (model, w, pair, short), ms in vals.items():
         out[f"FailRep/{model}/{w}/{pair}/{short}/min"] = be.f3(min(ms))

@@ -30,6 +30,7 @@ def test_untagged_answers_per_episode(values):
 def test_wasted_steps_estimate(values):
     assert [values[f"Waste/{k}"] for k in ("n", "lost", "gained", "net", "past", "past_lost", "share")] == [
         "1{,}607", "209", "153", "56", "20", "17", "36"]
+    assert (values["Waste/games"], values["Waste/share/min"], values["Waste/share/max"]) == ("707", "24", "100")
 
 
 def test_copied_refused_commands(values):
@@ -39,6 +40,10 @@ def test_copied_refused_commands(values):
     assert (values["Copy/four/share/none"], values["Copy/four/share/rt"]) == ("8.1", "30.3")
     assert (values["Copy/four/lamp"], values["Copy/four/lamp/of"]) == ("641", "4{,}507")
     assert (values["Copy/four/two/named/diff"], values["Copy/four/two/exact/diff"]) == ("+2.79", "+0.77")
+    assert (values["Copy/four/refused/diff"], values["Copy/four/lamp/episodes"], values["Copy/four/episodes"]) == ("+3.41", "37", "900")
+    assert (values["Copy/four/repeats"], values["Copy/four/repeats/exact"]) == ("3{,}471", "1{,}147")
+    assert (values["Copy/four/two/exact/share"], values["Copy/four/two/form/share"]) == ("28", "42")
+    assert (values["Copy/four/nolamp/named/diff"], values["Copy/four/nolamp/exact/diff"]) == ("+1.39", "+0.58")
 
 
 def test_failure_tags_of_the_six_runs(values):

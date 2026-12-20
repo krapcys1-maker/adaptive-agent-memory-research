@@ -13352,6 +13352,11 @@
   "Waste/past_lost": "17",
   "Waste/net": "56",
   "Waste/share": "36",
+  "Waste/share/min": "24",
+  "Waste/share/max": "100",
+  "Waste/games": "707",
+  "Copy/four/refused/diff": "+3.41",
+  "Copy/four/refused/ci": "[+2.51, +4.31]",
   "Copy/four/named/diff": "+2.08",
   "Copy/four/named/ci": "[+1.42, +2.75]",
   "Copy/four/exact/diff": "+1.28",
@@ -13366,6 +13371,8 @@
   "Copy/four/distinct/ci": "[-0.06, +0.15]",
   "Copy/four/distinct/exact/diff": "+0.15",
   "Copy/four/distinct/exact/ci": "[+0.10, +0.19]",
+  "Copy/four/two/refused/diff": "+5.35",
+  "Copy/four/two/refused/ci": "[+3.23, +7.47]",
   "Copy/four/two/named/diff": "+2.79",
   "Copy/four/two/named/ci": "[+1.01, +4.57]",
   "Copy/four/two/exact/diff": "+0.77",
@@ -13384,6 +13391,12 @@
   "Copy/four/share/none": "8.1",
   "Copy/four/lamp": "641",
   "Copy/four/lamp/of": "4{,}507",
+  "Copy/four/lamp/episodes": "37",
+  "Copy/four/episodes": "900",
+  "Copy/four/repeats": "3{,}471",
+  "Copy/four/repeats/exact": "1{,}147",
+  "Copy/nine/refused/diff": "-0.36",
+  "Copy/nine/refused/ci": "[-1.12, +0.41]",
   "Copy/nine/named/diff": "+0.31",
   "Copy/nine/named/ci": "[-0.01, +0.63]",
   "Copy/nine/exact/diff": "+0.39",
@@ -13398,6 +13411,8 @@
   "Copy/nine/distinct/ci": "[-0.20, +0.07]",
   "Copy/nine/distinct/exact/diff": "+0.11",
   "Copy/nine/distinct/exact/ci": "[+0.06, +0.17]",
+  "Copy/nine/two/refused/diff": "-0.33",
+  "Copy/nine/two/refused/ci": "[-1.59, +0.94]",
   "Copy/nine/two/named/diff": "-0.01",
   "Copy/nine/two/named/ci": "[-0.41, +0.38]",
   "Copy/nine/two/exact/diff": "+0.16",
@@ -13414,6 +13429,8 @@
   "Copy/nine/two/distinct/exact/ci": "[-0.07, +0.12]",
   "Copy/nine/share/rt": "44.1",
   "Copy/nine/share/none": "17.2",
+  "Copy/four/two/exact/share": "28",
+  "Copy/four/two/form/share": "42",
   "FailRep/four/0/20/rt-card/fail/diff": "-0.157",
   "FailRep/four/0/20/rt-card/fail/ci": "[-0.216, -0.097]",
   "FailRep/four/0/20/card-none/fail/diff": "-0.053",
@@ -14196,8 +14213,8 @@
   "TCS/noleak/mismatched_target-placebo/ci": "[-0.032, +0.113]",
   "TCS/noleak/mismatched_target-placebo/wl": "39/30",
   "checks/intervals": "65",
-  "checks/all": "267",
-  "checks/other": "202",
+  "checks/all": "268",
+  "checks/other": "203",
   "stopped/n": "14",
   "stopped/instrument": "8",
   "stopped/plan": "2",
@@ -15561,9 +15578,14 @@
    "detail": "8400 episodes"
   },
   {
-   "check": "#466 copies: the paired differences equal the package output",
+   "check": "#466 copies: the paired differences, the chance shares and the 'use desklamp' count equal the package output",
    "ok": true,
    "detail": "data/contrib/kangtegong-format-466-2026-12/output.txt"
+  },
+  {
+   "check": "#466 copies: the 'use desklamp' commands carry more than half of Qwen3-4B's extra exact copies (the text)",
+   "ok": true,
+   "detail": "0.70 of +1.28"
   },
   {
    "check": "#466 copies, Qwen3-4B two-object games: exact copies and copies of the same form are less than half of the extra refused commands (the text: less than half)",
@@ -15571,7 +15593,7 @@
    "detail": "{'named': 2.79, 'exact': 0.77, 'form': 1.17}"
   },
   {
-   "check": "failure tags of the five RULE-V2 repeats: the search contrasts equal the package output",
+   "check": "failure tags of the five RULE-V2 repeats: every contrast used here equals the package output",
    "ok": true,
    "detail": "data/contrib/kangtegong-failure-tags-repeats-2026-12/output.txt"
   },
