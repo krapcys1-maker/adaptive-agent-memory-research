@@ -465,7 +465,7 @@ def test_survey_reads_each_load_once_before_stepping(monkeypatch):
     reads = []
 
     def gold():
-        reads.append((len(fake.loads), len(fake.sent)))
+        reads.append((sum(load[-1] for load in fake.loads), len(fake.sent)))
         return list(GOLD)
 
     monkeypatch.setattr(fake, "get_gold_action_sequence", gold)
