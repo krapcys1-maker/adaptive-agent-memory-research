@@ -60,6 +60,14 @@ are not shown to help this model against no memory; against filler they lead by 
 - **Copied solutions.** In 12 won episodes (7 games; column `copied`) with matching examples the agent's actions are
   exactly those of one shown example. Without those 7 games the lead over random examples is +13.7 points
   [+7.9, +19.4] (98.75%). Counting those 12 wins as losses instead: +13.3 [+7.6, +19.0].
+- **Examples about the same thing.** In 149 of the 285 games a matching example has the same object and the same
+  destination as the game. There the four differences are +23.0, +22.8, +16.8
+  and +13.4 points. In the other 136 games they are +15.7, +18.4, +12.5 and +7.8; the first three intervals stay above
+  zero (98.75%), the last does not (−0.7 to +16.4). So over the whole game of 50 steps the lead is not shown without
+  such a close example.
+- **Episodes played again.** None of the retried episodes was one without memory (0, 86, 47, 43). We do not know why. All
+  855 episodes without memory were started once and finished, so none was silently lost. Without the 82 games that had a
+  retry, the differences are +20.7, +22.2, +14.3 and +11.2 points (from the full records).
 - **Equal conditions.** Filler length is within 1% of the matching examples in every game. Per step, invalid actions
   are 13.9% without memory, 18.6% with filler, 26.1% with random and 28.0% with matching examples; truncated answers
   3.5%, 3.2%, 5.5% and 5.3%. The memory conditions are not favoured by these.
@@ -82,8 +90,9 @@ whole game matching examples give 52 wins against 59 without memory, and random 
 for this model an example of two objects can mislead.
 
 Compared with Qwen3.5-9B on the same games: the 9B model gains more from memory (+29.1 against +19.5 over no memory) but
-most of its gain comes already from random examples of the right type; the 4B model gains less, and needs the examples
-chosen by goal.
+most of its gain comes already from random examples of the right type; the 4B model gains less, and most of its gain
+appears only with examples chosen by goal. Heating is the exception: there random examples do almost as well (47 against
+50). The two models were not compared in a test.
 
 ## What this does not show
 
@@ -98,10 +107,10 @@ chosen by goal.
 |---|---|
 | `per_episode.csv` | one row per episode, the same columns as in the 9B folder: game, repeat, condition, `solved` (within 20 steps), `won` (within 50), `won_step`, `steps`, `put_down`, `two_places`, `scene`, the two shown examples, token counts, invalid and truncated answers, `copied` |
 | `report.json` | the output of `confirm_analysis.py report` on the full records |
-| `check.py` | recomputes from `per_episode.csv` the wins, the four claims with their verdicts, the checks and described comparisons of the plan, wins by task type, and the `put_down` and `copied` sensitivity rows, and stops if any differs from `report.json`; standard library only |
+| `check.py` | recomputes from `per_episode.csv` the wins, the four claims with their verdicts, the checks and described comparisons of the plan, wins by task type, the `put_down` and `copied` sensitivity rows and the split by object and destination, and stops if any differs from `report.json`; standard library only |
 
-The actions and answers of each episode are not published. An auditor of another model recomputed every number from
-`per_episode.csv` without our analysis code and tried to break the result: leaving out any single room, any task type
+The actions and answers of each episode are not published. An auditor of another model recomputed the four claims and
+the checks from `per_episode.csv` without our analysis code and tried to break the result: leaving out any single room, any task type
 or taking any single repeat alone keeps all four claims (the weakest: claim 4 without the cool games, lower bound
 +0.02); claim 3 needs the 32 most favourable games removed before its interval touches zero. Its corrections are in
 this text.

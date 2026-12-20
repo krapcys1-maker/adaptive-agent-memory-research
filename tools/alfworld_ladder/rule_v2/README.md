@@ -208,5 +208,6 @@ confirmed on both models: [Qwen3.5-9B](../../../data/lab/alfworld-confirm-285-qw
 ## Do they hold in new rooms, and can we predict which help is enough?
 
 `src/unseen_agent.py` plays five conditions (the four above and the task-type rule) on the 134 `valid_unseen` games. The
-games are still closed. The claims, the frozen prediction and the simulated chances are in
-[`UNSEEN_PLAN.md`](UNSEEN_PLAN.md). No result yet. `tests/test_alfworld_ladder_unseen.py` (CPU only) uses invented games.
+games were opened once on 19 December 2026 and are being played. The claims and the frozen prediction are in
+[`UNSEEN_PLAN.md`](UNSEEN_PLAN.md). [`UNSEEN_NOTES.md`](UNSEEN_NOTES.md), written before any result, corrects its simulated
+chances and says how we will read the result. No result yet. `tests/test_alfworld_ladder_unseen.py` (CPU only) uses invented games.
