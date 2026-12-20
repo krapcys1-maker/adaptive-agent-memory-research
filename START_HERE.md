@@ -53,19 +53,11 @@ For every important research claim:
 
 ## Where to help now
 
-The README also lists [GPU tasks](README.md#where-to-help-now). The [status board](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/84) shows every task and who has it.
+To take a task, comment on its issue, so that two people do not do the same work.
 
-<!-- aamr-tasks:start (generated from the open issues; edits here are replaced by the next update) -->
-Open and free as of 2026-12-20, no GPU needed:
+**[Open tasks](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/84)**: every free task with its size, from a few minutes in a browser to several sessions, and who works on the rest.
 
-| Task | Size |
-|---|---|
-| [Does a complex memory engine beat simple search? Check our Hindsight re-test](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/436) (#436) | an hour or two; good first task |
-| [Failure tags: cases the rules still miss](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/401) (#401) | an hour or two; good first task |
-| [When does the gain from memory shrink on TextCraft as the step limit grows? (RT-SWAP)](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/377) (#377) | an hour or two; good first task |
-| [Add an advisory check of Markdown links to CI](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/114) (#114) | an hour or two; good first task |
-| [Follow the README from a fresh clone and log every friction point](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/113) (#113) | an hour or two; good first task |
-<!-- aamr-tasks:end -->
+**Have a GPU?** The [cell board](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/179) has the jobs that are ready to run.
 
 ## How credit works
 
