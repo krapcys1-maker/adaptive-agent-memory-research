@@ -48,6 +48,14 @@ def test_needed_step_split(values):
     assert (values["Syntax/step/memory-hint/diff"], values["Syntax/nostep/memory-hint/diff"]) == ("+0.042", "-0.021")
 
 
+def test_other_planned_splits(values):
+    assert (values["Syntax/batch/n"], values["Syntax/batch/won/memory"], values["Syntax/batch/won/hint"]) == ("518", "456", "450")
+    assert (values["Syntax/single/n"], values["Syntax/single/won/memory"], values["Syntax/single/won/hint"]) == ("498", "446", "442")
+    assert [values[f"Syntax/stage/{d}/n"] for d in "1234"] == ["282", "462", "250", "22"]
+    assert [values[f"Syntax/stage/{d}/won/memory"] for d in "1234"] == ["270", "431", "197", "4"]
+    assert [values[f"Syntax/stage/{d}/won/hint"] for d in "1234"] == ["276", "421", "188", "7"]
+
+
 def test_tune_run_of_qwen35_9b(values):
     assert (values["Syntax/tune/won"], values["Syntax/tune/n"], values["Syntax/tune/share"]) == ("77", "80", "0.96")
     assert values["Syntax/band"] == "0.15--0.85"

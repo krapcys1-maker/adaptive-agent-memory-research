@@ -12990,6 +12990,36 @@
   "Syntax/nostep/won/hint": "482",
   "Syntax/nostep/won/memory": "471",
   "Syntax/nostep/memory-hint/diff": "-0.021",
+  "Syntax/stage/1/n": "282",
+  "Syntax/stage/1/won/none": "255",
+  "Syntax/stage/1/won/placebo": "255",
+  "Syntax/stage/1/won/hint": "276",
+  "Syntax/stage/1/won/memory": "270",
+  "Syntax/stage/2/n": "462",
+  "Syntax/stage/2/won/none": "408",
+  "Syntax/stage/2/won/placebo": "409",
+  "Syntax/stage/2/won/hint": "421",
+  "Syntax/stage/2/won/memory": "431",
+  "Syntax/stage/3/n": "250",
+  "Syntax/stage/3/won/none": "167",
+  "Syntax/stage/3/won/placebo": "157",
+  "Syntax/stage/3/won/hint": "188",
+  "Syntax/stage/3/won/memory": "197",
+  "Syntax/stage/4/n": "22",
+  "Syntax/stage/4/won/none": "6",
+  "Syntax/stage/4/won/placebo": "2",
+  "Syntax/stage/4/won/hint": "7",
+  "Syntax/stage/4/won/memory": "4",
+  "Syntax/batch/n": "518",
+  "Syntax/batch/won/none": "404",
+  "Syntax/batch/won/placebo": "415",
+  "Syntax/batch/won/hint": "450",
+  "Syntax/batch/won/memory": "456",
+  "Syntax/single/n": "498",
+  "Syntax/single/won/none": "432",
+  "Syntax/single/won/placebo": "408",
+  "Syntax/single/won/hint": "442",
+  "Syntax/single/won/memory": "446",
   "Syntax/margin": "0.05",
   "Syntax/answer": "the hint is enough",
   "Syntax/earlier": "300",
@@ -13551,8 +13581,8 @@
   "TCS/noleak/mismatched_target-placebo/ci": "[-0.032, +0.113]",
   "TCS/noleak/mismatched_target-placebo/wl": "39/30",
   "checks/intervals": "65",
-  "checks/all": "241",
-  "checks/other": "176",
+  "checks/all": "243",
+  "checks/other": "178",
   "stopped/n": "14",
   "stopped/instrument": "8",
   "stopped/plan": "2",
@@ -14791,6 +14821,16 @@
    "detail": "(498, 518) games"
   },
   {
+   "check": "#427 Qwen3-4B: the games split by crafting stages add up to all games and solved counts",
+   "ok": true,
+   "detail": "(282, 462, 250, 22) games"
+  },
+  {
+   "check": "#427 Qwen3-4B: the games split by batch recipes add up to all games and solved counts",
+   "ok": true,
+   "detail": "(518, 498) games"
+  },
+  {
    "check": "#427 Qwen3-4B: the registered answer is that the hint is enough",
    "ok": true,
    "detail": "the hint is enough: memory leads by less than 5 points"
@@ -14813,7 +14853,7 @@
   {
    "check": "#427: the keys of this script are new to the build",
    "ok": true,
-   "detail": "26 keys"
+   "detail": "56 keys"
   },
   {
    "check": "repeated runs: SELFBANK-V1, RULE-V2 and Haiku A have the same games",

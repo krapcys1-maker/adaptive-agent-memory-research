@@ -182,6 +182,25 @@ def run(be, have):
             out[f"Syntax/{name}/won/{SHORT[c]}"] = str(split[c][part][0])
         out[f"Syntax/{name}/memory-hint/diff"] = be.f3((split["experience_memory"][part][0] - split["syntax_hint"][part][0])
                                                        / size)
+    # The other two splits named in PLAN.md (descriptive): by crafting stages and by whether the target comes in batches.
+    def parts(c, keys):
+        return [tuple(map(int, desc[c][k].split("/"))) for k in keys]
+    stages = sorted(desc["none"]["solved_by_crafting_stages"], key=int)
+    for name, keys in (("stage", None), ("batch", ["solved_if_target_comes_in_batches", "solved_if_target_comes_single"])):
+        got_parts = {c: ([tuple(map(int, desc[c]["solved_by_crafting_stages"][d].split("/"))) for d in stages]
+                         if keys is None else parts(c, keys)) for c in SA.CONDS}
+        sizes = {tuple(m for _w, m in v) for v in got_parts.values()}
+        be.check(f"#427 Qwen3-4B: the games split by {'crafting stages' if keys is None else 'batch recipes'} add up to"
+                 " all games and solved counts",
+                 len(sizes) == 1 and sum(next(iter(sizes))) == n
+                 and all(sum(w for w, _m in got_parts[c]) == int(got["solved"][c].split("/")[0]) for c in SA.CONDS),
+                 f"{next(iter(sizes))} games")
+        labels = stages if keys is None else ["batch", "single"]
+        for i, lab in enumerate(labels):
+            k = f"Syntax/stage/{lab}" if keys is None else f"Syntax/{lab}"
+            out[f"{k}/n"] = str(got_parts["none"][i][1])
+            for c in SA.CONDS:
+                out[f"{k}/won/{SHORT[c]}"] = str(got_parts[c][i][0])
     out["Syntax/margin"] = f"{SA.MARGIN:.2f}"
     out["Syntax/answer"] = got["answer"].split(":")[0]
     be.check("#427 Qwen3-4B: the registered answer is that the hint is enough",

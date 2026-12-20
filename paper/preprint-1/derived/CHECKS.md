@@ -1,6 +1,6 @@
 # Reproduction checks (generated)
 
-241 of 241 checks passed.
+243 of 243 checks passed.
 
 | ok | check | detail |
 |---|---|---|
@@ -216,11 +216,13 @@
 | yes | #427 Qwen3-4B: decide's six differences and games gained/lost equal those of other_tasks.py | 6 of 6 |
 | yes | #427 Qwen3-4B: games and solved counts equal those of other_tasks.py |  |
 | yes | #427 Qwen3-4B: the games with and without a shown needed step add up to all games and solved counts | (498, 518) games |
+| yes | #427 Qwen3-4B: the games split by crafting stages add up to all games and solved counts | (282, 462, 250, 22) games |
+| yes | #427 Qwen3-4B: the games split by batch recipes add up to all games and solved counts | (518, 498) games |
 | yes | #427 Qwen3-4B: the registered answer is that the hint is enough | the hint is enough: memory leads by less than 5 points |
 | yes | #427: 300 of the 508 items are EM7's tasks (PLAN.md) | 300 |
 | yes | #459: the Qwen3.5-9B tune run is chunk 0 of the registered model, 80 games without help | 80 games |
 | yes | #459: by the runner's tune rule the share is outside the band, so no chunk was started on Qwen3.5-9B | Without help this model solves 0.96 of the tuning games. That is outside 0.15-0.85: these games are too easy for it. Do not start a chunk with this model. Post the number. |
-| yes | #427: the keys of this script are new to the build | 26 keys |
+| yes | #427: the keys of this script are new to the build | 56 keys |
 | yes | repeated runs: SELFBANK-V1, RULE-V2 and Haiku A have the same games | 300 games |
 | yes | LOOP-V1: solved tasks per arm match the package README | {'experience_memory': 246, 'placebo_loop_note': 218, 'placebo': 200, 'none': 183} |
 | yes | repeated runs: LOOP-V1 and EM7 have the same tasks | 300 tasks |

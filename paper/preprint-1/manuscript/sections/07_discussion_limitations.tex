@@ -50,10 +50,14 @@ demonstrations can be the agent's own successes: in RULE-V2 they did as well as 
 contrast. For Qwen3-4B that comparison was inconclusive, and for Qwen3.5-9B the own bank did worse, but there the two
 banks also differ in their mix of tasks. In REP-T20-V1B, for Haiku, same-type walkthroughs without
 shared objects scored above other-type walkthroughs with shared objects, but the difference is not established.
-TextCraft gave the other answer for Qwen3-4B: in SYNTAX-V1 one sentence about commands with two invented examples did
-as well as two remembered wins, although the memory still led, descriptively, where a shown solved game crafts an
-intermediate item the task needs. Its tasks list every recipe they need, while an ALFWorld goal does not say where the
-object is, which fits a rule being enough in one game and not in the other; no single program tests this.
+TextCraft gave a different answer for Qwen3-4B: in SYNTAX-V1 a hint, one sentence about commands and two worked examples
+with invented items, tested together, did as well as two retrieved solved games, although the memory still led,
+descriptively, where a shown solved game crafts an intermediate item the task needs. This does not show that a rule
+alone is enough, since the sentence was never tested without its examples. One possible explanation is a difference
+between the games: TextCraft tasks list every recipe they need, while an ALFWorld goal does not say where the object
+is. The two results may also differ less than they seem: SYNTAX-V1 plays 50 steps, and for Qwen3-4B the walkthroughs'
+lead over the card in ALFWorld is not established within 50 steps either. No single program tests either
+explanation.
 
 \paragraph{The released package.} The released package met the registered equivalence criterion on the W2 pool. That pool
 underrepresented the task types with the largest earlier gains, as the laboratory noted when registering its prediction.
@@ -184,10 +188,11 @@ the cost of building the memory, because the two can change the answer to whethe
   right ingredients in wrong amounts the game answered that it could not find a valid recipe, although the recipe stood
   in the prompt. In a later test with Qwen3-4B (\rec{452}, Section~\ref{sec:results}) a clearer message raised every
   condition tested, and the walkthroughs still led the filler and no memory. Its effect on the two Haiku programs was
-  not measured. SYNTAX-V1 used the clearer message. It has one model and one sample per game. Its sentence was written
+  not measured. SYNTAX-V1 used the clearer message. It has one model and two plays per item. Its sentence was written
   from the mistakes in EM7 and LOOP-V1, whose tasks are \ev{Syntax/earlier} of its \ev{Syntax/items} items, so the hint
-  was made for this model's errors in this game. It compares two concrete additions to the prompt, not content with
-  form, and its games list every recipe; it says nothing about a memory where the task lacks the knowledge.
+  was made for this model's errors in this game, and its sentence and examples were tested together. It compares two
+  concrete additions to the prompt, not content with form, and its games list every recipe; it says nothing about a
+  memory where the task lacks the knowledge.
   \item \textbf{Time budget.} The Haiku end point $T^\ast=20$ rewards speed; at $T=50$ the point estimate is smaller.
   In the Qwen3-4B repeat of RULE-V2, which has the same end point, the walkthroughs' lead over the cards is not
   established at $T=50$; in the Qwen3.5-9B repeat it is smaller at $T=50$ but still above zero, also with the two new
