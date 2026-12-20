@@ -10,7 +10,9 @@ counts it when only the object numbers differ ("take soapbar 2 from countertop 1
 1"). Own walkthroughs: those the episode was shown (the expert bank for retrieved_task, the model's own stage-1 win for
 retrieved_self). Chance: the walkthroughs retrieved_task was shown in the same game and seed; in a condition that saw
 no walkthrough, this is how often a refused command matches them by chance. Paired differences are by game and seed,
-with a 95% interval clustered by floor plan (CR1, as failure_analysis.py of kangtegong-failure-tags-2026-12).
+with a 95% interval clustered by floor plan (CR1, as failure_analysis.py of kangtegong-failure-tags-2026-12). Two more
+views: without the "use desklamp" commands, which the agent often repeats, and counting each different refused command
+once per episode.
 """
 import argparse
 import collections
@@ -83,15 +85,20 @@ def load(steps_path):
             else:
                 mine = None
             named = [a for a, ok in d["steps"] if not ok and a != "None"]
+            nolamp = [a for a in named if not a.startswith("use desklamp")]
             refused = sum(not ok for _a, ok in d["steps"])
             forms_ref = {form(x) for x in ref}
             ep = {"model": model, "arm": r["arm"], "key": (r["unit"], r["seed"]), "two": "pick_two_obj" in r["unit"],
                   "steps": len(d["steps"]), "refused": refused, "named": len(named), "reproduces": d["reproduces"],
-                  "chance": sum(a in ref for a in named), "chance_form": sum(form(a) in forms_ref for a in named)}
+                  "chance": sum(a in ref for a in named), "chance_form": sum(form(a) in forms_ref for a in named),
+                  "named_nolamp": len(nolamp), "chance_nolamp": sum(a in ref for a in nolamp),
+                  "distinct": len(set(named)), "distinct_chance": len({a for a in named if a in ref})}
             if mine is not None:
                 forms_mine = {form(x) for x in mine}
                 ep["own"] = sum(a in mine for a in named)
                 ep["own_form"] = sum(form(a) in forms_mine for a in named)
+                ep["own_nolamp"] = sum(a in mine for a in nolamp)
+                ep["distinct_own"] = len({a for a in named if a in mine})
             episodes.append(ep)
     return episodes
 
@@ -125,8 +132,10 @@ def tables(episodes):
 
 def paired(episodes):
     print("\n## Paired by game and seed: retrieved_task minus another condition, per episode\n")
-    print("| model | games × seeds | against | named refused | exact copies | same form |")
-    print("|---|---:|---|---:|---:|---:|")
+    print("| model | games × seeds | against | named refused | exact copies | same form | named refused without "
+          "\"use desklamp\" | exact copies without \"use desklamp\" | different named refused commands | different "
+          "exact copies |")
+    print("|---|---:|---|---:|---:|---:|---:|---:|---:|---:|")
     by = {(e["model"], e["arm"], e["key"]): e for e in episodes}
     for model in ("Qwen3-4B", "Qwen3.5-9B"):
         for part in ("all", "two"):
@@ -137,7 +146,11 @@ def paired(episodes):
                 o = {k: by[(model, other, k)] for k in keys}
                 cols = [interval({k: w[k]["named"] - o[k]["named"] for k in keys}),
                     interval({k: w[k]["own"] - o[k]["chance"] for k in keys}),
-                    interval({k: w[k]["own_form"] - o[k]["chance_form"] for k in keys})]
+                    interval({k: w[k]["own_form"] - o[k]["chance_form"] for k in keys}),
+                    interval({k: w[k]["named_nolamp"] - o[k]["named_nolamp"] for k in keys}),
+                    interval({k: w[k]["own_nolamp"] - o[k]["chance_nolamp"] for k in keys}),
+                    interval({k: w[k]["distinct"] - o[k]["distinct"] for k in keys}),
+                    interval({k: w[k]["distinct_own"] - o[k]["distinct_chance"] for k in keys})]
                 print(f"| {model}{'' if part == 'all' else ', two-object games'} | {len(keys)} | {other} | "
                       + " | ".join(cols) + " |")
 
@@ -148,6 +161,9 @@ def main():
     episodes = load(ap.parse_args().steps)
     tables(episodes)
     paired(episodes)
+    lamp = [e for e in episodes if e["model"] == "Qwen3-4B" and e["arm"] == "retrieved_task"]
+    print(f"\nQwen3-4B, retrieved_task: {sum(e['named'] - e['named_nolamp'] for e in lamp)} of "
+          f"{sum(e['named'] for e in lamp)} named refused commands are \"use desklamp ...\"")
     print(f"\n{len(episodes)} episodes; {sum(not e['reproduces'] for e in episodes)} whose replay differs from the record")
 
 

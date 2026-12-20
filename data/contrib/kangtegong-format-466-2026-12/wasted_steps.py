@@ -5,8 +5,10 @@
 
 A wasted step is an untagged or a cut answer. For each game, w is the placebo episode's wasted steps minus those of the
 episode without memory, at least 0. If those steps had only been lost, a win without memory at step s would have come
-at s + w and would be lost if s + w > 50. The games lost this way are the most this direct cost can explain. Paired by
-game (RULE-V2: by game and seed). Runs with 50 steps and both counters.
+at s + w and would have passed the step limit if s + w > 50. This is an estimate, not a strict limit: the harm is a net
+figure (games lost minus games gained), the placebo did not lose every such game, and waste the placebo would have had
+after the end of its own episode is not counted. Paired by game (RULE-V2: by game and seed). Runs with 50 steps and
+both counters.
 """
 import collections
 import csv
@@ -41,21 +43,30 @@ def runs():
 
 
 def main():
-    print("| run | games | placebo − none | extra wasted steps per game | games the extra steps could cost | share |")
-    print("|---|---:|---:|---:|---:|---:|")
+    print("| run | games | placebo − none | lost / gained | extra wasted steps per game | wins without memory past the "
+          "limit | of them lost with the placebo | share of the net loss |")
+    print("|---|---:|---:|---:|---:|---:|---:|---:|")
     tot = collections.Counter()
     for name, rows in runs():
         g = collections.defaultdict(dict)
         for unit, arm, won, steps, wasted in rows:
             g[unit][arm] = (won, steps, wasted)
         g = [v for v in g.values() if len(v) == 2]
-        n, diff = len(g), sum(v["placebo"][0] - v["none"][0] for v in g)
+        n = len(g)
+        lost = sum(v["none"][0] and not v["placebo"][0] for v in g)
+        gained = sum(v["placebo"][0] and not v["none"][0] for v in g)
         extra = [max(0, v["placebo"][2] - v["none"][2]) for v in g]
-        cost = sum(1 for v, w in zip(g, extra) if v["none"][0] and v["none"][1] + w > 50)
-        tot.update(n=n, diff=diff, cost=cost, extra=sum(extra))
-        print(f"| {name} | {n} | {diff / n:+.3f} ({diff:+d} games) | {sum(extra) / n:.2f} | {cost} | {cost / n:.3f} |")
-    print(f"| all | {tot['n']} | {tot['diff'] / tot['n']:+.3f} ({tot['diff']:+d} games) | {tot['extra'] / tot['n']:.2f} | "
-          f"{tot['cost']} | {tot['cost'] / tot['n']:.3f} |")
+        past = [v for v, w in zip(g, extra) if v["none"][0] and v["none"][1] + w > 50]
+        past_lost = sum(not v["placebo"][0] for v in past)
+        tot.update(n=n, lost=lost, gained=gained, past=len(past), past_lost=past_lost, extra=sum(extra))
+        net = lost - gained
+        print(f"| {name} | {n} | {-net / n:+.3f} ({-net:+d} games) | {lost} / {gained} | {sum(extra) / n:.2f} | "
+              f"{len(past)} | {past_lost} | {len(past) / net:.0%} |" if net > 0 else
+              f"| {name} | {n} | {-net / n:+.3f} ({-net:+d} games) | {lost} / {gained} | {sum(extra) / n:.2f} | "
+              f"{len(past)} | {past_lost} | – |")
+    net = tot["lost"] - tot["gained"]
+    print(f"| all | {tot['n']} | {-net / tot['n']:+.3f} ({-net:+d} games) | {tot['lost']} / {tot['gained']} | "
+          f"{tot['extra'] / tot['n']:.2f} | {tot['past']} | {tot['past_lost']} | {tot['past'] / net:.0%} |")
 
 
 if __name__ == "__main__":
