@@ -26,6 +26,7 @@ memory in ALFWorld and TextCraft*
 | `registers/review_log.md` | Objections from the six reviewer roles, with responses and status |
 | `registers/missing_experiments.md` | Missing experiments, with priority, cost and value |
 | `registers/readiness_checklist.md` | What is still needed before posting |
+| `WHO-DOES-WHAT.md` | Who writes and reviews each section and register, with state and dates (not an author list) |
 | `authorship/contributor_audit.md` | Contributor audit and the proposed author list |
 | `community/` | Final texts of the #274 update, the #84 cut-off notice (cut-off 2027-01-06 23:59 UTC) and the invitations, to be posted by the maintainer's bot |
 | `REPRODUCE.md` | How to rebuild everything |

@@ -1,0 +1,84 @@
+# Who does what in preprint 1
+
+State on 20 December 2026, after the merge of #480 and #481. Sources: the commits on this branch, the comments in #342, #274,
+#344 and #345, and the registers. If a line about you is wrong, please say so in #274.
+
+**This is not an author list.** The author list and the order of authors are not final; they wait for the maintainer's decision
+after the cut-off. The order of names and rows here says nothing about the order of authors. The proposal is in
+[`authorship/contributor_audit.md`](authorship/contributor_audit.md), the rules are in [AUTHORSHIP.md](../../AUTHORSHIP.md).
+
+## Dates
+
+| Date | What |
+|---|---|
+| 23 December 2026 | Answer-format counts and control design, @kangtegong (#466, pull request #483) |
+| 26 December 2026 | Changes to §6, @kangtegong (#274) |
+| about 30 December 2026 | Text freeze, as the maintainer wrote in #274 |
+| 6 January 2027, 23:59 UTC | Cut-off for contributions (#84) |
+| after the cut-off | The maintainer confirms the author list, and every author approves the final text (AUTHORSHIP.md §4) |
+
+## Sections
+
+- **§ numbers** follow the file names in `manuscript/sections/`, as in #274 and #344. Files 06, 07 and 08 hold two sections
+  each, so the PDF numbers them differently; those numbers are in brackets.
+- **Maintainer** is @krapcys1-maker, with the project's tools. The replies on pull requests come from the project's assistant, NIA (a bot).
+- **Reviewed by** names the contributors who reviewed the section or a named part of it, and the maintainer where the text came from
+  a contributor. The project's own review rounds are in [`registers/review_log.md`](registers/review_log.md), where H1 to H8 are
+  contributor reviews.
+- **State:** *done* = written, reviewed by a contributor at least in part, nothing promised is missing. *In progress* = someone is working on it.
+  *Waiting* = written, but it needs a reviewer, an answer or a result. Every section can still change before the freeze.
+
+| Section | Writes | Reviewed by | State | Due | Links |
+|---|---|---|---|---|---|
+| Abstract | Maintainer; sentence on #427 by @kangtegong | @2018cx (style, H1) | waiting for a full review | freeze | #344, #481 |
+| §1 Introduction | Maintainer; sentence on #427 by @kangtegong | @2018cx (structure, H1), @kangtegong (reproducibility claim, H3) | waiting for a full review | freeze | #344, #481 |
+| §2 Related work | Maintainer | no contributor yet | waiting for a reviewer | freeze | #344 |
+| §3 Research questions | Maintainer; additions by @kangtegong | no contributor yet | waiting for a reviewer | freeze | #344, #458, #481 |
+| §4 Methods | Maintainer; additions by @kangtegong | no contributor yet | waiting for a reviewer | freeze | #344, #458, #481 |
+| §5 Results, RQ1 to RQ4 | Maintainer; edits to RQ1, RQ3 and the Figure 1 caption by @2018cx | @2018cx (V5B task types, Figure 1, B03; H4, #480), @kangtegong (B07, RQ4; H2, H7) | done | – | #344, #480 |
+| §5 Results, RQ5 (TextCraft) and ScienceWorld | Maintainer; #427 and #459 by @kangtegong | the text on #427 and #459 by the maintainer; the rest by no contributor yet | waiting for a reviewer | freeze | #452, #462, #481 |
+| §5 Results, RQ6 | Maintainer; #357, #409, #403 on Qwen3.5-9B, #404 and #448 by @kangtegong | @kangtegong (H5, H6, H8); their own text by the maintainer | done | – | #344, #445, #458 |
+| §5 Results, confirmation on 285 games | Maintainer | no contributor yet | waiting for a reviewer | freeze | #456 |
+| §6 Control studies and failure analysis (PDF: 6, 7) | **@kangtegong leads.** Nobody else rewrites it in the meantime. The failure-tag paragraph is already theirs | @Yusyer174 (the passage on two B07 games, Y14) | in progress | 26 December | #274, #389 |
+| §6, answer format | @kangtegong | Maintainer; five text changes asked for | in progress, pull request open | 23 December | #466, #483 |
+| §7 Discussion and limitations (PDF: 8, 9) | Maintainer; parts by @kangtegong; W2 paragraph by @2018cx | @2018cx | done | – | #450, #458, #480, #481 |
+| §8 Reproducibility, ethics and AI disclosure (PDF: 10, 11) | Maintainer; note on #427 by @kangtegong | @kangtegong (H3; clean build on Linux) | waiting for a second clean build, taken by @jay23606 | freeze | #344, #345, #481 |
+| §9 Author contributions (PDF: 12) | Maintainer | each person, their own entry | waiting, see below | 6 January | #274 |
+| Appendices | Maintainer; list of records extended by @kangtegong | @kangtegong (B01 table, H3), @2018cx (B03, H4) | waiting for a full review | freeze | #344, #378, #450 |
+
+@Yusyer174 also recomputed published numbers that §5 uses: all 24 comparisons of the Haiku programs HARD-V1, COMPOUND-V1B, RULE-V2 and RT-SWAP-V1
+(#374, #375) and the step, task-type and process checks of HARD-V1 (#414).
+
+## Results still to come
+
+| Result | Who | State | Links |
+|---|---|---|---|
+| Confirmation on `valid_unseen` | Maintainer | in progress; no result yet, and the text describes the run as planned | #276, #477, #478, #484 |
+| Answer format in the Qwen runs | @kangtegong | in review; the control in part 2 is a design, no run is decided | #466, #483 |
+
+## Registers
+
+| File | Writes | Reviewed by | State |
+|---|---|---|---|
+| [`claims_evidence.md`](registers/claims_evidence.md) | Maintainer; @kangtegong for the studies they wrote up | Maintainer (#450, #458, #481) | done up to C34; next change with the next result |
+| [`literature_review.md`](registers/literature_review.md) | Maintainer | no contributor yet | done: 103 sources, all cited |
+| [`missing_experiments.md`](registers/missing_experiments.md) | Maintainer; @kangtegong for the studies they wrote up | Maintainer (#450, #481) | done; next change with the next result |
+| [`review_log.md`](registers/review_log.md) | Maintainer; @kangtegong for Y48 and their studies | reviewers, for their own rows | done up to Y48; grows with each review |
+| [`readiness_checklist.md`](registers/readiness_checklist.md) | Maintainer; @kangtegong for the studies they wrote up | – | in progress until posting |
+| [`contributor_audit.md`](authorship/contributor_audit.md) | Maintainer | each person, their own entry | waiting, see below |
+
+## Waiting for an answer
+
+| Who | What | Where |
+|---|---|---|
+| Maintainer | The author list and the order of authors, after the cut-off | #274 |
+| @Yusyer174 | The offer of 19 December (major contributors, Methodology), and the §9 entry for #414 | #274 |
+| @jay23606 | The second build from a clean clone | #345 |
+| Everyone on the list | Reading the frozen text and approving it | #342 |
+
+## Free to take
+
+§2, §3, §4, the confirmation on 285 games and the TextCraft part of §5 have no contributor review yet. To take one, write "I take
+section N" in #344. Text changes go as pull requests to the branch `claude/preprint-1-58b4b6`, not to `main`.
+
+Commits by `irvingcui` on this branch come from the GitHub account @2018cx, commits by `Minchul Kang` from @kangtegong.
