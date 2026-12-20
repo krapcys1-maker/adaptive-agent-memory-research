@@ -61,6 +61,9 @@ agent has 50 steps.
   is +4.8 [−1.0, +10.6]. Claim 3 is the least robust of the four.
 - **Room or type.** Leaving out any single room keeps all four claims. Without the 72 cool and heat games they stay
   confirmed (+21.9, +19.6, +8.1, +11.3). Without the 106 plain placement games claim 3 is +7.6 [−0.3, +15.6].
+- **Examples about the same thing.** In 149 of the 285 games a matching example has the same object and the same
+  destination as the game. There the four differences are +29.5, +27.1, +9.4 and +22.6 points. In the other 136 games
+  they are +28.7, +27.5, +6.6 and +20.1; the third interval then includes zero (98.75%, −0.4 to +13.7).
 - **Equal conditions.** Filler length is within 5 tokens of the matching examples in every game. Per step, invalid
   actions are 11.6% without memory and 14.7% with matching examples, truncated answers 8.8% and 9.6%; the memory
   conditions are not favoured by these. Server errors were most frequent with filler, whose episodes ran longest.
@@ -103,7 +106,7 @@ not a measured cause.
 |---|---|
 | `per_episode.csv` | one row per episode: game, repeat, condition, `solved` (within 20 steps), `won` (within 50), `won_step`, `steps`, `put_down` (the object was moved to the target), `two_places`, `scene`, the two shown examples, token counts, invalid and truncated answers, `copied` (the actions equal a shown example) |
 | `report.json` | the output of `confirm_analysis.py report` on the full records |
-| `check.py` | recomputes from `per_episode.csv` the wins, the four claims with their verdicts, the checks and described comparisons of the plan, wins by task type, and the `put_down` and `copied` sensitivity rows, and stops if any differs from `report.json`; standard library only |
+| `check.py` | recomputes from `per_episode.csv` the wins, the four claims with their verdicts, the checks and described comparisons of the plan, wins by task type, the `put_down` and `copied` sensitivity rows and the split by object and destination, and stops if any differs from `report.json`; standard library only |
 
 The actions and answers of each episode are not published. An auditor of another model family recomputed the claims,
 checks and sensitivity rows from the full records without our analysis code and tried to refute the result; it found
