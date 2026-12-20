@@ -353,7 +353,7 @@
       ],
       "n": 6,
       "ci95_newcombe": [
-       -0.22197062798501954,
+       -0.2219706279850195,
        0.4849295729150395
       ],
       "p_mcnemar": 1.0,
@@ -1233,8 +1233,8 @@
       ],
       "n": 6,
       "ci95_newcombe": [
-       -0.2550602189210663,
-       0.2550602189210663
+       -0.25506021892106623,
+       0.25506021892106623
       ],
       "p_mcnemar": 1.0,
       "wins": 0,
@@ -1248,8 +1248,8 @@
       ],
       "n": 6,
       "ci95_newcombe": [
-       -0.2550602189210663,
-       0.2550602189210663
+       -0.25506021892106623,
+       0.25506021892106623
       ],
       "p_mcnemar": 1.0,
       "wins": 0,
@@ -1263,8 +1263,8 @@
       ],
       "n": 6,
       "ci95_newcombe": [
-       -0.2550602189210663,
-       0.2550602189210663
+       -0.25506021892106623,
+       0.25506021892106623
       ],
       "p_mcnemar": 1.0,
       "wins": 0,
@@ -1286,7 +1286,7 @@
       ],
       "n": 6,
       "ci95_newcombe": [
-       -0.22197062798501954,
+       -0.2219706279850195,
        0.4849295729150395
       ],
       "p_mcnemar": 1.0,
@@ -1301,7 +1301,7 @@
       ],
       "n": 6,
       "ci95_newcombe": [
-       -0.22197062798501954,
+       -0.2219706279850195,
        0.4849295729150395
       ],
       "p_mcnemar": 1.0,
@@ -1407,8 +1407,8 @@
       ],
       "n": 6,
       "ci95_newcombe": [
-       -0.48492957291503946,
-       0.22197062798501965
+       -0.4849295729150394,
+       0.2219706279850196
       ],
       "p_mcnemar": 1.0,
       "wins": 0,
@@ -6809,7 +6809,7 @@
       "n": 53,
       "ci95_newcombe": [
        -0.0028000771702955674,
-       0.2616752224517356
+       0.2616752224517355
       ],
       "p_mcnemar": 0.09228515625,
       "wins": 10,
@@ -11844,6 +11844,19 @@
   "data/contrib/textcraft-syntax-qwen3-4b-kangtegong-c8/records.jsonl": "1b766cb474ddbdec8fb88132a15e21063fce9462133957e292905a5fe0950a0b",
   "data/contrib/textcraft-syntax-qwen35-9b-kangtegong-tune/records.jsonl": "83f88ab0affef5b4e960c7f3d5a3b2d748fd6cfae19e3c20e02ac0dab015bc34",
   "data/lab/scienceworld-walkthrough-haiku-v1/per_episode.csv": "17573fb199ce0e94425ce542ce1bc193304d8604b2623b6e77a9e37a992b183c",
+  "data/contrib/textcraft-syntax-qwen3-4b-kangtegong-c1/run.json": "a0dffc91bceade0a5b60e89047255ee85fbce4859a61cc8eeef40902085d29b3",
+  "data/contrib/textcraft-syntax-qwen3-4b-kangtegong-c2/run.json": "3e3eaaf7f94df707342e5cb35f0b72d523f3a5ae08c10fea214971f6853f72ff",
+  "data/contrib/textcraft-syntax-qwen3-4b-kangtegong-c3/run.json": "7fc366bcd2508da87c3a2b19c6930058c59c754c67f77318ef1a0a45b0ec523b",
+  "data/contrib/textcraft-syntax-qwen3-4b-kangtegong-c4/run.json": "6b124c7aa18eb564ddf1a931f2737786534c9bbc5800bc024f883290ea08c6e4",
+  "data/contrib/textcraft-syntax-qwen3-4b-kangtegong-c5/run.json": "49046221a342ac97f538e3171b863b38a4a4989e39a6de0d7f48ece684e3d419",
+  "data/contrib/textcraft-syntax-qwen3-4b-kangtegong-c6/run.json": "256c9b7d2c2e5f86577e09e74d994789834551a057a64ca88c562f4258b5f8f4",
+  "data/contrib/textcraft-syntax-qwen3-4b-kangtegong-c7/run.json": "22e6476d350efb5371682c0dee6c735c7c0f98ecaf24b60d9372bc8483f9ba57",
+  "data/contrib/textcraft-syntax-qwen3-4b-kangtegong-c8/run.json": "a88f5c86229d228a238ce44cb44c5033fef62edf109dd2d001f6bfb03114d3a6",
+  "data/contrib/textcraft-syntax-qwen35-9b-kangtegong-tune/run.json": "d39b56d6f55bcfdab3064d79c1e8c0579eb296aa7583c5a27636570f78b8f969",
+  "paper/preprint-1/data/textcraft_syntax_groups.csv": "795043bb141ee35705b305838dd56b9473264de60503ee7457d6d4d984a909b2",
+  "paper/preprint-1/data/textcraft_syntax_decide_4b.json": "d408b6bfc52b0d6798cf862be705b68ca56acc9d93a2dbc347c974c3f919085b",
+  "tools/textcraft_syntax/src/syntax_agent.py": "6973698132be3bf4993014388814da62d4222db146f84bd2338f028d6450029c",
+  "tools/textcraft_syntax/src/textcraft.py": "02e1615f6240c7fcf0787f6e28c413790232a49d61aea4f47e860442a394713c",
   "paper/preprint-1/data/stopped_programs.csv": "1ebc3b02af9004634c5aa17c637cd835ffca45cc8dd51e0d3601e675d3541c71"
  },
  "extra": {
@@ -12956,6 +12969,32 @@
   "Science/wl": "17/4",
   "Science/p": "0.007",
   "Science/tasks/unchanged": "3",
+  "Syntax/chunks": "8",
+  "Syntax/groups": "255",
+  "Syntax/solve/none": "0.823",
+  "Syntax/memory-hint/ci": "[-0.013, +0.033]",
+  "Syntax/hint-placebo/ci": "[+0.044, +0.091]",
+  "Syntax/memory-placebo/ci": "[+0.053, +0.103]",
+  "Syntax/hint-none/ci": "[+0.029, +0.081]",
+  "Syntax/memory-none/ci": "[+0.038, +0.092]",
+  "Syntax/placebo-none/ci": "[-0.039, +0.013]",
+  "Syntax/step/n": "498",
+  "Syntax/step/won/none": "389",
+  "Syntax/step/won/placebo": "379",
+  "Syntax/step/won/hint": "410",
+  "Syntax/step/won/memory": "431",
+  "Syntax/step/memory-hint/diff": "+0.042",
+  "Syntax/nostep/n": "518",
+  "Syntax/nostep/won/none": "447",
+  "Syntax/nostep/won/placebo": "444",
+  "Syntax/nostep/won/hint": "482",
+  "Syntax/nostep/won/memory": "471",
+  "Syntax/nostep/memory-hint/diff": "-0.021",
+  "Syntax/margin": "0.05",
+  "Syntax/answer": "the hint is enough",
+  "Syntax/earlier": "300",
+  "Syntax/tune/share": "0.96",
+  "Syntax/band": "0.15--0.85",
   "repeat/haiku/n": "300",
   "repeat/haiku/samples/own": "2",
   "repeat/haiku/samples/expert": "4",
@@ -13512,8 +13551,8 @@
   "TCS/noleak/mismatched_target-placebo/ci": "[-0.032, +0.113]",
   "TCS/noleak/mismatched_target-placebo/wl": "39/30",
   "checks/intervals": "65",
-  "checks/all": "221",
-  "checks/other": "156",
+  "checks/all": "241",
+  "checks/other": "176",
   "stopped/n": "14",
   "stopped/instrument": "8",
   "stopped/plan": "2",
@@ -14675,6 +14714,106 @@
    "check": "ScienceWorld: every variation was played in both conditions, and solved means score 100",
    "ok": true,
    "detail": "72 variations"
+  },
+  {
+   "check": "#427 Qwen3-4B: eight chunks of 508 episodes, each item once per condition in its chunk, of one program",
+   "ok": true,
+   "detail": "4064 episodes, 508 items"
+  },
+  {
+   "check": "#427 Qwen3-4B: every measured item has a group of raw materials",
+   "ok": true,
+   "detail": "255 groups"
+  },
+  {
+   "check": "#427 Qwen3-4B: program as printed by decide",
+   "ok": true,
+   "detail": "textcraft-syntax-v1"
+  },
+  {
+   "check": "#427 Qwen3-4B: model as printed by decide",
+   "ok": true,
+   "detail": "Qwen/Qwen3-4B-Instruct-2507-FP8"
+  },
+  {
+   "check": "#427 Qwen3-4B: chunks as printed by decide",
+   "ok": true,
+   "detail": "[1, 2, 3, 4, 5, 6, 7, 8]"
+  },
+  {
+   "check": "#427 Qwen3-4B: problems as printed by decide",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "#427 Qwen3-4B: answer as printed by decide",
+   "ok": true,
+   "detail": "the hint is enough: memory leads by less than 5 points"
+  },
+  {
+   "check": "#427 Qwen3-4B: decision as printed by decide",
+   "ok": true,
+   "detail": "build no memory for this environment, write the rule into the prompt"
+  },
+  {
+   "check": "#427 Qwen3-4B: control as printed by decide",
+   "ok": true,
+   "detail": "the hint beats the filler"
+  },
+  {
+   "check": "#427 Qwen3-4B: the six differences and their intervals as printed by decide",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "#427 Qwen3-4B: cut-off answers per step as printed by decide",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "#427 Qwen3-4B: games solved per condition as printed by decide",
+   "ok": true,
+   "detail": "{'none': '836/1016', 'placebo': '823/1016', 'syntax_hint': '892/1016', 'experience_memory': '902/1016'}"
+  },
+  {
+   "check": "#427 Qwen3-4B: decide's six differences and games gained/lost equal those of other_tasks.py",
+   "ok": true,
+   "detail": "6 of 6"
+  },
+  {
+   "check": "#427 Qwen3-4B: games and solved counts equal those of other_tasks.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "#427 Qwen3-4B: the games with and without a shown needed step add up to all games and solved counts",
+   "ok": true,
+   "detail": "(498, 518) games"
+  },
+  {
+   "check": "#427 Qwen3-4B: the registered answer is that the hint is enough",
+   "ok": true,
+   "detail": "the hint is enough: memory leads by less than 5 points"
+  },
+  {
+   "check": "#427: 300 of the 508 items are EM7's tasks (PLAN.md)",
+   "ok": true,
+   "detail": "300"
+  },
+  {
+   "check": "#459: the Qwen3.5-9B tune run is chunk 0 of the registered model, 80 games without help",
+   "ok": true,
+   "detail": "80 games"
+  },
+  {
+   "check": "#459: by the runner's tune rule the share is outside the band, so no chunk was started on Qwen3.5-9B",
+   "ok": true,
+   "detail": "Without help this model solves 0.96 of the tuning games. That is outside 0.15-0.85: these games are too easy for it. Do not start a chunk with this model. Post the number."
+  },
+  {
+   "check": "#427: the keys of this script are new to the build",
+   "ok": true,
+   "detail": "26 keys"
   },
   {
    "check": "repeated runs: SELFBANK-V1, RULE-V2 and Haiku A have the same games",

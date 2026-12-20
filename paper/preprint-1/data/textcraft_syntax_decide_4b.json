@@ -1,0 +1,218 @@
+{
+ "program": "textcraft-syntax-v1",
+ "model": "Qwen/Qwen3-4B-Instruct-2507-FP8",
+ "chunks": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "differences": {
+  "experience_memory - syntax_hint": {
+   "mean": 0.0098,
+   "ci95": [
+    -0.0129,
+    0.0326
+   ],
+   "games": 1016,
+   "groups": 255,
+   "won_only_by_first": 67,
+   "won_only_by_second": 57
+  },
+  "syntax_hint - placebo": {
+   "mean": 0.0679,
+   "ci95": [
+    0.0444,
+    0.0914
+   ],
+   "games": 1016,
+   "groups": 255,
+   "won_only_by_first": 112,
+   "won_only_by_second": 43
+  },
+  "experience_memory - placebo": {
+   "mean": 0.0778,
+   "ci95": [
+    0.0527,
+    0.1028
+   ],
+   "games": 1016,
+   "groups": 255,
+   "won_only_by_first": 126,
+   "won_only_by_second": 47
+  },
+  "syntax_hint - none": {
+   "mean": 0.0551,
+   "ci95": [
+    0.0295,
+    0.0808
+   ],
+   "games": 1016,
+   "groups": 255,
+   "won_only_by_first": 107,
+   "won_only_by_second": 51
+  },
+  "experience_memory - none": {
+   "mean": 0.065,
+   "ci95": [
+    0.0378,
+    0.0921
+   ],
+   "games": 1016,
+   "groups": 255,
+   "won_only_by_first": 115,
+   "won_only_by_second": 49
+  },
+  "placebo - none": {
+   "mean": -0.0128,
+   "ci95": [
+    -0.0388,
+    0.0132
+   ],
+   "games": 1016,
+   "groups": 255,
+   "won_only_by_first": 78,
+   "won_only_by_second": 91
+  }
+ },
+ "problems": [],
+ "cut_off_per_step": {
+  "none": 0.1036,
+  "placebo": 0.0923,
+  "syntax_hint": 0.1179,
+  "experience_memory": 0.1044,
+  "experience_memory - syntax_hint": -0.0135,
+  "syntax_hint - placebo": 0.0256,
+  "experience_memory - placebo": 0.0121,
+  "syntax_hint - none": 0.0143,
+  "experience_memory - none": 0.0008,
+  "placebo - none": -0.0113
+ },
+ "answer": "the hint is enough: memory leads by less than 5 points",
+ "decision": "build no memory for this environment, write the rule into the prompt",
+ "control": "the hint beats the filler",
+ "description": {
+  "none": {
+   "solved": "836/1016",
+   "solved_by_crafting_stages": {
+    "1": "255/282",
+    "2": "408/462",
+    "3": "167/250",
+    "4": "6/22"
+   },
+   "solved_if_target_comes_in_batches": "404/518",
+   "solved_if_target_comes_single": "432/498",
+   "solved_if_memory_shows_a_needed_step": "389/498",
+   "solved_if_memory_shows_none": "447/518",
+   "accepted_craft_in_first_five_steps": 685,
+   "lost_by_main_cause": {
+    "wrong spelling of a name": 38,
+    "an item that does not exist": 32,
+    "right recipe, wrong amount": 24,
+    "right recipe, ingredients missing": 19,
+    "no command in the answer": 19,
+    "an invented or other recipe": 16,
+    "tried to get an item that must be crafted": 16,
+    "looked at the inventory": 10,
+    "several items in one get": 6
+   },
+   "commands_with_invented_items": 0,
+   "refused_per_step": 0.5504,
+   "cut_off_per_step": 0.1036,
+   "untagged_not_cut_off_per_step": 0.0009,
+   "mean_steps": 16.5148
+  },
+  "placebo": {
+   "solved": "823/1016",
+   "solved_by_crafting_stages": {
+    "1": "255/282",
+    "2": "409/462",
+    "3": "157/250",
+    "4": "2/22"
+   },
+   "solved_if_target_comes_in_batches": "415/518",
+   "solved_if_target_comes_single": "408/498",
+   "solved_if_memory_shows_a_needed_step": "379/498",
+   "solved_if_memory_shows_none": "444/518",
+   "accepted_craft_in_first_five_steps": 680,
+   "lost_by_main_cause": {
+    "wrong spelling of a name": 34,
+    "right recipe, ingredients missing": 33,
+    "an item that does not exist": 33,
+    "right recipe, wrong amount": 29,
+    "an invented or other recipe": 21,
+    "tried to get an item that must be crafted": 14,
+    "no command in the answer": 12,
+    "looked at the inventory": 9,
+    "several items in one get": 8
+   },
+   "commands_with_invented_items": 0,
+   "refused_per_step": 0.5748,
+   "cut_off_per_step": 0.0923,
+   "untagged_not_cut_off_per_step": 0.0126,
+   "mean_steps": 17.0128
+  },
+  "syntax_hint": {
+   "solved": "892/1016",
+   "solved_by_crafting_stages": {
+    "1": "276/282",
+    "2": "421/462",
+    "3": "188/250",
+    "4": "7/22"
+   },
+   "solved_if_target_comes_in_batches": "450/518",
+   "solved_if_target_comes_single": "442/498",
+   "solved_if_memory_shows_a_needed_step": "410/498",
+   "solved_if_memory_shows_none": "482/518",
+   "accepted_craft_in_first_five_steps": 689,
+   "lost_by_main_cause": {
+    "right recipe, ingredients missing": 34,
+    "wrong spelling of a name": 25,
+    "no command in the answer": 24,
+    "right recipe, wrong amount": 14,
+    "tried to get an item that must be crafted": 13,
+    "an invented or other recipe": 8,
+    "an item that does not exist": 6
+   },
+   "commands_with_invented_items": 0,
+   "refused_per_step": 0.4761,
+   "cut_off_per_step": 0.1179,
+   "untagged_not_cut_off_per_step": 0.0042,
+   "mean_steps": 14.5148
+  },
+  "experience_memory": {
+   "solved": "902/1016",
+   "solved_by_crafting_stages": {
+    "1": "270/282",
+    "2": "431/462",
+    "3": "197/250",
+    "4": "4/22"
+   },
+   "solved_if_target_comes_in_batches": "456/518",
+   "solved_if_target_comes_single": "446/498",
+   "solved_if_memory_shows_a_needed_step": "431/498",
+   "solved_if_memory_shows_none": "471/518",
+   "accepted_craft_in_first_five_steps": 826,
+   "lost_by_main_cause": {
+    "no command in the answer": 19,
+    "an item that does not exist": 19,
+    "right recipe, ingredients missing": 17,
+    "right recipe, wrong amount": 17,
+    "wrong spelling of a name": 17,
+    "several items in one get": 10,
+    "an invented or other recipe": 7,
+    "looked at the inventory": 4,
+    "tried to get an item that must be crafted": 4
+   },
+   "commands_with_invented_items": 0,
+   "refused_per_step": 0.5159,
+   "cut_off_per_step": 0.1044,
+   "untagged_not_cut_off_per_step": 0.0038,
+   "mean_steps": 12.0305
+  }
+ }
+}

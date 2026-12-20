@@ -50,6 +50,10 @@ demonstrations can be the agent's own successes: in RULE-V2 they did as well as 
 contrast. For Qwen3-4B that comparison was inconclusive, and for Qwen3.5-9B the own bank did worse, but there the two
 banks also differ in their mix of tasks. In REP-T20-V1B, for Haiku, same-type walkthroughs without
 shared objects scored above other-type walkthroughs with shared objects, but the difference is not established.
+TextCraft gave the other answer for Qwen3-4B: in SYNTAX-V1 one sentence about commands with two invented examples did
+as well as two remembered wins, although the memory still led, descriptively, where a shown solved game crafts an
+intermediate item the task needs. Its tasks list every recipe they need, while an ALFWorld goal does not say where the
+object is, which fits a rule being enough in one game and not in the other; no single program tests this.
 
 \paragraph{The released package.} W2 ran on the pool left after V4--V6, and the laboratory's registered hypothesis
 predicted equivalence there because the pool lacks the task types that carried the gain. That is what W2 found. The
@@ -61,7 +65,8 @@ our results give a concrete reason: a length-matched filler can change the \emph
 so that contrasts against no memory fail the format checks that contrasts against the placebo pass. We recommend
 reporting both baselines with process counters for each; a real-but-irrelevant walkthrough control in addition to a
 content-free one (irrelevant-trajectory controls exist \citep{zhao2024expel,verma2024brittle,ferraz2026exprag,xu2026memcryst,zhao2026faithful}, and the
-two kinds of control disagreed for Haiku); per-type results with a pre-specified type grouping; and the cost of playing apart from
+two kinds of control disagreed for Haiku); a short written instruction as a rival to the memory, as in SYNTAX-V1;
+per-type results with a pre-specified type grouping; and the cost of playing apart from
 the cost of building the memory, because the two can change the answer to whether memory saves tokens (Section~\ref{sec:confirm}).
 
 \section{Limitations}
@@ -175,10 +180,14 @@ the cost of building the memory, because the two can change the answer to whethe
   specific to it. COMPOUND-V1B and RT-SWAP-V1 use the two halves of one goal set, each with one seed. In RT-SWAP-V1
   a bank walkthrough contained a test target's full solution in \ev{TCS/leak/n} of \ev{TCS/n} units; without those
   units both registered lower bounds stay above zero, but the label is \emph{\ev{TCS/clnoleak/label}} instead of
-  \emph{\ev{TCS/cl/label}}. All TextCraft programs of this report also used a vague message: for the right
-  ingredients in wrong amounts the game answered that it could not find a valid recipe, although the recipe stood in
-  the prompt. In a later test with Qwen3-4B (\rec{452}, Section~\ref{sec:results}) a clearer message raised every condition
-  tested, and the walkthroughs still led the filler and no memory. Its effect on the two Haiku programs was not measured.
+  \emph{\ev{TCS/cl/label}}. All TextCraft programs of this report except SYNTAX-V1 also used a vague message: for the
+  right ingredients in wrong amounts the game answered that it could not find a valid recipe, although the recipe stood
+  in the prompt. In a later test with Qwen3-4B (\rec{452}, Section~\ref{sec:results}) a clearer message raised every
+  condition tested, and the walkthroughs still led the filler and no memory. Its effect on the two Haiku programs was
+  not measured. SYNTAX-V1 used the clearer message. It has one model and one sample per game. Its sentence was written
+  from the mistakes in EM7 and LOOP-V1, whose tasks are \ev{Syntax/earlier} of its \ev{Syntax/items} items, so the hint
+  was made for this model's errors in this game. It compares two concrete additions to the prompt, not content with
+  form, and its games list every recipe; it says nothing about a memory where the task lacks the knowledge.
   \item \textbf{Time budget.} The Haiku end point $T^\ast=20$ rewards speed; at $T=50$ the point estimate is smaller.
   In the Qwen3-4B repeat of RULE-V2, which has the same end point, the walkthroughs' lead over the cards is not
   established at $T=50$; in the Qwen3.5-9B repeat it is smaller at $T=50$ but still above zero, also with the two new

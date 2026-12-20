@@ -13,6 +13,9 @@ data/contrib/{stale357-kangtegong-2026-12,relevance-qwen35-9b-kangtegong}/ and d
 (place_tests.py, with tools/alfworld_ladder/rule_v2/src/relevance_analysis.py),
 data/contrib/{rulev2-qwen35-9b-kangtegong-seeds-1-2,masked54-qwen35-9b-kangtegong,places404-qwen35-9b-kangtegong}/ and
 data/lab/alfworld-short-v1/ (seed_places.py, with the packages' analysis.py and the laboratory's check.py),
+data/contrib/textcraft-syntax-qwen3-4b-kangtegong-c1/ to -c8/ with
+paper/preprint-1/data/textcraft_syntax_{groups.csv,decide_4b.json} (textcraft_syntax.py, with
+tools/textcraft_syntax/src/syntax_agent.py),
 tools/alfworld_ladder/{v5b,v6}/data/{bank.jsonl,unit_goals.json},
 paper/preprint-1/data/{textcraft_unit_targets,double_placement_games}.csv.
 Outputs (overwritten): paper/preprint-1/derived/, tables/, figures/, manuscript/generated/.
@@ -1092,6 +1095,8 @@ def main():
     extra.update(confirm_games.run(sys.modules[__name__]))
     import other_tasks  # Section 5: TextCraft with a clearer message, #427 and ScienceWorld
     extra.update(other_tasks.run(sys.modules[__name__]))
+    import textcraft_syntax  # Section 5: the registered intervals and answer of #427, checked against other_tasks.py
+    extra.update(textcraft_syntax.run(sys.modules[__name__], extra))
 
     import repeated_runs  # post hoc: contrasts averaged over repeated runs on the same tasks
     repeats = repeated_runs.run(sys.modules[__name__], progs)
@@ -1146,7 +1151,7 @@ def main():
                                  + double_placement.input_files() + hint_split.input_files()
                                  + repeated_runs.input_files() + place_tests.input_files() + seed_places.input_files()
                                  + confirm_games.input_files() + other_tasks.input_files()
-                                 + stopped_programs.input_files()},
+                                 + textcraft_syntax.input_files() + stopped_programs.input_files()},
                 "extra": extra, "unit_overlap": dep_matrix, "checks": CHECKS}
     write(os.path.join(OUT_DERIVED, "evidence.json"), json.dumps(evidence, indent=1, ensure_ascii=False, sort_keys=False))
     failed = [c for c in CHECKS if not c["ok"]]
