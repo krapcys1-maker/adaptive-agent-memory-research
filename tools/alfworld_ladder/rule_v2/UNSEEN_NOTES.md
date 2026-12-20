@@ -3,6 +3,10 @@
 Written on 20 December 2026, 05:52 UTC. The games were opened on 19 December at 19:04 UTC and the first model is playing. Nobody has looked at a
 win of these games: only the number of finished episodes, times, errors and total tokens are watched.
 
+**One slip, 20 December, about 06:10 UTC.** While estimating costs, the person who runs the study printed the mean number of steps and tokens per condition for the first
+1,388 episodes of Qwen3.5-9B. A won game ends earlier, so this hints at the order of the conditions. Everything below except this paragraph was written before that,
+and nothing in the plan, the code or the run was or will be changed because of it.
+
 A model of another family criticised the plan during the run. The plan, the prediction and the analysis code stay as they are. We checked its
 objections ourselves. Here is what we accept, so that it is on record before the result.
 

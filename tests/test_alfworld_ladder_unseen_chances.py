@@ -5,7 +5,12 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools" / "alfworld_ladder" / "rule_v2" / "src"))
+# confirm_agent.py registers its episode runner by name for its worker pool; another test file needs its own copy there
+_before = sys.modules.get("confirm_relevance_agent")
 import unseen_chances as C  # noqa: E402
+
+if _before is not None:
+    sys.modules["confirm_relevance_agent"] = _before
 
 GAMES = C.opened_games()
 POOLS = {C.U.task_type(t): [1.0, 0.5, 0.0, -0.5] for t in GAMES}          # mean 0.25
