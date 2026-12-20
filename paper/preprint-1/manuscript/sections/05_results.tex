@@ -22,8 +22,8 @@ direction. Program names are shortened as in Figure~\ref{fig:forest}.}
 \caption{Memory $-$ placebo and memory $-$ none per program. Markers with error bars: 95\% Wald intervals,
 unadjusted. Light wide bands: the laboratory's intervals at each program's own cutoff (the critical value of the
 stopping look for V5B and V6, Bonferroni over the program's treatment arms elsewhere).
-For V5B and V6 memory $-$ none excludes zero by the first interval and includes it by the second. Dotted
-line: SESOI $0.12$. Hollow markers: programs the laboratory flagged as measurement problems.}
+For V5B and V6, the unadjusted memory $-$ none intervals exclude zero, but the intervals adjusted for the stopping
+looks include zero; the registered secondary contrasts are therefore inconclusive. Dotted line: SESOI $0.12$. Hollow markers: programs the laboratory flagged as measurement problems.}
 \label{fig:forest}
 \end{figure}
 
@@ -51,11 +51,11 @@ there, and in that run the placebo itself scored below no memory (\ev{RuleD/plac
 The volunteer placebo-check cells on the V4 pool are reported separately, as the volunteer analysis plan requires
 (\repo{docs/research-map/VOLUNTEER_COMPUTE.md}). The reference-class cell B07 gave
 \ev{BzeroSeven/retrieved_task-placebo/diff} (\ev{BzeroSeven/retrieved_task-placebo/wl} games gained/lost, Newcombe
-\ev{BzeroSeven/retrieved_task-placebo/cinc}; 20 games). The sensitivity-class cell B03 is a separate sensitivity
-result and is not pooled with B07: it gave \ev{BzeroThree/retrieved_task-placebo/diff}
-(\ev{BzeroThree/retrieved_task-placebo/wl}; 20 games), but its arms differed strongly in empty-response retries
-(\ev{BzeroThree/retry/retrieved_task} per step under \arm{retrieved\_task} against \ev{BzeroThree/retry/placebo} under
-\arm{placebo}), the imbalance that invalidated V3 (Table~\ref{tab:cells}, Appendix~\ref{app:inventory}) [C11]. Exploratory runs outside the laboratory
+\ev{BzeroSeven/retrieved_task-placebo/cinc}; 20 games). In the sensitivity-class cell B03, walkthroughs yielded a paired effect of
+\ev{BzeroThree/retrieved_task-placebo/diff} (\ev{BzeroThree/retrieved_task-placebo/wl} games gained/lost; 20 games).
+The empty-response retry rates differed substantially between arms (\ev{BzeroThree/retry/retrieved_task} per step under
+\arm{retrieved\_task} and \ev{BzeroThree/retry/placebo} under \arm{placebo}). We report B03 separately from the
+reference cell B07; the same kind of imbalance invalidated V3 (Table~\ref{tab:cells}, Appendix~\ref{app:inventory}) [C11]. Exploratory runs outside the laboratory
 pipeline with DeepSeek V4.1 Flash and Mistral Nemo 12B on V6 games also gave positive memory $-$ placebo differences
 (Table~\ref{tab:side}); their rules were not published before the data, so we list them without using them as
 evidence (their qualification pilots are in Appendix~\ref{app:inventory}).
@@ -194,18 +194,17 @@ margin), in agreement with \citet{li2026mate}. The actions-only arm passes the f
 would have failed the rule used for V4 (Section~\ref{sec:methods}). The abstract-plan arm
 (\ev{VsixQ/retrieved_plan-placebo/diff}) is a format measurement problem and supports no conclusion [C3].
 
-\paragraph{Where the gain sits.} \textbf{For Qwen3-4B the gain is concentrated in the transform task types; in the
-two-object task the estimates were negative.} This breakdown was not registered (Table~\ref{tab:types}, Figure~\ref{fig:types};
-\ev{types/nmin}--\ev{types/nmax} games per point). In V6 the gain over the placebo was \ev{VsixQ/main/transform/diff}
-on \ev{VsixQ/main/transform/n} transform games and \ev{VsixQ/main/other/diff} on the \ev{VsixQ/main/other/n} others
-(difference \ev{VsixQ/main/trminusot/diff}, \ev{VsixQ/main/trminusot/ci}, $p=\ev{VsixQ/main/trminusot/p}$); in V5B it
-was \ev{VfiveB/main/transform/diff} against \ev{VfiveB/main/other/diff} ($p=\ev{VfiveB/main/trminusot/p}$). The
-transform grouping contains cleaning, heating and cooling. A contributor's per-task re-analysis of V5B, which first
-reported the pattern (\repo{data/contrib/2018cx-alfworld-ladder-r4-v5b-reanalysis}; \rec{239}), uses a different,
-descriptive grouping: cleaning, cooling and lamp inspection account for \ev{VfiveB/netgain/convention} of the
-\ev{VfiveB/netgain/all} net gains over the placebo (\ev{VfiveB/netgain/clean}, \ev{VfiveB/netgain/cool} and
-\ev{VfiveB/netgain/look}), which our build reproduces from the public per-game table. That tally includes lamp
-inspection and leaves out heating, so it is a description of V5B and not a test of the transform grouping. In the
+\paragraph{Where the gain sits.} \textbf{In V5B, most of Qwen3-4B's net gain over placebo came from three task types.}
+The paired re-analysis (\repo{data/contrib/2018cx-alfworld-ladder-r4-v5b-reanalysis}; \rec{239}) found that cleaning
+(\ev{VfiveB/netgain/clean}), cooling (\ev{VfiveB/netgain/cool}), and lamp inspection (\ev{VfiveB/netgain/look}) together
+accounted for \ev{VfiveB/netgain/convention} of \ev{VfiveB/netgain/all} net gains. Here net gains count games solved only
+with walkthroughs minus games solved only with placebo. This descriptive tally is distinct from the exploratory
+transform-versus-other comparison, which includes heating instead of lamp inspection (Table~\ref{tab:types},
+Figure~\ref{fig:types}; \ev{types/nmin}--\ev{types/nmax} games per point). In V6, the gain over placebo was
+\ev{VsixQ/main/transform/diff} on \ev{VsixQ/main/transform/n} transform games and \ev{VsixQ/main/other/diff} on
+\ev{VsixQ/main/other/n} other games (difference \ev{VsixQ/main/trminusot/diff}, \ev{VsixQ/main/trminusot/ci},
+$p=\ev{VsixQ/main/trminusot/p}$); in V5B the corresponding gains were \ev{VfiveB/main/transform/diff} and
+\ev{VfiveB/main/other/diff} ($p=\ev{VfiveB/main/trminusot/p}$). In the
 two-object task the estimated memory $-$ placebo effects were negative in both programs, with intervals spanning zero
 (V5B \ev{VfiveB/type/two/retrieved_task-placebo/diff}, \ev{VfiveB/type/two/retrieved_task-placebo/cinc}; V6
 \ev{VsixQ/type/two/retrieved_task-placebo/diff}, \ev{VsixQ/type/two/retrieved_task-placebo/cinc}). Against
