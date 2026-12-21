@@ -256,7 +256,7 @@ before any cell was pooled.
 
 **Rules for every cell:**
 - the frozen list only;
-- never `valid_unseen` until the single confirmation;
+- never `valid_unseen`: it was used once, for the confirmation in the [README](../../README.md); a new final test needs games no study has used ([#163](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/163));
 - no bank built from test games.
 
 ## Jobs that need a GPU but no pairing

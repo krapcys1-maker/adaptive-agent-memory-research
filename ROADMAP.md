@@ -1,6 +1,6 @@
 # Roadmap: experience memory, ladder v1
 
-Status (updated 22 November 2026; plan written 15 November 2026). Measured so far (rung 4, retrieved expert walkthroughs, Qwen3-4B-Instruct-2507-FP8; one RTX 3060 and vLLM 0.33.0 according to the lab's unpublished server logs (see [VOLUNTEER_COMPUTE.md](docs/research-map/VOLUNTEER_COMPUTE.md))). Completed and published, see [the results table](docs/challenges/RESULTS.md):
+Status (updated 22 November 2026; plan written 15 November 2026; later results are at the top of the [README](README.md), and Stage 2 below has its own status). Measured so far (rung 4, retrieved expert walkthroughs, Qwen3-4B-Instruct-2507-FP8; one RTX 3060 and vLLM 0.33.0 according to the lab's unpublished server logs (see [VOLUNTEER_COMPUTE.md](docs/research-map/VOLUNTEER_COMPUTE.md))). Completed and published, see [the results table](docs/challenges/RESULTS.md):
 - [V3](data/lab/autolab-alfworld-ladder-r4-v3/README.md): 100 `valid_seen` games, `measurement_problem`.
 - [V4](data/lab/autolab-alfworld-ladder-r4-v4/README.md): 300 `train` games, `measurement_problem`, [H3 erratum](docs/11-research-laboratory/errata/2026-11-19-alfworld-ladder-r4-v4-h3-verdict.md).
 - [V5B](data/lab/autolab-alfworld-ladder-r4-v5b/README.md): 201 `train` games, all 6 task types, unified format reminder on, [secondary contrast addendum](docs/11-research-laboratory/errata/2026-11-19-alfworld-ladder-r4-v5b-secondary-contrast.md).
@@ -32,6 +32,10 @@ Rungs 0–5 as in the [README](README.md), then improvements one at a time. Afte
 Stop and report if rung 5 does not beat rung 2 beyond noise (the match does not matter), or if three improvements in a row do not help.
 
 ## Stage 2: one confirmation
+
+**Status, 21 December 2026: done once.** The plan and the prediction were frozen before the games were opened ([UNSEEN_PLAN.md](tools/alfworld_ladder/rule_v2/UNSEEN_PLAN.md)). It ran on the 134 `valid_unseen` games with five conditions and three repeats on Qwen3.5-9B and Qwen3-4B, so its design differs from the sketch below. Results: [Qwen3.5-9B](data/lab/alfworld-unseen-134-qwen35-9b/README.md), [Qwen3-4B](data/lab/alfworld-unseen-134-qwen3-4b/README.md), [prediction](data/lab/alfworld-unseen-134-prediction/README.md). The verdicts cover those games in four rooms, not new rooms in general.
+
+The original sketch:
 
 The best version against no memory, the random banks (rungs 2 and 3) and rung 5, on ALFWorld `valid_unseen`, 3 seeds. The decision rule and its power are simulated and written down before the first call.
 
