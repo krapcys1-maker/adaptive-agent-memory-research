@@ -281,9 +281,16 @@ sizes carry a little of the procedure: an action's length hints at its kind (`go
 `take mug 1 from shelf 2` about 7), and the number of steps follows the task type. A positive result therefore cannot
 separate the layout from this length-coded trace of the procedure.
 
-**Review.** One review round of this section and its code (2026-12-21): no critical point, two important ones, both
-fixed before any skeleton episode: the reading now needs the skeleton above both `none` and `placebo` for "form alone
-helps" (it first needed only `placebo`), and the new test no longer calls the real tokenizer.
+**Review.** Two review rounds of this section and its code (2026-12-21), both before any skeleton episode. Round 1:
+no critical point, two important ones, both fixed: the reading now needs the skeleton above both `none` and `placebo`
+for "form alone helps" (it first needed only `placebo`), and the new test no longer calls the real tokenizer. Round 2:
+no critical or important point; the freeze now also refuses a skeleton manifest whose game loop, bank, filler, stale
+blocks or game list differ from the main run's.
+
+**Runner.** The main run was resumed on 2026-12-21 with a runner that never stops for one game (a request timeout
+with patient retries, a clock per game, a lost game handed out again alone); its records were carried, with the
+manifest and runner each was played with. The skeleton run uses the same runner. Neither the prompt nor the game
+changed.
 
 ## Who
 
