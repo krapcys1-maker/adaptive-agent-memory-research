@@ -68,6 +68,8 @@ R = _load("place_rule_agent", os.path.join(HERE, "rule_agent.py"))
 A = R.A
 PROGRAM = "place-or-procedure-v1"
 ARMS = ("none", "placebo", "full", "masked", "stale", "places_only")
+EXTRA_ARMS = ("skeleton",)                         # the extra question (PLACE_PLAN.md): its own manifest, after the main run
+BLANK = "..."                                      # what the skeleton writes in place of every piece of content
 DATA = os.path.join(R.RULE_V2, "data")
 GAMES = os.path.join(DATA, "unseen_games.json")
 TABLE = os.path.join(DATA, "unseen_blocks.csv")
@@ -166,10 +168,31 @@ def mask_choice(entry: dict, choice: list) -> list:
     return [{**c, "R": s} for c, s in zip(choice, syms)]
 
 
+def blank(text: str) -> str:
+    """As many BLANK marks as the text has tokens (at least one): the field keeps its place and size, not its words."""
+    return " ".join([BLANK] * max(1, count_tokens(text)))
+
+
+def skeleton_text(entry: dict) -> str:
+    """The `full` item of one walkthrough with every field emptied: the task line, each step's observation and action
+    and the final observation keep their labels, brackets, quotes, numbering and order, and each field holds BLANK
+    marks for its tokens. No task, object, place, action or observation word is left."""
+    def cut(o):
+        return " ".join(o.split())[: A.CFG["obs_chars_in_memory"]]
+    room = [r for r in entry["initial_observation"].split("\n\n")
+            if r.strip() and "Welcome to TextWorld" not in r and "Your task is to" not in r]
+    obs = [cut(room[0]) if room else ""] + [cut(st["observation"]) for st in entry["steps"]]
+    lines = [f"Task: {blank(A.goal_of(entry['initial_observation']))}."]
+    for i, st in enumerate(entry["steps"]):
+        lines.append(f"[Observation {i + 1}: '{blank(obs[i])}', Action {i + 1}: '{blank(st['action'])}']")
+    lines.append(f"Final observation: '{blank(obs[-1])}'")
+    return "\n".join(lines)
+
+
 def block(task: str, goal: str, arm: str) -> tuple:
     """(block or None, sources, metrics) of one game and arm. The block is the same in every repeat."""
-    if arm not in ARMS:
-        raise ValueError(f"arm {arm} is not one of {ARMS}")
+    if arm not in ARMS + EXTRA_ARMS:
+        raise ValueError(f"arm {arm} is not one of {ARMS + EXTRA_ARMS}")
     if arm == "none":
         return None, [], {"target_tokens": None, "content_tokens": 0, "stale_places": None}
     entries = shown(task, goal)
@@ -180,6 +203,8 @@ def block(task: str, goal: str, arm: str) -> tuple:
         out, m["content_tokens"] = full, target
     elif arm == "placebo":
         out, m["content_tokens"] = A.wrap(A.placebo_items(target)), 0
+    elif arm == "skeleton":
+        out, m["content_tokens"] = A.wrap([skeleton_text(e) for e in entries]), 0
     elif arm == "places_only":
         contents = [places_text(e) for e in entries]
         out, m["content_tokens"] = A.wrap(A.padded_items(contents, target)), count_tokens(A.wrap(contents))
@@ -199,7 +224,7 @@ def block(task: str, goal: str, arm: str) -> tuple:
         m["content_tokens"], m["stale_places"] = count_tokens(header + A.wrap(contents)), info
     m["block_tokens"] = count_tokens(out)
     m["length_diff"] = round(m["block_tokens"] / target - 1, 4)
-    return out, [] if arm == "placebo" else [e["task"] for e in entries], m
+    return out, [] if arm in ("placebo", "skeleton") else [e["task"] for e in entries], m
 
 
 def select(task: str, goal: str, arm: str, seed: int, mode: str) -> dict:
@@ -555,6 +580,16 @@ def jobs_for(tasks: list, repeats: int, prefix: str) -> list:
     return out
 
 
+def skeleton_jobs(tasks: list, repeats: int) -> list:
+    """The extra arm: the same units as the main run (pp<repeat>~<task>), so its games pair with the main run's."""
+    out = []
+    for r in range(1, repeats + 1):
+        order = list(tasks)
+        random.Random(A._h(PROGRAM, "skeleton", "order", r)).shuffle(order)
+        out += [{"unit": f"pp{r}~{t}", "task": t, "arm": "skeleton", "seed": SEED, "repeat": r} for t in order]
+    return out
+
+
 def key(j: dict) -> tuple:
     return j["unit"], j["arm"]
 
@@ -641,7 +676,7 @@ def make_manifest(games: str, model: str, temperature, reasoning_effort, max_tok
     """The pilot manifest takes the player from the command line (the plan's list, in order); the main manifest takes
     player, settings, primary limit and repeats only from the pilot decisions: the passing one, and a failing one for
     every candidate before it."""
-    if games == "unseen":
+    if games in ("unseen", "skeleton"):
         passing = [d for d in decisions if d["passes"]]
         if len(passing) != 1:
             raise ValueError("the main manifest needs exactly one passing pilot decision")
@@ -662,7 +697,9 @@ def make_manifest(games: str, model: str, temperature, reasoning_effort, max_tok
         raise ValueError("primary steps 20 or 50, 1 to 3 repeats")
     if games == "pilot" and repeats != 1:
         raise ValueError("the pilot plays once")
-    jobs = pilot_jobs() if games == "pilot" else jobs_for([g["task"] for g in unseen_games()], repeats, "pp")
+    tasks = [g["task"] for g in unseen_games()]
+    jobs = (pilot_jobs() if games == "pilot" else skeleton_jobs(tasks, repeats) if games == "skeleton"
+            else jobs_for(tasks, repeats, "pp"))
     doc = {"program": PROGRAM, "games": games, "fake": fake, "keep_prompts": keep_prompts,
            "player": {"model": model, "temperature": temperature, "reasoning_effort": reasoning_effort,
                       "max_tokens": max_tokens},
@@ -924,7 +961,7 @@ def main(argv=None) -> int:
     s.add_argument("--out", required=True)
     s = sub.add_parser("freeze")
     s.add_argument("--out", required=True)
-    s.add_argument("--games", required=True, choices=("unseen", "pilot"))
+    s.add_argument("--games", required=True, choices=("unseen", "pilot", "skeleton"))
     s.add_argument("--model", required=True)
     s.add_argument("--temperature", type=float, default=0.7)
     s.add_argument("--no-temperature", action="store_true", help="for models that take no temperature")

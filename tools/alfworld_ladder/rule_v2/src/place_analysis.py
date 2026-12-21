@@ -511,6 +511,70 @@ def cmd_pilot(a) -> int:
     return 0 if out["passes"] else 1
 
 
+# --- the extra question: an empty skeleton -------------------------------------------------------------------------
+def skeleton_reading(sk_none: dict, sk_pl: dict, full_sk: dict) -> str:
+    """Written before any result (PLACE_PLAN.md, extra question). `form alone helps` when the skeleton beats filler of
+    the same length; `no sign that form alone helps` when it does not and both its intervals end under 10 points;
+    otherwise open. A third sentence says whether the content adds to the form."""
+    if sk_pl["low"] > 0:
+        head = "form alone helps (the empty skeleton beats filler of the same length)"
+    elif sk_pl["high"] < 0.10 and sk_none["high"] < 0.10:
+        head = "no sign that form alone helps (both upper ends under 10 points)"
+    else:
+        head = "open"
+    tail = "content adds to the form" if full_sk["low"] > 0 else "content beyond the form not shown"
+    return f"{head}; {tail}"
+
+
+def cmd_skeleton(a) -> int:
+    main_doc, sk_doc = load_manifest(a.main_manifest), load_manifest(a.manifest)
+    if sk_doc["games"] != "skeleton" or main_doc["games"] != "unseen" or main_doc["fake"] or sk_doc["fake"]:
+        sys.exit("the extra analysis reads a real main run and a real skeleton run")
+    same = ("player", "primary_steps", "max_steps", "format_reminder", "repeats", "pilot_decisions_sha256",
+            "game_files_sha256", "games_sha256", "table_sha256", "bank_sha256", "v6_agent_sha256", "ledger")
+    problems = [f"{k} differs between the two manifests" for k in same if main_doc.get(k) != sk_doc.get(k)]
+    main_recs, p1 = good_records(main_doc, a.main_records)
+    sk_recs, p2 = good_records(sk_doc, a.records)
+    _, r1 = replay_receipt(main_recs, a.main_records)
+    _, r2 = replay_receipt(sk_recs, a.records)
+    problems += p1 + p2 + r1 + r2 + check_data(sk_doc, need_analysis=True)
+    if problems:
+        sys.exit("no analysis: " + "; ".join(problems[:10]))
+    main_reps, _ = complete(main_doc, main_recs)
+    sk_reps, _ = complete(sk_doc, sk_recs)
+    reps = sorted(set(main_reps) & set(sk_reps))
+    if not reps:
+        sys.exit("no repeat complete in both runs; no reading")
+    out = {"main_manifest_sha256": main_doc["sha256"], "manifest_sha256": sk_doc["sha256"], "repeats": reps}
+    for lim in (sk_doc["primary_steps"], 50 if sk_doc["primary_steps"] == 20 else 20):
+        pg = collections.defaultdict(dict)
+        for t in {t for t, _ in main_reps[reps[0]]}:
+            for arm, src in (("none", main_reps), ("placebo", main_reps), ("full", main_reps), ("skeleton", sk_reps)):
+                vals = [won_within(src[r][(t, arm)], lim) for r in reps]
+                pg[t][arm] = sum(vals) / len(vals)
+        if len(pg) != N_GAMES:
+            sys.exit("the runs do not cover the 134 games")
+        c = {"skeleton_minus_none": contrast(pg, "skeleton", "none", 0.95),
+             "skeleton_minus_placebo": contrast(pg, "skeleton", "placebo", 0.95),
+             "full_minus_skeleton": contrast(pg, "full", "skeleton", 0.95)}
+        res = {"wins": {arm: sum(v[arm] for v in pg.values()) for arm in ("none", "placebo", "full", "skeleton")},
+               "contrasts": {k: {**v, "sign": sign(v)} for k, v in c.items()},
+               "by_type": {ty: {arm: sum(pg[t][arm] for t in pg if ttype(t) == ty) / sum(ttype(t) == ty for t in pg)
+                                for arm in ("none", "placebo", "full", "skeleton")} for ty in sorted({ttype(t) for t in pg})}}
+        if lim == sk_doc["primary_steps"]:
+            res["reading"] = skeleton_reading(c["skeleton_minus_none"], c["skeleton_minus_placebo"],
+                                              c["full_minus_skeleton"])
+            out["primary"] = {"steps": lim, **res}
+        else:
+            out["other_limit"] = {"steps": lim, **res}
+    text = json.dumps(rounded(out), indent=1)
+    print(text)
+    if a.out:
+        with open(a.out, "w", encoding="utf-8", newline="\n") as f:
+            f.write(text + "\n")
+    return 0
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="place_analysis.py")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -523,8 +587,14 @@ def main(argv=None) -> int:
     s.add_argument("--manifest", required=True)
     s.add_argument("--records", required=True)
     s.add_argument("--out", default=None)
+    s = sub.add_parser("skeleton", help="the extra question: the empty skeleton against none, placebo and full")
+    s.add_argument("--main-manifest", required=True)
+    s.add_argument("--main-records", required=True)
+    s.add_argument("--manifest", required=True)
+    s.add_argument("--records", required=True)
+    s.add_argument("--out", default=None)
     a = p.parse_args(argv)
-    return {"pilot": cmd_pilot, "main": cmd_main}[a.cmd](a)
+    return {"pilot": cmd_pilot, "main": cmd_main, "skeleton": cmd_skeleton}[a.cmd](a)
 
 
 if __name__ == "__main__":

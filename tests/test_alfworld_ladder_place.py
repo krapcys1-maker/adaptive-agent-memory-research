@@ -740,3 +740,69 @@ def test_records_are_carried_only_between_manifests_that_differ_in_the_runner():
         P.carry_records(old, [dict(rec, manifest_sha256="X")], new)
     with pytest.raises(ValueError):
         P.carry_records(old, [rec, rec], new)
+
+
+# --- the extra question: an empty skeleton -------------------------------------------------------------------------
+ENTRY = {"initial_observation": "-= Welcome to TextWorld, ALFRED! =-\n\nYou are in the middle of a room. Looking quickly "
+                                "around you, you see a desk 1, and a shelf 2.\n\nYour task is to: put a mug in desk.",
+         "steps": [{"action": "go to shelf 2", "observation": "You arrive at shelf 2. On the shelf 2, you see a mug 1."},
+                   {"action": "take mug 1 from shelf 2", "observation": "You pick up the mug 1 from the shelf 2."}]}
+
+
+def test_the_skeleton_is_the_full_item_with_every_field_emptied(monkeypatch):
+    sk = P.skeleton_text(ENTRY)
+    words = set(re.findall(r"[A-Za-z]+", sk))
+    assert words == {"Task", "Observation", "Action", "Final", "observation"}
+    assert re.findall(r"\d+", sk) == ["1", "1", "2", "2"]               # the step numbers only
+    assert P.count_tokens(sk) >= P.count_tokens(P.A.render(ENTRY))         # each field keeps its size
+    monkeypatch.setattr(P, "blank", lambda text: text)
+    assert P.skeleton_text(ENTRY) == P.A.render(ENTRY)                     # and nothing else changes
+
+
+def test_the_skeleton_jobs_pair_with_the_main_run(games):
+    pathlib.Path(games).write_text("")
+    ok = decision("gpt-6-luna", True, games, primary=20, repeats=3)
+    main = P.make_manifest("unseen", "x", None, None, 2048, 1, 20, False, False, games, "root", [ok])
+    sk = P.make_manifest("skeleton", "x", None, None, 2048, 1, 20, False, False, games, "root", [ok])
+    assert len(sk["jobs"]) == 3 * 134 and {j["arm"] for j in sk["jobs"]} == {"skeleton"}
+    assert {j["unit"] for j in sk["jobs"]} == {j["unit"] for j in main["jobs"]}
+    assert sk["player"] == main["player"] and sk["repeats"] == 3 and sk["games"] == "skeleton"
+    with pytest.raises(ValueError):                                       # only from the pilot decision
+        P.make_manifest("skeleton", "gpt-6-luna", None, "low", 2048, 3, 20, False, False, games, "root", [])
+
+
+def test_the_skeleton_reading_is_fixed_before_the_results():
+    def c(low, high):
+        return {"low": low, "high": high}
+    assert AN.skeleton_reading(c(0.05, 0.2), c(0.01, 0.15), c(0.02, 0.2)).startswith("form alone helps")
+    assert AN.skeleton_reading(c(-0.08, 0.07), c(-0.09, 0.06), c(0.1, 0.3)) == \
+        "no sign that form alone helps (both upper ends under 10 points); content adds to the form"
+    assert AN.skeleton_reading(c(-0.05, 0.12), c(-0.09, 0.06), c(-0.1, 0.1)) == "open; content beyond the form not shown"
+
+
+def test_the_skeleton_analysis_pairs_the_two_runs(tmp_path, capsys):
+    rates = {"none": .3, "placebo": .3, "full": .8, "masked": .5, "stale": .4, "places_only": .5}
+    main, mrecs = fake_main(rates)
+    mdir, sdir = tmp_path / "main", tmp_path / "sk"
+    mdir.mkdir(), sdir.mkdir()
+    mm, mf = write_study(mdir, main, mrecs)
+    rng = random.Random(5)
+    sk = dict(main, games="skeleton", jobs=P.skeleton_jobs([g["task"] for g in P.unseen_games()], 3))
+    srecs = []
+    for j in sk["jobs"]:
+        won = rng.random() < .3
+        srecs.append({"unit": j["unit"], "arm": "skeleton", "repeat": j["repeat"], "actions": ["go to desk 1"],
+                      "metrics": {"won": won, "won_step": 5 if won else None, "invalid_actions": 0, "steps": 5,
+                                  "cost_usd": 0.01, "place_stale_places": None},
+                      "_obs": ["You arrive at desk 1. On the desk 1, you see nothing."]})
+    sm, sf = write_study(sdir, sk, srecs)
+    AN.main(["skeleton", "--main-manifest", mm, "--main-records", mf, "--manifest", sm, "--records", sf])
+    rep = json.loads(capsys.readouterr().out)
+    assert rep["repeats"] == [1, 2, 3] and rep["primary"]["steps"] == 20
+    assert rep["primary"]["reading"].endswith("content adds to the form")
+    assert rep["primary"]["contrasts"]["full_minus_skeleton"]["sign"] == "above 0"
+    assert sum(rep["primary"]["wins"].values()) > 0
+    bad = dict(sk, player={"model": "gpt-4o-mini"})
+    sm2, _ = write_study(sdir, bad, srecs)
+    with pytest.raises(SystemExit):                                       # another player is not the same study
+        AN.main(["skeleton", "--main-manifest", mm, "--main-records", mf, "--manifest", sm2, "--records", sf])

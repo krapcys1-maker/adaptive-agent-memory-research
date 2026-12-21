@@ -221,6 +221,48 @@ arms. The runner finishes a repeat (every job with a record) before it starts th
   a time, in one pool at the lowest process priority. No GPU.
 - A run stopped by money or time: only complete repeats count; below one complete repeat, no reading.
 
+## Extra question: does the form of a walkthrough help without its content? (added 2026-12-21)
+
+Added while the main run was playing, before any result of the main run was computed or read (only the pilot and a
+manual check of single pilot episodes had been read). The main run, its manifest and its analysis are not changed.
+
+**Why.** Studies disagree on what a block without content does. In one, an empty skill scaffold raised the mean score
+by 19.84 points while the real skill raised it by 4.05 and an unrelated skill by 1.52 (arXiv 2607.09711, a 4-task
+ablation run once, which its authors call a diagnostic control). In two others, controls without the right content
+(unrelated memory of the same site, arXiv 2607.10608; random memories, arXiv 2611.03930) stay near zero. Our own filler
+(`placebo`) is fixed neutral text, not the form of a walkthrough, so it cannot tell which side ALFWorld is on.
+
+**The arm `skeleton`.** The `full` block of the game (the same two walkthroughs) with every field emptied: the item
+headers, the task line, each step's `[Observation k: '…', Action k: '…']` and the final observation keep their labels,
+brackets, quotes, numbering and order, and every field holds `...` marks, one per token of the text it replaces
+(`src/place_agent.py`, `skeleton_text`). No task, object, place, command or observation word is left. Two things of
+the walkthroughs remain and are part of the form: the number of steps and the size of each field. Over the 134 games
+the block is 0.9% to 1.9% longer than `full` (counted with o200k); without the emptying it is `full` byte for byte.
+
+**Runs.** Its own manifest (`freeze --games skeleton`), made from the same pilot decision as the main run: the same
+player and settings, 20 steps, 3 repeats, the 134 games, the same games' units (`pp<repeat>~<task>`) so that each
+skeleton game pairs with the same game and repeat of the main run, and the same study ledger and stop line. It starts
+only after the main run has a record for every job. Cost at the main run's rate so far (about 0.003 to 0.0045 USD an
+episode): about 2 USD for 402 episodes with the 1.2 safety factor, inside the 38 USD line together with the main run.
+
+**Analysis** (`place_analysis.py skeleton`, written before the data). Only repeats complete in both runs; per game the
+mean over them; the wider of the t and family-clustered intervals, at 95%:
+
+- `skeleton − none` and `skeleton − placebo`: does the form help on its own;
+- `full − skeleton`: does the content add to the form.
+
+Reading, fixed now: **form alone helps** when `skeleton − placebo` is above 0; **no sign that form alone helps** when
+it is not and the upper ends of both `skeleton − none` and `skeleton − placebo` are under 10 points; **open**
+otherwise. A second sentence says whether `full − skeleton` is above 0. The same numbers within 50 steps and by task
+type are reported as description only.
+
+**Prediction (before any skeleton episode).** No sign that form alone helps: about 0.55; open: about 0.30; form alone
+helps: about 0.15. `full − skeleton` above 0: about 0.85.
+
+**Limits.** The skeleton episodes are played after the main run, not mixed with it, so a change of the player's
+service between the two runs would show as a difference; the `none` and `placebo` games of the main run are the
+comparison. One skeleton shape is tested; other forms of emptying (shorter fields, no step lines) are not.
+
 ## Who
 
 Maintainer side (krapcys1-maker). The plan is reviewed by a GPT model (at most two rounds, from the maintainer's
