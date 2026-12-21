@@ -6,6 +6,7 @@ import hashlib
 import importlib.util
 import os
 import json
+import time
 import pathlib
 import random
 import re
@@ -289,6 +290,49 @@ def test_settle_lines_are_written_under_the_append_lock(monkeypatch, ledger):
                                                         real(line)))
     P.settle("x", 0.5)
     assert seen == [True] and P.spent() == pytest.approx(0.5)
+
+
+def test_two_threads_of_one_process_read_the_ledger_without_losing_their_place(monkeypatch, ledger):
+    """2026-12-21, main run: the pool's feeding thread (stop_now) and the main thread (the progress line) read at once
+    and moved the shared offset into the middle of a line; the run stopped twice. Reads are slowed down here so that
+    the two threads always overlap."""
+    import builtins
+    import threading
+    real_open = builtins.open
+
+    class Slow:
+        def __init__(self, f):
+            self.f = f
+        def __enter__(self):
+            return self
+        def __exit__(self, *e):
+            self.f.close()
+        def seek(self, n):
+            self.f.seek(n)
+        def read(self):
+            data = self.f.read()
+            time.sleep(0.2)
+            return data
+
+    monkeypatch.setattr(P, "open", lambda path, mode="r", *a, **k: Slow(real_open(path, mode, *a, **k))
+                        if path == str(ledger) and mode == "rb" else real_open(path, mode, *a, **k), raising=False)
+    for i in range(10):
+        P._append({"kind": "settle", "id": str(i), "usd": 1.0})
+    errors = []
+
+    def read():
+        try:
+            P.spent()
+        except P.Stop as e:
+            errors.append(e)
+
+    ts = [threading.Thread(target=read) for _ in range(2)]
+    [t.start() for t in ts]
+    [t.join() for t in ts]
+    for i in range(10, 13):
+        P._append({"kind": "settle", "id": str(i), "usd": 1.0})
+    read()
+    assert not errors and P.spent() == pytest.approx(13.0)
 
 
 def _reserve_in_process(path, start, n, out):
@@ -681,3 +725,18 @@ def test_pilot_decision_is_written_once_and_makes_the_main_manifest(tmp_path, ca
     out.write_text(json.dumps(x))
     with pytest.raises(ValueError):                  # a changed decision is refused
         P.load_decision(str(out))
+
+
+def test_records_are_carried_only_between_manifests_that_differ_in_the_runner():
+    old = {"jobs": [1], "player": {"model": "gpt-6-luna"}, "runner_sha256": "a", "made_utc": "x", "sha256": "OLD"}
+    new = dict(old, runner_sha256="b", made_utc="y", sha256="NEW")
+    rec = {"unit": "u", "arm": "full", "manifest_sha256": "OLD", "metrics": {"runner_sha256": "a"}}
+    err = dict(rec, arm="none", error="boom")
+    out = P.carry_records(old, [rec, err], new)
+    assert out == [dict(rec, manifest_sha256="NEW", carried={"manifest_sha256": "OLD", "runner_sha256": "a"})]
+    with pytest.raises(ValueError):                  # another player is not a bookkeeping fix
+        P.carry_records(old, [rec], dict(new, player={"model": "gpt-4o-mini"}))
+    with pytest.raises(ValueError):                  # a record of a third manifest
+        P.carry_records(old, [dict(rec, manifest_sha256="X")], new)
+    with pytest.raises(ValueError):
+        P.carry_records(old, [rec, rec], new)

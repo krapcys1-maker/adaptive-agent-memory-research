@@ -40,7 +40,9 @@ import math
 import os
 import random
 import re
+import shutil
 import sys
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -264,11 +266,19 @@ class _Lock:
         self.f.close()
 
 
+_READ_LOCK = threading.Lock()
+
+
 def _read_ledger() -> None:
     """Read the lines added since the last read (append-only file shared by the workers). A half-written last line is
-    left for the next read. A line that does not parse is read again for about two seconds first: on the Windows drive
-    seen from WSL a reader can, rarely, see a fresh append before its bytes (2026-12-21, after 2,700 lines); a line that
-    stays broken stops every paid call."""
+    left for the next read; a line that does not parse is read again for about two seconds, then stops every paid
+    call. One thread at a time: in the run, the pool's feeding thread (stop_now) and the main thread (the progress
+    line) both read, and on 2026-12-21 they moved the shared offset into the middle of a line twice."""
+    with _READ_LOCK:
+        _read_ledger_unlocked()
+
+
+def _read_ledger_unlocked() -> None:
     if not LEDGER["path"] or not os.path.exists(LEDGER["path"]):
         return
     for wait in range(21):
@@ -502,6 +512,8 @@ def episode(job: dict) -> dict:
 
 
 def init_worker(data_root: str, manifest: dict, answers_dir: str, stop_file: str) -> None:
+    global _READ_LOCK
+    _READ_LOCK = threading.Lock()                    # a worker forked while another thread held it starts unlocked
     if hasattr(os, "nice"):
         os.nice(19 - os.nice(0))                       # lowest priority
     A.init(data_root, R.V6_BANK, None)
@@ -858,6 +870,51 @@ def cmd_replay(a) -> int:
     return 1 if bad else 0
 
 
+CARRY_MAY_DIFFER = ("runner_sha256", "made_utc", "sha256")
+
+
+def carry_records(old_doc: dict, old_records: list, new_doc: dict) -> list:
+    """The records of a stopped run, for a new manifest that differs only in the runner's digest (a bookkeeping fix:
+    same jobs, player, games, prompts and blocks). Each keeps the manifest and runner it was played with."""
+    diff = sorted(k for k in set(old_doc) | set(new_doc) if k not in CARRY_MAY_DIFFER and old_doc.get(k) != new_doc.get(k))
+    if diff:
+        raise ValueError(f"the manifests differ in more than the runner: {diff}")
+    out = []
+    for r in old_records:
+        if "error" in r:
+            continue                                  # an error is played again, not carried
+        if r.get("manifest_sha256") != old_doc["sha256"]:
+            raise ValueError(f"a record of another manifest: {key(r)}")
+        r = dict(r, manifest_sha256=new_doc["sha256"],
+                 carried={"manifest_sha256": old_doc["sha256"], "runner_sha256": r["metrics"]["runner_sha256"]})
+        out.append(r)
+    if len({key(r) for r in out}) != len(out):
+        raise ValueError("two successes of one job")
+    return out
+
+
+def cmd_carry(a) -> int:
+    if os.path.exists(a.out):
+        sys.exit(f"{a.out} exists: records are carried once, into a new file")
+    try:
+        old, new = load_manifest(a.old_manifest), load_manifest(a.manifest)
+        recs = carry_records(old, read_records_for_run(a.old_records), new)
+    except ValueError as e:
+        sys.exit(f"nothing carried: {e}")
+    with open(a.out, "w", encoding="utf-8", newline="\n") as f:
+        for r in recs:
+            f.write(json.dumps(r) + "\n")
+    src, dst = a.old_records + ".answers", a.out + ".answers"
+    os.makedirs(dst, exist_ok=True)
+    n = 0
+    for name in os.listdir(src) if os.path.isdir(src) else ():
+        shutil.copy2(os.path.join(src, name), os.path.join(dst, name))   # with its time: a watcher reads it
+        n += 1
+    print(f"{len(recs)} records carried from manifest {old['sha256'][:12]} to {new['sha256'][:12]} -> {a.out}; "
+          f"{n} answer files copied", flush=True)
+    return 0
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="place_agent.py")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -892,9 +949,14 @@ def main(argv=None) -> int:
     s.add_argument("--records", required=True)
     s.add_argument("--data-root", required=True)
     s.add_argument("--workers", type=int, default=4)
+    s = sub.add_parser("carry", help="records of a run stopped for a bookkeeping fix, into the new manifest's file")
+    s.add_argument("--old-manifest", required=True)
+    s.add_argument("--old-records", required=True)
+    s.add_argument("--manifest", required=True)
+    s.add_argument("--out", required=True)
     a = p.parse_args(argv)
     return {"blocks": cmd_blocks, "freeze": cmd_freeze, "run": cmd_run, "status": cmd_status,
-            "replay": cmd_replay}[a.cmd](a)
+            "replay": cmd_replay, "carry": cmd_carry}[a.cmd](a)
 
 
 for _f in (episode, replay_one):
