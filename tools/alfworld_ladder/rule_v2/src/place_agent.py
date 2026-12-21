@@ -266,20 +266,24 @@ class _Lock:
 
 def _read_ledger() -> None:
     """Read the lines added since the last read (append-only file shared by the workers). A half-written last line is
-    left for the next read; a broken line before the end stops every paid call."""
+    left for the next read. A line that does not parse is read again for about two seconds first: on the Windows drive
+    seen from WSL a reader can, rarely, see a fresh append before its bytes (2026-12-21, after 2,700 lines); a line that
+    stays broken stops every paid call."""
     if not LEDGER["path"] or not os.path.exists(LEDGER["path"]):
         return
-    with open(LEDGER["path"], "rb") as f:
-        f.seek(LEDGER["offset"])
-        data = f.read()
-    end = data.rfind(b"\n") + 1
-    for line in data[:end].decode("utf-8", "replace").splitlines():
-        if not line.strip():
-            continue
+    for wait in range(21):
+        with open(LEDGER["path"], "rb") as f:
+            f.seek(LEDGER["offset"])
+            data = f.read()
+        end = data.rfind(b"\n") + 1
         try:
-            x = json.loads(line)
+            rows = [json.loads(line) for line in data[:end].decode("utf-8").split("\n") if line.strip()]
+            break
         except ValueError:
-            raise Stop(f"broken line in the ledger {LEDGER['path']}") from None
+            if wait == 20:
+                raise Stop(f"broken line in the ledger {LEDGER['path']}") from None
+            time.sleep(0.1)
+    for x in rows:
         if x["kind"] == "reserve":
             LEDGER["reserved"][x["id"]] = x["usd"]
         elif x["kind"] == "settle":
@@ -297,6 +301,11 @@ def spent() -> float:
 def _append(entry: dict) -> None:
     """One whole line, on disk before the function returns; anything else stops every paid call."""
     line = (json.dumps(entry) + "\n").encode("utf-8")
+    with _Lock(LEDGER["path"] + ".append.lock"):        # one writer at a time, also for settle lines
+        _write_line(line)
+
+
+def _write_line(line: bytes) -> None:
     fd = os.open(LEDGER["path"], os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o600)
     try:
         if os.write(fd, line) != len(line):

@@ -272,6 +272,25 @@ def test_a_broken_ledger_line_stops_paid_calls(ledger):
         P.spent()
 
 
+def test_a_line_seen_before_its_bytes_is_read_again_not_skipped(ledger):
+    """2026-12-21 in WSL on the Windows drive: a reader saw an append before its bytes and the run stopped."""
+    import threading
+    good = '{"kind": "settle", "id": "a", "usd": 1.0}\n{"kind": "settle", "id": "b", "usd": 2.0}\n'
+    ledger.write_bytes(good.split("\n")[0].encode() + b"\n" + b"\0" * 40 + b"\n")
+    threading.Timer(0.3, lambda: ledger.write_bytes(good.encode())).start()
+    assert P.spent() == pytest.approx(3.0)            # both lines counted once the bytes are there
+    assert P.LEDGER["offset"] == len(good.encode())
+
+
+def test_settle_lines_are_written_under_the_append_lock(monkeypatch, ledger):
+    seen = []
+    real = P._write_line
+    monkeypatch.setattr(P, "_write_line", lambda line: (seen.append(os.path.exists(str(ledger) + ".append.lock")),
+                                                        real(line)))
+    P.settle("x", 0.5)
+    assert seen == [True] and P.spent() == pytest.approx(0.5)
+
+
 def _reserve_in_process(path, start, n, out):
     P.LEDGER.update(path=path, offset=0, reserved={}, settled=0.0, stop_file=None)
     start.wait()
