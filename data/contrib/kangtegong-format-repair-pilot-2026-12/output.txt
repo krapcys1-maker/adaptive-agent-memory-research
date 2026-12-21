@@ -1,0 +1,7 @@
+$ python data/contrib/kangtegong-format-repair-pilot-2026-12/analysis.py
+episodes: 30, steps: 1030, model calls for repair: 63 (0.061 per step)
+answers without a tag, not cut off: 59 before repair (0.057 per step), 1 after repair (0.001 per step)
+steps that needed a repair: 59; repaired with a tag: 56; not repaired: 3 (5.1% of them)
+after repair 0.001 per step, limit 0.012: the repair stays as it is
+described only: won within 20 steps 10 of 30, within 50 steps 16 of 30
+for comparison, RULE-V2 placebo on Qwen3-4B, seeds 0-2, no repair: 900 episodes, 0.061 answers without a tag per step
