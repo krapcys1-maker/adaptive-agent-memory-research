@@ -55,8 +55,8 @@ about the order of authors. Details are in
 
 | Result | Who | State | Links |
 |---|---|---|---|
-| Confirmation on `valid_unseen` | Maintainer | in progress; no result yet, and the text describes the run as planned | #276, #477, #478, #484 |
-| Answer format in the Qwen runs | @kangtegong | in review; the control in part 2 is a design, no run is decided | #466, #483 |
+| Confirmation on `valid_unseen` | Maintainer | result merged (#499); §5 text added on 2026-12-21, no human reviewer yet | #276, #477, #478, #484, #499 |
+| Answer format in the Qwen runs | @kangtegong | counts and replay merged (#483); the repair pilot (#496) is in §6; the run that tests the mechanism is not decided | #466, #483, #496 |
 
 ## Registers
 

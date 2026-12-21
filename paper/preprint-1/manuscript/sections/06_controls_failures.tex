@@ -116,7 +116,10 @@ exact copies. Counted once per episode, the number of different refused commands
 \ev{Copy/four/repeats/exact} of the \ev{Copy/four/repeats} repeats are exact copies. For Qwen3.5-9B the change in refused
 commands was small (\ev{Copy/nine/named/diff}, \ev{Copy/nine/named/ci}) and about as large as that of the copies
 (\ev{Copy/nine/exact/diff}). A format repair applied the same way in every condition would test the mechanism directly;
-\rec{466} gives a design, and no run of it is decided [C35].
+\rec{466} gives a design. Its first step, a pilot of the repair itself (\rec{496}; one arm, \ev{Repair/n} games, one seed, Qwen3-4B), only
+measured how often the repair fails: answers without an action tag that were not cut off fell from \ev{Repair/before}
+(\ev{Repair/rate/before} per step) to \ev{Repair/after} (\ev{Repair/rate/after}) in \ev{Repair/steps} steps, below the limit of \ev{Repair/limit} fixed
+beforehand. It says nothing about format or memory, and the run that would test the mechanism is not part of this report [C35].
 
 \paragraph{Consequences for interpretation.} The placebo-controlled contrast answers ``does the content help, given a
 block of this length in this wrapper?''; for full walkthroughs it is format-balanced per step on the registered counter,

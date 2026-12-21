@@ -218,6 +218,90 @@ Qwen3.5-9B each arm had fewer than ten answers without a tag that were not cut o
 \begin{adjustbox}{max width=\textwidth}\input{generated/tab_confirm_format.tex}\end{adjustbox}
 \end{table}
 
+\subsection{Confirmation on 134 \texttt{valid\_unseen} games in four new rooms}
+\label{sec:unseen}
+\textbf{In four rooms that the memory bank does not contain, four of five planned claims were confirmed on each model; the
+lead over the type rule and the lead over random walkthroughs split between the two.} The 285 games of
+Section~\ref{sec:confirm} are new, but nearly all their rooms are not. \rec{477} and \rec{478} therefore fixed in public,
+before the first game, a test on ALFWorld's held-out \texttt{valid\_unseen} split (\rec{276}): \ev{UnsFour/n} games in
+\ev{UnsFour/rooms} rooms (a kitchen with \ev{UnsFour/room/kitchen/n} games, a bedroom with \ev{UnsFour/room/bedroom/n}, a
+bathroom with \ev{UnsFour/room/bathroom/n} and a living room with \ev{UnsFour/room/living/n}), five conditions
+(\arm{none}, \arm{placebo}, a procedure card for the task type (the type rule), two random walkthroughs of the same task type and the two
+walkthroughs with the most similar goals), three samples per game, and five claims with one shared 5\% error (99\% each).
+The unit and the intervals are those of Section~\ref{sec:confirm}, except that the second interval groups the games by goal and room (\ev{UnsFour/groups}
+groups); a claim also needs a positive mean lead when any one room is left out. The maintainer played both Qwen models
+on rented GPUs on 19--21 December (\rec{499}). The package of each model states its status as after one round of audit by a
+model of another family, and its own script recomputes every number below from the per-episode records.
+
+\textbf{Against no memory and against the placebo the lead held in new rooms on both models.} Within 20 steps similar goals beat no memory by
+\ev{UnsFour/c1/diff} (99\% interval \ev{UnsFour/c1/ci}) with Qwen3-4B and \ev{UnsNine/c1/diff} (\ev{UnsNine/c1/ci}) with Qwen3.5-9B, and the
+placebo by \ev{UnsFour/c2/diff} (\ev{UnsFour/c2/ci}) and \ev{UnsNine/c2/diff} (\ev{UnsNine/c2/ci}); within 50 steps they beat no memory by
+\ev{UnsFour/c4/diff} (\ev{UnsFour/c4/ci}) and \ev{UnsNine/c4/diff} (\ev{UnsNine/c4/ci}) (Table~\ref{tab:unseen}; wins in
+Table~\ref{tab:unseenwins}). The placebo itself was not above no memory (\ev{UnsFour/placebo-none/20/diff}
+and \ev{UnsNine/placebo-none/20/diff} within 20 steps; 95\%, described). The two models differ in the other two claims. Against random walkthroughs of the same
+task type the lead is \ev{UnsFour/c3/diff} (\ev{UnsFour/c3/ci}), confirmed, with Qwen3-4B and \ev{UnsNine/c3/diff}
+(\ev{UnsNine/c3/ci}), open, with Qwen3.5-9B; in Section~\ref{sec:confirm} the smaller model also profited more from
+similar goals than from random ones, but both leads were confirmed. Against the type rule the lead is \ev{UnsFour/c5/diff} (\ev{UnsFour/c5/ci}), open, with Qwen3-4B and
+\ev{UnsNine/c5/diff} (\ev{UnsNine/c5/ci}), confirmed, with Qwen3.5-9B. Within 50 steps the rule is not behind: for
+Qwen3-4B it won \ev{UnsFour/won50/rule} plays against \ev{UnsFour/won50/rt} with similar goals (\ev{UnsFour/rt-rule/50/diff},
+\ev{UnsFour/rt-rule/50/ci}, 95\%, described), and for Qwen3.5-9B the lead of similar goals over it shrinks to
+\ev{UnsNine/rt-rule/50/diff} (\ev{UnsNine/rt-rule/50/ci}). So in new rooms the walkthroughs beat the rule within 20 steps only with
+Qwen3.5-9B, and within the whole game with neither model [C37].
+
+\begin{table}[t]
+\centering\small
+\caption{The confirmation on \ev{UnsFour/n} \texttt{valid\_unseen} games (\rec{477}, \rec{499}): paired differences in the share of wins over three samples
+per game. Each interval is the wider of two, with games independent and with games grouped by goal and room (99\%; five
+claims share a 5\% error). After the semicolon: games better/worse and the verdict of the plan, which also needs a positive mean
+lead when any one room is left out. Below: the lead in each room.}
+\label{tab:unseen}
+\begin{adjustbox}{max width=\textwidth}\input{generated/tab_unseen.tex}\end{adjustbox}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\caption{The confirmation on \ev{UnsFour/n} \texttt{valid\_unseen} games: plays won per condition (``random'' = two random walkthroughs of the same
+task type, ``similar'' = the two with the most similar goals). Plays = games $\times$ three samples.}
+\label{tab:unseenwins}
+\begin{adjustbox}{max width=\textwidth}\input{generated/tab_unseen_wins.tex}\end{adjustbox}
+\end{table}
+
+\textbf{One claim is carried by the kitchen, and the rooms are few.} The kitchen holds \ev{UnsNine/room/kitchen/n} of the \ev{UnsNine/n} games. For
+Qwen3.5-9B the lead over no memory within 50 steps is \ev{UnsNine/c4/room/kitchen} in the kitchen and \ev{UnsNine/c4/others/diff}
+(\ev{UnsNine/c4/others/ci}, 95\%, games independent) in the other \ev{UnsNine/c4/others/n} games taken together: \ev{UnsNine/c4/kitchenextra}
+of its \ev{UnsNine/c4/extra} extra wins are in the kitchen, and by room the lead is \ev{UnsNine/c4/room/kitchen},
+\ev{UnsNine/c4/room/bedroom}, \ev{UnsNine/c4/room/bathroom} and \ev{UnsNine/c4/room/living} (kitchen, bedroom, bathroom, living room). The plan's condition is met, so the verdict is
+``confirmed'', but we read it as carried by the kitchen. With Qwen3-4B the same lead is positive in every room. The living room has only
+\ev{UnsFour/room/living/n} games, and the lead over no memory within 20 steps is small there (\ev{UnsFour/c1/room/living} and
+\ev{UnsNine/c1/room/living}). With only four rooms an interval grouped by room has three degrees of freedom; as a supplementary analysis
+outside the plan, \ev{Uns/roomgrouped} of the \ev{Uns/confirmed} confirmed claims have an interval of that kind that contains zero.
+The verdicts therefore hold for these \ev{UnsFour/n} games; they say nothing about rooms in general.
+
+\textbf{The prediction fixed in advance held, in a narrow sense.} Before the games were opened, the laboratory froze a prediction made from \texttt{train} results only (\rec{477}):
+solved walkthroughs add most over the rule for cooling and heating, and less in the other four task types. The test is the lead of
+similar goals over the rule in the \ev{Uns/pred/needed} cooling and heating games minus its lead in the other \ev{Uns/pred/other}, averaged over the two models, within 20
+steps: \ev{Uns/pred/diff} (95\% interval \ev{Uns/pred/ci}); alone, \ev{UnsFour/pred/diff} for Qwen3-4B (\ev{UnsFour/pred/ci}) and
+\ev{UnsNine/pred/diff} for Qwen3.5-9B (\ev{UnsNine/pred/ci}). It is read in the narrow sense that the walkthroughs speed up cooling and heating
+games; it does not say that they are needed there, or that the smallest sufficient help can be predicted. Within 50 steps the difference is
+\ev{Uns/pred/rt50/diff} (\ev{Uns/pred/50/ci}). Random walkthroughs of the same type give \ev{Uns/pred/same/share}\% of the 20-step difference
+(\ev{Uns/pred/same/diff} of \ev{Uns/pred/rt/diff}), so most of it is ``the rule is weak in cooling and heating, and any solved walkthrough of the
+type beats it''. All \ev{Uns/pred/needed} games are in one kitchen (\ev{Uns/pred/kitchens} room), so the test cannot separate the task type from the kitchen [C37].
+
+\textbf{Where a shown walkthrough starts in the right kind of place, the lead over random ones is larger (described, not randomised).} In
+\ev{UnsFour/place/none/n} games neither of the two similar walkthroughs starts in a kind of place that holds the object of the tested game; there their lead over
+random ones is \ev{UnsFour/place/none/rt-same} with Qwen3-4B and \ev{UnsNine/place/none/rt-same} with Qwen3.5-9B, against
+\ev{UnsFour/place/some/rt-same} and \ev{UnsNine/place/some/rt-same} in the other \ev{UnsFour/place/some/n}. This is the pattern of
+Section~\ref{sec:pending}. The groups differ in task type and difficulty, and the label does not show that the place is
+what the walkthrough teaches.
+
+\textbf{Limits of this run.} The runs were played on rented machines. Qwen3-4B ran with fewer parallel boards than planned, and episodes that ended in a server
+error or never ended were played again (\ev{UnsFour/replayed} of \ev{UnsFour/episodes} episodes for Qwen3-4B and
+\ev{UnsNine/replayed} for Qwen3.5-9B). During the Qwen3.5-9B run the runner printed means of steps and tokens for its first episodes; the plan, the prediction and the code
+did not change afterwards, according to the package. The conditions include no walkthrough of another task type, so the leads over no memory
+and over the placebo mix knowledge of the task with knowing how ALFWorld commands are written, and we did not count answers without an action tag in this
+run; the format analysis of Section~\ref{sec:confirm} does not carry over. There are eleven verdicts (five claims per model and the prediction); only the five claims
+of one model share an error budget, and the groups were not corrected against each other.
+
 \subsection{RQ3: which content carries the gain}
 \paragraph{Goal-similar versus dissimilar other-type walkthroughs.} \textbf{For Qwen3-4B goal-similar walkthroughs
 beat dissimilar walkthroughs of other task types.}
@@ -476,6 +560,13 @@ raised the number solved from \ev{Science/won/none} to \ev{Science/won/walkthrou
 whole gain lies in three task types; in the other \ev{Science/tasks/unchanged} the number solved did not change. Each
 variation was played once per condition, and without a placebo this result cannot separate the walkthrough from any other
 added text, so we report it as descriptive [C33].
+
+\paragraph{Qwen3-4B, ScienceWorld pilot.} \textbf{A contributor's pilot on Qwen3-4B solved few variations in every arm and is not evidence about memory.} On
+\ev{SciPilot/n} \texttt{dev} variations of ScienceWorld, one per task type and one seed, four arms were played
+(\ev{SciPilot/episodes} episodes; \repo{data/contrib/scienceworld-pilot-qwen3-4b-kangtegong/}, \rec{473}, \rec{486}): no memory solved
+\ev{SciPilot/solved/none}, the placebo \ev{SciPilot/solved/placebo}, walkthroughs of another task \ev{SciPilot/solved/mismatched} and the walkthroughs of the same task
+\ev{SciPilot/solved/rt} (of \ev{SciPilot/n} each; \ev{SciPilot/wl} variations gained/lost against no memory). The package calls it exploratory, without an interval or a verdict, and
+we use it only to say that the model was run in this environment [C38].
 
 \subsection{RQ6: rule, demonstration or own experience}
 \label{sec:pending}

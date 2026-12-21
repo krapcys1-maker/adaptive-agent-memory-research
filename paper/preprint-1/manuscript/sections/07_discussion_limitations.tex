@@ -21,7 +21,9 @@ the second lead shrinks to \ev{swap/late/diff}.
 part from choosing a similar goal, and the two Qwen models split these parts differently. On the \ev{ConfFour/n} new games
 random walkthroughs of the same type gave Qwen3.5-9B most of its gain over no memory (\ev{ConfNine/same-none/20/diff} of
 \ev{ConfNine/t1/diff}), and Qwen3-4B little of its own (\ev{ConfFour/same-none/20/diff} of \ev{ConfFour/t1/diff}). The same
-pattern appeared before on V6's games \rec{409}. So the value of better retrieval depends on the model and on the step
+pattern appeared before on V6's games \rec{409}, and again on the \ev{UnsFour/n} \texttt{valid\_unseen} games, where random walkthroughs of the same type gave
+Qwen3.5-9B \ev{UnsNine/same-none/20/diff} of its \ev{UnsNine/c1/diff} over no memory and Qwen3-4B \ev{UnsFour/same-none/20/diff} of
+\ev{UnsFour/c1/diff} (Section~\ref{sec:unseen}). So the value of better retrieval depends on the model and on the step
 limit: within 50 steps the choice by goal is not shown to matter for Qwen3.5-9B. The two models differ in generation and
 precision as well as in size, so this is no statement about size.
 
@@ -97,7 +99,7 @@ the cost of building the memory, because the two can change the answer to whethe
   models; nobody else has repeated the runs. Only \ev{Conf/newrooms/games} games, in \ev{Conf/newrooms/rooms} rooms, lie in rooms
   that the bank does not contain. There the similar walkthroughs won \ev{ConfFour/newrooms/rt} of \ev{Conf/newrooms/plays} plays
   against \ev{ConfFour/newrooms/none} without memory (Qwen3-4B, within 20 steps) and \ev{ConfNine/newrooms/rt} against \ev{ConfNine/newrooms/none}
-  (Qwen3.5-9B), too few games to judge new rooms. That is the question of the planned \texttt{valid\_unseen} run.
+  (Qwen3.5-9B), too few games to judge new rooms. The \texttt{valid\_unseen} run of Section~\ref{sec:unseen} asks that question.
   \item \textbf{A defect in the memory bank.} \ev{Conf/baddemos/n} of the \ev{Conf/baddemos/bank} walkthroughs in V6's bank were won
   without the final move, because the game ended too early. In the confirmation they were shown in \ev{Conf/baddemos/games} games.
   Without these games and the \ev{ConfFour/twoplaces} games whose object starts in two places (some games are in both groups),
@@ -105,9 +107,10 @@ the cost of building the memory, because the two can change the answer to whethe
   and the four differences are \ev{ConfFour/baddemos/diffs} (Qwen3-4B) and \ev{ConfNine/baddemos/diffs} (Qwen3.5-9B; point
   estimates). We did not check the effect on the earlier runs that used this bank.
   \item \textbf{Generalisation.} The results cover two environments, one open model (Qwen3-4B) in most programs and a second one
-  (Qwen3.5-9B) on V6's games and on the \ev{ConfFour/n} games of the confirmation, one small closed model (Claude Haiku 5.5), 200--300
-  \texttt{train} games per ALFWorld program (apart from the invalid V3, with 100 \texttt{valid\_seen} games, and the
-  instrument program K0P, with 36) and one retrieval rule; in a third environment, ScienceWorld, we have one run without a
+  (Qwen3.5-9B) on V6's games, on the \ev{ConfFour/n} games of the confirmation and on the \ev{UnsFour/n} \texttt{valid\_unseen} games, one small closed model (Claude Haiku 5.5), 200--300
+  \texttt{train} games per ALFWorld program (apart from the invalid V3, with 100 \texttt{valid\_seen} games, the
+  instrument program K0P, with 36, and the \ev{UnsFour/n} \texttt{valid\_unseen} games) and one retrieval rule. The \texttt{valid\_unseen} games lie in rooms that the bank
+  does not contain, but these are only \ev{UnsFour/rooms} rooms, of which the kitchen holds \ev{UnsFour/room/kitchen/n} games; no Claude model played them; in a third environment, ScienceWorld, we have one run without a
   placebo. They do not establish the
   benefit for other environments, other open models or other retrieval rules, and we did not compare with published
   memory systems under the same harness.

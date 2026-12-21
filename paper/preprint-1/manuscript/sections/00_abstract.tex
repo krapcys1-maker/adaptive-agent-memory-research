@@ -3,19 +3,17 @@
 Showing an agent earlier trajectories is a common form of ``experience memory''. It is often compared only with an agent
 that sees no extra text, which mixes what the memory says with the fact that the prompt grew. An open, partly autonomous
 laboratory compared two expert walkthroughs, retrieved by goal similarity, with content-free filler of about the same length
-(a placebo) and with no memory. In ALFWorld the walkthroughs raised the solve rate over the placebo within 50 steps for Qwen3-4B
+(a placebo) and with no memory. In ALFWorld they raised the solve rate over the placebo within 50 steps for Qwen3-4B
 (\ev{VsixQ/retrieved_task-placebo/diff}) and within 20 for Claude Haiku 5.5 (\ev{HardA/retrieved_task-placebo/diff}). We then
-fixed four claims and \ev{ConfFour/n} other games before playing them, three times per arm. All four were confirmed on both
+fixed four claims and \ev{ConfFour/n} other games before playing them. All four were confirmed on both
 Qwen models. Within 20 steps the walkthroughs beat the placebo by \ev{ConfFour/t2/diff} (Qwen3-4B) and
 \ev{ConfNine/t2/diff} (Qwen3.5-9B), and random walkthroughs of the same task type by \ev{ConfFour/t3/diff} and
-\ev{ConfNine/t3/diff}; they beat no memory within 20 and 50 steps. For Qwen3.5-9B most of the gain came from any walkthrough of
-the right type. The games are new; nearly all their rooms are not. Within 20 steps the walkthroughs also scored above a procedure
-card for the task type on all three models; for Qwen3-4B answer format confounds this comparison and those with no memory. In compound TextCraft they
-raised Haiku's solve rate by \ev{TCB/experience_memory-placebo/diff}, and by \ev{TCS/retrieved_task-placebo/diff} with bank and
-test swapped; the second lead fell to \ev{swap/late/diff} at twice the expert path. In single TextCraft tasks, one sentence about the commands
-with two invented examples, written from errors in runs on \ev{Syntax/earlier} of the \ev{Syntax/items} tasks, did as well for Qwen3-4B as two retrieved solved games (\ev{Syntax/memory-hint/diff},
-\ev{Syntax/memory-hint/ci}). The placebo is not always neutral: it changed the format of
-Qwen3-4B's answers and lowered Haiku's solve rate in one run. On a pool with few of the task types that carry the gain, the
-released memory package showed no established gain. Per-game outcomes are public, full model answers are not; a script rebuilds
-the tables.
+\ev{ConfNine/t3/diff}; they beat no memory within 20 and 50 steps. For Qwen3.5-9B most of it came from any walkthrough of
+the right type. Within 20 steps the walkthroughs also scored above a procedure
+card for the task type on all three models; for Qwen3-4B, answer format confounds this and the no-memory comparisons. Most of their rooms were not new, so we also played \ev{UnsFour/n} games in four rooms outside the bank: the lead over the placebo held on both models (\ev{UnsFour/c2/diff}, \ev{UnsNine/c2/diff}), over the card on Qwen3.5-9B only. In compound TextCraft they
+raised Haiku's solve rate by \ev{TCB/experience_memory-placebo/diff} (\ev{TCS/retrieved_task-placebo/diff} with bank and
+test swapped, \ev{swap/late/diff} at twice the expert path). In single TextCraft tasks, one sentence about the commands
+with two invented examples, written from errors in runs on \ev{Syntax/earlier} of the \ev{Syntax/items} tasks, did as well for Qwen3-4B as two retrieved solved games (\ev{Syntax/memory-hint/diff}). The placebo is not always neutral: it changed the format of
+Qwen3-4B's answers and lowered Haiku's solve rate in one run. On a pool with few of the gain-carrying task types, the
+released memory package showed no established gain. Per-game outcomes and a rebuild script are public.
 \end{abstract}

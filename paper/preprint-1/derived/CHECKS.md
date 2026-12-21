@@ -1,6 +1,6 @@
 # Reproduction checks (generated)
 
-268 of 268 checks passed.
+285 of 285 checks passed.
 
 | ok | check | detail |
 |---|---|---|
@@ -203,6 +203,20 @@
 | yes | #456: the defective walkthroughs, the games that were shown one and the games left equal the README | 11 of 350, 18 games, 265 left |
 | yes | ConfFour: the four differences without these games equal the README and stay positive | +17.6, +19.2, +15.6 and +9.4 points |
 | yes | ConfNine: the four differences without these games equal the README and stay positive | +27.8, +26.2, +8.4 and +20.1 points |
+| yes | UnsFour: the four rooms have the sizes the README names (kitchen, bedroom, bathroom, living room) | {'308': 27, '10': 77, '424': 19, '219': 11} |
+| yes | UnsFour: wins per condition equal report.json |  |
+| yes | UnsFour: the five claims, their intervals, verdicts and counts of better and worse games equal report.json | confirmed, confirmed, confirmed, confirmed, open |
+| yes | UnsNine: the four rooms have the sizes the README names (kitchen, bedroom, bathroom, living room) | {'308': 27, '10': 77, '424': 19, '219': 11} |
+| yes | UnsNine: wins per condition equal report.json |  |
+| yes | UnsNine: the five claims, their intervals, verdicts and counts of better and worse games equal report.json | confirmed, confirmed, open, confirmed, confirmed |
+| yes | the unseen packages: both models played the same games | 134 games |
+| yes | the unseen table of pairs covers the games played | 134 games |
+| yes | the prediction test: the difference of the leads equals prediction.json | +0.200 |
+| yes | random examples of the same type give the share of the predicted lead that the README names (79%) | 79.2% |
+| yes | the prediction within 50 steps equals prediction.json | +0.019 |
+| yes | the prediction verdict is the one the README states | the prediction holds |
+| yes | the confirmed claims whose interval grouped by room alone contains zero: the README's 4 of 8 | 4 of 8 |
+| yes | no shown example starts in the right place in 36 games (the README's number) | 36 |
 | yes | ConfFour: the file of answer formats covers the published episodes | 3420 episodes |
 | yes | ConfFour: the answers without a tag fit the published counters of every episode |  |
 | yes | ConfFour: no request was repeated after an empty answer |  |
@@ -213,6 +227,9 @@
 | yes | #427 Qwen3-4B: every game of the eight chunks was played once in all four conditions, every item twice | 4064 episodes, 1016 games, 508 items |
 | yes | #427 Qwen3.5-9B tune run: no-help games only, above the 85% limit of the plan | 77 of 80 |
 | yes | ScienceWorld: every variation was played in both conditions, and solved means score 100 | 72 variations |
+| yes | format-repair pilot: records agree with the README table (30 episodes, 1,030 steps, 59 before, 1 after, 56 repaired, 63 calls) | 59->1 of 1030 steps |
+| yes | format-repair pilot: one arm, one seed, as the README says | placebo, seed 3 |
+| yes | ScienceWorld pilot: 120 episodes, 30 variations, four arms, seed 0, split dev | 120 episodes, 30 variations |
 | yes | #427 Qwen3-4B: eight chunks of 508 episodes, each item once per condition in its chunk, of one program | 4064 episodes, 508 items |
 | yes | #427 Qwen3-4B: every measured item has a group of raw materials | 255 groups |
 | yes | #427 Qwen3-4B: program as printed by decide | textcraft-syntax-v1 |

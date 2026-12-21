@@ -37,7 +37,9 @@ errata.
 
 Most of the ALFWorld results come from the same 300 games. We therefore repeated the main comparisons on
 \ev{ConfFour/n} games that no earlier study of ours had played, with the claims fixed in public before the first game, three
-samples per game and arm, and two models (Section~\ref{sec:confirm}).
+samples per game and arm, and two models (Section~\ref{sec:confirm}). The 285 games are new but their rooms mostly are not,
+so a second test, also fixed in public beforehand, used the \ev{UnsFour/n} \texttt{valid\_unseen} games in \ev{UnsFour/rooms} rooms that the bank
+does not contain (Section~\ref{sec:unseen}).
 
 \paragraph{Contributions.} Retrieving trajectories for an agent is established practice (Section~\ref{sec:related});
 our contributions are empirical and methodological:
@@ -52,7 +54,10 @@ our contributions are empirical and methodological:
   confirmed for Qwen3-4B and Qwen3.5-9B: the walkthroughs beat no memory within 20 and within 50 steps and, within 20 steps,
   the placebo (\ev{ConfFour/t2/diff} and \ev{ConfNine/t2/diff}) and random walkthroughs of the same task type
   (\ev{ConfFour/t3/diff} and \ev{ConfNine/t3/diff}) [C30]. In the \ev{Conf/pairs/rt/othergoal} games where no shown walkthrough had the same
-  object and destination, two of these eight results are not shown at the 98.75\% level used for the claims (Section~\ref{sec:confirm}). For Qwen3-4B, walkthroughs retrieved by goal similarity beat dissimilar
+  object and destination, two of these eight results are not shown at the 98.75\% level used for the claims (Section~\ref{sec:confirm}).
+  In the \ev{UnsFour/rooms} new rooms of \texttt{valid\_unseen} (\ev{UnsFour/n} games), four of five claims fixed in advance were confirmed on each
+  model, among them the lead over the placebo (\ev{UnsFour/c2/diff} and \ev{UnsNine/c2/diff}); the lead over the type rule is confirmed only for
+  Qwen3.5-9B and the lead over random walkthroughs of the same type only for Qwen3-4B, and one claim is carried by the kitchen [C37]. For Qwen3-4B, walkthroughs retrieved by goal similarity beat dissimilar
   walkthroughs of other task types, which is consistent with \citet{zhao2024expel} and \citet{verma2024brittle}; for
   Claude Haiku 5.5 the dissimilar walkthroughs also beat the placebo. In an exploratory split Qwen's gain was larger
   in the task types that need an appliance step; the Haiku runs disagree on that split [C3, C4]. For Claude Haiku 5.5,
