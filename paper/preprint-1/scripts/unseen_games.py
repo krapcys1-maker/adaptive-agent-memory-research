@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parents[3]
 RUNS = (("UnsFour", "data/lab/alfworld-unseen-134-qwen3-4b"), ("UnsNine", "data/lab/alfworld-unseen-134-qwen35-9b"))
 PRED = "data/lab/alfworld-unseen-134-prediction/prediction.json"
 BLOCKS = "tools/alfworld_ladder/rule_v2/data/unseen_blocks.csv"
+BANK = "tools/alfworld_ladder/v6/data/bank.jsonl"
 SHORT = {"none": "none", "placebo": "placebo", "type_rule": "rule", "random_same_type": "same", "retrieved_task": "rt"}
 ARMS = tuple(SHORT)
 CLAIMS = ("c1", "c2", "c3", "c4", "c5")
@@ -35,7 +36,8 @@ COOK = ("pick_cool_then_place_in_recep", "pick_heat_then_place_in_recep")
 
 def input_files():
     return ([f"{p}/{f}" for _, p in RUNS for f in ("check.py", "per_episode.csv", "report.json", "README.md")]
-            + [PRED, BLOCKS, "data/lab/alfworld-unseen-134-prediction/README.md"])
+            + [PRED, BLOCKS, BANK, "data/lab/alfworld-unseen-134-prediction/README.md",
+               "data/lab/alfworld-unseen-134-prediction/check.py"])
 
 
 def load(name, path):
@@ -201,6 +203,20 @@ def run(be):
             out["Uns/pred/same/share"] = str(share)
             be.check("random examples of the same type give the share of the predicted lead that the README names (79%)",
                      "(79%)" in pred_readme and share == 79, f"{100 * d / full:.1f}%")
+    # the plan's further conditions for a verdict (UNSEEN_PLAN.md): the same sign inside the rooms with cooling or heating
+    # games and for each model alone; check.py of the prediction package does not test them, so the build does
+    cook_rooms = {room(g) for g in needed}
+    in_rooms = [g for g in four[20] if room(g) in cook_rooms]
+    d_rooms = (lead("retrieved_task", 20, [g for g in in_rooms if kind(g) in COOK])
+               - lead("retrieved_task", 20, [g for g in in_rooms if kind(g) not in COOK]))
+
+    def lead1(tab, games):
+        return sum(tab[20][g]["retrieved_task"] - tab[20][g]["type_rule"] for g in games) / len(games)
+    d_models = [lead1(t, needed) - lead1(t, other) for t in (four, nine)]
+    out["Uns/pred/cookrooms/diff"] = be.f3(d_rooms)
+    be.check("the prediction: the same sign inside the rooms with cooling or heating games and for each model alone (plan)",
+             full > 0 and d_rooms > 0 and all(d > 0 for d in d_models),
+             f"rooms {sorted(cook_rooms)}: {be.f3(d_rooms)}; models {', '.join(be.f3(d) for d in d_models)}")
     # the prediction package's own script recomputes the test and its interval from both per_episode.csv files
     P = load("aamr_unseen_prediction_check", "data/lab/alfworld-unseen-134-prediction/check.py")
     try:
@@ -233,6 +249,44 @@ def run(be):
     be.check("the confirmed claims whose interval grouped by room alone contains zero: the README's 4 of 8",
              (out["Uns/roomgrouped"], out["Uns/confirmed"]) == ("4", "8")
              and "leaves 4 of the 8 confirmed claims" in pred_readme, f"{out['Uns/roomgrouped']} of {out['Uns/confirmed']}")
+    # the two similar walkthroughs are ranked by goal words, not filtered by type: how many are of another task type
+    rt_pairs = [r for r in pairs if r["arm"] == "retrieved_task"]
+    out["Uns/rt/othertype/games"] = str(sum(int(r["same_type"]) < 2 for r in rt_pairs))
+    out["Uns/rt/othertype/walks"] = str(sum(2 - int(r["same_type"]) for r in rt_pairs))
+    out["Uns/rt/walks"] = str(2 * len(rt_pairs))
+    # the defect of the memory bank (Section 7, as for the 285 games): examples won without the final move, and games
+    # whose object starts in two places; the five claims without both, as point estimates and 95% (described)
+    walks = [json.loads(x) for x in open(ROOT / BANK, encoding="utf-8")]
+    bad = {w["task"] for w in walks if w["steps"][-1]["action"].split()[0] in ("clean", "heat", "cool")}
+    shown = {r["task"] for r in pairs if {r["source_1"], r["source_2"]} & bad}
+    two = {r["task"] for r in csv.DictReader(open(ROOT / RUNS[0][1] / "per_episode.csv", encoding="utf-8"))
+           if r["two_places"] == "1"}
+    left = [g for g in four[20] if g not in shown | two]
+    out["Uns/baddemos/n"], out["Uns/baddemos/bank"] = str(len(bad)), str(len(walks))
+    out["Uns/baddemos/games"], out["Uns/twoplaces"] = str(len(shown)), str(len(two))
+    out["Uns/baddemos/either"], out["Uns/baddemos/left"] = str(len(shown | two)), str(len(left))
+    texts = {key: " ".join((ROOT / pkg / "README.md").read_text(encoding="utf-8").split()) for key, pkg in RUNS}
+    be.check("the unseen packages: defective bank examples, games shown one, games with two places and games left equal the READMEs",
+             all(f"Eleven of the {len(walks)} examples of the memory bank end without the last move" in t
+                 and f"{len(two)} games have the object in two places" in t
+                 and f"({len(four[20]) - len(shown)} games)" in t and f"({len(left)} games)" in t for t in texts.values())
+             and len(bad) == 11, f"{len(bad)} of {len(walks)}, {len(shown)} shown, {len(two)} two places, {len(left)} left")
+    for key, (Ck, tabs, _) in zip(("UnsFour", "UnsNine"), done):
+        lows = {}
+        for name, (_, x, y, lim) in zip(CLAIMS, Ck.CLAIMS):
+            m, ci = contrast95(Ck, {g: tabs[lim][g] for g in left}, x, y)
+            out[f"{key}/baddemos/{name}/diff"], out[f"{key}/baddemos/{name}/ci"] = be.f3(m), be.ci3(ci)
+            lows[name] = ci[0]
+        out[f"{key}/baddemos/diffs"] = ", ".join(out[f"{key}/baddemos/{c}/diff"] for c in CLAIMS)
+        be.check(f"{key}: without both defects claims 1, 2 and 4 stay above zero at 95% (described), as the README says,"
+                 " and no point estimate changes its sign",
+                 all(lows[c] > 0 for c in ("c1", "c2", "c4"))
+                 and all(not out[f"{key}/baddemos/{c}/diff"].startswith("-") for c in CLAIMS), out[f"{key}/baddemos/diffs"])
+
+    def lead50(games):
+        return 100 * sum(nine[50][g]["retrieved_task"] - nine[50][g]["none"] for g in games) / len(games)
+    said = f"claim 4 falls from {lead50(nine[50]):+.1f} to {lead50(left):+.1f} without both defects"
+    be.check("UnsNine: claim 4 without both defects equals the README's sentence", said in texts["UnsNine"], said)
     for k, v in out.items():
         if v == "-0.000":
             out[k] = "+0.000"

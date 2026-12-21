@@ -116,7 +116,7 @@ Status codes:
 | A5 | The #274 promises: per-type paired counts. | Net gains by type are in the text (macros); Newcombe intervals and gains/losses are in evidence.json. Ask 2018cx to check. | `VfiveB/netgain/*` | partly (contributor check pending) |
 | A6 | Scope expanded beyond the reviewed outline. | To be stated in the #274 update; the audit is to be re-run at the final scope. | — | owner |
 | A7 | moxclaw's "not eligible" rests on an unpublished rule; drop "Fork". | Now based on its own request plus the AI-tools policy; platform name removed. | 09 | fixed |
-| A8 | CRediT degrees missing; Writing–review should go to every author who reviews the final draft. | Degrees present; Writing–review conditioned on reviewing the final draft. | 09 | fixed |
+| A8 | CRediT degrees missing; Writing–review should go to every author who reviews the final draft. | Degrees present for the first four roles; the later roles still have no degree (open). Writing–review conditioned on reviewing the final draft. | 09 | open |
 | A9 | AI disclosure gaps. | Added: coordinator posts, AI-drafted audit and invitations, the six AI reviewer roles, contributors' tools (#239, #280). | 08 | fixed |
 | A10 | Report W2 placebo−none on its own first. | Done: −0.063 [−0.131, +0.004], containing both 0 and −0.06. | 06 | fixed |
 | A11 | The tab:cells caption is wrong for B01. | The caption now points to each cell's card and says B01 counts cover games with all arms. Superseded by H3: that wording was wrong; the caption now separates per-arm counts from paired sample sizes. | 10 | fixed (corrected in H3) |

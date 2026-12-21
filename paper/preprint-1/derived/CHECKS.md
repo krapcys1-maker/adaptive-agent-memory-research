@@ -1,6 +1,6 @@
 # Reproduction checks (generated)
 
-299 of 299 checks passed.
+308 of 308 checks passed.
 
 | ok | check | detail |
 |---|---|---|
@@ -226,9 +226,14 @@
 | yes | the prediction test: the difference of the leads equals prediction.json | +0.200 |
 | yes | random examples of the same type give the share of the predicted lead that the README names (79%) | 79.2% |
 | yes | the prediction within 50 steps equals prediction.json | +0.019 |
+| yes | the prediction: the same sign inside the rooms with cooling or heating games and for each model alone (plan) | rooms ['10']: +0.270; models +0.182, +0.217 |
 | yes | the prediction package's check.py recomputes prediction.json from per_episode.csv | check.py |
 | yes | the prediction verdict is the one the README states | the prediction holds |
 | yes | the confirmed claims whose interval grouped by room alone contains zero: the README's 4 of 8 | 4 of 8 |
+| yes | the unseen packages: defective bank examples, games shown one, games with two places and games left equal the READMEs | 11 of 350, 18 shown, 14 two places, 109 left |
+| yes | UnsFour: without both defects claims 1, 2 and 4 stay above zero at 95% (described), as the README says, and no point estimate changes its sign | +0.171, +0.205, +0.110, +0.110, +0.070 |
+| yes | UnsNine: without both defects claims 1, 2 and 4 stay above zero at 95% (described), as the README says, and no point estimate changes its sign | +0.254, +0.275, +0.070, +0.171, +0.168 |
+| yes | UnsNine: claim 4 without both defects equals the README's sentence | claim 4 falls from +23.6 to +17.1 without both defects |
 | yes | no shown example starts in the right place in 36 games (the README's number) | 36 |
 | yes | ConfFour: the file of answer formats covers the published episodes | 3420 episodes |
 | yes | ConfFour: the answers without a tag fit the published counters of every episode |  |
@@ -244,6 +249,10 @@
 | yes | format-repair pilot: described wins agree with the README (10 of 30 within 20 steps, 16 within 50) | 10/16 |
 | yes | format-repair pilot: one arm, one seed, as the README says | placebo, seed 3 |
 | yes | ScienceWorld pilot: 120 episodes, 30 variations, four arms, seed 0, split dev | 120 episodes, 30 variations |
+| yes | first-steps-v1: the package's check.py recomputes result.json from the episode records | check.py |
+| yes | first-steps-v1: the two planned tests (97.5%) equal the README | **−3.0 points [−9.6, +3.6]** against showing them in every step; **+9.7 points [+2.9, +16.4]** (test 2) |
+| yes | first-steps-v1: test 1 is open by the plan's rule (interval reaches below -8 points and above 0), test 2 is above 0 | five steps with the examples help; whether that is enough is open |
+| yes | first-steps-v1: round 1 is complete (300 games in each of three conditions), every episode replayed, round 2 incomplete | replay 1324, round 2 212 games |
 | yes | #427 Qwen3-4B: eight chunks of 508 episodes, each item once per condition in its chunk, of one program | 4064 episodes, 508 items |
 | yes | #427 Qwen3-4B: every measured item has a group of raw materials | 255 groups |
 | yes | #427 Qwen3-4B: program as printed by decide | textcraft-syntax-v1 |

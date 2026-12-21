@@ -5,7 +5,8 @@ We re-score existing trajectories by the first winning step. A missing win is a 
 the recorded horizon. The analyses below use the original prompts. They cannot establish how an
 agent would adapt its plan if given a different limit. The earlier endpoints determine the original
 decisions. Code and tests are in \texttt{scripts/audit\_budget\_controls.py} and
-\texttt{tests/test\_audit\_budget\_controls.py} at the repository root.
+\texttt{tests/test\_audit\_budget\_controls.py} at the root of the repository on the branch of this report
+(\texttt{claude/preprint-1-58b4b6}, pull request \rec{342}); they are not on \texttt{main} until that pull request is merged.
 
 \paragraph{RULE-V2 [B1].} Compare expert examples with the bare rule on the same games.
 For each game subtract the binary expert-minus-rule difference at 50 steps from the difference at 20.

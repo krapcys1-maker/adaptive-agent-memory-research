@@ -10753,6 +10753,8 @@
    "hard_readme": "won {won} of {n} ",
    "source": "data/contrib/rulev2-qwen3-4b-krapcys1-maker-b1-15/records.jsonl",
    "sha256": "9427672f976c777087d31601ca0ab0508838fe9cb1edf2bf37cf96be7533597d",
+   "card_sha256": "1bce3049b6eb20338897887ea515ecbef02fb164a3a6da303d01723343d406b8",
+   "readme_sha256": "2162c980a7ddbe8885585116c33b86cdaa862c93e1251a858f631ad3976ab2b5",
    "arms": [
     "none",
     "placebo",
@@ -11192,6 +11194,8 @@
    "hard_readme": "{n} games; won {won}, ",
    "source": "data/contrib/rulev2-qwen35-9b-kangtegong-b1-15/records.jsonl",
    "sha256": "0708e7e3a7d50887f0d866c0c19133abf25dd30c6bd9e8aa6ba2ff5f37a5a44b",
+   "card_sha256": "438b2470ce93774cef6309a6562c777da96bca8c48f59067f046ca42ee259559",
+   "readme_sha256": "a647b0e85be04c4888886c80ca22dc942e85d631dc01a68aa9193912e075de56",
    "arms": [
     "none",
     "placebo",
@@ -11842,10 +11846,18 @@
   "data/lab/alfworld-unseen-134-prediction/prediction.json": "28d0dabf63ddead6bbe2693d01c674d31fa07928ce4980d7d1013040a73a7f88",
   "tools/alfworld_ladder/rule_v2/data/unseen_blocks.csv": "c6b5bcceab5bfae049279054205e9f4fbd920add9520a137fd7d7f76dd0b987b",
   "data/lab/alfworld-unseen-134-prediction/README.md": "2bb9cd57dd607861a7466d4270b1a5695452a327f50ae470558b08807112d4de",
+  "data/lab/alfworld-unseen-134-prediction/check.py": "13ec5a4a49e76237e75766a682a845ee7def28ad82b0b4c1dd2225135a46d44a",
   "data/contrib/kangtegong-format-repair-pilot-2026-12/README.md": "cddf1182e2f7089e04e721f511a16b3c6486423f7acf018c73cb78656b88c062",
   "data/contrib/kangtegong-format-repair-pilot-2026-12/records.jsonl": "d9c38cff5bc74c58a3774e1c9b3f6673a49b27517922990e545a51ce449ca48f",
   "data/contrib/scienceworld-pilot-qwen3-4b-kangtegong/README.md": "27183961ca718ab29ede8f26e54f602f677eb3ff1ed9e4072eafd9a121c82d52",
   "data/contrib/scienceworld-pilot-qwen3-4b-kangtegong/records.jsonl": "1a6bea3254e6d7cf2b46567aa6ab1064e5a170c1e8d6bf69ea7c0b4398ec084e",
+  "data/lab/alfworld-first-steps-300-qwen3-4b/result.json": "c89469fa9cb65114892097f1812d1389468af0f8f9b1200004421824decb3a28",
+  "data/lab/alfworld-first-steps-300-qwen3-4b/README.md": "9a32de1cde7c4ac419a6bd96ed1d3d9b6178da28aa74b8cb0af66fde9a59099c",
+  "data/lab/alfworld-first-steps-300-qwen3-4b/card.json": "4cde9a6c2216184a53c6b911ef6f70ab52ca8b40a6701eab62a768f82f8e1e93",
+  "data/lab/alfworld-first-steps-300-qwen3-4b/check.py": "11f9ecfbe196818a66ef69fdf18ae26b7fb9d3530cd4b7236febab20efd15e84",
+  "data/lab/alfworld-first-steps-300-qwen3-4b/records.jsonl": "0ccf9add098601d91a07bc7793d7be5fa5c32df25b45c6a9db62f3c089426e03",
+  "data/lab/alfworld-first-steps-300-qwen3-4b/records.jsonl.replay.jsonl": "56a7ffedb57bd6b05bccd834962a7e2f5b1094211aa9d87778318246f8a7fd8a",
+  "data/lab/alfworld-first-steps-300-qwen3-4b/records.jsonl.errors.jsonl": "3fd80e43da33c07e6b0b261bd994793b0a89b5068534595ce5c29b22271168fc",
   "paper/preprint-1/data/confirm_answer_format.csv": "49eaf951739b3e5b11a91c82bd7275054d299e24f6e94858eac00fda9a09d83d",
   "data/lab/textcraft-clear-v1/README.md": "8028a59c8c462deb350296128852863d0940fe681ddb102c146fa95cf91013cf",
   "data/lab/textcraft-clear-v1/check.py": "814ddc824c2c18bfb98fb7da5a92dbf1200c8ef65474ffc637519c654537776d",
@@ -11881,7 +11893,8 @@
   "data/contrib/kangtegong-failure-tags-repeats-2026-12/failure_analysis.py": "70d3d436df0bc4a2733ddc7416cf0269588aea1e44617fea0488f79033b851bb",
   "data/contrib/kangtegong-failure-tags-repeats-2026-12/output.txt": "a4984fb30f09c2d3c93cdd0613ce66b8498e844105501171b4fc74e0f8363247",
   "data/contrib/kangtegong-failure-tags-2026-12/failure_analysis.py": "ec48c532845305833f4ffe1f5f098a7274de9a1f145b4ec3d87f10ee2e7945e3",
-  "paper/preprint-1/data/stopped_programs.csv": "1ebc3b02af9004634c5aa17c637cd835ffca45cc8dd51e0d3601e675d3541c71"
+  "paper/preprint-1/data/stopped_programs.csv": "1ebc3b02af9004634c5aa17c637cd835ffca45cc8dd51e0d3601e675d3541c71",
+  "tools/api_studies/MANIFEST.json": "34e3a1e371b127b5777fc7b61b6353b8995812ad4388762b8258d3d0490deba4"
  },
  "extra": {
   "pooledQwen/placebo-none/diff": "-0.058",
@@ -13289,6 +13302,7 @@
   "Uns/pred/rt50/diff": "+0.019",
   "Uns/pred/rt50/needed": "+0.019",
   "Uns/pred/rt50/other": "+0.000",
+  "Uns/pred/cookrooms/diff": "+0.270",
   "Uns/pred/ci": "[+0.060, +0.339]",
   "Uns/pred/diff": "+0.200",
   "Uns/pred/50/ci": "[-0.106, +0.144]",
@@ -13313,6 +13327,37 @@
   "UnsNine/place/some/rt-rule": "+0.170",
   "Uns/roomgrouped": "4",
   "Uns/confirmed": "8",
+  "Uns/rt/othertype/games": "32",
+  "Uns/rt/othertype/walks": "36",
+  "Uns/rt/walks": "268",
+  "Uns/baddemos/n": "11",
+  "Uns/baddemos/bank": "350",
+  "Uns/baddemos/games": "18",
+  "Uns/twoplaces": "14",
+  "Uns/baddemos/either": "25",
+  "Uns/baddemos/left": "109",
+  "UnsFour/baddemos/c1/diff": "+0.171",
+  "UnsFour/baddemos/c1/ci": "[+0.081, +0.261]",
+  "UnsFour/baddemos/c2/diff": "+0.205",
+  "UnsFour/baddemos/c2/ci": "[+0.123, +0.286]",
+  "UnsFour/baddemos/c3/diff": "+0.110",
+  "UnsFour/baddemos/c3/ci": "[+0.029, +0.191]",
+  "UnsFour/baddemos/c4/diff": "+0.110",
+  "UnsFour/baddemos/c4/ci": "[+0.029, +0.191]",
+  "UnsFour/baddemos/c5/diff": "+0.070",
+  "UnsFour/baddemos/c5/ci": "[-0.035, +0.175]",
+  "UnsFour/baddemos/diffs": "+0.171, +0.205, +0.110, +0.110, +0.070",
+  "UnsNine/baddemos/c1/diff": "+0.254",
+  "UnsNine/baddemos/c1/ci": "[+0.161, +0.347]",
+  "UnsNine/baddemos/c2/diff": "+0.275",
+  "UnsNine/baddemos/c2/ci": "[+0.187, +0.364]",
+  "UnsNine/baddemos/c3/diff": "+0.070",
+  "UnsNine/baddemos/c3/ci": "[-0.002, +0.142]",
+  "UnsNine/baddemos/c4/diff": "+0.171",
+  "UnsNine/baddemos/c4/ci": "[+0.078, +0.264]",
+  "UnsNine/baddemos/c5/diff": "+0.168",
+  "UnsNine/baddemos/c5/ci": "[+0.076, +0.260]",
+  "UnsNine/baddemos/diffs": "+0.254, +0.275, +0.070, +0.171, +0.168",
   "ConfFour/format/untagged/none": "0.014",
   "ConfFour/format/untagged/none/n": "380",
   "ConfFour/format/untagged/placebo": "0.071",
@@ -13555,6 +13600,22 @@
   "SciPilot/solved/mismatched": "2",
   "SciPilot/solved/rt": "4",
   "SciPilot/wl": "3/3",
+  "First/n": "300",
+  "First/won20/none": "76",
+  "First/won50/none": "151",
+  "First/won20/first5": "130",
+  "First/won50/first5": "180",
+  "First/won20/rt": "141",
+  "First/won50/rt": "189",
+  "First/t1/diff": "-0.030",
+  "First/t1/ci": "[-0.096, +0.036]",
+  "First/t2/diff": "+0.097",
+  "First/t2/ci": "[+0.029, +0.164]",
+  "First/known/diff": "+0.217",
+  "First/known/ci": "[+0.158, +0.275]",
+  "First/replay": "1{,}324",
+  "First/round2/games": "212",
+  "First/limit": "$-0.08$",
   "Syntax/chunks": "8",
   "Syntax/groups": "255",
   "Syntax/solve/none": "0.823",
@@ -14521,8 +14582,8 @@
   "TCS/noleak/mismatched_target-placebo/ci": "[-0.032, +0.113]",
   "TCS/noleak/mismatched_target-placebo/wl": "39/30",
   "checks/intervals": "65",
-  "checks/all": "299",
-  "checks/other": "234",
+  "checks/all": "308",
+  "checks/other": "243",
   "stopped/n": "14",
   "stopped/instrument": "8",
   "stopped/plan": "2",
@@ -15811,6 +15872,11 @@
    "detail": "+0.019"
   },
   {
+   "check": "the prediction: the same sign inside the rooms with cooling or heating games and for each model alone (plan)",
+   "ok": true,
+   "detail": "rooms ['10']: +0.270; models +0.182, +0.217"
+  },
+  {
    "check": "the prediction package's check.py recomputes prediction.json from per_episode.csv",
    "ok": true,
    "detail": "check.py"
@@ -15824,6 +15890,26 @@
    "check": "the confirmed claims whose interval grouped by room alone contains zero: the README's 4 of 8",
    "ok": true,
    "detail": "4 of 8"
+  },
+  {
+   "check": "the unseen packages: defective bank examples, games shown one, games with two places and games left equal the READMEs",
+   "ok": true,
+   "detail": "11 of 350, 18 shown, 14 two places, 109 left"
+  },
+  {
+   "check": "UnsFour: without both defects claims 1, 2 and 4 stay above zero at 95% (described), as the README says, and no point estimate changes its sign",
+   "ok": true,
+   "detail": "+0.171, +0.205, +0.110, +0.110, +0.070"
+  },
+  {
+   "check": "UnsNine: without both defects claims 1, 2 and 4 stay above zero at 95% (described), as the README says, and no point estimate changes its sign",
+   "ok": true,
+   "detail": "+0.254, +0.275, +0.070, +0.171, +0.168"
+  },
+  {
+   "check": "UnsNine: claim 4 without both defects equals the README's sentence",
+   "ok": true,
+   "detail": "claim 4 falls from +23.6 to +17.1 without both defects"
   },
   {
    "check": "no shown example starts in the right place in 36 games (the README's number)",
@@ -15899,6 +15985,26 @@
    "check": "ScienceWorld pilot: 120 episodes, 30 variations, four arms, seed 0, split dev",
    "ok": true,
    "detail": "120 episodes, 30 variations"
+  },
+  {
+   "check": "first-steps-v1: the package's check.py recomputes result.json from the episode records",
+   "ok": true,
+   "detail": "check.py"
+  },
+  {
+   "check": "first-steps-v1: the two planned tests (97.5%) equal the README",
+   "ok": true,
+   "detail": "**−3.0 points [−9.6, +3.6]** against showing them in every step; **+9.7 points [+2.9, +16.4]** (test 2)"
+  },
+  {
+   "check": "first-steps-v1: test 1 is open by the plan's rule (interval reaches below -8 points and above 0), test 2 is above 0",
+   "ok": true,
+   "detail": "five steps with the examples help; whether that is enough is open"
+  },
+  {
+   "check": "first-steps-v1: round 1 is complete (300 games in each of three conditions), every episode replayed, round 2 incomplete",
+   "ok": true,
+   "detail": "replay 1324, round 2 212 games"
   },
   {
    "check": "#427 Qwen3-4B: eight chunks of 508 episodes, each item once per condition in its chunk, of one program",

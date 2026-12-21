@@ -10,8 +10,10 @@ frozen packages are never edited. Exploratory side runs publish per-game tables 
 script.
 
 This paper is built by \repo{paper/preprint-1/scripts/build_evidence.py}: it reads only the files above, computes
-every number, table and figure, writes \texttt{derived/evidence.json} with the SHA-256 of each input, and fails if
-any solve-rate contrast interval published by the laboratory cannot be reproduced. Instructions are in
+every number, table and figure, writes \texttt{derived/evidence.json} with the SHA-256 of its input files, and fails if
+any solve-rate contrast interval published by the laboratory cannot be reproduced. One exception: the bootstrap
+intervals of the TextCraft run with a clearer message (\rec{452}) use another random generator, so the build repeats them
+within 0.6 points and prints the published ones. Instructions are in
 \repo{paper/preprint-1/REPRODUCE.md}. The script also reproduces the three registered EM7 bootstrap intervals
 and computes the registered bootstrap clustered by target of the two compound TextCraft programs, which the packages
 do not print. The latter needs to know

@@ -23,8 +23,8 @@ random walkthroughs of the same type gave Qwen3.5-9B most of its gain over no me
 \ev{ConfNine/t1/diff}), and Qwen3-4B little of its own (\ev{ConfFour/same-none/20/diff} of \ev{ConfFour/t1/diff}). The same
 pattern appeared before on V6's games \rec{409}, and again on the \ev{UnsFour/n} \texttt{valid\_unseen} games, where random walkthroughs of the same type gave
 Qwen3.5-9B \ev{UnsNine/same-none/20/diff} of its \ev{UnsNine/c1/diff} over no memory and Qwen3-4B \ev{UnsFour/same-none/20/diff} of
-\ev{UnsFour/c1/diff} (Section~\ref{sec:unseen}). So the value of better retrieval depends on the model and on the step
-limit: within 50 steps the choice by goal is not shown to matter for Qwen3.5-9B. The two models differ in generation and
+\ev{UnsFour/c1/diff} (Section~\ref{sec:unseen}). So the value of better retrieval may depend on the model and on the step
+limit (the verdicts differ, but on the same games the difference between the two models' leads is not shown): within 50 steps the choice by goal is not shown to matter for Qwen3.5-9B. The two models differ in generation and
 precision as well as in size, so this is no statement about size.
 
 \paragraph{Demonstrations against the rule cards we tried.} For Qwen, in an exploratory split, the gain was larger in the transform task
@@ -54,7 +54,7 @@ similarity and mostly, but not always, returns walkthroughs of the same type. Ou
 language model did very well in ALFWorld elsewhere \citep{zhu2026uce}, so our result is about these cards, not about rules in general. ``Memory'' in our results therefore
 means ``two demonstrations with similar goals'', and for Haiku the
 demonstrations can be the agent's own successes: in RULE-V2 they did as well as expert walkthroughs, in a descriptive
-contrast. For Qwen3-4B that comparison was inconclusive, and for Qwen3.5-9B the own bank did worse, but there the two
+contrast. For Qwen3-4B that comparison was inconclusive within 20 steps (and below zero within 50 steps, unadjusted), and for Qwen3.5-9B the own bank did worse, but there the two
 banks also differ in their mix of tasks. In REP-T20-V1B, for Haiku, same-type walkthroughs without
 shared objects scored above other-type walkthroughs with shared objects, but the difference is not established.
 TextCraft gave a different answer for Qwen3-4B: in SYNTAX-V1 a hint, one sentence about commands and two worked examples
@@ -84,10 +84,12 @@ the cost of building the memory, because the two can change the answer to whethe
 \section{Limitations}
 \label{sec:limitations}
 \begin{enumerate}
-  \item \textbf{Only one confirmation, and from our own project.} Protocols are pre-registered inside the laboratory, by
+  \item \textbf{Two confirmations, both from our own project.} Protocols are pre-registered inside the laboratory, by
   language-model roles, with internal timestamps and hashes, not in an external registry. V5B and V6 were designed after
-  V3/V4 on related pools. The laboratory rates all its findings as developmental. The exception is the confirmation on
-  \ev{ConfFour/n} games (Section~\ref{sec:confirm}), whose claims were public before the first game. It has limits of its own.
+  V3/V4 on related pools. The laboratory rates all its findings as developmental. The exceptions are the two
+  confirmations, on \ev{ConfFour/n} \texttt{train} games (Section~\ref{sec:confirm}) and on \ev{UnsFour/n} held-out
+  \texttt{valid\_unseen} games (Section~\ref{sec:unseen}), whose claims were public before the first game. The maintainer
+  ran both, on both models, in our own project, with the same memory bank. The first has limits of its own.
   The games are new, but \ev{Conf/bankrooms/games} of them lie in rooms that also occur in the memory bank, and in
   \ev{Conf/pairs/rt/samepair} games a similar walkthrough had the same object and destination. In the other
   \ev{Conf/pairs/rt/othergoal} games, a split chosen after the results, the gain over the placebo stays above zero on both models, but two of the eight results, one per model, are not shown at the 98.75\% level of the claims:
@@ -105,7 +107,12 @@ the cost of building the memory, because the two can change the answer to whethe
   Without these games and the \ev{ConfFour/twoplaces} games whose object starts in two places (some games are in both groups),
   \ev{Conf/baddemos/left} games are left,
   and the four differences are \ev{ConfFour/baddemos/diffs} (Qwen3-4B) and \ev{ConfNine/baddemos/diffs} (Qwen3.5-9B; point
-  estimates). We did not check the effect on the earlier runs that used this bank.
+  estimates). The \texttt{valid\_unseen} run used the same bank: \ev{Uns/baddemos/games} of its \ev{UnsFour/n} games were
+  shown such a walkthrough and \ev{Uns/twoplaces} have their object in two places. Without both, \ev{Uns/baddemos/left}
+  games are left and the five differences are \ev{UnsFour/baddemos/diffs} (Qwen3-4B) and \ev{UnsNine/baddemos/diffs}
+  (Qwen3.5-9B; point estimates, in the order of Table~\ref{tab:unseen}); no sign changes, but the lead of Qwen3.5-9B over
+  no memory within 50 steps falls from \ev{UnsNine/c4/diff} to \ev{UnsNine/baddemos/c4/diff}. We did not check the effect
+  on the earlier runs that used this bank.
   \item \textbf{Generalisation.} The results cover two environments, one open model (Qwen3-4B) in most programs and a second one
   (Qwen3.5-9B) on V6's games, on the \ev{ConfFour/n} games of the confirmation and on the \ev{UnsFour/n} \texttt{valid\_unseen} games, one small closed model (Claude Haiku 5.5), 200--300
   \texttt{train} games per ALFWorld program (apart from the invalid V3, with 100 \texttt{valid\_seen} games, the
@@ -209,7 +216,7 @@ the cost of building the memory, because the two can change the answer to whethe
   released package has not been tested on a representative pool. In \ev{double/n} games of the heating analysis (Appendix~\ref{app:budgetcontrols}) the engine
   can find the goal satisfied while the object is still in the agent's hand, and the two weaker differences between
   heating and the other types are not stable when these games are left out, a check made after the results were seen.
-  Across all our ALFWorld programs this holds for \ev{double/all/n} of \ev{double/all/train} \texttt{train} games
+  Across the laboratory's ALFWorld programs (not the two confirmations, whose games are treated above) this holds for \ev{double/all/n} of \ev{double/all/train} \texttt{train} games
   (\repo{paper/preprint-1/data/double_placement_all_programs.csv}). Without them none of the
   \ev{double/all/compared} memory-minus-placebo differences changes its sign or whether its 95\% interval contains zero, but V6's
   gain of whole walkthroughs over no memory falls to \ev{double/all/VsixQ/retrieved_task-none/diff}
@@ -220,7 +227,7 @@ the cost of building the memory, because the two can change the answer to whethe
   between \ev{TCS/cl/seeds/min} and \ev{TCS/cl/seeds/max} and reaches the SESOI in \ev{TCS/cl/seeds/ok}.
   The instrument was calibrated
   for headroom (\arm{none} near 0.5, a step budget that rewards near-optimal paths), so the size of the gain is
-  specific to it. COMPOUND-V1B and RT-SWAP-V1 use the two halves of one goal set, each with one seed. In RT-SWAP-V1
+  specific to it. COMPOUND-V1B and RT-SWAP-V1 use the two sides of one pool of goals, with their roles reversed, each with one seed. In RT-SWAP-V1
   a bank walkthrough contained a test target's full solution in \ev{TCS/leak/n} of \ev{TCS/n} units; without those
   units both registered lower bounds stay above zero, but the label is \emph{\ev{TCS/clnoleak/label}} instead of
   \emph{\ev{TCS/cl/label}}. All TextCraft programs of this report except SYNTAX-V1 also used a vague message: for the

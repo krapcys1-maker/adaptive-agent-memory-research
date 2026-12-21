@@ -479,7 +479,8 @@ def analyse_contrib_run(c: dict, progs: list[dict]) -> dict:
     recs = jsonl("records.jsonl")
     card = json.load(open(os.path.join(pkg, "card.json"), encoding="utf-8"))
     readme = open(os.path.join(pkg, "README.md"), encoding="utf-8").read()
-    out = dict(c, source=rel(path), sha256=sha256(path))
+    out = dict(c, source=rel(path), sha256=sha256(path), card_sha256=sha256(os.path.join(pkg, "card.json")),
+               readme_sha256=sha256(os.path.join(pkg, "README.md")))
     check(f"{name}: records.jsonl has the SHA-256 on its card", out["sha256"] == card["records_sha256"]["records.jsonl"])
 
     def outcomes(rs, limit):
@@ -1101,6 +1102,8 @@ def main():
     extra.update(other_tasks.run(sys.modules[__name__]))
     import pilots  # Section 5 and 6: the ScienceWorld pilot on Qwen3-4B (#486) and the format-repair pilot (#496)
     extra.update(pilots.run(sys.modules[__name__]))
+    import first_steps  # Section 5, time budget: examples in the first five steps only (#502)
+    extra.update(first_steps.run(sys.modules[__name__]))
     import textcraft_syntax  # Section 5: the registered intervals and answer of #427, checked against other_tasks.py
     extra.update(textcraft_syntax.run(sys.modules[__name__], extra))
     import section6  # Section 6: answer format, copied commands and failure tags in the Qwen runs (#466, #483, #487)
@@ -1162,9 +1165,9 @@ def main():
                                  consistency_analyses.input_files() + audit_supplement.input_files()
                                  + double_placement.input_files() + hint_split.input_files()
                                  + repeated_runs.input_files() + place_tests.input_files() + seed_places.input_files()
-                                 + confirm_games.input_files() + unseen_games.input_files() + pilots.input_files() + confirm_format.input_files() + other_tasks.input_files()
+                                 + confirm_games.input_files() + unseen_games.input_files() + pilots.input_files() + first_steps.input_files() + confirm_format.input_files() + other_tasks.input_files()
                                  + textcraft_syntax.input_files() + section6.input_files()
-                                 + stopped_programs.input_files()},
+                                 + stopped_programs.input_files() + ["tools/api_studies/MANIFEST.json"]},
                 "extra": extra, "unit_overlap": dep_matrix, "checks": CHECKS}
     write(os.path.join(OUT_DERIVED, "evidence.json"), json.dumps(evidence, indent=1, ensure_ascii=False, sort_keys=False))
     failed = [c for c in CHECKS if not c["ok"]]

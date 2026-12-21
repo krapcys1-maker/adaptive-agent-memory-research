@@ -42,8 +42,10 @@ version means Qwen3-4B. For the confirmation (Section~\ref{sec:confirm}) the mai
 with the same prompt and sampling settings on rented RTX~3090 cards. Claude Haiku 5.5 through the Anthropic Messages API (model alias \texttt{claude-haiku-5-5}, not a
 dated snapshot), \texttt{max\_tokens} 2048, API-default sampling, no seed. In ALFWorld: thinking disabled, effort
 medium, ``HARD'' mode (command grammar, no admissible-action list). In TextCraft the program requested adaptive
-thinking, but the model returned no thinking block in \ev{TCB/nothink} of \ev{TCB/answers} answers, so in practice
-both Haiku programs ran essentially without visible reasoning. Exact settings are in the \texttt{arms} and
+thinking. The client keeps only the text blocks of an answer, so native thinking blocks were not recorded; the
+package counts the accepted steps whose kept text has no \texttt{<think>} tag, and that holds for all
+\ev{TCB/nothink} of them (\ev{TCB/answers} API answers; the others were empty and asked again). How much hidden
+reasoning the model used in TextCraft is therefore not measured. Exact settings are in the \texttt{arms} and
 \texttt{domain\_params} fields of each package's \texttt{program} object.
 
 \paragraph{How the Haiku ALFWorld instrument was chosen.} A ceiling pilot (ANT-CEIL-2,
@@ -91,6 +93,11 @@ All memory arms share one wrapper (the AdaMEM retrieval block) and differ only i
   because it always picks the least similar items, a few walkthroughs recur often.
   \arm{mismatched\_target} (TextCraft): two walkthroughs whose crafting trees share no item with the unit.
   \arm{retrieved\_steps}/\arm{retrieved\_plan} (V6): the same walkthroughs reduced to actions or to an abstract plan.
+  An actions-only item keeps the walkthrough's goal line and its numbered actions and drops the observations. Both
+  arms are padded to the length of the \arm{retrieved\_task} block with two filler items placed before the two content
+  items, so they show four items (two of them empty) where \arm{retrieved\_task} shows two; a comparison with
+  \arm{retrieved\_task} therefore also changes the layout and the share of content in the block, as the frozen
+  instrument notes.
   \arm{type\_only}/\arm{entity\_only}, \arm{retrieved\_self}, \arm{type\_rule}: the Haiku programs reported under RQ6
   (Section~\ref{sec:results}).
 \end{description}
@@ -126,13 +133,14 @@ program except V3, which registered 0.18.
 With a SESOI of 0.12, ``equivalent'' cannot exclude effects of almost 0.12, nearly as large as the gains over the placebo in
 V6 and Haiku~A.
 
-\paragraph{Process (format) criteria and a change of rule.} A program whose arms differ in format failures per step
-by more than a tolerance of 0.03 against the placebo is a \emph{measurement problem} and supports no direction. The
+\paragraph{Process (format) criteria and a change of rule.} An arm whose format failures per step differ
+by more than a tolerance of 0.03 from the placebo's is a \emph{measurement problem} and supports no direction; the other
+arms of the program are read as usual. The
 rule changed after V4. In V4, the counter of answers without an action tag (\texttt{invalid\_no\_action\_tag}) was a
 criterion, and V4 failed on it. The V5B program, created about three hours after V4's measurement ended, reclassified
 that counter as ``behaviour'' (reported, never flagging), replaced it by \texttt{untagged\_not\_truncated}, and
 introduced the \texttt{imbalance\_only} rule (a counter fails only if the difference exceeds the tolerance \emph{and}
-its interval excludes zero). All later programs use the new rule. Under V4's rule, V6's actions-only arm would fail
+its interval excludes zero). All later ALFWorld programs use the new rule; EM7 registered its own pooled rule. Under V4's rule, V6's actions-only arm would fail
 (\texttt{invalid\_no\_action\_tag} per step against the placebo: $+0.032$ $[+0.015, +0.047]$, labelled
 ``imbalanced'' in the process table of \repo{data/lab/autolab-alfworld-ladder-r4-v6/README.md}) and its main arm would
 be unresolved ($+0.025$ $[+0.011, +0.039]$); our pooled per-step recomputation gives \ev{VsixQ/v4rule/retrieved_steps/diff}
@@ -161,7 +169,8 @@ targets and recompute the analysis (Table~\ref{tab:cluster}, Appendix~\ref{app:c
 \paragraph{The confirmation on 285 games.} The plan of \rec{456} and its code were fixed in the public repository before the
 first game. Four arms (\arm{none}, \arm{placebo}, \arm{retrieved\_task} and two random walkthroughs of the same task type)
 were played three times per game with different sampling seeds and the same shown walkthroughs. The random pair was chosen
-to be about as long as the similar pair; in \ev{Conf/pairs/same/offlength} games it differs by more than 3\%, at most by \ev{Conf/pairs/same/maxlength}\%. The unit is a game and its
+to be about as long as the similar pair; by the planned lengths of the frozen pair table (the lengths measured in
+play differ slightly per model), in \ev{Conf/pairs/same/offlength} games it differs by more than 3\%, at most by \ev{Conf/pairs/same/maxlength}\%. The unit is a game and its
 value the share of wins over the three samples. The four claims of each model share a 5\% error, so each interval has a
 98.75\% level; it is the wider of two, one with games independent and one with games grouped by room. A claim is
 \emph{confirmed} if the interval lies above zero. This asks for a difference, not for one of at least the SESOI. The plan
@@ -204,10 +213,12 @@ outcome. Table~\ref{tab:stopped} lists them all, with the reason and the program
 \subsection{Shared data and independence}
 Programs are not independent samples. Haiku~A was run on exactly the 300 games of V6 (Table~\ref{tab:dependency}),
 \ev{DShardOne/games} of which were also recorded in the exploratory DS-HARD-1 run; of the later Haiku programs,
-REP-T20-V1B takes \ev{RepB/shared/VfiveB} of its \ev{RepB/n} games from V5B and none from A, while SELFBANK-V1 and
+REP-T20-V1B takes \ev{RepB/shared/VfiveB} of its \ev{RepB/n} games from V5B and none from A; all its games had
+already been played without memory by the same Haiku model in SELFBANK-BUILD, whose share of wins on the parent pool decided,
+by a band fixed in advance, that the program would run (the games were picked by a fixed rule, not by outcome). SELFBANK-V1 and
 RULE-V2 use A's games. The Qwen3-4B and Qwen3.5-9B repeats of RULE-V2, run outside the laboratory pipeline, also
-use V6's 300 games and its expert bank. The ALFWorld programs share two expert banks (V5B's, and V6's
-re-generated from V5B's test games); EM7 and COMPOUND-V1B use the same TextCraft bank, and RT-SWAP-V1 uses the swapped
+use V6's 300 games and its expert bank. The later ALFWorld programs share two expert banks (V5B's, and V6's
+re-generated from V5B's test games), and V3 and V4 used an earlier bank of 710 replayed \texttt{train} walkthroughs; EM7 and COMPOUND-V1B use the same TextCraft bank, and RT-SWAP-V1 uses the swapped
 one. Cross-model agreement on the same
 games is therefore evidence of robustness to the model, not to the game sample. V4, V5B, V6 and W2 use mutually
 disjoint game sets; the volunteer cells use the V4 pool.

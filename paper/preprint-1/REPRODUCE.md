@@ -23,7 +23,7 @@ Run from the repository root.
 # 1. Recompute every number, table and figure from the published packages, and cross-check them against the
 #    laboratory's own result objects. Takes about 40 s on an idle machine.
 python paper/preprint-1/scripts/build_evidence.py
-#    Expected last line: "299/299 checks passed; outputs in paper/preprint-1"
+#    Expected last line: "308/308 checks passed; outputs in paper/preprint-1"
 
 # 2. Static checks on the LaTeX sources: undefined evidence keys, missing citations, unbalanced braces, stray
 #    control characters, unescaped underscores, references to undefined labels, and decimals typed by hand
@@ -80,7 +80,7 @@ Its three additional checks reconcile changes and discordant pairs with the marg
 
 ## Statistics in brief
 
-Full definitions are in Appendix A of the manuscript.
+Full definitions are in Appendix C (Statistical details) of the manuscript.
 
 Primary intervals:
 

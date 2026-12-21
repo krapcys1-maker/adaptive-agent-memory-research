@@ -8,8 +8,8 @@ the name they are credited under, and may decline authorship in favour of an ack
 \textbf{Krzysztof Teodorowski and Minchul Kang contributed equally and are joint first authors}.
 Minchul Kang designed and analysed the place test \rec{357}. The arm with one sentence about usual places came from their failure
 analysis (\rec{384}); they wrote its plan and analysed it on Qwen3.5-9B (\rec{404}, \rec{447}, \rec{457}). They ran every Qwen3.5-9B
-experiment of this report except the confirmation on 285 games, and SYNTAX-V1 on Qwen3-4B (\rec{427}, \rec{469}; tune run on
-Qwen3.5-9B, \rec{459}). Without their runs this report would have only that confirmation for a second open model. They also lead
+experiment of this report except the two confirmations (on 285 \texttt{train} games and on 134 \texttt{valid\_unseen} games), and SYNTAX-V1 on Qwen3-4B (\rec{427}, \rec{469}; tune run on
+Qwen3.5-9B, \rec{459}). Without their runs this report would have only those two confirmations for a second open model. They also lead
 the revision of Sections~\ref{sec:placebo} and~\ref{sec:failures} \pending{their changes, announced for 26 December}.
 
 The rules for the order of authors were completed on 19 and 20 December 2026, after the results in this report were known; the
@@ -77,7 +77,7 @@ interval-label errata, the floor-plan sensitivity analysis and the placebo-harm 
 counted toward co-authorship, and AI systems are tools rather than authors in this report. We thank @alexein-taha for
 the proposal to report the steps to success apart from the solve rate, which Table~\ref{tab:stepscommon} follows, and for
 the idea of an example from a changed environment (\rec{84}; not tested here); @Paramesh-Aennam for
-the incomplete placebo-check cell B01 (\rec{268}; not validated and not used) and embedding-latency measurements;
+the incomplete placebo-check cell B01 (\rec{268}; not validated, shown in Table~\ref{tab:cells} but used in no conclusion) and embedding-latency measurements;
 @doge-th for full-read notes on Agent Workflow Memory and ExpHarness (\rec{219}, \rec{223}) and onboarding updates;
 @dchaudhari7177 for the \texttt{tasks.py} verification entry point and the MemEval audit (\rec{44}, \rec{45});
 @Mr-Neutr0n for citation checks and a project-memory fix (\rec{91}/\rec{92}, \rec{129}, \rec{130}); @jay23606 for the
