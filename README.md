@@ -248,7 +248,7 @@ It depends on the model, and we do not know why. On the same 300 ALFWorld games,
 <details>
 <summary>Do these results hold for another open model family?</summary>
 
-The published ALFWorld and TextCraft runs use two Qwen models and, through an API, Claude Haiku 5.5. A Gemma, Llama or Mistral run is missing ([task #463](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/463)). [The frozen plan](tools/alfworld_ladder/rule_v2/CONFIRM_PLAN.md) · [What two Qwen models did](data/lab/alfworld-confirm-285-qwen35-9b/README.md)
+The published ALFWorld and TextCraft runs use two Qwen models and, through an API, Claude Haiku 5.5. A Gemma, Llama or Mistral run is missing. [The frozen plan](tools/alfworld_ladder/rule_v2/CONFIRM_PLAN.md) · [What two Qwen models did](data/lab/alfworld-confirm-285-qwen35-9b/README.md)
 
 </details>
 
@@ -262,14 +262,14 @@ Two runs are done. In ALFWorld a wrong place in the walkthrough cost Qwen3.5-9B 
 <details>
 <summary>Does an example teach the place to look, or something else?</summary>
 
-In RULE-V2 on Qwen3.5-9B (300 games), examples won 39 more games than the rule where a shown walkthrough pointed to the right kind of place, and 2 more elsewhere (Qwen3-4B: 40 and 7). On `valid_unseen`, where neither shown example starts in the right kind of place, the lead over random examples of the same type disappears. Both splits were chosen after seeing the data, so the cause is not shown. A test on the same game with the right and with a wrong place, planned on a CPU first, is task [#498](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/498). Background: [#465](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/465) · [Wrong places in ALFWorld, by @kangtegong](data/contrib/stale357-kangtegong-2026-12/README.md)
+In RULE-V2 on Qwen3.5-9B (300 games), examples won 39 more games than the rule where a shown walkthrough pointed to the right kind of place, and 2 more elsewhere (Qwen3-4B: 40 and 7). On `valid_unseen`, where neither shown example starts in the right kind of place, the lead over random examples of the same type disappears. Both splits were chosen after seeing the data, so the cause is not shown. A test on the same game with the right and with a wrong place, planned on a CPU first, is on the [status board](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/84). Background: [Wrong places in ALFWorld, by @kangtegong](data/contrib/stale357-kangtegong-2026-12/README.md)
 
 </details>
 
 <details>
 <summary>Can the best method hold up on reserved tasks?</summary>
 
-Once: on 134 `valid_unseen` games in four rooms the memory bank never saw, matching examples beat no memory on both models, with the plan and the prediction frozen before the games were opened ([Qwen3.5-9B](data/lab/alfworld-unseen-134-qwen35-9b/README.md), [Qwen3-4B](data/lab/alfworld-unseen-134-qwen3-4b/README.md), [plan](tools/alfworld_ladder/rule_v2/UNSEEN_PLAN.md)). Open: whether this holds in rooms beyond these four, and with games no study has used; [#163](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/163) tracks which games each study has used. [Where this stands](ROADMAP.md)
+Once: on 134 `valid_unseen` games in four rooms the memory bank never saw, matching examples beat no memory on both models, with the plan and the prediction frozen before the games were opened ([Qwen3.5-9B](data/lab/alfworld-unseen-134-qwen35-9b/README.md), [Qwen3-4B](data/lab/alfworld-unseen-134-qwen3-4b/README.md), [plan](tools/alfworld_ladder/rule_v2/UNSEEN_PLAN.md)). Open: whether this holds in rooms beyond these four, and with games no study has used; keeping a record of which games each study has used is a task on the [status board](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/84). [Where this stands](ROADMAP.md)
 
 </details>
 
