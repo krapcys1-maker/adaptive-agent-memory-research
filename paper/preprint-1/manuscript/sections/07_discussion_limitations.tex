@@ -39,7 +39,8 @@ repeat on Qwen3.5-9B the lead was
 as well, and two more seeds gave \ev{RuleSeeds/t1/diff}. In both Qwen repeats the lead lies mostly in games where an
 example points to a right kind of place; on both models two new seeds confirmed this in a planned test, but the groups
 are not randomised, so it does not show why the examples help. One sentence about usual places, added to the card,
-helped both Qwen models without settling whether it can replace the walkthroughs: within 20 steps the card with the sentence won
+helped both Qwen models. On Qwen3-4B it was enough by its plan's 8-point limit (no padding, no placebo); on Qwen3.5-9B
+whether it can replace the walkthroughs is open. Within 20 steps the card with the sentence won
 \ev{ShortFour/won/ruleplaces} games and the walkthroughs \ev{ShortFour/won/retrievedtask} of \ev{ShortFour/n} with Qwen3-4B, and
 \ev{PlacesNine/won/ruleplaces} against \ev{PlacesNine/won/retrievedtask} of \ev{PlacesNine/plays} plays with Qwen3.5-9B. The type pattern
 itself is not consistent across the Haiku runs.
@@ -105,7 +106,8 @@ the cost of building the memory, because the two can change the answer to whethe
   estimates). We did not check the effect on the earlier runs that used this bank.
   \item \textbf{Generalisation.} The results cover two environments, one open model (Qwen3-4B) in most programs and a second one
   (Qwen3.5-9B) on V6's games and on the \ev{ConfFour/n} games of the confirmation, one small closed model (Claude Haiku 5.5), 200--300
-  \texttt{train} games per program and one retrieval rule; in a third environment, ScienceWorld, we have one run without a
+  \texttt{train} games per ALFWorld program (apart from the invalid V3, with 100 \texttt{valid\_seen} games, and the
+  instrument program K0P, with 36) and one retrieval rule; in a third environment, ScienceWorld, we have one run without a
   placebo. They do not establish the
   benefit for other environments, other open models or other retrieval rules, and we did not compare with published
   memory systems under the same harness.
@@ -120,7 +122,7 @@ the cost of building the memory, because the two can change the answer to whethe
   game did not accept, and \ev{ConfFour/format/cut/rt-placebo/diff} more cut-off ones, with walkthroughs than with the placebo; the laboratory's rule does not count these
   as format failures. Qwen3.5-9B almost never left out the tag in an answer that was not cut off
   (Table~\ref{tab:confirmformat}; counted after the results, without a criterion in the plan).
-  On these games the placebo was close to no memory (\ev{ConfFour/placebo-none/50/diff}, \ev{ConfFour/placebo-none/50/ci}, within 50
+  For Qwen3-4B, on these games the placebo was close to no memory (\ev{ConfFour/placebo-none/50/diff}, \ev{ConfFour/placebo-none/50/ci}, within 50
   steps, described), so the small harm of V5B and V6 was not seen again, although the placebo raised the answers without a tag by
   \ev{ConfFour/format/untagged/placebo-none/diff} per step, at least as much as in V6. The format mechanism of
   the placebo harm is inferred from process counters, not tested by an arm; a rough count after the results puts the
@@ -191,9 +193,11 @@ the cost of building the memory, because the two can change the answer to whethe
   played every game three times per arm, with the same shown walkthroughs each time.
   \item \textbf{Small samples and multiplicity.} Per-type estimates rest on \ev{types/nmin}--\ev{types/nmax} games and
   each volunteer cell on 20, too few to decide anything alone. The 95\% intervals are unadjusted: only the registered
-  primary contrasts are inferential, and the per-type results, the pooled placebo effect, the same-goal split, the W2
-  re-weighting and the D8 comparisons are descriptive or post hoc. The laboratory's cutoffs control error within one
-  program; the series of \ev{findings/programs} programs and \ev{findings/n} recorded hypothesis verdicts has no joint
+  primary contrasts and the tests fixed in public plans before their runs (the confirmation, \rec{357}, \rec{403},
+  \rec{404}, \rec{409} and SYNTAX-V1) are inferential, each within its own plan, and the per-type results, the pooled
+  placebo effect, the same-goal split, the W2 re-weighting and the D8 comparisons are descriptive or post hoc. The
+  laboratory's cutoffs control error within one program and these plans within themselves; the series of
+  \ev{findings/programs} programs, \ev{findings/n} recorded hypothesis verdicts and these planned tests has no joint
   error guarantee.
   \item \textbf{Shared and unrepresentative games.} V6, Haiku~A, SELFBANK-V1 and RULE-V2 share the same \ev{VsixQ/n}
   games, so their agreement says nothing about other games; the confirmation was made for this reason. The other memory pools are V5B, W2 and, for Haiku,

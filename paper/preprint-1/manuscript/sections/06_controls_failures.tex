@@ -126,7 +126,7 @@ The no-memory contrast
 answers ``does adding this block help?''; for Qwen3-4B it is format-confounded. The two differ in size, and we report both. Comparable observations exist elsewhere: a same-length placebo moved a ReAct agent up in ALFWorld and
 ScienceWorld and down in WebShop \citep{yu2026skillrsi}. Random walkthroughs separate ``any real
 walkthrough'' from ``a retrieved walkthrough'' without the filler problem. The relevance test in Section~\ref{sec:results} uses two such controls, built with
-the samplers of \rec{332} and \rec{373}: the same task type, and the other task types. Random walkthroughs from the whole bank have not been measured.
+the samplers of \rec{373} and \rec{332}: the same task type, and the other task types. Random walkthroughs from the whole bank have not been measured.
 
 \section{Failure analysis}
 \label{sec:failures}
@@ -138,12 +138,12 @@ see the V4 package README) produced large effects (V3: \ev{VthreeQ/retrieved_tas
 \ev{VfourQ/retrieved_task-placebo/diff}) and are excluded from every claim. The rule that invalidated V4 was then changed for later programs
 (Section~\ref{sec:methods}); we show what the old rule would have said about V6. The pattern of the invalid programs
 -- a large effect that shrank once the instrument was fixed -- is the reason we distrust uncontrolled estimates,
-including our own exploratory runs.
+including our own exploratory runs. The TextCraft program EM7 is invalid as well: it failed registered process
+criteria (Table~\ref{tab:programs}). It also exposed that the laboratory's automatic analysis differed from the
+registered binding script (interval method, which contrasts are primary, whether truncation counts as a format
+failure). We report the binding verdict.
 
-\paragraph{Measurement problems inside valid programs.} The V6 abstract-plan arm and the EM7 program failed
-registered process criteria. EM7 also exposed that the laboratory's automatic analysis differed from the registered
-binding script (interval method, which contrasts are primary, whether truncation counts as a format failure). We
-report the binding verdict.
+\paragraph{Measurement problems inside valid programs.} The V6 abstract-plan arm failed registered process criteria.
 
 \paragraph{Errors found by others.} Outside checks found: interval labels that were not 95\% intervals, and the
 placebo-harm question (V5B, V6; the external statistical audit \rec{231}, corrected by errata); two rounding errors

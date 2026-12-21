@@ -12,8 +12,9 @@ script.
 This paper is built by \repo{paper/preprint-1/scripts/build_evidence.py}: it reads only the files above, computes
 every number, table and figure, writes \texttt{derived/evidence.json} with the SHA-256 of each input, and fails if
 any solve-rate contrast interval published by the laboratory cannot be reproduced. Instructions are in
-\repo{paper/preprint-1/REPRODUCE.md}. The script also reproduces the three registered EM7 bootstrap intervals,
-and the registered bootstrap clustered by target of the two compound TextCraft programs. The latter needs to know
+\repo{paper/preprint-1/REPRODUCE.md}. The script also reproduces the three registered EM7 bootstrap intervals
+and computes the registered bootstrap clustered by target of the two compound TextCraft programs, which the packages
+do not print. The latter needs to know
 which units share a target; the packages do not say, so this paper releases that map with anonymised targets
 (\repo{paper/preprint-1/data/textcraft_unit_targets.csv}).
 For SYNTAX-V1 it runs the runner's own analysis code on the episode records. Three of its parts need the Minecraft
@@ -33,8 +34,8 @@ results, step counts and memory sources. A repetition needs a paid API, the Qwen
 recipe files, which we name but do not redistribute, and a hosted model can change. Table~\ref{tab:instruments} counts
 the pinned files of every program. What cannot be reproduced from public data: the raw model outputs of these programs
 (private), per-step counts for the side runs, and the laboratory's power simulations beyond their recorded results.
-API costs of the Haiku programs are recorded per episode
-(A: \$\ev{HardA/usd}; TextCraft V1B: \$\ev{TCB/usd}).
+API costs of the Haiku programs are recorded per episode; in total
+A: \$\ev{HardA/usd}, TextCraft V1B: \$\ev{TCB/usd}.
 
 \section{Ethics and AI disclosure}
 \label{sec:ethics}
