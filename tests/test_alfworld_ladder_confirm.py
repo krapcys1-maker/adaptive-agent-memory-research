@@ -6,6 +6,7 @@ import importlib.util
 import json
 import pathlib
 import pickle
+import sys
 
 import pytest
 
@@ -21,6 +22,10 @@ def load(name):
 
 
 S, C = load("confirm_analysis"), load("confirm_agent")      # the runner last: its workers need the newest copy
+_before = sys.modules.get("confirm_relevance_agent")
+L = load("confirm_llama31_agent")
+if _before is not None:
+    sys.modules["confirm_relevance_agent"] = _before
 BANK = [json.loads(x) for x in (LADDER / "v6/data/bank.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
 OLD = json.loads((LADDER / "rule_v2/data/units.json").read_text(encoding="utf-8"))
 
@@ -60,6 +65,51 @@ def test_shown_pairs():
         rnd, ret = by[(t, "random_same_type")], by[(t, "retrieved_task")]
         assert len(rnd) == len(ret) == 2 and not rnd & ret
         assert {bank[s]["type"] for s in rnd} == {C.fam(t).split("-")[0]}
+
+
+def test_llama31_wrapper_table_and_card(tmp_path, monkeypatch):
+    bank = {b["task"]: b for b in BANK}
+    qwen_expected = {(r["task"], r["arm"]): r for r in csv.DictReader(open(C.TABLE, encoding="utf-8", newline=""))}
+    llama_rows = list(csv.DictReader(open(L.TABLE, encoding="utf-8", newline="")))
+    llama_expected = {(r["task"], r["arm"]): r for r in llama_rows}
+    assert len(llama_rows) == len(llama_expected) == 2 * 285
+    assert llama_expected != qwen_expected
+    for t in C.units():
+        lret, qret = llama_expected[(t, "retrieved_task")], qwen_expected[(t, "retrieved_task")]
+        lrnd = {llama_expected[(t, "random_same_type")]["source_1"], llama_expected[(t, "random_same_type")]["source_2"]}
+        lret_set = {lret["source_1"], lret["source_2"]}
+        assert (lret["source_1"], lret["source_2"]) == (qret["source_1"], qret["source_2"])
+        assert len(lrnd) == len(lret_set) == 2 and not lrnd & lret_set
+        assert {bank[s]["type"] for s in lrnd} == {C.fam(t).split("-")[0]}
+
+    runner_c, runner_l = C.check_instrument(), L.check_instrument()
+    assert runner_l != runner_c
+    assert L.V.PINS["rule_v2/data/confirm_blocks_llama31_8b.csv"] == L.TABLE_SHA256
+    assert "rule_v2/data/confirm_blocks.csv" not in L.V.PINS
+    assert L.V.load_table() == llama_expected
+    assert C.V.PINS["rule_v2/data/confirm_blocks.csv"] == C.TABLE_SHA256
+    assert C.V.load_table() == qwen_expected
+
+    want = L.MODELS[L.MODEL]
+    path = tmp_path / "info.json"
+    good = {"model": L.MODEL, "revision": want["revision"], "sha256": want["sha256"], "gpu": "card", "gpu_id": "a",
+            "versions": {}, "args": ["--seed", "0", "--max-model-len", "16384"]}
+    path.write_text(json.dumps(good), encoding="utf-8")
+    monkeypatch.setenv("LADDER_SERVER_INFO", str(path))
+    monkeypatch.delenv("LADDER_EPISODE_TIMEOUT", raising=False)
+    monkeypatch.setattr(L.C, "_make_card", lambda a, r: {"gpu": "local", "weights": {"root": "/m"},
+                                                         "served_models": [L.MODEL], "vllm_version": L.C.VLLM})
+    args = type("Args", (), {"prompt": "v6", "max_steps": 50, "t_star": 20})()
+    monkeypatch.setitem(L.A.CFG, "model", L.MODEL)
+    made = L.C.make_card(args, runner_l)
+    assert made["weights"]["sha256"] == want["sha256"] and made["confirm_agent_sha256"] == L.CONFIRM_SHA256
+    monkeypatch.setitem(L.A.CFG, "model", NINE)
+    with pytest.raises(ValueError):
+        L.C.make_card(args, runner_l)
+
+    monkeypatch.setattr(L, "CONFIRM_SHA256", "0" * 64)
+    with pytest.raises(ValueError, match="confirm_agent.py"):
+        L.check_instrument()
 
 
 def test_jobs_are_complete_games_in_random_order():

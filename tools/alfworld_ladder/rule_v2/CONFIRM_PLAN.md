@@ -70,7 +70,7 @@ relevance test:
 | found its object in a kind of place that holds this game's object | 120 | 175 |
 | comes from the same room | 12 | 27 |
 
-In 43 games the random pair differs from the matching pair by more than 3% in length. The filler is made of whole lines,
+In 43 games the random pair differs from the matching pair by more than 3% in length (44 games in the Llama-3.1-8B-Instruct table, `confirm_blocks_llama31_8b.csv`). The filler is made of whole lines,
 so its length is only close to that of the matching pair. The report shows the real differences for each model.
 Nothing is removed for this.
 
