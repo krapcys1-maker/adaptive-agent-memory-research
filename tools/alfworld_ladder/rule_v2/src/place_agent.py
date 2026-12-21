@@ -199,6 +199,7 @@ R.select = select
 # --- the player: OpenAI chat completions ---------------------------------------------------------------------------
 USAGE: dict = {}
 ANSWERS: list = []
+RUN: dict = {"answers_dir": None, "keep_prompts": False}
 _SPEND = {"file": None, "before": 0.0, "stop": None, "read_at": 0.0, "value": 0.0}
 
 
@@ -261,6 +262,14 @@ def call_openai(body: dict, timeout: int = 180) -> dict:
     raise A.ServerError(f"OpenAI failed 8 times: {last}")
 
 
+def fake_openai(body: dict, timeout: int = 0) -> dict:
+    """A dry run without the API: the first admissible action of the prompt, zero tokens. Only with --fake."""
+    m = re.search(r"admissible actions of the current situation are: \[\s*'([^']+)'", body["messages"][0]["content"])
+    act = m.group(1) if m else "look"
+    return {"usage": {"prompt_tokens": 0, "completion_tokens": 0},
+            "choices": [{"message": {"content": f"<think>dry run</think><action>{act}</action>"}, "finish_reason": "stop"}]}
+
+
 def chat(prompt: str, seed: int) -> tuple:
     """rule_agent.episode's model call: (text, tokens, empty retries, finish reason). Counts the usage of every call."""
     if PLAYER["model"] not in PRICES:
@@ -286,7 +295,8 @@ def chat(prompt: str, seed: int) -> tuple:
         choice = j["choices"][0]
         text = choice["message"].get("content") or ""
         if text.strip():
-            ANSWERS.append({"prompt_tokens": u.get("prompt_tokens"), "text": text, "finish": choice.get("finish_reason")})
+            ANSWERS.append({"prompt_tokens": u.get("prompt_tokens"), "text": text, "finish": choice.get("finish_reason"),
+                            **({"prompt": prompt} if RUN.get("keep_prompts") else {})})
             return text, u.get("prompt_tokens", 0) + u.get("completion_tokens", 0), empty, choice.get("finish_reason")
         empty += 1
         body["seed"] = seed + 7919 * (attempt + 1)
@@ -299,7 +309,6 @@ A.chat = chat
 
 # --- episodes ------------------------------------------------------------------------------------------------------
 _EPISODE = R.episode
-RUN = {"answers_dir": None}
 
 
 def episode(job: dict) -> dict:
@@ -337,7 +346,9 @@ def init_worker(data_root: str, cfg: dict) -> None:
                  min_tokens=None)
     R.CFG.update(mode="v6", t_star=T_STAR, max_steps=cfg["max_steps"])
     _SPEND.update(file=cfg["spend_file"], before=cfg["spent_before"], stop=cfg["stop_usd"])
-    RUN["answers_dir"] = cfg["answers_dir"]
+    RUN["answers_dir"], RUN["keep_prompts"] = cfg["answers_dir"], cfg.get("keep_prompts", False)
+    if cfg.get("fake"):
+        globals()["call_openai"] = fake_openai
 
 
 # --- jobs ----------------------------------------------------------------------------------------------------------
@@ -402,19 +413,21 @@ def cmd_batch(a) -> int:
 def cmd_run(a) -> int:
     if a.model not in PRICES:
         sys.exit(f"no price for {a.model}; prices: {sorted(PRICES)}")
-    if not os.environ.get("OPENAI_API_KEY"):
+    if a.fake and not a.out.endswith(".fake.jsonl"):
+        sys.exit("a dry run writes only to a file named *.fake.jsonl")
+    if not a.fake and not os.environ.get("OPENAI_API_KEY"):
         sys.exit("OPENAI_API_KEY is not set")
     if not 1 <= a.workers <= MAX_WORKERS:
         sys.exit(f"at most {MAX_WORKERS} games at a time")
     jobs = read_jsonl(a.batch)
     done = {key(r) for r in read_jsonl(a.out) if "error" not in r}
-    todo = [j for j in jobs if key(j) not in done]
+    todo = [j for j in jobs if key(j) not in done][: a.limit]
     answers = a.out + ".answers"
     os.makedirs(answers, exist_ok=True)
     cfg = {"player": {"model": a.model, "temperature": None if a.no_temperature else a.temperature,
                       "reasoning_effort": a.reasoning_effort, "max_tokens": a.max_tokens},
            "max_steps": a.max_steps, "spend_file": a.out + ".spend.jsonl", "spent_before": a.spent_before,
-           "stop_usd": a.stop_usd, "answers_dir": answers}
+           "stop_usd": a.stop_usd, "answers_dir": answers, "keep_prompts": a.keep_prompts, "fake": a.fake}
     init_worker(a.data_root, cfg)                       # the dispatcher reads the spend the same way
     print(f"{len(todo)} of {len(jobs)} jobs to play; spent so far {spent():.2f} USD, stop at {a.stop_usd}", flush=True)
     stop_file = a.out + ".STOP"
@@ -487,7 +500,7 @@ def _init_replay(data_root: str) -> None:
 
 def cmd_replay(a) -> int:
     recs = [r for r in read_jsonl(a.records) if "error" not in r]
-    with get_context("fork").Pool(a.workers, initializer=_init_replay, initargs=(a.data_root,)) as pool:
+    with get_context("fork").Pool(min(a.workers, MAX_WORKERS), initializer=_init_replay, initargs=(a.data_root,)) as pool:
         out = pool.map(replay_one, recs, chunksize=4)
     bad = [x for x in out if not x["same"]]
     with open(a.records + ".replay.jsonl", "w", encoding="utf-8", newline="\n") as f:
@@ -518,13 +531,16 @@ def main(argv=None) -> int:
     s.add_argument("--workers", type=int, default=4)
     s.add_argument("--stop-usd", type=float, required=True)
     s.add_argument("--spent-before", type=float, required=True)
+    s.add_argument("--keep-prompts", action="store_true", help="also keep every prompt (pilot only: large)")
+    s.add_argument("--fake", action="store_true", help="dry run without the API (records end in .fake.jsonl)")
+    s.add_argument("--limit", type=int, default=None, help="play only the first N jobs that are left")
     s = sub.add_parser("status")
     s.add_argument("--batch", required=True)
     s.add_argument("--records", required=True)
     s = sub.add_parser("replay")
     s.add_argument("--records", required=True)
     s.add_argument("--data-root", required=True)
-    s.add_argument("--workers", type=int, default=8)
+    s.add_argument("--workers", type=int, default=4)
     a = p.parse_args(argv)
     return {"blocks": cmd_blocks, "batch": cmd_batch, "run": cmd_run, "status": cmd_status, "replay": cmd_replay}[a.cmd](a)
 
