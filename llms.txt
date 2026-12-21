@@ -21,6 +21,8 @@ Key facts, with their limits:
 
 - [Confirmation on 285 unused games, Qwen3.5-9B](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/alfworld-confirm-285-qwen35-9b/README.md)
 - [Confirmation on 285 unused games, Qwen3-4B](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/alfworld-confirm-285-qwen3-4b/README.md)
+- [valid_unseen, 134 games in four rooms, Qwen3.5-9B](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/alfworld-unseen-134-qwen35-9b/README.md)
+- [valid_unseen, 134 games in four rooms, Qwen3-4B](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/alfworld-unseen-134-qwen3-4b/README.md)
 - [ScienceWorld walkthroughs, Claude Haiku 5.5](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/scienceworld-walkthrough-haiku-v1/README.md)
 - [ALFWorld V5B, Qwen3-4B](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/autolab-alfworld-ladder-r4-v5b/README.md)
 - [ALFWorld V6, Qwen3-4B](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/autolab-alfworld-ladder-r4-v6/README.md)
