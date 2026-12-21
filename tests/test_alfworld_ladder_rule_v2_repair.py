@@ -5,6 +5,7 @@ import hashlib
 import http.server
 import importlib.util
 import json
+import multiprocessing
 import os
 import pathlib
 import subprocess
@@ -91,6 +92,26 @@ def test_cut_answers_are_never_repaired(repair):
     assert RA.repair_chat("p", 11)[0] == CUT and len(model.seeds) == 2 and RA.STATE["repaired"] == 0
 
 
+def test_an_episode_with_unanswered_steps_is_an_error(repair, monkeypatch):
+    """Every step of the record must have gone through the repair."""
+    repair(0, [])
+
+    def guarded(job):
+        RA.repair_chat("p", 11)
+        return {"unit": job["unit"], "arm": job["arm"], "seed": job["seed"], "metrics": {"steps": 2}}
+    monkeypatch.setattr(RA, "GUARDED_EPISODE", guarded)
+    rec = RA.episode({"unit": "u", "arm": "none", "seed": 3})
+    assert rec == {"unit": "u", "arm": "none", "seed": 3, "error": "1 answered steps in 2 steps"}
+
+
+def test_a_records_file_from_another_version_is_refused(tmp_path):
+    out = tmp_path / "records.jsonl"
+    out.write_text(json.dumps({"metrics": {"format_repair": 2, "repair_agent": RA.DIGEST}}) + "\n")
+    assert RA.same_setting(str(out), 2) is None
+    out.write_text(json.dumps({"metrics": {"format_repair": 2, "repair_agent": "0" * 12}}) + "\n")
+    assert "use a new file" in RA.same_setting(str(out), 2)
+
+
 def test_the_command_checks_its_setting():
     with pytest.raises(SystemExit, match="needs --format-repair"):
         RA.main(["run", "--batch", "b", "--out", "o"])
@@ -132,10 +153,10 @@ def make(env_id):
 
 
 class Server:
-    """/tokenize: a word count; chat: the next scripted reply, then GO."""
+    """/tokenize: a word count; chat: UNTAGGED for a seed in `untagged_seeds`, else the next scripted reply, then GO."""
 
     def __init__(self):
-        self.replies = []
+        self.replies, self.untagged_seeds = [], set()
         outer = self
 
         class Handler(http.server.BaseHTTPRequestHandler):
@@ -146,7 +167,10 @@ class Server:
                 body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
                 if self.path == "/tokenize":
                     return self.reply({"count": len(body["prompt"].split())})
-                text = outer.replies.pop(0) if outer.replies else GO
+                if body.get("seed") in outer.untagged_seeds:
+                    text = UNTAGGED
+                else:
+                    text = outer.replies.pop(0) if outer.replies else GO
                 self.reply({"choices": [{"message": {"content": text}, "finish_reason": "stop"}],
                             "usage": {"prompt_tokens": 10, "completion_tokens": 5}})
 
@@ -162,9 +186,22 @@ class Server:
         threading.Thread(target=self.http.serve_forever, daemon=True).start()
 
 
+LAUNCH = '''
+import multiprocessing
+import runpy
+import sys
+
+if __name__ == "__main__":
+    multiprocessing.set_start_method(sys.argv[1])
+    sys.argv = sys.argv[2:]
+    runpy.run_path(sys.argv[0], run_name="__main__")
+'''
+
+
 @pytest.fixture
 def run(tmp_path):
-    """run(n, replies) -> (returncode, records, stderr) of one game with a single worker; the records file is kept."""
+    """run(n, replies) -> (returncode, records, stderr) of one game with a single worker; the records file is kept.
+    With `games`, `parallel` and `method` it plays that many games with that many workers, started that way."""
     server = Server()
     files = {"textworld/__init__.py": TEXTWORLD, "textworld/gym.py": GYM, "alfworld/__init__.py": "",
              "alfworld/agents/__init__.py": "", "alfworld/agents/environment/__init__.py": "",
@@ -172,15 +209,19 @@ def run(tmp_path):
     for rel, text in files.items():
         (tmp_path / "stubs" / rel).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / "stubs" / rel).write_text(text, encoding="utf-8")
-    batch = tmp_path / "batch.jsonl"
-    batch.write_text(json.dumps({"unit": f"rv2~{TASKS[0]}", "task": TASKS[0], "arm": "none", "seed": 3}) + "\n")
+    (tmp_path / "launch.py").write_text(LAUNCH, encoding="utf-8")
 
-    def go(n, replies, out="records.jsonl"):
-        server.replies = list(replies)
+    def go(n, replies, out="records.jsonl", games=1, parallel=1, method=None, untagged_seeds=()):
+        server.replies, server.untagged_seeds = list(replies), set(untagged_seeds)
+        batch = tmp_path / f"batch{games}.jsonl"
+        batch.write_text("".join(json.dumps({"unit": f"rv2~{t}", "task": t, "arm": "none", "seed": 3}) + "\n"
+                                 for t in TASKS[:games]))
         path = tmp_path / out
         env = {**os.environ, "PYTHONPATH": str(tmp_path / "stubs"), "LADDER_VLLM": server.url, "PYTHONDONTWRITEBYTECODE": "1"}
-        p = subprocess.run([sys.executable, str(SRC / "repair_agent.py"), "run", "--format-repair", str(n),
-                            "--batch", str(batch), "--out", str(path), "--data-root", "games", "--parallel", "1"],
+        start = [str(tmp_path / "launch.py"), method] if method else []
+        p = subprocess.run([sys.executable, *start, str(SRC / "repair_agent.py"), "run", "--format-repair", str(n),
+                            "--batch", str(batch), "--out", str(path), "--data-root", "games",
+                            "--parallel", str(parallel)],
                            env=env, capture_output=True, text=True, encoding="utf-8", timeout=180)
         recs = [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines()] if path.exists() else []
         return p.returncode, recs, p.stderr
@@ -213,3 +254,17 @@ def test_a_records_file_holds_one_setting(run):
     assert run(2, [GO, GO])[0] == 0
     code, recs, err = run(1, [GO, GO])
     assert code != 0 and "use a new file" in err and len(recs) == 1
+
+
+@pytest.mark.parametrize("method", [m for m in ("fork", "spawn", "forkserver") if m in multiprocessing.get_all_start_methods()])
+def test_every_worker_has_the_repair(run, method):
+    """Two games on two workers: only the first step of the first game is untagged, and only its record shows a repair."""
+    first = f"rv2~{TASKS[0]}"
+    code, recs, err = run(2, [], games=2, parallel=2, method=method,
+                          untagged_seeds={RULE.A._h(first, "none", 3, 0) % (2 ** 31)})
+    assert code == 0, err
+    got = {r["unit"]: (r["actions"], r["metrics"]["untagged_before_repair"], r["metrics"]["untagged_not_truncated"],
+                       r["metrics"]["repair_calls"], r["metrics"]["repaired_steps"], r["metrics"]["repair_agent"])
+           for r in recs}
+    assert got == {first: (["go to desk 1", "go to desk 1"], 1, 0, 1, 1, RA.DIGEST),
+                   f"rv2~{TASKS[1]}": (["go to desk 1", "go to desk 1"], 0, 0, 0, 0, RA.DIGEST)}

@@ -16,8 +16,12 @@ elsewhere, so the format repair is put on the loaded module as well:
 - The runner's own counters (`untagged_not_truncated`, `invalid_actions`, `truncated`, `tokens`) count the answers that
   were played, after repair. Each record adds `format_repair` (N), `untagged_before_repair` (the first answers),
   `repair_calls`, `repaired_steps` (repairs that gave an answer with a tag), `repair_first_answers` (step and text of
-  every first answer that was repaired) and `repair_agent` (the SHA-256 of this file, first 12 characters).
-- A records file holds one setting: `run` refuses an `--out` with a record made with another N or without this file.
+  every first answer that was repaired) and `repair_agent` (the SHA-256 of this file, first 12 characters). A repair
+  counts in `repaired_steps` when the runner's own test (`classify_answer`) finds a complete tag in the answer played.
+- A records file holds one setting: `run` refuses an `--out` with a record made with another N or another version of
+  this file (another `repair_agent`).
+- Every worker process has the repair. A forked worker gets a copy of it; a worker started with spawn or forkserver
+  (Windows, macOS, and Linux from Python 3.14) sets it up again before its first episode.
 
 Plan and decision rule: #466. Tests: tests/test_alfworld_ladder_rule_v2_repair.py.
 """
@@ -25,8 +29,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import multiprocessing
 import os
-import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -36,7 +40,6 @@ import guarded_run as G  # noqa: E402
 
 with open(os.path.abspath(__file__), "rb") as _f:
     DIGEST = hashlib.sha256(_f.read()).hexdigest()[:12]
-_PAIR = re.compile(r"<action>(.*?)</action>", re.S)
 MAX_REPAIR = 3
 REPAIR = {"n": 0}
 STATE: dict = {}
@@ -61,7 +64,7 @@ def repair_chat(prompt: str, seed: int) -> tuple:
             used, empty = used + u, empty + e
             STATE["calls"] += 1
             if not A.classify_answer(text, finish)["untagged_not_truncated"]:
-                STATE["repaired"] += _PAIR.search(text) is not None
+                STATE["repaired"] += not A.classify_answer(text, None)["untagged_not_truncated"]   # tag test only
                 break
     return text, used, empty, finish
 
@@ -92,9 +95,21 @@ def setup(n: int):
     REPAIR["n"] = n
     mod = G.load("rule_v2")
     A, INNER, GUARDED_EPISODE = G.LOADED["api"], G.chat, mod.episode
-    A.chat, mod.episode = repair_chat, episode          # looked up at call time by rule_agent's episode and run
+    A.chat, mod.episode, mod.Pool = repair_chat, episode, pool   # looked up at call time by rule_agent's episode and run
     reset()
     return mod
+
+
+def _start_worker(n: int, name: str, initializer: str, initargs: tuple) -> None:
+    if GUARDED_EPISODE is None:   # a worker started with spawn or forkserver has no repair yet; a forked one has it
+        setup(n)
+    G._start_worker(name, initializer, initargs)
+
+
+def pool(processes: int, initializer, initargs: tuple = (), maxtasksperchild: int = G.EPISODES_PER_WORKER):
+    """guarded_run's `Pool`, whose workers also set up the repair."""
+    return multiprocessing.Pool(processes, _start_worker, (REPAIR["n"], G.LOADED["name"], initializer.__name__, initargs),
+                                maxtasksperchild)
 
 
 def same_setting(out: str, n: int) -> str | None:
@@ -106,9 +121,9 @@ def same_setting(out: str, n: int) -> str | None:
             m = json.loads(line)["metrics"]
         except (ValueError, KeyError):
             continue
-        if m.get("repair_agent") is None or m.get("format_repair") != n:
+        if m.get("repair_agent") != DIGEST or m.get("format_repair") != n:
             return (f"{out} holds a record made with format_repair={m.get('format_repair')} "
-                    f"(repair_agent {m.get('repair_agent')}), not {n} with this file; use a new file")
+                    f"(repair_agent {m.get('repair_agent')}), not {n} with this file ({DIGEST}); use a new file")
     return None
 
 

@@ -218,8 +218,9 @@ chances and says how we will read the result. No result yet. `tests/test_alfworl
 without an action tag that was not cut off is asked again with the same prompt and a new seed, at most N times
 (`--format-repair N`, 0 to 3), the same way in every arm. `--format-repair 0` takes the same path without any repair, so
 arms with and without repair can be compared. Each record keeps the counts before and after repair and the first
-answers that were repaired, and a records file holds one setting only. The plan, the pilot and the decision rule for
-the full run are in #466.
+answers that were repaired, and a records file holds one setting and one version of the file only. Workers started
+with fork, spawn or forkserver all have the repair. The plan, the pilot and the decision rule for the full run are in
+#466.
 
 ```bash
 python src/repair_agent.py run --format-repair 2 --batch batch.jsonl --out records.jsonl \
@@ -227,4 +228,4 @@ python src/repair_agent.py run --format-repair 2 --batch batch.jsonl --out recor
 ```
 
 `tests/test_alfworld_ladder_rule_v2_repair.py` (CPU only) checks the repair with a scripted model and runs the real
-command end to end on a stand-in game.
+command end to end on a stand-in game, also with two workers started in each of those three ways.
