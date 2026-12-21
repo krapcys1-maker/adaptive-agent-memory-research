@@ -41,6 +41,7 @@ import os
 import random
 import re
 import shutil
+import signal
 import sys
 import threading
 import time
@@ -77,6 +78,13 @@ PILOT_ALL_ARMS = 10                                # the first 10 in all arms, t
 SEED = 0                                           # the walkthrough pair and the stale draw, as in #499 and #357
 MAX_STEPS = 50
 MAX_WORKERS = 4                                    # the maintainer's computer: at most 4 games at a time
+REQUEST_TIMEOUT_S = 120                            # one HTTP request
+TRANSIENT_ATTEMPTS = 40                            # 408/409/429/5xx, timeouts, resets: about 40 minutes of waiting
+EPISODE_LIMIT_S = 1800                             # one game in a worker; past it the game ends as an error, alone
+OVERDUE_S = 300                                    # a game this long past its clock: its worker is killed
+LOST_GRACE_S = 10                                  # a game's worker gone this long without its result: the game is lost
+LOST_TRIES = 3                                     # a game lost this often in one round waits for the next round
+ROUNDS = 5                                         # rounds per repeat for the games that ended with an error
 STOP_USD, HARD_USD = 38.0, 40.0
 # The maintainer's exception for this one study (reports/TABLICA, 21.12): a cheap OpenAI model as the player, tried in
 # this order, within 40 USD for the whole study. A price alone never allows a model.
@@ -230,6 +238,20 @@ def cost(model: str, inp: int, cached: int, out: int) -> float:
     return ((inp - cached) * pi + cached * pc + out * po) / 1e6
 
 
+class EpisodeTimeout(RuntimeError):
+    """A game ran past EPISODE_LIMIT_S in its worker."""
+
+
+CLOCK = {"held": 0, "rang": False}                 # ledger locks held now; the game clock rang meanwhile
+
+
+def _let_clock_go() -> None:
+    CLOCK["held"] -= 1
+    if CLOCK["held"] == 0 and CLOCK["rang"]:
+        CLOCK["rang"] = False
+        raise EpisodeTimeout(f"the game ran past {EPISODE_LIMIT_S} s")
+
+
 class _Lock:
     """An exclusive lock on a file, between processes (fcntl on Linux, msvcrt on Windows for the tests)."""
 
@@ -253,6 +275,7 @@ class _Lock:
                         self.f.close()
                         raise
                     time.sleep(0.01)
+        CLOCK["held"] += 1                            # the game clock waits while a ledger lock is held
         return self
 
     def __exit__(self, *exc):
@@ -264,6 +287,7 @@ class _Lock:
             self.f.seek(0)
             msvcrt.locking(self.f.fileno(), msvcrt.LK_UNLCK, 1)
         self.f.close()
+        _let_clock_go()
 
 
 _READ_LOCK = threading.Lock()
@@ -275,7 +299,11 @@ def _read_ledger() -> None:
     call. One thread at a time: in the run, the pool's feeding thread (stop_now) and the main thread (the progress
     line) both read, and on 2026-12-21 they moved the shared offset into the middle of a line twice."""
     with _READ_LOCK:
-        _read_ledger_unlocked()
+        CLOCK["held"] += 1                            # nor in the middle of moving the offset
+        try:
+            _read_ledger_unlocked()
+        finally:
+            _let_clock_go()
 
 
 def _read_ledger_unlocked() -> None:
@@ -384,12 +412,19 @@ def fake_post(body: dict, timeout: int = 0) -> dict:
             "choices": [{"message": {"content": f"<think>dry run</think><action>{act}</action>"}, "finish_reason": "stop"}]}
 
 
-def call_openai(body: dict, timeout: int = 180) -> dict:
-    """One answer, with up to 8 HTTP attempts. Every attempt is reserved first. An attempt that may have been billed
-    (timeout, reset, 408 or 5xx) keeps its reservation; 429 and other 4xx answers are settled at 0; a reply without
-    token counters is settled at its reservation. The episode's cost is what the ledger was charged for it."""
+def backoff(attempt: int) -> float:
+    """2, 4, 8 ... seconds, then a minute between attempts, with up to a second of jitter."""
+    return min(60, 2 ** (attempt + 1)) + random.random()
+
+
+def call_openai(body: dict, timeout: int = REQUEST_TIMEOUT_S) -> dict:
+    """One answer. Every attempt is reserved first and has a REQUEST_TIMEOUT_S timeout. A passing failure (408, 409,
+    429, 5xx, a timeout or a reset) is tried again after a growing wait, for TRANSIENT_ATTEMPTS attempts (about 40
+    minutes), so a short outage does not end the game. An attempt that may have been billed (timeout, reset, 408 or
+    5xx) keeps its reservation; 429 and other 4xx answers are settled at 0; a reply without token counters is settled
+    at its reservation. Any other 4xx ends the game at once. The episode's cost is what the ledger was charged."""
     model, prompt, last = body["model"], body["messages"][0]["content"], None
-    for attempt in range(8):
+    for attempt in range(TRANSIENT_ATTEMPTS):
         rid, bound = reserve(model, prompt, body["max_completion_tokens"])
         try:
             j = (fake_post if RUN["fake"] else post)(body, timeout)
@@ -402,15 +437,15 @@ def call_openai(body: dict, timeout: int = 180) -> dict:
                 settle(rid, 0.0)                     # refused before any work: not billed
             if e.code not in (408, 409, 429, 500, 502, 503, 504):
                 raise A.ServerError(last) from None
-            wait = float(e.headers.get("retry-after") or 0) or min(60, 2 ** attempt)
+            wait = float(e.headers.get("retry-after") or 0) or backoff(attempt)
             time.sleep(min(wait, 120) + random.random())
             continue
-        except Stop:
+        except (Stop, EpisodeTimeout):               # the stop line, or the game's own clock: never a retry
             raise
         except Exception as e:  # noqa: BLE001  timeouts and resets: maybe billed, the reservation stays open
             keep(bound)
             last = redact(repr(e))[:300]
-            time.sleep(min(60, 2 ** attempt) + random.random())
+            time.sleep(backoff(attempt))
             continue
         u = j.get("usage")
         if not u or "prompt_tokens" not in u or "completion_tokens" not in u:
@@ -420,7 +455,7 @@ def call_openai(body: dict, timeout: int = 180) -> dict:
             settle(rid, cost(model, u["prompt_tokens"], (u.get("prompt_tokens_details") or {}).get("cached_tokens", 0),
                              u["completion_tokens"]))
         return j
-    raise A.ServerError(f"OpenAI failed 8 times: {last}")
+    raise A.ServerError(f"OpenAI failed {TRANSIENT_ATTEMPTS} times: {last}")
 
 
 def _write_answer(entry: dict) -> None:
@@ -473,6 +508,29 @@ def stop_now() -> bool:
     return bool(LEDGER["stop_file"] and os.path.exists(LEDGER["stop_file"])) or spent() >= STOP_USD
 
 
+def _on_alarm(signum, frame):
+    if CLOCK["held"]:                                 # never in the middle of a ledger line: when the lock is let go
+        CLOCK["rang"] = True
+        return
+    raise EpisodeTimeout(f"the game ran past {EPISODE_LIMIT_S} s")
+
+
+def _watched(job: dict) -> dict:
+    """The game with a clock: past EPISODE_LIMIT_S it ends as an error record of its own (played again in the next
+    round), the worker and the other games go on."""
+    if not hasattr(signal, "SIGALRM"):
+        return _EPISODE(job)
+    old = signal.signal(signal.SIGALRM, _on_alarm)
+    CLOCK.update(held=0, rang=False)
+    signal.alarm(EPISODE_LIMIT_S)
+    try:
+        return _EPISODE(job)
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, old)
+        CLOCK["rang"] = False
+
+
 def episode(job: dict) -> dict:
     """rule_agent.episode with the usage, the cost, the repeat and the manifest in the record. Every attempt keeps its
     answers in its own file, written as they come, also when it fails. The cost is what the ledger was charged."""
@@ -489,7 +547,7 @@ def episode(job: dict) -> dict:
             name = hashlib.sha256(f"{job['unit']}|{job['arm']}".encode()).hexdigest()[:16] + "-" + attempt
             RUN["answers_file"] = os.path.join(RUN["answers_dir"], name + ".jsonl")
             _write_answer({"head": head})
-        rec = _EPISODE(job)
+        rec = _watched(job)
         rec.update(head)
         u = dict(USAGE)
         if "error" in rec:
@@ -508,6 +566,10 @@ def episode(job: dict) -> dict:
         _write_answer({"end": True, "ok": "error" not in rec})
         return rec
     except Exception as e:  # noqa: BLE001  never let one game end the pool
+        try:
+            _write_answer({"end": True, "ok": False})
+        except Exception:  # noqa: BLE001
+            pass
         return {**head, "error": f"runner: {redact(repr(e))[:300]}", "cost_usd": round(USAGE.get("ledger_usd", 0.0), 6)}
 
 
@@ -771,28 +833,152 @@ def _run_locked(a, doc: dict) -> int:
                 return
             yield j
 
-    with get_context("fork").Pool(a.workers, initializer=init_worker,
-                                  initargs=(a.data_root, doc, answers, stop_file), maxtasksperchild=20) as pool:
-        with open(a.out, "a", encoding="utf-8", newline="\n") as f:
-            for rep in sorted({j["repeat"] for j in todo}):
-                mine = [j for j in todo if j["repeat"] == rep]
-                for rec in pool.imap_unordered(episode, feed(mine), chunksize=1):
-                    f.write(json.dumps(rec) + "\n")
-                    f.flush()
-                    n += 1
-                    err += "error" in rec
-                    stopped = stopped or bool(rec.get("stopped"))
-                    if n % 25 == 0:
-                        print(f"{n} played ({err} errors), study spend {spent():.4f} USD", flush=True)
-                ok = {key(r) for r in read_jsonl(a.out) if "error" not in r}
-                left = [j for j in doc["jobs"] if j["repeat"] == rep and key(j) not in ok]
-                if left or stop_now():
-                    # never start the next repeat while this one is incomplete
-                    print(f"repeat {rep}: {len(left)} jobs without a record; the next repeat is not started", flush=True)
-                    stopped = stopped or stop_now()
+    def good():
+        return {key(r) for r in read_jsonl(a.out) if "error" not in r}
+
+    with open(a.out, "a", encoding="utf-8", newline="\n") as f:
+        def write(rec):
+            nonlocal n, err, stopped
+            f.write(json.dumps(rec) + "\n")
+            f.flush()
+            n += 1
+            err += "error" in rec
+            stopped = stopped or bool(rec.get("stopped"))
+            if n % 25 == 0:
+                print(f"{n} played ({err} errors), study spend {spent():.4f} USD", flush=True)
+
+        for rep in sorted({j["repeat"] for j in todo}):
+            mine = [j for j in todo if j["repeat"] == rep]
+            for rnd in range(1, ROUNDS + 1):
+                _play(a, doc, answers, stop_file, feed(mine), write)
+                ok = good()
+                mine = [j for j in todo if j["repeat"] == rep and key(j) not in ok]
+                if not mine or stop_now():
                     break
-    print(f"end: {n} played ({err} errors), study spend {spent():.4f} USD", flush=True)
-    return 5 if stopped else 3 if err or n < len(todo) else 0
+                print(f"repeat {rep}, round {rnd}: {len(mine)} games without a record are played again", flush=True)
+            if mine or stop_now():
+                # never start the next repeat while this one is incomplete
+                print(f"repeat {rep}: {len(mine)} jobs without a record; the next repeat is not started", flush=True)
+                stopped = stopped or stop_now()
+                break
+    ok = good()
+    missing = sum(key(j) not in ok for j in todo)
+    print(f"end: {n} played ({err} errors, {missing} games still without a record), study spend {spent():.4f} USD",
+          flush=True)
+    return 5 if stopped else 3 if missing else 0
+
+
+_RUNNING = {"dir": None}                           # in a worker: where it says which game it plays
+
+
+def _init_tracked(running_dir, *args) -> None:
+    _RUNNING["dir"] = running_dir
+    init_worker(*args)
+
+
+def _tracked(job: dict) -> dict:
+    """Says which game this worker starts: one small file per worker, replaced whole (no lock a killed worker could
+    keep), then plays it."""
+    path = os.path.join(_RUNNING["dir"], str(os.getpid()))
+    with open(path + ".tmp", "w", encoding="utf-8") as f:
+        json.dump({"unit": job["unit"], "arm": job["arm"], "t": time.time()}, f)
+    os.replace(path + ".tmp", path)
+    return episode(job)
+
+
+def _read_running(running_dir: str) -> dict:
+    out = {}
+    for name in os.listdir(running_dir):
+        if name.isdigit():
+            try:
+                x = json.load(open(os.path.join(running_dir, name), encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            out[(x["unit"], x["arm"])] = (int(name), x["t"])
+    return out
+
+
+def _play(a, doc: dict, answers: str, stop_file: str, jobs, write) -> None:
+    """One pool over the given games, each followed alone. Every worker says which game it starts. A game whose worker
+    is gone without its result for LOST_GRACE_S (killed from outside) is handed out again at once; a game still running
+    OVERDUE_S past its own clock (EPISODE_LIMIT_S, which normally ends it as an error record) has its worker killed and
+    is handed out again. Only that worker and that game: the other games play on. A game lost LOST_TRIES times waits
+    for the next round. At most twice as many games are handed out as there are workers."""
+    running = os.path.join(answers, ".running")
+    shutil.rmtree(running, ignore_errors=True)
+    os.makedirs(running)
+    pool = get_context("fork").Pool(a.workers, initializer=_init_tracked,
+                                    initargs=(running, a.data_root, doc, answers, stop_file), maxtasksperchild=20)
+    pending, started, gone, lost = {}, {}, {}, {}
+    jobs = iter(jobs)
+    written = set()
+
+    def hand_out(j):
+        pending[key(j)] = (j, pool.apply_async(_tracked, (j,)), time.time())
+
+    try:
+        while True:
+            while len(pending) < 2 * a.workers:
+                j = next(jobs, None)
+                if j is None:
+                    break
+                hand_out(j)
+            if not pending:
+                return
+            for k, (pid, t) in _read_running(running).items():
+                # only a start after the game was handed out (not the note of a worker that lost it)
+                if k in pending and t >= pending[k][2] and started.get(k, (0, 0))[1] < t:
+                    started[k] = (pid, t)
+                    gone.pop(k, None)
+            for k, (j, res, _) in list(pending.items()):
+                if not res.ready():
+                    continue
+                try:
+                    rec = res.get()
+                except Exception as e:  # noqa: BLE001
+                    rec = {"unit": j["unit"], "arm": j["arm"], "seed": j["seed"], "repeat": j["repeat"],
+                           "manifest_sha256": doc["sha256"], "error": f"pool: {redact(repr(e))[:300]}"}
+                del pending[k]
+                started.pop(k, None)
+                gone.pop(k, None)
+                if "error" not in rec and k in written:
+                    print(f"a second result of {k[1]} {k[0][-40:]}: not written", flush=True)
+                    continue
+                written.add(k) if "error" not in rec else None
+                write(rec)
+            alive = {w.pid for w in getattr(pool, "_pool", []) if w.exitcode is None}
+            now = time.time()
+            for k, (pid, t) in list(started.items()):
+                j, res, _ = pending[k]
+                why = None
+                if pid not in alive and not res.ready():
+                    gone.setdefault(k, now)
+                    if now - gone[k] > LOST_GRACE_S:
+                        why = f"its worker {pid} is gone"
+                elif now - t > EPISODE_LIMIT_S + OVERDUE_S and not res.ready():
+                    try:
+                        os.kill(pid, signal.SIGKILL)
+                    except OSError:
+                        pass
+                    why = f"it ran {(now - t) / 60:.0f} min, its worker {pid} was killed"
+                if why:
+                    try:
+                        os.remove(os.path.join(running, str(pid)))
+                    except OSError:
+                        pass
+                    del pending[k]
+                    started.pop(k)
+                    gone.pop(k, None)
+                    lost[k] = lost.get(k, 0) + 1
+                    again = lost[k] < LOST_TRIES
+                    print(f"lost game {k[1]} {k[0][-40:]}: {why}; "
+                          f"{'handed out again' if again else 'left for the next round'}", flush=True)
+                    if again:
+                        hand_out(j)
+            time.sleep(1)
+    finally:
+        pool.terminate()
+        pool.join()
 
 
 def cmd_status(a) -> int:

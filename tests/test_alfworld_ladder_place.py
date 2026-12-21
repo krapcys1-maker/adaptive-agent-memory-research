@@ -740,3 +740,66 @@ def test_records_are_carried_only_between_manifests_that_differ_in_the_runner():
         P.carry_records(old, [dict(rec, manifest_sha256="X")], new)
     with pytest.raises(ValueError):
         P.carry_records(old, [rec, rec], new)
+
+
+# --- no stop for one game ------------------------------------------------------------------------------------------
+def test_a_long_outage_does_not_end_the_game(monkeypatch, ledger):
+    import urllib.error
+    waits = []
+    monkeypatch.setattr(P.time, "sleep", waits.append)
+    state = {"n": 0}
+
+    def post(b, timeout):
+        state["n"] += 1
+        assert timeout == P.REQUEST_TIMEOUT_S
+        if state["n"] < P.TRANSIENT_ATTEMPTS:          # every attempt but the last fails in a passing way
+            if state["n"] % 2:
+                raise TimeoutError("read timed out")
+            raise urllib.error.HTTPError(P.API, 503, "down", {}, __import__("io").BytesIO(b"{}"))
+        return answer(1000)
+    monkeypatch.setattr(P, "post", post)
+    P.call_openai(body(max_tokens=100))
+    assert state["n"] == P.TRANSIENT_ATTEMPTS and sum(waits) > 30 * 60     # about 40 minutes of patience
+    assert max(waits) < 62
+
+
+def test_past_the_patience_the_game_ends_as_its_own_error(monkeypatch, ledger):
+    monkeypatch.setattr(P.time, "sleep", lambda s: None)
+    monkeypatch.setattr(P, "post", lambda b, timeout: (_ for _ in ()).throw(TimeoutError("read timed out")))
+    with pytest.raises(P.A.ServerError):
+        P.call_openai(body(max_tokens=100))
+
+
+@pytest.mark.skipif(not hasattr(__import__("signal"), "SIGALRM"), reason="the game clock needs SIGALRM (Linux, WSL)")
+def test_a_hanging_game_ends_alone_by_its_clock(monkeypatch):
+    monkeypatch.setattr(P, "EPISODE_LIMIT_S", 1)
+    monkeypatch.setattr(P, "_EPISODE", lambda job: time.sleep(5))
+    t = time.time()
+    with pytest.raises(P.EpisodeTimeout):
+        P._watched({})
+    assert time.time() - t < 3
+    monkeypatch.setattr(P, "_EPISODE", lambda job: {"ok": 1})
+    assert P._watched({}) == {"ok": 1}                                    # the clock is off again
+
+
+@pytest.mark.skipif(not hasattr(__import__("signal"), "SIGALRM"), reason="the game clock needs SIGALRM (Linux, WSL)")
+def test_the_game_clock_never_cuts_a_ledger_line(monkeypatch, ledger):
+    monkeypatch.setattr(P, "EPISODE_LIMIT_S", 1)
+    seen = []
+
+    def game(job):
+        with P._Lock(P.LEDGER["path"] + ".append.lock"):
+            time.sleep(1.5)                              # the clock rings here, inside the lock
+            seen.append("line written")
+        time.sleep(5)
+    monkeypatch.setattr(P, "_EPISODE", game)
+    with pytest.raises(P.EpisodeTimeout):
+        P._watched({})
+    assert seen == ["line written"] and P.CLOCK == {"held": 0, "rang": False}
+
+
+def test_the_running_notes_name_each_worker_s_game(tmp_path):
+    (tmp_path / "123").write_text(json.dumps({"unit": "u1", "arm": "full", "t": 5.0}))
+    (tmp_path / "124.tmp").write_text("{half")                           # a note being replaced is skipped
+    (tmp_path / "125").write_text("{half")
+    assert P._read_running(str(tmp_path)) == {("u1", "full"): (123, 5.0)}
