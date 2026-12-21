@@ -730,7 +730,7 @@ def test_pilot_decision_is_written_once_and_makes_the_main_manifest(tmp_path, ca
 def test_records_are_carried_only_between_manifests_that_differ_in_the_runner():
     old = {"jobs": [1], "player": {"model": "gpt-6-luna"}, "runner_sha256": "a", "made_utc": "x", "sha256": "OLD"}
     new = dict(old, runner_sha256="b", made_utc="y", sha256="NEW")
-    rec = {"unit": "u", "arm": "full", "manifest_sha256": "OLD", "metrics": {"runner_sha256": "a"}}
+    rec = {"unit": "u", "arm": "full", "manifest_sha256": "OLD", "metrics": {"runner_sha256": "edited later"}}
     err = dict(rec, arm="none", error="boom")
     out = P.carry_records(old, [rec, err], new)
     assert out == [dict(rec, manifest_sha256="NEW", carried={"manifest_sha256": "OLD", "runner_sha256": "a"})]
