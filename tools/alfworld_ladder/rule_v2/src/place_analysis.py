@@ -1,17 +1,20 @@
 """Analysis of the place-or-procedure test, fixed before the data (../PLACE_PLAN.md). Python and scipy only.
 
-    python place_analysis.py pilot --records pilot.jsonl --spent <USD spent so far>
-    python place_analysis.py main --records records.jsonl --out report.json
+    python place_analysis.py pilot --manifest pilot.manifest.json --records pilot.jsonl --ledger <study ledger>
+    python place_analysis.py main --manifest main.manifest.json --records records.jsonl --out report.json
 
-`main` counts only complete repeats (all 134 games x 6 arms played), takes per game the share of those repeats won,
-and applies the gate, the two primary contrasts and the reading table of the plan. Everything else it prints is
-secondary and carries no verdict.
+Both read only records made under the given manifest, and both need the replay receipt `<records>.replay.jsonl`
+(place_agent.py replay): every record played again in the game, with the same result. `main` counts only complete
+repeats (all 134 games x 6 arms), takes per game the share of those repeats won within the manifest's primary limit,
+and applies the gate, the three primary contrasts and the reading table of the plan. Decisions use unrounded values.
+Everything else it prints is secondary and carries no verdict.
 """
 from __future__ import annotations
 
 import argparse
 import collections
 import csv
+import hashlib
 import json
 import math
 import os
@@ -22,10 +25,13 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(os.path.dirname(HERE), "data")
 ARMS = ("none", "placebo", "full", "masked", "stale", "places_only")
-N_GAMES, T_STAR = 134, 20                       # T_STAR: the primary limit, 20 unless the pilot set 50
+N_GAMES = 134
+PILOT_GAMES, PILOT_ALL_ARMS = 20, 10
 STOP_USD, RESERVE_USD, SAFETY = 38.0, 1.0, 1.2
-TYPE_STEP = {"pick_cool_then_place_in_recep": "cool ", "pick_heat_then_place_in_recep": "heat ",
-             "pick_clean_then_place_in_recep": "clean ", "look_at_obj_in_light": "use "}
+SMALL = 0.10                                   # "either is enough": both primary contrasts shown below 10 points
+SHARE_MIN_GAIN = 0.05                          # shares only when full - placebo is shown above 5 points
+TYPE_DONE = {"pick_cool_then_place_in_recep": r"you cool the ", "pick_heat_then_place_in_recep": r"you heat the ",
+             "pick_clean_then_place_in_recep": r"you clean the ", "look_at_obj_in_light": r"you turn on the "}
 
 
 def tq(p: float, df: int) -> float:
@@ -34,6 +40,8 @@ def tq(p: float, df: int) -> float:
 
 
 def read_jsonl(path: str) -> list:
+    if not os.path.exists(path):
+        return []
     with open(path, encoding="utf-8") as f:
         return [json.loads(x) for x in f if x.strip()]
 
@@ -47,24 +55,71 @@ def family(task: str) -> str:
     return task.split("/")[1]
 
 
+def ttype(task: str) -> str:
+    return family(task).split("-")[0]
+
+
 def won_within(rec: dict, limit: int) -> int:
     m = rec["metrics"]
     return int(bool(m["won"]) and m["won_step"] is not None and m["won_step"] <= limit)
 
 
-# --- data ----------------------------------------------------------------------------------------------------------
-def complete(recs: list) -> tuple:
-    """({repeat: {(task, arm): record}} of the complete repeats only, list of incomplete repeat numbers)."""
-    by = collections.defaultdict(dict)
-    for r in recs:
-        if "error" in r:
+def record_sha(rec: dict) -> str:
+    return hashlib.sha256(json.dumps(rec, sort_keys=True).encode()).hexdigest()
+
+
+# --- manifest, records, replay -------------------------------------------------------------------------------------
+def load_manifest(path: str) -> dict:
+    with open(path, encoding="utf-8") as f:
+        doc = json.load(f)
+    body = {k: v for k, v in doc.items() if k != "sha256"}
+    if doc.get("sha256") != hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest():
+        sys.exit(f"{path} was changed after it was made")
+    return doc
+
+
+def good_records(doc: dict, records: str) -> tuple:
+    """({(unit, arm): record} of the manifest's jobs, problems). One success per job; a job with two successes, a
+    record of another manifest or of a job outside it is a problem."""
+    jobs = {(j["unit"], j["arm"]) for j in doc["jobs"]}
+    out, problems = {}, []
+    for r in read_jsonl(records):
+        k = (r.get("unit"), r.get("arm"))
+        if r.get("manifest_sha256") != doc["sha256"]:
+            problems.append(f"record of another manifest: {k}")
+        elif k not in jobs:
+            problems.append(f"record outside the manifest: {k}")
+        elif "error" in r:
             continue
-        by[r["repeat"]][(task_of(r), r["arm"])] = r          # a replayed job keeps its last good record
+        elif k in out:
+            problems.append(f"two successes of one job: {k}")
+        else:
+            out[k] = r
+    return out, problems
+
+
+def replay_receipt(recs: dict, records: str) -> tuple:
+    """({record_sha256: replay line}, problems): every record replayed, the same win step every time."""
+    rp = {x["record_sha256"]: x for x in read_jsonl(records + ".replay.jsonl")}
+    problems = []
+    for k, r in recs.items():
+        x = rp.get(record_sha(r))
+        if x is None:
+            problems.append(f"not replayed: {k}")
+        elif not x["same"]:
+            problems.append(f"replay differs: {k}")
+    return rp, problems
+
+
+def complete(doc: dict, recs: dict) -> tuple:
+    """({repeat: {(task, arm): record}} of the complete repeats only, list of incomplete repeat numbers)."""
+    by = collections.defaultdict(list)
+    for j in doc["jobs"]:
+        by[j["repeat"]].append(j)
     full, partial = {}, []
-    for rep, d in sorted(by.items()):
-        tasks = {t for t, _ in d}
-        if len(tasks) == N_GAMES and all((t, a) in d for t in tasks for a in ARMS):
-            full[rep] = d
+    for rep, jobs in sorted(by.items()):
+        if all((j["unit"], j["arm"]) in recs for j in jobs):
+            full[rep] = {(j["task"], j["arm"]): recs[(j["unit"], j["arm"])] for j in jobs}
         else:
             partial.append(rep)
     return full, partial
@@ -84,7 +139,8 @@ def per_game(reps: dict, limit: int, score=None) -> dict:
 
 # --- intervals -----------------------------------------------------------------------------------------------------
 def interval(diffs: dict, level: float) -> dict:
-    """Mean of per-game differences; the wider of the t interval over games and the interval clustered by family."""
+    """Mean of per-game differences; the wider of the t interval over games and the interval clustered by family.
+    Values are not rounded: decisions read them as they are."""
     tasks = sorted(diffs)
     n = len(tasks)
     d = [diffs[t] for t in tasks]
@@ -99,85 +155,114 @@ def interval(diffs: dict, level: float) -> dict:
     q = 0.5 + level / 2
     hw_g, hw_c = tq(q, n - 1) * se_g, tq(q, g - 1) * se_c
     hw = max(hw_g, hw_c)
-    return {"mean": round(mean, 4), "low": round(mean - hw, 4), "high": round(mean + hw, 4), "n_games": n,
-            "n_families": g, "half_width_games": round(hw_g, 4), "half_width_families": round(hw_c, 4),
-            "level": level}
+    return {"mean": mean, "low": mean - hw, "high": mean + hw, "n_games": n, "n_families": g,
+            "half_width_games": hw_g, "half_width_families": hw_c, "level": level}
 
 
 def contrast(pg: dict, a: str, b: str, level: float, keep=None) -> dict:
     diffs = {t: v[a] - v[b] for t, v in pg.items() if keep is None or keep(t)}
+    if len(diffs) < 3:
+        return {"contrast": f"{a} - {b}", "n_games": len(diffs), "mean": None, "low": None, "high": None}
     return {"contrast": f"{a} - {b}", **interval(diffs, level)}
 
 
 def sign(c: dict) -> str:
+    if c.get("low") is None or math.isnan(c["low"]):
+        return "too few games"
     return "above 0" if c["low"] > 0 else "below 0" if c["high"] < 0 else "not shown"
 
 
-def reading(gate: dict, place: dict, proc: dict, masked_pl: dict, places_pl: dict) -> str:
-    """The reading table of the plan."""
-    if sign(gate) != "above 0":
+def rounded(x):
+    if isinstance(x, float):
+        return round(x, 4)
+    if isinstance(x, dict):
+        return {k: rounded(v) for k, v in x.items()}
+    if isinstance(x, list):
+        return [rounded(v) for v in x]
+    return x
+
+
+def reading(gate_none: dict, gate_placebo: dict, place: dict, proc: dict, dom: dict, masked_pl: dict,
+            places_pl: dict) -> str:
+    """The reading table of the plan, first matching row."""
+    if sign(gate_none) != "above 0" or sign(gate_placebo) != "above 0":
         return "no gain to split"
-    sp, sr = sign(place), sign(proc)
+    sp, sr, sd = sign(place), sign(proc), sign(dom)
     if "below 0" in (sp, sr):
         return "open (a primary contrast is below 0)"
-    if sp == "above 0" and sr == "not shown":
-        return "mainly the place"
-    if sp == "not shown" and sr == "above 0":
-        return "mainly the procedure"
     if sp == "above 0" and sr == "above 0":
         return "both: each adds to the other"
-    if sign(masked_pl) == "above 0" and sign(places_pl) == "above 0":
+    if sp == "above 0" and sd == "below 0":
+        return "mainly the place"
+    if sr == "above 0" and sd == "above 0":
+        return "mainly the procedure"
+    if (place["high"] < SMALL and proc["high"] < SMALL and sign(masked_pl) == "above 0"
+            and sign(places_pl) == "above 0"):
         return "either one is enough"
     return "open"
 
 
 def shares(pg: dict, draws: int = 10000, seed: int = 0) -> dict:
-    """(masked - placebo)/(full - placebo) and (places_only - placebo)/(full - placebo), bootstrap over games."""
-    tasks = sorted(pg)
+    """(arm - placebo)/(full - placebo), bootstrap over families (the games of one family drawn together)."""
+    fams = collections.defaultdict(list)
+    for t in sorted(pg):
+        fams[family(t)].append(t)
+    names = sorted(fams)
 
-    def ratio(ts, arm):
+    def ratio(fs, arm):
+        ts = [t for f in fs for t in fams[f]]
         num = sum(pg[t][arm] - pg[t]["placebo"] for t in ts)
         den = sum(pg[t]["full"] - pg[t]["placebo"] for t in ts)
-        return num / den if den else float("nan")
+        return num / den if den > 0 else float("nan")
 
     rng = random.Random(seed)
+    samples = [[rng.choice(names) for _ in names] for _ in range(draws)]
     out = {}
     for arm in ("masked", "places_only", "stale"):
-        point = ratio(tasks, arm)
-        boot = sorted(x for x in (ratio([rng.choice(tasks) for _ in tasks], arm) for _ in range(draws))
-                      if not math.isnan(x))
-        if not boot:                                   # no gain of `full` over `placebo` in any draw: no share
+        point = ratio(names, arm)
+        boot = sorted(x for x in (ratio(s, arm) for s in samples) if not math.isnan(x))
+        if not boot:
             out[arm] = {"share": None, "low": None, "high": None, "draws": 0}
             continue
         lo, hi = boot[int(0.025 * len(boot))], boot[int(0.975 * len(boot)) - 1]
-        out[arm] = {"share": None if math.isnan(point) else round(point, 3), "low": round(lo, 3), "high": round(hi, 3),
-                    "draws": len(boot)}
+        out[arm] = {"share": None if math.isnan(point) else point, "low": lo, "high": hi, "draws": len(boot)}
     return out
 
 
-# --- mechanism -----------------------------------------------------------------------------------------------------
+# --- mechanism, from the replayed observations ---------------------------------------------------------------------
 def rtype(name: str) -> str:
-    return re.sub(r"\s*\d+$", "", name).replace(" ", "")
+    return re.sub(r"\s*\d+$", "", name.strip()).replace(" ", "").lower()
 
 
-def first_goto_right(rec: dict, holding: set) -> int | None:
-    for act in rec["actions"]:
-        if act.startswith("go to "):
+def first_goto_right(rec: dict, obs: list, holding: set) -> int:
+    """1 if the first `go to` the game accepted ("You arrive at") went to a receptacle type that holds the object at the
+    start; 0 otherwise, also when the episode has no such step (every episode stays in the denominator)."""
+    for act, o in zip(rec["actions"], obs):
+        if act.startswith("go to ") and o.lower().startswith("you arrive at"):
             return int(rtype(act[len("go to "):]) in holding)
-    return None
+    return 0
 
 
-def failure(rec: dict, target: str, ttype: str, limit: int = T_STAR) -> str:
+def failure(rec: dict, obs: list, target: str, task_type: str, limit: int) -> str:
+    """Why an episode was not won within `limit` steps, from what the game answered."""
     if won_within(rec, limit):
         return "won"
-    acts = rec["actions"][:limit]
-    took = any(re.match(rf"take {re.escape(target)} \d+ from ", a) for a in acts)
-    if not took:
+    seen = " | ".join(o.lower() for o in obs[:limit])
+    if not re.search(rf"you pick up the {re.escape(target)} \d+", seen):
         return "never took the object"
-    step = TYPE_STEP.get(ttype)
-    if step and not any(a.startswith(step) for a in acts):
+    step = TYPE_DONE.get(task_type)
+    if step and not re.search(step, seen):
         return "took it, no step of the task type"
     return "took it, did the step, did not finish"
+
+
+def stale_misleading(rec: dict, holding: set) -> int:
+    """1 if the stale block moved a place that holds this game's object type to one that does not."""
+    for item in rec["metrics"].get("place_stale_places") or []:
+        for c in item:
+            if rtype(c["P"]) in holding and rtype(c["shown_as"]) not in holding:
+                return 1
+    return 0
 
 
 def load_games() -> dict:
@@ -185,75 +270,115 @@ def load_games() -> dict:
         return {g["task"]: g for g in json.load(f)["games"]}
 
 
-def load_place_right() -> dict:
+def load_pair_facts() -> dict:
     with open(os.path.join(DATA, "unseen_blocks.csv"), encoding="utf-8", newline="") as f:
-        return {r["task"]: int(r["place_right"]) for r in csv.DictReader(f) if r["arm"] == "retrieved_task"}
+        return {r["task"]: {"place_right": int(r["place_right"]), "same_object": int(r["same_object"])}
+                for r in csv.DictReader(f) if r["arm"] == "retrieved_task"}
+
+
+def ledger_spent(path: str) -> float:
+    """Settled spend plus every open reservation of the study ledger (place_agent.py writes it)."""
+    reserved, settled = {}, 0.0
+    for x in read_jsonl(path):
+        if x["kind"] == "reserve":
+            reserved[x["id"]] = x["usd"]
+        elif x["kind"] == "settle":
+            reserved.pop(x["id"], None)
+            settled += x["usd"]
+    return settled + sum(reserved.values())
 
 
 # --- commands ------------------------------------------------------------------------------------------------------
 def cmd_main(a) -> int:
-    recs = read_jsonl(a.records)
-    reps, partial = complete(recs)
+    doc = load_manifest(a.manifest)
+    if doc["fake"] or doc["games"] != "unseen":
+        sys.exit("the analysis reads only a real run of the 134 games")
+    recs, problems = good_records(doc, a.records)
+    rp, rproblems = replay_receipt(recs, a.records)
+    if problems or rproblems:
+        sys.exit("no analysis: " + "; ".join((problems + rproblems)[:10]))
+    reps, partial = complete(doc, recs)
     if not reps:
         sys.exit(f"no complete repeat (incomplete: {partial}); no reading, as the plan says")
-    games, right = load_games(), load_place_right()
-    primary = a.primary_steps
+    games, facts = load_games(), load_pair_facts()
+    primary = doc["primary_steps"]
     other = 50 if primary == 20 else 20
     pg = per_game(reps, primary)
     if set(pg) != set(games):
         sys.exit("the records do not cover the 134 games of unseen_games.json")
-    gate = contrast(pg, "full", "placebo", 0.95)
+    gate_n = contrast(pg, "full", "none", 0.95)
+    gate_p = contrast(pg, "full", "placebo", 0.95)
     place = contrast(pg, "full", "masked", 0.975)
     proc = contrast(pg, "full", "places_only", 0.975)
-    m_pl = contrast(pg, "masked", "placebo", 0.95)
-    p_pl = contrast(pg, "places_only", "placebo", 0.95)
-    rep = {"primary_steps": primary, "complete_repeats": sorted(reps), "incomplete_repeats": partial,
-           "wins_within_primary": {arm: round(sum(v[arm] for v in pg.values()), 3) for arm in ARMS},
-           "gate": {**gate, "sign": sign(gate)},
+    dom = contrast(pg, "masked", "places_only", 0.975)
+    m_pl = contrast(pg, "masked", "placebo", 0.975)
+    p_pl = contrast(pg, "places_only", "placebo", 0.975)
+    rep = {"manifest_sha256": doc["sha256"], "player": doc["player"], "primary_steps": primary,
+           "complete_repeats": sorted(reps), "incomplete_repeats": partial,
+           "wins_within_primary": {arm: sum(v[arm] for v in pg.values()) for arm in ARMS},
+           "gate_full_minus_none": {**gate_n, "sign": sign(gate_n)},
+           "gate_full_minus_placebo": {**gate_p, "sign": sign(gate_p)},
            "PLACE": {**place, "sign": sign(place)}, "PROC": {**proc, "sign": sign(proc)},
-           "masked_minus_placebo": {**m_pl, "sign": sign(m_pl)}, "places_only_minus_placebo": {**p_pl, "sign": sign(p_pl)},
-           "reading": reading(gate, place, proc, m_pl, p_pl)}
-    sec = {"shares": shares(pg), "stale_minus_masked": contrast(pg, "stale", "masked", 0.95)}
-    for name, keep in (("place_right>=1", lambda t: right[t] >= 1), ("place_right=0", lambda t: right[t] == 0)):
-        sec[name] = {"n": sum(keep(t) for t in pg), "PLACE": contrast(pg, "full", "masked", 0.95, keep),
-                     "PROC": contrast(pg, "full", "places_only", 0.95, keep)}
-    pg50 = per_game(reps, other)
-    sec[f"within_{other}"] = {f"{x} - {y}": contrast(pg50, x, y, 0.95) for x, y in
-                        (("full", "placebo"), ("full", "masked"), ("full", "places_only"), ("masked", "placebo"),
-                         ("places_only", "placebo"), ("stale", "masked"))}
+           "DOM": {**dom, "sign": sign(dom)},
+           "masked_minus_placebo": {**m_pl, "sign": sign(m_pl)},
+           "places_only_minus_placebo": {**p_pl, "sign": sign(p_pl)},
+           "reading": reading(gate_n, gate_p, place, proc, dom, m_pl, p_pl)}
+    sec = {}
+    if sign(gate_p) == "above 0" and gate_p["low"] >= SHARE_MIN_GAIN:
+        sec["shares"] = shares(pg)
+    else:
+        sec["shares"] = "not computed: full - placebo is not shown above 5 points"
+    sec["stale_minus_masked"] = contrast(pg, "stale", "masked", 0.95)
+    any_rep = reps[min(reps)]
+    misl = {t: stale_misleading(any_rep[(t, "stale")], set(games[t]["holding"])) for t in pg}
+    for name, keep in (("stale_misleading", lambda t: misl[t] == 1), ("stale_not_misleading", lambda t: misl[t] == 0)):
+        sec[name] = {"n": sum(keep(t) for t in pg), "stale - masked": contrast(pg, "stale", "masked", 0.95, keep),
+                     "stale - full": contrast(pg, "stale", "full", 0.95, keep)}
+    cells = {}
+    for om in (0, 1):
+        for pr in (0, 1):
+            keep = (lambda o, p: lambda t: (facts[t]["same_object"] >= 1) == o
+                    and (facts[t]["place_right"] >= 1) == p)(om, pr)
+            cells[f"object_match={om},place_right={pr}"] = {
+                "n": sum(keep(t) for t in pg), "PLACE": contrast(pg, "full", "masked", 0.95, keep),
+                "PROC": contrast(pg, "full", "places_only", 0.95, keep)}
+    sec["object_match_x_place_right"] = cells
+    sec["object_match_x_place_right_note"] = "observational: these cells are not randomised"
+    pg_o = per_game(reps, other)
+    sec[f"within_{other}"] = {f"{x} - {y}": contrast(pg_o, x, y, 0.95) for x, y in
+                              (("full", "none"), ("full", "placebo"), ("full", "masked"), ("full", "places_only"),
+                               ("masked", "places_only"), ("masked", "placebo"), ("places_only", "placebo"),
+                               ("stale", "masked"))}
     sec["against_none"] = {arm: contrast(pg, arm, "none", 0.95) for arm in ARMS if arm != "none"}
     by_type = collections.defaultdict(list)
     for t in pg:
-        by_type[t.split("/")[1].split("-")[0]].append(t)
-    sec["by_type_wins_within_primary"] = {ty: {arm: round(sum(pg[t][arm] for t in ts) / len(ts), 3) for arm in ARMS}
-                                     for ty, ts in sorted(by_type.items())}
-    kitchen = {t for t in pg if t.split("/")[1].split("-")[0] in ("pick_cool_then_place_in_recep",
-                                                                  "pick_heat_then_place_in_recep")}
-    rooms = collections.Counter(t.split("/")[1].rsplit("-", 1)[1] for t in kitchen)
-    krooms = set(rooms)
+        by_type[ttype(t)].append(t)
+    sec["by_type_wins_within_primary"] = {ty: {arm: sum(pg[t][arm] for t in ts) / len(ts) for arm in ARMS}
+                                          for ty, ts in sorted(by_type.items())}
+    krooms = {family(t).rsplit("-", 1)[1] for t in pg if ttype(t) in ("pick_cool_then_place_in_recep",
+                                                                       "pick_heat_then_place_in_recep")}
     sec["kitchen_rooms"] = sorted(krooms)
-    for name, keep in (("kitchen", lambda t: t.split("/")[1].rsplit("-", 1)[1] in krooms),
-                       ("other rooms", lambda t: t.split("/")[1].rsplit("-", 1)[1] not in krooms)):
+    for name, keep in (("kitchen", lambda t: family(t).rsplit("-", 1)[1] in krooms),
+                       ("other rooms", lambda t: family(t).rsplit("-", 1)[1] not in krooms)):
         sec[name] = {"n": sum(keep(t) for t in pg), "PLACE": contrast(pg, "full", "masked", 0.95, keep),
                      "PROC": contrast(pg, "full", "places_only", 0.95, keep)}
     mech, fails = collections.defaultdict(list), collections.defaultdict(collections.Counter)
     for d in reps.values():
         for (t, arm), r in d.items():
-            g = games[t]
-            x = first_goto_right(r, set(g["holding"]))
-            if x is not None:
-                mech[arm].append(x)
-            fails[arm][failure(r, g["target"], t.split("/")[1].split("-")[0], primary)] += 1
-    sec["first_goto_right_place"] = {arm: round(sum(v) / len(v), 3) for arm, v in mech.items()}
+            g, obs = games[t], rp[record_sha(r)]["observations"]
+            mech[arm].append(first_goto_right(r, obs, set(g["holding"])))
+            fails[arm][failure(r, obs, g["target"], ttype(t), primary)] += 1
+    sec["first_goto_right_place"] = {arm: sum(v) / len(v) for arm, v in mech.items()}
     sec["failures_within_primary"] = {arm: dict(c) for arm, c in fails.items()}
-    sec["process"] = {arm: {"invalid_share": round(sum(d[(t, arm)]["metrics"]["invalid_actions"] for d in reps.values()
-                                                       for t in pg) / max(1, sum(d[(t, arm)]["metrics"]["steps"]
-                                                                                 for d in reps.values() for t in pg)), 4),
-                            "mean_steps": round(sum(d[(t, arm)]["metrics"]["steps"] for d in reps.values() for t in pg)
-                                                / (len(reps) * len(pg)), 2)} for arm in ARMS}
+    sec["process"] = {}
+    for arm in ARMS:
+        rs = [d[(t, arm)] for d in reps.values() for t in pg]
+        steps = sum(r["metrics"]["steps"] for r in rs)
+        sec["process"][arm] = {"invalid_share": sum(r["metrics"]["invalid_actions"] for r in rs) / max(1, steps),
+                               "mean_steps": steps / len(rs)}
     rep["secondary"] = sec
-    rep["cost_usd"] = round(sum(r["metrics"].get("cost_usd", 0) for r in recs if "error" not in r), 2)
-    text = json.dumps(rep, indent=1)
+    rep["cost_usd_records"] = sum(r["metrics"].get("cost_usd", 0) for r in recs.values())
+    text = json.dumps(rounded(rep), indent=1)
     if a.out:
         with open(a.out, "w", encoding="utf-8", newline="\n") as f:
             f.write(text + "\n")
@@ -261,48 +386,72 @@ def cmd_main(a) -> int:
     return 0
 
 
-def pilot_rates(by: dict, limit: int) -> dict:
-    """Wins of `none` and `full` on the pilot games that played both, within `limit` steps."""
+def rates(by: dict, limit: int) -> dict:
+    """Wins of `none` and `full` within `limit` steps on the pilot games that played both."""
     games = sorted({task_of(r) for r in by.get("none", [])} & {task_of(r) for r in by.get("full", [])})
     w = {arm: {task_of(r): won_within(r, limit) for r in by.get(arm, [])} for arm in ("none", "full")}
     n = len(games)
     none, full = sum(w["none"][t] for t in games), sum(w["full"][t] for t in games)
-    ok = n > 0 and 0.15 * n <= none <= 0.60 * n and full <= 0.85 * n and full - none >= 0.10 * n
-    return {"games": n, "none": none, "full": full, "gap_points": round(100 * (full - none) / max(1, n), 1),
-            "floor_ceiling_gap_ok": ok}
+    return {"games": n, "none": none, "full": full, "gap_games": full - none,
+            "floor_ok": 3 <= none, "none_not_too_high": none <= 12, "ceiling_ok": full <= 17, "gap_ok": full - none >= 2}
+
+
+def all_ok(r: dict) -> bool:
+    return r["games"] == PILOT_GAMES and r["floor_ok"] and r["none_not_too_high"] and r["ceiling_ok"] and r["gap_ok"]
+
+
+def primary_limit(r20: dict, r50: dict):
+    """20 if every criterion holds within 20 steps. 50 only if within 20 steps the floor alone fails (none below 3,
+    the rest holds) and every criterion holds within 50. Otherwise None: this player fails the pilot."""
+    if all_ok(r20):
+        return 20
+    floor_only = r20["games"] == PILOT_GAMES and not r20["floor_ok"] and r20["ceiling_ok"] and r20["gap_ok"]
+    return 50 if floor_only and all_ok(r50) else None
+
+
+def cost_per_repeat(by: dict) -> float:
+    """134 games x the sum over arms of the pilot's mean cost of an episode of that arm, x the safety factor."""
+    return SAFETY * N_GAMES * sum(sum(r["metrics"]["cost_usd"] for r in by[arm]) / len(by[arm]) for arm in ARMS)
 
 
 def cmd_pilot(a) -> int:
-    """The pilot criteria of the plan for one candidate player, and the number of repeats the money allows."""
-    allrecs = read_jsonl(a.records)
-    recs = [r for r in allrecs if "error" not in r]
-    done = {(r["unit"], r["arm"]) for r in recs}
-    errors_left = sum(1 for r in allrecs if "error" in r and (r["unit"], r["arm"]) not in done)
+    """The pilot criteria of the plan for one candidate player, and the repeats the money allows. 0: passes."""
+    doc = load_manifest(a.manifest)
+    if doc["games"] != "pilot":
+        sys.exit("not a pilot manifest")
+    recs, problems = good_records(doc, a.records)
+    _rp, rproblems = replay_receipt(recs, a.records)
+    jobs = {(j["unit"], j["arm"]) for j in doc["jobs"]}
+    missing = sorted(jobs - set(recs))
     by = collections.defaultdict(list)
-    for r in recs:
+    for r in recs.values():
         by[r["arm"]].append(r)
-    out = {"episodes": len(recs), "errors_left": errors_left, "arms": {}}
-    fmt = errors_left == 0 and set(by) == set(ARMS)
+    out = {"manifest_sha256": doc["sha256"], "player": doc["player"], "fake": doc["fake"], "episodes": len(recs),
+           "jobs": len(jobs), "missing": len(missing), "problems": problems[:10],
+           "replay_problems": rproblems[:10], "arms": {}}
+    fmt = (not missing and not problems and not rproblems and not doc["fake"] and doc["keep_prompts"]
+           and len(jobs) == PILOT_ALL_ARMS * len(ARMS) + (PILOT_GAMES - PILOT_ALL_ARMS) * 2)
     for arm in ARMS:
         rs = by.get(arm, [])
         steps = sum(r["metrics"]["steps"] for r in rs)
         adm = 1 - sum(r["metrics"]["invalid_actions"] for r in rs) / max(1, steps)
         out["arms"][arm] = {"games": len(rs), "won_20": sum(won_within(r, 20) for r in rs),
                             "won_50": sum(won_within(r, 50) for r in rs), "admissible_share": round(adm, 4),
-                            "mean_cost_usd": round(sum(r["metrics"]["cost_usd"] for r in rs) / max(1, len(rs)), 5),
-                            "mean_prompt_tokens_step": round(sum(r["metrics"]["usage"]["input"] for r in rs)
-                                                             / max(1, steps), 1)}
-        fmt = fmt and adm >= 0.95
-    r20, r50 = pilot_rates(by, 20), pilot_rates(by, 50)
-    primary = 20 if r20["floor_ceiling_gap_ok"] else 50 if (r20["none"] < 0.15 * r20["games"]
-                                                           and r50["floor_ceiling_gap_ok"]) else None
-    mem = [r["metrics"]["cost_usd"] for r in recs if r["arm"] != "none"]
-    c = SAFETY * sum(mem) / max(1, len(mem))
-    left = STOP_USD - a.spent - RESERVE_USD
-    reps = max([r for r in (3, 2, 1) if 6 * N_GAMES * r * c <= left] or [0])
+                            "mean_cost_usd": round(sum(r["metrics"]["cost_usd"] for r in rs) / max(1, len(rs)), 6),
+                            "mean_input_tokens_per_step": round(sum(r["metrics"]["usage"]["input"] for r in rs)
+                                                                / max(1, steps), 1)}
+        fmt = fmt and bool(rs) and adm >= 0.95
+    r20, r50 = rates(by, 20), rates(by, 50)
+    primary = primary_limit(r20, r50)
+    spent = ledger_spent(a.ledger)
+    left = STOP_USD - spent - RESERVE_USD
+    c = cost_per_repeat(by) if all(by.get(arm) for arm in ARMS) else float("inf")
+    reps = max([r for r in (3, 2, 1) if r * c <= left] or [0])
     out.update(within_20=r20, within_50=r50, format_ok=fmt, primary_steps=primary,
-               cost_per_episode_with_safety=round(c, 5), money_left_for_main=round(left, 2), repeats=reps,
-               projected_main_usd=round(6 * N_GAMES * reps * c, 2), passes=bool(fmt and primary and reps >= 1))
+               cost_per_repeat_with_safety=round(c, 4) if math.isfinite(c) else None,
+               study_spent=round(spent, 4), money_left_for_main=round(left, 4), repeats=reps,
+               projected_main_usd=round(reps * c, 4) if math.isfinite(c) else None,
+               passes=bool(fmt and primary and reps >= 1))
     print(json.dumps(out, indent=1))
     return 0 if out["passes"] else 1
 
@@ -311,13 +460,13 @@ def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="place_analysis.py")
     sub = p.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("pilot")
+    s.add_argument("--manifest", required=True)
     s.add_argument("--records", required=True)
-    s.add_argument("--spent", type=float, required=True)
+    s.add_argument("--ledger", required=True)
     s = sub.add_parser("main")
+    s.add_argument("--manifest", required=True)
     s.add_argument("--records", required=True)
     s.add_argument("--out", default=None)
-    s.add_argument("--primary-steps", type=int, choices=(20, 50), required=True,
-                   help="the primary limit written in the issue after the pilot")
     a = p.parse_args(argv)
     return {"pilot": cmd_pilot, "main": cmd_main}[a.cmd](a)
 

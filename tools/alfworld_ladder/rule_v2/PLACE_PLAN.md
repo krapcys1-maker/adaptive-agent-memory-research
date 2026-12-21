@@ -1,6 +1,6 @@
 # Place or procedure: why does a walkthrough help? (plan, fixed before the first episode)
 
-Status: **draft for review**. The sha256 of the frozen version goes into the issue before the pilot.
+Status: **draft for review, round 2**. The sha256 of the frozen version goes into the issue before the pilot.
 
 ## Question
 
@@ -8,14 +8,17 @@ Two expert walkthroughs of similar goals help small models in ALFWorld, also in 
 rooms the memory bank never saw (#499). We do not know why. A walkthrough carries two things:
 
 - **the place**: where the object of its task was found (`take mug 1 from countertop 2`);
-- **the procedure**: the order of the steps (find, take, go to the fridge, cool, go to the target, put).
+- **the rest of the walkthrough**, called "the procedure" below: its steps in order, the commands and the observations
+  (find, take, go to the fridge, cool, go to the target, put). This is more than the order of the steps; the plan does not
+  split order from the other content of the steps.
 
 Earlier runs give partial answers on the 300 RULE-V2 games, whose rooms the bank knows:
 
-- #357 (run by @kangtegong): hiding the place in the same walkthroughs costs Qwen3-4B 13 points and Qwen3.5-9B 5 (equivalent);
-  a wrong place costs Qwen3.5-9B 15 points against a hidden one; walkthroughs with a wrong place still beat filler.
-- #404 (the Qwen3.5-9B run by @kangtegong): a sentence with the usual places added to the task-type rule gains 11–18 points over the rule; the places
-  alone are 21 points below rule plus places on Qwen3.5-9B.
+- #357 (run by @kangtegong): hiding the place in the same walkthroughs costs Qwen3-4B 13 points and Qwen3.5-9B 5
+  (equivalent); a wrong place costs Qwen3.5-9B 15 points against a hidden one; walkthroughs with a wrong place still
+  beat filler.
+- #404 (the Qwen3.5-9B run by @kangtegong): a sentence with the usual places added to the task-type rule gains 11.0
+  points over the rule (two seeds; 13.3 on seed 0); the places alone are 21.0 points below rule plus places.
 - #499: in `valid_unseen`, the gain of matched over random walkthroughs sits in the games whose walkthroughs found the
   object in the right kind of place (hypothesis, not shown causally).
 
@@ -27,13 +30,15 @@ without the place, in rooms the bank never saw. This plan does that.
 - **Games:** the 134 `valid_unseen` games of #499 (`data/unseen_games.json`), all of them.
 - **Walkthroughs:** for each game the two that `retrieved_task` showed in #499 (`data/unseen_blocks.csv`, seed 0). Every
   arm except `none` is built from these same two.
-- **Player:** one OpenAI model through the API (chosen in the pilot, see below). Prompt, game loop, history, action
-  parsing: the V6 loop with the admissible-action list (`rule_agent.episode`, `--prompt v6`), as in #499. Temperature
-  0.7 if the model takes one; for a reasoning model the lowest reasoning effort the API accepts above "none".
-  At most 2,048 output tokens per step.
-- **Steps:** games run up to 50 steps. Primary outcome: **won within 20 steps** (as #499). Within 50: secondary.
+- **Player:** one OpenAI model through the API, chosen in the pilot from a fixed list (below). Prompt, game loop,
+  history, action parsing: the V6 loop with the admissible-action list (`rule_agent.episode`, `--prompt v6`), as in
+  #499. Temperature 0.7 if the model takes one; for a reasoning model the lowest reasoning effort the API accepts above
+  "none". At most 2,048 output tokens per step.
+- **Steps:** games run up to 50 steps. Primary outcome: **won within 20 steps** (as #499), unless the pilot sets 50 by
+  the rule below. The other limit is secondary.
 - **Repeats:** 1 to 3 plays of every game and arm, decided from the pilot cost by the rule below. Repeats differ only
-  in sampling.
+  in sampling. Order: repeat by repeat; inside a repeat the games in a seeded random order, the six arms of a game next
+  to each other in a seeded random order. A stopped run leaves whole repeats behind it.
 
 ### Arms
 
@@ -41,64 +46,88 @@ without the place, in rooms the bank never saw. This plan does that.
 |---|---|---|---|
 | `none` | – | – | nothing |
 | `placebo` | no | no | V6 filler, as long as `full` |
-| `full` | yes | yes | the two walkthroughs (as `retrieved_task` in #499) |
-| `masked` | no | yes | the same walkthroughs; the place where the object was found written as `P`, defined in one line (`loc_masked` of #357) |
-| `places_only` | yes | no | for each walkthrough its task line and one line "The mug was found at countertop 2." No steps. |
-| `stale` | wrong | yes | the same walkthroughs; that place replaced by another receptacle of the walkthrough's room where the bank never finds that object (`loc_stale` of #357) |
+| `full` | yes | yes | the two walkthroughs, exactly as `retrieved_task` in #499 |
+| `masked` | no | yes | the same walkthroughs; the place where the object was found written as `P` (`P1` and `P2` for two different places of one walkthrough, 17 of 134 games), and one line before them: "P, P1 and P2 stand for hidden names of the places where the object was found." |
+| `places_only` | yes | no | for each walkthrough its task line and one line "The mug was found at countertop 2." (two places when it took two objects). No steps. |
+| `stale` | wrong | yes | the same walkthroughs; that place replaced by another receptacle of the walkthrough's room where the bank never finds that object (`loc_stale` of #357; 277 of 290 places at the strictest level, 9 and 4 at the two relaxed levels) |
 
 All blocks except `none` are padded with the V6 filler (filler items first) to the token length of `full` in the same
-game (tiktoken `o200k_base`). Built offline for all 134 games: `placebo`, `masked`, `places_only` within ±1% of `full`;
-`stale` within −1% to +4.1% (it cannot be cut down; 2 of 134 above 3%). The code is `src/place_agent.py`; the rewrite of
-the place is `src/stale_blocks.py` of #357, unchanged.
+game (tiktoken `o200k_base`). A block longer than `full` cannot be padded down. Built offline for all 134 games
+(`place_agent.py blocks`, the file and its sha256 published with the pilot): `placebo` −0.7% to +1.0% of `full`,
+`masked` −1.0% to +2.3%, `places_only` −0.7% to +0.8%, `stale` −1.0% to +4.1% (2 of 134 above 3%). The rewrite of the
+place is `src/stale_blocks.py` of #357, unchanged; `masked` uses its `loc_stale` rewrite with the symbols in place of
+the other receptacle.
 
 "Place" here means only where the object was found. The receptacles of the procedure (fridge, microwave, sink, lamp,
 the target) stay in `masked` and `stale`, and are absent from `places_only` unless they are where the object was found.
+As in #357, only mentions up to the last take of the object are rewritten, and the first observation of a walkthrough
+(the list of everything in its room) stays: it names the place among all the others, without saying which one held the
+object.
+
+Limits of the arms, written now: `full` has no definition line while `masked` has one (+2.3% at most); `places_only` is a
+new format and also loses the observations of the walkthrough, so PROC measures the whole rest of the walkthrough, not
+order alone; the `stale` place is wrong for the walkthrough's room, and only sometimes wrong for the test game's room
+(classes below).
 
 ## Analysis (code before the data: `src/place_analysis.py`)
 
-Unit: the game. For each game and arm, the share of complete repeats won within 20 steps. Only complete repeats count
-(all 134 × 6 episodes of the repeat played). A contrast is the mean over 134 games of the paired difference; its interval
-is the wider of two: games independent (t, 133 df) and games clustered by goal and room (the 47 task folders without the
-trial, t, 46 df).
+Unit: the game. For each game and arm, the share of complete repeats won within the primary limit. Only complete
+repeats count (all 134 × 6 episodes of the repeat played). A contrast is the mean over 134 games of the paired
+difference; its interval is the wider of two: games independent (t, 133 df) and games clustered by goal and room (the
+47 task folders without the trial, t, 46 df). Every decision reads the unrounded values; the report rounds them.
 
-**Gate.** `full − placebo`, 95% interval above 0. If not, the player gets no gain to split: we report the arms and stop
-the reading there.
+**Gate** (95% intervals): `full − none` **and** `full − placebo` both above 0. If not, the player gets no gain to split:
+we report the arms and stop the reading there.
 
-**Two primary contrasts** (97.5% intervals, Bonferroni for two):
+**Three primary contrasts** (97.5% intervals):
 
 - **PLACE = `full − masked`**: what the place adds to the procedure;
-- **PROC = `full − places_only`**: what the procedure adds to the place.
+- **PROC = `full − places_only`**: what the procedure adds to the place;
+- **DOM = `masked − places_only`**: which of the two alone carries more (above 0: the procedure; below 0: the place).
 
 A contrast is "above 0" if the interval's lower end is above 0, "below 0" if its upper end is below 0, else "not shown".
+The reading is the first row that matches:
 
-| PLACE | PROC | Reading |
-|---|---|---|
-| above 0 | not shown | **mainly the place** |
-| not shown | above 0 | **mainly the procedure** |
-| above 0 | above 0 | **both: each adds to the other** |
-| not shown | not shown | **either one is enough** if `masked − placebo` and `places_only − placebo` are both above 0 (95%); else **open** |
-| any below 0 | | reported as found; reading **open** |
+| Condition | Reading |
+|---|---|
+| gate fails | **no gain to split** |
+| PLACE or PROC below 0 | reported as found; **open** |
+| PLACE above 0 and PROC above 0 | **both: each adds to the other** |
+| PLACE above 0 and DOM below 0 | **mainly the place** |
+| PROC above 0 and DOM above 0 | **mainly the procedure** |
+| upper ends of PLACE and PROC both under 10 points, and `masked − placebo` and `places_only − placebo` both above 0 (97.5%) | **either one is enough** |
+| anything else | **open** |
+
+**Power, written now** (from the #499 records: standard error of a paired contrast 0.048 with one repeat, 0.038 with
+two, 0.035 with three). Half-width of a 97.5% interval about 11, 9 and 8 points; smallest effect found 80% of the time
+about 15, 12.5 and 11 points. Smaller effects will mostly stay "not shown", and the reading will then often be **open**.
 
 **Secondary, fixed now, reported with 95% intervals and no verdict:**
 
-1. Shares of the gain: `(masked − placebo) / (full − placebo)` and `(places_only − placebo) / (full − placebo)`, with a
-   bootstrap interval over games (10,000 draws, seed 0).
-2. `stale − masked`: does a wrong place mislead?
-3. PLACE and PROC within the games whose walkthroughs found the object in a kind of place that holds the test game's
-   object at the start (`place_right ≥ 1` in `unseen_blocks.csv`, 98 games) and in the others (36 games). If the place
-   is used, PLACE should be larger in the first group.
-4. Mechanism: the share of episodes whose first `go to` goes to a kind of place that holds the object at the start
-   (`holding` in `unseen_games.json`), per arm.
-5. Failure causes per arm (within 20 steps): never took the object; took it but did not do the step of the task type
-   (cool, heat, clean, lamp); did the step but did not finish.
-6. Every contrast also within 50 steps; per task type; kitchen versus the other three rooms; every arm against `none`.
+1. Shares of the gain `(arm − placebo) / (full − placebo)` for `masked`, `places_only` and `stale`, with a bootstrap
+   interval over families (10,000 draws, seed 0); only if the gate passed and `full − placebo` is above 5 points at its
+   lower end.
+2. `stale − masked` (does a wrong place mislead?) over all games, and separately in the games where `stale` moved a place
+   that holds the test game's object type at the start to one that does not ("misleading" class), and in the others;
+   in both classes also `stale − full`.
+3. PLACE and PROC in the four cells of: some walkthrough is about the same object as the test game (`same_object ≥ 1` in
+   `unseen_blocks.csv`) × some walkthrough found its object in a kind of place that holds the test game's object at the
+   start (`place_right ≥ 1`). Observational: the cells are not randomised.
+4. Mechanism, from the observations of the replay: the share of episodes whose first `go to` the game accepted ("You
+   arrive at") goes to a kind of place that holds the object at the start (`holding` in `unseen_games.json`), per arm;
+   episodes with no such step count as 0.
+5. Failure causes per arm within the primary limit, from the observations of the replay: never took the object (no
+   "You pick up the <object>"); took it but the game never confirmed the step of the task type ("You cool / heat / clean
+   the", "You turn on the"); did the step but did not finish.
+6. Every primary contrast and arm also within the other limit; per task type; kitchen versus the other three rooms;
+   every arm against `none`; share of invalid actions and mean steps per arm; cost.
 
 ## Prediction (before any episode)
 
 From #357, #404 and #499 on Qwen: the procedure carries most of the gain. Expected: PROC above 0; PLACE between 0 and
-+10 points, most likely "not shown"; reading **mainly the procedure** (our probability about 0.55; "both" about 0.30;
-other 0.15). `stale − masked` below 0. PLACE larger where the walkthroughs show the right kind of place. A strong
-general model may lean on the place less than Qwen3-4B did.
++10 points, most likely "not shown"; DOM above 0; reading **mainly the procedure** (our probability about 0.45; "both"
+about 0.25; "open" about 0.25; other 0.05). `stale − masked` below 0, mostly in the misleading class. PLACE larger where
+the walkthroughs show the right kind of place. A strong general model may lean on the place less than Qwen3-4B did.
 
 ## What the result changes
 
@@ -106,46 +135,63 @@ general model may lean on the place less than Qwen3-4B did.
 - The next memory to test: if the procedure carries the gain, short procedural memories (plans, rules) are the way; if
   the place does, a place sentence (as in #404) may replace whole walkthroughs; if both, walkthroughs stay.
 
-Limits, written now: one player from another family than the preprint's Qwen models; four rooms (#499); `places_only`
-is a new format; 134 games give an interval of about ±8 to ±11 points per contrast (from the #499 records: standard
-error 0.048 with one repeat, 0.038 with two, 0.035 with three), so effects under about 11 points may stay "not shown".
+Limits, written now: one player from another family than the preprint's Qwen models; four rooms (#499); the arm limits
+above; the power above.
 
 ## Pilot (before the main run; never on the 134 games)
 
 20 of the 300 RULE-V2 games (fixed draw in `place_agent.py`; their rooms are in the bank, so they never enter the
-analysis), 50 steps, one play each: the first 10 games in all six arms, the other 10 in `none` and `full` only (the floor,
-ceiling and gap checks need more games than the format check). Candidate players, cheapest first: `gpt-6-luna`,
-`gpt-4o-mini`, `gpt-5.4-nano`. A candidate passes when:
+analysis), 50 steps, one play each: the first 10 games in all six arms, the other 10 in `none` and `full` only (80
+episodes). Every prompt and answer of the pilot is kept. Candidate players, cheapest first: `gpt-6-luna`, `gpt-4o-mini`,
+`gpt-5.4-nano` (prices per 1M tokens in `place_agent.py`, OpenAI pricing page read 2026-12-21). No other model may play;
+the runner refuses it.
 
-1. at least 95% of the steps in every arm give an admissible action;
-2. no floor and no ceiling, on the 20 games: `none` wins 15–60% (3 to 12 games), `full` at most 85% (17 games);
-3. a gain to split: `full − none` at least 10 points (2 games) on the 20 games;
-4. no API error left after the retries;
+A candidate passes (`place_analysis.py pilot`) when:
+
+1. all 80 pilot episodes have a record under the candidate's pilot manifest, no other record is mixed in, and every
+   record was replayed in the game with the same result (receipt `<records>.replay.jsonl`);
+2. at least 95% of the steps in every arm give an admissible action;
+3. no floor and no ceiling on the 20 games: `none` wins 3 to 12 games, `full` at most 17;
+4. a gain to split: `full` wins at least 2 games more than `none`;
 5. the cost allows at least one repeat (rule below).
 
-Criteria 2 and 3 are checked first within 20 steps. If they fail only because `none` is under 15% within 20 steps and
-all of them pass within 50 steps, the candidate passes with **50 steps as the primary limit** (20 steps then secondary).
-Otherwise the next candidate is tried. If no candidate passes, there is no main run; the pilot is reported. The player,
-its settings and the primary limit are written into the issue before the first main episode.
+Criteria 3 and 4 are checked within 20 steps. If within 20 steps only the floor fails (`none` under 3 games, criteria 3
+for `full` and 4 hold), and within 50 steps criteria 3 and 4 all hold, the candidate passes with **50 steps as the
+primary limit**. Otherwise the next candidate is tried. If no candidate passes, there is no main run; the pilot is
+reported.
 
-Also in the pilot: two full prompts of every arm are shown in the issue; a person reads 10 random pilot episodes step
-by step (prompt, answer, action, observation) and writes down anything that looks like a fault of the instrument; every
-pilot episode is replayed in the game from its actions and must give the same result. Any fault found stops the main
-run until it is fixed and the pilot repeated.
+Also in the pilot: two full prompts of every arm are shown in the issue (rebuilt from the public code and data, not
+copied from API logs); a person reads 10 random pilot episodes step by step (prompt, answer, action, observation) and
+writes down anything that looks like a fault of the instrument. Any fault found stops the main run until it is fixed and
+the pilot repeated.
+
+## Freezing the run
+
+`place_agent.py freeze` writes a manifest before a run: player and its settings, primary limit, maximum steps, repeats,
+every job, and the sha256 of the runner, this plan, the bank, the game list, the walkthrough table and the agent code.
+The manifest has its own sha256, posted in the issue before the first main episode. `run` refuses a manifest whose files
+changed, a records file holding another manifest's records, and a dry-run manifest writing to a real records file (or
+the other way round). The analysis reads only records of its manifest, refuses dry runs, two successes of one job, and
+records without a replay receipt.
 
 ## Budget and stop
 
-- OpenAI API, for the player in the pilot and the main run: at most **40 USD**. Cost is
-  counted from the token counters of every API response at the prices in `place_agent.py` (OpenAI pricing page, read
-  2026-12-21). The runner starts no new game once the study's spend reaches **38 USD**.
-- **Repeats:** c = mean cost of a pilot episode with memory × 1.2. R = the largest of 3, 2, 1 with
-  804 × R × c ≤ 38 − (spent so far) − 1 (1 USD of margin). If even R = 1 does not fit, no main run.
-- **Compute:** the model runs at OpenAI; the game engine runs locally, at most 4 games at a time, in one pool at low
-  process priority. No GPU.
+- OpenAI API, for the player only, in the pilot and the main run: at most **40 USD** for the whole study, kept in one
+  ledger file that every pilot and main run writes to. Before every HTTP attempt the runner writes a reservation: the
+  most that attempt can cost (prompt length / 2 tokens + 50 at the input price, plus the output limit at the output
+  price). The answer's token counters settle it. An attempt that times out keeps its reservation; an answer without
+  counters is settled at its reservation; an HTTP error answer is settled at 0.
+- No attempt starts once settled spend plus open reservations reach **38 USD**, and none whose reservation would take
+  them past 40 USD. The workers check this before every game and every attempt; a STOP file next to the records stops
+  them the same way. Only one run can hold the ledger at a time. Four workers may each pass the check at the same moment,
+  so the spend can pass 38 USD by at most four reservations (well under 1 USD).
+- **Repeats:** c = 134 × (sum over the six arms of the pilot's mean cost of an episode of that arm) × 1.2. R = the
+  largest of 3, 2, 1 with R × c ≤ 38 − (ledger spend so far) − 1. If even R = 1 does not fit, no main run.
+- **Compute:** the model runs at OpenAI; the game engine runs locally (Linux or WSL: the pool forks), at most 4 games at
+  a time, in one pool at the lowest process priority. No GPU.
 - A run stopped by money or time: only complete repeats count; below one complete repeat, no reading.
 
 ## Who
 
-Maintainer side (krapcys1-maker). The plan is reviewed by a GPT model (at most two rounds) before it is frozen; the
-result is reviewed the same way before it is published. The repeats rule uses the pilot cost; the critic does not
-count against the API budget.
+Maintainer side (krapcys1-maker). The plan is reviewed by a GPT model (at most two rounds, from the maintainer's
+subscription, not from the API budget) before it is frozen; the result is reviewed the same way before it is published.
