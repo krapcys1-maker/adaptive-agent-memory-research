@@ -10,6 +10,8 @@ They come from our first measurements (V3, V4, V5B and V6; updated 22 November 2
 [DIRECTIONS.md](DIRECTIONS.md). Ideas from contributors that nobody has measured yet are in its
 [section 9](DIRECTIONS.md#9-open-ideas-from-contributors).
 
+**Status note, 21 December 2026.** The problems below were written on 22 November, from V3 to V6. Since then P2 (a) has an answer for two models: similar examples led random examples of the same task type by 12.0 points on Qwen3-4B and by 2.0 points (not shown) on Qwen3.5-9B ([README, "Similar or random examples"](../../README.md)). The tasks that are open now, with their state, are on the [status board (#84)](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/84).
+
 Pick one and say so in its issue, or open a new issue with the
 [mechanism proposal](../../.github/ISSUE_TEMPLATE/06-mechanism-proposal.md) template. You can use your own model, your own
 setup and your own idea. A refuted hypothesis is a result. Any one of these, contributed before the cut-off

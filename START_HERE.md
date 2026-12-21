@@ -15,7 +15,7 @@ Does a useful example help more than extra text? We compare agents on the same t
 **In a browser**, [open a CPU-only Codespace](https://codespaces.new/krapcys1-maker/adaptive-agent-memory-research?quickstart=1).
 It installs `requirements-dev.txt` for you. Skip the clone and install steps below and run `python scripts/verify_autolab_packages.py` or `python tasks.py check` directly. GPU cells need your own machine.
 
-Start with [ALFWORLD-LADDER-R4-V6-W2](data/lab/autolab-alfworld-ladder-r4-v6-w2/README.md), the acceptance run for the released memory package (206 games). For the latest lab result, see [Current findings](README.md#current-findings).
+Start with [ALFWORLD-LADDER-R4-V6-W2](data/lab/autolab-alfworld-ladder-r4-v6-w2/README.md), the acceptance run for the released memory package (206 games). The newest results are at the top of the [README](README.md); every published program is in [Current findings](README.md#current-findings).
 
 1. Read the W2 README, including the [caveats](data/lab/autolab-alfworld-ladder-r4-v6-w2/README.md#caveats) and the [process-balance erratum](docs/11-research-laboratory/errata/2026-12-01-alfworld-ladder-r4-v6-w2-process-balance.md).
 2. Open the [per-unit table](data/lab/autolab-alfworld-ladder-r4-v6-w2/per_unit.csv) next to it.

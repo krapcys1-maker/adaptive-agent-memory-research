@@ -63,7 +63,7 @@ Studies of the chart above, in percentage points, with plain paired 95% interval
 | Same model, step limit and scoring? | Yes, within each study. The limits themselves were tight for Claude Haiku, which favours anything that saves steps. See the last column above. |
 | Strong baseline? | **Partly.** A short rule is our strongest simple rival. With the whole game to play, the lead of examples over it was not established for Qwen3-4B. We have not tested our package against other memory systems. |
 | Every attempt reported? | Every study of our automated lab that reached its planned analysis is on this page, also those without a gain. Small pilots used to set up studies have no package here. V5B stopped at 201 games as its rule allowed; 95 runs of 24 further games had already started and are not in its table. In our unpublished logs of those runs, memory solved 16 of 24, placebo 11 of 24, wrong-task examples 13 of 24 and no memory 11 of 23 (one game was never played). |
-| Other models and tasks? | **Partly.** Three main models and three game environments. Several studies share games, and only one full study was run by someone else on their own computer. |
+| Other models and tasks? | **Partly.** Three main models and three game environments. Several studies share games. @kangtegong ran several full studies on their own computers (RULE-V2 on Qwen3.5-9B, similar or random examples, outdated places, usual places); the others were run by the lab. |
 
 <details>
 <summary><strong>Before you cite the chart</strong> · shared games, filler length, TextCraft intervals</summary>
@@ -213,7 +213,7 @@ Retrieved solutions of similar tasks scored **+25.0 points** against placebo (re
 
 ## How we work: the ladder
 
-In [ALFWorld](https://github.com/alfworld/alfworld) the agent finds, moves, cleans, heats or cools objects. In TextCraft it makes items from recipes. We run Qwen3-4B locally and Claude Haiku 5.5 through its API.
+In [ALFWorld](https://github.com/alfworld/alfworld) the agent finds, moves, cleans, heats or cools objects. In TextCraft it makes items from recipes. We run Qwen3-4B and Qwen3.5-9B locally and Claude Haiku 5.5 through its API.
 
 We change how the agent gets examples while keeping the games, model and budget fixed within each comparison. Most published memory experiments select examples **by task**.
 
@@ -226,7 +226,7 @@ We change how the agent gets examples while keeping the games, model and budget 
 
 </details>
 
-We write decision rules before measuring, retain run fingerprints and keep ALFWorld's `valid_unseen` split for a final confirmation.
+We write decision rules before measuring, retain run fingerprints and used ALFWorld's `valid_unseen` split once, for a confirmation whose plan and prediction were frozen before the first game ([plan](tools/alfworld_ladder/rule_v2/UNSEEN_PLAN.md)).
 [See what the public files let you verify](REPRODUCE.md#the-autolab-result-packages-recompute-the-published-numbers-from-the-package-alone).
 
 ## Open problems
@@ -248,7 +248,7 @@ It depends on the model, and we do not know why. On the same 300 ALFWorld games,
 <details>
 <summary>Do these results hold for another open model family?</summary>
 
-The published ALFWorld and TextCraft runs use two Qwen models and, through an API, Claude Haiku 5.5. A Gemma, Llama or Mistral run is missing. [The frozen plan](tools/alfworld_ladder/rule_v2/CONFIRM_PLAN.md) · [What two Qwen models did](data/lab/alfworld-confirm-285-qwen35-9b/README.md)
+The published ALFWorld and TextCraft runs use two Qwen models and, through an API, Claude Haiku 5.5. A Gemma, Llama or Mistral run is missing ([task #463](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/463)). [The frozen plan](tools/alfworld_ladder/rule_v2/CONFIRM_PLAN.md) · [What two Qwen models did](data/lab/alfworld-confirm-285-qwen35-9b/README.md)
 
 </details>
 
@@ -260,9 +260,16 @@ Two runs are done. In ALFWorld a wrong place in the walkthrough cost Qwen3.5-9B 
 </details>
 
 <details>
+<summary>Does an example teach the place to look, or something else?</summary>
+
+In RULE-V2 on Qwen3.5-9B (300 games), examples won 39 more games than the rule where a shown walkthrough pointed to the right kind of place, and 2 more elsewhere (Qwen3-4B: 40 and 7). On `valid_unseen`, where neither shown example starts in the right kind of place, the lead over random examples of the same type disappears. Both splits were chosen after seeing the data, so the cause is not shown. A test on the same game with the right and with a wrong place, planned on a CPU first, is task [#498](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/498). Background: [#465](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/465) · [Wrong places in ALFWorld, by @kangtegong](data/contrib/stale357-kangtegong-2026-12/README.md)
+
+</details>
+
+<details>
 <summary>Can the best method hold up on reserved tasks?</summary>
 
-ALFWorld's `valid_unseen` games are kept for one final confirmation, with the decision rule fixed before the first game. [Where this stands](ROADMAP.md)
+Once: on 134 `valid_unseen` games in four rooms the memory bank never saw, matching examples beat no memory on both models, with the plan and the prediction frozen before the games were opened ([Qwen3.5-9B](data/lab/alfworld-unseen-134-qwen35-9b/README.md), [Qwen3-4B](data/lab/alfworld-unseen-134-qwen3-4b/README.md), [plan](tools/alfworld_ladder/rule_v2/UNSEEN_PLAN.md)). Open: whether this holds in rooms beyond these four, and with games no study has used; [#163](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/163) tracks which games each study has used. [Where this stands](ROADMAP.md)
 
 </details>
 
