@@ -150,7 +150,7 @@ def fake_records(rates: dict, repeats=2, seed=1, drop=None):
 def run_main(tmp_path, recs, capsys):
     f = tmp_path / "r.jsonl"
     f.write_text("".join(json.dumps(x) + "\n" for x in recs), encoding="utf-8")
-    AN.main(["main", "--records", str(f)])
+    AN.main(["main", "--records", str(f), "--primary-steps", "20"])
     return json.loads(capsys.readouterr().out)
 
 
@@ -190,3 +190,47 @@ def test_failure_causes():
     rec["actions"] = ["go to desk 1", "take cup 1 from desk 1"]
     assert AN.failure(rec, "mug", "pick_cool_then_place_in_recep") == "never took the object"
     assert AN.first_goto_right({"actions": ["look", "go to countertop 2"]}, {"countertop"}) == 1
+
+
+def test_pilot_games_mix_types_and_stay_outside_the_134():
+    tasks = P.pilot_tasks()
+    assert len(tasks) == 20 and len(set(tasks)) == 20
+    assert not set(tasks) & {g["task"] for g in P.unseen_games()}
+    assert len({t.split("/")[1].split("-")[0] for t in tasks[:P.PILOT_ALL_ARMS]}) >= 4
+    jobs = P.pilot_jobs()
+    assert len(jobs) == 10 * 6 + 10 * 2 and len({P.key(j) for j in jobs}) == len(jobs)
+
+
+def pilot_recs(none_w, full_w, steps_won=5):
+    out = []
+    for i, t in enumerate(P.pilot_tasks()):
+        for arm in (AN.ARMS if i < 10 else ("none", "full")):
+            won = {"none": i < none_w, "full": i < full_w}.get(arm, False)
+            out.append({"unit": f"pilot1~{t}", "arm": arm, "repeat": 1, "actions": [],
+                        "metrics": {"won": won, "won_step": steps_won if won else None, "invalid_actions": 0,
+                                    "steps": 10, "cost_usd": 0.01, "usage": {"input": 1000}}})
+    return out
+
+
+@pytest.mark.parametrize("none_w,full_w,steps,primary", [
+    (6, 12, 5, 20),          # 30% / 60%: passes within 20 steps
+    (1, 12, 5, None),        # floor at 20 and at 50 (won at step 5): fails
+    (1, 12, 30, None),       # won at step 30: under the floor within 20, and within 50 none is still 1 of 20
+    (6, 18, 5, None),        # full 90%: ceiling
+    (6, 7, 5, None),         # gap 5 points
+])
+def test_pilot_rule(tmp_path, capsys, none_w, full_w, steps, primary):
+    f = tmp_path / "p.jsonl"
+    f.write_text("".join(json.dumps(x) + "\n" for x in pilot_recs(none_w, full_w, steps)), encoding="utf-8")
+    code = AN.main(["pilot", "--records", str(f), "--spent", "0"])
+    out = json.loads(capsys.readouterr().out)
+    assert out["primary_steps"] == primary
+    assert (code == 0) == (primary is not None)
+
+
+def test_pilot_switches_to_50_steps_only_from_the_floor(tmp_path, capsys):
+    recs = pilot_recs(6, 12, 30)        # every win at step 30: nothing within 20, 30% / 60% within 50
+    f = tmp_path / "p.jsonl"
+    f.write_text("".join(json.dumps(x) + "\n" for x in recs), encoding="utf-8")
+    AN.main(["pilot", "--records", str(f), "--spent", "0"])
+    assert json.loads(capsys.readouterr().out)["primary_steps"] == 50

@@ -12,9 +12,9 @@ rooms the memory bank never saw (#499). We do not know why. A walkthrough carrie
 
 Earlier runs give partial answers on the 300 RULE-V2 games, whose rooms the bank knows:
 
-- #357 (@kangtegong): hiding the place in the same walkthroughs costs Qwen3-4B 13 points and Qwen3.5-9B 5 (equivalent);
+- #357 (run by @kangtegong): hiding the place in the same walkthroughs costs Qwen3-4B 13 points and Qwen3.5-9B 5 (equivalent);
   a wrong place costs Qwen3.5-9B 15 points against a hidden one; walkthroughs with a wrong place still beat filler.
-- #404: a sentence with the usual places added to the task-type rule gains 11–18 points over the rule; the places
+- #404 (the Qwen3.5-9B run by @kangtegong): a sentence with the usual places added to the task-type rule gains 11–18 points over the rule; the places
   alone are 21 points below rule plus places on Qwen3.5-9B.
 - #499: in `valid_unseen`, the gain of matched over random walkthroughs sits in the games whose walkthroughs found the
   object in the right kind of place (hypothesis, not shown causally).
@@ -112,14 +112,21 @@ error 0.048 with one repeat, 0.038 with two, 0.035 with three), so effects under
 
 ## Pilot (before the main run; never on the 134 games)
 
-10 of the 300 RULE-V2 games (fixed draw in `place_agent.py`), all six arms, one play each, 50 steps.
-Candidate players, cheapest first: `gpt-6-luna`, `gpt-4o-mini`, `gpt-5.4-nano`. The first one that passes all of these
-is the player:
+20 of the 300 RULE-V2 games (fixed draw in `place_agent.py`; their rooms are in the bank, so they never enter the
+analysis), 50 steps, one play each: the first 10 games in all six arms, the other 10 in `none` and `full` only (the floor,
+ceiling and gap checks need more games than the format check). Candidate players, cheapest first: `gpt-6-luna`,
+`gpt-4o-mini`, `gpt-5.4-nano`. A candidate passes when:
 
 1. at least 95% of the steps in every arm give an admissible action;
-2. `none` wins at least 1 and at most 8 of the 10 games within 20 steps (no floor, no ceiling);
-3. no API error left after the retries;
-4. the cost allows at least one repeat (rule below).
+2. no floor and no ceiling, on the 20 games: `none` wins 15–60% (3 to 12 games), `full` at most 85% (17 games);
+3. a gain to split: `full − none` at least 10 points (2 games) on the 20 games;
+4. no API error left after the retries;
+5. the cost allows at least one repeat (rule below).
+
+Criteria 2 and 3 are checked first within 20 steps. If they fail only because `none` is under 15% within 20 steps and
+all of them pass within 50 steps, the candidate passes with **50 steps as the primary limit** (20 steps then secondary).
+Otherwise the next candidate is tried. If no candidate passes, there is no main run; the pilot is reported. The player,
+its settings and the primary limit are written into the issue before the first main episode.
 
 Also in the pilot: two full prompts of every arm are shown in the issue; a person reads 10 random pilot episodes step
 by step (prompt, answer, action, observation) and writes down anything that looks like a fault of the instrument; every
@@ -128,16 +135,17 @@ run until it is fixed and the pilot repeated.
 
 ## Budget and stop
 
-- OpenAI, for the whole study (critic of the plan, pilot, main run, critic of the result): at most **40 USD**. Cost is
+- OpenAI API, for the player in the pilot and the main run: at most **40 USD**. Cost is
   counted from the token counters of every API response at the prices in `place_agent.py` (OpenAI pricing page, read
   2026-12-21). The runner starts no new game once the study's spend reaches **38 USD**.
 - **Repeats:** c = mean cost of a pilot episode with memory × 1.2. R = the largest of 3, 2, 1 with
-  804 × R × c ≤ 38 − (spent so far) − 3 (the 3 USD keep the result review). If even R = 1 does not fit, no main run.
-- **Compute:** the model runs at OpenAI; the game engine runs locally, at most 4 games at a time, at low process
-  priority. No GPU.
+  804 × R × c ≤ 38 − (spent so far) − 1 (1 USD of margin). If even R = 1 does not fit, no main run.
+- **Compute:** the model runs at OpenAI; the game engine runs locally, at most 4 games at a time, in one pool at low
+  process priority. No GPU.
 - A run stopped by money or time: only complete repeats count; below one complete repeat, no reading.
 
 ## Who
 
 Maintainer side (krapcys1-maker). The plan is reviewed by a GPT model (at most two rounds) before it is frozen; the
-result is reviewed the same way before it is published.
+result is reviewed the same way before it is published. The repeats rule uses the pilot cost; the critic does not
+count against the API budget.

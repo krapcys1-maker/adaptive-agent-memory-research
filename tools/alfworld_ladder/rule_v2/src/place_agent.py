@@ -67,7 +67,8 @@ ARMS = ("none", "placebo", "full", "masked", "stale", "places_only")
 DATA = os.path.join(R.RULE_V2, "data")
 GAMES = os.path.join(DATA, "unseen_games.json")
 TABLE = os.path.join(DATA, "unseen_blocks.csv")
-PILOT_GAMES = 10                                   # RULE-V2 games (rooms the bank knows), never the 134 test games
+PILOT_GAMES = 20                                   # RULE-V2 games (rooms the bank knows), never the 134 test games
+PILOT_ALL_ARMS = 10                                # the first 10 in all arms, the other 10 in `none` and `full` only
 SEED = 0                                           # the walkthrough pair and the stale draw, as in #499 and #357
 T_STAR, MAX_STEPS = 20, 50
 # USD per 1M tokens (input, cached input, output), https://developers.openai.com/api/docs/pricing, read 2026-12-21.
@@ -124,7 +125,7 @@ def pilot_tasks() -> list:
     """PILOT_GAMES of the 300 RULE-V2 games, drawn with a fixed seed. Their rooms are in the bank; they only test the
     format, the cost and the blocks, and never enter the analysis."""
     tasks = sorted(R.units())
-    return sorted(random.Random(A._h(PROGRAM, "pilot")).sample(tasks, PILOT_GAMES))
+    return random.Random(A._h(PROGRAM, "pilot")).sample(tasks, PILOT_GAMES)        # in draw order: types mixed
 
 
 def shown(task: str, goal: str) -> list:
@@ -360,6 +361,17 @@ def tasks_of(which: str) -> list:
     raise ValueError("games: unseen or pilot")
 
 
+def pilot_jobs() -> list:
+    """One play: the first PILOT_ALL_ARMS pilot games in all arms, the others in `none` and `full`, arms of a game together."""
+    rng = random.Random(A._h(PROGRAM, "pilot", "order"))
+    out = []
+    for i, t in enumerate(pilot_tasks()):
+        arms = list(ARMS if i < PILOT_ALL_ARMS else ("none", "full"))
+        rng.shuffle(arms)
+        out += [{"unit": f"pilot1~{t}", "task": t, "arm": a, "seed": SEED, "repeat": 1} for a in arms]
+    return out
+
+
 def jobs_for(tasks: list, repeats: int, prefix: str) -> list:
     """Repeat by repeat; within a repeat the games in a seeded random order, the six arms of a game next to each other
     in a seeded random order. A stopped run therefore leaves whole repeats behind it."""
@@ -403,7 +415,7 @@ def cmd_blocks(a) -> int:
 
 
 def cmd_batch(a) -> int:
-    jobs = jobs_for(tasks_of(a.games), a.repeats, "pp" if a.games == "unseen" else "pilot")
+    jobs = jobs_for(tasks_of(a.games), a.repeats, "pp") if a.games == "unseen" else pilot_jobs()
     with open(a.out, "w", encoding="utf-8", newline="\n") as f:
         f.writelines(json.dumps(j) + "\n" for j in jobs)
     print(f"{len(jobs)} jobs -> {a.out}, sha256 {R.sha256(a.out)}")
