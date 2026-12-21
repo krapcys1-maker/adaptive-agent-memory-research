@@ -1,0 +1,413 @@
+{
+ "stopped": null,
+ "runs": {
+  "qwen3-4b": {
+   "repeats_counted": 3,
+   "given_up": 0,
+   "never_finished": 0
+  },
+  "qwen3.5-9b": {
+   "repeats_counted": 3,
+   "given_up": 0,
+   "never_finished": 0
+  }
+ },
+ "test": {
+  "n": 134,
+  "games_examples_needed": 44,
+  "lead_examples_needed": 0.2348,
+  "lead_elsewhere": 0.0352,
+  "diff": 0.1997,
+  "ci": [
+   0.0604,
+   0.339
+  ],
+  "sign": 1,
+  "verdict": "the prediction holds"
+ },
+ "inside_the_rooms_of_the_needed_types": {
+  "n": 77,
+  "games_examples_needed": 44,
+  "lead_examples_needed": 0.2348,
+  "lead_elsewhere": -0.0354,
+  "diff": 0.2702,
+  "ci": [
+   0.0726,
+   0.4678
+  ],
+  "sign": 1
+ },
+ "checks": {
+  "without games whose object starts in two places": {
+   "n": 120,
+   "games_examples_needed": 34,
+   "lead_examples_needed": 0.2745,
+   "lead_elsewhere": 0.0388,
+   "diff": 0.2358,
+   "ci": [
+    0.0847,
+    0.3868
+   ],
+   "sign": 1
+  },
+  "without games shown a walkthrough that won without the last move": {
+   "n": 116,
+   "games_examples_needed": 35,
+   "lead_examples_needed": 0.281,
+   "lead_elsewhere": 0.0432,
+   "diff": 0.2377,
+   "ci": [
+    0.0913,
+    0.3842
+   ],
+   "sign": 1
+  },
+  "without both": {
+   "n": 109,
+   "games_examples_needed": 29,
+   "lead_examples_needed": 0.3276,
+   "lead_elsewhere": 0.0437,
+   "diff": 0.2838,
+   "ci": [
+    0.1401,
+    0.4276
+   ],
+   "sign": 1
+  }
+ },
+ "each_model_alone": {
+  "qwen3-4b": {
+   "n": 134,
+   "games_examples_needed": 44,
+   "lead_examples_needed": 0.1894,
+   "lead_elsewhere": 0.0074,
+   "diff": 0.182,
+   "ci": [
+    0.0148,
+    0.3492
+   ],
+   "sign": 1
+  },
+  "qwen3.5-9b": {
+   "n": 134,
+   "games_examples_needed": 44,
+   "lead_examples_needed": 0.2803,
+   "lead_elsewhere": 0.063,
+   "diff": 0.2173,
+   "ci": [
+    0.0472,
+    0.3875
+   ],
+   "sign": 1
+  }
+ },
+ "within_50_steps": {
+  "n": 134,
+  "games_examples_needed": 44,
+  "lead_examples_needed": 0.0189,
+  "lead_elsewhere": 0.0,
+  "diff": 0.0189,
+  "ci": [
+   -0.106,
+   0.1438
+  ],
+  "sign": 0,
+  "each_model_alone": {
+   "qwen3-4b": {
+    "n": 134,
+    "games_examples_needed": 44,
+    "lead_examples_needed": -0.0682,
+    "lead_elsewhere": -0.0333,
+    "diff": -0.0348,
+    "ci": [
+     -0.1885,
+     0.1188
+    ],
+    "sign": 0
+   },
+   "qwen3.5-9b": {
+    "n": 134,
+    "games_examples_needed": 44,
+    "lead_examples_needed": 0.1061,
+    "lead_elsewhere": 0.0333,
+    "diff": 0.0727,
+    "ci": [
+     -0.0901,
+     0.2356
+    ],
+    "sign": 0
+   }
+  }
+ },
+ "gains": {
+  "qwen3-4b, 20 steps": {
+   "larger gain predicted": {
+    "type_rule": 0.4091,
+    "retrieved_task": 0.5985,
+    "gain": 0.1894,
+    "share_of_the_room_left": 0.3205
+   },
+   "smaller gain predicted": {
+    "type_rule": 0.437,
+    "retrieved_task": 0.4444,
+    "gain": 0.0074,
+    "share_of_the_room_left": 0.0132
+   }
+  },
+  "qwen3.5-9b, 20 steps": {
+   "larger gain predicted": {
+    "type_rule": 0.2803,
+    "retrieved_task": 0.5606,
+    "gain": 0.2803,
+    "share_of_the_room_left": 0.3895
+   },
+   "smaller gain predicted": {
+    "type_rule": 0.663,
+    "retrieved_task": 0.7259,
+    "gain": 0.063,
+    "share_of_the_room_left": 0.1868
+   }
+  },
+  "qwen3-4b, 50 steps": {
+   "larger gain predicted": {
+    "type_rule": 0.8258,
+    "retrieved_task": 0.7576,
+    "gain": -0.0682,
+    "share_of_the_room_left": -0.3913
+   },
+   "smaller gain predicted": {
+    "type_rule": 0.6593,
+    "retrieved_task": 0.6259,
+    "gain": -0.0333,
+    "share_of_the_room_left": -0.0978
+   }
+  },
+  "qwen3.5-9b, 50 steps": {
+   "larger gain predicted": {
+    "type_rule": 0.5455,
+    "retrieved_task": 0.6515,
+    "gain": 0.1061,
+    "share_of_the_room_left": 0.2333
+   },
+   "smaller gain predicted": {
+    "type_rule": 0.837,
+    "retrieved_task": 0.8704,
+    "gain": 0.0333,
+    "share_of_the_room_left": 0.2045
+   }
+  }
+ },
+ "cells": [
+  {
+   "model": "qwen3-4b",
+   "type": "look_at_obj_in_light",
+   "games": 18,
+   "predicted": "type_rule",
+   "observed": "type_rule",
+   "same": true,
+   "none": 0.2407,
+   "type_rule": 0.5741,
+   "retrieved_task": 0.5741
+  },
+  {
+   "model": "qwen3-4b",
+   "type": "pick_and_place_simple",
+   "games": 24,
+   "predicted": "none",
+   "observed": "retrieved_task",
+   "same": false,
+   "none": 0.5556,
+   "type_rule": 0.5694,
+   "retrieved_task": 0.7361
+  },
+  {
+   "model": "qwen3-4b",
+   "type": "pick_clean_then_place_in_recep",
+   "games": 31,
+   "predicted": "type_rule",
+   "observed": "type_rule",
+   "same": true,
+   "none": 0.2581,
+   "type_rule": 0.4731,
+   "retrieved_task": 0.3333
+  },
+  {
+   "model": "qwen3-4b",
+   "type": "pick_cool_then_place_in_recep",
+   "games": 21,
+   "predicted": "retrieved_task",
+   "observed": "retrieved_task",
+   "same": true,
+   "none": 0.2222,
+   "type_rule": 0.4127,
+   "retrieved_task": 0.619
+  },
+  {
+   "model": "qwen3-4b",
+   "type": "pick_heat_then_place_in_recep",
+   "games": 23,
+   "predicted": "retrieved_task",
+   "observed": "retrieved_task",
+   "same": true,
+   "none": 0.3333,
+   "type_rule": 0.4058,
+   "retrieved_task": 0.5797
+  },
+  {
+   "model": "qwen3-4b",
+   "type": "pick_two_obj_and_place",
+   "games": 17,
+   "predicted": "none",
+   "observed": "none",
+   "same": true,
+   "none": 0.0392,
+   "type_rule": 0.0392,
+   "retrieved_task": 0.098
+  },
+  {
+   "model": "qwen3.5-9b",
+   "type": "look_at_obj_in_light",
+   "games": 18,
+   "predicted": "retrieved_task",
+   "observed": "none",
+   "same": false,
+   "none": 0.8148,
+   "type_rule": 0.7778,
+   "retrieved_task": 0.9074
+  },
+  {
+   "model": "qwen3.5-9b",
+   "type": "pick_and_place_simple",
+   "games": 24,
+   "predicted": "none",
+   "observed": "none",
+   "same": true,
+   "none": 0.7917,
+   "type_rule": 0.7778,
+   "retrieved_task": 0.8056
+  },
+  {
+   "model": "qwen3.5-9b",
+   "type": "pick_clean_then_place_in_recep",
+   "games": 31,
+   "predicted": "type_rule",
+   "observed": "type_rule",
+   "same": true,
+   "none": 0.2151,
+   "type_rule": 0.5269,
+   "retrieved_task": 0.5054
+  },
+  {
+   "model": "qwen3.5-9b",
+   "type": "pick_cool_then_place_in_recep",
+   "games": 21,
+   "predicted": "retrieved_task",
+   "observed": "retrieved_task",
+   "same": true,
+   "none": 0.0159,
+   "type_rule": 0.4286,
+   "retrieved_task": 0.5873
+  },
+  {
+   "model": "qwen3.5-9b",
+   "type": "pick_heat_then_place_in_recep",
+   "games": 23,
+   "predicted": "retrieved_task",
+   "observed": "retrieved_task",
+   "same": true,
+   "none": 0.0,
+   "type_rule": 0.1449,
+   "retrieved_task": 0.5362
+  },
+  {
+   "model": "qwen3.5-9b",
+   "type": "pick_two_obj_and_place",
+   "games": 17,
+   "predicted": "retrieved_task",
+   "observed": "retrieved_task",
+   "same": true,
+   "none": 0.549,
+   "type_rule": 0.6275,
+   "retrieved_task": 0.8235
+  }
+ ],
+ "policy": {
+  "qwen3-4b": {
+   "predicted help minus always none": {
+    "n": 134,
+    "diff": 0.199,
+    "ci": [
+     0.1235,
+     0.2746
+    ],
+    "sign": 1,
+    "better": 47,
+    "worse": 8,
+    "goals_and_rooms": 47
+   },
+   "predicted help minus always type_rule": {
+    "n": 134,
+    "diff": 0.0597,
+    "ci": [
+     0.0068,
+     0.1126
+    ],
+    "sign": 1,
+    "better": 20,
+    "worse": 11,
+    "goals_and_rooms": 47
+   },
+   "predicted help minus always retrieved_task": {
+    "n": 134,
+    "diff": -0.0075,
+    "ci": [
+     -0.0949,
+     0.08
+    ],
+    "sign": 0,
+    "better": 22,
+    "worse": 23,
+    "goals_and_rooms": 47
+   }
+  },
+  "qwen3.5-9b": {
+   "predicted help minus always none": {
+    "n": 134,
+    "diff": 0.301,
+    "ci": [
+     0.2114,
+     0.3906
+    ],
+    "sign": 1,
+    "better": 58,
+    "worse": 4,
+    "goals_and_rooms": 47
+   },
+   "predicted help minus always type_rule": {
+    "n": 134,
+    "diff": 0.1368,
+    "ci": [
+     0.0634,
+     0.2102
+    ],
+    "sign": 1,
+    "better": 36,
+    "worse": 8,
+    "goals_and_rooms": 47
+   },
+   "predicted help minus always retrieved_task": {
+    "n": 134,
+    "diff": 0.0025,
+    "ci": [
+     -0.0361,
+     0.0411
+    ],
+    "sign": 0,
+    "better": 11,
+    "worse": 13,
+    "goals_and_rooms": 47
+   }
+  }
+ },
+ "cells_same": 10
+}
