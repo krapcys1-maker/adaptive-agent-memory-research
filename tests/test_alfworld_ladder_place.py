@@ -740,6 +740,10 @@ def test_records_are_carried_only_between_manifests_that_differ_in_the_runner():
         P.carry_records(old, [dict(rec, manifest_sha256="X")], new)
     with pytest.raises(ValueError):
         P.carry_records(old, [rec, rec], new)
+    third = dict(new, runner_sha256="c", sha256="THIRD")           # carried twice: where it was played stays
+    again = P.carry_records(new, out, third)
+    assert again[0]["manifest_sha256"] == "THIRD"
+    assert again[0]["carried"] == {"manifest_sha256": "OLD", "runner_sha256": "a"}
 
 
 # --- no stop for one game ------------------------------------------------------------------------------------------

@@ -1073,8 +1073,10 @@ def carry_records(old_doc: dict, old_records: list, new_doc: dict) -> list:
             raise ValueError(f"a record of another manifest: {key(r)}")
         # the runner that played it is the old manifest's (checked when the run started); metrics.runner_sha256 is the
         # file on disk when the record was written, which can differ if the file was edited while the run went on
+        # a record carried before keeps where it was played (the first manifest and runner), not the last stop
         r = dict(r, manifest_sha256=new_doc["sha256"],
-                 carried={"manifest_sha256": old_doc["sha256"], "runner_sha256": old_doc["runner_sha256"]})
+                 carried=r.get("carried") or {"manifest_sha256": old_doc["sha256"],
+                                              "runner_sha256": old_doc["runner_sha256"]})
         out.append(r)
     if len({key(r) for r in out}) != len(out):
         raise ValueError("two successes of one job")
