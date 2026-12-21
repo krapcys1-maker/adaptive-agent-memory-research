@@ -224,7 +224,9 @@ arms. The runner finishes a repeat (every job with a record) before it starts th
 ## Extra question: does the form of a walkthrough help without its content? (added 2026-12-21)
 
 Added while the main run was playing, before any result of the main run was computed or read (only the pilot and a
-manual check of single pilot episodes had been read). The main run, its manifest and its analysis are not changed.
+manual check of single pilot episodes had been read). The main run, its manifest and its analysis are not changed:
+the main manifest carries the plan, runner and analysis as they were before this section, so the main run is finished,
+resumed, replayed and analysed only from that version (commit `989881d`), never from a checkout with this section.
 
 **Why.** Studies disagree on what a block without content does. In one, an empty skill scaffold raised the mean score
 by 19.84 points while the real skill raised it by 4.05 and an unrelated skill by 1.52 (arXiv 2607.09711, a 4-task
@@ -237,13 +239,16 @@ headers, the task line, each step's `[Observation k: '…', Action k: '…']` an
 brackets, quotes, numbering and order, and every field holds `...` marks, one per token of the text it replaces
 (`src/place_agent.py`, `skeleton_text`). No task, object, place, command or observation word is left. Two things of
 the walkthroughs remain and are part of the form: the number of steps and the size of each field. Over the 134 games
-the block is 0.9% to 1.9% longer than `full` (counted with o200k); without the emptying it is `full` byte for byte.
+the block is 0.9% to 1.9% longer than `full` (counted with o200k); without the emptying it is `full` byte for byte
+(`place_agent.py blocks --extra` writes the 134 skeleton blocks; a test checks both facts on all 134 games).
 
 **Runs.** Its own manifest (`freeze --games skeleton`), made from the same pilot decision as the main run: the same
 player and settings, 20 steps, 3 repeats, the 134 games, the same games' units (`pp<repeat>~<task>`) so that each
-skeleton game pairs with the same game and repeat of the main run, and the same study ledger and stop line. It starts
-only after the main run has a record for every job. Cost at the main run's rate so far (about 0.003 to 0.0045 USD an
-episode): about 2 USD for 402 episodes with the 1.2 safety factor, inside the 38 USD line together with the main run.
+skeleton game pairs with the same game and repeat of the main run, and the same study ledger and stop line. The
+skeleton manifest names the main manifest it was made with, and its run is refused while any job of that main run has
+no record. Cost at the main run's rate so far (0.0013 USD an episode for `full` up to 0.0044 for `placebo`, which is
+the most expensive arm): at most about 2.2 USD for 402 episodes with the 1.2 safety factor, inside the 38 USD line
+together with the main run.
 
 **Analysis** (`place_analysis.py skeleton`, written before the data). Only repeats complete in both runs; per game the
 mean over them; the wider of the t and family-clustered intervals, at 95%:
@@ -251,17 +256,34 @@ mean over them; the wider of the t and family-clustered intervals, at 95%:
 - `skeleton − none` and `skeleton − placebo`: does the form help on its own;
 - `full − skeleton`: does the content add to the form.
 
-Reading, fixed now: **form alone helps** when `skeleton − placebo` is above 0; **no sign that form alone helps** when
-it is not and the upper ends of both `skeleton − none` and `skeleton − placebo` are under 10 points; **open**
-otherwise. A second sentence says whether `full − skeleton` is above 0. The same numbers within 50 steps and by task
-type are reported as description only.
+Reading, fixed now (the first version was changed after review, before any skeleton episode, see below):
+
+- **form alone helps**: `skeleton − none` and `skeleton − placebo` both above 0;
+- **the skeleton beats filler but not the empty prompt** (or **the empty prompt but not filler**): form not shown to
+  help; this row exists because filler can cost points against no block (the published result above is a gain over
+  no block);
+- **no sign that form alone helps**: neither above 0, and both upper ends under 10 points;
+- **open**: otherwise.
+
+A second sentence says whether `full − skeleton` is above 0. Only repeats complete in both runs are read; until every
+repeat of both runs is complete the reading is printed as INTERIM. The analysis refuses two manifests that differ in
+anything the episodes depend on (player, limits, repeats, pilot decision, ledger, games, bank, prompt and game loop,
+filler, stale blocks); the runner, plan and analysis digests differ by necessity. The same numbers within 50 steps and
+by task type are reported as description only.
 
 **Prediction (before any skeleton episode).** No sign that form alone helps: about 0.55; open: about 0.30; form alone
 helps: about 0.15. `full − skeleton` above 0: about 0.85.
 
 **Limits.** The skeleton episodes are played after the main run, not mixed with it, so a change of the player's
 service between the two runs would show as a difference; the `none` and `placebo` games of the main run are the
-comparison. One skeleton shape is tested; other forms of emptying (shorter fields, no step lines) are not.
+comparison. One skeleton shape is tested; other forms of emptying (shorter fields, no step lines) are not. The field
+sizes carry a little of the procedure: an action's length hints at its kind (`go to shelf 2` is about 4 marks,
+`take mug 1 from shelf 2` about 7), and the number of steps follows the task type. A positive result therefore cannot
+separate the layout from this length-coded trace of the procedure.
+
+**Review.** One review round of this section and its code (2026-12-21): no critical point, two important ones, both
+fixed before any skeleton episode: the reading now needs the skeleton above both `none` and `placebo` for "form alone
+helps" (it first needed only `placebo`), and the new test no longer calls the real tokenizer.
 
 ## Who
 

@@ -12,6 +12,7 @@ the player is an OpenAI model called through the API, and four of the six arms r
   places of one walkthrough), with one line that says so (`loc_masked` of #357, with distinct symbols).
 - `stale`: the same walkthroughs, that place replaced by another receptacle of the walkthrough's room (`loc_stale` of #357).
 - `places_only`: for each walkthrough its task line and the place where its object was found, no steps.
+- `skeleton` (extra question, its own manifest after the main run): the `full` block with every field emptied.
 
 Every block except `none` is padded with the V6 filler (filler first) to the token length of the `full` block of the
 same game (tiktoken `o200k_base`). A block longer than `full` cannot be padded down; its length difference is recorded.
@@ -22,6 +23,10 @@ same game (tiktoken `o200k_base`). A block longer than `full` cannot be padded d
     python place_agent.py run --manifest M --out records.jsonl --ledger <study ledger> --data-root $ALFWORLD_DATA/json_2.1.1
     python place_agent.py status --manifest M --records records.jsonl --ledger <study ledger>
     python place_agent.py replay --records records.jsonl --data-root $ALFWORLD_DATA/json_2.1.1
+    python place_agent.py blocks --extra --out skeleton_blocks.jsonl     # the skeleton blocks of the 134 games
+    python place_agent.py freeze --games skeleton --main-manifest main.manifest.json --from-pilot D --ledger L --out sk.json
+    python place_agent.py run --manifest sk.json --main-manifest main.manifest.json --main-records main.jsonl ...
+        (the skeleton run is refused while any job of the main run has no record)
 
 Money: one ledger file for the whole study (every candidate, the pilot and the main run). Before every HTTP attempt the
 runner reserves an upper bound of its cost; the answer's token counters settle it. A reservation that is never settled
@@ -672,7 +677,7 @@ def load_decision(path: str) -> dict:
 
 def make_manifest(games: str, model: str, temperature, reasoning_effort, max_tokens: int, repeats: int,
                   primary_steps: int, keep_prompts: bool, fake: bool, ledger: str, data_root: str,
-                  decisions: list = ()) -> dict:
+                  decisions: list = (), main: dict = None) -> dict:
     """The pilot manifest takes the player from the command line (the plan's list, in order); the main manifest takes
     player, settings, primary limit and repeats only from the pilot decisions: the passing one, and a failing one for
     every candidate before it."""
@@ -700,6 +705,15 @@ def make_manifest(games: str, model: str, temperature, reasoning_effort, max_tok
     tasks = [g["task"] for g in unseen_games()]
     jobs = (pilot_jobs() if games == "pilot" else skeleton_jobs(tasks, repeats) if games == "skeleton"
             else jobs_for(tasks, repeats, "pp"))
+    if games == "skeleton":
+        if not main or main.get("games") != "unseen":
+            raise ValueError("the skeleton manifest is made with the main run's manifest")
+        for k, v in (("player", {"model": model, "temperature": temperature, "reasoning_effort": reasoning_effort,
+                                 "max_tokens": max_tokens}), ("primary_steps", primary_steps), ("repeats", repeats),
+                     ("pilot_decisions_sha256", sorted(x["sha256"] for x in decisions)),
+                     ("ledger", os.path.abspath(ledger)), ("fake", fake)):
+            if main.get(k) != v:
+                raise ValueError(f"{k} differs from the main run's manifest")
     doc = {"program": PROGRAM, "games": games, "fake": fake, "keep_prompts": keep_prompts,
            "player": {"model": model, "temperature": temperature, "reasoning_effort": reasoning_effort,
                       "max_tokens": max_tokens},
@@ -708,6 +722,8 @@ def make_manifest(games: str, model: str, temperature, reasoning_effort, max_tok
            "pilot_decisions_sha256": sorted(x["sha256"] for x in decisions),
            "game_files_sha256": game_files_sha(data_root, [j["task"] for j in jobs]), **instrument_digests(),
            "made_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    if games == "skeleton":
+        doc["main_manifest_sha256"] = main["sha256"]
     doc["sha256"] = manifest_sha(doc)
     return doc
 
@@ -737,7 +753,7 @@ def cmd_blocks(a) -> int:
     n = 0
     with open(a.out, "w", encoding="utf-8", newline="\n") as f:
         for g in unseen_games():
-            for arm in ARMS:
+            for arm in (EXTRA_ARMS if a.extra else ARMS):
                 blk, sources, m = block(g["task"], g["goal"], arm)
                 f.write(json.dumps({"task": g["task"], "arm": arm, "sources": sources, "block": blk, **m}) + "\n")
                 n += 1
@@ -752,7 +768,8 @@ def cmd_freeze(a) -> int:
         decisions = [load_decision(x) for x in a.from_pilot]
         doc = make_manifest(a.games, a.model, None if a.no_temperature else a.temperature, a.reasoning_effort,
                             a.max_tokens, a.repeats, a.primary_steps, a.keep_prompts or a.games == "pilot", a.fake,
-                            a.ledger, a.data_root, decisions)
+                            a.ledger, a.data_root, decisions,
+                            load_manifest(a.main_manifest) if a.main_manifest else None)
     except ValueError as e:
         sys.exit(f"no manifest: {e}")
     with open(a.out, "w", encoding="utf-8", newline="\n") as f:
@@ -762,6 +779,22 @@ def cmd_freeze(a) -> int:
     return 0
 
 
+def main_jobs_open(doc: dict, main_manifest: str, main_records: str):
+    """For the skeleton run: None when the main run (the manifest this one was made with) has a good record for every
+    job, else what is missing."""
+    if not main_manifest or not main_records:
+        return "--main-manifest and --main-records are needed"
+    try:
+        main = load_manifest(main_manifest)
+    except ValueError as e:
+        return str(e)
+    if main["sha256"] != doc.get("main_manifest_sha256"):
+        return "another main manifest"
+    ok = {key(r) for r in read_jsonl(main_records) if "error" not in r and r.get("manifest_sha256") == main["sha256"]}
+    left = sum(key(j) not in ok for j in main["jobs"])
+    return f"{left} main jobs without a record" if left else None
+
+
 def cmd_run(a) -> int:
     """0: every job has a record; 3: some ended with an error (run again to replay them); 5: stopped by money or STOP."""
     try:
@@ -769,6 +802,10 @@ def cmd_run(a) -> int:
         check_manifest_files(doc, a.data_root)
     except ValueError as e:
         sys.exit(f"config error: {e}")
+    if doc["games"] == "skeleton":
+        open_jobs = main_jobs_open(doc, a.main_manifest, a.main_records)
+        if open_jobs:
+            sys.exit(f"the main run is not complete ({open_jobs}); the skeleton run starts after it")
     if doc["fake"] != a.out.endswith(".fake.jsonl"):
         sys.exit("a fake manifest writes only to *.fake.jsonl, a real one never")
     if not doc["fake"] and not os.environ.get("OPENAI_API_KEY"):
@@ -959,6 +996,7 @@ def main(argv=None) -> int:
     sub = p.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("blocks")
     s.add_argument("--out", required=True)
+    s.add_argument("--extra", action="store_true", help="the skeleton blocks instead of the six arms")
     s = sub.add_parser("freeze")
     s.add_argument("--out", required=True)
     s.add_argument("--games", required=True, choices=("unseen", "pilot", "skeleton"))
@@ -974,12 +1012,15 @@ def main(argv=None) -> int:
     s.add_argument("--ledger", required=True, help="the one spend ledger of the whole study")
     s.add_argument("--data-root", required=True, help="the games, for the digest of their files")
     s.add_argument("--from-pilot", nargs="*", default=[], help="pilot decisions (place_analysis.py pilot --out)")
+    s.add_argument("--main-manifest", default=None, help="for --games skeleton: the main run's manifest")
     s = sub.add_parser("run")
     s.add_argument("--manifest", required=True)
     s.add_argument("--out", required=True)
     s.add_argument("--data-root", required=True)
     s.add_argument("--workers", type=int, default=4)
     s.add_argument("--limit", type=int, default=None, help="play only the first N jobs that are left (dry runs)")
+    s.add_argument("--main-manifest", default=None, help="skeleton run: the main run's manifest")
+    s.add_argument("--main-records", default=None, help="skeleton run: the main run's records (must be complete)")
     s = sub.add_parser("status")
     s.add_argument("--manifest", required=True)
     s.add_argument("--records", required=True)

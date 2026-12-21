@@ -8,6 +8,11 @@ Both read only records made under the given manifest, and both need the replay r
 repeats (all 134 games x 6 arms), takes per game the share of those repeats won within the manifest's primary limit,
 and applies the gate, the three primary contrasts and the reading table of the plan. Decisions use unrounded values.
 Everything else it prints is secondary and carries no verdict.
+
+    python place_analysis.py skeleton --main-manifest M --main-records R --manifest SK --records SKR [--out F]
+
+The extra question (the empty skeleton): pairs each skeleton game with the same game and repeat of the main run's
+`none`, `placebo` and `full`; only repeats complete in both runs; the reading is marked INTERIM until all are.
 """
 from __future__ import annotations
 
@@ -515,9 +520,15 @@ def cmd_pilot(a) -> int:
 def skeleton_reading(sk_none: dict, sk_pl: dict, full_sk: dict) -> str:
     """Written before any result (PLACE_PLAN.md, extra question). `form alone helps` when the skeleton beats filler of
     the same length; `no sign that form alone helps` when it does not and both its intervals end under 10 points;
-    otherwise open. A third sentence says whether the content adds to the form."""
-    if sk_pl["low"] > 0:
-        head = "form alone helps (the empty skeleton beats filler of the same length)"
+    otherwise open. A second sentence says whether the content adds to the form. Amended after review I1: `form
+    alone helps` needs the skeleton above both the empty prompt and the filler; above only one of them, the form is
+    not shown to help."""
+    if sk_pl["low"] > 0 and sk_none["low"] > 0:
+        head = "form alone helps (the empty skeleton beats both no block and filler of the same length)"
+    elif sk_pl["low"] > 0:
+        head = "the skeleton beats filler but not the empty prompt: form not shown to help"
+    elif sk_none["low"] > 0:
+        head = "the skeleton beats the empty prompt but not filler: form not shown to help"
     elif sk_pl["high"] < 0.10 and sk_none["high"] < 0.10:
         head = "no sign that form alone helps (both upper ends under 10 points)"
     else:
@@ -530,9 +541,14 @@ def cmd_skeleton(a) -> int:
     main_doc, sk_doc = load_manifest(a.main_manifest), load_manifest(a.manifest)
     if sk_doc["games"] != "skeleton" or main_doc["games"] != "unseen" or main_doc["fake"] or sk_doc["fake"]:
         sys.exit("the extra analysis reads a real main run and a real skeleton run")
+    # the runner, the plan and the analysis differ by necessity (the skeleton code and section came after the main
+    # manifest); everything the episodes depend on must be the same
     same = ("player", "primary_steps", "max_steps", "format_reminder", "repeats", "pilot_decisions_sha256",
-            "game_files_sha256", "games_sha256", "table_sha256", "bank_sha256", "v6_agent_sha256", "ledger")
+            "game_files_sha256", "games_sha256", "table_sha256", "bank_sha256", "v6_agent_sha256", "ledger",
+            "rule_agent_sha256", "stale_blocks_sha256", "placebo_sha256", "keep_prompts")
     problems = [f"{k} differs between the two manifests" for k in same if main_doc.get(k) != sk_doc.get(k)]
+    if sk_doc.get("main_manifest_sha256") != main_doc["sha256"]:
+        problems.append("the skeleton manifest was made with another main manifest")
     main_recs, p1 = good_records(main_doc, a.main_records)
     sk_recs, p2 = good_records(sk_doc, a.records)
     _, r1 = replay_receipt(main_recs, a.main_records)
@@ -540,12 +556,15 @@ def cmd_skeleton(a) -> int:
     problems += p1 + p2 + r1 + r2 + check_data(sk_doc, need_analysis=True)
     if problems:
         sys.exit("no analysis: " + "; ".join(problems[:10]))
-    main_reps, _ = complete(main_doc, main_recs)
-    sk_reps, _ = complete(sk_doc, sk_recs)
+    main_reps, main_partial = complete(main_doc, main_recs)
+    sk_reps, sk_partial = complete(sk_doc, sk_recs)
     reps = sorted(set(main_reps) & set(sk_reps))
     if not reps:
         sys.exit("no repeat complete in both runs; no reading")
-    out = {"main_manifest_sha256": main_doc["sha256"], "manifest_sha256": sk_doc["sha256"], "repeats": reps}
+    final = not main_partial and not sk_partial
+    out = {"main_manifest_sha256": main_doc["sha256"], "manifest_sha256": sk_doc["sha256"], "repeats": reps,
+           "incomplete_repeats": {"main": main_partial, "skeleton": sk_partial},
+           "status": "final" if final else "interim: not every repeat is complete in both runs"}
     for lim in (sk_doc["primary_steps"], 50 if sk_doc["primary_steps"] == 20 else 20):
         pg = collections.defaultdict(dict)
         for t in {t for t, _ in main_reps[reps[0]]}:
@@ -562,7 +581,7 @@ def cmd_skeleton(a) -> int:
                "by_type": {ty: {arm: sum(pg[t][arm] for t in pg if ttype(t) == ty) / sum(ttype(t) == ty for t in pg)
                                 for arm in ("none", "placebo", "full", "skeleton")} for ty in sorted({ttype(t) for t in pg})}}
         if lim == sk_doc["primary_steps"]:
-            res["reading"] = skeleton_reading(c["skeleton_minus_none"], c["skeleton_minus_placebo"],
+            res["reading"] = ("" if final else "INTERIM: ") + skeleton_reading(c["skeleton_minus_none"], c["skeleton_minus_placebo"],
                                               c["full_minus_skeleton"])
             out["primary"] = {"steps": lim, **res}
         else:

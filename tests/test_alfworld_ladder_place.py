@@ -750,9 +750,10 @@ ENTRY = {"initial_observation": "-= Welcome to TextWorld, ALFRED! =-\n\nYou are 
 
 
 def test_the_skeleton_is_the_full_item_with_every_field_emptied(monkeypatch):
+    monkeypatch.setattr(P, "count_tokens", words)                         # no real tokenizer in the tests
     sk = P.skeleton_text(ENTRY)
-    words = set(re.findall(r"[A-Za-z]+", sk))
-    assert words == {"Task", "Observation", "Action", "Final", "observation"}
+    left = set(re.findall(r"[A-Za-z]+", sk))
+    assert left == {"Task", "Observation", "Action", "Final", "observation"}
     assert re.findall(r"\d+", sk) == ["1", "1", "2", "2"]               # the step numbers only
     assert P.count_tokens(sk) >= P.count_tokens(P.A.render(ENTRY))         # each field keeps its size
     monkeypatch.setattr(P, "blank", lambda text: text)
@@ -763,12 +764,45 @@ def test_the_skeleton_jobs_pair_with_the_main_run(games):
     pathlib.Path(games).write_text("")
     ok = decision("gpt-6-luna", True, games, primary=20, repeats=3)
     main = P.make_manifest("unseen", "x", None, None, 2048, 1, 20, False, False, games, "root", [ok])
-    sk = P.make_manifest("skeleton", "x", None, None, 2048, 1, 20, False, False, games, "root", [ok])
+    with pytest.raises(ValueError):                                       # only with the main run's manifest
+        P.make_manifest("skeleton", "x", None, None, 2048, 1, 20, False, False, games, "root", [ok])
+    sk = P.make_manifest("skeleton", "x", None, None, 2048, 1, 20, False, False, games, "root", [ok], main)
+    assert sk["main_manifest_sha256"] == main["sha256"]
+    other = decision("gpt-6-luna", True, games, primary=50, repeats=3)
+    with pytest.raises(ValueError):                                       # another pilot decision than the main run's
+        P.make_manifest("skeleton", "x", None, None, 2048, 1, 20, False, False, games, "root", [other], main)
     assert len(sk["jobs"]) == 3 * 134 and {j["arm"] for j in sk["jobs"]} == {"skeleton"}
     assert {j["unit"] for j in sk["jobs"]} == {j["unit"] for j in main["jobs"]}
     assert sk["player"] == main["player"] and sk["repeats"] == 3 and sk["games"] == "skeleton"
     with pytest.raises(ValueError):                                       # only from the pilot decision
-        P.make_manifest("skeleton", "gpt-6-luna", None, "low", 2048, 3, 20, False, False, games, "root", [])
+        P.make_manifest("skeleton", "gpt-6-luna", None, "low", 2048, 3, 20, False, False, games, "root", [], main)
+
+
+def test_the_skeleton_run_waits_for_a_complete_main_run(tmp_path, games):
+    pathlib.Path(games).write_text("")
+    ok = decision("gpt-6-luna", True, games, primary=20, repeats=1)
+    main = P.make_manifest("unseen", "x", None, None, 2048, 1, 20, False, False, games, "root", [ok])
+    sk = P.make_manifest("skeleton", "x", None, None, 2048, 1, 20, False, False, games, "root", [ok], main)
+    mm, mr = tmp_path / "m.json", tmp_path / "m.jsonl"
+    mm.write_text(json.dumps(main))
+    recs = [{"unit": j["unit"], "arm": j["arm"], "manifest_sha256": main["sha256"]} for j in main["jobs"]]
+    mr.write_text("".join(json.dumps(r) + "\n" for r in recs[:-1]) + json.dumps(dict(recs[-1], error="x")) + "\n")
+    assert P.main_jobs_open(sk, str(mm), str(mr)) == "1 main jobs without a record"
+    assert P.main_jobs_open(sk, None, str(mr))
+    mr.write_text("".join(json.dumps(r) + "\n" for r in recs))
+    assert P.main_jobs_open(sk, str(mm), str(mr)) is None
+    assert P.main_jobs_open(dict(sk, main_manifest_sha256="other"), str(mm), str(mr)) == "another main manifest"
+
+
+def test_every_skeleton_block_of_the_134_games_keeps_only_labels(lab, monkeypatch):
+    for g in P.unseen_games():
+        sk, sources, m = P.block(g["task"], g["goal"], "skeleton")
+        assert sources == [] and m["content_tokens"] == 0
+        assert set(re.findall(r"[A-Za-z]+", sk)) <= {"Retrieved", "Item", "Task", "Observation", "Action", "Final",
+                                                    "observation"}
+    monkeypatch.setattr(P, "blank", lambda text: text)
+    for g in P.unseen_games():
+        assert P.block(g["task"], g["goal"], "skeleton")[0] == P.block(g["task"], g["goal"], "full")[0]
 
 
 def test_the_skeleton_reading_is_fixed_before_the_results():
@@ -778,6 +812,11 @@ def test_the_skeleton_reading_is_fixed_before_the_results():
     assert AN.skeleton_reading(c(-0.08, 0.07), c(-0.09, 0.06), c(0.1, 0.3)) == \
         "no sign that form alone helps (both upper ends under 10 points); content adds to the form"
     assert AN.skeleton_reading(c(-0.05, 0.12), c(-0.09, 0.06), c(-0.1, 0.1)) == "open; content beyond the form not shown"
+    # review I1: above filler only (filler hurts) or above the empty prompt only is not "form alone helps"
+    assert AN.skeleton_reading(c(-0.04, 0.04), c(0.02, 0.15), c(0.1, 0.3)).startswith(
+        "the skeleton beats filler but not the empty prompt")
+    assert AN.skeleton_reading(c(0.005, 0.095), c(-0.02, 0.08), c(0.1, 0.3)).startswith(
+        "the skeleton beats the empty prompt but not filler")
 
 
 def test_the_skeleton_analysis_pairs_the_two_runs(tmp_path, capsys):
@@ -787,7 +826,8 @@ def test_the_skeleton_analysis_pairs_the_two_runs(tmp_path, capsys):
     mdir.mkdir(), sdir.mkdir()
     mm, mf = write_study(mdir, main, mrecs)
     rng = random.Random(5)
-    sk = dict(main, games="skeleton", jobs=P.skeleton_jobs([g["task"] for g in P.unseen_games()], 3))
+    sk = dict(main, games="skeleton", jobs=P.skeleton_jobs([g["task"] for g in P.unseen_games()], 3),
+              main_manifest_sha256=main["sha256"])
     srecs = []
     for j in sk["jobs"]:
         won = rng.random() < .3
@@ -798,11 +838,20 @@ def test_the_skeleton_analysis_pairs_the_two_runs(tmp_path, capsys):
     sm, sf = write_study(sdir, sk, srecs)
     AN.main(["skeleton", "--main-manifest", mm, "--main-records", mf, "--manifest", sm, "--records", sf])
     rep = json.loads(capsys.readouterr().out)
-    assert rep["repeats"] == [1, 2, 3] and rep["primary"]["steps"] == 20
+    assert rep["repeats"] == [1, 2, 3] and rep["primary"]["steps"] == 20 and rep["status"] == "final"
     assert rep["primary"]["reading"].endswith("content adds to the form")
+    assert not rep["primary"]["reading"].startswith("INTERIM")
     assert rep["primary"]["contrasts"]["full_minus_skeleton"]["sign"] == "above 0"
     assert sum(rep["primary"]["wins"].values()) > 0
-    bad = dict(sk, player={"model": "gpt-4o-mini"})
-    sm2, _ = write_study(sdir, bad, srecs)
-    with pytest.raises(SystemExit):                                       # another player is not the same study
-        AN.main(["skeleton", "--main-manifest", mm, "--main-records", mf, "--manifest", sm2, "--records", sf])
+    # a skeleton repeat missing a game: the reading uses repeats 1 and 2 and says it is interim
+    srecs2 = [dict(r) for r in srecs if not (r["repeat"] == 3 and r["unit"] == sk["jobs"][-1]["unit"])]
+    sm3, sf3 = write_study(sdir, dict(sk), srecs2)
+    AN.main(["skeleton", "--main-manifest", mm, "--main-records", mf, "--manifest", sm3, "--records", sf3])
+    rep = json.loads(capsys.readouterr().out)
+    assert rep["repeats"] == [1, 2] and rep["incomplete_repeats"]["skeleton"] == [3]
+    assert rep["primary"]["reading"].startswith("INTERIM: ")
+    for k, v in (("player", {"model": "gpt-4o-mini"}), ("rule_agent_sha256", "edited"),
+                 ("main_manifest_sha256", "another")):
+        sm2, sf2 = write_study(sdir, dict(sk, **{k: v}), [dict(r) for r in srecs])
+        with pytest.raises(SystemExit):                                   # not the same study
+            AN.main(["skeleton", "--main-manifest", mm, "--main-records", mf, "--manifest", sm2, "--records", sf2])
