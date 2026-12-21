@@ -6,7 +6,7 @@ Called by build_evidence.py. Inputs:
   before and after repair, from the metrics of each record (the package's own analysis.py gives the same).
 - data/contrib/scienceworld-pilot-qwen3-4b-kangtegong/ (records.jsonl, README.md; @kangtegong, #473, #486, issue #182):
   30 `dev` variations, four arms, one seed, Qwen3-4B. Solved counts per arm and the pairs won/lost against no memory.
-Neither pilot has an interval or a verdict. Both packages say so themselves.
+Neither pilot has an interval or a verdict about memory. Both packages say so themselves.
 """
 import json
 from pathlib import Path
