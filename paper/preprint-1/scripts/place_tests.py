@@ -111,6 +111,13 @@ def place_right():
     return dict(right), rplaces
 
 
+def r_holds():
+    """Games in which the kind of receptacle put in as the wrong place (R) holds an object of the target type at the
+    start (the labels corrected in #426), so there the stale place is not wrong."""
+    with (ROOT / PR_TABLE).open(encoding="utf-8", newline="") as f:
+        return {task(r["unit"]) for r in csv.DictReader(f) if r["R_holds_target"] == "1"}
+
+
 def first_go(record):
     for a in record["actions"]:
         if a and a.startswith("go to "):
@@ -120,6 +127,8 @@ def first_go(record):
 
 def stale_part(be, ra, out):
     right, rplaces = place_right()
+    holds = r_holds()
+    readme = " ".join((ROOT / STALE / "README.md").read_text(encoding="utf-8").split())
     replay = {(e["model"], e["line"]): e for e in jsonl(f"{STALE}/replay_episodes.jsonl")}
     win20 = {}
     for key, folder in STALE_RUNS:
@@ -150,6 +159,18 @@ def stale_part(be, ra, out):
             m, ci, _, _ = clustered(be, win, x, y, kept, Z3)
             out[f"{key}/lenmatch/{name}/diff"], out[f"{key}/lenmatch/{name}/ci"] = be.f3(m), be.ci3(ci)
             out[f"{key}/lenmatch/{name}/reading"] = reading_357(ci)
+        # without the games where the wrong place is of a kind that holds the target (95%, as the package README)
+        clean = [g for g in games if g not in holds]
+        out[f"{key}/rholds/n"] = str(len(games) - len(clean))
+        cells = []
+        for name, x, y in (("stale-masked", "loc_stale", "loc_masked"), ("stale-placebo", "loc_stale", "placebo")):
+            m, ci, _, _ = clustered(be, win, x, y, clean, be.Z95)
+            out[f"{key}/norholds/{name}/diff"], out[f"{key}/norholds/{name}/ci"] = be.f3(m), be.ci3(ci)
+            # the package rounds to four places before printing three (stale_agent.contrast), so -48/275 shows as -0.174
+            p4 = [round(v, 4) for v in (m, *ci)]
+            cells.append(f"{p4[0]:+.3f} [{p4[1]:+.3f}, {p4[2]:+.3f}]".replace("-", "\u2212"))
+        be.check(f"#357 {key}: without the {out[f'{key}/rholds/n']} games where the wrong place holds the target, the package README "
+                 "gives the same two intervals", all(c in readme for c in cells), "; ".join(cells))
         # by a right place (95%)
         for part, gs in (("yes", [g for g in games if right[g]]), ("no", [g for g in games if not right[g]])):
             out[f"{key}/place/{part}/n"] = str(len(gs))

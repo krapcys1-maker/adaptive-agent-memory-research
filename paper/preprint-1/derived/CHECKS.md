@@ -1,6 +1,6 @@
 # Reproduction checks (generated)
 
-308 of 308 checks passed.
+310 of 310 checks passed.
 
 | ok | check | detail |
 |---|---|---|
@@ -150,8 +150,10 @@
 | yes | split by place: the two groups add up to all games | 184 + 116 games |
 | yes | split by pair: the two groups add up to all games | 233 + 67 games |
 | yes | #357 StaleFour: every arm has the same 300 games, one record each | 1500 records |
+| yes | #357 StaleFour: without the 25 games where the wrong place holds the target, the package README gives the same two intervals | −0.011 [−0.058, +0.036]; +0.073 [+0.024, +0.121] |
 | yes | #357 StaleFour: replay_episodes.jsonl follows the records line by line | 1500 lines |
 | yes | #357 StaleNine: every arm has the same 300 games, one record each | 1500 records |
+| yes | #357 StaleNine: without the 25 games where the wrong place holds the target, the package README gives the same two intervals | −0.174 [−0.231, −0.118]; +0.102 [+0.045, +0.158] |
 | yes | #357 StaleNine: replay_episodes.jsonl follows the records line by line | 1500 lines |
 | yes | #357: the split by a right place is the one of the hint split | 184 and 116 games |
 | yes | #409: both runs have every arm on the same games | 300 games |

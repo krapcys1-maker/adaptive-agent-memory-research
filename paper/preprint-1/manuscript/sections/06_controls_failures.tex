@@ -25,7 +25,7 @@ Haiku 5.5 it was neutral in Haiku~A but harmful when RULE-V2 played the same gam
   with seeds 1 and 2 it was close to it (\ev{RuleSeeds/placebo-none/diff}, \ev{RuleSeeds/placebo-none/ci}; descriptive,
   Section~\ref{sec:pending}).
   \item \textbf{Claude Haiku 5.5, ALFWorld: neutral in A, harmful in RULE-V2.} In Haiku~A the placebo matched no memory (\ev{HardA/placebo-none/diff},
-  \ev{HardA/placebo-none/ci}) with no difference between task types (Cochran's $Q=\ev{HardA/plnone/cochranQ}$,
+  \ev{HardA/placebo-none/ci}), and no difference between task types was shown (Cochran's $Q=\ev{HardA/plnone/cochranQ}$,
   $df=\ev{HardA/plnone/cochranQ/df}$, $p=\ev{HardA/plnone/cochranQ/p}$). The largest single-type value, in heating
   (\ev{HardA/type/heat/placebo-none/diff}, score interval \ev{HardA/type/heat/placebo-none/cinc},
   \ev{HardA/type/heat/placebo-none/wl} games gained/lost, exact McNemar
@@ -98,7 +98,8 @@ RULE-V2's three seeds there are \ev{Waste/n} pairs of a placebo and a no-memory 
 different games, since RULE-V2 plays V6's 300 games again. The placebo lost \ev{Waste/lost} pairs that no memory won and
 won \ev{Waste/gained} that no memory lost, a net loss of \ev{Waste/net}. Had each of its extra untagged or cut answers
 only cost a step, about \ev{Waste/past} wins without memory would have passed the step limit, and the placebo lost
-\ev{Waste/past_lost} of them; by run the share is \ev{Waste/share/min}\% to \ev{Waste/share/max}\%. The count
+\ev{Waste/past_lost} of them; by run, with seeds 1 and 2 of RULE-V2 counted as one run, the share is \ev{Waste/share/min}\% to
+\ev{Waste/share/max}\%. The count
 rests on a net loss, assumes that a wasted step only delays a win, and leaves out waste after the end of the placebo
 episode.
 
@@ -183,8 +184,9 @@ had fewer lost games without any \texttt{take} of the target (\ev{fail/20/retrie
 \ev{fail/20/split/won} games that only the walkthroughs won, the card's episode never took the target; the same holds for
 the walkthroughs in \ev{fail/20/split/lostonly/search} of the \ev{fail/20/split/lostonly} games that only the card won.
 The remaining \ev{fail/20/split/both/gap} come from the \ev{fail/20/split/both} games that both lost, where only the tag
-changed (\ev{fail/20/split/both/search_card} against \ev{fail/20/split/both/search_walk}). The card nearly removed skipped
-transforms (\ev{fail/20/type_rule/skipped} game against \ev{fail/20/none/skipped} with no memory) and reduced failed
+changed (\ev{fail/20/split/both/search_card} against \ev{fail/20/split/both/search_walk}). A skipped transform is a lost game in which the
+agent tried to put the object in place before transforming it, even if it transformed it later. The card nearly removed
+these (\ev{fail/20/type_rule/skipped} game against \ev{fail/20/none/skipped} with no memory) and reduced failed
 searches only a little (\ev{fail/20/type_rule/search} against \ev{fail/20/none/search} games).
 
 Within 50 steps the walkthroughs' lead over the card in lost games is not established (\ev{fail/50/lost/diff},
@@ -198,7 +200,7 @@ walkthroughs lost \ev{fail/BzeroThree/retrieved_task/lost} (B03) and \ev{fail/Bz
 \textbf{The same pattern holds in the five other runs of RULE-V2, and the models differ in one tag} (\rec{487}). Within
 20 steps the walkthroughs' lead over the card lies in failed searches, the games lost without a \texttt{take} of the
 target, in all six runs (\ev{FailRep/20/rt-card/search/min} to \ev{FailRep/20/rt-card/search/max} in the share of games).
-The card reduces skipped transforms, the games lost after a transform step was left out, on both models (card $-$ no memory, \ev{FailRep/four/20/card-none/skipped/min} to
+The card reduces skipped transforms on both models (card $-$ no memory, \ev{FailRep/four/20/card-none/skipped/min} to
 \ev{FailRep/four/20/card-none/skipped/max} for Qwen3-4B and \ev{FailRep/nine/20/card-none/skipped/min} to
 \ev{FailRep/nine/20/card-none/skipped/max} for Qwen3.5-9B). The models differ in what the walkthroughs do for transforms:
 for Qwen3-4B they leave more skipped transforms than the card in every seed, within 20 and within 50 steps

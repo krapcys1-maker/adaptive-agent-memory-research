@@ -145,7 +145,7 @@ its interval excludes zero). All later ALFWorld programs use the new rule; EM7 r
 ``imbalanced'' in the process table of \repo{data/lab/autolab-alfworld-ladder-r4-v6/README.md}) and its main arm would
 be unresolved ($+0.025$ $[+0.011, +0.039]$); our pooled per-step recomputation gives \ev{VsixQ/v4rule/retrieved_steps/diff}
 and \ev{VsixQ/v4rule/retrieved_task/diff}. The criteria are checked only for each arm
-against the placebo. Applied to contrasts against \arm{none} they would fail for every Qwen3-4B program
+against the placebo. Applied to contrasts against \arm{none} they would fail for every Qwen3-4B ALFWorld program
 (Section~\ref{sec:placebofmt}).
 
 \paragraph{What we report.} For comparability across programs we report \textbf{95\% paired Wald intervals}
@@ -153,8 +153,8 @@ against the placebo. Applied to contrasts against \arm{none} they would fail for
 (games on the same floor plan share layout), a Newcombe score interval and an exact McNemar test
 (Appendix~\ref{app:stats}). The 95\% intervals are per comparison and not adjusted for multiplicity: inferential
 claims rest on the laboratory's family-wise or sequential intervals for the registered primary contrasts and on the
-tests fixed in public plans before their runs (the confirmation \rec{456}, \rec{357}, \rec{403}, \rec{404}, \rec{409}
-and SYNTAX-V1), each within its own plan; everything else, including all per-type results, is descriptive. EM7 has a separately registered binding analysis
+tests fixed in public plans before their runs (the confirmation \rec{456}, the \texttt{valid\_unseen} confirmation
+\rec{477} and \rec{478}, \rec{357}, \rec{403}, \rec{404}, \rec{409} and SYNTAX-V1), each within its own plan; everything else, including all per-type results, is descriptive. EM7 has a separately registered binding analysis
 (paired bootstrap with a pooled process criterion), fixed during its measurement but before any result was seen, with
 a unit-identifier adapter applied after the data; we reproduce its intervals from the public table
 (Appendix~\ref{app:checks}). In COMPOUND-V1B and
