@@ -230,23 +230,23 @@ bathroom with \ev{UnsFour/room/bathroom/n} and a living room with \ev{UnsFour/ro
 walkthroughs with the most similar goals), three samples per game, and five claims with one shared 5\% error (99\% each).
 The unit and the intervals are those of Section~\ref{sec:confirm}, except that the second interval groups the games by goal and room (\ev{UnsFour/groups}
 groups); a claim also needs a positive mean lead when any one room is left out. The maintainer played both Qwen models
-on rented GPUs on 19--21 December (\rec{499}). The package of each model states its status as after one round of audit by a
-model of another family, and its own script recomputes every number below from the per-episode records.
+on rented GPUs on 19--21 December (\rec{499}). The packages state their status as after audit by a
+model of another family, and their scripts recompute the claims and the prediction from the per-episode records; the build of this report runs them and repeats the other numbers below.
 
 \textbf{Against no memory and against the placebo the lead held in new rooms on both models.} Within 20 steps similar goals beat no memory by
 \ev{UnsFour/c1/diff} (99\% interval \ev{UnsFour/c1/ci}) with Qwen3-4B and \ev{UnsNine/c1/diff} (\ev{UnsNine/c1/ci}) with Qwen3.5-9B, and the
 placebo by \ev{UnsFour/c2/diff} (\ev{UnsFour/c2/ci}) and \ev{UnsNine/c2/diff} (\ev{UnsNine/c2/ci}); within 50 steps they beat no memory by
 \ev{UnsFour/c4/diff} (\ev{UnsFour/c4/ci}) and \ev{UnsNine/c4/diff} (\ev{UnsNine/c4/ci}) (Table~\ref{tab:unseen}; wins in
 Table~\ref{tab:unseenwins}). The placebo itself was not above no memory (\ev{UnsFour/placebo-none/20/diff}
-and \ev{UnsNine/placebo-none/20/diff} within 20 steps; 95\%, described). The two models differ in the other two claims. Against random walkthroughs of the same
+\ev{UnsFour/placebo-none/20/ci} and \ev{UnsNine/placebo-none/20/diff} \ev{UnsNine/placebo-none/20/ci} within 20 steps; 95\%, described). The two models differ in the other two claims. Against random walkthroughs of the same
 task type the lead is \ev{UnsFour/c3/diff} (\ev{UnsFour/c3/ci}), confirmed, with Qwen3-4B and \ev{UnsNine/c3/diff}
 (\ev{UnsNine/c3/ci}), open, with Qwen3.5-9B; in Section~\ref{sec:confirm} the smaller model also profited more from
 similar goals than from random ones, but both leads were confirmed. Against the type rule the lead is \ev{UnsFour/c5/diff} (\ev{UnsFour/c5/ci}), open, with Qwen3-4B and
 \ev{UnsNine/c5/diff} (\ev{UnsNine/c5/ci}), confirmed, with Qwen3.5-9B. Within 50 steps the rule is not behind: for
 Qwen3-4B it won \ev{UnsFour/won50/rule} plays against \ev{UnsFour/won50/rt} with similar goals (\ev{UnsFour/rt-rule/50/diff},
 \ev{UnsFour/rt-rule/50/ci}, 95\%, described), and for Qwen3.5-9B the lead of similar goals over it shrinks to
-\ev{UnsNine/rt-rule/50/diff} (\ev{UnsNine/rt-rule/50/ci}). So in new rooms the walkthroughs beat the rule within 20 steps only with
-Qwen3.5-9B, and within the whole game with neither model [C37].
+\ev{UnsNine/rt-rule/50/diff} (\ev{UnsNine/rt-rule/50/ci}). So in new rooms the walkthroughs have a confirmed lead over the rule within 20 steps only with
+Qwen3.5-9B, and within the whole game none is shown with either model [C37].
 
 \begin{table}[t]
 \centering\small

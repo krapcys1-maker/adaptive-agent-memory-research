@@ -14,8 +14,10 @@ kitchen, the split by whether a shown example starts in the right kind of place 
 before the run), and the share of the predicted lead that random examples of the same type reproduce.
 """
 import collections
+import contextlib
 import csv
 import importlib.util
+import io
 import json
 import math
 from pathlib import Path
@@ -49,6 +51,21 @@ def room(game):
 
 def kind(game):
     return game.split("/")[1].split("-")[0]
+
+
+def contrast95(C, tab, x, y):
+    """The package's own interval (the wider of two) at the 95% level, for the comparisons described after the results."""
+    d = {t: v[x] - v[y] for t, v in tab.items()}
+    n = len(d)
+    mean = sum(d.values()) / n
+    se1 = math.sqrt(n / (n - 1) * sum(((d[t] - mean) / n) ** 2 for t in d))
+    g = collections.defaultdict(float)
+    for t in d:
+        g[C.family(t)] += (d[t] - mean) / n
+    k = len(g)
+    se2 = math.sqrt(k / (k - 1) * sum(v * v for v in g.values()))
+    half = max(C.t_quantile(0.975, n - 1) * se1, C.t_quantile(0.975, k - 1) * se2)
+    return mean, [mean - half, mean + half]
 
 
 def mean_ci95(values, C):
@@ -127,7 +144,10 @@ def one_model(be, out, key, pkg):
                       ("type_rule", "none", 20), ("random_same_type", "none", 20), ("placebo", "none", 20),
                       ("random_same_type", "type_rule", 20)):
         d = theirs[(x, y, lim)]
-        put(f"{SHORT[x]}-{SHORT[y]}/{lim}", d["diff"], d["ci"], tabs[lim], x, y)
+        mean, ci = contrast95(C, tabs[lim], x, y)
+        be.check(f"{key}: described {SHORT[x]} - {SHORT[y]} within {lim} steps recomputed from per_episode.csv equals report.json",
+                 abs(mean - d["diff"]) < 2e-4 and all(abs(a - b) < 2e-4 for a, b in zip(ci, d["ci"])), f"{mean:+.4f}")
+        put(f"{SHORT[x]}-{SHORT[y]}/{lim}", mean, ci, tabs[lim], x, y)
     # the kitchen carries the lead over no memory within 50 steps (claim 4): the 57 games of the other three rooms
     kitchen = [g for g in tabs[50] if ROOMS[room(g)] == "kitchen"]
     rest = [g for g in tabs[50] if ROOMS[room(g)] != "kitchen"]
@@ -149,7 +169,8 @@ def run(be):
     (C, four, _), (_, nine, _) = done
     be.check("the unseen packages: both models played the same games", set(four[20]) == set(nine[20]), f"{len(four[20])} games")
     pred = json.loads((ROOT / PRED).read_text(encoding="utf-8"))
-    pairs = list(csv.DictReader(open(ROOT / BLOCKS, encoding="utf-8", newline="")))
+    with (ROOT / BLOCKS).open(encoding="utf-8", newline="") as f:
+        pairs = list(csv.DictReader(f))
     right = {r["task"]: int(r["place_right"]) for r in pairs if r["arm"] == "retrieved_task"}
     be.check("the unseen table of pairs covers the games played", set(right) == set(four[20]), f"{len(right)} games")
     pred_readme = " ".join((ROOT / "data/lab/alfworld-unseen-134-prediction/README.md").read_text(encoding="utf-8").split())
@@ -180,6 +201,15 @@ def run(be):
             out["Uns/pred/same/share"] = str(share)
             be.check("random examples of the same type give the share of the predicted lead that the README names (79%)",
                      "(79%)" in pred_readme and share == 79, f"{100 * d / full:.1f}%")
+    # the prediction package's own script recomputes the test and its interval from both per_episode.csv files
+    P = load("aamr_unseen_prediction_check", "data/lab/alfworld-unseen-134-prediction/check.py")
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            P.main()
+        ran = True
+    except SystemExit as e:
+        ran = False if e.code else True
+    be.check("the prediction package's check.py recomputes prediction.json from per_episode.csv", ran, "check.py")
     out["Uns/pred/ci"], out["Uns/pred/diff"] = be.ci3(pred["test"]["ci"]), be.f3(pred["test"]["diff"])
     out["Uns/pred/50/ci"] = be.ci3(pred["within_50_steps"]["ci"])
     for key, short in (("UnsFour", "qwen3-4b"), ("UnsNine", "qwen3.5-9b")):

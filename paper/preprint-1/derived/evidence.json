@@ -13547,6 +13547,7 @@
   "Repair/calls": "63",
   "Repair/limit": "0.012",
   "Repair/won20": "10",
+  "Repair/won50": "16",
   "SciPilot/n": "30",
   "SciPilot/episodes": "120",
   "SciPilot/solved/none": "4",
@@ -14520,8 +14521,8 @@
   "TCS/noleak/mismatched_target-placebo/ci": "[-0.032, +0.113]",
   "TCS/noleak/mismatched_target-placebo/wl": "39/30",
   "checks/intervals": "65",
-  "checks/all": "285",
-  "checks/other": "220",
+  "checks/all": "299",
+  "checks/other": "234",
   "stopped/n": "14",
   "stopped/instrument": "8",
   "stopped/plan": "2",
@@ -15710,6 +15711,36 @@
    "detail": "confirmed, confirmed, confirmed, confirmed, open"
   },
   {
+   "check": "UnsFour: described rt - rule within 50 steps recomputed from per_episode.csv equals report.json",
+   "ok": true,
+   "detail": "-0.0448"
+  },
+  {
+   "check": "UnsFour: described rt - same within 50 steps recomputed from per_episode.csv equals report.json",
+   "ok": true,
+   "detail": "+0.0846"
+  },
+  {
+   "check": "UnsFour: described rule - none within 20 steps recomputed from per_episode.csv equals report.json",
+   "ok": true,
+   "detail": "+0.1393"
+  },
+  {
+   "check": "UnsFour: described same - none within 20 steps recomputed from per_episode.csv equals report.json",
+   "ok": true,
+   "detail": "+0.0821"
+  },
+  {
+   "check": "UnsFour: described placebo - none within 20 steps recomputed from per_episode.csv equals report.json",
+   "ok": true,
+   "detail": "-0.0348"
+  },
+  {
+   "check": "UnsFour: described same - rule within 20 steps recomputed from per_episode.csv equals report.json",
+   "ok": true,
+   "detail": "-0.0572"
+  },
+  {
    "check": "UnsNine: the four rooms have the sizes the README names (kitchen, bedroom, bathroom, living room)",
    "ok": true,
    "detail": "{'308': 27, '10': 77, '424': 19, '219': 11}"
@@ -15723,6 +15754,36 @@
    "check": "UnsNine: the five claims, their intervals, verdicts and counts of better and worse games equal report.json",
    "ok": true,
    "detail": "confirmed, confirmed, open, confirmed, confirmed"
+  },
+  {
+   "check": "UnsNine: described rt - rule within 50 steps recomputed from per_episode.csv equals report.json",
+   "ok": true,
+   "detail": "+0.0572"
+  },
+  {
+   "check": "UnsNine: described rt - same within 50 steps recomputed from per_episode.csv equals report.json",
+   "ok": true,
+   "detail": "+0.0423"
+  },
+  {
+   "check": "UnsNine: described rule - none within 20 steps recomputed from per_episode.csv equals report.json",
+   "ok": true,
+   "detail": "+0.1642"
+  },
+  {
+   "check": "UnsNine: described same - none within 20 steps recomputed from per_episode.csv equals report.json",
+   "ok": true,
+   "detail": "+0.2363"
+  },
+  {
+   "check": "UnsNine: described placebo - none within 20 steps recomputed from per_episode.csv equals report.json",
+   "ok": true,
+   "detail": "-0.0149"
+  },
+  {
+   "check": "UnsNine: described same - rule within 20 steps recomputed from per_episode.csv equals report.json",
+   "ok": true,
+   "detail": "+0.0721"
   },
   {
    "check": "the unseen packages: both models played the same games",
@@ -15748,6 +15809,11 @@
    "check": "the prediction within 50 steps equals prediction.json",
    "ok": true,
    "detail": "+0.019"
+  },
+  {
+   "check": "the prediction package's check.py recomputes prediction.json from per_episode.csv",
+   "ok": true,
+   "detail": "check.py"
   },
   {
    "check": "the prediction verdict is the one the README states",
@@ -15818,6 +15884,11 @@
    "check": "format-repair pilot: records agree with the README table (30 episodes, 1,030 steps, 59 before, 1 after, 56 repaired, 63 calls)",
    "ok": true,
    "detail": "59->1 of 1030 steps"
+  },
+  {
+   "check": "format-repair pilot: described wins agree with the README (10 of 30 within 20 steps, 16 within 50)",
+   "ok": true,
+   "detail": "10/16"
   },
   {
    "check": "format-repair pilot: one arm, one seed, as the README says",

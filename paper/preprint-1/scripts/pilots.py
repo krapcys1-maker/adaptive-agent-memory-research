@@ -38,13 +38,17 @@ def run(be):
     out["Repair/repaired"] = str(sum(x["metrics"]["repaired_steps"] for x in r))
     out["Repair/calls"] = str(sum(x["metrics"]["repair_calls"] for x in r))
     out["Repair/limit"] = "0.012"
-    out["Repair/won20"] = str(sum(bool(x["solved"]) for x in r))
+    out["Repair/won20"] = str(sum(bool(x["metrics"]["won"]) and x["metrics"]["won_step"] <= 20 for x in r))
+    out["Repair/won50"] = str(sum(bool(x["metrics"]["won"]) for x in r))
     be.check("format-repair pilot: records agree with the README table (30 episodes, 1,030 steps, 59 before, 1 after, 56 repaired, 63 calls)",
              (len(r), steps, before, after, out["Repair/repaired"], out["Repair/calls"]) == (30, 1030, 59, 1, "56", "63")
              and "| Answers without a tag, not cut off, before repair | 59 (0.057 per step) |" in readme
              and "| The same after repair | 1 (0.001 per step) |" in readme
              and "at or below 0.012 per step after repair" in readme,
              f"{before}->{after} of {steps} steps")
+    be.check("format-repair pilot: described wins agree with the README (10 of 30 within 20 steps, 16 within 50)",
+             (out["Repair/won20"], out["Repair/won50"]) == ("10", "16")
+             and "10 of the 30 games were won within 20 steps and 16 within 50" in readme, f"{out['Repair/won20']}/{out['Repair/won50']}")
     be.check("format-repair pilot: one arm, one seed, as the README says",
              {x["arm"] for x in r} == {"placebo"} and {x["seed"] for x in r} == {3}, "placebo, seed 3")
 

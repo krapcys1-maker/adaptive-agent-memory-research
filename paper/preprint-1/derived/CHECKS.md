@@ -1,6 +1,6 @@
 # Reproduction checks (generated)
 
-285 of 285 checks passed.
+299 of 299 checks passed.
 
 | ok | check | detail |
 |---|---|---|
@@ -206,14 +206,27 @@
 | yes | UnsFour: the four rooms have the sizes the README names (kitchen, bedroom, bathroom, living room) | {'308': 27, '10': 77, '424': 19, '219': 11} |
 | yes | UnsFour: wins per condition equal report.json |  |
 | yes | UnsFour: the five claims, their intervals, verdicts and counts of better and worse games equal report.json | confirmed, confirmed, confirmed, confirmed, open |
+| yes | UnsFour: described rt - rule within 50 steps recomputed from per_episode.csv equals report.json | -0.0448 |
+| yes | UnsFour: described rt - same within 50 steps recomputed from per_episode.csv equals report.json | +0.0846 |
+| yes | UnsFour: described rule - none within 20 steps recomputed from per_episode.csv equals report.json | +0.1393 |
+| yes | UnsFour: described same - none within 20 steps recomputed from per_episode.csv equals report.json | +0.0821 |
+| yes | UnsFour: described placebo - none within 20 steps recomputed from per_episode.csv equals report.json | -0.0348 |
+| yes | UnsFour: described same - rule within 20 steps recomputed from per_episode.csv equals report.json | -0.0572 |
 | yes | UnsNine: the four rooms have the sizes the README names (kitchen, bedroom, bathroom, living room) | {'308': 27, '10': 77, '424': 19, '219': 11} |
 | yes | UnsNine: wins per condition equal report.json |  |
 | yes | UnsNine: the five claims, their intervals, verdicts and counts of better and worse games equal report.json | confirmed, confirmed, open, confirmed, confirmed |
+| yes | UnsNine: described rt - rule within 50 steps recomputed from per_episode.csv equals report.json | +0.0572 |
+| yes | UnsNine: described rt - same within 50 steps recomputed from per_episode.csv equals report.json | +0.0423 |
+| yes | UnsNine: described rule - none within 20 steps recomputed from per_episode.csv equals report.json | +0.1642 |
+| yes | UnsNine: described same - none within 20 steps recomputed from per_episode.csv equals report.json | +0.2363 |
+| yes | UnsNine: described placebo - none within 20 steps recomputed from per_episode.csv equals report.json | -0.0149 |
+| yes | UnsNine: described same - rule within 20 steps recomputed from per_episode.csv equals report.json | +0.0721 |
 | yes | the unseen packages: both models played the same games | 134 games |
 | yes | the unseen table of pairs covers the games played | 134 games |
 | yes | the prediction test: the difference of the leads equals prediction.json | +0.200 |
 | yes | random examples of the same type give the share of the predicted lead that the README names (79%) | 79.2% |
 | yes | the prediction within 50 steps equals prediction.json | +0.019 |
+| yes | the prediction package's check.py recomputes prediction.json from per_episode.csv | check.py |
 | yes | the prediction verdict is the one the README states | the prediction holds |
 | yes | the confirmed claims whose interval grouped by room alone contains zero: the README's 4 of 8 | 4 of 8 |
 | yes | no shown example starts in the right place in 36 games (the README's number) | 36 |
@@ -228,6 +241,7 @@
 | yes | #427 Qwen3.5-9B tune run: no-help games only, above the 85% limit of the plan | 77 of 80 |
 | yes | ScienceWorld: every variation was played in both conditions, and solved means score 100 | 72 variations |
 | yes | format-repair pilot: records agree with the README table (30 episodes, 1,030 steps, 59 before, 1 after, 56 repaired, 63 calls) | 59->1 of 1030 steps |
+| yes | format-repair pilot: described wins agree with the README (10 of 30 within 20 steps, 16 within 50) | 10/16 |
 | yes | format-repair pilot: one arm, one seed, as the README says | placebo, seed 3 |
 | yes | ScienceWorld pilot: 120 episodes, 30 variations, four arms, seed 0, split dev | 120 episodes, 30 variations |
 | yes | #427 Qwen3-4B: eight chunks of 508 episodes, each item once per condition in its chunk, of one program | 4064 episodes, 508 items |
