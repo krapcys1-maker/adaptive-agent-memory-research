@@ -1,0 +1,381 @@
+{
+ "won": {
+  "first1~none": {
+   "games": 300,
+   "20": 76,
+   "50": 151
+  },
+  "first1~retrieved_first5": {
+   "games": 300,
+   "20": 130,
+   "50": 180
+  },
+  "first1~retrieved_task": {
+   "games": 300,
+   "20": 141,
+   "50": 189
+  },
+  "first2~retrieved_first5": {
+   "games": 212,
+   "20": 92,
+   "50": 139
+  },
+  "first2~retrieved_task": {
+   "games": 212,
+   "20": 105,
+   "50": 131
+  }
+ },
+ "replay": {
+  "episodes": 1324,
+  "not_reproduced": 0
+ },
+ "known_effect": {
+  "games": 300,
+  "diff": 0.2167,
+  "ci": [
+   0.158,
+   0.2753
+  ]
+ },
+ "test 1: first five steps - every step, 50 steps": {
+  "games": 300,
+  "diff": -0.03,
+  "ci": [
+   -0.0956,
+   0.0356
+  ]
+ },
+ "test 2: first five steps - no memory, 50 steps": {
+  "games": 300,
+  "diff": 0.0967,
+  "ci": [
+   0.029,
+   0.1643
+  ]
+ },
+ "answer": "five steps with the examples help; whether that is enough is open",
+ "descriptive_95": {
+  "retrieved_first5 - retrieved_task, 20 steps": {
+   "games": 300,
+   "diff": -0.0367,
+   "ci": [
+    -0.0914,
+    0.0181
+   ]
+  },
+  "retrieved_first5 - none, 20 steps": {
+   "games": 300,
+   "diff": 0.18,
+   "ci": [
+    0.1236,
+    0.2364
+   ]
+  },
+  "retrieved_task - none, 20 steps": {
+   "games": 300,
+   "diff": 0.2167,
+   "ci": [
+    0.158,
+    0.2753
+   ]
+  },
+  "retrieved_first5 - retrieved_task, 50 steps": {
+   "games": 300,
+   "diff": -0.03,
+   "ci": [
+    -0.0873,
+    0.0273
+   ]
+  },
+  "retrieved_first5 - none, 50 steps": {
+   "games": 300,
+   "diff": 0.0967,
+   "ci": [
+    0.0375,
+    0.1558
+   ]
+  },
+  "retrieved_task - none, 50 steps": {
+   "games": 300,
+   "diff": 0.1267,
+   "ci": [
+    0.0523,
+    0.201
+   ]
+  }
+ },
+ "round_2_no_verdict": {
+  "round 2 alone, first five - every step, 50 steps": {
+   "games": 209,
+   "diff": 0.0431,
+   "ci": [
+    -0.0281,
+    0.1142
+   ]
+  },
+  "both rounds, mean per game": {
+   "games": 300,
+   "diff": -0.005,
+   "ci": [
+    -0.0548,
+    0.0448
+   ]
+  }
+ },
+ "won_and_played_by_type": {
+  "look_at_obj_in_light": {
+   "20": {
+    "none": [
+     14,
+     50
+    ],
+    "retrieved_first5": [
+     19,
+     50
+    ],
+    "retrieved_task": [
+     23,
+     50
+    ]
+   },
+   "50": {
+    "none": [
+     27,
+     50
+    ],
+    "retrieved_first5": [
+     29,
+     50
+    ],
+    "retrieved_task": [
+     31,
+     50
+    ]
+   }
+  },
+  "pick_and_place_simple": {
+   "20": {
+    "none": [
+     30,
+     46
+    ],
+    "retrieved_first5": [
+     39,
+     46
+    ],
+    "retrieved_task": [
+     38,
+     46
+    ]
+   },
+   "50": {
+    "none": [
+     42,
+     46
+    ],
+    "retrieved_first5": [
+     44,
+     46
+    ],
+    "retrieved_task": [
+     40,
+     46
+    ]
+   }
+  },
+  "pick_clean_then_place_in_recep": {
+   "20": {
+    "none": [
+     10,
+     53
+    ],
+    "retrieved_first5": [
+     16,
+     53
+    ],
+    "retrieved_task": [
+     21,
+     53
+    ]
+   },
+   "50": {
+    "none": [
+     15,
+     53
+    ],
+    "retrieved_first5": [
+     25,
+     53
+    ],
+    "retrieved_task": [
+     26,
+     53
+    ]
+   }
+  },
+  "pick_cool_then_place_in_recep": {
+   "20": {
+    "none": [
+     4,
+     49
+    ],
+    "retrieved_first5": [
+     22,
+     49
+    ],
+    "retrieved_task": [
+     28,
+     49
+    ]
+   },
+   "50": {
+    "none": [
+     19,
+     49
+    ],
+    "retrieved_first5": [
+     30,
+     49
+    ],
+    "retrieved_task": [
+     37,
+     49
+    ]
+   }
+  },
+  "pick_heat_then_place_in_recep": {
+   "20": {
+    "none": [
+     17,
+     49
+    ],
+    "retrieved_first5": [
+     24,
+     49
+    ],
+    "retrieved_task": [
+     27,
+     49
+    ]
+   },
+   "50": {
+    "none": [
+     26,
+     49
+    ],
+    "retrieved_first5": [
+     29,
+     49
+    ],
+    "retrieved_task": [
+     37,
+     49
+    ]
+   }
+  },
+  "pick_two_obj_and_place": {
+   "20": {
+    "none": [
+     1,
+     53
+    ],
+    "retrieved_first5": [
+     10,
+     53
+    ],
+    "retrieved_task": [
+     4,
+     53
+    ]
+   },
+   "50": {
+    "none": [
+     22,
+     53
+    ],
+    "retrieved_first5": [
+     23,
+     53
+    ],
+    "retrieved_task": [
+     18,
+     53
+    ]
+   }
+  }
+ },
+ "won_and_played_by_object_picked_up_by_step_5": {
+  "yes": {
+   "none": [
+    45,
+    59
+   ],
+   "retrieved_first5": [
+    112,
+    135
+   ],
+   "retrieved_task": [
+    107,
+    131
+   ]
+  },
+  "no": {
+   "none": [
+    106,
+    241
+   ],
+   "retrieved_first5": [
+    68,
+    165
+   ],
+   "retrieved_task": [
+    82,
+    169
+   ]
+  }
+ },
+ "cost_and_format": {
+  "none": {
+   "tokens_per_game": 72829,
+   "tokens_per_win": 144694,
+   "steps_per_game": 36.1,
+   "untagged_not_truncated_per_step": 0.0124,
+   "truncated_per_step": 0.0419,
+   "invalid_actions_per_step": 0.144
+  },
+  "retrieved_first5": {
+   "tokens_per_game": 62454,
+   "tokens_per_win": 104091,
+   "steps_per_game": 29.5,
+   "untagged_not_truncated_per_step": 0.0173,
+   "truncated_per_step": 0.0433,
+   "invalid_actions_per_step": 0.1644
+  },
+  "retrieved_task": {
+   "tokens_per_game": 77178,
+   "tokens_per_win": 122504,
+   "steps_per_game": 28.1,
+   "untagged_not_truncated_per_step": 0.0611,
+   "truncated_per_step": 0.0746,
+   "invalid_actions_per_step": 0.3145
+  }
+ },
+ "plays_without_a_result": {
+  "none": {
+   "episode errors": 0,
+   "infrastructure errors": 0,
+   "interrupted": 0
+  },
+  "retrieved_first5": {
+   "episode errors": 0,
+   "infrastructure errors": 20,
+   "interrupted": 0
+  },
+  "retrieved_task": {
+   "episode errors": 0,
+   "infrastructure errors": 19,
+   "interrupted": 0
+  }
+ }
+}
