@@ -1,6 +1,6 @@
 # Place or procedure: why does a walkthrough help? (plan, fixed before the first episode)
 
-Status: **draft for review, round 2**. The sha256 of the frozen version goes into the issue before the pilot.
+Status: **frozen after two review rounds** (2026-12-21). Its sha256 goes into the issue.
 
 ## Question
 
@@ -31,9 +31,11 @@ without the place, in rooms the bank never saw. This plan does that.
 - **Walkthroughs:** for each game the two that `retrieved_task` showed in #499 (`data/unseen_blocks.csv`, seed 0). Every
   arm except `none` is built from these same two.
 - **Player:** one OpenAI model through the API, chosen in the pilot from a fixed list (below). Prompt, game loop,
-  history, action parsing: the V6 loop with the admissible-action list (`rule_agent.episode`, `--prompt v6`), as in
-  #499. Temperature 0.7 if the model takes one; for a reasoning model the lowest reasoning effort the API accepts above
-  "none". At most 2,048 output tokens per step.
+  history, action parsing: the V6 loop with the admissible-action list and the closing format reminder
+  (`rule_agent.episode`, `--prompt v6`), as in #499. Temperature 0.7 if the model takes one; a reasoning model gets no
+  temperature and the lowest reasoning effort the API accepts above "none" (`low` for `gpt-6-luna`, which refuses
+  `minimal` and any temperature but 1). At most 2,048 output tokens per answer, and at most 4 answers per step (an
+  empty answer is asked again up to 3 times). The runner accepts no other setting.
 - **Steps:** games run up to 50 steps. Primary outcome: **won within 20 steps** (as #499), unless the pilot sets 50 by
   the rule below. The other limit is secondary.
 - **Repeats:** 1 to 3 plays of every game and arm, decided from the pilot cost by the rule below. Repeats differ only
@@ -57,6 +59,10 @@ game (tiktoken `o200k_base`). A block longer than `full` cannot be padded down. 
 `masked` −1.0% to +2.3%, `places_only` −0.7% to +0.8%, `stale` −1.0% to +4.1% (2 of 134 above 3%). The rewrite of the
 place is `src/stale_blocks.py` of #357, unchanged; `masked` uses its `loc_stale` rewrite with the symbols in place of
 the other receptacle.
+
+PLACE therefore measures hiding the explicit mentions of where the object was found, up to its last take. The task
+line stays (it can name a receptacle, such as the lamp), and the place can come back later in the walkthrough when the
+object is put back where it was found.
 
 "Place" here means only where the object was found. The receptacles of the procedure (fridge, microwave, sink, lamp,
 the target) stay in `masked` and `stale`, and are absent from `places_only` unless they are where the object was found.
@@ -98,15 +104,18 @@ The reading is the first row that matches:
 | upper ends of PLACE and PROC both under 10 points, and `masked − placebo` and `places_only − placebo` both above 0 (97.5%) | **either one is enough** |
 | anything else | **open** |
 
-**Power, written now** (from the #499 records: standard error of a paired contrast 0.048 with one repeat, 0.038 with
-two, 0.035 with three). Half-width of a 97.5% interval about 11, 9 and 8 points; smallest effect found 80% of the time
-about 15, 12.5 and 11 points. Smaller effects will mostly stay "not shown", and the reading will then often be **open**.
+**Power, written now**, from the #499 records (`retrieved_task − placebo`, games independent / clustered by family):
+Qwen3-4B standard error 0.048 / 0.049 with one repeat, 0.038 / 0.041 with two, 0.035 / 0.040 with three; Qwen3.5-9B
+0.048 / 0.056, 0.040 / 0.047, 0.036 / 0.044. With the wider of the two, the half-width of a 97.5% interval is about 11
+to 13 points with one repeat, 10 to 11 with two, 9 to 10 with three; the smallest effect found 80% of the time
+is about 1.4 times that half-width (about 13 to 18 points). The variance of the new contrasts is unknown.
+Smaller effects will mostly stay "not shown", and the reading will then often be **open**.
 
 **Secondary, fixed now, reported with 95% intervals and no verdict:**
 
 1. Shares of the gain `(arm − placebo) / (full − placebo)` for `masked`, `places_only` and `stale`, with a bootstrap
-   interval over families (10,000 draws, seed 0); only if the gate passed and `full − placebo` is above 5 points at its
-   lower end.
+   interval over families (10,000 draws, seed 0); only if the whole gate passed and the lower end of `full − placebo`
+   is above 5 points.
 2. `stale − masked` (does a wrong place mislead?) over all games, and separately in the games where `stale` moved a place
    that holds the test game's object type at the start to one that does not ("misleading" class), and in the others;
    in both classes also `stale − full`.
@@ -117,10 +126,14 @@ about 15, 12.5 and 11 points. Smaller effects will mostly stay "not shown", and 
    arrive at") goes to a kind of place that holds the object at the start (`holding` in `unseen_games.json`), per arm;
    episodes with no such step count as 0.
 5. Failure causes per arm within the primary limit, from the observations of the replay: never took the object (no
-   "You pick up the <object>"); took it but the game never confirmed the step of the task type ("You cool / heat / clean
-   the", "You turn on the"); did the step but did not finish.
-6. Every primary contrast and arm also within the other limit; per task type; kitchen versus the other three rooms;
-   every arm against `none`; share of invalid actions and mean steps per arm; cost.
+   "You pick up the <object> N"); in two-object games, took only one of the two (one object number); took it but the
+   game never confirmed the step of the task type on that object after the first pick-up ("You cool / heat / clean the
+   <object> N", or "You turn on the ...lamp" for looking in light); did the step but did not finish.
+6. Every primary contrast and the wins of every arm (count and denominator) also within the other limit; per task
+   type (wins); kitchen versus the other three rooms (PLACE, PROC, DOM); every arm against `none`; share of invalid
+   actions and mean steps per arm; cost of the records and of the failed attempts.
+
+Items 4 and 5, the process measures and the per-type wins are descriptive (counts and shares, no interval).
 
 ## Prediction (before any episode)
 
@@ -140,8 +153,8 @@ above; the power above.
 
 ## Pilot (before the main run; never on the 134 games)
 
-20 of the 300 RULE-V2 games (fixed draw in `place_agent.py`; their rooms are in the bank, so they never enter the
-analysis), 50 steps, one play each: the first 10 games in all six arms, the other 10 in `none` and `full` only (80
+20 of the 300 RULE-V2 `train` games (fixed draw in `place_agent.py`; most of their rooms are in the bank, 18 of the 300
+games in seven rooms are not; none of them is one of the 134), 50 steps, one play each: the first 10 games in all six arms, the other 10 in `none` and `full` only (80
 episodes). Every prompt and answer of the pilot is kept. Candidate players, cheapest first: `gpt-6-luna`, `gpt-4o-mini`,
 `gpt-5.4-nano` (prices per 1M tokens in `place_agent.py`, OpenAI pricing page read 2026-12-21). No other model may play;
 the runner refuses it.
@@ -149,7 +162,8 @@ the runner refuses it.
 A candidate passes (`place_analysis.py pilot`) when:
 
 1. all 80 pilot episodes have a record under the candidate's pilot manifest, no other record is mixed in, and every
-   record was replayed in the game with the same result (receipt `<records>.replay.jsonl`);
+   record was replayed in the game with the same result: the same win, win step, number of steps and last four
+   observations as the record (receipt `<records>.replay.jsonl`);
 2. at least 95% of the steps in every arm give an admissible action;
 3. no floor and no ceiling on the 20 games: `none` wins 3 to 12 games, `full` at most 17;
 4. a gain to split: `full` wins at least 2 games more than `none`;
@@ -158,7 +172,15 @@ A candidate passes (`place_analysis.py pilot`) when:
 Criteria 3 and 4 are checked within 20 steps. If within 20 steps only the floor fails (`none` under 3 games, criteria 3
 for `full` and 4 hold), and within 50 steps criteria 3 and 4 all hold, the candidate passes with **50 steps as the
 primary limit**. Otherwise the next candidate is tried. If no candidate passes, there is no main run; the pilot is
-reported.
+reported. `place_analysis.py pilot --out` writes the decision once, with the digests of the records, the replay and
+the ledger it read. The main manifest is made only from decisions: the passing one and a failing one for every
+candidate before it; player, settings, primary limit and repeats come from the passing decision, not from the
+command line.
+
+The first candidate's pilot was played with the runner of commit cf6c62e. The later changes of the runner (review
+round 2) touch the bookkeeping only: the ledger and its lock, the cost of an episode, the manifest and its digests,
+the answer files, the order of repeats, and the replay checks. The prompt, the blocks, the API request and the game
+loop are the same.
 
 Also in the pilot: two full prompts of every arm are shown in the issue (rebuilt from the public code and data, not
 copied from API logs); a person reads 10 random pilot episodes step by step (prompt, answer, action, observation) and
@@ -167,26 +189,34 @@ the pilot repeated.
 
 ## Freezing the run
 
-`place_agent.py freeze` writes a manifest before a run: player and its settings, primary limit, maximum steps, repeats,
-every job, and the sha256 of the runner, this plan, the bank, the game list, the walkthrough table and the agent code.
+`place_agent.py freeze` writes a manifest before a run: player and its settings, the format reminder, primary limit,
+maximum steps, repeats, every job, the study ledger, the pilot decisions, and the sha256 of the runner, the analysis,
+this plan, the bank, the filler, the game list, the walkthrough table, the agent code and the game files played.
 The manifest has its own sha256, posted in the issue before the first main episode. `run` refuses a manifest whose files
 changed, a records file holding another manifest's records, and a dry-run manifest writing to a real records file (or
 the other way round). The analysis reads only records of its manifest, refuses dry runs, two successes of one job, and
-records without a replay receipt.
+records without a replay receipt, data files that differ from the manifest, and a repeat that is not 134 games × 6
+arms. The runner finishes a repeat (every job with a record) before it starts the next one.
 
 ## Budget and stop
 
-- OpenAI API, for the player only, in the pilot and the main run: at most **40 USD** for the whole study, kept in one
-  ledger file that every pilot and main run writes to. Before every HTTP attempt the runner writes a reservation: the
-  most that attempt can cost (prompt length / 2 tokens + 50 at the input price, plus the output limit at the output
-  price). The answer's token counters settle it. An attempt that times out keeps its reservation; an answer without
-  counters is settled at its reservation; an HTTP error answer is settled at 0.
+- The maintainer's exception for this study only (reports/TABLICA, 21.12): an OpenAI model may play, from the list
+  above, paid from the API, at most **40 USD** in all; the review of the plan and of the result uses no API money.
+- The spend is kept in one ledger file named in every manifest; the main manifest must name the ledger of its pilot
+  decisions, and it must exist. Before every HTTP attempt the runner writes a reservation, on disk (whole line,
+  fsync) before the request leaves: the most that attempt can cost (every byte of the prompt a token, plus 64, at the
+  input price; the output limit at the output price). Reading the spend, checking the lines and writing the
+  reservation happen under one lock shared by all workers. The answer's token counters settle it. An attempt that
+  times out or gets 408 or 5xx keeps its reservation; an answer without counters is settled at its reservation; 429
+  and other refusals are settled at 0. A broken ledger line stops every paid call. The cost of an episode is what the
+  ledger was charged for it.
 - No attempt starts once settled spend plus open reservations reach **38 USD**, and none whose reservation would take
-  them past 40 USD. The workers check this before every game and every attempt; a STOP file next to the records stops
-  them the same way. Only one run can hold the ledger at a time. Four workers may each pass the check at the same moment,
-  so the spend can pass 38 USD by at most four reservations (well under 1 USD).
+  them past 40 USD. The workers check this before every game and every attempt, the parent before handing out a
+  game; a STOP file next to the records stops them the same way. Only one run can hold the study at a time, and it
+  reads the records only after taking the lock.
 - **Repeats:** c = 134 × (sum over the six arms of the pilot's mean cost of an episode of that arm) × 1.2. R = the
-  largest of 3, 2, 1 with R × c ≤ 38 − (ledger spend so far) − 1. If even R = 1 does not fit, no main run.
+  largest of 3, 2, 1 with R × c ≤ 38 − (ledger spend so far) − 1. If even R = 1 does not fit, or if any pilot episode
+  had an answer without counters or an open reservation, no main run.
 - **Compute:** the model runs at OpenAI; the game engine runs locally (Linux or WSL: the pool forks), at most 4 games at
   a time, in one pool at the lowest process priority. No GPU.
 - A run stopped by money or time: only complete repeats count; below one complete repeat, no reading.

@@ -2,7 +2,9 @@
 no model, no API, no game engine. Token counts are faked with a word count; the bank, the 134 games and their
 walkthrough pairs are the published files."""
 import collections
+import hashlib
 import importlib.util
+import os
 import json
 import pathlib
 import random
@@ -124,18 +126,29 @@ def test_cost_counts_cached_tokens_at_their_price():
     assert P.cost("gpt-6-luna", 0, 0, 1_000_000) == pytest.approx(0.50)
 
 
-def test_only_the_allowed_players_and_no_expensive_model():
+@pytest.fixture()
+def games(monkeypatch, tmp_path):
+    monkeypatch.setattr(P, "game_files_sha", lambda root, tasks: "games")
+    yield str(tmp_path / "ledger.jsonl")
+
+
+def test_only_the_allowed_players_and_settings(games):
     assert set(P.PRICES) == set(P.ALLOWED_PLAYERS)
     assert all(pi <= 0.25 for pi, _c, _o in P.PRICES.values())
-    with pytest.raises(ValueError):
-        P.make_manifest("pilot", "gpt-6.3-astra", 0.7, None, 2048, 1, 20, True, False)
+    for args in (("gpt-6.3-astra", 0.7, None, 2048), ("gpt-6-luna", 0.7, None, 4096), ("gpt-6-luna", 1.0, None, 2048),
+                 ("gpt-6-luna", None, None, 2048), ("gpt-6-luna", None, "high", 2048), ("gpt-6-luna", 0.7, "low", 2048)):
+        with pytest.raises(ValueError):
+            P.make_manifest("pilot", *args, 1, 20, True, False, games, "root")
+    P.make_manifest("pilot", "gpt-6-luna", None, "low", 2048, 1, 20, True, False, games, "root")
+    P.make_manifest("pilot", "gpt-4o-mini", 0.7, None, 2048, 1, 20, True, False, games, "root")
 
 
 # --- money ---------------------------------------------------------------------------------------------------------
 @pytest.fixture()
 def ledger(tmp_path):
     P.LEDGER.update(path=str(tmp_path / "ledger.jsonl"), offset=0, reserved={}, settled=0.0, stop_file=None)
-    P.RUN.update(fake=False)
+    P.RUN.update(fake=False, answers_file=None)
+    P.USAGE.clear()
     yield tmp_path / "ledger.jsonl"
     P.LEDGER.update(path=None, offset=0, reserved={}, settled=0.0, stop_file=None)
 
@@ -143,6 +156,9 @@ def ledger(tmp_path):
 def body(max_tokens=64):
     return {"model": "gpt-6-luna", "messages": [{"role": "user", "content": "x" * 2000}],
             "max_completion_tokens": max_tokens}
+
+
+BOUND100 = P.cost("gpt-6-luna", 2000 + 64, 0, 100)          # 2000 one-byte characters, 64 overhead, 100 out
 
 
 def answer(prompt_tokens, out_tokens=0):
@@ -217,21 +233,83 @@ def test_a_timeout_keeps_its_reservation_and_an_http_error_frees_it(monkeypatch,
         return answer(1000)
     monkeypatch.setattr(P, "post", post)
     P.call_openai(body(max_tokens=100))
-    bound = P.cost("gpt-6-luna", 2000 // 2 + 50, 0, 100)
-    assert P.spent() == pytest.approx(bound + P.cost("gpt-6-luna", 1000, 0, 0))
+    assert P.spent() == pytest.approx(BOUND100 + P.cost("gpt-6-luna", 1000, 0, 0))
     assert len(P.LEDGER["reserved"]) == 1            # the timed-out attempt stays counted
+    assert P.USAGE["ledger_usd"] == pytest.approx(P.spent())      # the episode carries it in its cost
 
 
 def test_an_answer_without_counters_is_charged_its_upper_bound(monkeypatch, ledger):
     monkeypatch.setattr(P, "post", lambda b, t: {"choices": answer(0)["choices"]})
     P.call_openai(body(max_tokens=100))
-    assert P.spent() == pytest.approx(P.cost("gpt-6-luna", 2000 // 2 + 50, 0, 100))
+    assert P.spent() == pytest.approx(BOUND100)
+    assert P.USAGE["ledger_usd"] == pytest.approx(BOUND100) and P.USAGE["unmetered"] == 1
+
+
+def test_a_5xx_keeps_its_reservation(monkeypatch, ledger):
+    import io
+    import urllib.error
+    monkeypatch.setattr(P.time, "sleep", lambda s: None)
+    state = {"n": 0}
+
+    def post(b, timeout):
+        state["n"] += 1
+        if state["n"] == 1:
+            raise urllib.error.HTTPError(P.API, 502, "bad gateway", {}, io.BytesIO(b"{}"))
+        return answer(0)
+    monkeypatch.setattr(P, "post", post)
+    P.call_openai(body(max_tokens=100))
+    assert P.spent() == pytest.approx(BOUND100)
+
+
+def test_the_bound_covers_every_byte_of_the_prompt():
+    text = "zażółć gęślą jaźń " * 100                    # many bytes per character
+    assert P.bound_of("gpt-6-luna", text, 0) >= P.cost("gpt-6-luna", len(text.encode()), 0, 0)
+
+
+def test_a_broken_ledger_line_stops_paid_calls(ledger):
+    ledger.write_text('{"kind": "settle", "id": "a", "usd": 1.0}\n{"kind": "sett\n{"kind": "settle", "id": "b", "usd": 1}\n')
+    with pytest.raises(P.Stop):
+        P.spent()
+
+
+def _reserve_in_process(path, start, n, out):
+    P.LEDGER.update(path=path, offset=0, reserved={}, settled=0.0, stop_file=None)
+    start.wait()
+    got = 0
+    for _ in range(n):
+        try:
+            P.reserve("gpt-6-luna", "x" * 10_000_000, 0)   # about 1.0 USD a reservation
+            got += 1
+        except P.Stop:
+            break
+    out.put(got)
+
+
+def test_four_processes_never_pass_the_hard_line_together(tmp_path):
+    import multiprocessing as mp
+    path = str(tmp_path / "ledger.jsonl")
+    pathlib.Path(path).write_text(json.dumps({"kind": "settle", "id": "old", "usd": 33.0}) + "\n")
+    ctx = mp.get_context("spawn")
+    start, out = ctx.Event(), ctx.Queue()
+    procs = [ctx.Process(target=_reserve_in_process, args=(path, start, 5, out)) for _ in range(4)]
+    for x in procs:
+        x.start()
+    start.set()
+    for x in procs:
+        x.join(120)
+    total = sum(out.get(timeout=5) for _ in procs)
+    P.LEDGER.update(path=path, offset=0, reserved={}, settled=0.0, stop_file=None)
+    assert P.spent() <= P.HARD_USD
+    assert P.spent() == pytest.approx(33.0 + total * P.bound_of("gpt-6-luna", "x" * 10_000_000, 0))
+    assert total == 5                                # 33 + 5 x 1.0 = 38: the sixth would start at the stop line
+    P.LEDGER.update(path=None, offset=0, reserved={}, settled=0.0, stop_file=None)
 
 
 def test_a_failed_episode_keeps_its_answers_and_is_marked_stopped(monkeypatch, ledger, tmp_path):
     ans = tmp_path / "answers"
     ans.mkdir()
     P.RUN.update(answers_dir=str(ans), keep_prompts=True)
+    P.LEDGER.update(stop_file=None)
     P.MANIFEST.clear()
     P.MANIFEST.update(sha256="m")
 
@@ -240,25 +318,93 @@ def test_a_failed_episode_keeps_its_answers_and_is_marked_stopped(monkeypatch, l
         return {"unit": job["unit"], "arm": job["arm"], "seed": 0, "error": "Stop('spend 38.0000 USD at the stop line')"}
     monkeypatch.setattr(P, "_EPISODE", ep)
     rec = P.episode({"unit": "pp1~a/b/c", "arm": "full", "seed": 0, "repeat": 1})
-    assert rec["stopped"] is True and rec["manifest_sha256"] == "m"
+    assert rec["stopped"] is True and rec["manifest_sha256"] == "m" and "cost_usd" in rec
     files = list(ans.iterdir())
-    assert len(files) == 1 and json.loads(files[0].read_text())["answers"][0]["prompt"] == "p"
+    lines = [json.loads(x) for x in files[0].read_text().splitlines()]
+    assert len(files) == 1 and lines[0]["head"]["unit"] == "pp1~a/b/c" and lines[-1] == {"end": True, "ok": False}
     P.RUN.update(answers_dir=None, keep_prompts=False)
 
 
+def test_answers_are_on_disk_before_the_episode_returns(monkeypatch, ledger, tmp_path):
+    f = tmp_path / "a.jsonl"
+    P.RUN.update(answers_file=str(f), keep_prompts=False)
+    P.PLAYER.update(model="gpt-6-luna", temperature=None, reasoning_effort="low", max_tokens=2048)
+    monkeypatch.setattr(P, "post", lambda b, t: answer(10))
+    P.chat("p", 1)
+    P.chat("p", 2)
+    assert len(f.read_text().splitlines()) == 2      # a killed worker keeps what was paid for
+    P.RUN.update(answers_file=None)
+
+
 # --- manifest ------------------------------------------------------------------------------------------------------
-def test_pilot_manifest_holds_the_80_pilot_jobs_and_detects_a_change(tmp_path):
-    doc = P.make_manifest("pilot", "gpt-6-luna", 0.7, None, 2048, 1, 20, True, False)
+def test_pilot_manifest_holds_the_80_pilot_jobs_and_detects_a_change(tmp_path, games):
+    doc = P.make_manifest("pilot", "gpt-6-luna", None, "low", 2048, 1, 20, True, False, games, "root")
     assert len(doc["jobs"]) == 80 and doc["sha256"] == P.manifest_sha(doc)
+    assert doc["ledger"] == os.path.abspath(games) and doc["format_reminder"] is True
+    assert doc["placebo_sha256"] and doc["analysis_sha256"]
     f = tmp_path / "m.json"
     doc["primary_steps"] = 50
     f.write_text(json.dumps(doc))
     with pytest.raises(ValueError):
         P.load_manifest(str(f))
     with pytest.raises(ValueError):
-        P.make_manifest("pilot", "gpt-6-luna", float("nan"), None, 2048, 1, 20, True, False)
+        P.make_manifest("pilot", "gpt-6-luna", float("nan"), None, 2048, 1, 20, True, False, games, "root")
     with pytest.raises(ValueError):
-        P.make_manifest("unseen", "gpt-6-luna", 0.7, None, 2048, 4, 20, False, False)
+        P.make_manifest("pilot", "gpt-6-luna", None, "low", 2048, 2, 20, True, False, games, "root")
+
+
+def decision(model, passes, ledger, primary=20, repeats=2, temperature=None, effort="low"):
+    d = {"player": {"model": model, "temperature": temperature, "reasoning_effort": effort, "max_tokens": 2048},
+         "passes": passes, "primary_steps": primary if passes else None, "repeats": repeats if passes else 0,
+         "ledger": os.path.abspath(ledger)}
+    d["sha256"] = hashlib.sha256(json.dumps(d, sort_keys=True).encode()).hexdigest()
+    return d
+
+
+def test_the_main_manifest_comes_only_from_a_passing_pilot(games):
+    pathlib.Path(games).write_text("")
+    ok = decision("gpt-6-luna", True, games, primary=50, repeats=2)
+    doc = P.make_manifest("unseen", "gpt-6.3-astra", 1.5, "high", 4096, 3, 20, False, False, games, "root", [ok])
+    # the command-line player, limit and repeats are ignored: the decision sets them
+    assert doc["player"]["model"] == "gpt-6-luna" and doc["primary_steps"] == 50 and doc["repeats"] == 2
+    assert len(doc["jobs"]) == 2 * 134 * 6 and doc["pilot_decisions_sha256"] == [ok["sha256"]]
+    with pytest.raises(ValueError):                  # no decision at all
+        P.make_manifest("unseen", "gpt-6-luna", None, "low", 2048, 1, 20, False, False, games, "root", [])
+    with pytest.raises(ValueError):                  # a failing pilot
+        P.make_manifest("unseen", "gpt-6-luna", None, "low", 2048, 1, 20, False, False, games, "root",
+                        [decision("gpt-6-luna", False, games)])
+    mini = decision("gpt-4o-mini", True, games, temperature=0.7, effort=None)
+    with pytest.raises(ValueError):                  # the second candidate without a failed first one
+        P.make_manifest("unseen", "x", None, None, 2048, 1, 20, False, False, games, "root", [mini])
+    P.make_manifest("unseen", "x", None, None, 2048, 1, 20, False, False, games, "root",
+                    [decision("gpt-6-luna", False, games), mini])
+    with pytest.raises(ValueError):                  # a decision made on another ledger
+        P.make_manifest("unseen", "x", None, None, 2048, 1, 20, False, False, games, "root",
+                        [decision("gpt-6-luna", True, games + ".other")])
+    pathlib.Path(games).unlink()
+    with pytest.raises(ValueError):                  # the pilot's ledger is gone
+        P.make_manifest("unseen", "x", None, None, 2048, 1, 20, False, False, games, "root", [ok])
+
+
+def test_a_broken_last_record_is_set_aside_and_a_broken_middle_one_stops(tmp_path):
+    f = tmp_path / "r.jsonl"
+    f.write_text('{"a": 1}\n{"a": 2}\n{"a": 3, "b"')
+    assert P.read_records_for_run(str(f)) == [{"a": 1}, {"a": 2}]
+    assert f.read_text() == '{"a": 1}\n{"a": 2}\n' and (tmp_path / "r.jsonl.broken").exists()
+    f.write_text('{"a": 1}\n{"a": \n{"a": 3}\n')
+    with pytest.raises(SystemExit):
+        P.read_records_for_run(str(f))
+
+
+def test_replay_evidence_tail_matches_rule_agent():
+    acts = ["go to desk 1", "take mug 1 from desk 1"]
+    obs = ["You arrive at desk 1. On the desk 1, you see a mug 1, and a pen 2, and a lot of other things too.",
+           "You pick up the mug 1 from the desk 1."]
+    hist = [("start", acts[0]), (obs[0], acts[1])]
+    cur = obs[1]
+    expected = " ; ".join(f"{a} -> {' '.join(o.split())[:60]}" for o, a in
+                          list(zip([h[0] for h in hist[1:]] + [cur], [h[1] for h in hist]))[-4:])
+    assert P.evidence_tail(acts, obs) == expected
 
 
 def test_pilot_games_mix_types_and_stay_outside_the_134():
@@ -291,8 +437,10 @@ def write_study(tmp_path, doc, recs, replay=True, same=True):
 
 def main_doc(repeats):
     jobs = P.jobs_for([g["task"] for g in P.unseen_games()], repeats, "pp")
+    d = P.instrument_digests()
     return {"program": P.PROGRAM, "games": "unseen", "fake": False, "keep_prompts": False,
-            "player": {"model": "gpt-6-luna"}, "primary_steps": 20, "max_steps": 50, "repeats": repeats, "jobs": jobs}
+            "player": {"model": "gpt-6-luna"}, "primary_steps": 20, "max_steps": 50, "repeats": repeats, "jobs": jobs,
+            "games_sha256": d["games_sha256"], "table_sha256": d["table_sha256"], "analysis_sha256": d["analysis_sha256"]}
 
 
 def fake_main(rates: dict, repeats=3, seed=1, drop=None):
@@ -371,6 +519,22 @@ def test_analysis_refuses_missing_replay_fake_runs_and_two_successes(tmp_path):
     m, f = write_study(tmp_path, doc, recs)
     with pytest.raises(SystemExit):
         AN.main(["main", "--manifest", m, "--records", f])
+    doc, recs = fake_main(rates, repeats=1)
+    doc["table_sha256"] = "0" * 64                   # the walkthrough table changed after the manifest
+    m, f = write_study(tmp_path, doc, recs)
+    with pytest.raises(SystemExit):
+        AN.main(["main", "--manifest", m, "--records", f])
+    doc, recs = fake_main(rates, repeats=1)
+    doc["jobs"] = doc["jobs"][:-1]                   # a repeat that is not 134 x 6
+    m, f = write_study(tmp_path, doc, [r for r in recs if (r["unit"], r["arm"]) in {(j["unit"], j["arm"]) for j in doc["jobs"]}])
+    with pytest.raises(SystemExit):
+        AN.main(["main", "--manifest", m, "--records", f])
+
+
+def test_no_shares_when_the_gate_fails(tmp_path, capsys):
+    rates = {"none": .8, "placebo": .3, "full": .8, "masked": .32, "stale": .2, "places_only": .78}
+    rep = run_main(tmp_path, *fake_main(rates), capsys)
+    assert rep["reading"] == "no gain to split" and isinstance(rep["secondary"]["shares"], str)
 
 
 def test_interval_is_the_wider_one():
@@ -393,6 +557,18 @@ def test_failure_causes_come_from_what_the_game_answered():
     # the take was refused by the game: it does not count as taking the object
     assert AN.failure(rec, obs[:1] + ["Nothing happens."] + obs[2:], "mug", cool, 20) == "never took the object"
     assert AN.failure(rec, obs, "mug", cool, 1) == "never took the object"
+    # cooling another object does not count, nor cooling before the pick-up
+    assert AN.failure(rec, obs + ["You cool the apple 1 using the fridge 1."], "mug", cool, 20) \
+        == "took it, no step of the task type"
+    assert AN.failure(rec, ["You cool the mug 2 using the fridge 1.", "You pick up the mug 1 from the desk 1."],
+                      "mug", cool, 20) == "took it, no step of the task type"
+    two = "pick_two_obj_and_place"
+    assert AN.failure(rec, obs, "mug", two, 20) == "took only one of the two objects"
+    assert AN.failure(rec, obs + ["You pick up the mug 2 from the shelf 1."], "mug", two, 20) \
+        == "took it, did the step, did not finish"
+    look = "look_at_obj_in_light"
+    assert AN.failure(rec, ["You turn on the desklamp 1."] + obs, "mug", look, 20) == "took it, no step of the task type"
+    assert AN.failure(rec, obs + ["You turn on the desklamp 1."], "mug", look, 20) == "took it, did the step, did not finish"
     assert AN.first_goto_right({"actions": ["look", "go to countertop 2"]}, ["...", "You arrive at countertop 2."],
                                {"countertop"}) == 1
     assert AN.first_goto_right({"actions": ["go to countertop 2", "go to desk 1"]},
@@ -409,8 +585,8 @@ def test_stale_misleading_class():
 # --- pilot ---------------------------------------------------------------------------------------------------------
 def pilot_study(none_steps, full_steps, cost=0.01):
     """none_steps / full_steps: {game index: win step}; other games and arms are not won."""
-    doc = P.make_manifest("pilot", "gpt-6-luna", 0.7, None, 2048, 1, 20, True, False)
-    doc = {k: v for k, v in doc.items() if k != "sha256"}
+    doc = P.make_manifest("pilot", "gpt-6-luna", None, "low", 2048, 1, 20, True, False, "ledger.jsonl", "root")
+    doc = {k: v for k, v in doc.items() if k not in ("sha256", "ledger")}
     idx = {t: i for i, t in enumerate(P.pilot_tasks())}
     recs = []
     for j in doc["jobs"]:
@@ -442,13 +618,13 @@ def at(n, step):
     (at(6, 5), at(7, 5), None),                      # gap of one game
     ({**at(2, 5), 2: 30, 3: 30, 4: 30, 5: 30}, {**at(4, 5), **{i: 30 for i in range(4, 12)}}, 50),
 ])
-def test_pilot_rule(tmp_path, capsys, none_w, full_w, primary):
+def test_pilot_rule(tmp_path, capsys, games, none_w, full_w, primary):
     code, out = run_pilot(tmp_path, *pilot_study(none_w, full_w), capsys)
     assert out["primary_steps"] == primary
     assert (code == 0) == (primary is not None)
 
 
-def test_pilot_needs_the_replay_and_every_job(tmp_path, capsys):
+def test_pilot_needs_the_replay_and_every_job(tmp_path, capsys, games):
     code, out = run_pilot(tmp_path, *pilot_study(at(6, 5), at(12, 5)), capsys, replay=False)
     assert code == 1 and not out["format_ok"]
     doc, recs = pilot_study(at(6, 5), at(12, 5))
@@ -456,7 +632,7 @@ def test_pilot_needs_the_replay_and_every_job(tmp_path, capsys):
     assert code == 1 and out["missing"] == 1
 
 
-def test_pilot_repeats_follow_the_money(tmp_path, capsys):
+def test_pilot_repeats_follow_the_money(tmp_path, capsys, games):
     # 6 arms x 0.01 USD x 134 games x 1.2 = 9.648 USD a repeat
     code, out = run_pilot(tmp_path, *pilot_study(at(6, 5), at(12, 5)), capsys, spent=2.0)
     assert out["cost_per_repeat_with_safety"] == pytest.approx(9.648)
@@ -465,3 +641,24 @@ def test_pilot_repeats_follow_the_money(tmp_path, capsys):
     assert out["repeats"] == 1
     code, out = run_pilot(tmp_path, *pilot_study(at(6, 5), at(12, 5)), capsys, spent=30.0)
     assert out["repeats"] == 0 and code == 1
+
+
+def test_pilot_decision_is_written_once_and_makes_the_main_manifest(tmp_path, capsys, games):
+    doc, recs = pilot_study(at(6, 5), at(12, 5))
+    m, f = write_study(tmp_path, doc, recs)
+    led = tmp_path / "ledger.jsonl"
+    led.write_text(json.dumps({"kind": "settle", "id": "x", "usd": 1.0}) + "\n")
+    out = tmp_path / "decision.json"
+    assert AN.main(["pilot", "--manifest", m, "--records", f, "--ledger", str(led), "--out", str(out)]) == 0
+    capsys.readouterr()
+    d = P.load_decision(str(out))
+    assert d["passes"] and d["primary_steps"] == 20 and d["repeats"] == 3 and d["records_sha256"]
+    with pytest.raises(SystemExit):                  # never twice
+        AN.main(["pilot", "--manifest", m, "--records", f, "--ledger", str(led), "--out", str(out)])
+    main = P.make_manifest("unseen", "x", None, None, 2048, 1, 20, False, False, str(led), "root", [d])
+    assert main["player"] == doc["player"] and main["repeats"] == 3
+    x = json.loads(out.read_text())
+    x["repeats"] = 3 if x["repeats"] != 3 else 2
+    out.write_text(json.dumps(x))
+    with pytest.raises(ValueError):                  # a changed decision is refused
+        P.load_decision(str(out))

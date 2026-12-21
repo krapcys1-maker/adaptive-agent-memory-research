@@ -228,18 +228,58 @@ def cost(model: str, inp: int, cached: int, out: int) -> float:
     return ((inp - cached) * pi + cached * pc + out * po) / 1e6
 
 
+class _Lock:
+    """An exclusive lock on a file, between processes (fcntl on Linux, msvcrt on Windows for the tests)."""
+
+    def __init__(self, path: str, wait: bool = True):
+        self.path, self.wait, self.f = path, wait, None
+
+    def __enter__(self):
+        self.f = open(self.path, "a+b")
+        try:
+            import fcntl
+            fcntl.flock(self.f, fcntl.LOCK_EX | (0 if self.wait else fcntl.LOCK_NB))
+        except ImportError:
+            import msvcrt
+            self.f.seek(0)
+            while True:
+                try:
+                    msvcrt.locking(self.f.fileno(), msvcrt.LK_NBLCK, 1)
+                    break
+                except OSError:
+                    if not self.wait:
+                        self.f.close()
+                        raise
+                    time.sleep(0.01)
+        return self
+
+    def __exit__(self, *exc):
+        try:
+            import fcntl
+            fcntl.flock(self.f, fcntl.LOCK_UN)
+        except ImportError:
+            import msvcrt
+            self.f.seek(0)
+            msvcrt.locking(self.f.fileno(), msvcrt.LK_UNLCK, 1)
+        self.f.close()
+
+
 def _read_ledger() -> None:
-    """Read the lines added since the last read (append-only file shared by the workers)."""
+    """Read the lines added since the last read (append-only file shared by the workers). A half-written last line is
+    left for the next read; a broken line before the end stops every paid call."""
     if not LEDGER["path"] or not os.path.exists(LEDGER["path"]):
         return
     with open(LEDGER["path"], "rb") as f:
         f.seek(LEDGER["offset"])
         data = f.read()
-    end = data.rfind(b"\n") + 1                     # a half-written last line is read next time
-    for line in data[:end].decode("utf-8").splitlines():
+    end = data.rfind(b"\n") + 1
+    for line in data[:end].decode("utf-8", "replace").splitlines():
         if not line.strip():
             continue
-        x = json.loads(line)
+        try:
+            x = json.loads(line)
+        except ValueError:
+            raise Stop(f"broken line in the ledger {LEDGER['path']}") from None
         if x["kind"] == "reserve":
             LEDGER["reserved"][x["id"]] = x["usd"]
         elif x["kind"] == "settle":
@@ -255,29 +295,49 @@ def spent() -> float:
 
 
 def _append(entry: dict) -> None:
+    """One whole line, on disk before the function returns; anything else stops every paid call."""
     line = (json.dumps(entry) + "\n").encode("utf-8")
     fd = os.open(LEDGER["path"], os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o600)
     try:
-        os.write(fd, line)                          # one write of a short line: atomic with O_APPEND
+        if os.write(fd, line) != len(line):
+            raise Stop("the ledger line was not written whole")
+        os.fsync(fd)
+    except OSError as e:
+        raise Stop(f"the ledger cannot be written: {e!r}") from None
     finally:
         os.close(fd)
 
 
-def reserve(model: str, prompt_chars: int, max_tokens: int) -> tuple:
-    """(id, upper bound) of one HTTP attempt, written before it is sent. Raises Stop at the lines."""
+def bound_of(model: str, prompt: str, max_tokens: int) -> float:
+    """The most one attempt can cost: every byte of the prompt a token (a token of o200k covers at least one byte),
+    64 tokens of message overhead, the whole output limit."""
+    return cost(model, len(prompt.encode("utf-8")) + 64, 0, max_tokens)
+
+
+def reserve(model: str, prompt: str, max_tokens: int) -> tuple:
+    """(id, upper bound) of one HTTP attempt, on disk before it is sent. Reading the spend, checking the lines and
+    writing the reservation happen under one lock shared by every worker. Raises Stop at the lines."""
     if LEDGER["stop_file"] and os.path.exists(LEDGER["stop_file"]):
         raise Stop("STOP file")
-    bound = cost(model, prompt_chars // 2 + 50, 0, max_tokens)      # o200k: over 3 characters per token
-    now = spent()
-    if now >= STOP_USD or now + bound > HARD_USD:
-        raise Stop(f"spend {now:.4f} USD at the stop line")
-    rid = uuid.uuid4().hex
-    _append({"kind": "reserve", "id": rid, "usd": bound, "model": model, "t": round(time.time(), 1)})
+    bound = bound_of(model, prompt, max_tokens)
+    with _Lock(LEDGER["path"] + ".reserve.lock"):
+        now = spent()
+        if now >= STOP_USD or now + bound > HARD_USD:
+            raise Stop(f"spend {now:.4f} USD at the stop line")
+        rid = uuid.uuid4().hex
+        _append({"kind": "reserve", "id": rid, "usd": bound, "model": model, "t": round(time.time(), 1)})
     return rid, bound                               # spent() counts it from the file, like every other worker
 
 
 def settle(rid: str, usd: float) -> None:
     _append({"kind": "settle", "id": rid, "usd": usd, "t": round(time.time(), 1)})
+    USAGE["ledger_usd"] = USAGE.get("ledger_usd", 0.0) + usd
+
+
+def keep(bound: float) -> None:
+    """A reservation that stays open (maybe billed): the episode carries it in its cost."""
+    USAGE["ledger_usd"] = USAGE.get("ledger_usd", 0.0) + bound
+    USAGE["open_reservations"] = USAGE.get("open_reservations", 0) + 1
 
 
 # --- the player: OpenAI chat completions ---------------------------------------------------------------------------
@@ -306,25 +366,30 @@ def fake_post(body: dict, timeout: int = 0) -> dict:
 
 
 def call_openai(body: dict, timeout: int = 180) -> dict:
-    """One answer, with up to 8 HTTP attempts. Every attempt is reserved first; an attempt that fails after it may have
-    been billed keeps its reservation. A reply without token counters is settled at its reservation."""
-    model, chars, last = body["model"], len(body["messages"][0]["content"]), None
+    """One answer, with up to 8 HTTP attempts. Every attempt is reserved first. An attempt that may have been billed
+    (timeout, reset, 408 or 5xx) keeps its reservation; 429 and other 4xx answers are settled at 0; a reply without
+    token counters is settled at its reservation. The episode's cost is what the ledger was charged for it."""
+    model, prompt, last = body["model"], body["messages"][0]["content"], None
     for attempt in range(8):
-        rid, bound = reserve(model, chars, body["max_completion_tokens"])
+        rid, bound = reserve(model, prompt, body["max_completion_tokens"])
         try:
             j = (fake_post if RUN["fake"] else post)(body, timeout)
         except urllib.error.HTTPError as e:
             msg = redact(e.read().decode("utf-8", "replace")[:300])
             last = f"HTTP {e.code}: {msg}"
-            settle(rid, 0.0)                         # an HTTP error answer is not billed
+            if e.code == 408 or e.code >= 500:
+                keep(bound)                          # the provider may have done the work
+            else:
+                settle(rid, 0.0)                     # refused before any work: not billed
             if e.code not in (408, 409, 429, 500, 502, 503, 504):
                 raise A.ServerError(last) from None
             wait = float(e.headers.get("retry-after") or 0) or min(60, 2 ** attempt)
-            time.sleep(wait + random.random())
+            time.sleep(min(wait, 120) + random.random())
             continue
         except Stop:
             raise
         except Exception as e:  # noqa: BLE001  timeouts and resets: maybe billed, the reservation stays open
+            keep(bound)
             last = redact(repr(e))[:300]
             time.sleep(min(60, 2 ** attempt) + random.random())
             continue
@@ -339,8 +404,16 @@ def call_openai(body: dict, timeout: int = 180) -> dict:
     raise A.ServerError(f"OpenAI failed 8 times: {last}")
 
 
+def _write_answer(entry: dict) -> None:
+    """Every answer goes to the attempt's file at once, so a killed worker loses none of what was paid for."""
+    if RUN.get("answers_file"):
+        with open(RUN["answers_file"], "a", encoding="utf-8") as f:
+            f.write(json.dumps(entry) + "\n")
+
+
 def chat(prompt: str, seed: int) -> tuple:
-    """rule_agent.episode's model call: (text, tokens, empty retries, finish reason). Counts the usage of every call."""
+    """rule_agent.episode's model call: (text, tokens, empty retries, finish reason). Counts the usage of every call.
+    At most 4 answers per step (3 retries of an empty answer), each with at most `max_tokens` output tokens."""
     body = {"model": PLAYER["model"], "messages": [{"role": "user", "content": prompt}],
             "max_completion_tokens": PLAYER["max_tokens"], "seed": seed}
     if PLAYER["temperature"] is not None:
@@ -358,8 +431,10 @@ def chat(prompt: str, seed: int) -> tuple:
         USAGE["reasoning"] = USAGE.get("reasoning", 0) + (u.get("completion_tokens_details") or {}).get("reasoning_tokens", 0)
         choice = j["choices"][0]
         text = choice["message"].get("content") or ""
-        ANSWERS.append({"prompt_tokens": u.get("prompt_tokens"), "text": text, "finish": choice.get("finish_reason"),
-                        **({"prompt": prompt} if RUN["keep_prompts"] else {})})
+        entry = {"prompt_tokens": u.get("prompt_tokens"), "text": text, "finish": choice.get("finish_reason"),
+                 **({"prompt": prompt} if RUN["keep_prompts"] else {})}
+        ANSWERS.append(entry)
+        _write_answer(entry)
         if text.strip():
             return text, u.get("prompt_tokens", 0) + u.get("completion_tokens", 0), empty, choice.get("finish_reason")
         empty += 1
@@ -375,40 +450,49 @@ _EPISODE = R.episode
 MANIFEST: dict = {}
 
 
+def stop_now() -> bool:
+    return bool(LEDGER["stop_file"] and os.path.exists(LEDGER["stop_file"])) or spent() >= STOP_USD
+
+
 def episode(job: dict) -> dict:
     """rule_agent.episode with the usage, the cost, the repeat and the manifest in the record. Every attempt keeps its
-    answers in its own file, also when it fails."""
+    answers in its own file, written as they come, also when it fails. The cost is what the ledger was charged."""
     USAGE.clear()
     ANSWERS.clear()
     attempt = uuid.uuid4().hex[:12]
     head = {"unit": job["unit"], "arm": job["arm"], "seed": job["seed"], "repeat": job["repeat"], "attempt": attempt,
             "manifest_sha256": MANIFEST["sha256"]}
+    RUN["answers_file"] = None
     try:
-        if LEDGER["stop_file"] and os.path.exists(LEDGER["stop_file"]) or spent() >= STOP_USD:
+        if stop_now():
             return {**head, "error": "not started: stop line or STOP file", "stopped": True}
+        if RUN["answers_dir"]:
+            name = hashlib.sha256(f"{job['unit']}|{job['arm']}".encode()).hexdigest()[:16] + "-" + attempt
+            RUN["answers_file"] = os.path.join(RUN["answers_dir"], name + ".jsonl")
+            _write_answer({"head": head})
         rec = _EPISODE(job)
         rec.update(head)
+        u = dict(USAGE)
         if "error" in rec:
             rec["stopped"] = "Stop(" in rec["error"]
+            rec["cost_usd"] = round(u.get("ledger_usd", 0.0), 6)
         else:
-            u = dict(USAGE)
             n_steps = rec["metrics"]["steps"]
             rec["metrics"].update(usage=u, player=dict(PLAYER), program=PROGRAM, fake=RUN["fake"],
                                   runner_sha256=R.sha256(os.path.abspath(__file__)),
-                                  cost_usd=round(cost(PLAYER["model"], u.get("input", 0), u.get("cached", 0),
-                                                      u.get("output", 0)), 6))
+                                  cost_usd=round(u.get("ledger_usd", 0.0), 6),
+                                  cost_tokens_usd=round(cost(PLAYER["model"], u.get("input", 0), u.get("cached", 0),
+                                                             u.get("output", 0)), 6))
             if u.get("calls", 0) < n_steps:
-                rec = {**head, "error": f"{u.get('calls', 0)} calls in {n_steps} steps"}
-        if RUN["answers_dir"]:
-            name = hashlib.sha256(f"{job['unit']}|{job['arm']}".encode()).hexdigest()[:16] + "-" + attempt
-            with open(os.path.join(RUN["answers_dir"], name + ".json"), "w", encoding="utf-8") as f:
-                json.dump({**head, "ok": "error" not in rec, "answers": ANSWERS}, f)
+                rec = {**head, "error": f"{u.get('calls', 0)} calls in {n_steps} steps",
+                       "cost_usd": round(u.get("ledger_usd", 0.0), 6)}
+        _write_answer({"end": True, "ok": "error" not in rec})
         return rec
     except Exception as e:  # noqa: BLE001  never let one game end the pool
-        return {**head, "error": f"runner: {redact(repr(e))[:300]}"}
+        return {**head, "error": f"runner: {redact(repr(e))[:300]}", "cost_usd": round(USAGE.get("ledger_usd", 0.0), 6)}
 
 
-def init_worker(data_root: str, manifest: dict, ledger: str, answers_dir: str, stop_file: str) -> None:
+def init_worker(data_root: str, manifest: dict, answers_dir: str, stop_file: str) -> None:
     if hasattr(os, "nice"):
         os.nice(19 - os.nice(0))                       # lowest priority
     A.init(data_root, R.V6_BANK, None)
@@ -417,9 +501,9 @@ def init_worker(data_root: str, manifest: dict, ledger: str, answers_dir: str, s
     MANIFEST.update(manifest)
     PLAYER.update(manifest["player"])
     A.CFG.update(model=PLAYER["model"], temperature=PLAYER["temperature"], max_tokens=PLAYER["max_tokens"],
-                 min_tokens=None)
+                 min_tokens=None, format_reminder=manifest["format_reminder"])
     R.CFG.update(mode="v6", t_star=manifest["primary_steps"], max_steps=manifest["max_steps"])
-    LEDGER.update(path=ledger, offset=0, reserved={}, settled=0.0, stop_file=stop_file)
+    LEDGER.update(path=manifest["ledger"], offset=0, reserved={}, settled=0.0, stop_file=stop_file)
     RUN.update(answers_dir=answers_dir, keep_prompts=manifest["keep_prompts"], fake=manifest["fake"])
 
 
@@ -437,7 +521,7 @@ def pilot_jobs() -> list:
 
 def jobs_for(tasks: list, repeats: int, prefix: str) -> list:
     """Repeat by repeat; within a repeat the games in a seeded random order, the six arms of a game next to each other
-    in a seeded random order. A stopped run therefore leaves whole repeats behind it."""
+    in a seeded random order. The runner finishes a repeat before it starts the next."""
     out = []
     for r in range(1, repeats + 1):
         rng = random.Random(A._h(PROGRAM, prefix, "order", r))
@@ -461,30 +545,110 @@ def read_jsonl(path: str) -> list:
         return [json.loads(x) for x in f if x.strip()]
 
 
+def read_records_for_run(path: str) -> list:
+    """The records, after setting aside a half-written last line (a killed run). A broken line before it stops."""
+    if not os.path.exists(path):
+        return []
+    with open(path, "rb") as f:
+        lines = f.read().split(b"\n")
+    out = []
+    for i, line in enumerate(lines):
+        if not line.strip():
+            continue
+        try:
+            out.append(json.loads(line))
+        except ValueError:
+            if any(x.strip() for x in lines[i + 1:]):
+                sys.exit(f"broken record at line {i + 1} of {path}")
+            with open(path + ".broken", "ab") as f:
+                f.write(line + b"\n")
+            with open(path, "wb") as f:
+                f.write(b"".join(json.dumps(r).encode() + b"\n" for r in out))
+            print(f"a half-written last record was set aside in {path}.broken", flush=True)
+    return out
+
+
 def manifest_sha(doc: dict) -> str:
     return hashlib.sha256(json.dumps({k: v for k, v in doc.items() if k != "sha256"}, sort_keys=True).encode()).hexdigest()
 
 
-def make_manifest(games: str, model: str, temperature, reasoning_effort, max_tokens: int, repeats: int,
-                  primary_steps: int, keep_prompts: bool, fake: bool) -> dict:
+def check_player(model: str, temperature, reasoning_effort, max_tokens: int) -> None:
+    """The plan's settings, nothing else: 2,048 output tokens per answer; temperature 0.7 for a model that takes one,
+    or no temperature and reasoning effort `low` (the lowest above "none" the API accepts) for a reasoning model."""
     if model not in ALLOWED_PLAYERS:
         raise ValueError(f"{model} is not an allowed player: {ALLOWED_PLAYERS}")
-    if primary_steps not in (20, 50) or not 1 <= repeats <= 3 or not 1 <= max_tokens <= 4096:
-        raise ValueError("primary steps 20 or 50, 1 to 3 repeats, at most 4096 output tokens")
-    if temperature is not None and not (math.isfinite(temperature) and 0 <= temperature <= 2):
-        raise ValueError("temperature must be finite, 0 to 2")
-    jobs = pilot_jobs() if games == "pilot" else jobs_for([g["task"] for g in unseen_games()], repeats, "pp")
+    if max_tokens != 2048:
+        raise ValueError("the plan fixes 2048 output tokens per answer")
+    if (temperature, reasoning_effort) not in ((0.7, None), (None, "low")):
+        raise ValueError("temperature 0.7 without reasoning effort, or no temperature with reasoning effort low")
+
+
+def instrument_digests() -> dict:
+    return {"runner_sha256": R.sha256(os.path.abspath(__file__)), "plan_sha256": R.sha256(PLAN),
+            "analysis_sha256": R.sha256(os.path.join(HERE, "place_analysis.py")),
+            "stale_blocks_sha256": R.sha256(os.path.join(HERE, "stale_blocks.py")),
+            "rule_agent_sha256": R.sha256(os.path.join(HERE, "rule_agent.py")),
+            "v6_agent_sha256": R.sha256(R.V6_AGENT), "bank_sha256": R.sha256(R.V6_BANK),
+            "placebo_sha256": R.sha256(os.path.join(os.path.dirname(os.path.dirname(R.V6_AGENT)), "instrument",
+                                                    "placebo.txt")),
+            "games_sha256": R.sha256(GAMES), "table_sha256": R.sha256(TABLE)}
+
+
+def game_files_sha(data_root: str, tasks) -> str:
+    """One digest of the game files the jobs play (task and sha256 of its game.tw-pddl, sorted)."""
+    h = hashlib.sha256()
+    for t in sorted(set(tasks)):
+        path = os.path.join(data_root, *t.split("/"), "game.tw-pddl")
+        if not os.path.exists(path):
+            raise ValueError(f"no game file for {t} under {data_root}")
+        h.update(f"{t}\t{R.sha256(path)}\n".encode())
+    return h.hexdigest()
+
+
+def load_decision(path: str) -> dict:
+    with open(path, encoding="utf-8") as f:
+        d = json.load(f)
+    body = {k: v for k, v in d.items() if k != "sha256"}
+    if d.get("sha256") != hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest():
+        raise ValueError(f"{path} was changed after it was made")
+    return d
+
+
+def make_manifest(games: str, model: str, temperature, reasoning_effort, max_tokens: int, repeats: int,
+                  primary_steps: int, keep_prompts: bool, fake: bool, ledger: str, data_root: str,
+                  decisions: list = ()) -> dict:
+    """The pilot manifest takes the player from the command line (the plan's list, in order); the main manifest takes
+    player, settings, primary limit and repeats only from the pilot decisions: the passing one, and a failing one for
+    every candidate before it."""
+    if games == "unseen":
+        passing = [d for d in decisions if d["passes"]]
+        if len(passing) != 1:
+            raise ValueError("the main manifest needs exactly one passing pilot decision")
+        d = passing[0]
+        k = ALLOWED_PLAYERS.index(d["player"]["model"])
+        failed = {x["player"]["model"] for x in decisions if not x["passes"]}
+        if set(ALLOWED_PLAYERS[:k]) - failed:
+            raise ValueError(f"no failing pilot decision for {sorted(set(ALLOWED_PLAYERS[:k]) - failed)}")
+        if any(os.path.abspath(x["ledger"]) != os.path.abspath(ledger) for x in decisions):
+            raise ValueError("a pilot decision was made on another ledger")
+        model, temperature, reasoning_effort, max_tokens = (d["player"][x] for x in
+                                                            ("model", "temperature", "reasoning_effort", "max_tokens"))
+        primary_steps, repeats = d["primary_steps"], d["repeats"]
+        if not os.path.exists(ledger):
+            raise ValueError("the study ledger of the pilot is missing")
+    check_player(model, temperature, reasoning_effort, max_tokens)
+    if primary_steps not in (20, 50) or not 1 <= repeats <= 3:
+        raise ValueError("primary steps 20 or 50, 1 to 3 repeats")
     if games == "pilot" and repeats != 1:
         raise ValueError("the pilot plays once")
+    jobs = pilot_jobs() if games == "pilot" else jobs_for([g["task"] for g in unseen_games()], repeats, "pp")
     doc = {"program": PROGRAM, "games": games, "fake": fake, "keep_prompts": keep_prompts,
            "player": {"model": model, "temperature": temperature, "reasoning_effort": reasoning_effort,
                       "max_tokens": max_tokens},
-           "max_steps": MAX_STEPS, "primary_steps": primary_steps, "repeats": repeats, "jobs": jobs,
-           "runner_sha256": R.sha256(os.path.abspath(__file__)), "plan_sha256": R.sha256(PLAN),
-           "stale_blocks_sha256": R.sha256(os.path.join(HERE, "stale_blocks.py")),
-           "rule_agent_sha256": R.sha256(os.path.join(HERE, "rule_agent.py")),
-           "v6_agent_sha256": R.sha256(R.V6_AGENT), "bank_sha256": R.sha256(R.V6_BANK),
-           "games_sha256": R.sha256(GAMES), "table_sha256": R.sha256(TABLE),
+           "format_reminder": True, "max_steps": MAX_STEPS, "primary_steps": primary_steps, "repeats": repeats,
+           "jobs": jobs, "ledger": os.path.abspath(ledger),
+           "pilot_decisions_sha256": sorted(x["sha256"] for x in decisions),
+           "game_files_sha256": game_files_sha(data_root, [j["task"] for j in jobs]), **instrument_digests(),
            "made_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     doc["sha256"] = manifest_sha(doc)
     return doc
@@ -498,14 +662,11 @@ def load_manifest(path: str) -> dict:
     return doc
 
 
-def check_manifest_files(doc: dict) -> None:
-    """The instrument the manifest was made with is the one that runs."""
-    now = {"runner_sha256": R.sha256(os.path.abspath(__file__)), "plan_sha256": R.sha256(PLAN),
-           "stale_blocks_sha256": R.sha256(os.path.join(HERE, "stale_blocks.py")),
-           "rule_agent_sha256": R.sha256(os.path.join(HERE, "rule_agent.py")),
-           "v6_agent_sha256": R.sha256(R.V6_AGENT), "bank_sha256": R.sha256(R.V6_BANK),
-           "games_sha256": R.sha256(GAMES), "table_sha256": R.sha256(TABLE)}
-    changed = [k for k, v in now.items() if doc.get(k) != v]
+def check_manifest_files(doc: dict, data_root: str = None) -> None:
+    """The instrument and the games the manifest was made with are the ones that run."""
+    changed = [k for k, v in instrument_digests().items() if doc.get(k) != v]
+    if data_root is not None and doc.get("game_files_sha256") != game_files_sha(data_root, [j["task"] for j in doc["jobs"]]):
+        changed.append("game files")
     if changed:
         raise ValueError(f"changed since the manifest was made: {changed}")
 
@@ -530,14 +691,16 @@ def cmd_freeze(a) -> int:
     if os.path.exists(a.out):
         sys.exit(f"{a.out} exists: a manifest is never made twice")
     try:
+        decisions = [load_decision(x) for x in a.from_pilot]
         doc = make_manifest(a.games, a.model, None if a.no_temperature else a.temperature, a.reasoning_effort,
-                            a.max_tokens, a.repeats, a.primary_steps, a.keep_prompts or a.games == "pilot", a.fake)
+                            a.max_tokens, a.repeats, a.primary_steps, a.keep_prompts or a.games == "pilot", a.fake,
+                            a.ledger, a.data_root, decisions)
     except ValueError as e:
         sys.exit(f"no manifest: {e}")
     with open(a.out, "w", encoding="utf-8", newline="\n") as f:
         json.dump(doc, f, indent=0)
-    print(f"{len(doc['jobs'])} jobs, player {doc['player']}, primary {doc['primary_steps']} steps -> {a.out}, "
-          f"manifest sha256 {doc['sha256']}")
+    print(f"{len(doc['jobs'])} jobs, player {doc['player']}, primary {doc['primary_steps']} steps, "
+          f"{doc['repeats']} repeats, ledger {doc['ledger']} -> {a.out}, manifest sha256 {doc['sha256']}")
     return 0
 
 
@@ -545,7 +708,7 @@ def cmd_run(a) -> int:
     """0: every job has a record; 3: some ended with an error (run again to replay them); 5: stopped by money or STOP."""
     try:
         doc = load_manifest(a.manifest)
-        check_manifest_files(doc)
+        check_manifest_files(doc, a.data_root)
     except ValueError as e:
         sys.exit(f"config error: {e}")
     if doc["fake"] != a.out.endswith(".fake.jsonl"):
@@ -554,36 +717,61 @@ def cmd_run(a) -> int:
         sys.exit("OPENAI_API_KEY is not set")
     if not 1 <= a.workers <= MAX_WORKERS:
         sys.exit(f"at most {MAX_WORKERS} games at a time")
-    old = read_jsonl(a.out)
-    if any(r.get("manifest_sha256") != doc["sha256"] for r in old):
-        sys.exit(f"{a.out} holds records of another manifest; use a new file")
-    import fcntl                                        # Linux only, as the pool
-    lock = open(a.ledger + ".lock", "w")
+    lock = _Lock(doc["ledger"] + ".lock", wait=False)
     try:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        lock.__enter__()                              # one run of the study at a time, before the records are read
     except OSError:
         sys.exit("another run holds the study ledger")
+    try:
+        return _run_locked(a, doc)
+    finally:
+        lock.__exit__(None, None, None)
+
+
+def _run_locked(a, doc: dict) -> int:
+    old = read_records_for_run(a.out)
+    if any(r.get("manifest_sha256") != doc["sha256"] for r in old):
+        sys.exit(f"{a.out} holds records of another manifest; use a new file")
     done = {key(r) for r in old if "error" not in r}
-    todo = [j for j in doc["jobs"] if key(j) not in done][: a.limit]
     answers, stop_file = a.out + ".answers", a.out + ".STOP"
     os.makedirs(answers, exist_ok=True)
-    init_worker(a.data_root, doc, a.ledger, answers, stop_file)
+    init_worker(a.data_root, doc, answers, stop_file)
+    todo = [j for j in doc["jobs"] if key(j) not in done][: a.limit]
     print(f"{len(todo)} of {len(doc['jobs'])} jobs to play; study spend {spent():.4f} USD, stop at {STOP_USD}", flush=True)
-    n = err = stopped = 0
+    if stop_now():
+        print("stop line or STOP file: nothing started", flush=True)
+        return 5
+    n = err = 0
+    stopped = False
+
+    def feed(jobs):
+        for j in jobs:                                # the parent stops handing out games at the stop line too
+            if stop_now():
+                return
+            yield j
+
     with get_context("fork").Pool(a.workers, initializer=init_worker,
-                                  initargs=(a.data_root, doc, a.ledger, answers, stop_file), maxtasksperchild=20) as pool:
+                                  initargs=(a.data_root, doc, answers, stop_file), maxtasksperchild=20) as pool:
         with open(a.out, "a", encoding="utf-8", newline="\n") as f:
-            # chunksize 1 and at most `workers` jobs taken ahead: the workers check the stop line before every game
-            for rec in pool.imap_unordered(episode, iter(todo), chunksize=1):
-                f.write(json.dumps(rec) + "\n")
-                f.flush()
-                n += 1
-                err += "error" in rec
-                stopped += bool(rec.get("stopped"))
-                if n % 25 == 0:
-                    print(f"{n} played ({err} errors), study spend {spent():.4f} USD", flush=True)
-    print(f"end: {n} played ({err} errors, {stopped} stopped), study spend {spent():.4f} USD", flush=True)
-    return 5 if stopped else 3 if err else 0
+            for rep in sorted({j["repeat"] for j in todo}):
+                mine = [j for j in todo if j["repeat"] == rep]
+                for rec in pool.imap_unordered(episode, feed(mine), chunksize=1):
+                    f.write(json.dumps(rec) + "\n")
+                    f.flush()
+                    n += 1
+                    err += "error" in rec
+                    stopped = stopped or bool(rec.get("stopped"))
+                    if n % 25 == 0:
+                        print(f"{n} played ({err} errors), study spend {spent():.4f} USD", flush=True)
+                ok = {key(r) for r in read_jsonl(a.out) if "error" not in r}
+                left = [j for j in doc["jobs"] if j["repeat"] == rep and key(j) not in ok]
+                if left or stop_now():
+                    # never start the next repeat while this one is incomplete
+                    print(f"repeat {rep}: {len(left)} jobs without a record; the next repeat is not started", flush=True)
+                    stopped = stopped or stop_now()
+                    break
+    print(f"end: {n} played ({err} errors), study spend {spent():.4f} USD", flush=True)
+    return 5 if stopped else 3 if err or n < len(todo) else 0
 
 
 def cmd_status(a) -> int:
@@ -593,7 +781,7 @@ def cmd_status(a) -> int:
     for r in range(1, doc["repeats"] + 1):
         mine = [j for j in doc["jobs"] if j["repeat"] == r]
         print(f"repeat {r}: {sum(key(j) in ok for j in mine)} of {len(mine)} played")
-    LEDGER.update(path=a.ledger, offset=0, reserved={}, settled=0.0)
+    LEDGER.update(path=doc.get("ledger") or a.ledger, offset=0, reserved={}, settled=0.0)
     print(f"error lines {sum('error' in r for r in recs)}; study spend {spent():.4f} USD "
           f"({len(LEDGER['reserved'])} open reservations)")
     return 0
@@ -603,8 +791,14 @@ def record_sha(rec: dict) -> str:
     return hashlib.sha256(json.dumps(rec, sort_keys=True).encode()).hexdigest()
 
 
+def evidence_tail(actions: list, observations: list) -> str:
+    """The `last:` part of rule_agent's evidence, rebuilt from a replay."""
+    return " ; ".join(f"{a} -> {o[:60]}" for a, o in list(zip(actions, observations))[-4:])
+
+
 def replay_one(rec: dict) -> dict:
-    """The record's actions played again in the game: win step and every observation (for the mechanism measures)."""
+    """The record's actions played again in the game. `same` needs the same win, win step, number of steps and the
+    same last four observations as the record's evidence; the observations feed the mechanism measures."""
     import textworld
     import textworld.gym
     from alfworld.agents.environment.alfred_tw_env import AlfredDemangler, AlfredInfos
@@ -614,22 +808,26 @@ def replay_one(rec: dict) -> dict:
                                                          max_episode_steps=len(rec["actions"]) + 1,
                                                          wrappers=[AlfredDemangler(), AlfredInfos]))
     obs_log, valid = [], []
+    won, won_step = False, None
     try:
         _obs, info = env.reset()
-        won_step = None
         for i, act in enumerate(rec["actions"]):
             valid.append(act in info["admissible_commands"])
             obs, _r, done, info = env.step(act)
             obs_log.append(" ".join(obs.split())[:200])
             if info["won"] and won_step is None:
-                won_step = i + 1
+                won, won_step = True, i + 1
             if done:
                 break
     finally:
         env.close()
-    return {"unit": rec["unit"], "arm": rec["arm"], "record_sha256": record_sha(rec),
-            "same": won_step == rec["metrics"]["won_step"], "won_step": won_step,
-            "recorded": rec["metrics"]["won_step"], "observations": obs_log, "valid": valid}
+    m = rec["metrics"]
+    tail = rec.get("evidence", "").split("| last: ", 1)[-1]
+    checks = {"won": won == bool(m["won"]), "won_step": won_step == m["won_step"],
+              "steps": len(obs_log) == len(rec["actions"]) == m["steps"],
+              "evidence": bool(tail) and evidence_tail(rec["actions"], obs_log).startswith(tail)}
+    return {"unit": rec["unit"], "arm": rec["arm"], "record_sha256": record_sha(rec), "same": all(checks.values()),
+            "checks": checks, "won_step": won_step, "recorded": m["won_step"], "observations": obs_log, "valid": valid}
 
 
 def _init_replay(data_root: str) -> None:
@@ -646,7 +844,8 @@ def cmd_replay(a) -> int:
     bad = [x for x in out if not x["same"]]
     with open(a.records + ".replay.jsonl", "w", encoding="utf-8", newline="\n") as f:
         f.writelines(json.dumps(x) + "\n" for x in out)
-    print(f"replayed {len(out)}: {len(out) - len(bad)} the same, {len(bad)} differ")
+    print(f"replayed {len(out)}: {len(out) - len(bad)} the same, {len(bad)} differ"
+          + "".join(f"\n  {x['unit'][-50:]} {x['arm']}: {x['checks']}" for x in bad[:10]))
     return 1 if bad else 0
 
 
@@ -667,17 +866,19 @@ def main(argv=None) -> int:
     s.add_argument("--primary-steps", type=int, default=20)
     s.add_argument("--keep-prompts", action="store_true", help="also keep every prompt (always in the pilot)")
     s.add_argument("--fake", action="store_true", help="dry run without the API (records end in .fake.jsonl)")
+    s.add_argument("--ledger", required=True, help="the one spend ledger of the whole study")
+    s.add_argument("--data-root", required=True, help="the games, for the digest of their files")
+    s.add_argument("--from-pilot", nargs="*", default=[], help="pilot decisions (place_analysis.py pilot --out)")
     s = sub.add_parser("run")
     s.add_argument("--manifest", required=True)
     s.add_argument("--out", required=True)
-    s.add_argument("--ledger", required=True, help="the one spend ledger of the whole study")
     s.add_argument("--data-root", required=True)
     s.add_argument("--workers", type=int, default=4)
     s.add_argument("--limit", type=int, default=None, help="play only the first N jobs that are left (dry runs)")
     s = sub.add_parser("status")
     s.add_argument("--manifest", required=True)
     s.add_argument("--records", required=True)
-    s.add_argument("--ledger", required=True)
+    s.add_argument("--ledger", default=None, help="only for an old manifest without its ledger")
     s = sub.add_parser("replay")
     s.add_argument("--records", required=True)
     s.add_argument("--data-root", required=True)

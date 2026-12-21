@@ -30,8 +30,8 @@ PILOT_GAMES, PILOT_ALL_ARMS = 20, 10
 STOP_USD, RESERVE_USD, SAFETY = 38.0, 1.0, 1.2
 SMALL = 0.10                                   # "either is enough": both primary contrasts shown below 10 points
 SHARE_MIN_GAIN = 0.05                          # shares only when full - placebo is shown above 5 points
-TYPE_DONE = {"pick_cool_then_place_in_recep": r"you cool the ", "pick_heat_then_place_in_recep": r"you heat the ",
-             "pick_clean_then_place_in_recep": r"you clean the ", "look_at_obj_in_light": r"you turn on the "}
+TYPE_VERB = {"pick_cool_then_place_in_recep": "cool", "pick_heat_then_place_in_recep": "heat",
+             "pick_clean_then_place_in_recep": "clean"}
 
 
 def tq(p: float, df: int) -> float:
@@ -76,6 +76,20 @@ def load_manifest(path: str) -> dict:
     if doc.get("sha256") != hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest():
         sys.exit(f"{path} was changed after it was made")
     return doc
+
+
+def check_data(doc: dict, need_analysis: bool) -> list:
+    """The data files (and for the main run this analysis) are the ones the manifest froze."""
+    now = {"games_sha256": sha_file(os.path.join(DATA, "unseen_games.json")),
+           "table_sha256": sha_file(os.path.join(DATA, "unseen_blocks.csv"))}
+    if need_analysis:
+        now["analysis_sha256"] = sha_file(os.path.abspath(__file__))
+    return [f"{k} differs from the manifest" for k, v in now.items() if doc.get(k) != v]
+
+
+def sha_file(path: str) -> str:
+    with open(path, "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()
 
 
 def good_records(doc: dict, records: str) -> tuple:
@@ -244,14 +258,27 @@ def first_goto_right(rec: dict, obs: list, holding: set) -> int:
 
 
 def failure(rec: dict, obs: list, target: str, task_type: str, limit: int) -> str:
-    """Why an episode was not won within `limit` steps, from what the game answered."""
+    """Why an episode was not won within `limit` steps, from what the game answered, step by step:
+    - never took the object: no "You pick up the <object> N";
+    - two-object games: took only one of the two (one object number picked up);
+    - cool / heat / clean: no "You cool (heat, clean) the <object> N" after the first pick-up of the object;
+    - look at an object in light: no "You turn on the ...lamp" after the first pick-up;
+    - otherwise: took it (and did the step), did not finish."""
     if won_within(rec, limit):
         return "won"
-    seen = " | ".join(o.lower() for o in obs[:limit])
-    if not re.search(rf"you pick up the {re.escape(target)} \d+", seen):
+    seen = [o.lower() for o in obs[:limit]]
+    pick = re.compile(rf"you pick up the {re.escape(target)} (\d+)")
+    picks = [(i, m.group(1)) for i, o in enumerate(seen) for m in [pick.search(o)] if m]
+    if not picks:
         return "never took the object"
-    step = TYPE_DONE.get(task_type)
-    if step and not re.search(step, seen):
+    first = picks[0][0]
+    if task_type == "pick_two_obj_and_place" and len({n for _, n in picks}) < 2:
+        return "took only one of the two objects"
+    verb = TYPE_VERB.get(task_type)
+    if verb and not any(re.search(rf"you {verb} the {re.escape(target)} \d+", o) for o in seen[first + 1:]):
+        return "took it, no step of the task type"
+    if task_type == "look_at_obj_in_light" and not any(re.search(r"you turn on the \w*lamp", o)
+                                                       for o in seen[first + 1:]):
         return "took it, no step of the task type"
     return "took it, did the step, did not finish"
 
@@ -294,6 +321,11 @@ def cmd_main(a) -> int:
     if doc["fake"] or doc["games"] != "unseen":
         sys.exit("the analysis reads only a real run of the 134 games")
     recs, problems = good_records(doc, a.records)
+    problems += check_data(doc, need_analysis=True)
+    for r in range(1, doc["repeats"] + 1):
+        mine = {(j["task"], j["arm"]) for j in doc["jobs"] if j["repeat"] == r}
+        if len(mine) != N_GAMES * len(ARMS) or len({t for t, _ in mine}) != N_GAMES:
+            problems.append(f"repeat {r} of the manifest is not 134 games x 6 arms")
     rp, rproblems = replay_receipt(recs, a.records)
     if problems or rproblems:
         sys.exit("no analysis: " + "; ".join((problems + rproblems)[:10]))
@@ -324,10 +356,11 @@ def cmd_main(a) -> int:
            "places_only_minus_placebo": {**p_pl, "sign": sign(p_pl)},
            "reading": reading(gate_n, gate_p, place, proc, dom, m_pl, p_pl)}
     sec = {}
-    if sign(gate_p) == "above 0" and gate_p["low"] >= SHARE_MIN_GAIN:
+    gate_passed = sign(gate_n) == "above 0" and sign(gate_p) == "above 0"
+    if gate_passed and gate_p["low"] > SHARE_MIN_GAIN:
         sec["shares"] = shares(pg)
     else:
-        sec["shares"] = "not computed: full - placebo is not shown above 5 points"
+        sec["shares"] = "not computed: the gate failed or full - placebo is not shown above 5 points"
     sec["stale_minus_masked"] = contrast(pg, "stale", "masked", 0.95)
     any_rep = reps[min(reps)]
     misl = {t: stale_misleading(any_rep[(t, "stale")], set(games[t]["holding"])) for t in pg}
@@ -350,6 +383,9 @@ def cmd_main(a) -> int:
                                ("masked", "places_only"), ("masked", "placebo"), ("places_only", "placebo"),
                                ("stale", "masked"))}
     sec["against_none"] = {arm: contrast(pg, arm, "none", 0.95) for arm in ARMS if arm != "none"}
+    sec["wins_per_arm"] = {f"within_{lim}": {arm: {"won": sum(won_within(d[(t, arm)], lim) for d in reps.values()
+                                                              for t in pg), "episodes": len(reps) * len(pg)}
+                                             for arm in ARMS} for lim in (20, 50)}
     by_type = collections.defaultdict(list)
     for t in pg:
         by_type[ttype(t)].append(t)
@@ -361,14 +397,17 @@ def cmd_main(a) -> int:
     for name, keep in (("kitchen", lambda t: family(t).rsplit("-", 1)[1] in krooms),
                        ("other rooms", lambda t: family(t).rsplit("-", 1)[1] not in krooms)):
         sec[name] = {"n": sum(keep(t) for t in pg), "PLACE": contrast(pg, "full", "masked", 0.95, keep),
-                     "PROC": contrast(pg, "full", "places_only", 0.95, keep)}
+                     "PROC": contrast(pg, "full", "places_only", 0.95, keep),
+                     "DOM": contrast(pg, "masked", "places_only", 0.95, keep)}
     mech, fails = collections.defaultdict(list), collections.defaultdict(collections.Counter)
     for d in reps.values():
         for (t, arm), r in d.items():
             g, obs = games[t], rp[record_sha(r)]["observations"]
             mech[arm].append(first_goto_right(r, obs, set(g["holding"])))
             fails[arm][failure(r, obs, g["target"], ttype(t), primary)] += 1
-    sec["first_goto_right_place"] = {arm: sum(v) / len(v) for arm, v in mech.items()}
+    sec["first_goto_right_place"] = {arm: {"share": sum(v) / len(v), "n": len(v)} for arm, v in mech.items()}
+    sec["descriptive_only"] = ("first_goto_right_place, failures_within_primary, process and by_type are counts "
+                               "and shares without intervals")
     sec["failures_within_primary"] = {arm: dict(c) for arm, c in fails.items()}
     sec["process"] = {}
     for arm in ARMS:
@@ -378,6 +417,7 @@ def cmd_main(a) -> int:
                                "mean_steps": steps / len(rs)}
     rep["secondary"] = sec
     rep["cost_usd_records"] = sum(r["metrics"].get("cost_usd", 0) for r in recs.values())
+    rep["cost_usd_errors"] = sum(r.get("cost_usd", 0) for r in read_jsonl(a.records) if "error" in r)
     text = json.dumps(rounded(rep), indent=1)
     if a.out:
         with open(a.out, "w", encoding="utf-8", newline="\n") as f:
@@ -426,6 +466,7 @@ def cmd_pilot(a) -> int:
     by = collections.defaultdict(list)
     for r in recs.values():
         by[r["arm"]].append(r)
+    problems += check_data(doc, need_analysis=False)
     out = {"manifest_sha256": doc["sha256"], "player": doc["player"], "fake": doc["fake"], "episodes": len(recs),
            "jobs": len(jobs), "missing": len(missing), "problems": problems[:10],
            "replay_problems": rproblems[:10], "arms": {}}
@@ -443,15 +484,29 @@ def cmd_pilot(a) -> int:
         fmt = fmt and bool(rs) and adm >= 0.95
     r20, r50 = rates(by, 20), rates(by, 50)
     primary = primary_limit(r20, r50)
-    spent = ledger_spent(a.ledger)
+    ledger = doc.get("ledger") or a.ledger
+    if a.ledger and os.path.abspath(a.ledger) != os.path.abspath(ledger):
+        sys.exit("--ledger is not the manifest's ledger")
+    spent = ledger_spent(ledger)
     left = STOP_USD - spent - RESERVE_USD
-    c = cost_per_repeat(by) if all(by.get(arm) for arm in ARMS) else float("inf")
+    unmetered = sum(r["metrics"]["usage"].get("unmetered", 0) + r["metrics"]["usage"].get("open_reservations", 0)
+                    for r in recs.values())
+    c = cost_per_repeat(by) if all(by.get(arm) for arm in ARMS) and not unmetered else float("inf")
     reps = max([r for r in (3, 2, 1) if r * c <= left] or [0])
     out.update(within_20=r20, within_50=r50, format_ok=fmt, primary_steps=primary,
                cost_per_repeat_with_safety=round(c, 4) if math.isfinite(c) else None,
                study_spent=round(spent, 4), money_left_for_main=round(left, 4), repeats=reps,
                projected_main_usd=round(reps * c, 4) if math.isfinite(c) else None,
-               passes=bool(fmt and primary and reps >= 1))
+               unmetered_or_open=unmetered, passes=bool(fmt and primary and reps >= 1))
+    if a.out:
+        out.update(ledger=os.path.abspath(ledger), records_sha256=sha_file(a.records),
+                   replay_sha256=sha_file(a.records + ".replay.jsonl") if os.path.exists(a.records + ".replay.jsonl")
+                   else None, analysis_sha256=sha_file(os.path.abspath(__file__)))
+        out["sha256"] = hashlib.sha256(json.dumps(out, sort_keys=True).encode()).hexdigest()
+        if os.path.exists(a.out):
+            sys.exit(f"{a.out} exists: a pilot decision is never made twice")
+        with open(a.out, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(out, f, indent=1)
     print(json.dumps(out, indent=1))
     return 0 if out["passes"] else 1
 
@@ -462,7 +517,8 @@ def main(argv=None) -> int:
     s = sub.add_parser("pilot")
     s.add_argument("--manifest", required=True)
     s.add_argument("--records", required=True)
-    s.add_argument("--ledger", required=True)
+    s.add_argument("--ledger", default=None, help="the study ledger (an old manifest without one)")
+    s.add_argument("--out", default=None, help="write the pilot decision here (the main manifest is made from it)")
     s = sub.add_parser("main")
     s.add_argument("--manifest", required=True)
     s.add_argument("--records", required=True)
