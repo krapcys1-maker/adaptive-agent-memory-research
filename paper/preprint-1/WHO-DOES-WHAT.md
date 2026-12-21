@@ -38,7 +38,7 @@ about the order of authors. Details are in
 | §3 Research questions | Maintainer; additions by @kangtegong | no contributor yet | waiting for a reviewer | freeze | #344, #458, #481 |
 | §4 Methods | Maintainer; additions by @kangtegong | no contributor yet | waiting for a reviewer | freeze | #344, #458, #481 |
 | §5 Results, RQ1 to RQ4 | Maintainer; edits to RQ1, RQ3 and the Figure 1 caption by @2018cx | @2018cx (V5B task types, Figure 1, B03; H4, #480), @kangtegong (B07, RQ4; H2, H7) | done | – | #344, #480 |
-| §5 Results, RQ5 (TextCraft) and ScienceWorld | Maintainer; #427 and #459 by @kangtegong | the text on #427 and #459 by the maintainer; the rest by no contributor yet | waiting for a reviewer | freeze | #452, #462, #481 |
+| §5 Results, RQ5 (TextCraft) and ScienceWorld | Maintainer; #427 and #459 by @kangtegong. The paragraph on the ScienceWorld pilot on Qwen3-4B (#486, @kangtegong's study) is a **maintainer's draft, waiting for a check by @kangtegong** | the text on #427 and #459 by the maintainer; the rest by no contributor yet | waiting for a reviewer | freeze | #452, #462, #481, #486 |
 | §5 Results, RQ6 | Maintainer; #357, #409, #403 on Qwen3.5-9B, #404 and #448 by @kangtegong | @kangtegong (H5, H6, H8); their own text by the maintainer | done | – | #344, #445, #458 |
 | §5 Results, confirmation on 285 games | Maintainer | no contributor yet | waiting for a reviewer | freeze | #456 |
 | §6 Control studies and failure analysis (PDF: 6, 7) | **@kangtegong leads.** Nobody else rewrites it in the meantime. The failure-tag paragraph is already theirs | @Yusyer174 (the passage on two B07 games, Y14) | in progress | 26 December | #274, #389 |
@@ -56,7 +56,7 @@ about the order of authors. Details are in
 | Result | Who | State | Links |
 |---|---|---|---|
 | Confirmation on `valid_unseen` | Maintainer | result merged (#499); §5 text added on 2026-12-21, no human reviewer yet | #276, #477, #478, #484, #499 |
-| Answer format in the Qwen runs | @kangtegong | counts and replay merged (#483); the repair pilot (#496) is in §6; the run that tests the mechanism is not decided | #466, #483, #496 |
+| Answer format in the Qwen runs | @kangtegong | counts and replay merged (#483); the repair pilot (#496) is not in the text: its sentence is ready in the macros (`Repair/*`) for @kangtegong to put into §6 by 26 December if they wish; the run that tests the mechanism is not decided | #466, #483, #496 |
 
 ## Registers
 
