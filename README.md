@@ -2,7 +2,7 @@
 
 **Does memory help LLM agents?** Placebo-controlled experiments on agent memory: the same language model plays the same games with no memory, with neutral filler of about the same length (placebo), or with solved examples from earlier games. We test household tasks in ALFWorld, crafting in TextCraft and science tasks in ScienceWorld, and publish the per-episode data, negative results included.
 
-**Newest result, on 285 ALFWorld `train` games that none of our studies had played or shown** (plan frozen before the first game, [#456](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/456)): with two solved examples of a similar goal, Qwen3.5-9B won **75.9%** of the games within 20 steps, against **46.8%** with no memory and **48.7%** with the placebo. Random solved examples of the same task type gave 67.8%, so most of the gain comes from seeing solved games of the right type. All four planned claims were confirmed; the lead over random examples of the same type holds within 20 steps only and is the least robust ([data and check script](data/lab/alfworld-confirm-285-qwen35-9b/README.md)). On the same games Qwen3-4B went from **34.3%** (no memory) and 33.1% (placebo) to **53.8%**; random examples of the right type gave only 39.1%, so the smaller model needs examples chosen by goal, and all four claims were confirmed again ([data and check script](data/lab/alfworld-confirm-285-qwen3-4b/README.md)).
+**Newest result, on 285 ALFWorld `train` games that none of our studies had played or shown** (plan frozen before the first game, [#456](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/456)): with two solved examples of a similar goal, Qwen3.5-9B won **75.9%** of the games within 20 steps, against **46.8%** with no memory and **48.7%** with the placebo. Random solved examples of the same task type gave 67.8%, so most of the gain comes from seeing solved games of the right type. All four planned claims were confirmed; the lead over random examples of the same type holds within 20 steps only and is the least robust ([data and check script](data/lab/alfworld-confirm-285-qwen35-9b/README.md)). On the same games Qwen3-4B went from **34.3%** (no memory) and 33.1% (placebo) to **53.8%**; random examples of the right type gave only 39.1%, so the smaller model needs examples chosen by goal, and all four claims were confirmed again ([data and check script](data/lab/alfworld-confirm-285-qwen3-4b/README.md)). **Newest, in four rooms the memory bank never saw** (134 ALFWorld `valid_unseen` games, 77 of them in one kitchen; plan and prediction frozen before the games were opened): within 20 steps, matching examples beat no memory and filler on both models (Qwen3.5-9B 67.2% against 37.3% and 35.8%; Qwen3-4B 49.5% against 28.9% and 25.4%), beat the task-type rule only for Qwen3.5-9B (+13.4 points; Qwen3-4B +6.7, open) and beat random examples of the same type only for Qwen3-4B (+12.4; Qwen3.5-9B +6.2, open). Over the whole game of 50 steps they beat no memory on both models (Qwen3-4B +13.9; Qwen3.5-9B +23.6, but +39.4 in the kitchen against +2.3 [−2.9, +7.6] in the other three rooms), and for Qwen3-4B the rule is ahead of the examples (−4.5): examples speed games up, they are not shown to be needed. The frozen prediction (examples add most over the rule in cooling and heating) held in a narrow sense: within 20 steps, in one kitchen (+20.0), not within 50 steps (+1.9), and random examples of the same type already give 79% of it. Where neither shown example starts in the right kind of place, the lead over random examples disappears; hypothesis: an example teaches the place, not shown causally (see [#465](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/465)). Grouped by room, 4 of the 8 confirmed claims have an interval that contains 0. The verdicts cover these 134 games in four rooms, not new rooms in general ([Qwen3.5-9B](data/lab/alfworld-unseen-134-qwen35-9b/README.md), [Qwen3-4B](data/lab/alfworld-unseen-134-qwen3-4b/README.md), [prediction and what decided the games](data/lab/alfworld-unseen-134-prediction/README.md)).
 
 In the earlier studies, agents solved more tasks with **two similar examples** than with the placebo. Over **no memory at all** the gain was often smaller. When Claude Haiku 5.5 could play the whole game, it was 5 to 7 points in ALFWorld and 2.5 points in a TextCraft study: in those two games, for that model, examples mostly saved steps. With the released memory package on fresh ALFWorld games (V6-W2), Qwen3-4B showed **no clear gain**. In ScienceWorld, one walkthrough of the same task raised Claude Haiku 5.5 from 44 to 57 solved of 72 test variations; that study had no placebo ([data](data/lab/scienceworld-walkthrough-haiku-v1/README.md)).
 
@@ -63,7 +63,7 @@ Studies of the chart above, in percentage points, with plain paired 95% interval
 | Same model, step limit and scoring? | Yes, within each study. The limits themselves were tight for Claude Haiku, which favours anything that saves steps. See the last column above. |
 | Strong baseline? | **Partly.** A short rule is our strongest simple rival. With the whole game to play, the lead of examples over it was not established for Qwen3-4B. We have not tested our package against other memory systems. |
 | Every attempt reported? | Every study of our automated lab that reached its planned analysis is on this page, also those without a gain. Small pilots used to set up studies have no package here. V5B stopped at 201 games as its rule allowed; 95 runs of 24 further games had already started and are not in its table. In our unpublished logs of those runs, memory solved 16 of 24, placebo 11 of 24, wrong-task examples 13 of 24 and no memory 11 of 23 (one game was never played). |
-| Other models and tasks? | **Partly.** Three main models and three game environments. Several studies share games, and only one full study was run by someone else on their own computer. |
+| Other models and tasks? | **Partly.** Three main models and three game environments. Several studies share games. @kangtegong ran several full studies on their own computers (RULE-V2 on Qwen3.5-9B, similar or random examples, outdated places, usual places); the others were run by the lab. |
 
 <details>
 <summary><strong>Before you cite the chart</strong> · shared games, filler length, TextCraft intervals</summary>
@@ -213,7 +213,7 @@ Retrieved solutions of similar tasks scored **+25.0 points** against placebo (re
 
 ## How we work: the ladder
 
-In [ALFWorld](https://github.com/alfworld/alfworld) the agent finds, moves, cleans, heats or cools objects. In TextCraft it makes items from recipes. We run Qwen3-4B locally and Claude Haiku 5.5 through its API.
+In [ALFWorld](https://github.com/alfworld/alfworld) the agent finds, moves, cleans, heats or cools objects. In TextCraft it makes items from recipes. We run Qwen3-4B and Qwen3.5-9B locally and Claude Haiku 5.5 through its API.
 
 We change how the agent gets examples while keeping the games, model and budget fixed within each comparison. Most published memory experiments select examples **by task**.
 
@@ -226,7 +226,7 @@ We change how the agent gets examples while keeping the games, model and budget 
 
 </details>
 
-We write decision rules before measuring, retain run fingerprints and keep ALFWorld's `valid_unseen` split for a final confirmation.
+We write decision rules before measuring, retain run fingerprints and used ALFWorld's `valid_unseen` split once, for a confirmation whose plan and prediction were frozen before the first game ([plan](tools/alfworld_ladder/rule_v2/UNSEEN_PLAN.md)).
 [See what the public files let you verify](REPRODUCE.md#the-autolab-result-packages-recompute-the-published-numbers-from-the-package-alone).
 
 ## Open problems
@@ -234,35 +234,42 @@ We write decision rules before measuring, retain run fingerprints and keep ALFWo
 <details>
 <summary>Why do retrieved walkthroughs show no clear net gain for Qwen3-4B in <code>pick_two</code> games?</summary>
 
-Unexplained. This type is 122 of V6-W2's 206 games, which is enough to account for its smaller effect. Compare gained and lost games, then check the episode records. [Task-type note](docs/11-research-laboratory/2026-12-13-w2-task-type-mix.md) · [W2 per-game table](data/lab/autolab-alfworld-ladder-r4-v6-w2/per_unit.csv) · [process-balance erratum](docs/11-research-laboratory/errata/2026-12-01-alfworld-ladder-r4-v6-w2-process-balance.md) · [recheck (#289)](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/289)
+Unexplained. This type is 122 of V6-W2's 206 games, which is enough to account for its smaller effect. Compare gained and lost games, then check the episode records. [Task-type note](docs/11-research-laboratory/2026-12-13-w2-task-type-mix.md) · [W2 per-game table](data/lab/autolab-alfworld-ladder-r4-v6-w2/per_unit.csv) · [process-balance erratum](docs/11-research-laboratory/errata/2026-12-01-alfworld-ladder-r4-v6-w2-process-balance.md)
 
 </details>
 
 <details>
-<summary>Does retrieval beat a random walkthrough of the same kind of task?</summary>
+<summary>When is a similar example better than a random one of the same task type?</summary>
 
-The two controls are built but not measured: a random walkthrough from the whole bank and a random one of the same task type, both by @Yusyer174 ([#332](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/332), [#373](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/373)). [How the controls work](tools/alfworld_ladder/README.md) · [Open ideas](docs/research-map/DIRECTIONS.md#9-open-ideas-from-contributors)
+It depends on the model, and we do not know why. On the same 300 ALFWorld games, similar examples won 138 and random ones 102 with Qwen3-4B, but 203 and 197 with Qwen3.5-9B. A larger model may need only the right type of game. [Qwen3-4B](data/lab/alfworld-relevance-v1/README.md) · [Qwen3.5-9B, by @kangtegong](data/contrib/relevance-qwen35-9b-kangtegong/README.md)
 
 </details>
 
 <details>
-<summary>Can the same V6 setup work with a model from a different family?</summary>
+<summary>Do these results hold for another open model family?</summary>
 
-Keep games and instrument fixed, then check whether the positive control works on the second model. [Second-model check](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/255)
+The published ALFWorld and TextCraft runs use two Qwen models and, through an API, Claude Haiku 5.5. A Gemma, Llama or Mistral run is missing. [The frozen plan](tools/alfworld_ladder/rule_v2/CONFIRM_PLAN.md) · [What two Qwen models did](data/lab/alfworld-confirm-285-qwen35-9b/README.md)
 
 </details>
 
 <details>
 <summary>When does an outdated memory cost more than it gives, and can a check at the moment of action prevent it?</summary>
 
-Read the stale-notes results, then take P9 or P10 from the catalogue or help plan the ALFWorld version. [Stale notes](data/lab/stale-notes-v1/README.md) · [Plan for stale experience (#357)](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/357)
+Two runs are done. In ALFWorld a wrong place in the walkthrough cost Qwen3.5-9B 15 points against the same walkthrough with the place hidden, and cost Qwen3-4B nothing measurable. A memory that mixes valid and outdated entries, and a check before acting, are still open. [Wrong places in ALFWorld, by @kangtegong](data/contrib/stale357-kangtegong-2026-12/README.md) · [Stale notes](data/lab/stale-notes-v1/README.md) · P9 and P10 in the [catalogue](docs/research-map/OPEN_PROBLEMS.md)
+
+</details>
+
+<details>
+<summary>Does an example teach the place to look, or something else?</summary>
+
+In RULE-V2 on Qwen3.5-9B (300 games), examples won 39 more games than the rule where a shown walkthrough pointed to the right kind of place, and 2 more elsewhere (Qwen3-4B: 40 and 7). On `valid_unseen`, where neither shown example starts in the right kind of place, the lead over random examples of the same type disappears. Both splits were chosen after seeing the data, so the cause is not shown. A test on the same game with the right and with a wrong place, planned on a CPU first, is on the [status board](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/84). Background: [Wrong places in ALFWorld, by @kangtegong](data/contrib/stale357-kangtegong-2026-12/README.md)
 
 </details>
 
 <details>
 <summary>Can the best method hold up on reserved tasks?</summary>
 
-Simulate the decision rule and its power before the three-seed confirmation. [Confirmation design](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/276)
+Once: on 134 `valid_unseen` games in four rooms the memory bank never saw, matching examples beat no memory on both models, with the plan and the prediction frozen before the games were opened ([Qwen3.5-9B](data/lab/alfworld-unseen-134-qwen35-9b/README.md), [Qwen3-4B](data/lab/alfworld-unseen-134-qwen3-4b/README.md), [plan](tools/alfworld_ladder/rule_v2/UNSEEN_PLAN.md)). Open: whether this holds in rooms beyond these four, and with games no study has used; keeping a record of which games each study has used is a task on the [status board](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/84). [Where this stands](ROADMAP.md)
 
 </details>
 
@@ -270,11 +277,11 @@ Simulate the decision rule and its power before the three-seed confirmation. [Co
 
 ## Where to help now
 
-- **A few minutes.** Read the [W2 per-game table](data/lab/autolab-alfworld-ladder-r4-v6-w2/per_unit.csv) and [its caveats](data/lab/autolab-alfworld-ladder-r4-v6-w2/README.md#caveats).
-- **Laptop or browser.** Open a [CPU-only Codespace](https://codespaces.new/krapcys1-maker/adaptive-agent-memory-research?quickstart=1) or follow [Start here](START_HERE.md). Run `python scripts/verify_autolab_packages.py` to recheck the published results.
-- **GPU with about 12 GB.** To volunteer, ask for a [placebo-check cell](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/179). Assignment is random. A cell covers 20 frozen games across three conditions and typically takes about two hours.
+New here? Open a [CPU-only Codespace](https://codespaces.new/krapcys1-maker/adaptive-agent-memory-research?quickstart=1) in your browser and run `python scripts/verify_autolab_packages.py` to recheck our published numbers, or follow [Start here](START_HERE.md). To take a task, comment on its issue, so that two people do not do the same work.
 
-For a first contribution, try [the stratified development split](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/176), [subgoal grouping](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/183) or the [fresh-clone walkthrough check](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/113).
+**[Open tasks](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/84)**: every free task with its size, from a few minutes in a browser to several sessions, and who works on the rest.
+
+**Have a GPU?** The [cell board](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/179) has the jobs that are ready to run.
 
 [Contribution guide](CONTRIBUTING.md) · [Contributors](CONTRIBUTORS.md) · [Credit and authorship](AUTHORSHIP.md) · [How to cite](CITATION.cff)
 

@@ -4,6 +4,7 @@ A scripted fake game gives the replies of ScienceWorld 1.2.3 for one small task.
 game (tests/fixtures/scienceworld/, Apache-2.0, see NOTICE) checks the readings on real text."""
 import json
 import pathlib
+import subprocess
 import sys
 import types
 
@@ -152,6 +153,20 @@ def test_task_table_is_scienceworld_1_2_3():
     assert [sum(s[i] for s in sizes) for i in range(3)] == [3592, 1796, 1819]
 
 
+def test_topics_are_scienceworlds_numbering():
+    assert set(W.TOPIC) == set(W.TASKS)
+    sizes = [sum(v == t for v in W.TOPIC.values()) for t in range(1, 11)]
+    assert sizes == [4, 3, 4, 4, 2, 3, 3, 2, 3, 2]
+    assert W.TOPIC["boil"] == W.TOPIC["melt"] != W.TOPIC["use-thermometer"]
+    assert W.TOPIC["mendelian-genetics-known-plant"] == 10 and W.TOPIC["inclined-plane-determine-angle"] == 9
+
+
+def test_two_choice_task_types():
+    assert W.TWO_CHOICE <= set(W.TASKS) and len(W.TWO_CHOICE) == 10
+    assert sum(W.SPLIT_SIZES[t][1] for t in W.TWO_CHOICE) == 1272      # of the 1,796 dev variations (#182)
+    assert "use-thermometer" in W.TWO_CHOICE and "find-animal" not in W.TWO_CHOICE and "boil" not in W.TWO_CHOICE
+
+
 def test_exprag_difficulty_is_its_own_field():
     assert sorted(W.DIFFICULTY.values()).count("hard") == 13 and len(W.DIFFICULTY) == 30
     assert W.DIFFICULTY["boil"] == "easy" and W.DIFFICULTY["grow-plant"] == "hard"
@@ -235,7 +250,7 @@ def test_an_episode_cannot_go_on_after_the_game_ends_it():
 def test_play_solved():
     ep = W.play(W.Game(FakeScienceWorld()), "find-animal", 0, answers(*map(tagged, GOLD)), max_steps=50)
     assert ep.end == "solved" and ep.success and ep.score == 100
-    assert ep.counts() == {"steps": 5, "invalid": 0, "untagged": 0, "ambiguous": 0}
+    assert ep.counts() == {"steps": 5, "invalid": 0, "untagged": 0, "ambiguous": 0, "blocked": 0}
 
 
 def test_play_wrong_focus_ends_the_episode():
@@ -253,7 +268,7 @@ def test_play_step_limit_counts_answers():
 
 def test_untagged_answer_is_an_invalid_step():
     ep = W.play(W.Game(FakeScienceWorld()), "find-animal", 0, lambda s, m, o: "I would look around.", max_steps=3)
-    assert ep.counts() == {"steps": 3, "invalid": 3, "untagged": 3, "ambiguous": 0}
+    assert ep.counts() == {"steps": 3, "invalid": 3, "untagged": 3, "ambiguous": 0, "blocked": 0}
     assert {m.turn.action for m in ep.moves} == {"None"}
 
 
@@ -418,10 +433,46 @@ def test_overlap_refuses_mixed_settings_repeats_and_its_own_inputs(tmp_path):
     write(tmp_path / "old.jsonl", [{k: v for k, v in r.items() if k != "scienceworld"} for r in sw_tools.read(train)])
     assert sw_tools.main(["overlap", "--train", str(tmp_path / "old.jsonl"), "--dev", dev]) == 2
     before = pathlib.Path(train).read_bytes()
-    (tmp_path / "link.jsonl").symlink_to(train)
-    for out in (train, dev, str(tmp_path / "link.jsonl")):
+    for out in (train, dev):
         assert sw_tools.main(["overlap", "--train", train, "--dev", dev, "--out", out]) == 2
     assert pathlib.Path(train).read_bytes() == before
+
+
+def test_overlap_refuses_symlink_to_input(tmp_path):
+    train, dev = overlap_files(tmp_path)
+    link = tmp_path / "link.jsonl"
+    try:
+        link.symlink_to(train)
+    except (OSError, NotImplementedError):
+        pytest.skip("this platform or account cannot create symbolic links")
+    assert sw_tools.main(["overlap", "--train", train, "--dev", dev, "--out", str(link)]) == 2
+
+
+@pytest.mark.parametrize("preset", [None, "unknown"])
+def test_overlap_refuses_even_matching_invalid_presets(tmp_path, preset):
+    train, dev = overlap_files(tmp_path, preset, preset)
+    if preset is None:
+        for path in (train, dev):
+            rows = sw_tools.read(path)
+            for row in rows:
+                del row["preset"]
+            write(pathlib.Path(path), rows)
+    assert sw_tools.main(["overlap", "--train", train, "--dev", dev]) == 2
+
+
+def test_survey_reads_each_load_once_before_stepping(monkeypatch):
+    fake = FakeScienceWorld()
+    reads = []
+
+    def gold():
+        reads.append((sum(load[-1] for load in fake.loads), len(fake.sent)))
+        return list(GOLD)
+
+    monkeypatch.setattr(fake, "get_gold_action_sequence", gold)
+    monkeypatch.setattr(sw_tools, "_GAME", W.Game(fake))
+    row = sw_tools.survey_one(("find-animal", 0))
+    assert reads == [(1, 0), (2, 5)]   # first path to play, second load's own path for comparison only
+    assert row["actions"] == GOLD[:-1] and row["gold_same"]   # compare even the unplayed final action
 
 
 def test_survey_replays_one_gold_path_in_two_fresh_loads(monkeypatch):
@@ -450,6 +501,8 @@ def test_survey_refuses_test_variations_and_repeated_tasks():
     assert sw_tools.main(["survey", "--split", "test", "--out", "unused.jsonl"]) == 2
     assert sw_tools.main(["survey", "--split", "dev", "--out", "unused.jsonl", "--tasks", "find-animal",
                           "find-animal"]) == 2
+    assert sw_tools.main(["survey", "--split", "dev", "--out", "unused.jsonl", "--tasks", "find-animal",
+                          "--tasks", "find-animal"]) == 2   # a repeated flag adds to the list
     with pytest.raises(SystemExit):
         sw_tools.main(["survey", "--split", "dev", "--out", "unused.jsonl", "--tasks", "find-bird"])
 
@@ -470,3 +523,46 @@ def test_survey_resume_checks_settings_and_repeats(tmp_path, monkeypatch, capsys
     assert sw_tools.main(args) == 2
     write(out, [dict(row, split="train")])
     assert sw_tools.main(args) == 2
+
+
+def test_survey_keeps_distinct_tasks_across_flags(monkeypatch):
+    monkeypatch.setattr(sw_tools, "cmd_survey", lambda a: a.tasks)
+    tasks = sw_tools.main(["survey", "--split", "dev", "--out", "unused.jsonl", "--tasks", "find-animal",
+                           "--tasks", "find-plant"])
+    assert tasks == ["find-animal", "find-plant"]
+
+
+def test_survey_excludes_another_process_before_resume(tmp_path, monkeypatch):
+    out = tmp_path / "dev.jsonl"
+    write(out, [{"split": "train"}])   # a distinct refusal if the second process reaches resume
+    args = ["survey", "--split", "dev", "--out", str(out), "--tasks", "find-animal"]
+    read = sw_tools.read
+    refusals = []
+
+    def read_while_contended(path):
+        other = subprocess.run([sys.executable, sw_tools.__file__, *args], capture_output=True, text=True, timeout=30)
+        assert other.returncode == 2
+        refusals.append(other.stdout)
+        return read(path)
+
+    monkeypatch.setattr(sw_tools, "read", read_while_contended)
+    assert sw_tools.main(args) == 2
+    assert len(refusals) == 1 and "refusing: survey lock" in refusals[0]
+    assert "dev.jsonl.lock" in refusals[0]
+    assert read(out) == [{"split": "train"}]
+    assert list(tmp_path.iterdir()) == [out]   # released even on a refused resume
+
+
+def test_survey_releases_lock_on_read_error(tmp_path, monkeypatch):
+    out = tmp_path / "dev.jsonl"
+    read = sw_tools.read
+
+    def read_locked(path):
+        assert (tmp_path / "dev.jsonl.lock").is_file()
+        return read(path)
+
+    monkeypatch.setattr(sw_tools, "read", read_locked)
+    out.write_text("{", encoding="utf-8")
+    with pytest.raises(json.JSONDecodeError):
+        sw_tools.main(["survey", "--split", "dev", "--out", str(out)])
+    assert list(tmp_path.iterdir()) == [out]

@@ -22,7 +22,9 @@ rule is +4.2 (−0.8 to +9.2), so it is not shown there.
 | one-sentence rule (`type_rule`) | 95 (175) | 100 (176) | 99 (176) |
 | two similar walkthroughs (`retrieved_task`) | 142 (187) | 138 (196) | 139 (181) |
 
-The three seeds agree closely. Seed 0 is reported, not tested.
+The totals within 20 steps are close in the three seeds; single games change more (see below), and over 50 steps the
+lead over the rule is +6.7 points in seed 1 and +1.7 in seed 2. Seed 0 is reported, not tested. These are the same 300
+games that earlier studies used, so this repeats the result with new seeds, not on new games.
 
 ## The two tests of #403
 
@@ -53,8 +55,10 @@ seed and the memory bank, not on the model.
 ## What this adds
 
 With seed 0, RULE-V2 on Qwen3-4B now has three seeds, as Qwen3.5-9B has (#399, #446). On both models a solved example
-beats one sentence about the task type within 20 steps, and the lead comes from examples that show a right kind of
-place. It is not a test of whether the agent learns: the walkthroughs are fixed and shown before every step.
+beats one sentence about the task type within 20 steps, and the lead is found in the games where a shown example points
+to a right kind of place. That is a comparison of different games, not a shown cause: labels taken from the other
+examples of seed 0 also split the games (+19.1 points, +7.5 to +30.7), and inside the same game the difference is small
+and uncertain (+3.7, above). It is not a test of whether the agent learns: the walkthroughs are fixed and shown before every step.
 
 ## How it was run
 

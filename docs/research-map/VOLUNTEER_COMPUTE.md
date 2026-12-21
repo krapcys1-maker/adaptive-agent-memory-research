@@ -2,19 +2,19 @@
 
 **The fastest way this project moves is many people each running a small piece.**
 
-On one 12 GB GPU, a single arm of the ladder on the 60-task development list (#176) with 3 seeds takes about 9 hours; rung 0 on all 140 `valid_seen` games with 3 replicates (#172) takes about 21 hours. All the directions in [DIRECTIONS.md](DIRECTIONS.md) together take several hundred GPU hours. Split into small cells and spread across contributors, that becomes days of calendar time instead of weeks. Several directions can also run side by side.
+On one 12 GB GPU, a single arm of the ladder on 60 tasks with 3 seeds takes about 9 hours; rung 0 on all 140 `valid_seen` games with 3 replicates (#172) takes about 21 hours. All the directions in [DIRECTIONS.md](DIRECTIONS.md) together take several hundred GPU hours. Split into small cells and spread across contributors, that becomes days of calendar time instead of weeks. Several directions can also run side by side.
 
-**Status, 6 December 2026: one cell type works, the placebo check.**
+**Status, 20 December 2026. Of the assigned cells, one cell type works, the placebo check.** Other GPU jobs, where you pick the model and the blocks yourself, are listed on the cell board, #179.
 - `tools/alfworld_ladder/placebo_check.py` runs one block of 20 frozen games × the arms none, placebo and retrieved_task, and writes the submission layout below. Blocks are listed in `tools/alfworld_ladder/contrib/pools.json`.
-- **Rung 0 of #172 (added 6 December 2026).** The pool `valid_seen` in `pools.json` holds the 140 public ALFWorld `valid_seen` games in 7 frozen blocks of 20 (B00–B06), dealt by `build_data.py --valid-seen-pools` with a fixed seed; the pool records `blocks_sha256` `c5fc9558f81ef9758a592ee0d7823bea3238a05ab904c6067b5d39912cef865e`. `placebo_check.py prepare --pool valid_seen --block <block> --replicate <1-3> --none-only` schedules the no-memory arm `none` alone; the cell id ends in `-none` and `summary` reports that arm without paired comparisons. Without `--none-only` nothing changes. Run only the block assigned to you on #172, with all 3 of its replicates on that one machine. `valid_unseen` is never used.
-- The random controls (rungs 2 and 3) are built (#332, #373; #167 is closed) but not measured. No cell for them is open yet. The other cell types (rungs 4 and 5 on the development list, embeddings) still depend on #176.
+- **Rung 0 of #172 is on hold: please do not run it yet.** No block is being assigned until #172 says so. The setup is ready: the pool `valid_seen` in `pools.json` holds the 140 public ALFWorld `valid_seen` games in 7 frozen blocks of 20 (B00–B06), dealt by `build_data.py --valid-seen-pools` with a fixed seed; the pool records `blocks_sha256` `c5fc9558f81ef9758a592ee0d7823bea3238a05ab904c6067b5d39912cef865e`. `placebo_check.py prepare --pool valid_seen --block <block> --replicate <1-3> --none-only` schedules the no-memory arm `none` alone; the cell id ends in `-none` and `summary` reports that arm without paired comparisons. Without `--none-only` nothing changes. Run only the block assigned to you on #172, with all 3 of its replicates on that one machine. `valid_unseen` is never used.
+- The random controls (rungs 2 and 3) are built (#332, #373), but no cell for them is open. The same question was measured with another setup on two Qwen models ([Qwen3-4B](../../data/lab/alfworld-relevance-v1/README.md), [Qwen3.5-9B](../../data/contrib/relevance-qwen35-9b-kangtegong/README.md)). No cells are open for the other rungs either.
 - The cell board is #179. Before running anything, ask for a cell there and wait for its assignment (see
   [assignment](#what-a-cell-is)). Run only the cell assigned to you.
 
 ## What a cell is
 
 A **cell** is one block of named games, run on one machine, with every arm of a pre-registered comparison, under one replicate label. For example:
-- block B2 (20 games, listed by path in the frozen list from #176);
+- block B2 (20 games, listed by path in a frozen list);
 - arms rung 3 and rung 4;
 - replicate 2.
 
@@ -256,7 +256,7 @@ before any cell was pooled.
 
 **Rules for every cell:**
 - the frozen list only;
-- never `valid_unseen` until the single confirmation;
+- never `valid_unseen`: it was used once, for the confirmation in the [README](../../README.md); a new final test needs games no study has used ([#163](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/163));
 - no bank built from test games.
 
 ## Jobs that need a GPU but no pairing
@@ -272,10 +272,4 @@ before any cell was pooled.
 
 ## No GPU? There is still a lot to do
 
-Issues labelled [`no-gpu-needed`](https://github.com/krapcys1-maker/adaptive-agent-memory-research/labels/no-gpu-needed), all listed on #179:
-- #169 gain/loss table against the noise floor;
-- #170 polluted-bank overlay;
-- #176 frozen list;
-- #177 failure tags;
-- #178 translate a public bank;
-- #183 subgoal grouping.
+The [status board, #84](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/84), lists every open task with its state and size. The free ones that need no GPU are also in [Start here](../../START_HERE.md#where-to-help-now).

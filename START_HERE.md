@@ -15,7 +15,7 @@ Does a useful example help more than extra text? We compare agents on the same t
 **In a browser**, [open a CPU-only Codespace](https://codespaces.new/krapcys1-maker/adaptive-agent-memory-research?quickstart=1).
 It installs `requirements-dev.txt` for you. Skip the clone and install steps below and run `python scripts/verify_autolab_packages.py` or `python tasks.py check` directly. GPU cells need your own machine.
 
-Start with [ALFWORLD-LADDER-R4-V6-W2](data/lab/autolab-alfworld-ladder-r4-v6-w2/README.md), the acceptance run for the released memory package (206 games). For the latest lab result, see [Current findings](README.md#current-findings).
+Start with [ALFWORLD-LADDER-R4-V6-W2](data/lab/autolab-alfworld-ladder-r4-v6-w2/README.md), the acceptance run for the released memory package (206 games). The newest results are at the top of the [README](README.md); every published program is in [Current findings](README.md#current-findings).
 
 1. Read the W2 README, including the [caveats](data/lab/autolab-alfworld-ladder-r4-v6-w2/README.md#caveats) and the [process-balance erratum](docs/11-research-laboratory/errata/2026-12-01-alfworld-ladder-r4-v6-w2-process-balance.md).
 2. Open the [per-unit table](data/lab/autolab-alfworld-ladder-r4-v6-w2/per_unit.csv) next to it.
@@ -47,20 +47,17 @@ For every important research claim:
 
 ### 3. About two hours on a 12 GB GPU: run a cell or the placebo check
 
-- **A cell** is the arms of one pre-registered comparison (three for the placebo check) on a block of 20 frozen tasks, with one seed, run on your own machine and submitted as a small pull request (a configuration card plus per-episode results). The protocol, including which jobs are open right now, is in [VOLUNTEER_COMPUTE.md](docs/research-map/VOLUNTEER_COMPUTE.md).
+- **A cell** is the arms of one pre-registered comparison (three for the placebo check) on a block of 20 frozen tasks, with one seed, run on your own machine and submitted as a small pull request (a configuration card plus per-episode results). The protocol is in [VOLUNTEER_COMPUTE.md](docs/research-map/VOLUNTEER_COMPUTE.md). The [cell board](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/179) lists the GPU jobs that are open right now.
 - **The placebo check** asks: does a meaningless block of the same length help *your* model too? What to run and what to submit: [placebo-check.md](docs/challenges/placebo-check.md). Accepted rows go into the [public results table](docs/challenges/RESULTS.md).
 - To offer compute, use the [lend-a-GPU issue template](.github/ISSUE_TEMPLATE/07-lend-a-gpu.md), or look at issues labelled [`gpu-volunteer`](https://github.com/krapcys1-maker/adaptive-agent-memory-research/labels/gpu-volunteer).
 
 ## Where to help now
 
-See [Where to help now](README.md#where-to-help-now) for open CPU tasks and the [cell board](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/179) for GPU contributions.
+To take a task, comment on its issue, so that two people do not do the same work.
 
-| Issue | Task | Size |
-|---|---|---|
-| [#176](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/176) | Ladder: freeze a stratified 60-task development list (task type × goal phrasing) | small; no GPU |
-| [#183](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/183) | Ladder D11: rule-based subgoal grouping of retrieved entries | small; no GPU |
-| [#113](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/113) | Fresh-clone onboarding test: follow the README from zero and log every friction point | small |
-| [#114](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/114) | Add an advisory Markdown link check to CI (frozen files excluded) | small |
+**[Open tasks](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/84)**: every free task with its size, from a few minutes in a browser to several sessions, and who works on the rest.
+
+**Have a GPU?** The [cell board](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/179) has the jobs that are ready to run.
 
 ## How credit works
 

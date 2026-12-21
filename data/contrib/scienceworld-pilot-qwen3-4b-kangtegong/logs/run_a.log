@@ -1,0 +1,48 @@
+15 variations x 3 arms x 1 seeds; 0 done, 45 to run
+1/45 boil/18 placebo in 14 s
+2/45 mendelian-genetics-known-plant/78 placebo in 64 s
+3/45 mendelian-genetics-known-plant/78 none in 64 s
+4/45 mendelian-genetics-known-plant/78 retrieved_task in 105 s
+5/45 inclined-plane-friction-unnamed-surfaces/83 placebo in 1449 s
+6/45 chemistry-mix/17 none in 1627 s
+7/45 inclined-plane-friction-unnamed-surfaces/83 retrieved_task in 1736 s
+8/45 inclined-plane-friction-unnamed-surfaces/83 none in 2711 s
+9/45 change-the-state-of-matter-of/18 placebo in 2978 s
+10/45 change-the-state-of-matter-of/18 none in 3139 s
+11/45 chemistry-mix-paint-secondary-color/19 none in 3410 s
+12/45 chemistry-mix/17 retrieved_task in 3763 s
+13/45 chemistry-mix-paint-secondary-color/19 retrieved_task in 4163 s
+14/45 find-animal/214 retrieved_task in 4287 s
+15/45 chemistry-mix-paint-secondary-color/19 placebo in 4538 s
+16/45 chemistry-mix/17 placebo in 5097 s
+17/45 change-the-state-of-matter-of/18 retrieved_task in 5180 s
+episode error: boil/18 retrieved_task seed 0: TimeoutError('episode over 5400 s at step 108')
+episode error: boil/18 none seed 0: TimeoutError('episode over 5400 s at step 118')
+18/45 find-animal/214 placebo in 5451 s
+19/45 identify-life-stages-2/4 none in 5535 s
+20/45 identify-life-stages-2/4 placebo in 5835 s
+21/45 find-animal/214 none in 6087 s
+22/45 lifespan-longest-lived/69 none in 6127 s
+23/45 lifespan-longest-lived/69 placebo in 6171 s
+24/45 find-non-living-thing/210 placebo in 6383 s
+25/45 lifespan-shortest-lived/80 none in 6444 s
+26/45 lifespan-shortest-lived/80 placebo in 6628 s
+27/45 grow-plant/74 retrieved_task in 6958 s
+28/45 lifespan-longest-lived/69 retrieved_task in 7170 s
+29/45 identify-life-stages-2/4 retrieved_task in 7233 s
+30/45 grow-plant/74 none in 7235 s
+31/45 measure-melting-point-unknown-substance/183 placebo in 7241 s
+32/45 grow-plant/74 placebo in 7350 s
+33/45 find-non-living-thing/210 retrieved_task in 7365 s
+34/45 lifespan-shortest-lived/80 retrieved_task in 7564 s
+35/45 power-component-renewable-vs-nonrenewable-energy/14 placebo in 7603 s
+36/45 measure-melting-point-unknown-substance/183 retrieved_task in 7635 s
+37/45 measure-melting-point-unknown-substance/183 none in 7715 s
+38/45 find-non-living-thing/210 none in 7797 s
+39/45 test-conductivity-of-unknown-substances/309 placebo in 7841 s
+40/45 power-component-renewable-vs-nonrenewable-energy/14 retrieved_task in 8617 s
+41/45 test-conductivity-of-unknown-substances/309 none in 8802 s
+42/45 test-conductivity-of-unknown-substances/309 retrieved_task in 9126 s
+43/45 power-component-renewable-vs-nonrenewable-energy/14 none in 9151 s
+done: 43 episodes, 2 errors (run again to retry them)
+run a rc=3

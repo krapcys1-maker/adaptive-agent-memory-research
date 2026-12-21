@@ -156,6 +156,7 @@ def test_unseal_writes_the_list_once_and_logs_it(tmp_path, monkeypatch):
         U.main(argv)
 
 
+@pytest.mark.requires_git
 def test_unseal_needs_a_clean_checkout_of_a_merged_commit(tmp_path, monkeypatch):
     def git(*x):
         subprocess.run(["git", "-C", str(tmp_path), "-c", "user.name=t", "-c", "user.email=t@example.org", *x], check=True,

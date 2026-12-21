@@ -14,7 +14,10 @@ Readings, the same for every runner that uses this module:
 - invalid: the game does not parse the action ("No known action matches that input." or "Unknown action.");
 - ambiguous: the game asks which object is meant. The option whose text sorts first is chosen at once, inside the same
   step, and counted. In 1.2.3 the options come in a different order from run to run, so "option 0" would not be
-  reproducible.
+  reproducible;
+- blocked: "reset task" is never sent. It would wipe the progress of the episode ("You reset the goal progress and
+  focus.") and keep the episode going, so the steps before it would no longer count. It is answered with
+  BLOCKED_REPLY and counted as invalid.
 
 Two different things are called "easy". `preset` is ScienceWorld's simplification preset: `easy` adds teleport, open
 doors, self-watering flower pots and, outside the electricity tasks, no electrical actions; `none` adds nothing.
@@ -48,6 +51,8 @@ ROOMS = ("art studio", "bathroom", "bedroom", "foundry", "greenhouse", "hallway"
          "outside", "workshop")
 INVALID = ("No known action matches that input.", "Unknown action.")
 AMBIGUOUS = "Ambiguous request:"
+BLOCKED = ("reset task",)
+BLOCKED_REPLY = "This action is not available here."
 GOAL_MARK = "Your task is to "
 
 # ScienceWorld 1.2.3: variations per split (train, dev, test). A different count means a different game version.
@@ -77,6 +82,54 @@ _EXPRAG_HARD = {"chemistry-mix", "chemistry-mix-paint-secondary-color", "chemist
                 "test-conductivity-of-unknown-substances"}
 DIFFICULTY = {t: ("hard" if t in _EXPRAG_HARD else "easy") for t in TASKS}
 
+# ScienceWorld's own numbering of its tasks (the package's tasks.json, "1-1" boil to "10-2"): the number before the
+# dash is the topic. 1 changes of state, 2 thermometer and melting point, 3 circuits and conductivity, 4 finding a
+# living or non-living thing, a plant or an animal, 5 growing a plant or a fruit, 6 mixing, 7 lifespans, 8 life
+# stages, 9 inclined planes, 10 Mendelian genetics.
+TOPIC = {
+    "boil": 1, "melt": 1, "freeze": 1, "change-the-state-of-matter-of": 1,
+    "use-thermometer": 2, "measure-melting-point-known-substance": 2, "measure-melting-point-unknown-substance": 2,
+    "power-component": 3, "power-component-renewable-vs-nonrenewable-energy": 3, "test-conductivity": 3,
+    "test-conductivity-of-unknown-substances": 3,
+    "find-living-thing": 4, "find-non-living-thing": 4, "find-plant": 4, "find-animal": 4,
+    "grow-plant": 5, "grow-fruit": 5,
+    "chemistry-mix": 6, "chemistry-mix-paint-secondary-color": 6, "chemistry-mix-paint-tertiary-color": 6,
+    "lifespan-longest-lived": 7, "lifespan-shortest-lived": 7, "lifespan-longest-lived-then-shortest-lived": 7,
+    "identify-life-stages-1": 8, "identify-life-stages-2": 8,
+    "inclined-plane-determine-angle": 9, "inclined-plane-friction-named-surfaces": 9,
+    "inclined-plane-friction-unnamed-surfaces": 9,
+    "mendelian-genetics-known-plant": 10, "mendelian-genetics-unknown-plant": 10,
+}
+
+# Task types that end with a pick between two answers: a blue or an orange box, or one of two inclined planes. A right
+# pick scores 100 whether or not the measurement was done, so a success there can come from a lucky pick (#182 pilot).
+TWO_CHOICE = frozenset({
+    "inclined-plane-determine-angle", "inclined-plane-friction-named-surfaces",
+    "inclined-plane-friction-unnamed-surfaces", "measure-melting-point-known-substance",
+    "measure-melting-point-unknown-substance", "mendelian-genetics-known-plant", "mendelian-genetics-unknown-plant",
+    "test-conductivity", "test-conductivity-of-unknown-substances", "use-thermometer",
+})
+
+# Variations a model has already played in an earlier study of the project (ScienceWorld 1.3.0, no preset; NIA on #182,
+# data/lab/scienceworld-walkthrough-haiku-v1/). They go neither into the #182 pilot nor into the reserve for the
+# confirmation of #186.
+PLAYED_BEFORE = {
+    "inclined-plane-determine-angle": {"dev": (85, 88), "test": (147, 148, 150, 151, 152)},
+    "inclined-plane-friction-named-surfaces": {
+        "dev": (817, 925, 978),
+        "test": (1057, 1058, 1076, 1171, 1187, 1198, 1203, 1236, 1247, 1341, 1353, 1358, 1361)},
+    "measure-melting-point-known-substance": {
+        "dev": (223, 251, 283),
+        "test": (331, 334, 336, 358, 364, 372, 378, 392, 402, 404, 406, 410, 421, 429)},
+    "measure-melting-point-unknown-substance": {
+        "dev": (151, 207),
+        "test": (233, 234, 237, 240, 243, 246, 252, 263, 273, 276, 277, 279, 287, 299)},
+    "test-conductivity": {"dev": (610, 613),
+                          "test": (688, 754, 782, 788, 806, 812, 824, 835, 841, 848, 869, 895, 898)},
+    "test-conductivity-of-unknown-substances": {
+        "dev": (368, 374), "test": (474, 483, 494, 498, 525, 530, 548, 555, 558, 569, 578, 584, 586)},
+}
+
 _ROOM_WORD = re.compile(r"(?<![a-z])(" + "|".join(re.escape(r) for r in sorted(ROOMS, key=len, reverse=True))
                         + r")(?![a-z])", re.I)
 _HERE_IS = re.compile(r"This (?:room|outside location) is called the ([a-z ]+?)\.")
@@ -101,6 +154,7 @@ class Backend(Protocol):
     def get_variations_dev(self) -> list: ...
     def get_variations_test(self) -> list: ...
     def get_gold_action_sequence(self) -> list: ...
+    def get_possible_actions(self) -> list: ...
     def close(self) -> None: ...
 
 
@@ -172,6 +226,7 @@ class Turn:
     invalid: bool
     ambiguous: bool = False
     chosen: str = ""      # the option chosen for an ambiguous action
+    blocked: bool = False  # a BLOCKED action, not sent to the game
 
 
 def solved(score: int, done: bool) -> bool:
@@ -227,11 +282,20 @@ class Game:
             raise RuntimeError("no gold path: start the variation with gold=True")
         return actions
 
+    def action_forms(self) -> list:
+        """The action forms the game offers for the started variation (they depend on the task and the preset),
+        without the BLOCKED ones."""
+        if self._current is None:
+            raise RuntimeError("start a variation first")
+        return [a for a in self.backend.get_possible_actions() if a.strip().lower() not in BLOCKED]
+
     def step(self, action: str) -> Turn:
         if self._current is None:
             raise RuntimeError("start a variation first")
         if self.done:
             raise RuntimeError("the episode is over")
+        if " ".join(action.lower().split()) in BLOCKED:
+            return Turn(action, BLOCKED_REPLY, self.score, False, True, blocked=True)
         observation, _reward, done, info = self.backend.step(action)
         ambiguous, chosen = False, ""
         if observation.startswith(AMBIGUOUS):
@@ -284,7 +348,8 @@ class Episode:
         n = len(self.moves)
         return {"steps": n, "invalid": sum(m.turn.invalid for m in self.moves),
                 "untagged": sum(not m.tagged for m in self.moves),
-                "ambiguous": sum(m.turn.ambiguous for m in self.moves)}
+                "ambiguous": sum(m.turn.ambiguous for m in self.moves),
+                "blocked": sum(m.turn.blocked for m in self.moves)}
 
 
 Answer = Callable[[Start, list, str], str]   # (start, moves so far, current observation) -> the model's answer
@@ -314,7 +379,7 @@ def walkthrough(game: Game, task: str, variation: int, actions=None) -> tuple:
     """Replay a gold path of one variation, in a fresh load, up to the step where the game ends it.
 
     The variation is loaded with its gold path. Without `actions` that path is replayed; with `actions` (for example
-    `game.gold_actions()` read after a first replay) the given path is replayed instead. In 1.2.3 two loads of one
+    the full path from `walkthrough_with_path`) the given path is replayed instead. In 1.2.3 two loads of one
     variation can give different gold paths (another animal of the same kind, for example), so a second replay of the
     same path needs `actions`. `metadata["own_gold_path"]` says whether the replayed path is the gold path of this
     load.
@@ -322,6 +387,12 @@ def walkthrough(game: Game, task: str, variation: int, actions=None) -> tuple:
     Returns the walkthrough as a Trajectory and the turns. The Trajectory is flagged as test data unless the variation
     is a `train` variation, and as unsolved unless the game ended it with score 100; the bank refuses both.
     """
+    item, turns, _ = walkthrough_with_path(game, task, variation, actions)
+    return item, turns
+
+
+def walkthrough_with_path(game: Game, task: str, variation: int, actions=None) -> tuple:
+    """Like walkthrough, also returning the full action list, even if the episode ends early."""
     start = game.start(task, variation, gold=True)
     own = game.gold_actions()
     path = own if actions is None else list(actions)
@@ -338,7 +409,7 @@ def walkthrough(game: Game, task: str, variation: int, actions=None) -> tuple:
         metadata={"split": start.split, "preset": start.preset, "difficulty": start.difficulty,
                   "scienceworld": VERSION, "score": last.score, "ambiguous": sum(t.ambiguous for t in turns),
                   "own_gold_path": path == own})
-    return item, turns
+    return item, turns, path
 
 
 def walkthrough_rooms(item: em.Trajectory) -> tuple:

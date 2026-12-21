@@ -10,6 +10,8 @@ They come from our first measurements (V3, V4, V5B and V6; updated 22 November 2
 [DIRECTIONS.md](DIRECTIONS.md). Ideas from contributors that nobody has measured yet are in its
 [section 9](DIRECTIONS.md#9-open-ideas-from-contributors).
 
+**Status note, 21 December 2026.** The problems below were written on 22 November, from V3 to V6. Since then P2 (a) has an answer for two models: similar examples led random examples of the same task type by 12.0 points on Qwen3-4B and by 2.0 points (not shown) on Qwen3.5-9B ([README, "Similar or random examples"](../../README.md)). The tasks that are open now, with their state, are on the [status board (#84)](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/84).
+
 Pick one and say so in its issue, or open a new issue with the
 [mechanism proposal](../../.github/ISSUE_TEMPLATE/06-mechanism-proposal.md) template. You can use your own model, your own
 setup and your own idea. A refuted hypothesis is a result. Any one of these, contributed before the cut-off
@@ -198,9 +200,10 @@ substantive pull request it relies on, or a written review or independent replic
   mix hides it.
 - **Test, part 1 (CPU):** add intervals to the break-even shares from the public aggregates or from simulation, and say how
   many tasks a direct test needs.
-- **Test, part 2 (GPU):** ALFWorld with valid and stale walkthroughs reported separately, after a plan is accepted in
-  [#357](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/357); the overlay that makes bank entries
-  stale is [#170](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/170).
+- **Test, part 2 (GPU):** ALFWorld with valid and stale walkthroughs reported separately. A first run, where every stale
+  walkthrough names a wrong place, is done on two models
+  ([package](../../data/contrib/stale357-kangtegong-2026-12/README.md)). A memory that mixes valid and stale entries is still
+  open: write a short plan in a new issue first.
 - **What would refute it:** stale walkthroughs cost no more than the placebo, or the break-even share is above one half.
 - **Why it matters:** it tells a memory system when to withhold a note instead of adding a warning to it.
 

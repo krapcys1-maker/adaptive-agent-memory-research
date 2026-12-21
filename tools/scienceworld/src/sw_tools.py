@@ -9,7 +9,8 @@ same actions in a second fresh load, and writes one row per variation: steps to 
 it, whether they gave the same text (goal, first observation and every turn), whether the second load had the same
 gold path of its own, the rooms visited and, for `train`, the walkthrough as an experience_memory item. Every row
 carries the game version and the preset; a resume with other settings is refused. `test` variations are refused (#186:
-they stay unused until the variations reserved for confirmation are marked).
+they stay unused until the variations reserved for confirmation are marked). A survey holds <out>.lock from the
+resume check through the last write. After a crash, remove that file only once the writer has stopped.
 
 `overlap` takes the two goal-similar `train` walkthroughs that the measured memory would show for each `dev` variation
 (k = 2, only walkthroughs that both replays solved) and counts, per task type, how often they visit every room the
@@ -52,8 +53,7 @@ def digest(item: em.Trajectory, turns: list) -> str:
 def survey_one(unit: tuple) -> dict:
     task, variation = unit
     t0 = time.time()
-    first, turns1 = W.walkthrough(_GAME, task, variation)
-    path = _GAME.gold_actions()           # the gold path the first replay played, taken once
+    first, turns1, path = W.walkthrough_with_path(_GAME, task, variation)
     second, turns2 = W.walkthrough(_GAME, task, variation, actions=path)
     row = {"task": task, "variation": variation, "split": first.metadata["split"], "preset": first.metadata["preset"],
            "scienceworld": W.VERSION, "difficulty": first.metadata["difficulty"], "goal": first.goal,
@@ -102,7 +102,21 @@ def cmd_survey(a) -> int:
     if len(set(tasks)) != len(tasks):
         print(f"refusing: a task name is given more than once in --tasks: {tasks}")
         return 2
-    out = Path(a.out)
+    out = Path(a.out).resolve()
+    out.parent.mkdir(parents=True, exist_ok=True)
+    lock = out.with_name(out.name + ".lock")
+    try:
+        lock.touch(exist_ok=False)
+    except FileExistsError:
+        print(f"refusing: survey lock {lock} already exists")
+        return 2
+    try:
+        return run_survey(a, tasks, out)
+    finally:
+        lock.unlink()
+
+
+def run_survey(a, tasks, out: Path) -> int:
     settings = {"scienceworld": W.VERSION, "preset": a.preset}
     old = read(out) if out.exists() else []
     why = problem(old, str(out), a.split, settings)
@@ -115,7 +129,6 @@ def cmd_survey(a) -> int:
     done = {(r["task"], r["variation"]) for r in old}
     todo = [u for u in units if u not in done]
     print(f"{len(units)} {a.split} variations, {len(done)} already in {out}, {len(todo)} to replay", flush=True)
-    out.parent.mkdir(parents=True, exist_ok=True)
     t0, n = time.time(), 0
     with ProcessPoolExecutor(a.workers, initializer=_init, initargs=(a.preset,)) as pool, \
             open(out, "a", encoding="utf-8", newline="\n") as f:
@@ -140,6 +153,9 @@ def cmd_overlap(a) -> int:
     settings = {k: train[0].get(k) for k in SETTINGS}
     if settings["scienceworld"] != W.VERSION:
         print(f"refusing: {a.train} was played with ScienceWorld {settings['scienceworld']}, not {W.VERSION}")
+        return 2
+    if not isinstance(settings["preset"], str) or settings["preset"] not in W.PRESETS:
+        print(f"refusing: {a.train} has missing or unknown preset {settings['preset']!r}")
         return 2
     why = problem(train, a.train, "train", settings) or problem(dev, a.dev, "dev", settings)
     if why:
@@ -197,7 +213,7 @@ def main(argv=None) -> int:
     s.add_argument("--out", required=True)
     s.add_argument("--preset", choices=sorted(W.PRESETS), default="easy")
     s.add_argument("--workers", type=int, default=4)
-    s.add_argument("--tasks", nargs="*", choices=W.TASKS, metavar="TASK")
+    s.add_argument("--tasks", nargs="*", action="extend", choices=W.TASKS, metavar="TASK")   # --tasks a --tasks b: a, b
     o = sub.add_parser("overlap")
     o.add_argument("--train", required=True)
     o.add_argument("--dev", required=True)

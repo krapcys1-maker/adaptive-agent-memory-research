@@ -207,6 +207,32 @@ confirmed on both models: [Qwen3.5-9B](../../../data/lab/alfworld-confirm-285-qw
 
 ## Do they hold in new rooms, and can we predict which help is enough?
 
-`src/unseen_agent.py` plays five conditions (the four above and the task-type rule) on the 134 `valid_unseen` games. The
-games are still closed. The claims, the frozen prediction and the simulated chances are in
-[`UNSEEN_PLAN.md`](UNSEEN_PLAN.md). No result yet. `tests/test_alfworld_ladder_unseen.py` (CPU only) uses invented games.
+`src/unseen_agent.py` plays five conditions (the four above and the task-type rule) on the 134 `valid_unseen` games, which lie in
+**four rooms** the memory bank never saw. The games were opened once on 19 December 2026. The claims and the frozen prediction
+are in [`UNSEEN_PLAN.md`](UNSEEN_PLAN.md); [`UNSEEN_NOTES.md`](UNSEEN_NOTES.md), written before any result, corrects its simulated
+chances and says how we read the result. Results, after two rounds of audit by a model of another family:
+[Qwen3.5-9B](../../../data/lab/alfworld-unseen-134-qwen35-9b/README.md), [Qwen3-4B](../../../data/lab/alfworld-unseen-134-qwen3-4b/README.md),
+[the prediction and what decided the games](../../../data/lab/alfworld-unseen-134-prediction/README.md). Short version: matching examples beat no
+memory and filler within 20 steps on both models, and beat no memory within 50 steps (for Qwen3.5-9B the lead over 50 steps is carried by the kitchen: +39.4 there, +2.3 [−2.9, +7.6] in the other rooms); they beat the task-type rule
+only on Qwen3.5-9B (+13.4 points; Qwen3-4B +6.7, open); they beat random examples of the same type only on Qwen3-4B (+12.4; Qwen3.5-9B +6.2, open).
+The frozen prediction ("examples add most over the rule in cooling and heating") held within 20 steps (+20.0 points, in one kitchen) but not within 50 steps, and
+random examples of the same type already give 79% of it. Over the whole game of 50 steps the rule is ahead of the examples for Qwen3-4B, so examples speed games up within 20 steps; they are not shown to be needed. Where neither shown example starts in the right kind of place, the lead over random examples disappears. Hypothesis: an example teaches the place. It is not shown causally here; the test that decides it gives the same game an example with the right place and an example with a wrong place (see also the independent audit in [#465](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/465)). The verdicts are about these 134 games, not about new rooms in general.
+`tests/test_alfworld_ladder_unseen.py` (CPU only) uses invented games.
+
+## Is part of the gain a format effect? (#466)
+
+`src/repair_agent.py` runs `rule_agent.py`, unchanged and through `../guarded_run.py`, with a format repair: an answer
+without an action tag that was not cut off is asked again with the same prompt and a new seed, at most N times
+(`--format-repair N`, 0 to 3), the same way in every arm. `--format-repair 0` takes the same path without any repair, so
+arms with and without repair can be compared. Each record keeps the counts before and after repair and the first
+answers that were repaired, and a records file holds one setting and one version of the file only. Workers started
+with fork, spawn or forkserver all have the repair. The plan, the pilot and the decision rule for the full run are in
+#466.
+
+```bash
+python src/repair_agent.py run --format-repair 2 --batch batch.jsonl --out records.jsonl \
+  --data-root "$ALFWORLD_DATA/json_2.1.1" --prompt v6 --parallel 16
+```
+
+`tests/test_alfworld_ladder_rule_v2_repair.py` (CPU only) checks the repair with a scripted model and runs the real
+command end to end on a stand-in game, also with two workers started in each of those three ways.

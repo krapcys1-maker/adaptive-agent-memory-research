@@ -170,6 +170,15 @@ def _mutation_tags_not_a_list(events: list[dict]) -> list[dict]:
     return events
 
 
+def _mutation_multiple_successors(events: list[dict]) -> list[dict]:
+    """Two concurrent supersedes of one record leave no rule for which is current."""
+    return events + [_second_successor(events[1], "PM-20260103-cccccccc")]
+
+
+def _second_successor(successor: dict, new_id: str) -> dict:
+    return {**successor, "id": new_id, "created_at": "2026-01-03T00:00:00Z"}
+
+
 def _v2(event: dict) -> dict:
     event.update(
         {
@@ -235,6 +244,7 @@ REGISTERED_MUTATIONS = [
     ("bad-type", _mutation_supersedes_as_list),
     ("dangling-related-id", _mutation_dangling_related_id),
     ("bad-type", _mutation_tags_not_a_list),
+    ("multiple-successors", _mutation_multiple_successors),
 ]
 
 
@@ -267,6 +277,47 @@ def test_blank_lines_are_ignored(tmp_path: Path) -> None:
     violations, summary = verifier.verify(path)
     assert violations == []
     assert summary["events"] == 2
+
+
+def test_every_record_with_several_successors_is_reported(tmp_path: Path) -> None:
+    first, successor = _valid_pair()
+    other = {**first, "id": "PM-20260101-dddddddd", "title": "Other finding"}
+    events = [
+        first,
+        other,
+        successor,
+        _second_successor(successor, "PM-20260103-cccccccc"),
+        {**_second_successor(successor, "PM-20260104-eeeeeeee"), "supersedes": other["id"]},
+        {**_second_successor(successor, "PM-20260105-ffffffff"), "supersedes": other["id"]},
+        {**_second_successor(successor, "PM-20260106-abababab"), "supersedes": other["id"]},
+    ]
+    path = _write_events(tmp_path, events)
+    violations, _ = verifier.verify(path)
+    forks = [item for item in violations if item.rule == "multiple-successors"]
+    # Each fork is reported on the line of the record superseded more than once.
+    assert sorted((item.event_id, item.line) for item in forks) == [(first["id"], 1), (other["id"], 2)], [
+        str(v) for v in violations
+    ]
+    assert {item.rule for item in violations} == {"multiple-successors"}
+    assert verifier.main(["--events", str(path), "--format", "json"]) == 1
+
+
+@pytest.mark.parametrize("ordering", ["target-missing", "successors-before-target"])
+def test_a_fork_is_reported_whatever_the_order_of_its_events(ordering: str, tmp_path: Path) -> None:
+    """Such a fork also breaks dangling- or forward-supersedes, but must still be named."""
+    first, successor = _valid_pair()
+    forks = [successor, _second_successor(successor, "PM-20260103-cccccccc")]
+    if ordering == "target-missing":
+        target = "PM-20260101-99999999"
+        events = [first] + [{**event, "supersedes": target} for event in forks]
+    else:
+        target = first["id"]
+        events = forks + [first]
+    path = _write_events(tmp_path, events)
+    violations, _ = verifier.verify(path)
+    reported = [item.event_id for item in violations if item.rule == "multiple-successors"]
+    assert reported == [target], [str(v) for v in violations]
+    assert verifier.main(["--events", str(path), "--format", "json"]) == 1
 
 
 def test_cli_reports_failure_exit_code(tmp_path: Path) -> None:

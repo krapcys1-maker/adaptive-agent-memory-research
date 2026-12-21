@@ -15,7 +15,7 @@
 # When a fact changes, change its documents and this file in the same pull request.
 
 schema: 1
-updated: '2026-12-13'
+updated: '2026-12-21'
 
 facts:
   - id: rung0_scope
@@ -52,8 +52,6 @@ facts:
         quote: '# Placebo check: does a meaningless block help your model too?'
       - path: docs/research-map/VOLUNTEER_COMPUTE.md
         quote: 'one cell type works, the placebo check.'
-      - path: README.md
-        quote: 'ask for a [placebo-check cell]'
   - id: frozen_files
     statement: 'A file pinned by a preregistered experiment''s manifest is frozen and is not edited: a fix goes in a new version or a dated amendment. `python scripts/pinned_files.py PATH` lists the manifests that pin a file, and `--check` exits 1 for a frozen one.'
     sources:
@@ -64,14 +62,14 @@ facts:
       - path: CONTRIBUTING.md
         quote: '`python scripts/pinned_files.py PATH` lists the manifests that pin a file (`--check` exits 1 for a frozen one, for a pre-commit hook)'
   - id: valid_unseen_reserved
-    statement: 'ALFWorld `valid_unseen` is never used in cells or jobs; it is kept for the single final confirmation.'
+    statement: 'ALFWorld `valid_unseen` is never used in cells or jobs. It was used once, for the confirmation reported in the README (plan and prediction frozen before the first game); nothing is tuned on it.'
     sources:
       - path: docs/challenges/placebo-check.md
         quote: 'Never use ALFWorld `valid_unseen`.'
       - path: docs/research-map/VOLUNTEER_COMPUTE.md
-        quote: 'never `valid_unseen` until the single confirmation'
+        quote: 'never `valid_unseen`: it was used once, for the confirmation in the'
       - path: README.md
-        quote: 'keep ALFWorld''s `valid_unseen` split for a final confirmation'
+        quote: 'used ALFWorld''s `valid_unseen` split once, for a confirmation whose plan and prediction were frozen before the first game'
   - id: lab_checks_on_cpu
     statement: 'For every submitted cell the lab runs its code checks (completeness, settings, pinned files and family separation) and replays every action sequence on the CPU. The published result packages are recomputed on a CPU from the public files.'
     sources:

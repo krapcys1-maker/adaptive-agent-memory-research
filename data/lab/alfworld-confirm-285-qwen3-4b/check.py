@@ -155,6 +155,14 @@ def main():
     name, x, y, lim = CLAIMS[2]
     line(name + "; without those games",
          contrast({g: v for g, v in tabs[lim].items() if g not in copied}, x, y, 0.9875))
+
+    def goal(g):                                                          # object and destination of a game or an example
+        return tuple(g.split("/")[1].split("-")[i] for i in (1, 3))
+    shown = {r["task"]: (r["source_1"], r["source_2"]) for r in rows if r["arm"] == "retrieved_task"}
+    near = {g for g, pair in shown.items() if any(goal(s) == goal(g) for s in pair)}
+    for what, keep in (("a matching example has the same object and destination", near), ("none has", set(shown) - near)):
+        for name, x, y, lim in CLAIMS:
+            line(f"{name}; {what}", contrast({g: v for g, v in tabs[lim].items() if g in keep}, x, y, 0.9875))
     print("\nAll recomputed numbers agree with report.json.")
 
 
