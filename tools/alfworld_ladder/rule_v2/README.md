@@ -211,3 +211,21 @@ confirmed on both models: [Qwen3.5-9B](../../../data/lab/alfworld-confirm-285-qw
 games were opened once on 19 December 2026 and are being played. The claims and the frozen prediction are in
 [`UNSEEN_PLAN.md`](UNSEEN_PLAN.md). [`UNSEEN_NOTES.md`](UNSEEN_NOTES.md), written before any result, corrects its simulated
 chances and says how we will read the result. No result yet. `tests/test_alfworld_ladder_unseen.py` (CPU only) uses invented games.
+
+## Is part of the gain a format effect? (#466)
+
+`src/repair_agent.py` runs `rule_agent.py`, unchanged and through `../guarded_run.py`, with a format repair: an answer
+without an action tag that was not cut off is asked again with the same prompt and a new seed, at most N times
+(`--format-repair N`, 0 to 3), the same way in every arm. `--format-repair 0` takes the same path without any repair, so
+arms with and without repair can be compared. Each record keeps the counts before and after repair and the first
+answers that were repaired, and a records file holds one setting and one version of the file only. Workers started
+with fork, spawn or forkserver all have the repair. The plan, the pilot and the decision rule for the full run are in
+#466.
+
+```bash
+python src/repair_agent.py run --format-repair 2 --batch batch.jsonl --out records.jsonl \
+  --data-root "$ALFWORLD_DATA/json_2.1.1" --prompt v6 --parallel 16
+```
+
+`tests/test_alfworld_ladder_rule_v2_repair.py` (CPU only) checks the repair with a scripted model and runs the real
+command end to end on a stand-in game, also with two workers started in each of those three ways.
