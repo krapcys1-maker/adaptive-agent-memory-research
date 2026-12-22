@@ -278,15 +278,17 @@ def test_the_worker_pool_plays_and_replays_the_same_cell(cell, monkeypatch):
 
 
 def test_the_wins_within_20_and_50_steps_are_told_apart():
-    card = {"sha256": "c", "player": {"model": "m"}, "endpoint_host": "h"}
+    card = {"sha256": "c", "player": {"model": "m", "temperature": 0.7, "max_tokens": 2048, "reasoning_effort": None},
+            "request": {"seed": True, "extra": {}}, "endpoint_host": "h"}
     steps = {"none": [20, 21, None], "placebo": [None, 50, None], "retrieved_task": [1, 20, 51]}
     good = {("api1~" + g["task"], a): {"metrics": {"won_step": steps[a][i % 3], "steps": 5, "invalid_actions": 0,
-                                                   "truncated": 0, "usage": {}, "cost_usd": 0.0}}
+                                                   "truncated": 0, "empty_retries": 0, "usage": {"calls": 5}, "cost_usd": 0.0}}
             for i, g in enumerate(X.frozen()["games"]) for a in X.ARMS}
     out, rows = X.summarize(card, good)                   # 40 games: 14, 13 and 13 of the three kinds
     assert [out["arms"][a][f"won_within_{n}"] for a in X.ARMS for n in (20, 50)] == [14, 27, 0, 13, 27, 27]
     del good["api1~" + X.frozen()["games"][0]["task"], "none"]
-    assert X.summarize(card, good)[0]["games_counted"] == 39 and len(rows) == 40
+    out, rows = X.summarize(card, good)
+    assert out["games_counted"] == len(rows) == 39
 
 
 # --- money ---------------------------------------------------------------------------------------------------------
@@ -303,12 +305,10 @@ def test_the_run_stops_before_the_limit_and_goes_on_with_a_higher_one(cell, caps
     paid = len(cell.server.seen) * 0.01
     assert 0.5 < paid <= 0.60 and ledger_total(cell.dir) == pytest.approx(paid)
     assert "higher --max-usd" in capsys.readouterr().out
-    n = len(cell.server.seen)
-    assert cell.cli("run", "--max-usd", "0.60") == 5 and len(cell.server.seen) == n      # still stopped
+    refused(cell, "--max-usd", "run", "--max-usd", "0.60")                   # still stopped
     assert cell.cli("run") == 0
     os.remove(cell.dir / "ledger.jsonl")
-    with pytest.raises(SystemExit, match="already spent"):
-        cell.cli("run")
+    refused(cell, "already spent")
 
 
 def test_an_answer_above_its_bound_stops_the_run(cell, capsys):
@@ -320,13 +320,10 @@ def test_an_answer_above_its_bound_stops_the_run(cell, capsys):
 
 
 def test_token_counters_that_cannot_be_trusted_are_not_used():
-    assert X.counters(None, "a") is None and X.counters({"prompt_tokens": 0, "completion_tokens": 5}, "a") is None
-    assert X.counters({"prompt_tokens": 5, "completion_tokens": 0}, "a") is None
+    assert X.counters(None) is None and X.counters({"prompt_tokens": 0, "completion_tokens": 5}) is None
     u = X.counters({"prompt_tokens": 5, "completion_tokens": 2, "total_tokens": 107, "prompt_tokens_details": None,
-                    "completion_tokens_details": {"reasoning_tokens": None}}, "a")
+                    "completion_tokens_details": {"reasoning_tokens": None}})
     assert u["completion_tokens"] == 102 and u["prompt_tokens_details"]["cached_tokens"] == 0
-    assert X.counters({"prompt_tokens": 5, "completion_tokens": 2,
-                       "prompt_tokens_details": {"cached_tokens": 9}}, "a")["prompt_tokens_details"]["cached_tokens"] == 5
 
 
 # --- the key and a failing endpoint --------------------------------------------------------------------------------
@@ -382,7 +379,7 @@ def test_an_error_sent_with_status_200_is_tried_again_and_stays_counted(cell):
     assert cell.cli("run", "--limit", "1") == 6
     assert "error" not in cell.records()[0]
     kinds = collections.Counter(json.loads(x)["kind"] for x in (cell.dir / "ledger.jsonl").read_text().splitlines())
-    assert kinds["reserve"] - kinds["settle"] == 1
+    assert kinds["reserve"] - kinds["settle"] == 1         # the 429 is settled at 0, the other one is not
 
 
 def test_another_first_prompt_sends_nothing(cell, capsys):
@@ -454,9 +451,9 @@ def test_check_finds_every_kind_of_damage(cell):
         "another temperature": (damage(0, lambda r: r["metrics"].update(temperature=0.0)), "temperature"),
         "another first prompt": (damage(0, lambda r: r["metrics"].update(prompt_sha256_step0="0")), "first prompt"),
         "steps without answers": (damage(0, lambda r: r["metrics"]["usage"].update(calls=1)), "one paid answer"),
-        "a loss told as a win": (damage(loss, pretend_win), "replay differs"),
+        "a loss told as a win": (damage(loss, pretend_win), "won_step"),
         "an action changed": (damage(win, lambda r: r["actions"].__setitem__(1, "look")), "replay differs"),
-        "refused actions hidden": (damage(win, lambda r: r["metrics"].update(invalid_actions=2)), "invalid_actions"),
+        "refused actions hidden": (damage(win, lambda r: r["metrics"].update(invalid_actions=2)), "refused actions"),
     }
     for name, (rows, words) in cases.items():
         path.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
@@ -477,3 +474,334 @@ def test_a_changed_runner_is_refused(monkeypatch, tmp_path):
     monkeypatch.setitem(X.CODE_SHA256, "place_agent.py", "0" * 64)
     with pytest.raises(ValueError, match="place_agent.py"):
         X.code_digests()
+
+
+# --- findings of the first review: each of these failed before the fix ---------------------------------------------
+def refused(cell, words, cmd="run", *more):
+    n = len(cell.server.seen)
+    with pytest.raises(SystemExit) as e:
+        cell.cli(cmd, *more)
+    assert words in str(e.value), e.value
+    assert len(cell.server.seen) == n
+
+
+def test_one_input_price_only(cell):
+    """A separate price for cached input let NaN switch the limit off, and could make a request dearer than its bound."""
+    for value in ("nan", "10"):
+        with pytest.raises(SystemExit):
+            cell.cli("prepare", "--price-in", "0", "--price-cached", value)
+        assert not cell.dir.exists()
+
+
+def test_hidden_reasoning_without_text_is_charged_in_full(cell):
+    cell.cli("prepare")
+    usage = {"prompt_tokens": 100, "completion_tokens": 0, "completion_tokens_details": {"reasoning_tokens": 2048}}
+    cell.server.script = [(200, answer(None, usage, "length"))] * 4
+    assert cell.cli("run") == 5 and len(cell.server.seen) == 4
+    assert ledger_total(cell.dir) >= 4 * 2048 * 10 / 1e6
+    good = {"prompt_tokens": 9, "completion_tokens": 5}
+    assert X.counters(good)["completion_tokens"] == 5
+    for bad in ({"completion_tokens": 0}, {"completion_tokens": True}, {"completion_tokens": -1}, {"total_tokens": 10},
+                {"completion_tokens": 5.5}, {"total_tokens": "14"}, {"completion_tokens_details": {"reasoning_tokens": 6}},
+                {"prompt_tokens_details": {"cached_tokens": 10}}, {"prompt_tokens_details": "x"}):
+        assert X.counters({**good, **bad}) is None, bad
+
+
+def test_a_ledger_that_does_not_cover_the_records_is_refused(cell):
+    cell.cli("prepare")
+    cell.cli("run", "--limit", "1")
+    path = cell.dir / "ledger.jsonl"
+    older = path.read_text(encoding="utf-8")
+    cell.cli("run", "--limit", "2")
+    whole = path.read_text(encoding="utf-8")
+    first = whole.splitlines()[0]
+    for text in ("", older, first + "\n", whole.replace(whole.splitlines()[1] + "\n", ""),
+                 whole + '{"kind": "settle", "id": "x", "usd": NaN}\n', whole + '{"kind": "reserve", "id": "x", "usd": Infinity}\n',
+                 whole + '{"kind": "reserve", "id": "x", "usd": -5}\n',
+                 whole.replace(json.loads(first).get("sha256", first), "0" * 64), whole + "not json\n"):
+        path.write_text(text, encoding="utf-8")
+        refused(cell, "ledger")
+    path.write_text(whole + '{"kind": "settle", "id', encoding="utf-8")     # cut off by a crash: that reservation stays
+    assert cell.cli("run") == 0
+
+
+def test_a_card_with_a_new_digest_is_still_checked(cell):
+    cell.cli("prepare")
+    path = cell.dir / "card.json"
+    card = json.loads(path.read_text(encoding="utf-8"))
+    inf = float("inf")
+    for change in ({"request": {**card["request"], "extra": {"n": 8}}}, {"request": {**card["request"], "extra": {"max_tokens": 9}}},
+                   {"request": {**card["request"], "extra": {"messages": []}}}, {"request": {**card["request"], "more": 1}},
+                   {"request": {**card["request"], "max_tokens_field": "n"}}, {"player": {**card["player"], "max_tokens": 10 ** 6}},
+                   {"player": {**card["player"], "temperature": 0.1}}, {"player": {**card["player"], "model": 5}},
+                   {"usd_per_million": {**card["usd_per_million"], "output": float("nan")}}, {"max_usd": inf}, {"max_usd": True},
+                   {"usd_per_million": {**card["usd_per_million"], "input": -1.0}}, {"surprise": 1}, {"keep_prompts": True}):
+        bad = {**card, **change}
+        bad["sha256"] = P.manifest_sha(bad)
+        path.write_text(json.dumps(bad), encoding="utf-8")
+        refused(cell, "card")
+
+
+def test_a_key_in_any_field_of_an_answer_is_removed(cell, capsys):
+    cell.cli("prepare")
+    bad = answer("<action>look</action>", cell.server.usage, f"stop {KEY}")
+    bad["model"] = "m" * 90 + KEY
+    cell.server.script = [(200, bad)]
+    assert cell.cli("run") == 0 and cell.cli("check") == 0 and cell.cli("summary") == 0
+    assert KEY[:8] not in everything_written(cell.dir) + capsys.readouterr().out
+
+
+def test_a_local_address_is_never_reached_through_a_proxy(cell, monkeypatch):
+    proxy = Server()
+    for name in ("http_proxy", "HTTP_PROXY", "https_proxy", "HTTPS_PROXY"):
+        monkeypatch.setenv(name, proxy.url[: -len("/v1")])
+    for name in ("no_proxy", "NO_PROXY"):
+        monkeypatch.delenv(name, raising=False)
+    old = X.OPENER
+    for name in ("api_cell_confirm_agent", "api_cell_place_agent"):       # put back: the workers look functions up there
+        monkeypatch.setitem(sys.modules, name, sys.modules[name])
+    spec = importlib.util.spec_from_file_location("t_api_cell_proxy", RULE / "src" / "api_cell.py")
+    fresh = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(fresh)                        # the opener reads the proxy settings when it is made
+    monkeypatch.setattr(X, "OPENER", fresh.OPENER)
+    monkeypatch.setattr(X, "LOCAL_OPENER", fresh.LOCAL_OPENER)
+    assert X.OPENER is not old
+    cell.cli("prepare")
+    cell.cli("run", "--limit", "1")
+    assert proxy.seen == [] and len(cell.server.seen) > 0
+    proxy.http.shutdown()
+    proxy.http.server_close()
+
+
+def test_the_first_refused_reservation_ends_the_run(cell):
+    """A long prompt does not fit any more, a shorter one would: nothing more is bought."""
+    cell.cli("prepare", "--price-in", "100", "--price-out", "0.01")
+    order = [j["arm"] for j in X.jobs()]
+    assert "none" in order[order.index("retrieved_task"):]
+    long = len(X.block(X.jobs()[order.index("retrieved_task")]["task"], "retrieved_task"))
+    cell.server.usage = {"prompt_tokens": 1, "completion_tokens": 1}
+    assert cell.cli("run", "--max-usd", str(long * 100 / 1e6)) == 5
+    recs = cell.records()
+    assert [bool(r.get("stopped")) for r in recs] == [False] * (len(recs) - 1) + [True]
+    assert order[len(recs) - 1] != "none"
+    refused(cell, "--max-usd", "run", "--max-usd", str(long * 100 / 1e6))
+
+
+def test_a_first_limit_that_is_too_small_can_be_raised(cell):
+    cell.cli("prepare")
+    assert cell.cli("run", "--max-usd", "0.000001") == 5 and cell.server.seen == []
+    assert cell.cli("run") == 0
+
+
+def test_a_stop_made_while_a_worker_waits_for_the_lock_holds(cell, monkeypatch):
+    cell.cli("prepare")
+    enter = P._Lock.__enter__
+
+    def slow(self):
+        if self.path.endswith(".reserve.lock"):
+            X.halt("another worker met an error")
+        return enter(self)
+
+    monkeypatch.setattr(P._Lock, "__enter__", slow)
+    assert cell.cli("run") == 5 and cell.server.seen == []
+
+
+def test_an_error_next_to_a_text_is_not_an_action_and_stays_charged(cell):
+    cell.cli("prepare")
+    first = X.jobs()[0]["arm"]
+    bad = answer("<think>.</think><action>examine error</action>", {"prompt_tokens": 100, "completion_tokens": 10})
+    cell.server.script = [(200, {**bad, "error": {"code": 502, "message": "cut"}}),
+                          (200, answer("<action>examine error</action>", bad["usage"], "error")),
+                          (200, {"error": {"code": 429, "message": "busy"}, "usage": bad["usage"]})]
+    assert cell.cli("run", "--limit", "1") == 6
+    r = cell.records()[0]
+    assert "examine error" not in r["actions"] and r["arm"] == first
+    kinds = collections.Counter(json.loads(x)["kind"] for x in (cell.dir / "ledger.jsonl").read_text().splitlines())
+    assert kinds["reserve"] - kinds["settle"] == 3
+
+
+@pytest.mark.parametrize("code", ["401", 402, "invalid_api_key", "insufficient_quota"])
+def test_a_refusal_sent_with_status_200_stops_at_once(cell, code):
+    cell.cli("prepare")
+    cell.server.script = [(200, {"error": {"code": code, "message": "no"}})] * 3
+    assert cell.cli("run") == 5 and len(cell.server.seen) == 1
+
+
+def test_limit_and_workers_must_be_positive(cell):
+    cell.cli("prepare")
+    for more in (["--limit", "-1"], ["--limit", "0"], ["--workers", "0"]):
+        with pytest.raises(SystemExit):
+            cell.cli("run", *more)
+    assert cell.server.seen == []
+
+
+def rewrite(r, actions):
+    """The record of the same toy game with other actions, consistent in every field a public reader sees."""
+    toy, obs = Toy(f"x/{r['unit'].split('~', 1)[1]}/game.tw-pddl"), []
+    for a in actions:
+        obs.append(toy.step(a)[0])
+    won = toy.n >= 3
+    r["actions"], r["solved"] = actions, won and len(actions) <= 20
+    r["metrics"]["usage"]["calls"] = len(actions)
+    r["metrics"].update(won=won, won_step=len(actions) if won else None, steps=len(actions))
+    r["evidence"] = r["evidence"].split("| last: ")[0] + "| last: " + P.evidence_tail(actions, obs)
+
+
+def save(cell, recs):
+    (cell.dir / "records.jsonl").write_text("".join(json.dumps(r) + "\n" for r in recs), encoding="utf-8")
+
+
+def found(cell):
+    return json.loads((cell.dir / "check.json").read_text(encoding="utf-8"))
+
+
+def test_a_shortened_loss_is_found_without_the_answers(cell):
+    cell.cli("prepare")
+    cell.cli("run")
+    shutil.rmtree(cell.dir / "records.jsonl.answers")     # what a reader of the pull request has
+    assert cell.cli("check") == 0
+    recs = cell.records()
+    loss = next(r for r in recs if not r["solved"])
+    rewrite(loss, ["look"] * 5)
+    save(cell, recs)
+    assert cell.cli("check") == 1
+    rewrite(loss, ["look"] * 60)
+    save(cell, recs)
+    assert cell.cli("check") == 1
+
+
+def test_a_removed_step_is_found_with_the_answers_only(cell, capsys):
+    cell.cli("prepare")
+    before = [j["arm"] for j in X.jobs()].index("retrieved_task")
+    if before:
+        cell.cli("run", "--limit", str(before))
+    cell.server.script = [(200, answer("<action>look</action>", cell.server.usage))]
+    cell.cli("run")
+    recs = cell.records()
+    r = recs[before]
+    assert r["actions"] == ["look"] + ["go to desk 1"] * 3 and r["solved"]    # a win with a useless first step
+    rewrite(r, r["actions"][1:])
+    save(cell, recs)
+    assert cell.cli("check") == 1 and any("answers" in x for x in found(cell)["problems"])
+    shutil.rmtree(cell.dir / "records.jsonl.answers")
+    capsys.readouterr()
+    assert cell.cli("check") == 0                         # a public replay cannot see it, and says so
+    assert found(cell)["answers_checked"] is False and "stored answers are not here" in capsys.readouterr().out
+
+
+def test_another_action_than_the_answer_is_found(cell):
+    cell.cli("prepare")
+    cell.cli("run")
+    recs = cell.records()
+    loss = next(r for r in recs if not r["solved"])
+    rewrite(loss, ["look"] * 49 + ["go to desk 1"])       # still a loss after 50 steps, with as many answers
+    save(cell, recs)
+    assert cell.cli("check") == 1
+    assert [x for x in found(cell)["problems"] if "actions from the stored answers" in x] == found(cell)["problems"]
+
+
+def test_a_finished_loss_cannot_be_marked_as_an_error_and_played_again(cell):
+    cell.cli("prepare")
+    cell.cli("run")
+    recs = cell.records()
+    next(r for r in recs if not r["solved"])["error"] = "timeout"
+    save(cell, recs)
+    refused(cell, "records.jsonl")
+    assert cell.cli("check") == 1 and any("error" in x and "result" in x for x in found(cell)["problems"])
+    for change in ({"seed": 1}, {"repeat": 2}, {"attempt": "x"}):
+        recs = [{k: v for k, v in r.items() if k != "error"} for r in recs]
+        save(cell, [{**recs[0], **change}] + recs[1:])
+        assert cell.cli("check") == 1, change
+
+
+def test_records_changed_during_the_check_are_not_vouched_for(cell, monkeypatch):
+    cell.cli("prepare")
+    cell.cli("run")
+    real, path = X.replay_all, cell.dir / "records.jsonl"
+
+    def swap(*a, **k):
+        out = real(*a, **k)
+        path.write_bytes(path.read_bytes() + b"\n")
+        return out
+
+    monkeypatch.setattr(X, "replay_all", swap)
+    assert cell.cli("check") == 1
+
+
+def test_summary_counts_every_answer_and_every_failed_try(cell):
+    cell.cli("prepare")
+    cell.cli("run", "--limit", "1")
+    cell.server.script = [(200, answer("", cell.server.usage)), (200, answer("<action>look</action>", cell.server.usage)),
+                          (400, {"error": "too long"})]
+    assert cell.cli("run", "--limit", "1") == 6           # one failed try, two paid answers
+    cell.server.script = [(200, answer("", cell.server.usage))]               # an empty answer in a game that is finished
+    assert cell.cli("run") == 0 and cell.cli("check") == 0 and cell.cli("summary") == 0
+    s = json.loads((cell.dir / "summary.json").read_text(encoding="utf-8"))
+    paid = (100 * 1 + 10 * 10) / 1e6
+    assert sum(x["failed_tries"] for x in s["arms"].values()) == 1
+    assert sum(x["failed_usd"] for x in s["arms"].values()) == pytest.approx(2 * paid, abs=1e-6)
+    assert s["spend"]["usd"] == pytest.approx(ledger_total(cell.dir)) and s["spend"]["requests"] == len(cell.server.seen)
+    assert s["spend"]["usd"] == pytest.approx(sum(x["usd"] + x["failed_usd"] for x in s["arms"].values()), abs=1e-3)
+    recs = cell.records()
+    assert sum(x["answers"] - x["steps"] for x in s["arms"].values()) == 1
+    assert all(s["arms"][a]["answers"] == sum(r["metrics"]["usage"]["calls"] for r in recs if r["arm"] == a and "error" not in r)
+               for a in X.ARMS)
+
+
+def test_a_damaged_record_is_named_by_its_line(cell):
+    cell.cli("prepare")
+    cell.cli("run")
+    recs = cell.records()
+    del recs[0]["metrics"]
+    recs[1]["metrics"]["won_step"] = "3"
+    recs[2]["actions"] = None
+    recs[3]["metrics"]["usage"] = None
+    recs[4] = 7
+    save(cell, recs)
+    (cell.dir / "check.json").write_text('{"ok": true}', encoding="utf-8")
+    assert cell.cli("check") == 1
+    text = " ".join(found(cell)["problems"])
+    assert found(cell)["ok"] is False and all(f"line {i}:" in text for i in range(1, 6))
+    with open(cell.dir / "records.jsonl", "a", encoding="utf-8") as f:
+        f.write("not json\n")
+    assert cell.cli("check") == 1 and "line 10:" in " ".join(found(cell)["problems"])
+
+
+# --- the same stops with real workers ------------------------------------------------------------------------------
+needs_fork = pytest.mark.skipif(not hasattr(os, "fork"), reason="needs fork")
+
+
+@needs_fork
+def test_four_workers_never_pass_the_limit(cell, monkeypatch):
+    monkeypatch.setattr(X, "FORK", True)
+    cell.cli("prepare")
+    cell.server.usage = {"prompt_tokens": 1000, "completion_tokens": 1900}    # 0.02 USD, close to the bound
+    assert cell.cli("run", "--workers", "4", "--max-usd", "0.50") == 5
+    n = len(cell.server.seen)
+    assert 15 <= n <= 25 and ledger_total(cell.dir) == pytest.approx(n * 0.02)
+    refused(cell, "--max-usd", "run", "--max-usd", "0.50")
+    cell.server.usage = {"prompt_tokens": 100, "completion_tokens": 10}
+    assert cell.cli("run", "--workers", "4") == 0 and cell.cli("check") == 0
+
+
+@needs_fork
+def test_four_workers_stop_after_a_refused_key(cell, monkeypatch):
+    monkeypatch.setattr(X, "FORK", True)
+    cell.cli("prepare")
+    cell.server.script = [(401, {"error": "no"})] * 100
+    assert cell.cli("run", "--workers", "4") == 5
+    assert 1 <= len(cell.server.seen) <= 4
+
+
+@needs_fork
+def test_four_workers_stop_when_games_fail_in_a_row(cell, monkeypatch):
+    monkeypatch.setattr(X, "FORK", True)
+    monkeypatch.setattr(X, "FAILS_IN_A_ROW", 3)
+    cell.cli("prepare")
+    assert cell.cli("run", "--limit", "1") == 6
+    n = len(cell.server.seen)
+    cell.server.script = [(400, {"error": "no"})] * 100
+    assert cell.cli("run", "--workers", "4") == 5
+    # three failures reach the parent, and at most the games already handed out follow
+    assert 3 <= len(cell.server.seen) - n <= 8
+    assert (cell.dir / "records.jsonl.STOP").read_text(encoding="utf-8").startswith("auto: games fail")
