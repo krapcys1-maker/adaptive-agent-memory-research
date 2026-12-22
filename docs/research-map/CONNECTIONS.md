@@ -156,7 +156,7 @@ The table gives examples of how a result could re-route the work. The laboratory
 ## 4. What stays fixed, and what the laboratory may decide
 
 **Invariants.** These keep results comparable and honest:
-- `valid_unseen` was used once, for the confirmation in the [README](../../README.md); never tune on it;
+- `valid_unseen` was used twice, for the confirmation in the [README](../../README.md) and the place-or-procedure test on the same games; never tune on it;
 - task lists name games by path;
 - equivalence margins and Holm-corrected families are fixed before the runs;
 - banks come from `train` only;
