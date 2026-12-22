@@ -340,6 +340,32 @@ not that a sequence of actions without its goal is enough. The actions-only arm 
 would have failed the rule used for V4 (Section~\ref{sec:methods}). The abstract-plan arm
 (\ev{VsixQ/retrieved_plan-placebo/diff}) is a format measurement problem and supports no conclusion [C3].
 
+\paragraph{Place or procedure, with another player.} \textbf{For a GPT player on the \ev{PP/n} \texttt{valid\_unseen}
+games, the rest of a walkthrough added to its places alone; which half weighs more is open.} A run with a plan fixed before
+its first episode (\rec{504}, \rec{507}) played the games of Section~\ref{sec:unseen} with gpt-6-luna (OpenAI API,
+reasoning effort low), not with a Qwen model, in six conditions and three samples per game: \arm{none}, \arm{placebo}, the
+two similar walkthroughs (\arm{full}), the same walkthroughs with every place hidden (\arm{masked}), with the places
+replaced by wrong ones (\arm{stale}), and their places alone, padded (\arm{places\_only}). Within 20 steps the walkthroughs
+beat no memory by \ev{PP/gate/diff} (\ev{PP/gate/ci}) and the placebo by \ev{PP/gateplacebo/diff} (\ev{PP/gateplacebo/ci};
+95\%, the wider of games independent and grouped by goal and room, \ev{PP/families} groups). Of the three primary
+contrasts (97.5\% each) only one is shown: the walkthroughs beat their places alone by \ev{PP/proc/diff} (\ev{PP/proc/ci}).
+Hiding the places cost \ev{PP/place/diff} (\ev{PP/place/ci}), and the walkthroughs without places against the places alone
+gave \ev{PP/dom/diff} (\ev{PP/dom/ci}); so, by the plan's rule, the run's reading is ``\ev{PP/reading}'': it does not say
+which half carries more, and a difference below about \ev{PP/dom/reach} was out of its reach. Each half alone beat the placebo
+(\ev{PP/masked-placebo/diff}, \ev{PP/masked-placebo/ci}, and \ev{PP/places-placebo/diff}, \ev{PP/places-placebo/ci}; 97.5\%), and
+wrong places did worse than hidden ones (\ev{PP/stale-masked/diff}, \ev{PP/stale-masked/ci}, 95\%, described). An extra
+arm, added to the plan before its first episode, kept the layout of the walkthroughs and emptied every word: it was not
+above no memory (\ev{PP/skel-none/diff}, \ev{PP/skel-none/ci}) or the placebo (\ev{PP/skel-placebo/diff},
+\ev{PP/skel-placebo/ci}), and the walkthroughs beat it by \ev{PP/full-skel/diff} (\ev{PP/full-skel/ci}), so most of the gain
+is in their content: the form and length alone gave at most about the upper end of that first interval. Plays won within 20 steps, of \ev{PP/plays} per condition:
+\ev{PP/won20/none} with no memory, \ev{PP/won20/placebo} with the placebo, \ev{PP/won20/full} with the walkthroughs,
+\ev{PP/won20/masked} with places hidden, \ev{PP/won20/stale} with wrong places, \ev{PP/won20/placesonly} with places only
+and \ev{PP/won20/skeleton} with the empty layout. This player wins almost every game within 50 steps
+(\ev{PP/none50/share}\% of the plays with no memory, \ev{PP/won50/none} of \ev{PP/plays}), so here a win within 20 steps
+measures speed, not ability, and the result does not carry over one to one to the Qwen runs above. It is the second use of
+the \texttt{valid\_unseen} games, one player and four rooms in which room and task type are tied, and the package states
+its status as after audit by a model that did not write the analysis [C39].
+
 \paragraph{Where the gain sits.} \textbf{In V5B, most of Qwen3-4B's net gain over placebo came from three task types.}
 The paired re-analysis (\repo{data/contrib/2018cx-alfworld-ladder-r4-v5b-reanalysis}; \rec{239}) found that cleaning
 (\ev{VfiveB/netgain/clean}), cooling (\ev{VfiveB/netgain/cool}), and lamp inspection (\ev{VfiveB/netgain/look}) together
@@ -972,7 +998,7 @@ shown. The run is read because the known effect held (walkthroughs in every step
 \ev{First/known/diff}, \ev{First/known/ci}, 95\%) and all \ev{First/replay} episodes gave the recorded result when replayed
 without the model. A second round, which by the plan adds an estimate and no verdict, stopped when the rented machine ran out
 of credit (\ev{First/round2/games} of \ev{First/n} games per condition) and is not used here. One model, one cut point and
-\texttt{train} games that earlier runs had used.
+\texttt{train} games that earlier runs had used [C40].
 
 Appendix~\ref{app:budgetcontrols}
 follows later wins in RULE-V2 and RT-SWAP and examines the heating subgroup with both controls.

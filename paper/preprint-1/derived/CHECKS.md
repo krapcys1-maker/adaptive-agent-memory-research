@@ -1,6 +1,6 @@
 # Reproduction checks (generated)
 
-310 of 310 checks passed.
+317 of 317 checks passed.
 
 | ok | check | detail |
 |---|---|---|
@@ -255,6 +255,13 @@
 | yes | first-steps-v1: the two planned tests (97.5%) equal the README | **−3.0 points [−9.6, +3.6]** against showing them in every step; **+9.7 points [+2.9, +16.4]** (test 2) |
 | yes | first-steps-v1: test 1 is open by the plan's rule (interval reaches below -8 points and above 0), test 2 is above 0 | five steps with the examples help; whether that is enough is open |
 | yes | first-steps-v1: round 1 is complete (300 games in each of three conditions), every episode replayed, round 2 incomplete | replay 1324, round 2 212 games |
+| yes | place-or-procedure-v1: the package's check.py recomputes the wins and primary contrasts from the records | check.py |
+| yes | place-or-procedure-v1: the smallest DOM difference within reach equals the README (half-width x 1.4, about 14 points) | 0.141 |
+| yes | place-or-procedure-v1: every contrast the text uses, recomputed by this build from the raw records, equals result.json | gate +0.2662; gateplacebo +0.2488; place +0.0647; proc +0.1045; dom +0.0398; masked-placebo +0.1841; places-placebo +0.1443; skel-none +0.0348; skel-placebo +0.0174; full-skel +0.2313 |
+| yes | place-or-procedure-v1: the contrasts in the text equal the README | all found |
+| yes | place-or-procedure-v1: reading 'open' (PROC above 0, PLACE and DOM not shown), gate above 0, skeleton not above none or placebo | reading open |
+| yes | place-or-procedure-v1: the player is gpt-6-luna with reasoning effort low, 20 primary steps, three complete repeats | {"model": "gpt-6-luna", "temperature": null, "reasoning_effort": "low", "max_tokens": 2048} |
+| yes | place-or-procedure-v1: within 50 steps no memory wins most plays, as the README says | none within 50: 93% |
 | yes | #427 Qwen3-4B: eight chunks of 508 episodes, each item once per condition in its chunk, of one program | 4064 episodes, 508 items |
 | yes | #427 Qwen3-4B: every measured item has a group of raw materials | 255 groups |
 | yes | #427 Qwen3-4B: program as printed by decide | textcraft-syntax-v1 |

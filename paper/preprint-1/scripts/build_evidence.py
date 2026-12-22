@@ -1104,6 +1104,8 @@ def main():
     extra.update(pilots.run(sys.modules[__name__]))
     import first_steps  # Section 5, time budget: examples in the first five steps only (#502)
     extra.update(first_steps.run(sys.modules[__name__]))
+    import place_procedure  # Section 5, RQ3: place or procedure, gpt-6-luna on the valid_unseen games (#504, #507)
+    extra.update(place_procedure.run(sys.modules[__name__]))
     import textcraft_syntax  # Section 5: the registered intervals and answer of #427, checked against other_tasks.py
     extra.update(textcraft_syntax.run(sys.modules[__name__], extra))
     import section6  # Section 6: answer format, copied commands and failure tags in the Qwen runs (#466, #483, #487)
@@ -1165,7 +1167,7 @@ def main():
                                  consistency_analyses.input_files() + audit_supplement.input_files()
                                  + double_placement.input_files() + hint_split.input_files()
                                  + repeated_runs.input_files() + place_tests.input_files() + seed_places.input_files()
-                                 + confirm_games.input_files() + unseen_games.input_files() + pilots.input_files() + first_steps.input_files() + confirm_format.input_files() + other_tasks.input_files()
+                                 + confirm_games.input_files() + unseen_games.input_files() + pilots.input_files() + first_steps.input_files() + place_procedure.input_files() + confirm_format.input_files() + other_tasks.input_files()
                                  + textcraft_syntax.input_files() + section6.input_files()
                                  + stopped_programs.input_files() + ["tools/api_studies/MANIFEST.json"]},
                 "extra": extra, "unit_overlap": dep_matrix, "checks": CHECKS}

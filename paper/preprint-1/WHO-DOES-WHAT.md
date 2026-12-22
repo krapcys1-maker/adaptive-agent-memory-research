@@ -1,6 +1,6 @@
 # Who does what in preprint 1
 
-State on 20 December 2026, after the merge of #480 and #481. Sources: the commits on this branch, the comments in #342, #274,
+State on 22 December 2026, after the merge of #505 and the result of #507. Sources: the commits on this branch, the comments in #342, #274,
 #344 and #345, and the registers. If a line about you is wrong, please say so in #274.
 
 **The order of authors was decided by the maintainer on 20 December 2026:** Krzysztof Teodorowski and Minchul Kang (@kangtegong) as
@@ -38,6 +38,7 @@ about the order of authors. Details are in
 | §3 Research questions | Maintainer; additions by @kangtegong | no contributor yet | waiting for a reviewer | freeze | #344, #458, #481 |
 | §4 Methods | Maintainer; additions by @kangtegong | no contributor yet | waiting for a reviewer | freeze | #344, #458, #481 |
 | §5 Results, RQ1 to RQ4 | Maintainer; edits to RQ1, RQ3 and the Figure 1 caption by @2018cx | @2018cx (V5B task types, Figure 1, B03; H4, #480), @kangtegong (B07, RQ4; H2, H7) | done | – | #344, #480 |
+| §5 Results, RQ3: place or procedure (#504, #507) and §5, time budget: first five steps (#502) | Maintainer (the maintainer's runs of 21 and 22 December) | no contributor yet | waiting for a reviewer | freeze | #502, #504, #507 |
 | §5 Results, RQ5 (TextCraft) and ScienceWorld | Maintainer; #427 and #459 by @kangtegong. The paragraph on the ScienceWorld pilot on Qwen3-4B (#486, @kangtegong's study) was drafted by the maintainer and checked by @kangtegong (#274) | the text on #427 and #459 by the maintainer; the rest by no contributor yet | waiting for a reviewer | freeze | #452, #462, #481, #486 |
 | §5 Results, RQ6 | Maintainer; #357, #409, #403 on Qwen3.5-9B, #404 and #448 by @kangtegong | @kangtegong (H5, H6, H8); their own text by the maintainer | done | – | #344, #445, #458 |
 | §5 Results, confirmation on 285 games | Maintainer | no contributor yet | waiting for a reviewer | freeze | #456 |
@@ -56,13 +57,15 @@ about the order of authors. Details are in
 | Result | Who | State | Links |
 |---|---|---|---|
 | Confirmation on `valid_unseen` | Maintainer | result merged (#499); §5 text added on 2026-12-21, no human reviewer yet | #276, #477, #478, #484, #499 |
+| First five steps with the walkthroughs (Qwen3-4B) | Maintainer | result merged (#502); §5 text added on 2026-12-21 (C40), no human reviewer yet | #502 |
+| Place or procedure (gpt-6-luna, `valid_unseen`) | Maintainer | result merged (#507); §5 RQ3 text added on 2026-12-22 (C39), no human reviewer yet | #504, #507 |
 | Answer format in the Qwen runs | @kangtegong | counts and replay merged (#483); the repair pilot (#496) is in §6; the run that tests the mechanism follows after the text freeze (#466) | #466, #483, #496 |
 
 ## Registers
 
 | File | Writes | Reviewed by | State |
 |---|---|---|---|
-| [`claims_evidence.md`](registers/claims_evidence.md) | Maintainer; @kangtegong for the studies they wrote up | Maintainer (#450, #458, #481) | done up to C34; C30 narrowed on 20 December |
+| [`claims_evidence.md`](registers/claims_evidence.md) | Maintainer; @kangtegong for the studies they wrote up | Maintainer (#450, #458, #481) | done up to C40; C30 narrowed on 20 December |
 | [`literature_review.md`](registers/literature_review.md) | Maintainer | no contributor yet | done: 103 sources, all cited |
 | [`missing_experiments.md`](registers/missing_experiments.md) | Maintainer; @kangtegong for the studies they wrote up | Maintainer (#450, #481) | done; next change with the next result |
 | [`review_log.md`](registers/review_log.md) | Maintainer; @kangtegong for Y48 and their studies | reviewers, for their own rows | done up to Y55; grows with each review |
@@ -80,7 +83,7 @@ about the order of authors. Details are in
 
 ## Free to take
 
-§2, §3, §4, the confirmation on 285 games and the TextCraft part of §5 have no contributor review yet. To take one, write "I take
+§2, §3, §4, the confirmation on 285 games, the TextCraft part of §5 and the two maintainer runs of 21 and 22 December (first five steps, place or procedure) have no contributor review yet. To take one, write "I take
 section N" in #344. Text changes go as pull requests to the branch `claude/preprint-1-58b4b6`, not to `main`.
 
 Commits by `irvingcui` on this branch come from the GitHub account @2018cx, commits by `Minchul Kang` from @kangtegong.
