@@ -1,0 +1,1123 @@
+{
+ "note": "main: place_analysis.py main; skeleton: place_analysis.py skeleton; sensitivity: the one game hit once by the API safety filter left out of repeat 3 in all six arms",
+ "main": {
+  "manifest_sha256": "c9c85973874f2c16fb03024ab59a632d8334b857b24f7161bd75a8b3a1146c03",
+  "player": {
+   "model": "gpt-6-luna",
+   "temperature": null,
+   "reasoning_effort": "low",
+   "max_tokens": 2048
+  },
+  "primary_steps": 20,
+  "complete_repeats": [
+   1,
+   2,
+   3
+  ],
+  "incomplete_repeats": [],
+  "wins_within_primary": {
+   "none": 81.3333,
+   "placebo": 83.6667,
+   "full": 117.0,
+   "masked": 108.3333,
+   "stale": 95.3333,
+   "places_only": 103.0
+  },
+  "gate_full_minus_none": {
+   "contrast": "full - none",
+   "mean": 0.2662,
+   "low": 0.1739,
+   "high": 0.3585,
+   "n_games": 134,
+   "n_families": 47,
+   "half_width_games": 0.068,
+   "half_width_families": 0.0923,
+   "level": 0.95,
+   "sign": "above 0"
+  },
+  "gate_full_minus_placebo": {
+   "contrast": "full - placebo",
+   "mean": 0.2488,
+   "low": 0.1521,
+   "high": 0.3454,
+   "n_games": 134,
+   "n_families": 47,
+   "half_width_games": 0.0683,
+   "half_width_families": 0.0967,
+   "level": 0.95,
+   "sign": "above 0"
+  },
+  "PLACE": {
+   "contrast": "full - masked",
+   "mean": 0.0647,
+   "low": -0.0144,
+   "high": 0.1438,
+   "n_games": 134,
+   "n_families": 47,
+   "half_width_games": 0.0628,
+   "half_width_families": 0.0791,
+   "level": 0.975,
+   "sign": "not shown"
+  },
+  "PROC": {
+   "contrast": "full - places_only",
+   "mean": 0.1045,
+   "low": 0.0471,
+   "high": 0.1619,
+   "n_games": 134,
+   "n_families": 47,
+   "half_width_games": 0.047,
+   "half_width_families": 0.0574,
+   "level": 0.975,
+   "sign": "above 0"
+  },
+  "DOM": {
+   "contrast": "masked - places_only",
+   "mean": 0.0398,
+   "low": -0.061,
+   "high": 0.1406,
+   "n_games": 134,
+   "n_families": 47,
+   "half_width_games": 0.078,
+   "half_width_families": 0.1008,
+   "level": 0.975,
+   "sign": "not shown"
+  },
+  "masked_minus_placebo": {
+   "contrast": "masked - placebo",
+   "mean": 0.1841,
+   "low": 0.0873,
+   "high": 0.2808,
+   "n_games": 134,
+   "n_families": 47,
+   "half_width_games": 0.0687,
+   "half_width_families": 0.0967,
+   "level": 0.975,
+   "sign": "above 0"
+  },
+  "places_only_minus_placebo": {
+   "contrast": "places_only - placebo",
+   "mean": 0.1443,
+   "low": 0.0449,
+   "high": 0.2437,
+   "n_games": 134,
+   "n_families": 47,
+   "half_width_games": 0.0744,
+   "half_width_families": 0.0994,
+   "level": 0.975,
+   "sign": "above 0"
+  },
+  "reading": "open",
+  "secondary": {
+   "shares": {
+    "masked": {
+     "share": 0.74,
+     "low": 0.5045,
+     "high": 0.982,
+     "draws": 10000
+    },
+    "places_only": {
+     "share": 0.58,
+     "low": 0.3582,
+     "high": 0.7484,
+     "draws": 10000
+    },
+    "stale": {
+     "share": 0.35,
+     "low": 0.1609,
+     "high": 0.5352,
+     "draws": 10000
+    }
+   },
+   "stale_minus_masked": {
+    "contrast": "stale - masked",
+    "mean": -0.097,
+    "low": -0.1718,
+    "high": -0.0222,
+    "n_games": 134,
+    "n_families": 47,
+    "half_width_games": 0.0558,
+    "half_width_families": 0.0748,
+    "level": 0.95
+   },
+   "stale_misleading": {
+    "n": 97,
+    "stale - masked": {
+     "contrast": "stale - masked",
+     "mean": -0.0859,
+     "low": -0.1744,
+     "high": 0.0026,
+     "n_games": 97,
+     "n_families": 43,
+     "half_width_games": 0.0674,
+     "half_width_families": 0.0885,
+     "level": 0.95
+    },
+    "stale - full": {
+     "contrast": "stale - full",
+     "mean": -0.2027,
+     "low": -0.2981,
+     "high": -0.1074,
+     "n_games": 97,
+     "n_families": 43,
+     "half_width_games": 0.0716,
+     "half_width_families": 0.0954,
+     "level": 0.95
+    }
+   },
+   "stale_not_misleading": {
+    "n": 37,
+    "stale - masked": {
+     "contrast": "stale - masked",
+     "mean": -0.1261,
+     "low": -0.2562,
+     "high": 0.004,
+     "n_games": 37,
+     "n_families": 22,
+     "half_width_games": 0.1026,
+     "half_width_families": 0.1301,
+     "level": 0.95
+    },
+    "stale - full": {
+     "contrast": "stale - full",
+     "mean": -0.0541,
+     "low": -0.1597,
+     "high": 0.0516,
+     "n_games": 37,
+     "n_families": 22,
+     "half_width_games": 0.1032,
+     "half_width_families": 0.1056,
+     "level": 0.95
+    }
+   },
+   "object_match_x_place_right": {
+    "object_match=0,place_right=0": {
+     "n": 6,
+     "PLACE": {
+      "contrast": "full - masked",
+      "mean": 0.0556,
+      "low": -0.127,
+      "high": 0.2381,
+      "n_games": 6,
+      "n_families": 3,
+      "half_width_games": 0.1428,
+      "half_width_families": 0.1826,
+      "level": 0.95
+     },
+     "PROC": {
+      "contrast": "full - places_only",
+      "mean": -0.0556,
+      "low": -0.2381,
+      "high": 0.127,
+      "n_games": 6,
+      "n_families": 3,
+      "half_width_games": 0.1428,
+      "half_width_families": 0.1826,
+      "level": 0.95
+     }
+    },
+    "object_match=0,place_right=1": {
+     "n": 19,
+     "PLACE": {
+      "contrast": "full - masked",
+      "mean": 0.0526,
+      "low": -0.0639,
+      "high": 0.1692,
+      "n_games": 19,
+      "n_families": 11,
+      "half_width_games": 0.1106,
+      "half_width_families": 0.1165,
+      "level": 0.95
+     },
+     "PROC": {
+      "contrast": "full - places_only",
+      "mean": 0.0702,
+      "low": -0.0195,
+      "high": 0.1598,
+      "n_games": 19,
+      "n_families": 11,
+      "half_width_games": 0.086,
+      "half_width_families": 0.0896,
+      "level": 0.95
+     }
+    },
+    "object_match=1,place_right=0": {
+     "n": 30,
+     "PLACE": {
+      "contrast": "full - masked",
+      "mean": -0.0778,
+      "low": -0.1557,
+      "high": 0.0001,
+      "n_games": 30,
+      "n_families": 19,
+      "half_width_games": 0.0779,
+      "half_width_families": 0.0754,
+      "level": 0.95
+     },
+     "PROC": {
+      "contrast": "full - places_only",
+      "mean": 0.1778,
+      "low": 0.0599,
+      "high": 0.2957,
+      "n_games": 30,
+      "n_families": 19,
+      "half_width_games": 0.0966,
+      "half_width_families": 0.1179,
+      "level": 0.95
+     }
+    },
+    "object_match=1,place_right=1": {
+     "n": 79,
+     "PLACE": {
+      "contrast": "full - masked",
+      "mean": 0.1224,
+      "low": 0.0166,
+      "high": 0.2281,
+      "n_games": 79,
+      "n_families": 38,
+      "half_width_games": 0.0821,
+      "half_width_families": 0.1058,
+      "level": 0.95
+     },
+     "PROC": {
+      "contrast": "full - places_only",
+      "mean": 0.097,
+      "low": 0.0287,
+      "high": 0.1654,
+      "n_games": 79,
+      "n_families": 38,
+      "half_width_games": 0.055,
+      "half_width_families": 0.0684,
+      "level": 0.95
+     }
+    }
+   },
+   "object_match_x_place_right_note": "observational: these cells are not randomised",
+   "within_50": {
+    "full - none": {
+     "contrast": "full - none",
+     "mean": 0.0423,
+     "low": 0.009,
+     "high": 0.0756,
+     "n_games": 134,
+     "n_families": 47,
+     "half_width_games": 0.0283,
+     "half_width_families": 0.0333,
+     "level": 0.95
+    },
+    "full - placebo": {
+     "contrast": "full - placebo",
+     "mean": 0.0448,
+     "low": 0.0056,
+     "high": 0.0839,
+     "n_games": 134,
+     "n_families": 47,
+     "half_width_games": 0.0326,
+     "half_width_families": 0.0392,
+     "level": 0.95
+    },
+    "full - masked": {
+     "contrast": "full - masked",
+     "mean": 0.005,
+     "low": -0.0139,
+     "high": 0.0239,
+     "n_games": 134,
+     "n_families": 47,
+     "half_width_games": 0.0156,
+     "half_width_families": 0.0189,
+     "level": 0.95
+    },
+    "full - places_only": {
+     "contrast": "full - places_only",
+     "mean": 0.0299,
+     "low": -0.0021,
+     "high": 0.0618,
+     "n_games": 134,
+     "n_families": 47,
+     "half_width_games": 0.0247,
+     "half_width_families": 0.0319,
+     "level": 0.95
+    },
+    "masked - places_only": {
+     "contrast": "masked - places_only",
+     "mean": 0.0249,
+     "low": -0.0073,
+     "high": 0.0571,
+     "n_games": 134,
+     "n_families": 47,
+     "half_width_games": 0.0248,
+     "half_width_families": 0.0322,
+     "level": 0.95
+    },
+    "masked - placebo": {
+     "contrast": "masked - placebo",
+     "mean": 0.0398,
+     "low": 0.0029,
+     "high": 0.0767,
+     "n_games": 134,
+     "n_families": 47,
+     "half_width_games": 0.0313,
+     "half_width_families": 0.0369,
+     "level": 0.95
+    },
+    "places_only - placebo": {
+     "contrast": "places_only - placebo",
+     "mean": 0.0149,
+     "low": -0.0142,
+     "high": 0.044,
+     "n_games": 134,
+     "n_families": 47,
+     "half_width_games": 0.0269,
+     "half_width_families": 0.0291,
+     "level": 0.95
+    },
+    "stale - masked": {
+     "contrast": "stale - masked",
+     "mean": -0.0,
+     "low": -0.0202,
+     "high": 0.0202,
+     "n_games": 134,
+     "n_families": 47,
+     "half_width_games": 0.0171,
+     "half_width_families": 0.0202,
+     "level": 0.95
+    }
+   },
+   "against_none": {
+    "placebo": {
+     "contrast": "placebo - none",
+     "mean": 0.0174,
+     "low": -0.0267,
+     "high": 0.0616,
+     "n_games": 134,
+     "n_families": 47,
+     "half_width_games": 0.0403,
+     "half_width_families": 0.0441,
+     "level": 0.95
+    },
+    "full": {
+     "contrast": "full - none",
+     "mean": 0.2662,
+     "low": 0.1739,
+     "high": 0.3585,
+     "n_games": 134,
+     "n_families": 47,
+     "half_width_games": 0.068,
+     "half_width_families": 0.0923,
+     "level": 0.95
+    },
+    "masked": {
+     "contrast": "masked - none",
+     "mean": 0.2015,
+     "low": 0.108,
+     "high": 0.295,
+     "n_games": 134,
+     "n_families": 47,
+     "half_width_games": 0.0691,
+     "half_width_families": 0.0935,
+     "level": 0.95
+    },
+    "stale": {
+     "contrast": "stale - none",
+     "mean": 0.1045,
+     "low": 0.0425,
+     "high": 0.1664,
+     "n_games": 134,
+     "n_families": 47,
+     "half_width_games": 0.0565,
+     "half_width_families": 0.0619,
+     "level": 0.95
+    },
+    "places_only": {
+     "contrast": "places_only - none",
+     "mean": 0.1617,
+     "low": 0.0839,
+     "high": 0.2395,
+     "n_games": 134,
+     "n_families": 47,
+     "half_width_games": 0.0628,
+     "half_width_families": 0.0778,
+     "level": 0.95
+    }
+   },
+   "wins_per_arm": {
+    "within_20": {
+     "none": {
+      "won": 244,
+      "episodes": 402
+     },
+     "placebo": {
+      "won": 251,
+      "episodes": 402
+     },
+     "full": {
+      "won": 351,
+      "episodes": 402
+     },
+     "masked": {
+      "won": 325,
+      "episodes": 402
+     },
+     "stale": {
+      "won": 286,
+      "episodes": 402
+     },
+     "places_only": {
+      "won": 309,
+      "episodes": 402
+     }
+    },
+    "within_50": {
+     "none": {
+      "won": 375,
+      "episodes": 402
+     },
+     "placebo": {
+      "won": 374,
+      "episodes": 402
+     },
+     "full": {
+      "won": 392,
+      "episodes": 402
+     },
+     "masked": {
+      "won": 390,
+      "episodes": 402
+     },
+     "stale": {
+      "won": 390,
+      "episodes": 402
+     },
+     "places_only": {
+      "won": 380,
+      "episodes": 402
+     }
+    }
+   },
+   "by_type_wins_within_primary": {
+    "look_at_obj_in_light": {
+     "none": 0.8519,
+     "placebo": 0.8333,
+     "full": 1.0,
+     "masked": 0.9444,
+     "stale": 0.8519,
+     "places_only": 0.9259
+    },
+    "pick_and_place_simple": {
+     "none": 0.7778,
+     "placebo": 0.8333,
+     "full": 0.8194,
+     "masked": 0.8472,
+     "stale": 0.8056,
+     "places_only": 0.8194
+    },
+    "pick_clean_then_place_in_recep": {
+     "none": 0.5376,
+     "placebo": 0.5269,
+     "full": 0.8387,
+     "masked": 0.7527,
+     "stale": 0.6344,
+     "places_only": 0.6989
+    },
+    "pick_cool_then_place_in_recep": {
+     "none": 0.5556,
+     "placebo": 0.5397,
+     "full": 0.9683,
+     "masked": 0.8571,
+     "stale": 0.7302,
+     "places_only": 0.8571
+    },
+    "pick_heat_then_place_in_recep": {
+     "none": 0.3043,
+     "placebo": 0.4058,
+     "full": 0.7826,
+     "masked": 0.6667,
+     "stale": 0.5652,
+     "places_only": 0.5217
+    },
+    "pick_two_obj_and_place": {
+     "none": 0.7059,
+     "placebo": 0.6863,
+     "full": 0.8824,
+     "masked": 0.8431,
+     "stale": 0.7451,
+     "places_only": 0.8824
+    }
+   },
+   "kitchen_rooms": [
+    "10"
+   ],
+   "kitchen": {
+    "n": 77,
+    "PLACE": {
+     "contrast": "full - masked",
+     "mean": 0.1126,
+     "low": 0.0052,
+     "high": 0.2199,
+     "n_games": 77,
+     "n_families": 26,
+     "half_width_games": 0.0801,
+     "half_width_families": 0.1074,
+     "level": 0.95
+    },
+    "PROC": {
+     "contrast": "full - places_only",
+     "mean": 0.1472,
+     "low": 0.072,
+     "high": 0.2223,
+     "n_games": 77,
+     "n_families": 26,
+     "half_width_games": 0.0582,
+     "half_width_families": 0.0752,
+     "level": 0.95
+    },
+    "DOM": {
+     "contrast": "masked - places_only",
+     "mean": 0.0346,
+     "low": -0.105,
+     "high": 0.1743,
+     "n_games": 77,
+     "n_families": 26,
+     "half_width_games": 0.1024,
+     "half_width_families": 0.1396,
+     "level": 0.95
+    }
+   },
+   "other rooms": {
+    "n": 57,
+    "PLACE": {
+     "contrast": "full - masked",
+     "mean": -0.0,
+     "low": -0.0729,
+     "high": 0.0729,
+     "n_games": 57,
+     "n_families": 21,
+     "half_width_games": 0.0689,
+     "half_width_families": 0.0729,
+     "level": 0.95
+    },
+    "PROC": {
+     "contrast": "full - places_only",
+     "mean": 0.0468,
+     "low": -0.0085,
+     "high": 0.1021,
+     "n_games": 57,
+     "n_families": 21,
+     "half_width_games": 0.054,
+     "half_width_families": 0.0553,
+     "level": 0.95
+    },
+    "DOM": {
+     "contrast": "masked - places_only",
+     "mean": 0.0468,
+     "low": -0.0529,
+     "high": 0.1464,
+     "n_games": 57,
+     "n_families": 21,
+     "half_width_games": 0.0843,
+     "half_width_families": 0.0997,
+     "level": 0.95
+    }
+   },
+   "first_goto_right_place": {
+    "none": {
+     "share": 0.4677,
+     "n": 402
+    },
+    "full": {
+     "share": 0.6592,
+     "n": 402
+    },
+    "masked": {
+     "share": 0.5871,
+     "n": 402
+    },
+    "stale": {
+     "share": 0.1269,
+     "n": 402
+    },
+    "places_only": {
+     "share": 0.7164,
+     "n": 402
+    },
+    "placebo": {
+     "share": 0.4677,
+     "n": 402
+    }
+   },
+   "descriptive_only": "first_goto_right_place, failures_within_primary, process and by_type are counts and shares without intervals",
+   "failures_within_primary": {
+    "none": {
+     "won": 244,
+     "took it, no step of the task type": 52,
+     "never took the object": 72,
+     "took it, did the step, did not finish": 27,
+     "took only one of the two objects": 7
+    },
+    "full": {
+     "won": 351,
+     "took it, did the step, did not finish": 9,
+     "never took the object": 32,
+     "took it, no step of the task type": 5,
+     "took only one of the two objects": 5
+    },
+    "masked": {
+     "won": 325,
+     "never took the object": 55,
+     "took it, no step of the task type": 8,
+     "took it, did the step, did not finish": 11,
+     "took only one of the two objects": 3
+    },
+    "stale": {
+     "won": 286,
+     "took it, no step of the task type": 20,
+     "never took the object": 73,
+     "took only one of the two objects": 6,
+     "took it, did the step, did not finish": 17
+    },
+    "places_only": {
+     "won": 309,
+     "took it, no step of the task type": 29,
+     "took it, did the step, did not finish": 8,
+     "never took the object": 51,
+     "took only one of the two objects": 5
+    },
+    "placebo": {
+     "won": 251,
+     "took it, no step of the task type": 49,
+     "took it, did the step, did not finish": 25,
+     "never took the object": 73,
+     "took only one of the two objects": 4
+    }
+   },
+   "process": {
+    "none": {
+     "invalid_share": 0.0048,
+     "mean_steps": 19.1219
+    },
+    "placebo": {
+     "invalid_share": 0.0051,
+     "mean_steps": 18.5423
+    },
+    "full": {
+     "invalid_share": 0.0054,
+     "mean_steps": 11.1567
+    },
+    "masked": {
+     "invalid_share": 0.0062,
+     "mean_steps": 13.2289
+    },
+    "stale": {
+     "invalid_share": 0.0075,
+     "mean_steps": 16.597
+    },
+    "places_only": {
+     "invalid_share": 0.0031,
+     "mean_steps": 15.3035
+    }
+   }
+  },
+  "cost_usd_records": 8.2074,
+  "cost_usd_errors": 0.0007
+ },
+ "skeleton": {
+  "main_manifest_sha256": "c9c85973874f2c16fb03024ab59a632d8334b857b24f7161bd75a8b3a1146c03",
+  "manifest_sha256": "98de6031b610be816ee6bf66f60f5aba2e1b3f28851ea15f3bfe1683d5cf0f44",
+  "repeats": [
+   1,
+   2,
+   3
+  ],
+  "incomplete_repeats": {
+   "main": [],
+   "skeleton": []
+  },
+  "status": "final",
+  "primary": {
+   "steps": 20,
+   "wins": {
+    "none": 81.3333,
+    "placebo": 83.6667,
+    "full": 117.0,
+    "skeleton": 86.0
+   },
+   "contrasts": {
+    "skeleton_minus_none": {
+     "contrast": "skeleton - none",
+     "mean": 0.0348,
+     "low": -0.0127,
+     "high": 0.0823,
+     "n_games": 134,
+     "n_families": 47,
+     "half_width_games": 0.0443,
+     "half_width_families": 0.0475,
+     "level": 0.95,
+     "sign": "not shown"
+    },
+    "skeleton_minus_placebo": {
+     "contrast": "skeleton - placebo",
+     "mean": 0.0174,
+     "low": -0.0231,
+     "high": 0.0579,
+     "n_games": 134,
+     "n_families": 47,
+     "half_width_games": 0.0403,
+     "half_width_families": 0.0405,
+     "level": 0.95,
+     "sign": "not shown"
+    },
+    "full_minus_skeleton": {
+     "contrast": "full - skeleton",
+     "mean": 0.2313,
+     "low": 0.1382,
+     "high": 0.3245,
+     "n_games": 134,
+     "n_families": 47,
+     "half_width_games": 0.066,
+     "half_width_families": 0.0931,
+     "level": 0.95,
+     "sign": "above 0"
+    }
+   },
+   "by_type": {
+    "look_at_obj_in_light": {
+     "none": 0.8519,
+     "placebo": 0.8333,
+     "full": 1.0,
+     "skeleton": 0.8519
+    },
+    "pick_and_place_simple": {
+     "none": 0.7778,
+     "placebo": 0.8333,
+     "full": 0.8194,
+     "skeleton": 0.8194
+    },
+    "pick_clean_then_place_in_recep": {
+     "none": 0.5376,
+     "placebo": 0.5269,
+     "full": 0.8387,
+     "skeleton": 0.5591
+    },
+    "pick_cool_then_place_in_recep": {
+     "none": 0.5556,
+     "placebo": 0.5397,
+     "full": 0.9683,
+     "skeleton": 0.5556
+    },
+    "pick_heat_then_place_in_recep": {
+     "none": 0.3043,
+     "placebo": 0.4058,
+     "full": 0.7826,
+     "skeleton": 0.3913
+    },
+    "pick_two_obj_and_place": {
+     "none": 0.7059,
+     "placebo": 0.6863,
+     "full": 0.8824,
+     "skeleton": 0.7647
+    }
+   },
+   "reading": "no sign that form alone helps (both upper ends under 10 points); content adds to the form"
+  },
+  "other_limit": {
+   "steps": 50,
+   "wins": {
+    "none": 125.0,
+    "placebo": 124.6667,
+    "full": 130.6667,
+    "skeleton": 126.0
+   },
+   "contrasts": {
+    "skeleton_minus_none": {
+     "contrast": "skeleton - none",
+     "mean": 0.0075,
+     "low": -0.0187,
+     "high": 0.0336,
+     "n_games": 134,
+     "n_families": 47,
+     "half_width_games": 0.0203,
+     "half_width_families": 0.0262,
+     "level": 0.95,
+     "sign": "not shown"
+    },
+    "skeleton_minus_placebo": {
+     "contrast": "skeleton - placebo",
+     "mean": 0.01,
+     "low": -0.0156,
+     "high": 0.0355,
+     "n_games": 134,
+     "n_families": 47,
+     "half_width_games": 0.0231,
+     "half_width_families": 0.0256,
+     "level": 0.95,
+     "sign": "not shown"
+    },
+    "full_minus_skeleton": {
+     "contrast": "full - skeleton",
+     "mean": 0.0348,
+     "low": 0.0017,
+     "high": 0.0679,
+     "n_games": 134,
+     "n_families": 47,
+     "half_width_games": 0.0282,
+     "half_width_families": 0.0331,
+     "level": 0.95,
+     "sign": "above 0"
+    }
+   },
+   "by_type": {
+    "look_at_obj_in_light": {
+     "none": 1.0,
+     "placebo": 1.0,
+     "full": 1.0,
+     "skeleton": 1.0
+    },
+    "pick_and_place_simple": {
+     "none": 1.0,
+     "placebo": 1.0,
+     "full": 1.0,
+     "skeleton": 1.0
+    },
+    "pick_clean_then_place_in_recep": {
+     "none": 0.8602,
+     "placebo": 0.8495,
+     "full": 0.957,
+     "skeleton": 0.871
+    },
+    "pick_cool_then_place_in_recep": {
+     "none": 1.0,
+     "placebo": 1.0,
+     "full": 1.0,
+     "skeleton": 1.0
+    },
+    "pick_heat_then_place_in_recep": {
+     "none": 0.8116,
+     "placebo": 0.7971,
+     "full": 0.913,
+     "skeleton": 0.8261
+    },
+    "pick_two_obj_and_place": {
+     "none": 0.9804,
+     "placebo": 1.0,
+     "full": 1.0,
+     "skeleton": 1.0
+    }
+   }
+  }
+ },
+ "sensitivity_safety_filter_game": {
+  "manifest_sha256": "c9c85973874f2c16fb03024ab59a632d8334b857b24f7161bd75a8b3a1146c03",
+  "excluded": {
+   "unit": "pp3~valid_unseen/look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_144951_587345",
+   "task": "valid_unseen/look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_144951_587345",
+   "repeat": 3,
+   "arms": "all six"
+  },
+  "all_repeats": {
+   "gate_full_minus_none": {
+    "contrast": "full - none",
+    "mean": 0.26616915422885573,
+    "low": 0.17386462700956784,
+    "high": 0.3584736814481436,
+    "n_games": 134,
+    "n_families": 47,
+    "half_width_games": 0.06799724482551348,
+    "half_width_families": 0.0923045272192879,
+    "level": 0.95,
+    "sign": "above 0"
+   },
+   "gate_full_minus_placebo": {
+    "contrast": "full - placebo",
+    "mean": 0.24875621890547264,
+    "low": 0.15207684395618193,
+    "high": 0.34543559385476336,
+    "n_games": 134,
+    "n_families": 47,
+    "half_width_games": 0.06832172025103714,
+    "half_width_families": 0.09667937494929071,
+    "level": 0.95,
+    "sign": "above 0"
+   },
+   "PLACE": {
+    "contrast": "full - masked",
+    "mean": 0.06467661691542288,
+    "low": -0.014445034416929708,
+    "high": 0.14379826824777547,
+    "n_games": 134,
+    "n_families": 47,
+    "half_width_games": 0.0627678538594131,
+    "half_width_families": 0.07912165133235259,
+    "level": 0.975,
+    "sign": "not shown"
+   },
+   "PROC": {
+    "contrast": "full - places_only",
+    "mean": 0.1044776119402985,
+    "low": 0.04706791383242061,
+    "high": 0.1618873100481764,
+    "n_games": 134,
+    "n_families": 47,
+    "half_width_games": 0.04696464405120376,
+    "half_width_families": 0.057409698107877896,
+    "level": 0.975,
+    "sign": "above 0"
+   },
+   "DOM": {
+    "contrast": "masked - places_only",
+    "mean": 0.039800995024875635,
+    "low": -0.06103578627058234,
+    "high": 0.1406377763203336,
+    "n_games": 134,
+    "n_families": 47,
+    "half_width_games": 0.07804460933364932,
+    "half_width_families": 0.10083678129545798,
+    "level": 0.975,
+    "sign": "not shown"
+   },
+   "masked_minus_placebo": {
+    "contrast": "masked - placebo",
+    "mean": 0.18407960199004977,
+    "low": 0.08734005763186373,
+    "high": 0.2808191463482358,
+    "n_games": 134,
+    "n_families": 47,
+    "half_width_games": 0.06866268667056247,
+    "half_width_families": 0.09673954435818605,
+    "level": 0.975,
+    "sign": "above 0"
+   },
+   "places_only_minus_placebo": {
+    "contrast": "places_only - placebo",
+    "mean": 0.1442786069651741,
+    "low": 0.044882027477177275,
+    "high": 0.24367518645317093,
+    "n_games": 134,
+    "n_families": 47,
+    "half_width_games": 0.07443130958069626,
+    "half_width_families": 0.09939657948799684,
+    "level": 0.975,
+    "sign": "above 0"
+   },
+   "reading": "open"
+  },
+  "without_excluded": {
+   "gate_full_minus_none": {
+    "contrast": "full - none",
+    "mean": 0.26616915422885573,
+    "low": 0.17386462700956784,
+    "high": 0.3584736814481436,
+    "n_games": 134,
+    "n_families": 47,
+    "half_width_games": 0.06799724482551348,
+    "half_width_families": 0.0923045272192879,
+    "level": 0.95,
+    "sign": "above 0"
+   },
+   "gate_full_minus_placebo": {
+    "contrast": "full - placebo",
+    "mean": 0.24875621890547264,
+    "low": 0.15207684395618193,
+    "high": 0.34543559385476336,
+    "n_games": 134,
+    "n_families": 47,
+    "half_width_games": 0.06832172025103714,
+    "half_width_families": 0.09667937494929071,
+    "level": 0.95,
+    "sign": "above 0"
+   },
+   "PLACE": {
+    "contrast": "full - masked",
+    "mean": 0.06467661691542288,
+    "low": -0.014445034416929708,
+    "high": 0.14379826824777547,
+    "n_games": 134,
+    "n_families": 47,
+    "half_width_games": 0.0627678538594131,
+    "half_width_families": 0.07912165133235259,
+    "level": 0.975,
+    "sign": "not shown"
+   },
+   "PROC": {
+    "contrast": "full - places_only",
+    "mean": 0.1044776119402985,
+    "low": 0.04706791383242061,
+    "high": 0.1618873100481764,
+    "n_games": 134,
+    "n_families": 47,
+    "half_width_games": 0.04696464405120376,
+    "half_width_families": 0.057409698107877896,
+    "level": 0.975,
+    "sign": "above 0"
+   },
+   "DOM": {
+    "contrast": "masked - places_only",
+    "mean": 0.039800995024875635,
+    "low": -0.06103578627058234,
+    "high": 0.1406377763203336,
+    "n_games": 134,
+    "n_families": 47,
+    "half_width_games": 0.07804460933364932,
+    "half_width_families": 0.10083678129545798,
+    "level": 0.975,
+    "sign": "not shown"
+   },
+   "masked_minus_placebo": {
+    "contrast": "masked - placebo",
+    "mean": 0.18407960199004977,
+    "low": 0.08734005763186373,
+    "high": 0.2808191463482358,
+    "n_games": 134,
+    "n_families": 47,
+    "half_width_games": 0.06866268667056247,
+    "half_width_families": 0.09673954435818605,
+    "level": 0.975,
+    "sign": "above 0"
+   },
+   "places_only_minus_placebo": {
+    "contrast": "places_only - placebo",
+    "mean": 0.1442786069651741,
+    "low": 0.044882027477177275,
+    "high": 0.24367518645317093,
+    "n_games": 134,
+    "n_families": 47,
+    "half_width_games": 0.07443130958069626,
+    "half_width_families": 0.09939657948799684,
+    "level": 0.975,
+    "sign": "above 0"
+   },
+   "reading": "open"
+  },
+  "excluded_records": {
+   "none": {
+    "solved": false,
+    "attempt": "26cfd090bd6d",
+    "steps": 22
+   },
+   "placebo": {
+    "solved": false,
+    "attempt": "c0aedf64548f",
+    "steps": 21
+   },
+   "full": {
+    "solved": true,
+    "attempt": "12b59a4abaa3",
+    "steps": 4
+   },
+   "masked": {
+    "solved": true,
+    "attempt": "cf132a47bce8",
+    "steps": 4
+   },
+   "stale": {
+    "solved": false,
+    "attempt": "bf426115a8b3",
+    "steps": 22
+   },
+   "places_only": {
+    "solved": true,
+    "attempt": "fed49e2af17f",
+    "steps": 4
+   }
+  }
+ }
+}

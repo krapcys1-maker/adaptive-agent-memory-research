@@ -226,7 +226,7 @@ We change how the agent gets examples while keeping the games, model and budget 
 
 </details>
 
-We write decision rules before measuring, retain run fingerprints and used ALFWorld's `valid_unseen` split once, for a confirmation whose plan and prediction were frozen before the first game ([plan](tools/alfworld_ladder/rule_v2/UNSEEN_PLAN.md)).
+We write decision rules before measuring, retain run fingerprints and used ALFWorld's `valid_unseen` split twice, each time with a plan and prediction frozen before the first game: for a confirmation ([plan](tools/alfworld_ladder/rule_v2/UNSEEN_PLAN.md)) and, on the same 134 games, for the place-or-procedure test ([result](data/lab/alfworld-place-or-procedure-134-luna/README.md)).
 [See what the public files let you verify](REPRODUCE.md#the-autolab-result-packages-recompute-the-published-numbers-from-the-package-alone).
 
 ## Open problems
