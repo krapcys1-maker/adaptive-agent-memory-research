@@ -99,6 +99,12 @@ Claude Haiku 5.5 gained \ev{HardA/retrieved_task-placebo/diff} (\ev{HardA/retrie
 (\ev{HardA/retrieved_task-none/ci}); for Qwen3-4B that comparison was inconclusive under the laboratory's own intervals. The
 confirmations show more wins, but the comparison stays format-confounded for this model [C6]. Figure~\ref{fig:forest} shows all programs.
 
+\begin{takeaway}{Is the gain content?}
+Two walkthroughs with a similar goal beat filler of the same length on new games with three model families and in four
+new rooms, and they also beat no memory, so the gain is more than added text. For Qwen3-4B the comparison with no memory is
+confounded by answer format, and for Llama part of the lead over filler is what the filler cost.
+\end{takeaway}
+
 \subsection{Which content helps}
 \label{sec:which}
 \textbf{Task type and goal.} In the development run, walkthroughs of other task types were equivalent to the placebo for
@@ -150,7 +156,15 @@ against the card with Qwen3.5-9B and \ev{split/RuleQ/place/yes/net} with Qwen3-4
 \ev{split/RuleNine/place/no/net} and \ev{split/RuleQ/place/no/net} in the other \ev{split/place/no/n}. We chose this split after
 seeing the results [C23]. The tests below followed it up. Appendix~\ref{app:rule} has the card tests in full.
 
-\input{sections/05b_place_tests}
+\input{sections/05b_place_tests_short}
+
+\begin{takeaway}{Which content?}
+Qwen3.5-9B gained most of its lead from any walkthrough of the right task type, while Qwen3-4B and Llama needed a similar
+goal. Part of the content is where to look: showing the place helped Qwen3-4B, a wrong place drew both Qwen models and hurt
+Qwen3.5-9B, and with gpt-6-luna, within 20 steps, the walkthroughs beat their places alone and an empty copy of their layout. Within 20 steps
+a procedure card did not replace the walkthroughs on any of the three models tested (for Qwen3-4B, confounded by answer
+format), but one sentence about usual places made it enough for Qwen3-4B within 50 steps.
+\end{takeaway}
 
 \subsection{More games won, or the same games sooner}
 \label{sec:speed}
@@ -168,6 +182,12 @@ speed (\ev{PP/won50/full} plays won with walkthroughs within 50) [C39].
 \ev{First/t1/diff} (\ev{First/t1/ci}), and the plan asked for an interval above \ev{First/limit}. This run had no placebo, so its comparison with no memory is
 format-confounded [C40].
 
+\begin{takeaway}{Does the gain last?}
+Part of the gain is speed. With more steps the lead over no memory shrank on all three open models but stayed above zero;
+in compound TextCraft most of Haiku's lead over filler disappeared at twice the expert's path, and for gpt-6-luna, which
+wins almost every game within 50 steps without memory, the lead is mostly speed.
+\end{takeaway}
+
 \subsection{Other environments and the released package}
 \label{sec:othertasks}
 \textbf{In compound TextCraft the walkthroughs helped Haiku.} Tasks with two targets and a tight step limit gave
@@ -182,7 +202,7 @@ on the same tasks (LOOP-V1) gave a lead of \ev{LoopV/experience_memory-placebo/d
 amounts were wrong, it answered that it found no valid recipe. The laboratory then replayed \ev{Clear/replayed} of these games up to the first such error and played them on with a clearer message; the plan was not public. Every condition won more, and the walkthroughs still led the placebo by \ev{Clear/memory-placebo/diff}
 (\ev{Clear/memory-placebo/ci}); that the lead became smaller is not shown [C32]. Many lost games also had mistakes in how a command was written, which led to the next test.
 
-\input{sections/05a_hint_test}
+\input{sections/05a_hint_test_short}
 
 \textbf{ScienceWorld.} One solved variation of the same task raised the number of variations that Haiku solved from
 \ev{Science/won/none} to \ev{Science/won/walkthrough} of \ev{Science/n}, with one play each. The whole gain lies in three of the six task types. This run had no placebo, so it cannot separate the
@@ -193,3 +213,10 @@ walkthrough from added text [C33].
 [C7]. That pool had no heating, cooling or lamp games, the types with large earlier gains, and the laboratory had predicted this
 outcome. It does not show how the package does on a representative set of games. In the Haiku run, with all
 six types, the package shows the same block as the similar walkthroughs and gave \ev{HardA/experience_memory-placebo/diff} over the placebo in its own plays. Appendix~\ref{app:results} gives all these runs in full.
+
+\begin{takeaway}{Does it hold elsewhere?}
+In compound TextCraft, walkthroughs with a similar target helped Claude Haiku 5.5, also with bank and test swapped. In
+single TextCraft tasks one sentence about commands with two invented examples did as well for Qwen3-4B as two solved
+games. For the released package a gain was not established on a pool that lacked the task types carrying the gain, as
+predicted; in Haiku's run, where all task types were present, it helped.
+\end{takeaway}
