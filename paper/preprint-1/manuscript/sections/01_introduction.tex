@@ -16,12 +16,12 @@ in agent-memory evaluations the controls that our search found are recent
 
 This report asks one question: \emph{when an agent is shown two expert walkthroughs retrieved by goal similarity,
 how much of the benefit comes from their content rather than from the presence of a block of text, and which part of
-the content matters?} Every memory program of Table~\ref{tab:programs} compares the memory arm with a \emph{placebo} -- content-free filler matched in
-token length (Qwen's tokenizer) to the memory block of the same game and placed in the same wrapper
--- and with no memory. Some later runs lack one of the two: \rec{430} and the ScienceWorld run have no placebo, and \rec{409}
-has no arm without memory. Most programs
-add content controls: walkthroughs of another task type or of unrelated crafting targets, and walkthroughs reduced to
-their actions.
+the content matters?} One design answers it throughout. The memory arm is compared with a \emph{placebo}, which is
+content-free filler of the same token length in the same place in the prompt, and with no memory. Further arms change
+one thing about the content. They show walkthroughs of another task type, random walkthroughs of the same task type,
+or the same walkthroughs with their places hidden or changed; or they replace the walkthroughs by a short written
+procedure for the task type (a \emph{procedure card}). Four runs lack one of the two baselines: \rec{430}, \rec{502}
+and the ScienceWorld run have no placebo, and \rec{409} has no arm without memory.
 
 Most programs were designed, run and analysed by the open laboratory pipeline of the Adaptive Agent Memory Research
 (AAMR) project: language-model roles propose and criticise designs, code computes every number from raw records, and
@@ -41,39 +41,49 @@ samples per game and arm, and two models (Section~\ref{sec:confirm}). The 285 ga
 so a second test, also fixed in public beforehand, used the \ev{UnsFour/n} \texttt{valid\_unseen} games in \ev{UnsFour/rooms} rooms that the bank
 does not contain (Section~\ref{sec:unseen}).
 
-\paragraph{Contributions.} Retrieving trajectories for an agent is established practice (Section~\ref{sec:related});
-our contributions are empirical and methodological:
+\paragraph{Findings.} Retrieving trajectories for an agent is established practice (Section~\ref{sec:related}). What we
+add is a controlled estimate of what the trajectories give. The strongest evidence is in Sections~\ref{sec:confirm}
+and~\ref{sec:unseen}: two tests whose claims were fixed in public before the first game. The other runs came earlier,
+or follow up one question each.
 \begin{enumerate}
-  \item \textbf{Walkthroughs help more than filler of similar length.} Two retrieved expert walkthroughs raise the
-  ALFWorld solve rate over a placebo matched with Qwen's tokenizer by
-  \ev{VsixQ/retrieved_task-placebo/diff} for Qwen3-4B within 50 steps in a replication on games
-  that no earlier test had used (some had been walkthroughs in V5B's bank) and by \ev{HardA/retrieved_task-placebo/diff} for Claude Haiku 5.5 within 20 steps on the same games [C1, C2], and by
-  \ev{TCB/experience_memory-placebo/diff} for Claude Haiku 5.5 in compound TextCraft tasks [C9], and by
-  \ev{TCS/retrieved_task-placebo/diff} there with the roles of bank and test swapped, while walkthroughs of other
-  targets showed no established gain [C18]. On \ev{ConfFour/n} other ALFWorld games all four claims fixed in advance were
-  confirmed for Qwen3-4B and Qwen3.5-9B: the walkthroughs beat no memory within 20 and within 50 steps and, within 20 steps,
-  the placebo (\ev{ConfFour/t2/diff} and \ev{ConfNine/t2/diff}) and random walkthroughs of the same task type
-  (\ev{ConfFour/t3/diff} and \ev{ConfNine/t3/diff}) [C30]. In the \ev{Conf/pairs/rt/othergoal} games where no shown walkthrough had the same
-  object and destination, two of these eight results are not shown at the 98.75\% level used for the claims (Section~\ref{sec:confirm}).
-  In the \ev{UnsFour/rooms} new rooms of \texttt{valid\_unseen} (\ev{UnsFour/n} games), four of five claims fixed in advance were confirmed on each
-  model, among them the lead over the placebo (\ev{UnsFour/c2/diff} and \ev{UnsNine/c2/diff}); the lead over the type rule is confirmed only for
-  Qwen3.5-9B and the lead over random walkthroughs of the same type only for Qwen3-4B, and one claim is carried by the kitchen [C37]. For Qwen3-4B, walkthroughs retrieved by goal similarity beat dissimilar
-  walkthroughs of other task types, which is consistent with \citet{zhao2024expel} and \citet{verma2024brittle}; for
-  Claude Haiku 5.5 the dissimilar walkthroughs also beat the placebo. In an exploratory split Qwen's gain was larger
-  in the task types that need an appliance step; the Haiku runs disagree on that split [C3, C4]. For Claude Haiku 5.5,
-  in a registered within-run test, a type-level procedure card did not replace the walkthroughs; descriptively, the
-  agent's own successful trajectories did as well as the expert ones [C16], while on the two Qwen models that comparison was
-  inconclusive or favoured the expert ones [C19, C22]. For Qwen3-4B on single TextCraft targets,
+  \item \textbf{The gain is content, not added text.} On \ev{ConfFour/n} ALFWorld games that no earlier run of ours had
+  played, the walkthroughs beat the placebo within 20 steps by \ev{ConfFour/t2/diff} for Qwen3-4B and by
+  \ev{ConfNine/t2/diff} for Qwen3.5-9B. The placebo itself was close to no memory
+  (\ev{ConfFour/placebo-none/20/diff} and \ev{ConfNine/placebo-none/20/diff}) [C30]. A contributor ran the same games with a third model family,
+  Llama-3.1-8B-Instruct: all four claims held again (\ev{ConfLlama/t2/diff} over the placebo), although for this model the placebo
+  itself cost wins [C41]. On \ev{UnsFour/n} held-out games in
+  \ev{UnsFour/rooms} rooms that the memory bank does not contain, the lead over the placebo was \ev{UnsFour/c2/diff} and
+  \ev{UnsNine/c2/diff} [C37]. The earlier runs point the same way: \ev{VsixQ/retrieved_task-placebo/diff} for Qwen3-4B
+  within 50 steps [C1], \ev{HardA/retrieved_task-placebo/diff} for Claude Haiku 5.5 within 20 steps on the same games
+  [C2], and \ev{TCB/experience_memory-placebo/diff} and \ev{TCS/retrieved_task-placebo/diff} for Claude Haiku 5.5 in two
+  compound TextCraft runs [C9, C18]. With another model, gpt-6-luna, a block that kept the layout of the walkthroughs
+  and emptied every word was not above no memory, and the walkthroughs beat it by \ev{PP/full-skel/diff} [C39].
+  \item \textbf{Which content helps depends on the model.} Two random walkthroughs of the right task type gave
+  Qwen3.5-9B most of its gain over no memory (\ev{ConfNine/same-none/20/diff} of \ev{ConfNine/t1/diff}). Qwen3-4B got
+  little from them (\ev{ConfFour/same-none/20/diff} of \ev{ConfFour/t1/diff}) and needed walkthroughs with a similar
+  goal [C30]. In the new rooms the lead of similar over random walkthroughs was confirmed for Qwen3-4B only [C37]. A
+  procedure card did not replace the walkthroughs for Claude Haiku 5.5 in a registered test [C16], and within 20 steps
+  the walkthroughs also scored above the card on both Qwen models [C19, C22]. In the new rooms that lead was confirmed
+  for Qwen3.5-9B only, and within 50 steps for neither [C37]. For gpt-6-luna the walkthroughs beat their places alone
+  by \ev{PP/proc/diff}; whether the places or the rest of a walkthrough matter more stayed open [C39]. For Qwen3-4B on single TextCraft targets,
   two retrieved solved games beat filler but not one sentence about commands with two invented examples [C34].
-  \item \textbf{The placebo is an active control.} For Qwen3-4B any block in the wrapper, filler or memory, changes
-  the format of the answers. Full walkthroughs $-$ placebo is balanced on the format measure in force since V5B (the rule was
-  changed after V4 failed the earlier one, Section~\ref{sec:methods}), memory $-$ none is not, and the two must be
-  reported together with process counters [C5, C6]. For Claude Haiku 5.5 the placebo was neutral in two runs on the
-  same games and harmful in a third [C17]. The released memory package's acceptance test ran on a pool that
-  lacked the task types carrying the gain and was uninformative, as a hypothesis registered before the data predicted
-  [C7]; the Qwen3-4B TextCraft program is invalid by its registered analysis [C8].
-  \item \textbf{A public evidence trail.} Per-game outcomes, internally pre-registered protocols, errata, community
-  replications and a build script that regenerates the tables, figures and computed numbers of this paper and reproduces the
-  laboratory's published solve-rate contrast intervals and the three registered EM7 bootstrap intervals, and computes the registered
-  target-clustered intervals of the two compound TextCraft programs from a released unit-to-target map [C12].
+  \item \textbf{Part of the gain is speed.} On the \ev{ConfFour/n} games the lead over no memory fell from
+  \ev{ConfFour/t1/diff} within 20 steps to \ev{ConfFour/t4/diff} within the whole game of 50 steps for Qwen3-4B, and
+  from \ev{ConfNine/t1/diff} to \ev{ConfNine/t4/diff} for Qwen3.5-9B. Both stayed above zero [C30]. In compound
+  TextCraft the lead of Claude Haiku 5.5 over the placebo fell from \ev{swap/early/diff} to
+  \ev{swap/late/diff} when the step limit was raised to twice the expert path [C18]. gpt-6-luna won
+  \ev{PP/won50/none} of \ev{PP/plays} plays within 50 steps without memory, so its gain within 20 steps
+  (\ev{PP/gateplacebo/diff} over the placebo) is a gain in speed [C39]. Shown to Qwen3-4B only in the first five steps,
+  the walkthroughs still beat no memory within 50 steps (\ev{First/t2/diff}); whether that is as good as showing them
+  in every step is open [C40].
+  \item \textbf{The placebo is an active control.} For Qwen3-4B any block in the prompt, filler or memory, changes
+  the format of the answers. Walkthroughs and placebo are balanced on the format measure; walkthroughs and no memory
+  are not. For this model every comparison with no memory is therefore confounded by format, and both baselines must
+  be reported together with counts of malformed answers [C5, C6]. For Claude Haiku 5.5 the placebo was neutral in three
+  runs and lowered the solve rate in a fourth [C17]. For Llama-3.1-8B-Instruct it lowered the wins within 20 steps [C41].
+  \item \textbf{A public evidence trail, including what failed.} Per-game outcomes, plans fixed before each run,
+  errata, re-runs by outside contributors, and a build script that regenerates every table, figure and number of this
+  paper from the public records [C12]. Two programs gave no evidence and are reported as such: the acceptance test of
+  the released memory package ran on a pool that lacked the task types carrying the gain [C7], and the Qwen3-4B
+  TextCraft program failed its registered format check [C8].
 \end{enumerate}

@@ -246,6 +246,29 @@ def test_records_must_be_of_this_plan_model_and_replay():
         S.check_records(recs + recs[:1], card(), replay(recs))
 
 
+def test_report_takes_a_model_of_a_wrapper_runner(tmp_path):
+    """#506: the run of Llama-3.1-8B-Instruct (confirm_llama31_agent.py) is reported by the same command; a model that
+    no runner of the plan pins is still refused, and the wrapper does not take over the worker pool's module name."""
+    before = sys.modules.get("confirm_relevance_agent")
+    assert S.runner_for(NINE) is S.C
+    assert L.MODEL in S.runner_for(L.MODEL).MODELS and S.runner_for(L.MODEL) is not S.C
+    assert sys.modules.get("confirm_relevance_agent") is before
+    recs = records(BEST, model=L.MODEL)
+    S.check_records(recs, card(L.MODEL), replay(recs))
+    with pytest.raises(ValueError, match="not of a run of this plan"):
+        S.check_records(recs, card("meta-llama/Llama-3.1-70B-Instruct"), replay(recs))
+    with pytest.raises(ValueError):
+        S.check_records(recs, card(NINE), replay(recs))      # the records name another model than the card
+    p = tmp_path / "r.jsonl"
+    for suffix, rows in (("", recs), (".replay.jsonl", replay(recs))):
+        (tmp_path / f"r.jsonl{suffix}").write_text("".join(json.dumps(x) + "\n" for x in rows), encoding="utf-8")
+    (tmp_path / "c").write_text(json.dumps(card(L.MODEL)), encoding="utf-8")
+    (tmp_path / "r.jsonl.card").write_text(C.R.sha256(str(tmp_path / "c")), encoding="utf-8")
+    out = tmp_path / "out.json"
+    assert S.main(["report", "--records", str(p), "--card", str(tmp_path / "c"), "--json", str(out)]) == 0
+    assert json.loads(out.read_text(encoding="utf-8"))["model"] == L.MODEL
+
+
 def test_report_needs_a_reason_for_an_unfinished_run(tmp_path):
     def go(recs, errors=(), extra=(), mark=None):
         p = tmp_path / "r.jsonl"

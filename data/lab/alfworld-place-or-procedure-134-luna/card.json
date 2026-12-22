@@ -1,0 +1,62 @@
+{
+ "program": "place-or-procedure-v1",
+ "issue": 504,
+ "main_manifest_sha256": "c9c85973874f2c16fb03024ab59a632d8334b857b24f7161bd75a8b3a1146c03",
+ "skeleton_manifest_sha256": "98de6031b610be816ee6bf66f60f5aba2e1b3f28851ea15f3bfe1683d5cf0f44",
+ "plan_sha256": {
+  "main": "f78235df6ec9ca286c8965a76e071e4b8000562add313461d78a1812c3aae978",
+  "skeleton": "87fd1a998ddd5a82a7f9e37fa715fb251d95c769fb643f9c1bc91790f457e592"
+ },
+ "runner_sha256": {
+  "main": "cf66365a9537e214d4529aed4a3a85e59d2ac6729f02f930725997c889775de9",
+  "skeleton": "e5a9db3928d1ede607d033f7dcf134189df395afdf3d937295c43a584f13b127"
+ },
+ "analysis_sha256": {
+  "main": "de668d8942b74548607de7eb1fe7295833f55e3a612af76a209e0ee9a43d6058",
+  "skeleton": "fda5fe9f6613a70b624e962800a982e8817703146c499e868378cbff9bb2570a"
+ },
+ "player": {
+  "model": "gpt-6-luna",
+  "temperature": null,
+  "reasoning_effort": "low",
+  "max_tokens": 2048
+ },
+ "primary_steps": 20,
+ "max_steps": 50,
+ "repeats": 3,
+ "games": "134 ALFWorld valid_unseen (data/unseen_games.json)",
+ "arms": [
+  "none",
+  "placebo",
+  "full",
+  "masked",
+  "stale",
+  "places_only"
+ ],
+ "extra_arm": "skeleton",
+ "episodes": {
+  "main": 2412,
+  "skeleton": 402,
+  "failed_attempts": 1
+ },
+ "carried_records": {
+  "from_manifest_c14575a5": 179,
+  "from_manifest_8a862960": 331
+ },
+ "provider": "OpenAI API",
+ "played": "2026-12-21 to 2026-12-22",
+ "cost_usd": {
+  "records": 9.7407,
+  "study_ledger_total": 10.4067,
+  "cap": 40.0
+ },
+ "instrument_sha256": {
+  "rule_agent_sha256": "159e86f9ddba74a771a8a0999556bacdf460d578203c5d5d975beeb4b2ad6b87",
+  "v6_agent_sha256": "b223b34ba1f9d2957d9ab2dffca11e339d9dda2dddaf84e2ebf2572beb56b841",
+  "bank_sha256": "e8bd0daf75f30847b8a839a0c45ccb72b0fa3d7e23b485fdc59c99743dfccef1",
+  "placebo_sha256": "ac91b81d689a4994bf60ea660b7294d5606792ca1e6e46274243d09e2720b834",
+  "games_sha256": "c5c15341c5afc3738a339a9313d09455244a59be2545e913dff5adebd2b3a845",
+  "table_sha256": "c6b5bcceab5bfae049279054205e9f4fbd920add9520a137fd7d7f76dd0b987b",
+  "stale_blocks_sha256": "5c22e12de617cf8d7599a627a3dd3fabfb777692e4f5c13930b3a4405b6be85a"
+ }
+}

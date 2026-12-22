@@ -1,6 +1,6 @@
 # Reproduction checks (generated)
 
-310 of 310 checks passed.
+326 of 326 checks passed.
 
 | ok | check | detail |
 |---|---|---|
@@ -255,6 +255,22 @@
 | yes | first-steps-v1: the two planned tests (97.5%) equal the README | **−3.0 points [−9.6, +3.6]** against showing them in every step; **+9.7 points [+2.9, +16.4]** (test 2) |
 | yes | first-steps-v1: test 1 is open by the plan's rule (interval reaches below -8 points and above 0), test 2 is above 0 | five steps with the examples help; whether that is enough is open |
 | yes | first-steps-v1: round 1 is complete (300 games in each of three conditions), every episode replayed, round 2 incomplete | replay 1324, round 2 212 games |
+| yes | place-or-procedure-v1: the package's check.py recomputes the wins and primary contrasts from the records | check.py |
+| yes | place-or-procedure-v1: the smallest DOM difference within reach equals the README (half-width x 1.4, about 14 points) | 0.141 |
+| yes | place-or-procedure-v1: every contrast the text uses, recomputed by this build from the raw records, equals result.json | gate +0.2662; gateplacebo +0.2488; place +0.0647; proc +0.1045; dom +0.0398; masked-placebo +0.1841; places-placebo +0.1443; skel-none +0.0348; skel-placebo +0.0174; full-skel +0.2313 |
+| yes | place-or-procedure-v1: the contrasts in the text equal the README | all found |
+| yes | place-or-procedure-v1: reading 'open' (PROC above 0, PLACE and DOM not shown), gate above 0, skeleton not above none or placebo | reading open |
+| yes | place-or-procedure-v1: the player is gpt-6-luna with reasoning effort low, 20 primary steps, three complete repeats | {"model": "gpt-6-luna", "temperature": null, "reasoning_effort": "low", "max_tokens": 2048} |
+| yes | place-or-procedure-v1: within 50 steps no memory wins most plays, as the README says | none within 50: 93% |
+| yes | confirm-llama: the package's check.py checks the records against the card and recomputes report.json | check.py |
+| yes | confirm-llama: wins per condition, recounted by this build from records.jsonl, equal report.json | {"20": {"placebo": 167, "random_same_type": 187, "none": 190, "retrieved_task": 267}, "50": {"placebo": 267, "random_same_type": 280, "none": 283, "retrieved_task": 346}} |
+| yes | confirm-llama: the four claims, their 98.75% intervals and verdicts, recomputed, equal report.json |  |
+| yes | confirm-llama: the described comparisons (95%) equal report.json | 12 rows |
+| yes | confirm-llama: the model, the two RTX 4090 cards and the answer limit are those of the card and report | 2x NVIDIA GeForce RTX 4090 |
+| yes | confirm-llama: untagged answers per step, recounted from the records, equal the README |  |
+| yes | confirm-llama: same games as the Qwen runs, similar pairs unchanged in all of them, random pairs partly drawn again | {"retrieved_task": 0, "random_same_type": 144} |
+| yes | confirm-llama: the four claims in the games with and without a shown example of the same goal equal the README | all eight found |
+| yes | confirm-llama: the wins in the text appear in the contributor's README | all found |
 | yes | #427 Qwen3-4B: eight chunks of 508 episodes, each item once per condition in its chunk, of one program | 4064 episodes, 508 items |
 | yes | #427 Qwen3-4B: every measured item has a group of raw materials | 255 groups |
 | yes | #427 Qwen3-4B: program as printed by decide | textcraft-syntax-v1 |

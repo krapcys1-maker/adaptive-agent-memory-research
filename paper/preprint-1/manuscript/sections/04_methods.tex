@@ -17,7 +17,7 @@ exclude a bank walkthrough with the same goal words, which is common
 to V5B: V6 tests on the V5B bank families and its bank is re-generated from the 350 games planned as V5B's test games, of
 which V5B played \ev{VfiveB/n} before it stopped early; with the V5B bank only
 206 fresh games of three types would have remained, and these became W2. V3 used \texttt{valid\_seen}; the held-out
-\texttt{valid\_unseen} split is used only once, in the confirmation of Section~\ref{sec:unseen}. The confirmation of Section~\ref{sec:confirm} has its own pool:
+\texttt{valid\_unseen} split is used twice, on the same 134 games: in the confirmation of Section~\ref{sec:unseen} and in the later run of \rec{507}. The confirmation of Section~\ref{sec:confirm} has its own pool:
 \ev{ConfFour/n} \texttt{train} games that no study of ours had played, shown or reserved, one per family, after leaving out every family with a
 game in V6's bank or among V6's 300 games.
 \paragraph{TextCraft.} A re-implementation of the crafting environment of ADaPT \citep{prasad2024adapt} on
@@ -39,7 +39,7 @@ per-request seed derived from (unit, arm, seed, step); 50 steps; AdaMEM prompt w
 co-author's SYNTAX-V1 run served Qwen3-4B at revision \texttt{8591804} with vLLM 0.33.0 on two RTX~3090, with the
 prompt and sampling settings of its plan (\rec{469}). ``Qwen'' without a
 version means Qwen3-4B. For the confirmation (Section~\ref{sec:confirm}) the maintainer served the same two model revisions
-with the same prompt and sampling settings on rented RTX~3090 cards. Claude Haiku 5.5 through the Anthropic Messages API (model alias \texttt{claude-haiku-5-5}, not a
+with the same prompt and sampling settings on rented RTX~3090 cards. A contributor served Llama-3.1-8B-Instruct for the same games with vLLM 0.33.0 on two RTX~4090 cards, with the same prompt and sampling settings and the filler matched in length under its tokenizer (\rec{506}). In \rec{507} gpt-6-luna was called through the OpenAI API with reasoning effort low and a 20-step primary limit. Claude Haiku 5.5 through the Anthropic Messages API (model alias \texttt{claude-haiku-5-5}, not a
 dated snapshot), \texttt{max\_tokens} 2048, API-default sampling, no seed. In ALFWorld: thinking disabled, effort
 medium, ``HARD'' mode (command grammar, no admissible-action list). In TextCraft the program requested adaptive
 thinking. The client keeps only the text blocks of an answer, so native thinking blocks were not recorded; the
