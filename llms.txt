@@ -8,6 +8,7 @@ Key facts, with their limits:
 - On 134 `valid_unseen` games in four rooms the memory bank never saw (77 of them in one kitchen), similar examples raised wins within 20 steps from 37.3% to 67.2% for Qwen3.5-9B, from 28.9% to 49.5% for Qwen3-4B and from 60.7% to 87.3% for gpt-6-luna. gpt-6-luna wins 93% of the plays within 50 steps without memory, so its gain is speed.
 - Against the placebo, two similar examples gained about 13 to 26 percentage points in most earlier studies; against no memory the gain was often smaller, and with the released memory package on fresh games (V6-W2) Qwen3-4B showed no clear gain.
 - For Claude Haiku 5.5 in ALFWorld and TextCraft, examples mostly saved steps: over the whole game the gain was 5 to 7 points in ALFWorld and 2.5 points in one TextCraft study.
+- In TextCraft with Qwen3-4B, a short hint (one sentence and two invented examples of commands) was enough by the planned 5-point margin: 892 against 902 wins in 1,016 plays each (+1.0 points for two solved games, 95% interval -1.3 to +3.3). Each task lists every recipe it needs, which may leave little to remember.
 - In ScienceWorld, one walkthrough of the same task raised Claude Haiku 5.5 from 44 to 57 solved of 72 test variations; that study had no placebo.
 - ALFWorld results come from the `train` split, except the early V3 study (`valid_seen`) and the runs on the 134 `valid_unseen` games, which have been used twice. One retrieval rule was tested, and no published memory system was compared under the same harness.
 
@@ -33,6 +34,8 @@ Key facts, with their limits:
 - [ALFWorld V6-W2, released memory package on fresh games, Qwen3-4B](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/autolab-alfworld-ladder-r4-v6-w2/README.md)
 - [Rule or examples, Claude Haiku 5.5](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/autolab-alfworld-api-haiku-rule-v2/README.md)
 - [Own successful runs as memory, Claude Haiku 5.5](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/autolab-alfworld-api-haiku-selfbank-v1/README.md)
+- [Rule or examples with two new seeds, Qwen3-4B](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/contrib/rulev2-qwen3-4b-krapcys1-maker-seeds-1-2/README.md)
+- [TextCraft: memory or a short hint about commands, Qwen3-4B, first of eight folders](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/contrib/textcraft-syntax-qwen3-4b-kangtegong-c1/README.md)
 - [TextCraft, Claude Haiku 5.5](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/autolab-textcraft-api-haiku-compound-v1b/README.md)
 - [Hugging Face dataset](https://huggingface.co/datasets/aamr-lab/alfworld-memory-placebo)
 
