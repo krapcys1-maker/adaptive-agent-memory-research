@@ -19,12 +19,13 @@
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \usepackage{enumitem}
-\usepackage{tcolorbox}
 \setlist{itemsep=1pt,topsep=3pt}
 
 \input{generated/macros.tex}
-\newtcolorbox{takeaway}[1]{colback=black!4,colframe=black!70,boxrule=0.8pt,arc=2mm,left=6pt,right=6pt,top=4pt,bottom=4pt,
-  before upper={\textbf{Key takeaway: #1}\ }}
+% box with only xcolor, so that the text builds without another package
+\newsavebox{\takeawaybox}
+\newenvironment{takeaway}[1]{\par\medskip\noindent\begin{lrbox}{\takeawaybox}\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}\textbf{Key takeaway: #1}\ \ignorespaces}%
+  {\end{minipage}\end{lrbox}\fcolorbox{black!70}{black!4}{\usebox{\takeawaybox}}\par\medskip}
 \newcommand{\pending}[1]{\textcolor{orange!80!black}{\textbf{[PENDING: #1]}}}
 \newcommand{\ownerdecision}[1]{\textcolor{red!70!black}{\textbf{[OWNER DECISION: #1]}}}
 \newcommand{\arm}[1]{\texttt{#1}}

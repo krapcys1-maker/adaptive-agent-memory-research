@@ -33,7 +33,7 @@ The main text is short; every detail is in the appendix.
 
 The longer paragraphs by contributors in §5 keep their own files. `05a_hint_test` (#427) and `05b_place_tests`
 (#357, #403, #404, #409, #448) by @kangtegong stand word for word in the appendix (Results in full), and the main text has a short version of each by @kangtegong (`05a_hint_test_short`, `05b_place_tests_short`); `05c_where_the_gain_sits` by @2018cx stays in the main text. Smaller edits by contributors inside the old paragraphs moved to the
-appendix with those paragraphs. `06_controls_failures` is unchanged. New detail goes to the appendix file; the main text gets a sentence.
+appendix with those paragraphs. `06_controls_failures` stays whole, with updates by @kangtegong. New detail goes to the appendix file; the main text gets a sentence.
 
 ## Sections
 
