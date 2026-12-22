@@ -89,8 +89,10 @@ walkthrough, not its places, show the game's command. In cool and clean this pat
   first step and the four unsaved states could not be checked.
 - One game hit the API's safety filter once (`records.jsonl.errors.jsonl`: `look_at_obj_in_light-Book-None-DeskLamp-308`,
   arm `stale`, repeat 3, HTTP 400 `pc_blocked`). The runner played it again from the start in its retry round (won in
-  22 steps, so not within 20). `stale` is not part of the reading; with this game's repeat 3 left out in all six arms
-  every primary number is unchanged (`result.json`, `sensitivity_safety_filter_game`).
+  22 steps, so not within 20). `stale` is not in the primary verdict, but it is in the secondary `stale − masked`. In
+  that game every arm gives the same result in all three repeats (`full`, `masked` and `places_only` win in 4 steps;
+  `none`, `placebo` and `stale` lose), so with its repeat 3 left out of all six arms no game mean changes, and so no
+  number, `stale − masked` included (primary contrasts in `result.json`, `sensitivity_safety_filter_game`).
 - Cost: 9.74 USD for the 2814 records and 0.0007 USD for the failed attempt; the study ledger (pilot and stopped runs
   included) stood at 10.41 USD at the end, under the 40 USD cap.
 
