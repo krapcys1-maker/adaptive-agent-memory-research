@@ -524,7 +524,8 @@ In the clearer game the walkthroughs led the placebo by \ev{Clear/memory-placebo
 memory by \ev{Clear/memory-none/diff} (\ev{Clear/memory-none/ci}). So part of the difficulty came from the game, and the gain
 does not come down to this flaw; that the gain became smaller is not shown. The message was tested as a whole, on one model
 and on tasks used before [C32].
-\paragraph{Qwen3-4B, a memory against one sentence about commands (SYNTAX-V1).} See Section~\ref{sec:othertasks}.
+\phantomsection\label{app:hinttest}
+\input{sections/05a_hint_test}
 
 \paragraph{Claude Haiku 5.5, compound tasks (COMPOUND-V1B).} \textbf{The package raised Haiku's solve rate by
 \ev{TCB/experience_memory-placebo/diff}, and goal-similar walkthroughs beat walkthroughs of other targets.} With two targets per
@@ -725,6 +726,9 @@ adjusted.}
 \label{tab:hintsplit}
 \begin{adjustbox}{max width=\textwidth}\input{generated/tab_hint_split.tex}\end{adjustbox}
 \end{table}
+
+\phantomsection\label{app:placetests}
+\input{sections/05b_place_tests}
 
 \textbf{For Qwen3-4B, in exploratory across-run comparisons, a one-sentence convention did not replace the walkthroughs
 either.} The laboratory ran a \emph{D8} arm, the \arm{none} prompt plus one sentence stating the ALFWorld convention

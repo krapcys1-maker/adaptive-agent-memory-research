@@ -79,8 +79,8 @@ per-request seed derived from (unit, arm, seed, step); 50 steps; AdaMEM prompt w
 (``normal'' mode). The co-author's runs on Qwen3.5-9B in Section~\ref{sec:pending} used revision \texttt{c202236} (BF16, vLLM
 0.33.0 on two RTX~3090, the model's own thinking mode switched off) with the same sampling settings and prompt. The
 co-author's SYNTAX-V1 run served Qwen3-4B at revision \texttt{8591804} with vLLM 0.33.0 on two RTX~3090, with the
-prompt and sampling settings of its plan (\rec{469}). ``Qwen'' without a
-version means Qwen3-4B. For the confirmation (Appendix~\ref{app:confirm}) the maintainer served the same two model revisions
+prompt and sampling settings of its plan (\rec{469}). ``Qwen'' alone, as a model name,
+means Qwen3-4B; phrases such as ``the Qwen runs'' cover both Qwen models. For the confirmation (Appendix~\ref{app:confirm}) the maintainer served the same two model revisions
 with the same prompt and sampling settings on rented RTX~3090 cards. A contributor served Llama-3.1-8B-Instruct for the same games with vLLM 0.33.0 on two RTX~4090 cards, with the same prompt and sampling settings and the filler matched in length under its tokenizer (\rec{506}). In \rec{507} gpt-6-luna was called through the OpenAI API with reasoning effort low and a 20-step primary limit. Claude Haiku 5.5 through the Anthropic Messages API (model alias \texttt{claude-haiku-5-5}, not a
 dated snapshot), \texttt{max\_tokens} 2048, API-default sampling, no seed. In ALFWorld: thinking disabled, effort
 medium, ``HARD'' mode (command grammar, no admissible-action list). In TextCraft the program requested adaptive
@@ -99,7 +99,7 @@ owner's instruction that the benchmark must not be too easy for Haiku, to a ceil
 (program object, \texttt{pilot.supersedes}). The design of the Haiku program also drew on an exploratory DeepSeek run
 in HARD mode (DS-HARD-1) planned on 200 of the same games (\ev{DShardOne/games} recorded,
 \ev{DShardOne/retrieved_task-placebo/n} complete walkthrough--placebo pairs; Table~\ref{tab:side}). Haiku~A is therefore a test under a
-different, headroom-seeking instrument, not a replication of the Qwen design; we report the 50-step outcome as well
+different, headroom-seeking instrument, not a replication of the Qwen3-4B design; we report the 50-step outcome as well
 (Table~\ref{tab:t50}).
 
 \subsection{Arms}
@@ -167,7 +167,7 @@ sequential look at which the program stopped (2.7777 and 2.4166; registered as O
 rule; the sequential schedule it actually executed was not calibrated before measurement (V5B README, caveats). V5B
 stopped early at its second of three looks because both primary contrasts were decided, so its point estimate is
 biased upwards \citep{bassler2010stopping} and its unadjusted 95\% interval does not have nominal coverage; V6 ran to its final look, and we use
-V6 as the main Qwen estimate. An external statistical audit pointed out that intervals computed at sequential critical values had been
+V6 as the main Qwen3-4B estimate. An external statistical audit pointed out that intervals computed at sequential critical values had been
 labelled as 95\% intervals \rec{231}; the laboratory's intervals are now labelled by their critical value in errata rather than as ``95\%'' intervals. A contrast is \emph{practical} if its lower bound reaches the SESOI; otherwise \emph{positive} if the
 lower bound is above 0, \emph{negative} if the upper bound is below 0, and \emph{equivalent} if the interval contains 0 and
 lies within $\pm$SESOI \citep{lakens2017equivalence}; the rest is \emph{inconclusive}. The rules are applied in this order. The SESOI is 0.12 in every
