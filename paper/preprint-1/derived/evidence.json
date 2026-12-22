@@ -11914,6 +11914,9 @@
   "data/contrib/kangtegong-failure-tags-repeats-2026-12/output.txt": "a4984fb30f09c2d3c93cdd0613ce66b8498e844105501171b4fc74e0f8363247",
   "data/contrib/kangtegong-failure-tags-2026-12/failure_analysis.py": "ec48c532845305833f4ffe1f5f098a7274de9a1f145b4ec3d87f10ee2e7945e3",
   "paper/preprint-1/data/stopped_programs.csv": "1ebc3b02af9004634c5aa17c637cd835ffca45cc8dd51e0d3601e675d3541c71",
+  "tools/alfworld_ladder/v6/instrument/placebo.txt": "ac91b81d689a4994bf60ea660b7294d5606792ca1e6e46274243d09e2720b834",
+  "tools/alfworld_ladder/rule_v2/data/confirm_games.json": "1d74f82738f7ef74212a74d84da2753f6c7397de9e0ff70cacde9dd4b5b3a52f",
+  "tools/alfworld_ladder/rule_v2/rule/type_rules.json": "e7961f036b30a2fca6f515db0d2b4c2d0f2eef3940e034536d7a2365dac5a8f2",
   "tools/api_studies/MANIFEST.json": "34e3a1e371b127b5777fc7b61b6353b8995812ad4388762b8258d3d0490deba4"
  },
  "extra": {
@@ -14742,8 +14745,8 @@
   "TCS/noleak/mismatched_target-placebo/ci": "[-0.032, +0.113]",
   "TCS/noleak/mismatched_target-placebo/wl": "39/30",
   "checks/intervals": "65",
-  "checks/all": "326",
-  "checks/other": "261",
+  "checks/all": "328",
+  "checks/other": "263",
   "stopped/n": "14",
   "stopped/instrument": "8",
   "stopped/plan": "2",
@@ -16535,6 +16538,16 @@
    "check": "TEXTCRAFT-API-HAIKU-RT-SWAP-V1: protocol object precedes the estimated START of measurement (finished_at - work_s)",
    "ok": true,
    "detail": "protocol 116 min before the estimated start"
+  },
+  {
+   "check": "The example game of Section 4 is one of the 285 games, and its four walkthroughs are in the bank",
+   "ok": true,
+   "detail": "put a clean fork in sidetable"
+  },
+  {
+   "check": "Table of shares: the number of plays per condition is 855 and 402",
+   "ok": true,
+   "detail": ""
   },
   {
    "check": "stopped programs: listed once each, with a known stage",

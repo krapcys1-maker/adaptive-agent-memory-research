@@ -9,6 +9,9 @@ Since the revision requested by a co-author in PR #342 (comment 7539894645), eac
 §5–§6 and its caveats stand either next to it or in §7 Limitations; the "caveats that must stay in the text" below are
 all still in the text, in one of those two places.
 
+Since 22 December 2026 the main text is short. Each claim keeps its marker there; the caveats and the further numbers are in the main text or in
+Appendices L to Q (`12_design_in_full` to `16_reproducibility_in_full`), where the earlier text stands unchanged.
+
 | ID | Claim (as worded in the manuscript) | Evidence (repository paths) | Macro keys | Class of evidence | Status | Caveats that must stay in the text |
 |---|---|---|---|---|---|---|
 | C1 | For Qwen3-4B, two goal-similar expert walkthroughs raise the ALFWorld solve rate over a placebo matched in length with Qwen's tokenizer: V6 (replication on fresh games, run to its final look) is the main estimate; V5B (development, stopped early) is larger and biased upwards. | `data/lab/autolab-alfworld-ladder-r4-v5b/per_unit.csv`, `…-v6/per_unit.csv`; registered results in each `knowledge.jsonl`; interval errata `docs/11-research-laboratory/errata/2026-11-30-*` | `VsixQ/retrieved_task-placebo/*`, `VfiveB/retrieved_task-placebo/*` | replication (V6) and development (V5B), internally pre-registered | supported | not confirmatory; single seed; V5B early stop; main arm vs placebo is format-balanced |

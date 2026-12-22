@@ -97,11 +97,11 @@ Status codes:
 | X8 | TCB tuned instrument; the content control is inconclusive; twins; thinking almost never used. | Disclosed; the registration status of the TCB contrasts was corrected (see S6). | 04, 05 | fixed |
 | X9 | Exact goal overlap. | See M7. | 05 §samegoal | fixed |
 | X10 | Not finished: PENDING in the abstract; compile error from an underscore. | PENDING removed from the abstract. Underscore fixed, and `check_manuscript.py` now fails on unescaped underscores and dangling references. A real LaTeX compile has not been run on this machine. | `check_manuscript.py` | partly (no TeX compile run) |
-| X11 | Reads as a lab notebook. | The narrative was restructured around V6, controls and limitations. A full edit for readability is still needed. | — | open |
+| X11 | Reads as a lab notebook. | The narrative was restructured around V6, controls and limitations. On 2026-12-22 the main text was cut to the design, the main results and their limits, in plain names; the full text is in Appendices L to Q. | main text; Appendices L to Q | fixed |
 | X12 | EM7 and heat in the abstract. | Removed. | 00 | fixed |
 | X13 | Bank split wording; "30–53"; B03 pooled; duplicate rows in tab_findings; W2 placebo−none. | Fixed (bank swap disclosed; range macro; no pooling; rows deduplicated). | 04, `tab_findings.tex` | fixed |
 | X14 | Scale is thin. | Stated in Limitations. | 07 | fixed |
-| X15 | Readability: glossary and a design figure. | Not done. | — | open |
+| X15 | Readability: glossary and a design figure. | On 2026-12-22: a design figure, one worked example of the memory block, a figure of the main result, and a table that links each plain name to its record (instead of a glossary). | §4, §5 | fixed |
 | X16 | Circular, AI-dominated verification. | Stated in Limitations and the AI disclosure. Human checks by contributors are named as the only independent ones. | 07, 08 | fixed (disclosed) |
 | X17 | Haiku tokens. | See M12. | — | fixed |
 
