@@ -54,12 +54,15 @@ before the run, and both were confirmed:
 - **Examples beat the padded rule:** +15.7 points (97.5% interval +10.0 to +21.3).
 - **They lead by more where they show the right kind of place:** by 19.5 points more than elsewhere (+7.6 to +31.5).
 
-**Does the named place steer the agent?** In 54 of the games only one of the two seeds showed a right place. With the place
+On Qwen3-4B the same two tests, also with two new seeds, gave the same answer ([package](../../data/contrib/rulev2-qwen3-4b-krapcys1-maker-seeds-1-2/README.md),
+[#403](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/403)): +13.0 points over the padded rule within 20 steps (adjusted 95% interval +7.2 to +18.8) and a lead
+27.7 points larger where a walkthrough showed the right kind of place (+17.2 to +38.2, each game counted once per seed). Within 50 steps the lead over the rule
+was not shown (+4.2, −0.8 to +9.2).
+
+**Does the named place steer the agent?** On Qwen3.5-9B: in 54 of the games only one of the two seeds showed a right place. With the place
 visible, the first move went to a right kind of place in 31 games in that seed and in 13 in the other. With the place hidden,
 this was 21 and 24 ([package](../../data/contrib/masked54-qwen35-9b-kangtegong/README.md), [#448](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/448)). By the rule
 fixed before this small test, the named place steers the first move.
-
-The same repeat on Qwen3-4B is running in our lab ([#403](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/403)).
 
 ## The scoring step matters
 
