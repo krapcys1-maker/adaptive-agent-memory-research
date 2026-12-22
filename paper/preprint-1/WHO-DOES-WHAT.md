@@ -5,7 +5,7 @@ State on 22 December 2026, after the merge of #505, the result of #507 and the r
 
 **The order of authors was decided by the maintainer on 20 December 2026:** Krzysztof Teodorowski and Minchul Kang (@kangtegong) as
 joint first authors with equal contribution, then Xiao Cui (@2018cx), then Yus-Builds (@Yusyer174), whose group still depends on their answer to the offer
-of 19 December. Everyone else follows AUTHORSHIP.md. New authors can join until the cut-off. The order of names and rows in the tables below says nothing
+of 19 December. Everyone else follows AUTHORSHIP.md in alphabetical order; so far this is Haoyang Su (@Hoyant-Su), who accepted on 22 December. New authors can join until the cut-off. The order of names and rows in the tables below says nothing
 about the order of authors. Details are in
 [`authorship/contributor_audit.md`](authorship/contributor_audit.md), the rules are in [AUTHORSHIP.md](../../AUTHORSHIP.md).
 
@@ -75,7 +75,7 @@ appendix with those paragraphs. `06_controls_failures` stays whole, with updates
 | Confirmation on `valid_unseen` | Maintainer | result merged (#499); §5 text added on 2026-12-21, no human reviewer yet | #276, #477, #478, #484, #499 |
 | First five steps with the walkthroughs (Qwen3-4B) | Maintainer | result merged (#502); §5 text added on 2026-12-21 (C40), no human reviewer yet | #502 |
 | Place or procedure (gpt-6-luna, `valid_unseen`) | Maintainer | result merged (#507); §5 RQ3 text added on 2026-12-22 (C39), no human reviewer yet | #504, #507 |
-| Confirmation on the 285 games with Llama-3.1-8B-Instruct | @Hoyant-Su (run), maintainer (§5 text) | result merged (#506); §5 text added on 2026-12-22 (C41); the contributor is asked to check it and to confirm the §9 entry | #463, #494, #506 |
+| Confirmation on the 285 games with Llama-3.1-8B-Instruct | @Hoyant-Su (run), maintainer (§5 text) | result merged (#506); §5 text added on 2026-12-22 (C41); the contributor checked the text and confirmed the §9 entry on 2026-12-22 | #463, #494, #506 |
 | Answer format in the Qwen runs | @kangtegong | counts and replay merged (#483); the repair pilot (#496) is in §6; the run that tests the mechanism follows after the text freeze (#466) | #466, #483, #496 |
 
 ## Registers
