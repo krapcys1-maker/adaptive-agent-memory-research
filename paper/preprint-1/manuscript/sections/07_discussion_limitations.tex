@@ -22,7 +22,7 @@ lead over no memory fell from \ev{ConfFour/t1/diff} within 20 steps to \ev{ConfF
 from \ev{ConfNine/t1/diff} to \ev{ConfNine/t4/diff} for Qwen3.5-9B. In compound TextCraft the lead over the placebo
 fell from \ev{swap/early/diff} to \ev{swap/late/diff} at twice the expert path. gpt-6-luna won
 \ev{PP/won50/none} of \ev{PP/plays} plays within 50 steps without any memory, and the walkthroughs still raised its
-wins within 20 steps. A walkthrough therefore saves steps in every run, and how much it raises the solve rate depends on the
+wins within 20 steps. In these runs a walkthrough therefore saves steps, and how much it raises the solve rate depends on the
 step limit and the model. For Qwen3-4B, walkthroughs shown only in the first five steps kept a gain over no memory; whether they are
 as good as walkthroughs in every step is open (\rec{502}). A gain at 20 steps should not be read as the same gain in what the agent can solve.
 
@@ -39,7 +39,7 @@ precision as well as in size, so this is no statement about size.
 \paragraph{Demonstrations against the rule cards we tried.} For Qwen, in an exploratory split, the gain was larger in the transform task
 types, where a goal implies an appliance step, as expected
 if walkthroughs transmit a procedural convention \citep{kohar2025procedural,wang2025awm}.
-On the 300 games used throughout, the walkthroughs scored above these cards within 20 steps for all three models we tried. On the \ev{UnsFour/n} \texttt{valid\_unseen} games, in rooms the bank does not contain, this lead was confirmed only for Qwen3.5-9B (\ev{UnsNine/c5/diff}; \ev{UnsFour/c5/diff}, open, for Qwen3-4B), and within 50 steps it was shown for neither model (Section~\ref{sec:unseen}). On the 300 games: in the registered RULE-V2 program a
+On the 300 games used throughout, the walkthroughs scored above these cards within 20 steps for the three models we tried them on. On the \ev{UnsFour/n} \texttt{valid\_unseen} games, in rooms the bank does not contain, this lead was confirmed only for Qwen3.5-9B (\ev{UnsNine/c5/diff}; \ev{UnsFour/c5/diff}, open, for Qwen3-4B), and within 50 steps it was shown for neither model (Section~\ref{sec:unseen}). On the 300 games: in the registered RULE-V2 program a
 type-level procedure card, padded or bare, was equivalent to no memory for Haiku, and walkthroughs beat it by
 \ev{RuleD/rr/retrieved_task-type_rule/diff}. In a repeat on Qwen3-4B they scored above the padded card by
 \ev{RuleQ/retrieved_task-type_rule/diff} within 20 steps, although there the bare card scored a little above no

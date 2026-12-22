@@ -219,9 +219,9 @@ Qwen3.5-9B each arm had fewer than ten answers without a tag that were not cut o
 \end{table}
 
 \paragraph{The same games with a third model family.} \textbf{A contributor ran the \ev{ConfLlama/n} games with
-Llama-3.1-8B-Instruct, and all four claims held again.} @Hoyant-Su ran the games, walkthroughs, samples and analysis of
-\rec{456} unchanged on two RTX 4090 cards, \ev{ConfLlama/episodes} episodes, with the filler matched in length under this
-model's tokenizer (\rec{463}, \rec{494}, \rec{506}). Unlike the two Qwen runs, this run came after the Qwen results were
+Llama-3.1-8B-Instruct, and all four claims held again.} @Hoyant-Su ran the games, similar walkthroughs, samples and analysis of
+\rec{456} on two RTX 4090 cards, \ev{ConfLlama/episodes} episodes (\rec{463}, \rec{494}, \rec{506}). The filler was matched in length under
+this model's tokenizer, and for the same reason the random walkthroughs were drawn again in \ev{ConfLlama/redrawn} of the games. Unlike the two Qwen runs, this run came after the Qwen results were
 known; its claims and analysis were not changed for it. Within 20 steps the similar walkthroughs beat no memory by
 \ev{ConfLlama/t1/diff} (98.75\% interval \ev{ConfLlama/t1/ci}), the placebo by \ev{ConfLlama/t2/diff}
 (\ev{ConfLlama/t2/ci}) and two random walkthroughs of the same task type by \ev{ConfLlama/t3/diff}
@@ -231,9 +231,15 @@ memory, \ev{ConfLlama/won20/placebo} with the placebo, \ev{ConfLlama/won20/same}
 \ev{ConfLlama/won20/rt} with the similar ones. Like Qwen3-4B, which gained little from them, this model gained nothing from random walkthroughs of the
 right type (\ev{ConfLlama/same-none/20/diff}, \ev{ConfLlama/same-none/20/ci}, 95\%, described). Unlike both Qwen models,
 the placebo lowered its wins within 20 steps (\ev{ConfLlama/placebo-none/20/diff}, \ev{ConfLlama/placebo-none/20/ci});
-within 50 steps the difference was \ev{ConfLlama/placebo-none/50/diff} (\ev{ConfLlama/placebo-none/50/ci}). Part of the
-lead over the placebo is therefore the placebo's own cost, and the lead over no memory is the cleaner number for this
-model. Every episode gave its recorded result when replayed from its actions without the model. The runner did not keep
+within 50 steps the difference was \ev{ConfLlama/placebo-none/50/diff} (\ev{ConfLlama/placebo-none/50/ci}). So for this
+model part of the lead over the placebo is what the placebo cost. As with the Qwen models, the result is weaker in the
+\ev{ConfLlama/samepair/no/n} games where no shown walkthrough had the same object and destination: at the 98.75\% level the leads
+over the placebo (\ev{ConfLlama/t2/samepair/no/diff}) and over random walkthroughs (\ev{ConfLlama/t3/samepair/no/diff}) stay above
+zero there, and the two leads over no memory do not (\ev{ConfLlama/t1/samepair/no/diff}, \ev{ConfLlama/t1/samepair/no/ci}, within 20 steps;
+\ev{ConfLlama/t4/samepair/no/diff}, \ev{ConfLlama/t4/samepair/no/ci}, within 50). Answers without an action tag that were not cut off
+were rare in every arm (\ev{ConfLlama/untagged/none}\% of the steps without memory, \ev{ConfLlama/untagged/placebo}\% with the placebo,
+\ev{ConfLlama/untagged/rt}\% with similar walkthroughs). Answers that the game did not accept were more frequent with similar
+walkthroughs (\ev{ConfLlama/invalid/rt}\% of the steps) than without memory (\ev{ConfLlama/invalid/none}\%). Every episode gave its recorded result when replayed from its actions without the model. The runner did not keep
 the model's full answers, so what we say about them rests on the recorded actions and the answer excerpts the records keep.
 At least one answer stopped at the limit of \ev{ConfLlama/maxtokens} tokens in \ev{ConfLlama/cut/none/episodes},
 \ev{ConfLlama/cut/placebo/episodes}, \ev{ConfLlama/cut/same/episodes} and \ev{ConfLlama/cut/rt/episodes} of the

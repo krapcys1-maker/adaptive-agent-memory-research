@@ -8,25 +8,33 @@ The build runs it, then recounts the wins per condition from records.jsonl itsel
 package's `table` and `contrast` (unit: a game, value: the share of wins over three repeats; interval: the wider of
 games independent and games grouped by room) and checks every number the text uses against report.json and README.md.
 
+The similar pairs are those of the Qwen runs in every game; the random same-type pairs were drawn again where the length
+under this tokenizer did not fit, so claim 3 compares with other random pairs in part of the games.
+
 PLANNED in #456 before the first Qwen game and kept for this run (README, CONFIRM_PLAN.md): the four claims, 98.75%
-each, and the described comparisons, 95%. The truncated answers are described, chosen after the results.
+each, and the described comparisons, 95%. The truncated and untagged answers and the split by a shown example with
+the same object and destination are described, chosen after the results.
 """
 import collections
 import contextlib
+import csv
 import importlib.util
 import io
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 PKG = "data/contrib/confirm-llama31-8b-hoyant-su"
+BLOCKS = "tools/alfworld_ladder/rule_v2/data/confirm_blocks.csv"  # the pairs of the Qwen runs
+BLOCKS_LLAMA = "tools/alfworld_ladder/rule_v2/data/confirm_blocks_llama31_8b.csv"  # drawn again to fit this tokenizer
 SHORT = {"none": "none", "placebo": "placebo", "random_same_type": "same", "retrieved_task": "rt"}
 CLAIMS = ("t1", "t2", "t3", "t4")
 
 
 def input_files():
     return [f"{PKG}/{f}" for f in ("card.json", "check.py", "per_episode.csv", "report.json", "README.md", "records.jsonl",
-                                   "records.jsonl.replay.jsonl", "records.jsonl.errors.jsonl")]
+                                   "records.jsonl.replay.jsonl", "records.jsonl.errors.jsonl")] + [BLOCKS, BLOCKS_LLAMA]
 
 
 def raw_wins():
@@ -115,6 +123,45 @@ def run(be):
              card["settings"]["model"] == report["model"] == "meta-llama/Llama-3.1-8B-Instruct"
              and "2x NVIDIA GeForce RTX 4090" in report["gpu"] and card["settings"]["max_tokens"] == 2048,
              report["gpu"])
+
+    # format counters per step, straight from the records
+    count = {a: collections.Counter() for a in SHORT}
+    for r in recs:
+        for f in ("steps", "untagged_not_truncated", "invalid_actions"):
+            count[r["arm"]][f] += r["metrics"][f]
+    for a, s in SHORT.items():
+        for f, name in (("untagged_not_truncated", "untagged"), ("invalid_actions", "invalid")):
+            out[f"ConfLlama/{name}/{s}"] = f"{100 * count[a][f] / count[a]['steps']:.1f}"
+    rates = "`none`), {placebo}% (`placebo`), {same}% (`random_same_type`), and {rt}% (`retrieved_task`)"
+    be.check("confirm-llama: untagged answers per step, recounted from the records, equal the README",
+             f"untagged non-truncated answers are {out['ConfLlama/untagged/none']}% (" + rates.format(
+                 **{s: out[f"ConfLlama/untagged/{s}"] for s in ("placebo", "same", "rt")}) in readme)
+
+    # the pairs against those of the Qwen runs, and the claims apart for games with a shown example of the same goal
+    old, new = ({(r["task"], r["arm"]): r for r in csv.DictReader(open(ROOT / f, encoding="utf-8", newline=""))}
+                for f in (BLOCKS, BLOCKS_LLAMA))
+    moved = {a: sum((old[k]["source_1"], old[k]["source_2"]) != (new[k]["source_1"], new[k]["source_2"])
+                    for k in new if k[1] == a) for a in ("retrieved_task", "random_same_type")}
+    out["ConfLlama/redrawn"] = str(moved["random_same_type"])
+    be.check("confirm-llama: same games as the Qwen runs, similar pairs unchanged in all of them, random pairs partly drawn again",
+             set(old) == set(new) and moved["retrieved_task"] == 0 < moved["random_same_type"], json.dumps(moved))
+    near = {g for (g, a), r in new.items() if a == "retrieved_task" and int(r["same_pair"]) > 0}  # a count of 0 to 2
+    points = {}
+    for part, flag in (("yes", True), ("no", False)):
+        for tag, (_, x, y, lim) in zip(CLAIMS, C.CLAIMS):
+            c = C.contrast({g: v for g, v in tabs[lim].items() if (g in near) == flag}, x, y, 0.9875)
+            out[f"ConfLlama/{tag}/samepair/{part}/diff"] = be.f3(c["diff"])
+            out[f"ConfLlama/{tag}/samepair/{part}/ci"] = be.ci3(c["ci"])
+            out[f"ConfLlama/samepair/{part}/n"] = str(c["n"])
+            points[part, tag] = [100 * v for v in (c["diff"], *c["ci"])]
+    # the README rounds four-decimal values once more, so a last digit may differ by one
+    triples = [[float(v.replace("\u2212", "-")) for v in t]
+               for t in re.findall(r"([+\u2212][\d.]+) `\[([+\u2212][\d.]+), ([+\u2212][\d.]+)\]`", readme)]
+    missing = [f"{k} {[round(x, 3) for x in v]}" for k, v in points.items()
+               if not any(all(abs(x - y) <= 0.056 for x, y in zip(v, t)) for t in triples)]
+    be.check("confirm-llama: the four claims in the games with and without a shown example of the same goal equal the README",
+             not missing and (out["ConfLlama/samepair/yes/n"], out["ConfLlama/samepair/no/n"]) == ("149", "136"),
+             "; ".join(missing) or "all eight found")
 
     said = [f"`{report['wins']['20 steps']['none']}/855`", f"`{report['wins']['20 steps']['retrieved_task']}/855`"]
     missing = [s for s in said if s not in readme]

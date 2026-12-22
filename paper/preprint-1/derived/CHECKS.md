@@ -1,6 +1,6 @@
 # Reproduction checks (generated)
 
-323 of 323 checks passed.
+326 of 326 checks passed.
 
 | ok | check | detail |
 |---|---|---|
@@ -267,6 +267,9 @@
 | yes | confirm-llama: the four claims, their 98.75% intervals and verdicts, recomputed, equal report.json |  |
 | yes | confirm-llama: the described comparisons (95%) equal report.json | 12 rows |
 | yes | confirm-llama: the model, the two RTX 4090 cards and the answer limit are those of the card and report | 2x NVIDIA GeForce RTX 4090 |
+| yes | confirm-llama: untagged answers per step, recounted from the records, equal the README |  |
+| yes | confirm-llama: same games as the Qwen runs, similar pairs unchanged in all of them, random pairs partly drawn again | {"retrieved_task": 0, "random_same_type": 144} |
+| yes | confirm-llama: the four claims in the games with and without a shown example of the same goal equal the README | all eight found |
 | yes | confirm-llama: the wins in the text appear in the contributor's README | all found |
 | yes | #427 Qwen3-4B: eight chunks of 508 episodes, each item once per condition in its chunk, of one program | 4064 episodes, 508 items |
 | yes | #427 Qwen3-4B: every measured item has a group of raw materials | 255 groups |
