@@ -1,5 +1,6 @@
 """The goal-wording test: the changed goal line, the fixed memory, the run, the replay and the analysis (invented games
 and an invented model; no real game and no real model is started)."""
+import collections
 import hashlib
 import importlib.util
 import json
@@ -12,12 +13,14 @@ import sys
 import textwrap
 import threading
 import types
+import urllib.error
 from fractions import Fraction
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import pytest
 
 RULE_V2 = pathlib.Path(__file__).resolve().parents[1] / "tools" / "alfworld_ladder" / "rule_v2"
+ROOT = RULE_V2.parents[2]
 SRC = RULE_V2 / "src"
 
 
@@ -67,15 +70,13 @@ def test_jobs():
         cells = jobs[i:i + 8]
         assert len({j["task"] for j in cells}) == 1
         assert {(W.split(j["unit"])[1], j["arm"]) for j in cells} == set(S.CELLS)
-    test = W.jobs_for(W.units(), repeats=(W.TEST,))
-    assert not {j["unit"] for j in test} & {j["unit"] for j in jobs}
-    with pytest.raises(ValueError):
-        W.check_jobs(jobs + jobs[:1])
-    with pytest.raises(ValueError):
-        W.check_jobs([{**jobs[0], "task": ADJ if jobs[0]["task"] != ADJ else NAMED}])
-    other = next(t for t in W.C.units() if t not in W.games())
-    with pytest.raises(ValueError):
-        W.check_jobs([{"unit": f"gw1n~{other}", "task": other, "arm": "none", "seed": 0}])
+    test = W.test_jobs()
+    W.check_jobs(test)
+    assert len(test) == 16 and not {j["unit"] for j in test} & {j["unit"] for j in jobs}
+    for bad in (jobs + jobs[:1], jobs[:-1], jobs[8:], [jobs[1], jobs[0], *jobs[2:]], test[:-1], [],
+                [{**jobs[0], "seed": 1}, *jobs[1:]]):
+        with pytest.raises(ValueError):
+            W.check_jobs(bad)
 
 
 # --- an invented game that answers like ALFWorld ------------------------------------------------------------------------
@@ -238,12 +239,65 @@ def test_another_memory_text_or_prompt_is_an_instrument_error(play, monkeypatch)
     assert play(NAMED, "a", "retrieved_task")[0]["kind"] == "instrument"
     monkeypatch.setattr(W, "_SELECT", lambda *a: (_ for _ in ()).throw(ConnectionError("tokenizer")))
     assert play(NAMED, "a", "retrieved_task")[0]["kind"] == "episode"     # the server, not the instrument
+    monkeypatch.setattr(W, "_SELECT", lambda *a: (_ for _ in ()).throw(FileNotFoundError("the bank")))
+    assert play(NAMED, "a", "retrieved_task")[0]["kind"] == "instrument"
+    monkeypatch.setattr(W, "_SELECT", real)
+    good = play(NAMED, "a", "placebo")[0]["metrics"]["suffix_sha256"]
+    monkeypatch.setattr(W, "_PLANNED", {NAMED: {"placebo": good}})
+    assert "metrics" in play(NAMED, "a", "placebo")[0]
+    monkeypatch.setattr(W, "_PLANNED", {NAMED: {"placebo": next(d for d in W._filled(None) if d != good)}})
+    assert play(NAMED, "a", "placebo")[0]["kind"] == "instrument"         # filler too, but not of the planned length
+    monkeypatch.setattr(W, "_PLANNED", {})
     with pytest.raises(W.InstrumentError):
         W.check_prompt("Your task is to: g1. M", "g1", "g2", "N", [])
     with pytest.raises(W.InstrumentError):
         W.check_prompt("g2 Your task is to: g1. M", "g1", "g2", "M", ["look"])
     with pytest.raises(W.InstrumentError):
         W.check_prompt("Your task is to: g3. M", "g1", "g2", "M", [])
+
+
+@pytest.mark.parametrize("part", ["planned_text", "check_prompt", "sha"])
+def test_a_crash_while_the_prompt_is_built_is_an_instrument_error(play, monkeypatch, part):
+    for error in (KeyError("x"), FileNotFoundError("bank")):
+        monkeypatch.setattr(W, part, lambda *a, e=error: (_ for _ in ()).throw(e))
+        assert play(NAMED, "a", "none")[0]["kind"] == "instrument"
+
+
+def test_the_text_of_the_prompt_is_built_under_the_same_guard():
+    assert "obs" in W.R.base_prompt(0, "g1", [], "obs", ["look"], "v6")
+    with pytest.raises(W.InstrumentError):
+        W.R.base_prompt(3, "g1", [None], "obs", ["look"], "v6")
+
+
+def test_only_a_wrong_prompt_found_by_the_replay_closes_the_run(tmp_path, monkeypatch, capsys):
+    rec, mark = tmp_path / "r.jsonl", tmp_path / "r.jsonl.INSTRUMENT"
+    write(rec, [{"unit": "u", "arm": "none"}])
+    a = types.SimpleNamespace(records=str(rec))
+
+    def replay(code, **x):
+        monkeypatch.setattr(W, "_REPLAY", lambda a: write(pathlib.Path(f"{rec}.replay.jsonl"),
+                                                          [{"unit": "u", "arm": "none", **x}]) or code)
+        return W.cmd_replay(a)
+    assert replay(0, ok=True, prompts_ok=True) == 0 and replay(1, ok=False, prompts_ok=True) == 1
+
+    def crash(a):
+        raise MemoryError
+    monkeypatch.setattr(W, "_REPLAY", crash)
+    with pytest.raises(MemoryError):
+        W.cmd_replay(a)
+    assert not mark.exists() and W.instrument_error(str(rec)) is None
+    assert replay(1, ok=True, prompts_ok=False) == 1
+    assert mark.exists() and "other prompts" in W.instrument_error(str(rec))
+    assert W.cmd_run(types.SimpleNamespace(out=str(rec))) == 8
+    capsys.readouterr()
+
+
+def test_a_prompt_that_the_server_refuses_has_its_own_kind(play, monkeypatch):
+    refuse = urllib.error.HTTPError("u", 400, "Bad Request", None, None)
+    monkeypatch.setattr(W, "_CHAT", lambda *a: (_ for _ in ()).throw(W.A.ServerError(f"failed 4 times: {refuse!r}")))
+    assert play(NAMED, "a", "none")[0]["kind"] == "http_400"
+    monkeypatch.setattr(W, "_CHAT", lambda *a: (_ for _ in ()).throw(W.A.ServerError("failed 4 times: refused")))
+    assert play(NAMED, "a", "none")[0]["kind"] == "episode"
 
 
 # --- replay -----------------------------------------------------------------------------------------------------------
@@ -253,7 +307,7 @@ def test_replay_checks_the_result_the_end_and_every_prompt(play, arm):
     good = W.replay_one(("unused", rec))
     assert good["ok"] and good["prompts_ok"] and good["target_pickup_step"] == 1
     assert good["stages"] == {"took_object": 1, "action_offered": 2, "action_tried": 2, "action_done": 2,
-                              "put_down_untreated": None, "put_down_treated": 3}
+                              "put_down_without_seen_action": None, "put_down_after_seen_action": 3}
 
     def changed(**m):
         return {**rec, **{k: v for k, v in m.items() if k in rec},
@@ -274,7 +328,33 @@ def test_stages_tell_a_try_from_the_action_and_an_untreated_object(play):
     plan = [f"{verb} {obj} 1 with sinkbasin 1", f"take {obj} 1 from shelf 1", f"move {obj} 1 to {dest} 1", "look"]
     back = W.replay_one(("unused", play(ADJ, "a", "none", plan=plan)[0]))
     assert back["ok"] and back["stages"] == {"took_object": 2, "action_offered": 3, "action_tried": 1,
-                                             "action_done": None, "put_down_untreated": 3, "put_down_treated": None}
+                                             "action_done": None, "put_down_without_seen_action": 3,
+                                             "put_down_after_seen_action": None}
+
+
+def test_the_steps_are_read_from_the_real_texts_of_the_bank():
+    """The recorded walkthroughs hold what ALFWorld really answers, also at the microwave, the fridge and the sink."""
+    n, tools = collections.Counter(), set()
+    for x in open(W.R.V6_BANK, encoding="utf-8"):
+        b = json.loads(x)
+        goal = W.A.goal_of(b["initial_observation"])
+        if not W.parse_goal(goal):
+            continue
+        W.games()["a game of the bank"] = {"goal": goal}
+        try:
+            first, look = W.stages("a game of the bank")
+            for i, step in enumerate(b["steps"], 1):
+                kind = W.asked("a game of the bank", step["action"])
+                if kind and step["observation"].strip() != "Nothing happens.":
+                    n[kind, (W.seen("a game of the bank", step["observation"]) or [None])[0] == kind] += 1
+                    tools.update(re.findall(r"using the ([a-z]+) ", step["observation"]))
+                look(i, step["action"], [], step["observation"])
+            n["won", bool(first["put_down_after_seen_action"])] += 1
+        finally:
+            del W.games()["a game of the bank"]
+    assert {k[0] for k in n} == {"take", "action", "put", "won"} and tools == {"microwave", "fridge", "sinkbasin", "bathtubbasin"}
+    assert all(right for k, right in n if k != "won") and n["action", True] == 180
+    assert (n["won", True], n["won", False]) == (169, 11)                  # 11 are won by the action itself: see the plan
 
 
 def test_equiv_finds_a_game_that_shows_more_than_the_goal_line(play, monkeypatch):
@@ -283,6 +363,9 @@ def test_equiv_finds_a_game_that_shows_more_than_the_goal_line(play, monkeypatch
         r = play(ADJ, W.parse_goal(W.games()[ADJ]["goal"])[0], arm)[0]    # the own wording is the raw text
         recs.append({**r, "unit": f"cf1~{ADJ}"})
     good = W.equiv_one(("unused", ADJ, recs))
+    assert good["parser"] == {"take: read": 2, "action: read": 2, "put: read": 2, "wins": 2,
+                              "wins with the object put down after a seen action": 2}
+    assert set(good["texts"]) == set(W.ARMS) and good["texts"]["none"] == recs[0]["metrics"]["suffix_sha256"]
     assert good["problems"] == [] and good["episodes"] == 2 and len(good["goal_tokens_named_minus_adjective"]) == 4
     assert W.equiv_one(("unused", ADJ, [{**recs[0], "actions": recs[0]["actions"][:2]}]))["problems"]
     assert W.equiv_one(("unused", ADJ, [{**recs[0], "metrics": {**recs[0]["metrics"], "prompt_sha256_step0": "0"}}]))[
@@ -295,6 +378,19 @@ def test_equiv_finds_a_game_that_shows_more_than_the_goal_line(play, monkeypatch
         return g
     monkeypatch.setattr(W, "open_game", leaking)
     assert "InstrumentError" in W.equiv_one(("unused", ADJ, recs))["problems"][0]
+
+    def one_more_action(root, task, n, made=[]):
+        g = real(root, task, n)
+        made.append(g)
+        if len(made) == 2:                                                 # `help` never reaches the prompt
+            offered = g.offered
+            g.offered = lambda: [*offered(), "help"]
+        return g
+    monkeypatch.setattr(W, "open_game", one_more_action)
+    assert "differ at the start" in W.equiv_one(("unused", ADJ, recs[:1]))["problems"][0]
+    monkeypatch.setattr(W, "open_game", real)
+    monkeypatch.setattr(W, "MAX_LENGTH_DIFF", 0)
+    assert "length of" in W.equiv_one(("unused", ADJ, recs))["problems"][0]
 
 
 # --- an instrument error ends the run ---------------------------------------------------------------------------------------
@@ -309,25 +405,55 @@ def test_an_instrument_error_stops_the_run_and_another_error_does_not(tmp_path):
         return W.run_jobs(submit, jobs, str(out), 2, lambda: "STOP file" if pathlib.Path(f"{out}.STOP").exists() else None)
     written, errors, reason = run(tmp_path / "a", "instrument")
     assert reason == "STOP file" and written < 10 and errors >= 1
-    assert "instrument error" in (tmp_path / "a.STOP").read_text() and W.instrument_errors(str(tmp_path / "a"))
+    assert "instrument error" in (tmp_path / "a.STOP").read_text() and W.instrument_error(str(tmp_path / "a"))
+    assert (tmp_path / "a.INSTRUMENT").exists()
     written, _, reason = run(tmp_path / "b", "episode")
     assert reason is None and written > 30 and not (tmp_path / "b.STOP").exists()
-    assert not W.instrument_errors(str(tmp_path / "b"))
+    assert W.instrument_error(str(tmp_path / "b")) is None
+    for lost in ("a.jsonl", "a.errors.jsonl", "a.STOP"):                   # a crash before the log was written
+        (tmp_path / lost).unlink(missing_ok=True)
     assert W.cmd_run(types.SimpleNamespace(out=str(tmp_path / "a"))) == 8       # and it is never taken up again
 
 
-def test_the_check_of_the_games_must_cover_this_run():
+def test_the_check_of_the_games_must_cover_this_run(monkeypatch):
     good = {"program": W.PROGRAM, "runner": "r", "ok": True, "problems": [], "archive_sha256": W.ARCHIVE_SHA256,
-            "games": 137, "episodes": 274, "environment": W.environment()}
-    assert W.check_equiv(good, "r")["ok"]
-    for bad in ({"runner": "x"}, {"ok": False}, {"games": 0}, {"episodes": 0}, {"archive_sha256": "0"},
+            "games": 137, "episodes": 274, "environment": W.environment(), "tokenizer_sha256": "t",
+            "texts": {t: dict.fromkeys(W.ARMS, "x") for t in W.units()}}
+    monkeypatch.setattr(W, "_PLANNED", {})
+    assert W.check_equiv(good, "r")["ok"] and W._PLANNED == good["texts"]
+    for bad in ({"texts": {}}, {"texts": {**good["texts"], ADJ: {}}}, {"runner": "x"}, {"ok": False}, {"games": 0},
+                {"episodes": 0}, {"archive_sha256": "0"},
                 {"environment": {**W.environment(), "host": "another"}}):
         with pytest.raises(ValueError):
             W.check_equiv({**good, **bad}, "r")
 
 
+def test_the_card_needs_the_same_tokenizer_and_the_whole_list(tmp_path, monkeypatch):
+    info, equiv, batch = (tmp_path / x for x in ("info.json", "equiv.json", "batch.jsonl"))
+    equiv.write_text("{}")
+    monkeypatch.setenv("LADDER_SERVER_INFO", str(info))
+    monkeypatch.setenv("LADDER_EQUIV", str(equiv))
+    monkeypatch.setitem(W.A.CFG, "model", NINE)
+    monkeypatch.setattr(W, "_CARD", lambda a, runner: {"server": {}, "weights": {"root": "x"}})
+    monkeypatch.setattr(W, "check_server", lambda *a: None)
+    monkeypatch.setattr(W, "check_equiv", lambda doc, runner: {"tokenizer_sha256": "t"})
+    for k, v in W.PROMPT_SETTINGS.items():
+        monkeypatch.setitem(W.A.CFG, k, v)
+
+    def card(files={"tokenizer.json": "t"}, jobs=None, parallel=32):
+        info.write_text(json.dumps({"text_files": files} if files is not None else {}))
+        write(batch, W.jobs_for(W.units()) if jobs is None else jobs)
+        return W.make_card(types.SimpleNamespace(batch=str(batch), parallel=parallel), "r")
+    assert card()["text_files_sha256"] == {"tokenizer.json": "t"} and card(jobs=W.test_jobs(), parallel=16)
+    for bad in ({"files": {"tokenizer.json": "u"}}, {"files": {}}, {"files": None}, {"parallel": 16},
+                {"jobs": W.jobs_for(W.units())[:-1]}):
+        with pytest.raises(ValueError):
+            card(**bad)
+
+
 # --- analysis ---------------------------------------------------------------------------------------------------------
 def card_of(model=NINE):
+    W.load_instrument()
     runner = W.check_instrument()
     return {"program": W.PROGRAM, "settings": {"model": model}, "games_sha256": W.GAMES_SHA256, "runner": runner,
             "batch_sha256": hashlib.sha256(W.C.batch_text(W.jobs_for(W.units())).encode()).hexdigest(), "gpu": "g",
@@ -335,7 +461,10 @@ def card_of(model=NINE):
             "server": {"args": W.server_args(model), "gpu": f"{CARD_LINE}\n{CARD_LINE}"},
             "vllm_version": W.C.VLLM, "frozen_files": W.frozen_files(),
             "weights": {"sha256": W.MODELS[model]["sha256"], "revision": [W.MODELS[model]["revision"]]},
-            "equiv": {"ok": True, "archive_sha256": W.ARCHIVE_SHA256, "games": 137, "runner": runner}}
+            "text_files_sha256": {"tokenizer.json": "t"},
+            "equiv": {"ok": True, "archive_sha256": W.ARCHIVE_SHA256, "games": 137, "runner": runner,
+                      "tokenizer_sha256": "t", "texts": {t: {x: next(iter(W.planned_text(t, x)[1])) for x in W.ARMS}
+                                                         for t in W.units()}}}
 
 
 def records(chance):
@@ -357,7 +486,7 @@ def records(chance):
                          "block_length_diff": None if j["arm"] == "none" else 0.04 if j["arm"] == "placebo" else 0.0}}
         recs.append(r)
         replay.append({"unit": j["unit"], "arm": j["arm"], "ok": True, "prompts_ok": True, "target_pickup_step": 5,
-                       "stages": {**dict.fromkeys(W.STAGES), "took_object": 5, "put_down_untreated": None if won else 9},
+                       "stages": {**dict.fromkeys(W.STAGES), "took_object": 5, "put_down_without_seen_action": None if won else 9},
                        "record_sha256": W.C.record_digest(r)})
     return recs, card_of(), replay
 
@@ -366,6 +495,13 @@ def level(p, noise=7):
     """Wins at the given rates (in tenths), with a spread between games that differs from cell to cell."""
     cells = {c: i for i, c in enumerate(S.CELLS)}
     return lambda w, x, i, rep: (i * noise + rep * 3 + cells[w, x] * (i // 10)) % 10 < p.get((w, x), 5)
+
+
+def said(out):
+    """The sentences without the one with the numbers next to claim 2, which must be there."""
+    text, numbers = out["what_we_write"].split(" Without memory ")
+    assert len(re.findall(r"\d%", numbers)) == 4
+    return text
 
 
 def test_analysis_finds_a_planted_effect_with_the_right_sign_and_size():
@@ -377,17 +513,24 @@ def test_analysis_finds_a_planted_effect_with_the_right_sign_and_size():
     assert out["games"] == 137 and out["repeats_counted"] == [1, 2, 3]
     assert [c["verdict"] for c in out["claims"]] == [S.YES] * 5
     assert [c["diff"] for c in out["claims"]] == pytest.approx([0.4, 0.4, 0.6, 0.6, 0.4], abs=0.03)
-    assert out["what_we_write"].endswith(S.SAVES[S.YES] + " " + S.CONTENT[S.YES])
+    assert said(out).endswith(S.SAVES[S.YES] + " " + S.CONTENT[S.YES])
+    m = out["share_of_wins"]["50 steps"]
+    a, b = (m[f"{w}, none"] for w in ("named action", "adjective"))
+    c, d = (1 - (1 - m[f"{w}, retrieved_task"]) / (1 - p) for w, p in (("named action", a), ("adjective", b)))
+    numbers = [float(x) / 100 for x in re.findall(r"([\d.]+)%", out["what_we_write"])]
+    assert numbers == pytest.approx([a, b, c, d], abs=0.002)
+    assert a > .55 and b < .25 and out["how_to_read_the_card"] == S.CARD
     d = {(x["what"], x["steps"]): x["diff"] for x in out["described"]}
-    assert len(d) == len(S.DESCRIBED) == 2 * (4 + 12 + 5)
+    assert len(d) == len(S.DESCRIBED) == 2 * (4 + 12 + 6)
     for what, want in (("retrieved_task - none, adjective", .6), ("retrieved_task - none, named action", .2),
                        ("retrieved_task - type_rule, adjective", .3), ("type_rule - none, adjective", .3),
-                       ("named - adjective, type_rule", .2), ("(type_rule - none), adjective minus named", .2)):
+                       ("named - adjective, type_rule", .2), ("(type_rule - none), adjective minus named", .2),
+                       ("(placebo - none), adjective minus named", 0)):
         assert d[what, 50] == pytest.approx(want, abs=0.04), what
         assert d[what, 20] == 0                                            # every win came at step 30
     reached = out["share_of_all_episodes_that_reached"]
     assert reached["took_object"]["adjective, none"] == 1
-    assert reached["put_down_untreated"]["adjective, none"] == pytest.approx(0.8, abs=0.03)
+    assert reached["put_down_without_seen_action"]["adjective, none"] == pytest.approx(0.8, abs=0.03)
     assert out["length_against_the_walkthroughs"] == {"placebo": {"largest": 0.04, "share_over_3_percent": 1.0},
                                                       "type_rule": {"largest": 0.0, "share_over_3_percent": 0.0}}
     assert out["process"]["adjective, none"]["invalid_actions_per_step"] == pytest.approx(2 / 46, abs=0.002)
@@ -401,12 +544,12 @@ def test_analysis_reports_nothing_and_the_opposite_as_such():
     recs, _, replay = records(lambda *a: rng.random() < 0.5)
     out = S.analyse(recs, replay)
     assert [c["verdict"] for c in out["claims"]] == [S.OPEN, S.OPEN] + ["not tested"] * 3
-    assert out["what_we_write"] == S.DECISION[S.OPEN, S.OPEN]
+    assert said(out) == S.DECISION[S.OPEN, S.OPEN]
     recs, _, replay = records(level({("n", "none"): 2, ("a", "none"): 7, ("n", "retrieved_task"): 7,
                                      ("a", "retrieved_task"): 7}))
     out = S.analyse(recs, replay)
     assert [c["verdict"] for c in out["claims"]] == [S.NO, S.NO] + ["not tested"] * 3
-    assert out["what_we_write"] == S.DECISION[S.NO, S.NO]
+    assert said(out) == S.DECISION[S.NO, S.NO]
 
 
 def test_the_claims_are_judged_at_the_level_of_the_plan():
@@ -438,7 +581,7 @@ def test_a_positive_difference_alone_does_not_say_that_memory_saves_games(p, sen
     recs, _, replay = records(level(p))
     out = S.analyse(recs, replay)
     assert [c["verdict"] for c in out["claims"][:2]] == [S.YES, S.YES]
-    assert out["what_we_write"] == S.DECISION[S.YES, S.YES] + " " + sentences
+    assert said(out) == S.DECISION[S.YES, S.YES] + " " + sentences
 
 
 def test_the_decision_table_of_the_plan_is_the_one_in_the_code():
@@ -447,9 +590,10 @@ def test_the_decision_table_of_the_plan_is_the_one_in_the_code():
     short = {S.YES: "confirmed", S.OPEN: "open", S.NO: "contradicted"}
     for (one, two), text in S.DECISION.items():
         assert f"| {short[one]} | {short[two]} | {text} |" in plan
-    for text in (S.NO_VERDICT, *S.SAVES.values(), *S.CONTENT.values()):
+    for text in (S.NO_VERDICT.format("1", "<reason>"), S.FEW_GAMES, S.FEW_ROOMS, S.NO_SPREAD, *S.SAVES.values(), *S.CONTENT.values(), S.CARD,
+                 S.ROOM.format("<p>", "<p>", "<p>", "<p>")):
         assert text in plan
-    assert S.reading([S.NONE, S.YES, None, None]) == S.reading([S.YES, S.NONE, None, None]) == S.NO_VERDICT
+    assert S.reading([S.NONE, S.YES, None, None], (S.NO_SPREAD, None)) == S.NO_VERDICT.format(1, S.NO_SPREAD)
     assert S.reading([S.OPEN, S.OPEN, S.YES, S.YES]) == S.DECISION[S.OPEN, S.OPEN]
 
 
@@ -484,11 +628,13 @@ def test_a_repeat_counts_from_133_complete_games_and_there_may_be_none(full, los
     assert (out["repeats_counted"], out["games"]) == (repeats, games)
     if repeats:
         assert out["claims"][0]["verdict"] == S.YES and out["claims"][0]["games_left_out"] == 137 - games
-        worst = out["claims"][0]["if_all_games_left_out_went_against"]
-        assert worst == pytest.approx((out["claims"][0]["diff"] * games - (137 - games)) / 137, abs=1e-3)
+        for k, most in ((0, 1), (1, 2)):                                   # claim 2 can reach 2 per game
+            total, gone = out["claims"][k]["diff"] * games, (137 - games) * most
+            assert out["claims"][k]["mean_whatever_the_games_left_out_gave"] == pytest.approx(
+                [(total - gone) / 137, (total + gone) / 137], abs=1e-3)
     else:
         assert {c["verdict"] for c in out["claims"]} == {S.NONE, "not tested"}
-        assert out["what_we_write"] == S.NO_VERDICT and "described" not in out
+        assert out["what_we_write"] == " ".join(S.NO_VERDICT.format(i, S.FEW_GAMES) for i in (1, 2)) and "described" not in out
         assert set(out["share_of_wins"]["50 steps"].values()) == {None}       # no games is not 0%
 
 
@@ -522,7 +668,7 @@ def test_the_earlier_gap_is_split_into_wording_and_games():
     tab = {t: {(w, x): Fraction(share[own[t], w], 10) for w, x in S.CELLS} for t in W.units()}
     out = S.boot(tab, S.split_of_the_gap(lambda c, w: c[w, "none"]), runs=200)
     assert {k: v["value"] for k, v in out.items()} == {"gap": -0.5, "wording": -0.3, "games": -0.2}
-    assert out["gap"]["ci"] == [-0.5, -0.5]
+    assert out["gap"]["ci"] is None                                        # no spread between the games
     rng = random.Random(2)
     tab = {t: {c: Fraction(rng.randrange(4), 3) for c in S.CELLS} for t in W.units()}
     out = S.boot(tab, S.split_of_the_gap(lambda c, w: S.gain(c, w, "none")), runs=200)
@@ -548,15 +694,60 @@ def test_the_groups_of_games():
         goals = [W.goal_in(W.games()[t]["goal"], w) for w in "na"]
         assert W.same_goal_shown(t) == "".join(w for w, g in zip("na", goals) if g in W.goals_of_examples(t))
     size = {k: sum(map(f, W.units())) for k, f in S.groups().items()}
-    assert size["games written with the named action"], size["games written with the adjective"] == (75, 62)
+    assert (size["games written with the named action"], size["games written with the adjective"]) == (75, 62)
+    assert [v for k, v in size.items() if k.startswith(("cleaning", "heating", "cooling"))] == [26, 65, 46]
     same = [v for k, v in size.items() if "goal" in k and "walkthrough" in k]
     assert len(same) == 4 and sum(same) == 137
     plan = (RULE_V2 / "WORDING_PLAN.md").read_text(encoding="utf-8")
     assert "| {} | {} | {} | {} |".format(*same) in plan
 
 
+def test_the_limit_for_the_length_of_filler_and_card_is_the_one_of_the_plan():
+    plan = " ".join((ROOT / "tools/alfworld_ladder/rule_v2/WORDING_PLAN.md").read_text(encoding="utf-8").split())
+    assert "filler and card must be within 3% of the length of the walkthroughs" in plan and W.MAX_LENGTH_DIFF == 0.03
+
+
+def test_the_tag_for_a_skipped_step_is_the_one_of_the_first_report():
+    """Section 7 of the first report: 17, 20, 1 and 9 of 300 games of RULE-V2 on Qwen3-4B within 20 steps."""
+    n = collections.Counter()
+    for x in open(ROOT / "data/contrib/rulev2-qwen3-4b-krapcys1-maker-b1-15/records.jsonl", encoding="utf-8"):
+        r = json.loads(x)
+        r["metrics"]["goal_shown"] = re.search(r"goal:\s*(.*?)\s*\|", r["evidence"])[1]
+        n[r["arm"]] += S.skipped_transform(20)(r)
+    assert [n[x] for x in W.ARMS] == [17, 20, 1, 9]
+
+
+def test_a_skipped_step_is_seen_in_both_wordings():
+    for t in W.units():
+        g = W.games()[t]["goal"]
+        _, verb, obj, dest = W.parse_goal(g)
+        put, do = f"move {obj} 1 to {dest} 1", f"{verb} {obj} 1 with sinkbasin 1"
+        for w in "na":
+            for actions, won_step, want in (([put], None, 1), ([put, do, put], None, 1), ([do, put], None, 0),
+                                            ([do], None, 0), ([put, do, put], 3, 0), (["look"] * 20 + [put], None, 0)):
+                r = {"actions": actions, "metrics": {"goal_shown": W.goal_in(g, w), "won_step": won_step}}
+                assert S.skipped_transform(20)(r) == want, (g, w, actions)
+
+
+def test_the_report_shows_the_skipped_steps(full):
+    recs, _, replay = full
+    bad = {t for i, t in enumerate(W.units()) if i % 2}
+    changed = []
+    for r in recs:
+        _, w, t = W.split(r["unit"])
+        if t in bad and w == "a" and r["arm"] == "none" and not r["metrics"]["won"]:
+            _, _, obj, dest = W.parse_goal(W.games()[t]["goal"])
+            r = {**r, "actions": [f"move {obj} 1 to {dest} 1", *r["actions"][1:]]}
+        changed.append(r)
+    out = S.analyse(changed, replay)["share_of_all_episodes_lost_after_a_skipped_transform"]["50 steps"]
+    assert .3 < out["adjective, none"] < .5 and out["named action, none"] == 0
+    assert out["named - adjective, none"]["sign"] == -1 and out["type_rule - none, adjective"]["sign"] == -1
+
+
 # --- records that must not get a report ---------------------------------------------------------------------------------
 SPOIL = {"memory": lambda r, m: m.update(suffix_sha256="0"),
+         "filler of another length": lambda r, m: m.update(suffix_sha256=next(
+             d for d in W._filled(None) if d != m["suffix_sha256"])),
          "memory of another arm": lambda r, m: m.update(suffix_sha256=W.sha(W.R.suffix(None, "v6"))),
          "sources": lambda r, m: r.update(memory_sources=[]),
          "goal": lambda r, m: r.update(evidence="goal: put a mug in shelf | won"),
@@ -568,20 +759,28 @@ SPOIL = {"memory": lambda r, m: m.update(suffix_sha256="0"),
          "test run": lambda r, m: r.update(unit="gw9" + r["unit"][3:])}
 
 
-@pytest.mark.parametrize("spoil", [*SPOIL, "replay", "prompts", "missing replay", "twice", "same wrong memory everywhere"])
+@pytest.mark.parametrize("spoil", [*SPOIL, "replay", "prompts", "missing replay", "twice", "same wrong memory everywhere",
+                                   "same other length of filler everywhere"])
 def test_a_spoiled_run_gets_no_report(full, spoil):
     recs, card, replay = list(full[0]), full[1], list(full[2])
     S.check_records(recs, card, replay)
-    i = next(i for i, r in enumerate(recs) if r["arm"] == "retrieved_task")
+    arm = "placebo" if "filler" in spoil else "retrieved_task"
+    i = next(i for i, r in enumerate(recs) if r["arm"] == arm)
     chosen = [i]
     if spoil == "same wrong memory everywhere":
         task = W.split(recs[i]["unit"])[2]
         chosen = [k for k, r in enumerate(recs) if W.split(r["unit"])[2] == task and r["arm"] == "retrieved_task"]
         assert len(chosen) == 6
+    elif spoil == "same other length of filler everywhere":                # filler too, but not what `equiv` noted
+        chosen = [k for k, r in enumerate(recs) if r["arm"] == "placebo"]
+        good = recs[i]["metrics"]["suffix_sha256"]
+        other = next(d for d in W._filled(None) if d != good)
     for k in chosen:
         r = json.loads(json.dumps(recs[k]))
         if spoil in SPOIL:
             SPOIL[spoil](r, r["metrics"])
+        elif "length" in spoil:
+            r["metrics"]["suffix_sha256"] = other
         elif len(chosen) > 1:
             other = next(t for t in W.units() if W.planned_text(t, "retrieved_task")[0] != r["memory_sources"])
             r["memory_sources"], text = W.planned_text(other, "retrieved_task")
@@ -611,7 +810,9 @@ def test_an_instrument_error_or_another_card_gets_no_report(full):
                 {"vllm_version": "0.1"}, {"runner": "0"},
                 {"prompt_settings": {**W.PROMPT_SETTINGS, "k": 3}}, {"batch_sha256": "0"}, {"games_sha256": "0"},
                 {"weights": {**card["weights"], "sha256": {}}}, {"weights": {**card["weights"], "revision": ["x"]}},
-                {"equiv": {**card["equiv"], "ok": False}}, {"equiv": {**card["equiv"], "games": 0}}):
+                {"equiv": {**card["equiv"], "ok": False}}, {"equiv": {**card["equiv"], "games": 0}},
+                {"text_files_sha256": {}}, {"text_files_sha256": {"tokenizer.json": "other"}},
+                {"equiv": {**card["equiv"], "texts": {}}}):
         with pytest.raises(ValueError):
             S.check_card({**card, **bad})
 
@@ -630,6 +831,8 @@ def test_the_next_model_depends_on_the_technical_check_and_never_on_wins(full):
     assert good["technically_correct"] and good["complete_games"] == 137
     flat = records(lambda w, x, i, rep: False)                             # not one win
     assert S.technical(*flat, []) == good
+    assert S.analyse(flat[0], flat[2])["what_we_write"] == " ".join(S.NO_VERDICT.format(i, S.NO_SPREAD) for i in (1, 2))
+    assert S.technical(recs, card, replay, [{"kind": "http_400"}] * 2)["errors_by_kind"] == {"http_400": 2}
     assert not S.technical(recs, card, replay, [{"kind": "instrument", "error": "E"}])["technically_correct"]
     assert not S.technical(recs, card, [{**replay[0], "ok": False}, *replay[1:]], [])["technically_correct"]
     few = drop(recs, {1: 5, 2: 5, 3: 5})
@@ -668,14 +871,46 @@ def test_the_report_command(full, tmp_path, capsys):
     assert report("--changed", "a mistake", card=old)["changed_files"]["why"] == "a mistake"
     with pytest.raises(SystemExit, match="instrument"):
         report(errors=[{**lost[0], "kind": "instrument"}])
+    for command in (["technical"], ["report", "--json", str(tmp_path / "o.json")]):
+        def again(command=command):
+            return S.main([*command, "--records", str(rec), "--card", str(c)])
+        report()
+        assert again() == 0
+        for spoil in ("{}.INSTRUMENT", "{}.card"):                         # a marker appears, the card is another
+            report()
+            pathlib.Path(spoil.format(rec)).write_text("0\n", encoding="utf-8")
+            with pytest.raises(SystemExit, match="instrument|card"):
+                again()
+            pathlib.Path(f"{rec}.INSTRUMENT").unlink(missing_ok=True)
+        report()
+        pathlib.Path(f"{rec}.card").unlink()
+        with pytest.raises(SystemExit):
+            again()
+        report("--changed", "a mistake", card=old)
+        with pytest.raises(SystemExit, match="WORDING_PLAN"):
+            again()
     capsys.readouterr()
 
 
+def test_the_smallest_difference_that_is_found(monkeypatch):
+    asked = []
+
+    def fake(runs, seed, scenarios, repeats):
+        (model, p), = scenarios
+        asked.append((model, p))
+        one, two = p[0] - p[1], (p[3] - p[1]) - (p[2] - p[0])
+        return [{"claim 1": float(one >= .1149), "claim 2": float(two >= .1349)}]
+    monkeypatch.setattr(S, "power", fake)
+    got = {(x["model"], x["claim"]): x["smallest_points"] for x in S.smallest(1)}
+    assert got == {(m, c): v for m in S.STARTS for c, v in (("claim 1", 12), ("claim 2", 14))}
+    assert all(0 <= x <= 1 for _, p in asked for x in p)
+
+
 def test_power_finds_large_effects_and_no_invented_ones():
-    got = {x["scenario"]: x for x in S.power(runs=30, scenarios=(S.SCENARIOS[0], S.SCENARIOS[4]), repeats=(3,))}
-    none, large = got.values()
+    none, filler, large = S.power(runs=30, scenarios=[S.SCENARIOS[i] for i in (0, 4, 6)], repeats=(3,))
+    assert filler["claim 3"] > 0.9 and filler["2, 3 and 4"] <= 0.1         # the filler does all of it
     assert none["claim 1"] <= 0.1 and none["claim 2"] <= 0.1 and none["covered, claim 1"] > 0.85
-    assert large["1, 2 and 3"] > 0.9 and large["true"]["claim 1"] == 0.5
+    assert large["2, 3 and 4"] > 0.9 and large["true"]["claim 1"] == 0.5
 
 
 # --- the real commands with a process pool, an invented game and an invented model -----------------------------------------
@@ -775,9 +1010,10 @@ def test_the_whole_run_with_processes_errors_restarts_and_replay(tmp_path):
     threading.Thread(target=server.serve_forever, daemon=True).start()
     info, digests, driver = tmp_path / "server.json", tmp_path / "digests.json", tmp_path / "driver.py"
     pins = W.MODELS[NINE]
-    info.write_text(json.dumps({"model": NINE, "revision": pins["revision"], "sha256": pins["sha256"], "gpu_id": "1",
-                                "gpu": f"{CARD_LINE}\n{CARD_LINE}", "args": W.server_args(NINE), "versions": {}}))
     driver.write_text(DRIVER)
+    info.write_text(json.dumps({"model": NINE, "revision": pins["revision"], "sha256": pins["sha256"], "gpu_id": "1",
+                                "gpu": f"{CARD_LINE}\n{CARD_LINE}", "args": W.server_args(NINE), "versions": {},
+                                "text_files": {"tokenizer.json": W.R.sha256(str(driver))}}))
     env = {**os.environ, "PYTHONPATH": str(lib), "LADDER_VLLM": f"http://127.0.0.1:{server.server_port}",
            "LADDER_MODEL": NINE, "LADDER_SERVER_INFO": str(info), "LADDER_EQUIV": str(tmp_path / "equiv.json"),
            "TEST_DIGESTS": str(digests), "PYTHONDONTWRITEBYTECODE": "1"}
@@ -793,13 +1029,13 @@ def test_the_whole_run_with_processes_errors_restarts_and_replay(tmp_path):
         for t in W.C.units():
             h.update(W.R.sha256(str(data / t / "game.tw-pddl")).encode())
         return h.hexdigest()
-    d = {"FILES_SHA256": files_digest()}
+    d = {"FILES_SHA256": files_digest(), "TEST_GAMES": 3}
     digests.write_text(json.dumps(d))
     cli("invent-archive", data, "archive.jsonl")
     cli("equiv", "--records", "archive.jsonl", "--data-root", data, "--tokenizer", driver, "--out", "equiv.json", code=1)
     d["ARCHIVE_SHA256"] = W.R.sha256(str(tmp_path / "archive.jsonl"))
     digests.write_text(json.dumps(d))
-    cli("batch", "--out", "batch.jsonl", "--test-games", "3")
+    cli("batch", "--out", "batch.jsonl", "--test")
     assert "Error" in cli("card", "--batch", "batch.jsonl", "--out", "card.json", "--parallel", 2, code=1)  # no check yet
     cli("equiv", "--records", "archive.jsonl", "--data-root", data, "--tokenizer", driver, "--out", "equiv.json")
     doc = json.loads((tmp_path / "equiv.json").read_text())
@@ -807,7 +1043,7 @@ def test_the_whole_run_with_processes_errors_restarts_and_replay(tmp_path):
     cli("card", "--batch", "batch.jsonl", "--out", "card.json", "--parallel", 2)
 
     jobs = [json.loads(x) for x in (tmp_path / "batch.jsonl").read_text().splitlines()]
-    twice, always, fine = list(dict.fromkeys(j["task"] for j in jobs))
+    fine, twice, always = list(dict.fromkeys(j["task"] for j in jobs))
     (data / twice / "game.tw-pddl.crashes").write_text("2")
     (data / always / "game.tw-pddl.crashes").write_text("999")
     run = ("run", "--batch", "batch.jsonl", "--card", "card.json", "--data-root", data, "--out", "r.jsonl")
@@ -833,8 +1069,11 @@ def test_the_whole_run_with_processes_errors_restarts_and_replay(tmp_path):
     assert "16/16 episodes reproduce" in out and "16/16 episodes were sent the planned prompts" in out
     assert "nothing to replay" in cli("replay", "--records", "empty.jsonl", "--data-root", data, code=1)
 
-    one = [j for j in jobs if j["task"] == fine]                 # a server that is gone uses up no try
-    write(tmp_path / "one.jsonl", one)
+    d["TEST_GAMES"] = 1                                          # a server that is gone uses up no try
+    digests.write_text(json.dumps(d))
+    cli("batch", "--out", "one.jsonl", "--test")
+    one = [json.loads(x) for x in (tmp_path / "one.jsonl").read_text().splitlines()]
+    assert {j["task"] for j in one} == {fine}
     cli("card", "--batch", "one.jsonl", "--out", "one.json", "--parallel", 2)
     again = ("run", "--batch", "one.jsonl", "--card", "one.json", "--data-root", data, "--parallel", 2)
     write(tmp_path / "s.jsonl.errors.jsonl", [])

@@ -40,6 +40,7 @@ import random
 import re
 import sys
 import time
+import urllib.error
 from multiprocessing import get_context
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -53,7 +54,7 @@ V, R, A = C.V, C.R, C.A
 PROGRAM = "goal-wording-v1"
 ARMS = ("none", "placebo", "type_rule", "retrieved_task")
 WORDINGS = {"n": "named action", "a": "adjective"}
-REPEATS, TEST = 3, 9                      # repeat 9: the technical test, thrown away, refused by the analysis
+REPEATS, TEST, TEST_GAMES = 3, 9, 2                    # repeat 9: the technical test, thrown away, refused by the analysis
 CONFIRM_SHA256 = "622e1182a43c80215861d99628abfa9714c55a6f8c5911cd28894d1319abd372"
 MODELS, GAMES_SHA256 = C.MODELS, C.GAMES_SHA256
 PROMPT_SETTINGS = {"history_length": 50, "k": 2, "obs_chars_in_memory": 240, "format_reminder": True}
@@ -85,7 +86,9 @@ def check_server(server: dict, model: str) -> None:
 INFO_MAX_AGE_S = 3600                     # LADDER_SERVER_INFO has to be written again before every start
 # 274 episodes of confirm-v1 with Qwen3-4B: the 137 games, repeat 1, without memory and with walkthroughs
 ARCHIVE_SHA256, ARCHIVE_ARMS = "03fee67bb167831619bfd81ac9d49a607f7312fbf370e251b9abf8c6c985c6c2", ("none", "retrieved_task")
-FROZEN_FILES = ("WORDING_PLAN.md", "src/wording_analysis.py", "src/confirm_analysis.py")     # their digests: in the card
+FROZEN_FILES = ("WORDING_PLAN.md", "src/wording_analysis.py", "src/confirm_analysis.py",
+                "../../alfworld_cpu/failure_tags.py")                         # their digests: in the card
+MAX_LENGTH_DIFF = 0.03                    # filler and card against the walkthroughs; below 0.01 in the earlier run
 TASK_LINE = "Your task is to: "
 VERB_TO_ADJECTIVE = {"clean": "clean", "heat": "hot", "cool": "cool"}
 ADJECTIVE_TO_VERB = {v: k for k, v in VERB_TO_ADJECTIVE.items()}
@@ -251,7 +254,32 @@ class Reworded:
 
 _NOW: dict = {}
 _SELECT, _EPISODE, _CHAT = R.select, V.episode, A.chat
-_SERVER_FAULTS = (OSError, http.client.HTTPException, A.ServerError)      # the token counter asks the server
+# the token counter asks the server; a missing file is not among these
+_SERVER_FAULTS = (urllib.error.URLError, http.client.HTTPException, ConnectionError, TimeoutError, A.ServerError)
+_PLANNED: dict = {}                       # game -> arm -> digest of the memory text that `equiv` built (check_equiv)
+
+
+def instrument_part(f):
+    """Whatever goes wrong while the goal, the memory or the prompt is built or checked is an instrument error."""
+    @functools.wraps(f)
+    def g(*args):
+        try:
+            return f(*args)
+        except InstrumentError:
+            raise
+        except Exception as e:
+            raise InstrumentError(f"{f.__name__}: {e!r}") from e
+    return g
+
+
+@instrument_part
+def _checked(task: str, arm: str, sel: dict) -> dict:
+    sources, texts = planned_text(task, arm)
+    digest = sha(sel["suffix"])
+    if sel["sources"] != sources or digest not in texts or (_PLANNED and _PLANNED[task][arm] != digest):
+        raise InstrumentError(f"{arm} shows another text than planned")
+    sel["metrics"]["suffix_sha256"] = digest
+    return sel
 
 
 def select(task: str, goal: str, arm: str, seed: int, mode: str) -> dict:
@@ -265,11 +293,7 @@ def select(task: str, goal: str, arm: str, seed: int, mode: str) -> dict:
         raise
     except Exception as e:
         raise InstrumentError(f"no memory text for {arm}: {e!r}") from e
-    sources, texts = planned_text(task, arm)
-    if sel["sources"] != sources or sha(sel["suffix"]) not in texts:
-        raise InstrumentError(f"{arm} shows another text than planned")
-    sel["metrics"]["suffix_sha256"] = sha(sel["suffix"])
-    _NOW["suffix"] = sel["suffix"]
+    _NOW["suffix"] = _checked(task, arm, sel)["suffix"]
     return sel
 
 
@@ -285,9 +309,14 @@ def check_prompt(prompt: str, shown: str, other: str, suffix: str, said: list) -
     return head.count(TASK_LINE + shown)
 
 
-def chat(prompt: str, seed: int) -> tuple:
+@instrument_part
+def _note_prompt(prompt: str) -> None:
     _NOW["mentions"] = check_prompt(prompt, _NOW["shown"], _NOW["other"], _NOW["suffix"], _NOW["env"].said)
     _NOW["prompts"].update(sha(prompt).encode())
+
+
+def chat(prompt: str, seed: int) -> tuple:
+    _note_prompt(prompt)
     return _CHAT(prompt, seed)
 
 
@@ -313,6 +342,8 @@ def _play(job: dict) -> dict:
                               goal_lines_in_last_prompt=_NOW["mentions"], prompts_sha256=_NOW["prompts"].hexdigest())
     elif rec["error"].startswith("InstrumentError("):
         rec["kind"] = "instrument"
+    elif "HTTPError 400" in rec["error"]:                            # the server refused the prompt, e.g. too long
+        rec["kind"] = "http_400"
     return rec
 
 
@@ -325,8 +356,19 @@ def episode(job: dict) -> dict:
         return {**{k: job[k] for k in ("unit", "arm", "seed")}, "error": repr(e)[:300], "kind": "instrument"}
 
 
-def instrument_errors(out: str) -> list:
-    return [e for e in V.read_jsonl(out + ".errors.jsonl") if e.get("kind") == "instrument"]
+def mark_instrument_error(out: str, what: str) -> None:
+    """Written at once and never removed by this code: `run`, `technical` and `report` refuse as long as it exists."""
+    with open(out + ".INSTRUMENT", "a", encoding="utf-8") as f:
+        f.write(what + "\n")
+        f.flush()
+        os.fsync(f.fileno())
+
+
+def instrument_error(out: str) -> str | None:
+    """The first instrument error of a run, from its marker or from its log."""
+    if os.path.exists(out + ".INSTRUMENT"):
+        return open(out + ".INSTRUMENT", encoding="utf-8").readline().strip() or "marked, without a reason"
+    return next((e["error"] for e in V.read_jsonl(out + ".errors.jsonl") if e.get("kind") == "instrument"), None)
 
 
 _RUN_JOBS = V.run_jobs
@@ -337,6 +379,7 @@ def run_jobs(submit, todo: list, out: str, parallel: int, *more) -> tuple:
     def watched(job, callback):
         def seen(r):
             if r.get("kind") == "instrument":
+                mark_instrument_error(out, f"{r['unit']} {r['arm']}: {r['error']}")
                 with open(out + ".STOP", "a", encoding="utf-8") as f:
                     f.write(f"instrument error in {r['unit']} {r['arm']}: {r['error']}\n")
             callback(r)
@@ -360,14 +403,15 @@ def jobs_for(tasks: list, arms: list = ARMS, repeats=range(1, REPEATS + 1)) -> l
     return out
 
 
+def test_jobs() -> list:
+    """The technical test: the first games of the order as repeat 9, never part of the result."""
+    return jobs_for(units(), repeats=(TEST,))[: TEST_GAMES * len(WORDINGS) * len(ARMS)]
+
+
 def check_jobs(jobs: list) -> None:
-    seen = set()
-    for j in jobs:
-        if V.key(j) in seen:
-            raise ValueError(f"duplicate job {V.key(j)}")
-        seen.add(V.key(j))
-        if j["arm"] not in ARMS or j["seed"] != 0 or j["task"] not in games() or split(j["unit"])[2] != j["task"]:
-            raise ValueError(f"jobs run {ARMS} on the clean, heat and cool games only: {j}")
+    """Only the whole list of the plan or the whole technical test, in their order."""
+    if jobs not in (jobs_for(units()), test_jobs()):
+        raise ValueError("the batch is neither the whole list of the plan nor the technical test: write it again")
 
 
 _CHECK, _CARD = V.check_instrument, V.make_card
@@ -399,10 +443,14 @@ def check_equiv(doc: dict, runner: str) -> dict:
     """The result of `equiv` that a run may rest on; what of it goes into the card."""
     want = {"program": PROGRAM, "runner": runner, "ok": True, "problems": [], "archive_sha256": ARCHIVE_SHA256,
             "games": len(games()), "episodes": len(games()) * len(ARCHIVE_ARMS), "environment": environment()}
+    texts = doc.get("texts") or {}
     wrong = {k: doc.get(k) for k, v in want.items() if doc.get(k) != v}
     if wrong:
         raise ValueError(f"the check of the games (`equiv`) does not cover this run: {str(wrong)[:300]}")
-    return want
+    if set(texts) != set(games()) or any(set(x) != set(ARMS) for x in texts.values()):
+        raise ValueError("`equiv` did not note the memory text of every game and condition")
+    _PLANNED.update(texts)
+    return {**want, "texts": texts, "tokenizer_sha256": doc["tokenizer_sha256"]}
 
 
 def make_card(a, runner: str) -> dict:
@@ -417,16 +465,16 @@ def make_card(a, runner: str) -> dict:
         raise ValueError("LADDER_EQUIV must name the file that `equiv` wrote on this machine")
     card = _CARD(a, runner)
     check_server(card["server"], model)
-    if a.parallel != PARALLEL[model] and not all(split(j["unit"])[0] == TEST for j in V.read_jsonl(a.batch)):
+    jobs = V.read_jsonl(a.batch)
+    check_jobs(jobs)
+    if a.parallel != PARALLEL[model] and jobs != test_jobs():
         raise ValueError(f"the plan fixes --parallel {PARALLEL[model]}")
-    root = (card["weights"] or {}).get("root")
-    text_files = ("tokenizer.json", "tokenizer_config.json", "chat_template.jinja", "generation_config.json")
-    files = {x: R.sha256(os.path.join(root, x)) for x in text_files if root and os.path.exists(os.path.join(root, x))}
-    equiv = json.load(open(os.environ["LADDER_EQUIV"], encoding="utf-8"))
-    if files.get("tokenizer.json", equiv["tokenizer_sha256"]) != equiv["tokenizer_sha256"]:
-        raise ValueError("`equiv` was run with the tokenizer of another model")
+    equiv = check_equiv(json.load(open(os.environ["LADDER_EQUIV"], encoding="utf-8")), runner)
+    files = json.load(open(path, encoding="utf-8")).get("text_files") or {}      # from the folder the server loaded
+    if files.get("tokenizer.json") != equiv["tokenizer_sha256"]:
+        raise ValueError("the server uses another tokenizer than `equiv` did, or LADDER_SERVER_INFO does not name it")
     return {**card, "wording_agent_sha256": R.sha256(os.path.abspath(__file__)), "prompt_settings": now,
-            "frozen_files": frozen_files(), "equiv": check_equiv(equiv, runner), "text_files_sha256": files}
+            "frozen_files": frozen_files(), "equiv": equiv, "text_files_sha256": files}
 
 
 def check_card(a, runner: str) -> None:
@@ -439,9 +487,9 @@ def check_card(a, runner: str) -> None:
 
 def cmd_run(a) -> int:
     def broken():
-        bad = instrument_errors(a.out)
+        bad = instrument_error(a.out)
         if bad:
-            print(f"INSTRUMENT ERROR, {len(bad)} in {a.out}.errors.jsonl, the first: {bad[0]['error']}\n"
+            print(f"INSTRUMENT ERROR, the first: {bad}\n"
                   "This run is over. Repair the code, check it again with `equiv`, and start a new run.", flush=True)
         return bool(bad)
     if broken():
@@ -466,33 +514,55 @@ def first_view(obs: str) -> str:
     return tail if "Your task is to" in tail else obs
 
 
-STAGES = ("took_object", "action_offered", "action_tried", "action_done", "put_down_untreated", "put_down_treated")
+# "after its action": the game had reported the action for this very object earlier. Whether the object is still in that
+# state, or was from the start, the text does not tell.
+STAGES = ("took_object", "action_offered", "action_tried", "action_done", "put_down_without_seen_action",
+          "put_down_after_seen_action")
+KINDS = ("take", "action", "put")
+
+
+def seen(task: str, obs: str) -> tuple | None:
+    """What the game reports about an object of the goal's kind: (one of KINDS, its number), or None."""
+    _, verb, obj, dest = parse_goal(games()[task]["goal"])
+    o = " ".join(obs.lower().split())
+    for kind, pattern in zip(KINDS, (rf"you pick up the {obj} (\d+)", rf"you {verb} the {obj} (\d+)",
+                                     rf"you (?:move|put) the {obj} (\d+) (?:to|in|on|in/on) the {dest} \d+")):
+        m = re.search(pattern, o)
+        if m:
+            return kind, m[1]
+    return None
+
+
+def asked(task: str, action: str) -> str | None:
+    """Which of KINDS this action asks for, with an object and a place of the goal's kind; None for any other."""
+    _, verb, obj, dest = parse_goal(games()[task]["goal"])
+    for kind, pattern in zip(KINDS, (rf"take {obj} \d+ from .+", rf"{verb} {obj} \d+ with .+",
+                                     rf"(?:move|put) {obj} \d+ (?:to|in|on|in/on) {dest} \d+")):
+        if re.fullmatch(pattern, action.lower().strip()):
+            return kind
+    return None
 
 
 def stages(task: str) -> tuple:
-    """(steps, look): `look(step, action, offered, observation)` notes the first step at which an object of the
-    goal's kind was taken, its action was offered, tried and done, and at which one was put into a place of the goal's
-    kind before and after its action. Read from the game's answers, not from the agent's words."""
-    _, verb, obj, dest = parse_goal(games()[task]["goal"])
+    """(steps, look): `look(step, action, offered, observation)` notes the first step at which each of STAGES was
+    reached, read from the game's answers, not from the agent's words."""
     first, treated = dict.fromkeys(STAGES), set()
 
     def look(n, action, offered, obs):
         def note(k):
             first[k] = first[k] or n
-        o = " ".join(obs.lower().split())
-        if re.search(rf"you pick up the {obj} \d+", o):
-            note("took_object")
-        if any(x.startswith(f"{verb} {obj} ") for x in offered):
+        if any(asked(task, x) == "action" for x in offered):
             note("action_offered")
-        if action.lower().startswith(f"{verb} {obj} "):
+        if asked(task, action) == "action":
             note("action_tried")
-        m = re.search(rf"you {verb} the {obj} (\d+)", o)
-        if m:
-            treated.add(m[1])
+        kind, number = seen(task, obs) or (None, None)
+        if kind == "take":
+            note("took_object")
+        elif kind == "action":
+            treated.add(number)
             note("action_done")
-        m = re.search(rf"you (?:move|put) the {obj} (\d+) (?:to|in|on|in/on) the {dest} \d+", o)
-        if m:
-            note("put_down_treated" if m[1] in treated else "put_down_untreated")
+        elif kind == "put":
+            note("put_down_after_seen_action" if number in treated else "put_down_without_seen_action")
     return first, look
 
 
@@ -532,13 +602,29 @@ def replay_one(job: tuple) -> dict:
             "prompts_ok": suffix is not None and prompts.hexdigest() == m["prompts_sha256"]}
 
 
+def replay_all(a) -> int:
+    """The replay of relevance_agent.py with one episode at a time per worker: a game leaves 35 MB behind, and there
+    each worker takes four at once before it is replaced."""
+    with get_context("fork").Pool(a.workers, maxtasksperchild=V.EPISODES_PER_WORKER) as p:
+        res = p.map(replay_one, [(a.data_root, r) for r in V.read_jsonl(a.records)], chunksize=1)
+    with open(a.records + ".replay.jsonl", "w", encoding="utf-8", newline="\n") as f:
+        f.writelines(json.dumps(x) + "\n" for x in res)
+    good = sum(x["ok"] for x in res)
+    print(f"{good}/{len(res)} episodes reproduce won, won_step and steps")
+    return 0 if good == len(res) else 1
+
+
 def cmd_replay(a) -> int:
     recs = V.read_jsonl(a.records)
     if not recs:
         sys.exit(f"nothing to replay in {a.records}")
     load_instrument()
     code = _REPLAY(a)
-    wrong = sum(not x["prompts_ok"] for x in V.read_jsonl(a.records + ".replay.jsonl"))
+    bad = [x for x in V.read_jsonl(a.records + ".replay.jsonl") if not x["prompts_ok"]]
+    wrong = len(bad)
+    if bad:
+        mark_instrument_error(a.records, f"replay: {wrong} episodes were sent other prompts than planned, the first: "
+                                         f"{bad[0]['unit']} {bad[0]['arm']} {bad[0].get('problem', '')}")
     print(f"{len(recs) - wrong}/{len(recs)} episodes were sent the planned prompts")
     return 1 if wrong else code
 
@@ -563,7 +649,7 @@ def equiv_one(job: tuple) -> dict:
     in both wordings. Apart from the goal line all three must show the same."""
     root, task, recs = job
     own, problems = games()[task]["goal"], []
-    lengths, tokens = {}, []
+    lengths, tokens, parser = {}, [], collections.Counter()
 
     def check(right, what):
         if not right:
@@ -576,6 +662,7 @@ def equiv_one(job: tuple) -> dict:
             sel = select(task, _NOW["shown"], arm, 0, FIXED["prompt"])
             check(texts.setdefault(arm, sel["suffix"]) == sel["suffix"], f"{arm} differs between the wordings")
             lengths[arm] = sel["metrics"]["block_length_diff"]
+        check(abs(lengths[arm] or 0) <= MAX_LENGTH_DIFF, f"the length of {arm} differs by {lengths[arm]}")
     for r in recs:
         m = r["metrics"]
         envs = {"raw": open_game(root, task, m["max_steps"])}
@@ -587,6 +674,9 @@ def equiv_one(job: tuple) -> dict:
         try:
             view = {k: e.reset() for k, e in envs.items()}
             check(view["raw"][0] == view[parse_goal(own)[0]][0], "the own wording is not the raw text")
+            check(len({(plain(k, v[0]), tuple(v[1]["admissible_commands"])) for k, v in view.items()}) == 1,
+                  "the games differ at the start")
+            first, look = stages(task)
             cur, info = {k: first_view(v[0]) for k, v in view.items()}, {k: v[1] for k, v in view.items()}
             hist, won_step, done, n = {k: [] for k in envs}, None, {"raw": False}, 0
             for act in r["actions"]:
@@ -599,8 +689,12 @@ def equiv_one(job: tuple) -> dict:
                     check_prompt(p[w], goal[w], goal["a" if w == "n" else "n"], texts[r["arm"]], envs[w].said)
                 if n in (0, len(r["actions"]) - 1):
                     tokens.append(A.count_tokens(p["n"]) - A.count_tokens(p["a"]))
+                kind, offered = asked(task, act), info["raw"]["admissible_commands"]
                 out = {k: e.step(act) for k, e in envs.items()}
                 n += 1
+                look(n, act, offered, out["raw"][0])
+                if kind and act in offered:                         # how well the steps on the way are read
+                    parser[f"{kind}: {'read' if (seen(task, out['raw'][0]) or [''])[0] == kind else 'not read'}"] += 1
                 same = {(o[0], bool(o[2]), bool(o[3]["won"]), tuple(o[3]["admissible_commands"])) for o in out.values()}
                 check(len(same) == 1, f"the games differ after step {n}")
                 for k, o in out.items():
@@ -612,12 +706,16 @@ def equiv_one(job: tuple) -> dict:
                     break
             check(won_step == m["won_step"] and n == m["steps"] == len(r["actions"]) and
                   (done["raw"] or n == m["max_steps"]), "the archived episode does not replay to the same result")
+            if won_step:
+                parser["wins"] += 1
+                parser["wins with the object put down after a seen action"] += bool(first["put_down_after_seen_action"])
         except InstrumentError as e:
             check(False, repr(e))
         finally:
             for e in envs.values():
                 e.close()
     return {"task": task, "episodes": len(recs), "problems": problems[:5], "lengths": lengths,
+            "texts": {x: sha(t) for x, t in texts.items()}, "parser": dict(parser),
             "goal_tokens_named_minus_adjective": tokens}
 
 
@@ -634,35 +732,35 @@ def cmd_equiv(a) -> int:
     by = collections.defaultdict(list)
     for r in V.read_jsonl(a.records):
         by[r["unit"].split("~", 1)[1]].append(r)
-    with get_context("fork").Pool(a.workers, maxtasksperchild=V.EPISODES_PER_WORKER) as p:
+    with get_context("fork").Pool(a.workers, maxtasksperchild=3) as p:          # six games are opened per task
         res = p.map(equiv_one, [(a.data_root, t, by[t]) for t in units()], chunksize=1)
     problems = [x for r in res for x in r["problems"]]
     out = {"program": PROGRAM, "runner": runner, "ok": not problems, "problems": problems[:50],
            "archive_sha256": R.sha256(a.records), "games": len(res), "episodes": sum(r["episodes"] for r in res),
            "environment": environment(), "tokenizer_sha256": R.sha256(a.tokenizer),
+           "texts": {r["task"]: r["texts"] for r in res},
+           "actions_on_the_object_read_from_the_text": dict(sorted(sum((collections.Counter(r["parser"]) for r in res),
+                                                                       collections.Counter()).items())),
            "largest_length_difference": {x: max(abs(r["lengths"][x]) for r in res) for x in ("placebo", "type_rule")},
            "prompt_tokens_named_minus_adjective": dict(sorted(collections.Counter(
                x for r in res for x in r["goal_tokens_named_minus_adjective"]).items()))}
     with open(a.out, "w", encoding="utf-8", newline="\n") as f:
         json.dump(out, f, indent=1)
-    print(json.dumps(out, indent=1))
+    print(json.dumps({k: v for k, v in out.items() if k != "texts"}, indent=1))
     return 0 if out["ok"] else 1
 
 
 # confirm_agent.py, relevance_agent.py and rule_agent.py look these up when they run, in this private copy only
 _REPLAY, _RUN, _CHECK_CARD = V.cmd_replay, V.cmd_run, V.check_card
-R.select, A.chat = select, chat
+R.select, A.chat, R.base_prompt = select, chat, instrument_part(R.base_prompt)
 V.PROGRAM, V.ALL_ARMS, V.episode, V.run_jobs = PROGRAM, ARMS, episode, run_jobs
 V.check_jobs, V.check_instrument, V.make_card, V.check_card = check_jobs, check_instrument, make_card, check_card
+C._REPLAY = replay_all                    # confirm_agent.py calls it and adds the digests of the records
 V.replay_one, V.cmd_replay, V.cmd_run = replay_one, cmd_replay, cmd_run
 
 
 def cmd_batch(a) -> int:
-    jobs = jobs_for(units())
-    if a.test_games is not None:
-        if not 1 <= a.test_games <= len(units()):
-            sys.exit(f"--test-games must be 1 to {len(units())}")
-        jobs = jobs_for(units(), repeats=(TEST,))[: a.test_games * len(WORDINGS) * len(ARMS)]
+    jobs = test_jobs() if a.test else jobs_for(units())
     with open(a.out, "w", encoding="utf-8", newline="\n") as f:
         f.write(C.batch_text(jobs))
     print(f"{len(jobs)} jobs -> {a.out}, sha256 {R.sha256(a.out)}")
@@ -677,7 +775,7 @@ def main(argv=None) -> int:
         ap = argparse.ArgumentParser(description="the same game in two wordings of its goal")
         s = ap.add_subparsers(dest="cmd", required=True).add_parser("batch")
         s.add_argument("--out", required=True)
-        s.add_argument("--test-games", type=int, help="technical test: N games as repeat 9, never part of the result")
+        s.add_argument("--test", action="store_true", help="the technical test, never part of the result")
         return cmd_batch(ap.parse_args(argv))
     if argv and argv[0] in ("archive", "equiv"):
         ap = argparse.ArgumentParser(description="recorded episodes in both wordings, without a model")

@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 
 def _load(name: str, file: str):
-    spec = importlib.util.spec_from_file_location(name, os.path.join(HERE, file))
+    spec = importlib.util.spec_from_file_location(name, os.path.join(HERE, *file.split("/")))
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
@@ -32,6 +32,7 @@ def _load(name: str, file: str):
 
 F = _load("wording_confirm_analysis", "confirm_analysis.py")      # `contrast` and `room` of the earlier plan
 W = _load("wording_agent_for_analysis", "wording_agent.py")
+TAGS = _load("failure_tags_for_wording", "../../../alfworld_cpu/failure_tags.py")       # the tags of our first report
 CELLS = tuple((w, x) for w in W.WORDINGS for x in W.ARMS)
 ALPHA = 0.05 / 2                                                  # two claims, tested together, each model alone
 FULL_GAMES = 133                                                  # a repeat counts from 97% of the 137 games
@@ -71,15 +72,29 @@ THEN = (("3. walkthroughs raise the wins over no memory under the adjective, 50 
 _C1 = {YES: "The wording changes the result: the named action wins more often.",
        OPEN: "An effect of the wording without memory is not shown.",
        NO: "The wording changes the result against our expectation: the adjective wins more often."}
-_C2 = {YES: "The effect of the walkthroughs is more positive under the adjective.",
-       OPEN: "Whether the walkthroughs work differently under the two wordings is not shown.",
-       NO: "The effect of the walkthroughs is more positive under the named action, against our expectation."}
+_C2 = {YES: "In percentage points of games won, the effect of the walkthroughs is more positive under the adjective than "
+            "under the named action.",
+       OPEN: "In percentage points of games won, it is not shown that the walkthroughs work differently under the two "
+             "wordings.",
+       NO: "In percentage points of games won, the effect of the walkthroughs is more positive under the named action "
+           "than under the adjective, against our expectation."}
 DECISION = {(one, two): f"{_C1[one]} {_C2[two]}" for one in _C1 for two in _C2}
-NO_VERDICT = "No verdict: too few complete games."
-SAVES = {YES: "The walkthroughs save more games where the goal leaves the action unsaid.",
-         None: "It is not shown that the walkthroughs save games under the adjective; only the difference between their effects is."}
-CONTENT = {YES: "This is due to what the walkthroughs say, not to the added text.",
-           None: "It is not shown that this is due to what the walkthroughs say; added text may do it too."}
+FEW_GAMES, FEW_ROOMS, NO_SPREAD = "too few complete games", "too few rooms", "every game has the same value"
+NO_VERDICT = "No verdict on claim {}: {}."
+SAVES = {YES: "Under the adjective, the walkthroughs win more games than no memory.",
+         None: "It is not shown that the walkthroughs win more games than no memory under the adjective; only the "
+               "difference between their effects is shown."}
+CONTENT = {YES: "The walkthroughs also win more often than filler of about the same length under the adjective, and their "
+                "lead over filler is larger there.",
+           None: "It is not shown that they do better than filler of the same length; added text may do it too."}
+
+# always next to claim 2, because points of games won depend on where a wording starts
+ROOM = ("Without memory {} of the games are won under the named action and {} under the adjective; the wording that starts "
+        "higher has less room to gain points. Of the games lost without memory, the walkthroughs save {} (net) under the "
+        "named action and {} (net) under the adjective.")
+CARD = ("If the card closes the gap between the wordings about as far as the walkthroughs do, this speaks for the "
+        "missing piece being just that step. This is a description, not a tested claim, and a difference that is not "
+        "shown does not mean that the two are equal.")
 
 DESCRIBED = tuple((name, f, lim) for lim in (20, 50) for name, f in (
     *((f"named - adjective, {x}", lambda c, x=x: wording_effect(c, x)) for x in W.ARMS),
@@ -88,7 +103,7 @@ DESCRIBED = tuple((name, f, lim) for lim in (20, 50) for name, f in (
                       ("type_rule", "none"), ("type_rule", "placebo"), ("placebo", "none")) for w in W.WORDINGS),
     *((f"({x} - {base}), adjective minus named", lambda c, x=x, base=base: extra_gain(c, base, x))
       for x, base in (("retrieved_task", "none"), ("retrieved_task", "placebo"), ("retrieved_task", "type_rule"),
-                      ("type_rule", "none"), ("type_rule", "placebo")))))
+                      ("type_rule", "none"), ("type_rule", "placebo"), ("placebo", "none")))))
 
 
 # --- intervals --------------------------------------------------------------------------------------------------------
@@ -101,12 +116,12 @@ def contrast(tab: dict, f, alpha: float) -> dict:
     rooms = collections.Counter(F.room(t) for t in d)
     out.update(rooms=len(rooms), better=sum(v > 0 for v in d.values()), worse=sum(v < 0 for v in d.values()))
     if len(rooms) < MIN_ROOMS or len(set(d.values())) < 2:
-        out.update(ci=None, sign=0, no_interval="fewer than 11 rooms" if len(rooms) < MIN_ROOMS else "no spread")
+        out.update(ci=None, sign=0, no_interval=FEW_ROOMS if len(rooms) < MIN_ROOMS else NO_SPREAD)
     return out
 
 
 def details(tab: dict, f, alpha: float, missing: int, largest: int) -> dict:
-    """For a claim: both standard errors, the weight of single rooms, and the worst case for the games left out."""
+    """For a claim: both standard errors, the weight of single rooms, and the range for the games left out."""
     d = {t: float(f(c)) for t, c in tab.items()}
     n, rooms = len(d), collections.defaultdict(float)
     if n < 2:
@@ -122,20 +137,26 @@ def details(tab: dict, f, alpha: float, missing: int, largest: int) -> dict:
             "without_one_room": {"smallest": min(x["diff"] for x in without), "largest": max(x["diff"] for x in without),
                                  "signs": sorted({x["sign"] for x in without})} if k > 1 else None,
             "games_left_out": missing,
-            "if_all_games_left_out_went_against": round((sum(d.values()) - missing * largest) / (n + missing), 4)}
+            "mean_whatever_the_games_left_out_gave": [round((sum(d.values()) + sign * missing * largest) / (n + missing), 4)
+                                                      for sign in (-1, 1)]}
+
+
+def why_none(c: dict) -> str | None:
+    """Why there is no verdict on a claim; None if there is one."""
+    return FEW_GAMES if c["n"] < MIN_GAMES else c.get("no_interval")
 
 
 def verdict(c: dict) -> str:
-    if c["ci"] is None or c["n"] < MIN_GAMES:
+    if why_none(c):
         return NONE
     return {1: YES, -1: NO, 0: OPEN}[c["sign"]]
 
 
-def reading(verdicts: list) -> str:
-    """The sentences of the plan for the verdicts of claims 1, 2, 3 and 4 of one model."""
+def reading(verdicts: list, why: tuple = (None, None)) -> str:
+    """The sentences of the plan for the verdicts of claims 1, 2, 3 and 4 of one model; `why`: no verdict on 1 or 2."""
     one, two, saves, content = verdicts
     if NONE in (one, two):
-        return NO_VERDICT
+        return " ".join(NO_VERDICT.format(i, w) for i, w in enumerate(why, 1) if w)
     out = DECISION[one, two]
     if two == YES:
         out += " " + SAVES[YES if saves == YES else None]
@@ -160,7 +181,7 @@ def boot(tab: dict, stats: dict, runs: int | None = None, seed: int = 1) -> dict
     out = {}
     for k, f in stats.items():
         v, d = f(whole), sorted(draws[k])
-        enough = v is not None and len(d) > 0.95 * runs and len(names) >= MIN_ROOMS
+        enough = v is not None and len(d) > 0.95 * runs and len(names) >= MIN_ROOMS and d[-1] - d[0] > 1e-9
         out[k] = {"value": None if v is None else round(v, 4),
                   "ci": [round(d[int(0.025 * len(d))], 4), round(d[int(0.975 * len(d)) - 1], 4)] if enough else None}
     return out
@@ -227,6 +248,8 @@ def check_card(card: dict) -> None:
     if done["ok"] is not True or done["archive_sha256"] != W.ARCHIVE_SHA256 or done["games"] != len(W.units()) \
             or done["runner"] != card["runner"]:
         raise ValueError("the card has no check of the games in both wordings")
+    if set(done["texts"]) != set(W.units()) or card["text_files_sha256"].get("tokenizer.json") != done["tokenizer_sha256"]:
+        raise ValueError("the card does not name the memory text of every game, or another tokenizer was used for it")
 
 
 def check_records(recs: list, card: dict, replay: list, errors: list = ()) -> None:
@@ -257,7 +280,8 @@ def check_records(recs: list, card: dict, replay: list, errors: list = ()) -> No
                 or not r["evidence"].startswith(f"goal: {W.goal_in(own, w)} | "):
             raise ValueError(f"the agent was shown another goal: {k}")
         sources, texts = W.planned_text(task, r["arm"])
-        if r["memory_sources"] != sources or m["suffix_sha256"] not in texts:
+        if r["memory_sources"] != sources or m["suffix_sha256"] not in texts \
+                or m["suffix_sha256"] != card["equiv"]["texts"][task][r["arm"]]:
             raise ValueError(f"the agent was shown another memory text than planned: {k}")
         text[task, r["arm"]].add(m["suffix_sha256"])
         ws = m["won_step"]
@@ -306,6 +330,25 @@ def won_within(limit: int):
     return lambda r: int(r["metrics"]["won_step"] is not None and r["metrics"]["won_step"] <= limit)
 
 
+def skipped_transform(limit: int):
+    """1 for an episode that is lost within `limit` steps and has the tag `skipped_transform` of failure_tags.py, used
+    as in section 7 of our first report: only the commands of these steps count, not what the game did with them."""
+    def f(r):
+        if won_within(limit)(r):
+            return 0
+        tags = TAGS.tag_failure(r["metrics"]["goal_shown"], r["actions"][:limit], None, step_limit=limit)
+        return int("skipped_transform" in tags)
+    return f
+
+
+def room_to_gain(tab: dict) -> str:
+    """The sentence that stands next to claim 2."""
+    m = {c: sum(x[c] for x in tab.values()) / len(tab) for c in CELLS}
+    start = [m[w, "none"] for w in "na"]
+    saved = [None if p == 1 else (m[w, "retrieved_task"] - p) / (1 - p) for w, p in zip("na", start)]
+    return ROOM.format(*("an undefined share" if x is None else f"{100 * float(x):.1f}%" for x in start + saved))
+
+
 def means(tab: dict) -> dict:
     """None, not 0, where there is no game."""
     return {f"{W.WORDINGS[w]}, {x}": round(float(sum(c[w, x] for c in tab.values()) / len(tab)), 4) if tab else None
@@ -341,8 +384,9 @@ def groups() -> dict:
             "the shown walkthroughs state both goals": lambda t: W.same_goal_shown(t) == "na",
             "both walkthroughs written with the named action": lambda t: W.wording_of_examples(t) == "nn",
             "both walkthroughs written with the adjective": lambda t: W.wording_of_examples(t) == "aa",
-            "heating (the word changes: heat, hot)": lambda t: own(t)[1] == "heat",
-            "cleaning and cooling (the word stays)": lambda t: own(t)[1] != "heat",
+            "heating (heat, hot: only the named action uses the verb of the game's command)": lambda t: own(t)[1] == "heat",
+            "cleaning (the same word in both)": lambda t: own(t)[1] == "clean",
+            "cooling (the same word in both)": lambda t: own(t)[1] == "cool",
             "without games whose object starts in two places": lambda t: not meta[t]["two_places"]}
 
 
@@ -365,7 +409,11 @@ def analyse(recs: list, replay: list) -> dict:
             out["checks"] += [{"check": f"{name}; {g}",
                                **contrast({t: x for t, x in tabs[lim].items() if ok(t)}, f, 0.05)}
                               for g, ok in groups().items()]
-    out["what_we_write"] = reading([*verdicts[:3], YES if verdicts[3:] == [YES, YES] else None])
+    out["what_we_write"] = reading([*verdicts[:3], YES if verdicts[3:] == [YES, YES] else None],
+                                   tuple(why_none(c) for c in out["claims"][:2]))
+    if NONE not in verdicts[:2]:
+        out["what_we_write"] += " " + room_to_gain(tabs[50])
+    out["how_to_read_the_card"] = CARD
     if not n:
         return out
     out["described"] = [{"what": name, "steps": lim, **contrast(tabs[lim], f, 0.05)} for name, f, lim in DESCRIBED]
@@ -382,6 +430,14 @@ def analyse(recs: list, replay: list) -> dict:
         t = table(recs, lambda r, k=k: int(step[r["unit"], r["arm"]][k] is not None), repeats)
         out["share_of_all_episodes_that_reached"][k] = {
             **means(t), "named - adjective, none": contrast(t, lambda c: wording_effect(c, "none"), 0.05)}
+    out["share_of_all_episodes_lost_after_a_skipped_transform"] = {}
+    for lim in tabs:
+        t = table(recs, skipped_transform(lim), repeats)
+        out["share_of_all_episodes_lost_after_a_skipped_transform"][f"{lim} steps"] = {
+            **means(t), "named - adjective, none": contrast(t, lambda c: wording_effect(c, "none"), 0.05),
+            **{f"{x} - {b}, {W.WORDINGS[w]}": contrast(t, lambda c, x=x, b=b, w=w: gain(c, w, b, x), 0.05)
+               for x, b in (("retrieved_task", "none"), ("type_rule", "none"), ("retrieved_task", "type_rule"))
+               for w in W.WORDINGS}}
     out["process"] = process(recs, set(tabs[50]), repeats)
     out["length_against_the_walkthroughs"] = {}
     for x in ("placebo", "type_rule"):
@@ -392,19 +448,21 @@ def analyse(recs: list, replay: list) -> dict:
 
 
 # --- chance to confirm ------------------------------------------------------------------------------------------------
-# share of wins: none n, none a, walkthroughs n, walkthroughs a, card n, card a
-SCENARIOS = (("no effect of the wording, memory +20", (.40, .40, .60, .60, .50, .50)),
-             ("+15 and +10", (.45, .30, .60, .55, .55, .45)),
-             ("+20 and +15", (.45, .25, .55, .50, .50, .40)),
-             ("the earlier gap, Qwen3.5-9B", (.50, .20, .77, .75, .65, .60)),
-             ("the earlier gap, Qwen3-4B", (.61, .11, .67, .52, .65, .40)))
+# share of wins: none n, none a, walkthroughs n, walkthroughs a, card n, card a, filler n, filler a
+SCENARIOS = (("no effect of the wording, walkthroughs +20", (.40, .40, .60, .60, .50, .50, .40, .40)),
+             ("+15 and +10", (.45, .30, .60, .55, .55, .45, .45, .30)),
+             ("+20 and +15", (.45, .25, .55, .50, .50, .40, .45, .25)),
+             ("+20 and +15, filler does half of it", (.45, .25, .55, .50, .50, .40, .475, .35)),
+             ("+20 and +15, filler does all of it", (.45, .25, .55, .50, .50, .40, .55, .50)),
+             ("the earlier gap, Qwen3.5-9B", (.50, .20, .77, .75, .65, .60, .45, .20)),
+             ("the earlier gap, Qwen3-4B", (.61, .11, .67, .52, .65, .40, .60, .12)))
 # spread on the logit scale (by game, by room): difficulty, wording, walkthroughs, card, walkthroughs x wording, card x
 # wording. Set so that the simulated gain of the walkthroughs varies between games as it did in confirm-v1 (standard
 # deviation 0.40 to 0.44 of the per-game gain within 50 steps); the spread of the wording itself is not known.
 SPREAD = {"hard": (1.4, 1.0), "wording": (1.2, 0.6), "walk": (2.4, 1.0), "card": (2.4, 1.0), "walk_a": (1.5, 0.7),
-          "card_a": (1.5, 0.7)}
+          "filler": (0.5, 0.3), "card_a": (1.5, 0.7)}
 PARTS = (("hard",), ("hard", "wording"), ("hard", "walk"), ("hard", "wording", "walk", "walk_a"), ("hard", "card"),
-         ("hard", "wording", "card", "card_a"))
+         ("hard", "wording", "card", "card_a"), ("hard", "filler"), ("hard", "wording", "filler"))
 
 
 def power(runs: int = 1000, seed: int = 1, scenarios=SCENARIOS, repeats=(3, 2, 1), games: int | None = None) -> list:
@@ -424,8 +482,9 @@ def power(runs: int = 1000, seed: int = 1, scenarios=SCENARIOS, repeats=(3, 2, 1
             lo, hi = (mid, hi) if sum(logistic(sd * d + mid) for d in z) / len(z) < target else (lo, mid)
         return lo
     keys = (("n", "none"), ("a", "none"), ("n", "retrieved_task"), ("a", "retrieved_task"), ("n", "type_rule"),
-            ("a", "type_rule"))
+            ("a", "type_rule"), ("n", "placebo"), ("a", "placebo"))
     tests = {"claim 1": (CLAIMS[0][1], ALPHA), "claim 2": (CLAIMS[1][1], ALPHA), "claim 3": (THEN[0][1], ALPHA),
+             "claim 4, level": (THEN[1][1], ALPHA), "claim 4, difference": (THEN[2][1], ALPHA),
              "walkthroughs - card, adjective": (lambda c: gain(c, "a", "type_rule"), 0.05),
              "card - none, adjective": (lambda c: gain(c, "a", "none", "type_rule"), 0.05)}
     for name, p in scenarios:
@@ -443,19 +502,59 @@ def power(runs: int = 1000, seed: int = 1, scenarios=SCENARIOS, repeats=(3, 2, 1
                 won[t] = [[rng.random() < x for x in q] for _ in range(max(repeats))]
             for rep in repeats:
                 tab = {t: {k: sum(v[i] for v in w[:rep]) / rep for i, k in enumerate(keys)} for t, w in won.items()}
-                c = {k: F.contrast({t: {"x": f(v), "y": 0.0} for t, v in tab.items()}, "x", "y", a)
-                     for k, (f, a) in tests.items()}
+                c = {k: contrast(tab, f, a) for k, (f, a) in tests.items()}
                 hit[rep].update(k for k, v in c.items() if v["sign"] == 1)
                 hit[rep]["1 and 2"] += c["claim 1"]["sign"] == c["claim 2"]["sign"] == 1
-                hit[rep]["1, 2 and 3"] += c["claim 1"]["sign"] == c["claim 2"]["sign"] == c["claim 3"]["sign"] == 1
+                chain = [c[k]["sign"] == 1 for k in ("claim 2", "claim 3", "claim 4, level", "claim 4, difference")]
+                hit[rep]["2 and 3"] += all(chain[:2])
+                hit[rep]["2, 3 and 4"] += all(chain)
                 for k in ("claim 1", "claim 2"):
                     lo, hi = c[k]["ci"]
                     hit[rep][f"covered, {k}"] += lo <= tests[k][0](truth) <= hi
         out += [{"scenario": name, "repeats": rep, "games": games or len(W.units()),
                  "true": {k: round(f(truth), 2) for k, (f, _) in tests.items()},
-                 **{k: round(hit[rep][k] / runs, 3) for k in (*tests, "1 and 2", "1, 2 and 3", "covered, claim 1",
+                 **{k: round(hit[rep][k] / runs, 3) for k in (*tests, "1 and 2", "2 and 3", "2, 3 and 4", "covered, claim 1",
                                                               "covered, claim 2")}} for rep in repeats]
     return out
+
+
+# Where each model started without memory, named action, and what the walkthroughs added there (earlier run); the smallest
+# claim 1 we expect (../WORDING_PLAN.md) is taken as true while claim 2 is varied.
+STARTS = {"Qwen3-4B": (.61, .06, .35), "Qwen3.5-9B": (.50, .27, .15)}
+
+
+def smallest(runs: int = 1000, share: float = 0.8, seed: int = 1) -> list:
+    """The smallest true difference, in whole points, that `share` of the simulated runs confirm; three repeats."""
+    out = []
+    for model, (start, help_n, claim1) in STARTS.items():
+        for claim in ("claim 1", "claim 2"):
+            def cells(d, claim=claim, start=start, help_n=help_n, claim1=claim1):
+                a = start - (d if claim == "claim 1" else claim1)
+                walk = a + help_n + (d if claim == "claim 2" else 0)
+                return (start, a, start + help_n, walk, start + help_n / 2, (a + walk) / 2, start, a)
+            lo, hi, found = 2, 30, {}
+            while hi - lo > 1:
+                mid = (lo + hi) // 2
+                found[mid] = power(runs, seed, ((model, cells(mid / 100)),), (3,))[0][claim]
+                lo, hi = (lo, mid) if found[mid] >= share else (mid, hi)
+            out.append({"model": model, "claim": claim, "smallest_points": hi, "confirmed": dict(sorted(found.items()))})
+    return out
+
+
+def read_run(records: str, card_path: str, changed: str | None = None) -> tuple:
+    """(records, card, replay, errors, changed files) of a run whose files belong together; ValueError otherwise."""
+    V = W.V
+    recs, card = V.read_jsonl(records), json.load(open(card_path, encoding="utf-8"))
+    replay, errors = V.read_jsonl(records + ".replay.jsonl"), V.read_jsonl(records + ".errors.jsonl")
+    fault = W.instrument_error(records)
+    if fault:
+        raise ValueError(f"instrument error: {fault}")
+    if open(records + ".card", encoding="utf-8").read().strip() != W.R.sha256(card_path):
+        raise ValueError("the records belong to another card")
+    files = [k for k, v in W.frozen_files().items() if card["frozen_files"].get(k) != v]
+    if files and not changed:
+        raise ValueError(f"changed since the run was started: {files}; give --changed and publish the reason")
+    return recs, card, replay, errors, files
 
 
 def technical(recs: list, card: dict, replay: list, errors: list) -> dict:
@@ -469,7 +568,7 @@ def technical(recs: list, card: dict, replay: list, errors: list) -> dict:
     games = len(table(recs, lambda r: 0, repeats))
     return {"model": card["settings"]["model"], "technically_correct": problem is None and games >= MIN_GAMES,
             "problem": problem, "episodes": len(recs), "repeats_that_count": repeats, "complete_games": games,
-            "errors": len(errors)}
+            "errors_by_kind": dict(collections.Counter(e.get("kind") for e in errors))}
 
 
 def main(argv=None) -> int:
@@ -490,21 +589,17 @@ def main(argv=None) -> int:
     if a.cmd == "power":
         for x in power(a.runs) + power(a.runs, scenarios=SCENARIOS[1:3], repeats=(3,), games=MIN_GAMES):
             print(json.dumps(x))
+        for x in smallest(a.runs):
+            print(json.dumps(x))
         return 0
     V = W.V
-    recs, card = V.read_jsonl(a.records), json.load(open(a.card, encoding="utf-8"))
-    replay, errors = V.read_jsonl(a.records + ".replay.jsonl"), V.read_jsonl(a.records + ".errors.jsonl")
-    if a.cmd == "technical":
-        out = technical(recs, card, replay, errors)
-        print(json.dumps(out))
-        return 0 if out["technically_correct"] else 1
     try:
-        if open(a.records + ".card", encoding="utf-8").read().strip() != W.R.sha256(a.card):
-            raise ValueError("the records belong to another card")
+        recs, card, replay, errors, changed = read_run(a.records, a.card, getattr(a, "changed", None))
+        if a.cmd == "technical":
+            out = technical(recs, card, replay, errors)
+            print(json.dumps(out))
+            return 0 if out["technically_correct"] else 1
         check_records(recs, card, replay, errors)
-        changed = [k for k, v in W.frozen_files().items() if card["frozen_files"].get(k) != v]
-        if changed and not a.changed:
-            raise ValueError(f"changed since the run was started: {changed}; give --changed and publish the reason")
     except (ValueError, KeyError, TypeError, OSError) as e:
         sys.exit(f"no report: {e!r}")
     have, given_up = {V.key(r) for r in recs}, V.used_up(a.records)
