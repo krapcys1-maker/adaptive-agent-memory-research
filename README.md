@@ -1,15 +1,15 @@
 # Does memory help LLM agents?
 
-**Adaptive Agent Memory Research** lets the same model play the same games with no memory, with filler text of the same length (a placebo) and with solved examples from earlier games. Then we count wins. The games are household tasks in ALFWorld, crafting in TextCraft and science tasks in ScienceWorld. We publish the results game by game, also when memory does not help.
+**Adaptive Agent Memory Research** lets the same model play the same games with no memory, with neutral filler of about the same length (a placebo) and with solved examples from earlier games. Then we count wins. The games are household tasks in ALFWorld, crafting in TextCraft and science tasks in ScienceWorld. We publish the results game by game, also when memory does not help.
 
 <a href="https://codespaces.new/krapcys1-maker/adaptive-agent-memory-research?quickstart=1"><img src="assets/promo/button-check.svg" height="36" alt="Check a result in your browser"></a> <a href="https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/84"><img src="assets/promo/button-task.svg" height="36" alt="Pick a task"></a> <a href="https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/179"><img src="assets/promo/button-gpu.svg" height="36" alt="Lend a GPU"></a> <a href="#what-we-have-learned"><img src="assets/promo/button-results.svg" height="36" alt="Read the results"></a>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/promo/front-dark.svg">
-  <img src="assets/promo/front-light.svg" width="100%" alt="In six comparisons with four models, two solved examples with a similar goal won more games within 20 steps than no memory and than filler. The exact shares are in the table below.">
+  <img src="assets/promo/front-light.svg" width="100%" alt="In six ALFWorld comparisons across four models, two solved examples with a similar goal raised the share of games won within 20 steps over both no memory and filler, with three plays per game. The exact shares are in the table below.">
 </picture>
 
-**The catch:** part of the gain is speed. With 50 steps instead of 20, the lead over no memory on the 285 games shrinks to 7 to 21 points. In the four new rooms, the examples showed no lead over a short written rule once the games ran for 50 steps.
+**The catch:** part of the gain is speed. With 50 steps instead of 20, the lead over no memory on the 285 games shrinks to 7 to 21 points. After 50 steps in the four new rooms, neither Qwen model showed a clear advantage over a short written rule (+5.7 and −4.5 points).
 
 <details>
 <summary><strong>The numbers behind the chart, and six limits</strong></summary>
@@ -20,7 +20,7 @@ The claims for each set of games were fixed in public before its first game.
 | --- | --- | --- | --- | --- | --- |
 | 285 unused `train` games | [Qwen3.5-9B](data/lab/alfworld-confirm-285-qwen35-9b/README.md) | 46.8% | 48.7% | 67.8% | **75.9%** |
 | 285 unused `train` games | [Qwen3-4B](data/lab/alfworld-confirm-285-qwen3-4b/README.md) | 34.3% | 33.1% | 39.1% | **53.8%** |
-| 285 unused `train` games | [Llama-3.1-8B](data/contrib/confirm-llama31-8b-hoyant-su/README.md), run by @Hoyant-Su | 22.2% | 19.5% | 21.9% | **31.2%** |
+| 285 unused `train` games | [Llama-3.1-8B-Instruct](data/contrib/confirm-llama31-8b-hoyant-su/README.md), run by @Hoyant-Su | 22.2% | 19.5% | 21.9% | **31.2%** |
 | 134 `valid_unseen` games, four new rooms | [Qwen3.5-9B](data/lab/alfworld-unseen-134-qwen35-9b/README.md) | 37.3% | 35.8% | 60.9% | **67.2%** |
 | 134 `valid_unseen` games, four new rooms | [Qwen3-4B](data/lab/alfworld-unseen-134-qwen3-4b/README.md) | 28.9% | 25.4% | 37.1% | **49.5%** |
 | 134 `valid_unseen` games, four new rooms | [gpt-6-luna](data/lab/alfworld-place-or-procedure-134-luna/README.md), second use of these games | 60.7% | 62.4% | not run | **87.3%** |
@@ -44,8 +44,8 @@ In the earlier studies, agents solved more tasks with **two similar examples** t
 | --- | --- | --- |
 | 15 minutes and a browser | Check one published number against its source | [quick start](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee+label%3Aquick-start) |
 | An evening and a laptop | Try to break one of our newest results | [no GPU needed](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee+label%3Ano-gpu-needed) |
-| A 12 GB GPU | Run one cell in about two hours | [cell board](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/179) |
-| A 24 GB GPU | Run a full study on a new model | [long GPU jobs](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee+label%3Agpu-volunteer+label%3Aeffort%3AL) |
+| A 12 GB GPU | Ask for a placebo check of 20 games, about two hours | [GPU board](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/179) |
+| A 24 GB GPU or more | Run a full study that fits your card | [long GPU jobs](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee+label%3Agpu-volunteer+label%3Aeffort%3AL) |
 
 Useful work is credited by name, and it can make you a co-author of the next report ([the rules](AUTHORSHIP.md)). A mistake you find in our results counts as much as a new run.
 

@@ -30,9 +30,13 @@ def test_the_counts_match_the_package_text():
 
 
 def test_a_missing_play_is_refused(monkeypatch):
-    rows = [(f"g{i}", arm, 5.0) for i in range(2) for arm in front.ARMS for _ in range(3)]
+    rows = [(f"g{i}", r, arm, 5.0) for i in range(2) for arm in front.ARMS for r in "123"]
     monkeypatch.setattr(front, "plays", lambda path: rows)
     assert front.shares("x", 2)["none"] == 100.0
     monkeypatch.setattr(front, "plays", lambda path: rows[1:])
     with pytest.raises(ValueError, match="5 plays"):
+        front.shares("x", 2)
+    twice = [rows[1], *rows[1:]]                       # a copy of repeat 2 in place of the missing repeat 1
+    monkeypatch.setattr(front, "plays", lambda path: twice)
+    with pytest.raises(ValueError, match="repeats 1 to 3"):
         front.shares("x", 2)

@@ -21,7 +21,7 @@ GROUPS = (
     ("285 games kept out of our earlier studies", (
         ("Qwen3.5-9B", "", "data/lab/alfworld-confirm-285-qwen35-9b/per_episode.csv", 285),
         ("Qwen3-4B", "", "data/lab/alfworld-confirm-285-qwen3-4b/per_episode.csv", 285),
-        ("Llama-3.1-8B", "run by @Hoyant-Su", "data/contrib/confirm-llama31-8b-hoyant-su/per_episode.csv", 285))),
+        ("Llama-3.1-8B-Instruct", "run by @Hoyant-Su", "data/contrib/confirm-llama31-8b-hoyant-su/per_episode.csv", 285))),
     ("134 games in four rooms the example bank never saw", (
         ("Qwen3.5-9B", "", "data/lab/alfworld-unseen-134-qwen35-9b/per_episode.csv", 134),
         ("Qwen3-4B", "", "data/lab/alfworld-unseen-134-qwen3-4b/per_episode.csv", 134),
@@ -37,29 +37,30 @@ FONT = "system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif"
 
 
 def plays(path: Path):
-    """(game, arm, winning step or None) of every play."""
+    """(game, repeat, arm, winning step or None) of every play."""
     if path.suffix == ".jsonl":
         # each repeat has its own prefix, such as `pp1~`, before the name of the game
         for line in path.read_text(encoding="utf-8").splitlines():
             row = json.loads(line)
-            yield row["unit"].split("~", 1)[1], row["arm"], row["metrics"]["won_step"] if row["metrics"]["won"] else None
+            yield row["unit"].split("~", 1)[1], str(row["repeat"]), row["arm"], row["metrics"]["won_step"] if row["metrics"]["won"] else None
         return
     with path.open(encoding="utf-8", newline="") as handle:
         for row in csv.DictReader(handle):
-            yield row["task"], row["arm"], float(row["won_step"]) if row["won"].lower() in ("1", "true") else None
+            yield row["task"], row["repeat"], row["arm"], float(row["won_step"]) if row["won"].lower() in ("1", "true") else None
 
 
 def shares(name: str, games: int) -> dict[str, float | None]:
     """Percent of plays won within STEPS, by arm; None for an arm the study did not run."""
     won, seen = dict.fromkeys(ARMS, 0), {arm: [] for arm in ARMS}
-    for unit, arm, step in plays(ROOT / name):
+    for unit, repeat, arm, step in plays(ROOT / name):
         arm = "matching" if arm in MATCHING else arm
         if arm in seen:
-            seen[arm].append(unit)
+            seen[arm].append((unit, repeat))
             won[arm] += step is not None and step <= STEPS
     for arm, units in seen.items():
-        if units and (len(units) != 3 * games or len(set(units)) != games):
-            raise ValueError(f"{name}: {arm} has {len(units)} plays of {len(set(units))} games, expected 3 x {games}")
+        names = {unit for unit, _ in units}
+        if units and (len(units) != 3 * games or set(units) != {(u, r) for u in names for r in "123"} or len(names) != games):
+            raise ValueError(f"{name}: {arm} has {len(units)} plays of {len(names)} games, expected repeats 1 to 3 of {games}")
         if not units and arm != "random_same_type":
             raise ValueError(f"{name}: no plays of {arm}")
     return {arm: 100 * won[arm] / len(units) if units else None for arm, units in seen.items()}
@@ -71,7 +72,7 @@ def rows():
 
 
 def x(value: float) -> float:
-    return round(200 + 6 * value, 1)
+    return round(215 + 5.8 * value, 1)
 
 
 def dot(cx, cy, r, color, bg, hollow=False) -> str:
@@ -86,16 +87,17 @@ def chart(theme: str) -> str:
         y += 40
         for model, note, _, v in studies:
             low = min(v["none"], v["placebo"])
-            body.append(f'<text x="28" y="{y + (0 if note else 5)}" font-size="16" fill="{t["ink"]}">{escape(model)}</text>')
+            body.append(f'<text x="28" y="{y + (0 if note else 5)}" font-size="15" fill="{t["ink"]}">{escape(model)}</text>')
             if note:
                 body.append(f'<text x="28" y="{y + 16}" font-size="12" fill="{t["mut"]}">{escape(note)}</text>')
             body.append(f'<path d="M{x(low)} {y}H{x(v["matching"])}" stroke="{t["acc"]}" stroke-opacity=".35" stroke-width="4"/>')
-            body.append(dot(x(v["placebo"]), y, 6, t["base"], t["bg"], True) + dot(x(v["none"]), y, 6, t["base"], t["bg"]))
+            body.append(dot(x(v["placebo"]), y, 6, t["base"], t["bg"], True))
             if v["random_same_type"] is not None:
-                body.append(dot(x(v["random_same_type"]), y, 6, t["acc"], t["bg"], True))
+                body.append(dot(x(v["random_same_type"]), y, 7, t["acc"], t["bg"], True))
+            body.append(f'<circle cx="{x(v["none"])}" cy="{y}" r="5" fill="{t["base"]}"/>')     # on top: may equal the ring below
             body.append(dot(x(v["matching"]), y, 8, t["acc"], t["bg"]))
             body.append(f'<text x="{x(v["matching"]) + 15}" y="{y + 6}" font-size="16" font-weight="700" fill="{t["ink"]}">{v["matching"]:.0f}%</text>')
-            body.append(f'<text x="{x(low) - 13}" y="{y + 5}" font-size="14" text-anchor="end" fill="{t["mut"]}">{v["none"]:.0f}%</text>')
+            body.append(f'<text x="{x(v["none"])}" y="{y - 11}" font-size="13" text-anchor="middle" fill="{t["mut"]}">{v["none"]:.0f}%</text>')
             rand = "not run" if v["random_same_type"] is None else f'{v["random_same_type"]:.1f}%'
             desc.append(f'{model}: no memory {v["none"]:.1f}%, filler {v["placebo"]:.1f}%, random examples {rand}, '
                         f'similar examples {v["matching"]:.1f}%.')
@@ -103,17 +105,17 @@ def chart(theme: str) -> str:
         y += 8
     grid = "".join(f'<path d="M{x(v)} 106V{y - 22}" stroke="{t["grid"]}"/><text x="{x(v)}" y="{y}" font-size="13" '
                    f'text-anchor="middle" fill="{t["mut"]}">{v}%</text>' for v in (0, 25, 50, 75, 100))
-    legend = "".join(dot(cx, 82, 8 if big else 6, t[c], t["bg"], hollow) + f'<text x="{cx + 14}" y="87" font-size="14" fill="{t["ink"]}">{s}</text>'
-                     for cx, c, hollow, big, s in ((36, "base", False, False, "no memory"), (144, "base", True, False, "filler, same length"),
-                                                   (302, "acc", True, False, "two random examples, same task type"),
-                                                   (572, "acc", False, True, "two examples, similar goal")))
+    legend = "".join(dot(cx, 82, 8 if big else 7 if hollow and c == "acc" else 6 if hollow else 5, t[c], t["bg"], hollow) + f'<text x="{cx + 14}" y="87" font-size="14" fill="{t["ink"]}">{s}</text>'
+                     for cx, c, hollow, big, s in ((36, "base", False, False, "no memory"), (144, "base", True, False, "filler, similar length"),
+                                                   (314, "acc", True, False, "two random examples, same task type"),
+                                                   (584, "acc", False, True, "two examples, similar goal")))
     h = y + 20
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="860" height="{h}" viewBox="0 0 860 {h}" role="img" aria-labelledby="title desc">\n'
             f'<title id="title">Two solved examples with a similar goal win more games</title>\n'
             f'<desc id="desc">{escape(f"Share of ALFWorld games won within {STEPS} steps, three plays per game. " + " ".join(desc))}</desc>\n'
             f'<rect x=".5" y=".5" width="859" height="{h - 1}" rx="12" fill="{t["bg"]}" stroke="{t["edge"]}"/>\n<g font-family="{FONT}">\n'
-            f'<text x="28" y="38" font-size="21" font-weight="700" fill="{t["ink"]}">Two solved examples with a similar goal win more games</text>\n'
-            f'<text x="28" y="60" font-size="14" fill="{t["mut"]}">Share of ALFWorld games won within {STEPS} steps, three plays per game</text>\n'
+            f'<text x="28" y="38" font-size="21" font-weight="700" fill="{t["ink"]}">Two solved examples with a similar goal win more ALFWorld games</text>\n'
+            f'<text x="28" y="60" font-size="14" fill="{t["mut"]}">Share of plays won within {STEPS} steps, three plays per game. Grey numbers: no memory</text>\n'
             + legend + "\n" + grid + "\n" + "\n".join(body) + "\n</g>\n</svg>\n")
 
 
