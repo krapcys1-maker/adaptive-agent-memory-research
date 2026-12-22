@@ -28,4 +28,14 @@ the card one sentence that names up to three kinds of receptacle where objects o
 added \ev{ShortFour/t1/diff} (\ev{ShortFour/t1/ci}) to the card on Qwen3-4B, where it was enough by its plan within 50 steps
 (no padding and no placebo, \rec{430}), and \ev{PlacesNine/t1/diff} (\ev{PlacesNine/t1/ci}) on Qwen3.5-9B, where whether it
 can replace the walkthroughs is open. On both models the gain lies in the games where the sentence names a kind of place
-that holds the object [C29]. Appendix~\ref{app:placetests} gives these tests in full, with their limits.
+that holds the object [C29]. Figure~\ref{fig:place} shows the main comparisons, and Appendix~\ref{app:placetests} gives
+these tests in full, with their limits.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/fig_place.pdf}
+\caption{The main comparisons of the place test (\rec{357}), the relevance test (\rec{409}) and the sentence about usual
+places (\rec{404}), within 20 steps. These tests were run on the two Qwen models only. Each interval is that of its plan:
+adjusted for three comparisons, except the sentence on Qwen3-4B (97.5\%), whose run had no padding and no placebo.}
+\label{fig:place}
+\end{figure}

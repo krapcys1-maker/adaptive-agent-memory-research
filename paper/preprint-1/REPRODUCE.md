@@ -23,7 +23,7 @@ Run from the repository root.
 # 1. Recompute every number, table and figure from the published packages, and cross-check them against the
 #    laboratory's own result objects. Takes about 40 s on an idle machine.
 python paper/preprint-1/scripts/build_evidence.py
-#    Expected last line: "326/326 checks passed; outputs in paper/preprint-1"
+#    Expected last line: "331/331 checks passed; outputs in paper/preprint-1"
 
 # 2. Static checks on the LaTeX sources: undefined evidence keys, missing citations, unbalanced braces, stray
 #    control characters, unescaped underscores, references to undefined labels, and decimals typed by hand
@@ -56,7 +56,7 @@ pdflatex main && bibtex main && pdflatex main && pdflatex main
 | `ConfFour/*`, `ConfNine/*`, `Conf/*`, `models/conf/*`, `tab_confirm.tex`, `tab_confirm_wins.tex`, `tab_confirm_pairs.tex` (section 5, the confirmation) | `scripts/confirm_games.py`, called by `build_evidence.py` | `data/lab/alfworld-confirm-285-qwen3-4b/`, `data/lab/alfworld-confirm-285-qwen35-9b/` (each with its `check.py`), `tools/alfworld_ladder/rule_v2/data/confirm_blocks.csv` |
 | `ConfFour/format/*`, `ConfNine/format/*`, `tab_confirm_format.tex` (section 5, the confirmation) | `scripts/confirm_format.py`, called by `build_evidence.py` | the same two packages and `paper/preprint-1/data/confirm_answer_format.csv` |
 | `Clear/*`, `Science/*` and the counts, differences and item-clustered intervals of `Syntax/*` (section 5, RQ5) | `scripts/other_tasks.py`, called by `build_evidence.py` | `data/lab/textcraft-clear-v1/` (with its `check.py`), `data/lab/scienceworld-walkthrough-haiku-v1/`, `data/contrib/textcraft-syntax-qwen3-4b-kangtegong-c1/` to `-c8/`, `data/contrib/textcraft-syntax-qwen35-9b-kangtegong-tune/`; the intervals of `Clear/*` are read from the package README and repeated within 0.6 points |
-| `tab_example.tex`, `tab_shares.tex`, `fig_design.pdf`, `fig_main.pdf` (sections 4 and 5) | `scripts/readable.py`, called by `build_evidence.py` | the blocks of one game and the bank in `tools/alfworld_ladder/`; the tables and figures use only numbers that the build has already computed for `Conf*` and `Uns*` |
+| `tab_example.tex`, `tab_shares.tex`, `fig_design.pdf`, `fig_main.pdf`, `fig_speed.pdf`, `fig_place.pdf` (sections 4 and 5) | `scripts/readable.py`, called by `build_evidence.py` | the blocks of one game and the bank in `tools/alfworld_ladder/`; the tables and figures use only numbers that the build has already computed for `Conf*`, `Uns*` and the place tests, and the curves of `fig_speed.pdf` are counted from the three `per_episode.csv` files of the first confirmation and checked against its counts of wins |
 | `First/*` (section 5, time budget) | `scripts/first_steps.py`, called by `build_evidence.py` | `data/lab/alfworld-first-steps-300-qwen3-4b/` (with its `check.py`) |
 | `PP/*` (section 5, RQ3: place or procedure) | `scripts/place_procedure.py`, called by `build_evidence.py`; it also recounts the wins and every contrast it uses from the raw records | `data/lab/alfworld-place-or-procedure-134-luna/` (with its `check.py`) |
 | `ConfLlama/*` (section 5, the 285 games with Llama-3.1-8B-Instruct, by @Hoyant-Su) | `scripts/confirm_llama.py`, called by `build_evidence.py`; it runs the package's `check.py`, recounts the wins and the truncated answers from `records.jsonl` and recomputes the four claims | `data/contrib/confirm-llama31-8b-hoyant-su/` (with its `check.py`) |
