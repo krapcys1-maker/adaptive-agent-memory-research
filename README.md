@@ -209,6 +209,10 @@ Two expert walkthroughs scored **+15.7 points** against the short rule padded wi
 
 With 50 steps the lead over the rule was not established (**+4.0 points**, **−1.7 to +9.7 points**, descriptive). Whether the model's own successful runs match the expert ones stayed **inconclusive**. Answer format exceeded the project's tolerance for two comparisons at step 20. These were expert walkthroughs versus the padded rule and the bare rule versus no memory. @kangtegong [rechecked this run](data/contrib/kangtegong-rulev2-qwen-recheck-2026-12/README.md) with separate code and replayed every episode; the numbers hold.
 
+**[RULE-V2 on Qwen3-4B again with new seeds](data/contrib/rulev2-qwen3-4b-krapcys1-maker-seeds-1-2/README.md)** · the same 300 games played twice more, scored at step 20
+
+Both tests were fixed before the run ([#403](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/403)). Two expert walkthroughs led the padded rule by **+13.0 points** (adjusted 95% interval **+7.2 to +18.8**). The lead was **27.7 points larger** where a walkthrough showed the right kind of place (**+17.2 to +38.2**). With 50 steps the lead over the rule was not shown (**+4.2 points**, **−0.8 to +9.2**).
+
 **[RULE-V2 on Qwen3.5-9B](data/contrib/rulev2-qwen35-9b-kangtegong-b1-15/README.md)** · 300 games, scored at step 20
 
 Run by @kangtegong on their own GPUs ([#399](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/399)). We recomputed the counts with separate code, replayed 120 randomly chosen episodes, and had a second AI model (GPT) audit the records. The numbers hold.
@@ -244,7 +248,11 @@ The model's own successful runs scored **+17.7 points** and expert walkthroughs 
 </details>
 
 <details>
-<summary><strong>TextCraft</strong> · examples, a loop warning, wrong targets and a clearer game</summary>
+<summary><strong>TextCraft</strong> · memory or one sentence, a loop warning, wrong targets and a clearer game</summary>
+
+**[Memory or one sentence about commands](data/contrib/textcraft-syntax-qwen3-4b-kangtegong-c1/README.md)** · Qwen3-4B · 1,016 TextCraft plays per condition
+
+Run by @kangtegong in eight parts, with the test fixed before the run ([plan](tools/textcraft_syntax/PLAN.md), [#427](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/427)). Two solved games won **902** plays, one sentence with two invented examples of commands **892**, filler **823**, no memory **836**. Memory led the sentence by only **+1.0 points** (95% interval **−1.3 to +3.3**), so by the rule of the plan **the sentence is enough here**. The sentence beat filler by **+6.8 points** (**+4.4 to +9.1**). This game lists every recipe, so there is little to remember. It does not show that memory is useless elsewhere.
 
 **[CLEAR](data/lab/textcraft-clear-v1/README.md)** · Qwen3-4B · 300 TextCraft tasks
 
