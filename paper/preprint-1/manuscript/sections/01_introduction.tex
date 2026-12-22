@@ -25,15 +25,16 @@ they give.
   walkthroughs beat the placebo on every model tested: three models on \ev{ConfFour/n} new games, and two on
   \ev{UnsFour/n} games in rooms that the memory bank does not contain. The placebo was no better than no memory
   (Sections~\ref{sec:confirm} and~\ref{sec:unseen}) [C30, C37, C41].
-  \item \textbf{Which content helps depends on the model.} Any walkthrough of the right task type gave Qwen3.5-9B most of
+  \item \textbf{Which content helps depends on the model.} Two random walkthroughs of the right task type gave Qwen3.5-9B most of
   its gain. For Qwen3-4B and Llama-3.1-8B most of the gain came only with a similar goal (Sections~\ref{sec:confirm}
   and~\ref{sec:which}) [C30, C41]. A procedure card did not replace the walkthroughs for Claude Haiku 5.5 in a registered
-  test [C16]; in new rooms the lead over the card was confirmed for Qwen3.5-9B only [C37]. For Qwen3-4B on single
+  test [C16]; in new rooms the lead over the card was confirmed within 20 steps for Qwen3.5-9B only, and within the whole
+  game for neither model [C37]. For Qwen3-4B on single
   TextCraft targets,
   two retrieved solved games beat filler but not one sentence about commands with two invented examples [C34].
-  \item \textbf{Part of the gain is speed.} The lead shrinks when the agent has more steps. For the two Qwen models it stays
-  above zero in the whole game; for a stronger model that wins almost every game in the end, the walkthroughs only make
-  the wins come sooner (Section~\ref{sec:speed}) [C30, C39].
+  \item \textbf{Part of the gain is speed.} The lead shrinks when the agent has more steps. For the two Qwen models the lead over
+  no memory stays above zero in the whole game. A stronger model, gpt-6-luna, wins \ev{PP/none50/share}\% of its plays in the end
+  without memory, so there the walkthroughs mostly make the wins come sooner (Section~\ref{sec:speed}) [C30, C39].
   \item \textbf{The placebo is an active control.} It changed the format of Qwen3-4B's answers and lowered the wins of
   Claude Haiku 5.5 in one run of four and of Llama-3.1-8B within 20 steps. Both baselines must therefore be reported
   together, with counts of malformed answers (Section~\ref{sec:placebo}) [C5, C6, C17, C41].
@@ -45,8 +46,8 @@ they give.
 \paragraph{How the work was done.}
 Most programs were designed, run and analysed by the open laboratory pipeline of the Adaptive Agent Memory Research
 (AAMR) project: language-model roles propose and criticise designs, code computes every number from raw records, and
-each protocol is frozen inside the laboratory before measurement. The runs that the maintainer and co-authors made on
-their own hardware did not go through it: the Qwen repeats and tests, SYNTAX-V1 and the confirmation on 285 games. Their plans were public before the
+each protocol is frozen inside the laboratory before measurement. The runs that the maintainer and co-authors made
+themselves, on their own or rented cards, did not go through it: the Qwen repeats and tests, SYNTAX-V1 and the confirmation on 285 games. Their plans were public before the
 run, except the plan of the first Qwen3-4B repeat, a private note, and one comparison of the first Qwen3.5-9B
 repeat (Appendices~\ref{app:methods} and~\ref{app:rule}). Research pipelines run by
 language models are not new \citep{lu2024aiscientist,schmidgall2025agentlaboratory}; here the pipeline is the instrument, not
