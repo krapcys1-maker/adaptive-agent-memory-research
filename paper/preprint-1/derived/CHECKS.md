@@ -1,6 +1,6 @@
 # Reproduction checks (generated)
 
-328 of 328 checks passed.
+331 of 331 checks passed.
 
 | ok | check | detail |
 |---|---|---|
@@ -329,6 +329,9 @@
 | yes | TEXTCRAFT-API-HAIKU-RT-SWAP-V1: protocol object precedes the estimated START of measurement (finished_at - work_s) | protocol 116 min before the estimated start |
 | yes | The example game of Section 4 is one of the 285 games, and its four walkthroughs are in the bank | put a clean fork in sidetable |
 | yes | Table of shares: the number of plays per condition is 855 and 402 |  |
+| yes | Figure of games won by step, Qwen3-4B: in every condition the wins within 20 and 50 steps are the counted ones |  |
+| yes | Figure of games won by step, Qwen3.5-9B: in every condition the wins within 20 and 50 steps are the counted ones |  |
+| yes | Figure of games won by step, Llama-3.1-8B: in every condition the wins within 20 and 50 steps are the counted ones |  |
 | yes | stopped programs: listed once each, with a known stage | 14 programs |
 | yes | stopped programs: none of them has a public package | 14 programs |
 | yes | stopped programs: every chain of follow-ups ends in a program of this report | ALFWORLD-API-HAIKU-REP-T20-V1B, ALFWORLD-API-HAIKU-RULE-V2, ALFWORLD-LADDER-R4-V3, ALFWORLD-LADDER-R4-V5B, ALFWORLD-LADDER-R4-V6-W2, TEXTCRAFT-API-HAIKU-COMPOUND-V1B, TEXTCRAFT-M5-EM7 |

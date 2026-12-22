@@ -170,12 +170,21 @@ answer format); with one sentence about usual places it was enough for Qwen3-4B 
 \label{sec:speed}
 \textbf{Part of the gain is speed.} On the \ev{ConfFour/n} games the lead over no memory fell from \ev{ConfFour/t1/diff} within
 20 steps to \ev{ConfFour/t4/diff} within 50 for Qwen3-4B, from \ev{ConfNine/t1/diff} to \ev{ConfNine/t4/diff} for
-Qwen3.5-9B and from \ev{ConfLlama/t1/diff} to \ev{ConfLlama/t4/diff} for Llama. It stayed above zero on all three. For Haiku in ALFWorld the decrease is not
+Qwen3.5-9B and from \ev{ConfLlama/t1/diff} to \ev{ConfLlama/t4/diff} for Llama. It stayed above zero on all three (Figure~\ref{fig:speed}). For Haiku in ALFWorld the decrease is not
 established (\ev{HardA/T20minusT50/retrieved_task-placebo/diff}, \ev{HardA/T20minusT50/retrieved_task-placebo/ci}). In the second compound
 TextCraft run the lead of Haiku over the placebo fell from \ev{swap/early/diff} to \ev{swap/late/diff} when we also counted
 wins up to twice the length of the expert's path [C18]. gpt-6-luna won \ev{PP/won50/none} of \ev{PP/plays} plays within 50 steps without
 any memory; its lead of \ev{PP/gateplacebo/diff} (\ev{PP/gateplacebo/ci}) over the placebo within 20 steps is therefore mostly
 speed (\ev{PP/won50/full} plays won with walkthroughs within 50) [C39].
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_speed.pdf}
+\caption{Share of plays won by each step limit in the first confirmation (\ev{ConfFour/n} games, \ev{ConfFour/plays} plays
+per condition and model). The dotted lines mark the step limits of the plan, 20 and 50. Described, without intervals; the
+planned comparisons are in Figure~\ref{fig:main}.}
+\label{fig:speed}
+\end{figure}
 
 \textbf{Walkthroughs shown only in the first five steps still helped Qwen3-4B.} They beat no memory within 50 steps by
 \ev{First/t2/diff} (\ev{First/t2/ci}, 97.5\%). Whether five steps are as good as every step is open: the difference was

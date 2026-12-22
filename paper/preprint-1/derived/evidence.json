@@ -14745,8 +14745,8 @@
   "TCS/noleak/mismatched_target-placebo/ci": "[-0.032, +0.113]",
   "TCS/noleak/mismatched_target-placebo/wl": "39/30",
   "checks/intervals": "65",
-  "checks/all": "328",
-  "checks/other": "263",
+  "checks/all": "331",
+  "checks/other": "266",
   "stopped/n": "14",
   "stopped/instrument": "8",
   "stopped/plan": "2",
@@ -16546,6 +16546,21 @@
   },
   {
    "check": "Table of shares: the number of plays per condition is 855 and 402",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Figure of games won by step, Qwen3-4B: in every condition the wins within 20 and 50 steps are the counted ones",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Figure of games won by step, Qwen3.5-9B: in every condition the wins within 20 and 50 steps are the counted ones",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Figure of games won by step, Llama-3.1-8B: in every condition the wins within 20 and 50 steps are the counted ones",
    "ok": true,
    "detail": ""
   },
