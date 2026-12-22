@@ -3,6 +3,7 @@ estimate, the money, the key and the whole command line. No real endpoint and no
 this computer answers, and a toy game stands in for `textworld`."""
 import collections
 import csv
+import http.client
 import http.server
 import importlib.util
 import json
@@ -502,6 +503,7 @@ def test_hidden_reasoning_without_text_is_charged_in_full(cell):
     good = {"prompt_tokens": 9, "completion_tokens": 5}
     assert X.counters(good)["completion_tokens"] == 5
     for bad in ({"completion_tokens": 0}, {"completion_tokens": True}, {"completion_tokens": -1}, {"total_tokens": 10},
+                {"total_tokens": 0}, {"total_tokens": False}, {"total_tokens": ""},
                 {"completion_tokens": 5.5}, {"total_tokens": "14"}, {"completion_tokens_details": {"reasoning_tokens": 6}},
                 {"prompt_tokens_details": {"cached_tokens": 10}}, {"prompt_tokens_details": "x"}):
         assert X.counters({**good, **bad}) is None, bad
@@ -757,14 +759,104 @@ def test_a_damaged_record_is_named_by_its_line(cell):
     recs[2]["actions"] = None
     recs[3]["metrics"]["usage"] = None
     recs[4] = 7
+    recs[5]["attempt"] = []
+    recs[6]["attempt"] = 123456789012
     save(cell, recs)
     (cell.dir / "check.json").write_text('{"ok": true}', encoding="utf-8")
     assert cell.cli("check") == 1
     text = " ".join(found(cell)["problems"])
-    assert found(cell)["ok"] is False and all(f"line {i}:" in text for i in range(1, 6))
+    assert found(cell)["ok"] is False and all(f"line {i}:" in text for i in range(1, 8))
     with open(cell.dir / "records.jsonl", "a", encoding="utf-8") as f:
         f.write("not json\n")
     assert cell.cli("check") == 1 and "line 10:" in " ".join(found(cell)["problems"])
+
+
+# --- findings of the second review --------------------------------------------------------------------------------
+def test_a_lost_ledger_is_refused_before_the_first_record(cell):
+    """A run that is killed in its first game has paid for answers, and has no record yet."""
+    cell.cli("prepare")
+    path = cell.dir / "ledger.jsonl"
+    new = path.read_text(encoding="utf-8")
+    assert len(new.splitlines()) == 1
+    path.unlink()
+    refused(cell, "ledger")
+    path.write_text(new, encoding="utf-8")
+    cell.cli("run", "--limit", "1")
+    whole = path.read_text(encoding="utf-8")
+    (cell.dir / "records.jsonl").write_text("", encoding="utf-8")
+    answers = next((cell.dir / "records.jsonl.answers").glob("*.jsonl"))
+    lines = answers.read_text(encoding="utf-8").splitlines(True)
+    answers.write_text("".join(lines[:4]) + lines[4][:9], encoding="utf-8")       # 3 answers, and a line cut off by the kill
+    for older in (new, "".join(whole.splitlines(True)[:5])):                      # no reservation, or 2 of the 3
+        path.write_text(older, encoding="utf-8")
+        refused(cell, "ledger")
+    path.write_text(whole, encoding="utf-8")
+    assert cell.cli("run", "--limit", "1") == 6
+
+
+@pytest.mark.parametrize("status, code", [(401, 0), (400, 0), (503, 0), (200, 400), (200, 502)])
+def test_no_text_of_the_provider_reaches_a_file(cell, monkeypatch, capsys, status, code):
+    key = "abc/DEF+123/xyz"
+    monkeypatch.setenv("TOY_KEY", key)
+    forms = [key, key.replace("/", "\\/"), key.replace("/", "\\u002F").replace("+", "\\u002b"), "abc%2FDEF%2B123%2Fxyz",
+             "abc%2fDEF%2b123%2fxyz", "abc/DEF%2B123/xyz"]
+    cell.cli("prepare")
+    cell.server.script = [(status, {"error": {"code": code, "message": "ZEBRA " + " ".join(forms)}})] * 40
+    assert cell.cli("run") == 5
+    shown, written = capsys.readouterr().out, everything_written(cell.dir)
+    assert "ZEBRA" in shown and "<key>" in shown and "ZEBRA" not in written
+    assert "DEF" not in shown + written and f"{code or status}" in written
+    bad = answer("<action>look</action> " + " ".join(forms), cell.server.usage)
+    bad["model"] = " ".join(forms)
+    cell.server.script = [(200, bad)]
+    cell.cli("run", "--limit", "1")
+    assert "DEF" not in everything_written(cell.dir) and "<key>" in everything_written(cell.dir)
+
+
+def test_a_reply_that_is_not_http_or_json_reaches_no_file(cell, monkeypatch):
+    cell.cli("prepare")
+    errors = [http.client.BadStatusLine("ZEBRA"), UnicodeDecodeError("utf-8", b"ZEBRA", 0, 1, "x"), OSError("ZEBRA")]
+
+    def broken(*a, **k):
+        raise errors[broken.n]
+
+    for broken.n in range(3):
+        monkeypatch.setattr(X.LOCAL_OPENER, "open", broken)
+        assert cell.cli("run", "--max-usd", "50") == 5
+    assert len(cell.records()) == 3 and "ZEBRA" not in everything_written(cell.dir)
+
+
+def test_a_finished_loss_cannot_be_replaced_by_an_error_record(cell):
+    cell.cli("prepare")
+    cell.cli("run")
+    recs = cell.records()
+    i = next(i for i, r in enumerate(recs) if not r["solved"])
+    r = recs[i]
+    recs[i] = {**{k: r[k] for k in ("unit", "arm", "seed", "repeat", "attempt", "manifest_sha256")},
+               "error": "HTTP 503: server error", "cost_usd": r["metrics"]["cost_usd"]}
+    save(cell, recs)
+    refused(cell, "finished")
+    assert cell.cli("check") == 1 and any("finished" in x for x in found(cell)["problems"])
+    save(cell, recs[:i] + recs[i + 1:])                   # or left out
+    refused(cell, "finished")
+    assert cell.cli("check") == 1 and any("finished" in x for x in found(cell)["problems"])
+
+
+def test_a_missing_last_newline_does_not_join_two_records(cell):
+    cell.cli("prepare")
+    cell.cli("run", "--limit", "1")
+    path = cell.dir / "records.jsonl"
+    path.write_bytes(path.read_bytes().rstrip(b"\r\n"))
+    assert cell.cli("run") == 0 and len(cell.records()) == 9 and cell.cli("check") == 0
+
+
+def test_a_changed_cost_is_found_with_the_ledger(cell):
+    cell.cli("prepare")
+    cell.cli("run")
+    recs = cell.records()
+    recs[0]["metrics"]["cost_usd"] = 0.0
+    save(cell, recs)
+    assert cell.cli("check") == 1 and any("cost" in x for x in found(cell)["problems"])
 
 
 # --- the same stops with real workers ------------------------------------------------------------------------------

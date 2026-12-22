@@ -29,6 +29,7 @@ import argparse
 import collections
 import csv
 import hashlib
+import http.client
 import importlib.metadata
 import importlib.util
 import io
@@ -199,9 +200,15 @@ NET = {"base_url": None, "key": None, "max_tokens_field": "max_tokens", "seed": 
 _REDACT = P.redact
 
 
+def strip_key(text: str) -> str:
+    """Without the key, also when its characters are JSON-escaped or URL-encoded."""
+    if not NET["key"]:
+        return text
+    return re.sub("".join(rf"(?:\\*{re.escape(c)}|\\+u(?i:{ord(c):04x})|%(?i:{ord(c):02x}))" for c in NET["key"]), "<key>", text)
+
+
 def redact(text) -> str:
-    text = str(text)
-    return _REDACT(text.replace(NET["key"], "<key>") if NET["key"] else text)
+    return _REDACT(strip_key(str(text)))
 
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -246,7 +253,8 @@ def reserve(model: str, prompt: str, max_tokens: int) -> tuple:
             halt(repr(P.HARD_USD), "limit")
             raise P.Stop("the spending limit")
         rid = uuid.uuid4().hex
-        P._append({"kind": "reserve", "id": rid, "usd": bound, "t": round(time.time(), 1)})
+        P._append({"kind": "reserve", "id": rid, "usd": bound, "try": os.path.basename(P.RUN["answers_file"]),
+                   "t": round(time.time(), 1)})
     return rid, bound
 
 
@@ -260,9 +268,10 @@ def counters(u) -> dict | None:
     if not all(isinstance(x, dict) for x in more):
         return None
     cached, reasoning = more[0].get("cached_tokens") or 0, more[1].get("reasoning_tokens") or 0
-    if any(type(x) is not int or not 0 <= x < 10 ** 9 for x in (inp, out, cached, reasoning, total or 0)):
+    if any(type(x) is not int or not 0 <= x < 10 ** 9 for x in (inp, out, cached, reasoning,
+                                                                 0 if total is None else total)):
         return None
-    if total:
+    if total is not None:
         if total < inp + out:
             return None
         out = total - inp
@@ -275,6 +284,16 @@ def counters(u) -> dict | None:
 def refusal(code, text: str) -> bool:
     """An answer that no second try can change: the key, the credit, the address or the model."""
     return code in (401, 402, 403, 404) or 300 <= code < 400 or "insufficient_quota" in text or "invalid_api_key" in text
+
+
+def category(code: int, text: str) -> str:
+    """Our words for an error of the endpoint. Records and STOP files hold these and the code, never its own message."""
+    if code == 402 or "insufficient_quota" in text:
+        return "no credit or quota left"
+    if code == 401 or "invalid_api_key" in text:
+        return "the key was refused"
+    return {403: "access refused", 404: "no such address or model", 408: "timeout", 429: "too many requests"}.get(
+        code, "a redirect, not followed" if code < 400 else "server error" if code >= 500 else "the request was refused")
 
 
 def post(body: dict, _timeout: int) -> dict:
@@ -299,14 +318,21 @@ def post(body: dict, _timeout: int) -> dict:
             headers = {}
         raise urllib.error.HTTPError(NET["base_url"], code, "refused", headers, io.BytesIO(text.encode()))
 
+    def tell(code: int, message: str) -> str:
+        print(f"HTTP {code}, message of the endpoint (shown here only): {message[:300]}", flush=True)
+        return category(code, message)
+
     try:
         with (LOCAL_OPENER if is_local(NET["base_url"]) else OPENER).open(req, timeout=REQUEST_TIMEOUT_S) as r:
             j = json.load(r)
     except urllib.error.HTTPError as e:
         text = redact(e.read().decode("utf-8", "replace"))    # before anything cuts it, so no part of a key is left
+        why = tell(e.code, text)
         if refusal(e.code, text):
-            halt(f"HTTP {e.code} from the endpoint: {text[:300]}")
-        fail(e.code, text, e.headers.get("retry-after"))
+            halt(f"HTTP {e.code} from the endpoint: {why}")
+        fail(e.code, why, e.headers.get("retry-after"))
+    except (OSError, ValueError, http.client.HTTPException) as e:         # their texts can quote the reply
+        raise ConnectionError(f"no usable reply ({type(getattr(e, 'reason', e)).__name__})") from None
     choices = j.get("choices") if isinstance(j, dict) else None
     choice = choices[0] if isinstance(choices, list) and choices and isinstance(choices[0], dict) else {}
     err = (j.get("error") if isinstance(j, dict) else None) or choice.get("error")
@@ -314,11 +340,12 @@ def post(body: dict, _timeout: int) -> dict:
         text = redact(json.dumps(err or "no usable answer"))
         code = err.get("code") if isinstance(err, dict) else None
         code = int(code) if str(code).isdigit() and len(str(code)) == 3 else 502
+        why = f"error {code} sent with status 200: {tell(code, text)}"
         if refusal(code, text) or code in (400, 422):
-            halt(f"error {code} from the endpoint: {text[:300]}")
-        fail(502, text)
+            halt(f"{why}, from the endpoint")
+        fail(502, why)
     text = (choice.get("message") or {}).get("content")
-    text = text.replace(NET["key"], "<key>") if isinstance(text, str) else ""
+    text = strip_key(text) if isinstance(text, str) else ""
     usage = counters(j.get("usage"))
     if usage and P.cost(body["model"], usage["prompt_tokens"], 0, usage["completion_tokens"]) > \
             bound_of(body["model"], body["messages"][0]["content"], limit) * (1 + 1e-9):
@@ -542,13 +569,15 @@ def write_json(path: str, doc) -> None:
 
 
 def cmd_prepare(a) -> int:
-    path = os.path.join(a.dir, "card.json")
-    if os.path.exists(path):
-        raise ValueError(f"{path} exists: one folder holds one cell")
+    path, ledger = os.path.join(a.dir, "card.json"), os.path.join(a.dir, "ledger.jsonl")
+    if os.path.exists(path) or os.path.exists(ledger):
+        raise ValueError(f"{path} or ledger.jsonl exists: one folder holds one cell")
     card = make_card(a)
     a.answer_tokens = ANSWER_TOKENS
     rows = estimate(a.price_in, a.price_out)
     os.makedirs(a.dir, exist_ok=True)
+    with open(ledger, "x", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps({"kind": "card", "sha256": card["sha256"]}) + "\n")
     write_json(path, card)
     print_estimate(rows, a)
     if a.max_usd < max(r["usd"] for r in rows[:-1]):
@@ -559,8 +588,8 @@ def cmd_prepare(a) -> int:
     return 0
 
 
-def read_ledger(path: str, card: dict) -> dict:
-    """The spend in a ledger of this card. A line that is cut off, foreign, or not a finite amount is an error."""
+def read_ledger(path: str, card: dict) -> tuple:
+    """(the spend, {try: [requests, USD]}) of a ledger of this card. A try is named by its answer file. A line that is cut off, foreign, or not a finite amount is an error."""
     with open(path, encoding="utf-8") as f:
         lines = f.read().split("\n")
     if lines.pop():
@@ -569,46 +598,68 @@ def read_ledger(path: str, card: dict) -> dict:
         head, *rows = [json.loads(x) for x in lines]
         if head != {"kind": "card", "sha256": card["sha256"]}:
             raise ValueError
-        reserved, settled, still_open = {}, {}, {}
+        reserved, settled, still_open, tries = {}, {}, {}, collections.defaultdict(lambda: [0, 0.0])
         for x in rows:
             if not finite(x["usd"]) or not isinstance(x["id"], str):
                 raise ValueError
             if x["kind"] == "reserve" and x["id"] not in reserved:
-                reserved[x["id"]] = still_open[x["id"]] = x["usd"]
+                reserved[x["id"]], still_open[x["id"]] = x["try"], x["usd"]
             elif x["kind"] == "settle" and x["id"] in still_open:
                 settled[x["id"]] = x["usd"]
                 del still_open[x["id"]]
             else:
                 raise ValueError
+        for i, name in reserved.items():
+            tries[name][0] += 1
+            tries[name][1] += settled.get(i, still_open.get(i, 0.0))
     except (ValueError, KeyError, TypeError):
         raise ValueError(f"the ledger {path} is damaged or belongs to another card: the money already spent is not "
                          "known, so nothing more is bought") from None
     return {"usd": sum(settled.values()) + sum(still_open.values()), "requests": len(reserved),
-            "without_token_counts_usd": sum(still_open.values())}
+            "never_settled_usd": sum(still_open.values())}, tries
 
 
 def cost_of(rec: dict) -> float:
     return rec["metrics"]["cost_usd"] if "error" not in rec else rec.get("cost_usd", 0.0)
 
 
-def open_ledger(path: str, card: dict, recs: list) -> None:
-    """Before any request: a new ledger that names its card, or the old one, which must cover what the records cost."""
+def answers_name(rec: dict) -> str:
+    return sha(f"{rec['unit']}|{rec['arm']}")[:16] + f"-{rec.get('attempt')}.jsonl"
+
+
+def stored_tries(folder: str) -> dict:
+    """{answer file: (answers in it, whether the game was finished)}. A last line cut off by a crash does not count."""
+    out = {}
+    for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
+        if name.endswith(".jsonl"):
+            with open(os.path.join(folder, name), "rb") as f:
+                rows = [json.loads(x) for x in f.read().split(b"\n")[:-1]]
+            out[name] = sum("text" in x for x in rows), any(x.get("ok") is True for x in rows)
+    return out
+
+
+def unrecorded(tries: dict, good: dict) -> list:
+    """Finished games without a finished record: such a game must not be played again."""
+    return [f"{x}: this game was finished, but records.jsonl has no finished record of it" for x in
+            sorted({k for k, (_n, ok) in tries.items() if ok} - {answers_name(r) for r in good.values()})]
+
+
+def open_ledger(path: str, card: dict, recs: list, stored: dict) -> None:
+    """Before any request: the ledger that `prepare` made must cover what the records cost, and every stored answer."""
     if not os.path.exists(path):
-        if recs:
-            raise ValueError(f"the ledger {path} is missing: the money already spent is not known")
-        with open(path, "w", encoding="utf-8", newline="\n") as f:
-            f.write(json.dumps({"kind": "card", "sha256": card["sha256"]}) + "\n")
-            f.flush()
-            os.fsync(f.fileno())
-        return
+        raise ValueError(f"the ledger {path} is missing: the money already spent is not known")
     with open(path, "rb+") as f:                          # a line cut off by a crash: its reservation stays counted
         data = f.read()
         if data and not data.endswith(b"\n"):
             f.truncate(data.rfind(b"\n") + 1)
-    have, need = read_ledger(path, card)["usd"], sum(map(cost_of, recs))
+    spend, tries = read_ledger(path, card)
+    have, need = spend["usd"], sum(map(cost_of, recs))
     if have < need - 1e-6 * (len(recs) + 1):              # the records round to a millionth
         raise ValueError(f"the ledger {path} holds {have:.4f} USD, the records cost {need:.4f}: it is not the whole "
                          "ledger of this folder")
+    if any(n > tries[name][0] for name, (n, _ok) in stored.items()):
+        raise ValueError(f"the ledger {path} has no reservation for some stored answers: it is not the whole ledger of "
+                         "this folder")
 
 
 def play(a, doc: dict, todo: list) -> None:
@@ -681,7 +732,15 @@ def cmd_run(a) -> int:
         done, _failed, bad = problems_of(card, list(enumerate(recs, 1)))
         if bad:
             raise ValueError(f"{a.out} is not as this program wrote it: {'; '.join(bad[:5])}")
-        open_ledger(ledger, card, recs)
+        stored = stored_tries(a.out + ".answers")
+        open_ledger(ledger, card, recs, stored)
+        lost = unrecorded(stored, done)
+        if lost:
+            raise ValueError(f"{'; '.join(lost)}. Nothing more is bought in this folder")
+        if recs:
+            with open(a.out, "rb+") as f:                 # without its last newline the next record would join the line
+                if not f.read().endswith(b"\n"):
+                    f.write(b"\n")
         if os.path.exists(stop):
             kind, reason = stop_reason(stop)
             if kind == "limit" and cap <= float(reason):
@@ -693,7 +752,7 @@ def cmd_run(a) -> int:
         print(f"{model} at {card['endpoint_host']}: {len(todo)} episodes to play now; {usd['input']} and {usd['output']} "
               f"USD per million input and output tokens; limit {cap} USD", flush=True)
         play(a, doc, todo)
-        spent = read_ledger(ledger, card)["usd"]
+        spent = read_ledger(ledger, card)[0]["usd"]
     finally:
         lock.__exit__(None, None, None)
     n, total = sum("error" not in r for r in P.read_jsonl(a.out)), len(doc["jobs"])
@@ -729,7 +788,8 @@ def shape(r) -> str | None:
         return "not a record"
     if type(r.get("seed")) is not int or r["seed"] != P.SEED or type(r.get("repeat")) is not int or r["repeat"] != 1:
         return "another seed or repeat"
-    if not re.fullmatch(r"[0-9a-f]{12}", str(r.get("attempt", "0" * 12 if "error" in r else ""))):
+    attempt = r.get("attempt", "0" * 12 if "error" in r else None)            # none if its worker died
+    if not isinstance(attempt, str) or not re.fullmatch(r"[0-9a-f]{12}", attempt):
         return "no attempt id"
     if "error" in r:
         if set(r) & {"metrics", "actions", "solved", "evidence", "memory_sources"}:
@@ -813,8 +873,7 @@ def read_records(path: str) -> tuple:
 
 def stored_answers(folder: str, rec: dict) -> list:
     """The texts the game was played with, from the file the run wrote as the answers came."""
-    name = sha(f"{rec['unit']}|{rec['arm']}")[:16] + "-" + rec["attempt"] + ".jsonl"
-    with open(os.path.join(folder, name), "rb") as f:
+    with open(os.path.join(folder, answers_name(rec)), "rb") as f:
         data = f.read()
     if hashlib.sha256(data).hexdigest() != rec["metrics"]["answers_sha256"]:
         raise ValueError("the stored answers were changed")
@@ -902,10 +961,15 @@ def cmd_check(a) -> int:
     if read_records(path)[0] != digest_read:
         bad.append("records.jsonl changed during the check")
     begun = None
-    if local:                                             # tries that were cut off: no record, only an answer file
-        known = {r.get("attempt") for _, r in numbered if isinstance(r, dict)}
-        begun = sum(x.rsplit("-", 1)[-1].removesuffix(".jsonl") not in known for x in os.listdir(folder)
-                    if x.endswith(".jsonl"))
+    if local:
+        stored = stored_tries(folder)
+        bad += unrecorded(stored, good)
+        begun = len(set(stored) - {answers_name(r) for r in [*good.values(), *failed]})    # tries that were cut off
+    ledger = os.path.join(a.dir, "ledger.jsonl")
+    if os.path.exists(ledger):
+        tries = read_ledger(ledger, card)[1]
+        bad += [f"{r['arm']} {r['unit'][-45:]}: the recorded cost is not the one in the ledger" for r in good.values()
+                if abs(cost_of(r) - tries[answers_name(r)][1]) > 2e-6]
     served = sorted({s for r in good.values() for s in r["metrics"]["usage"]["served_models"]})
     write_json(report, {"card_sha256": card["sha256"], "records_sha256": digest_read, "episodes": len(good),
                         "replayed_the_same": sum(not x["wrong"] for x in done), "answers_checked": local,
@@ -968,7 +1032,7 @@ def cmd_summary(a) -> int:
         raise ValueError("no summary of a changed or incomplete cell (--partial: of an incomplete one, the games played "
                          "in all arms)")
     ledger = os.path.join(a.dir, "ledger.jsonl")
-    out, rows = summarize(card, good, failed, read_ledger(ledger, card) if os.path.exists(ledger) else None)
+    out, rows = summarize(card, good, failed, read_ledger(ledger, card)[0] if os.path.exists(ledger) else None)
     try:
         with open(os.path.join(a.dir, "check.json"), encoding="utf-8") as f:
             ck = json.load(f)
@@ -988,7 +1052,8 @@ def cmd_summary(a) -> int:
               f"{x['answers']} | {x['usd']:.2f} | {x['failed_tries']} | {x['failed_usd']:.2f} |")
     if out["spend"]:
         print(f"\nAll requests: {out['spend']['requests']}, {out['spend']['usd']:.2f} USD, of which "
-              f"{out['spend']['without_token_counts_usd']:.2f} at the upper bound because no answer settled them")
+              f"{out['spend']['never_settled_usd']:.2f} for requests that were never settled (timeout, server error, "
+              "interrupted), at their upper bound")
     print("\n| Same games | Only the first won | Only the second won |\n|---|---:|---:|")
     for k, x in out["same_game_pairs"].items():
         print(f"| {k} | {x['only_first_won']} | {x['only_second_won']} |")

@@ -14,6 +14,9 @@ that a model behaves very differently from the ones we know. Results are listed 
 [285-game confirmation](CONFIRM_PLAN.md) and never added to it. A provider can change a hosted model without telling
 anyone, so nobody can repeat your run exactly. **You pay your provider**; the project does not refund it.
 
+**Before you start,** claim your model in the open issue with the label `api-key`
+([CONTRIBUTING](../../../CONTRIBUTING.md) asks for an issue and a decision before anything calls a hosted model).
+
 ## 1. Set up
 
 ```sh
@@ -57,7 +60,8 @@ among all 285 games, for the model that used the most tokens.
 it can cost at your prices: every byte of the prompt as a token, and the whole output limit. If that could pass the
 limit, the request is not sent and the whole run stops. If an answer comes back without usable token counts (timeout,
 server error, counts that do not add up), the full amount set aside stays counted. So the run can stop although your
-provider billed less.
+provider billed less. `summary` shows separately what is counted for requests that were never settled (timeout, server
+error, interrupted). Answers that came without usable counts are in the total, but not in that number.
 
 - Type the highest prices that can apply. There is one input price; a discount for cached input is not counted.
 - Fees and taxes are not included.
@@ -72,8 +76,9 @@ python api_cell.py prepare --dir ~/my-cell --base-url https://YOUR-PROVIDER/v1 -
     --price-in 0.10 --price-out 0.40 --max-usd 3
 ```
 
-`prepare` sends nothing. It writes `card.json`: the model, the host, all settings, your prices and the digests of the
-code and of the memory texts. Do not edit it. The endpoint must offer OpenAI-style `/chat/completions`.
+`prepare` sends nothing. It writes an empty `ledger.jsonl`, where `run` notes what is spent, and `card.json`: the model,
+the host, all settings, your prices and the digests of the code and of the memory texts. Do not edit them. The endpoint
+must offer OpenAI-style `/chat/completions`.
 
 These settings may differ from the 285-game run. `summary` lists the ones you changed:
 
@@ -96,16 +101,20 @@ python api_cell.py run --dir ~/my-cell --base-url https://YOUR-PROVIDER/v1 --key
 fine, run the same command without `--limit`. The three episodes count; a finished episode is never played again.
 
 - The key is read from the environment only. The program removes it from everything it prints or saves, also when the
-  provider sends it back. To an address on your own computer it connects directly, never through a proxy.
-- To pause, create the file `records.jsonl.STOP` in the folder. Delete it to go on.
+  provider sends it back. Error messages of the provider appear on the screen only; the files hold the error code and
+  our own words for it. To an address on your own computer the program connects directly, never through a proxy.
+- To pause, create the file `records.jsonl.STOP` in the folder. Delete it to go on. Do not press Ctrl-C: if a game has
+  just been finished, its record can be lost. `run` then refuses to go on, because no finished game may be played twice.
+- `run` ends with exit code 0 when all 120 episodes have a record, 5 when it was stopped (limit, STOP file, failing
+  endpoint) and 6 when episodes are left to play. **6 is normal after `--limit`.**
 - The run also stops when the provider refuses the key, the credit, the model or the address; when a game fails before
   any has worked; when five games in a row fail; or when a first prompt is not the one of our runs (another version of
   the games). Nothing is sent for a game with a wrong first prompt.
 - After a stop, the same command goes on. After a stop at the spending limit it needs a higher `--max-usd`.
 - An episode that fails (the provider is down, for example) is not tried again in the same run. Start `run` again to
   play the failed ones. Failed tries stay in `records.jsonl`, and `summary` counts them.
-- Keep `ledger.jsonl`. It holds what was spent. Without it, or with an older copy that does
-  not cover the recorded episodes, `run` refuses to go on.
+- Keep `ledger.jsonl`. Without it, or with an older copy that does not cover the recorded episodes and the stored
+  answers, `run` refuses to go on.
 
 ## 4. Check and send
 
@@ -116,8 +125,9 @@ python api_cell.py summary --dir ~/my-cell
 
 `check` looks for missing, double or damaged records and changed settings. It plays all recorded actions again without
 the model: a win must come at the recorded step, and a lost game must have used all 50 steps, unless the game itself
-ended earlier. On your computer it also reads every action again from the stored answers of the model. `summary` prints the wins within 20 and 50 steps for each
-arm, the failed tries, all costs, and a table of the games.
+ended earlier. On your computer it also compares the cost of each finished episode with the ledger, looks for finished
+games without a record, and reads every action again from the stored answers of the model. `summary` prints the wins
+within 20 and 50 steps for each arm, the failed tries, all costs, and a table of the games.
 
 Open a pull request with a folder `data/contrib/api-cell-<model>-<your name>/` that holds `card.json`, `records.jsonl`,
 `check.json`, `summary.json`, `per_game.csv` and a short `README.md`: the date, the provider, the output of `summary`,
@@ -126,8 +136,8 @@ and anything unusual. Send the result whatever it is. Keep `ledger.jsonl` and th
 
 **What a check of the pull request shows:** the recorded actions give these wins, with our texts and games.
 **What it cannot show:** that the actions came from the model, or from which model; that no step was left out of a game;
-or that no episode was played more often than the records say. We trust you on these points. The records hold the name
-of the model that the endpoint sent back, and a digest of the stored answers of each episode.
+or that no episode was played more often than the records say. The costs, the token counts and the name of the model in
+the records are what your computer reported; `check` does not prove them. We trust you on these points.
 
 ## The games, and what other models did on them
 
