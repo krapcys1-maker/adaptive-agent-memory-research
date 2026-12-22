@@ -61,13 +61,43 @@ def room(task: str) -> str:
     return task.split("/")[1].rsplit("-", 1)[1]
 
 
+_RUNNERS: dict = {}
+
+
+def runner_for(model: str):
+    """The runner whose plan pins `model`: `confirm_agent.py` for its two Qwen models, otherwise the wrapper in this
+    folder that adds the model (`confirm_<name>_agent.py`, such as `confirm_llama31_agent.py` of #463). A wrapper
+    runs `confirm_agent.py` unchanged with its own weights and block table, so its copy of the runner checks the card."""
+    if model in C.MODELS:
+        return C
+    for name in sorted(os.listdir(HERE)):
+        if not re.fullmatch(r"confirm_\w+_agent\.py", name) or name == "confirm_agent.py":
+            continue
+        if name not in _RUNNERS:
+            before = sys.modules.get("confirm_relevance_agent")          # the worker pool finds `episode` by this name
+            spec = importlib.util.spec_from_file_location(f"confirm_analysis_{name[:-3]}", os.path.join(HERE, name))
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            if before is not None:
+                sys.modules["confirm_relevance_agent"] = before
+            _RUNNERS[name] = mod
+        mod = _RUNNERS[name]
+        if model in getattr(mod, "MODELS", {}):
+            return mod.C
+    raise ValueError(f"no runner of this plan pins the model {model}")
+
+
 def check_records(recs: list, card: dict, replay: list) -> None:
     """One model, the settings of the plan, the runner of the card, the planned jobs, and a replay of these records."""
     model = card["settings"]["model"]
-    plan = {(j["unit"], j["arm"]) for j in C.jobs_for(C.units(), list(ARMS))}
-    want = {**C.FIXED, "model": model, "runner": card["runner"], "stage": C.PROGRAM}
-    batch = hashlib.sha256(C.batch_text(C.jobs_for(C.units(), list(ARMS))).encode()).hexdigest()
-    if model not in C.MODELS or card["batch_sha256"] != batch or card["games_sha256"] != C.GAMES_SHA256:
+    try:
+        K = runner_for(model)
+    except ValueError:
+        raise ValueError("the card is not of a run of this plan") from None
+    plan = {(j["unit"], j["arm"]) for j in K.jobs_for(K.units(), list(ARMS))}
+    want = {**K.FIXED, "model": model, "runner": card["runner"], "stage": K.PROGRAM}
+    batch = hashlib.sha256(K.batch_text(K.jobs_for(K.units(), list(ARMS))).encode()).hexdigest()
+    if model not in K.MODELS or card["batch_sha256"] != batch or card["games_sha256"] != K.GAMES_SHA256:
         raise ValueError("the card is not of a run of this plan")
     back = {}
     for x in replay:
@@ -83,7 +113,7 @@ def check_records(recs: list, card: dict, replay: list) -> None:
         got = {x: m.get(x) for x in want}
         if got != want:
             raise ValueError(f"{k} was played with {got}, the plan and the card say {want}")
-        if k not in back or back[k]["record_sha256"] != C.record_digest(r):
+        if k not in back or back[k]["record_sha256"] != K.record_digest(r):
             raise ValueError(f"the replay file does not belong to this record: {k}")
         if back[k]["ok"] is not True:
             raise ValueError(f"the episode did not replay to the same result: {k}")
