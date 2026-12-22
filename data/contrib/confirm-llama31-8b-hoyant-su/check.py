@@ -18,6 +18,9 @@ from pathlib import Path
 from statistics import NormalDist
 
 HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+GAMES_JSON = ROOT / "tools" / "alfworld_ladder" / "rule_v2" / "data" / "confirm_games.json"
+BANK_JSONL = ROOT / "tools" / "alfworld_ladder" / "v6" / "data" / "bank.jsonl"
 ARMS = ("none", "placebo", "random_same_type", "retrieved_task")
 CLAIMS = (("matching examples beat no memory, 20 steps", "retrieved_task", "none", 20),
           ("matching examples beat filler, 20 steps", "retrieved_task", "placebo", 20),
@@ -113,6 +116,11 @@ def load_csv(recs):
     have = Counter((r["task"], r["repeat"], r["arm"]) for r in rows)
     if len(games) != 285 or set(have) != want or max(have.values()) != 1:
         fail("every one of 285 games x 3 repeats x 4 conditions must appear exactly once")
+    games_meta = {g["task"]: g for g in json.loads(GAMES_JSON.read_text(encoding="utf-8"))}
+    bank = {
+        e["task"]: [s["action"] for s in e["steps"]]
+        for e in (json.loads(x) for x in BANK_JSONL.read_text(encoding="utf-8").splitlines() if x.strip())
+    }
     by_rec = {}
     for r in recs:
         rep, task = r["unit"].split("~", 1)
@@ -130,6 +138,24 @@ def load_csv(recs):
                 or str(m["invalid_actions"]) != r["invalid_actions"]
                 or str(m["truncated"]) != r["truncated"]):
             fail(f"per_episode.csv differs from records.jsonl: {r['task']} {r['repeat']} {r['arm']}")
+        ms = rec.get("memory_sources") or []
+        csv_ms = [x for x in (r["source_1"], r["source_2"]) if x]
+        if ms != csv_ms:
+            fail(f"source_1 / source_2 differ from memory_sources: {r['task']} {r['repeat']} {r['arm']}")
+        if r["scene"] != r["task"].split("/")[1].rsplit("-", 1)[1]:
+            fail(f"scene mismatch: {r['task']}")
+        if r["two_places"] != str(int(games_meta[r["task"]]["two_places"])):
+            fail(f"two_places differs from confirm_games.json: {r['task']}")
+        acts = rec.get("actions") or []
+        dest = r["task"].split("/")[1].split("-")[3].lower()
+        exp_put = str(int(any(a.startswith(("move ", "put ")) and dest in a.lower() for a in acts)))
+        if r["put_down"] != exp_put:
+            fail(f"put_down differs from actions: {r['task']} {r['repeat']} {r['arm']}")
+        exp_cop = str(int(any(acts == bank.get(s) for s in ms)))
+        if r["copied"] != exp_cop:
+            fail(f"copied differs from actions/bank: {r['task']} {r['repeat']} {r['arm']}")
+    print("per_episode.csv verified row-for-row against records.jsonl, confirm_games.json, and bank.jsonl "
+          "(including source_1/source_2, two_places, put_down, and copied).")
     return rows
 
 
@@ -222,16 +248,35 @@ def main():
             if {a: got[ty][a] for a in ARMS} != {a: rep["wins_by_type"][f"{lim} steps"][ty][a] for a in ARMS}:
                 fail(f"wins by type differ from report.json: {ty}")
 
+    print("\nPer-step invalid-action and format rates (from records.jsonl)")
+    for a in ARMS:
+        ar = [r for r in recs if r["arm"] == a]
+        steps = sum(r["metrics"]["steps"] for r in ar)
+        inv = sum(r["metrics"]["invalid_actions"] for r in ar)
+        trunc = sum(r["metrics"]["truncated"] for r in ar)
+        untag = sum(r["metrics"]["untagged_not_truncated"] for r in ar)
+        empty = sum(r["metrics"]["empty_retries"] for r in ar)
+        print(f"  {a}: invalid={inv}/{steps} ({100 * inv / steps:.1f}%), "
+              f"truncated={trunc}/{steps} ({100 * trunc / steps:.1f}%), "
+              f"untagged_not_truncated={untag}/{steps} ({100 * untag / steps:.1f}%), "
+              f"empty_retries={empty}")
+
     print("\nSensitivity (98.75%, described, no verdict)")
     fixed = [{**r, "solved": str(int(r["solved"] == "1" and r["put_down"] == "1")),
               "won": str(int(r["won"] == "1" and r["put_down"] == "1"))} for r in rows]
+    put0_wins = [r for r in rows if r["won"] == "1" and r["put_down"] == "0"]
     print("  wins without the object put down at the target:",
-          dict(Counter(r["arm"] for r in rows if r["won"] == "1" and r["put_down"] == "0")))
+          len(put0_wins), dict(Counter(r["arm"] for r in put0_wins)),
+          f"all_two_places={all(r['two_places'] == '1' for r in put0_wins)}",
+          f"all_mug_coffeemachine={all('-Mug-None-CoffeeMachine-' in r['task'] for r in put0_wins)}")
     for name, x, y, lim in CLAIMS:
         line(name + "; those wins counted as losses", contrast(table(fixed, lim), x, y, 0.9875))
-    copied = {r["task"] for r in rows if r["copied"] == "1"}
-    print(f"  episodes whose actions equal a shown example: {sum(r['copied'] == '1' for r in rows)},"
-          f" in {len(copied)} games")
+    copied_rows = [r for r in rows if r["copied"] == "1"]
+    copied = {r["task"] for r in copied_rows}
+    print(f"  episodes whose actions equal a shown example: {len(copied_rows)},"
+          f" in {len(copied)} games, arms={dict(Counter(r['arm'] for r in copied_rows))},"
+          f" won={sum(r['won'] == '1' for r in copied_rows)}/{len(copied_rows)},"
+          f" solved_20={sum(r['solved'] == '1' for r in copied_rows)}/{len(copied_rows)}")
     name, x, y, lim = CLAIMS[2]
     line(name + "; without those games",
          contrast({g: v for g, v in tabs[lim].items() if g not in copied}, x, y, 0.9875))
@@ -246,10 +291,18 @@ def main():
             line(f"{name}; {what}", contrast({g: v for g, v in tabs[lim].items() if g in keep}, x, y, 0.9875))
 
     print("\nPost-hoc Delta place_right split (retrieved_task - random_same_type, 20 steps, 95%)")
-    pr = defaultdict(dict)
+    pr_sets = defaultdict(lambda: defaultdict(set))
     for r in recs:
         if r["arm"] in ("retrieved_task", "random_same_type"):
-            pr[r["unit"].split("~", 1)[1]][r["arm"]] = r["metrics"]["place_right"]
+            pr_sets[r["unit"].split("~", 1)[1]][r["arm"]].add(r["metrics"]["place_right"])
+    pr = {}
+    for g, by_arm in pr_sets.items():
+        pr[g] = {}
+        for a in ("retrieved_task", "random_same_type"):
+            vals = by_arm[a]
+            if len(vals) != 1:
+                fail(f"place_right differs across repeats for {g} ({a}): {sorted(vals)}")
+            pr[g][a] = next(iter(vals))
     for label, pred in (("Delta place_right < 0", lambda d: d < 0),
                         ("Delta place_right == 0", lambda d: d == 0),
                         ("Delta place_right > 0", lambda d: d > 0),

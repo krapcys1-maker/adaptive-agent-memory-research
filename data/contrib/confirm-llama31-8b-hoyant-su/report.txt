@@ -5,8 +5,9 @@ placebo: 855 episodes; per step: untagged_not_truncated 0.028, truncated 0.033, 
 random_same_type: 855 episodes; per step: untagged_not_truncated 0.017, truncated 0.047, multi_action_answers 0.001, empty_retries 0.000
 retrieved_task: 855 episodes; per step: untagged_not_truncated 0.016, truncated 0.040, multi_action_answers 0.000, empty_retries 0.000
 
-=== data/contrib/confirm-llama31-8b-hoyant-su/check.py ===
+=== check.py ===
 Raw records & replay verified: 3420/3420 ok=True, 0 errors, runner=5819f10823f0, batch_sha256=f0113dbf5a76
+per_episode.csv verified row-for-row against records.jsonl, confirm_games.json, and bank.jsonl (including source_1/source_2, two_places, put_down, and copied).
 wins within 20 steps, of 855 each: {'none': 190, 'placebo': 167, 'random_same_type': 187, 'retrieved_task': 267}
 wins within 50 steps, of 855 each: {'none': 283, 'placebo': 267, 'random_same_type': 280, 'retrieved_task': 346}
 
@@ -48,13 +49,19 @@ Wins by task type, of 3 x games
   50 steps, pick_heat_then_place_in_recep (26 games): {'none': 18, 'placebo': 11, 'random_same_type': 17, 'retrieved_task': 19}
   50 steps, pick_two_obj_and_place (42 games): {'none': 26, 'placebo': 17, 'random_same_type': 15, 'retrieved_task': 13}
 
+Per-step invalid-action and format rates (from records.jsonl)
+  none: invalid=6853/33793 (20.3%), truncated=1328/33793 (3.9%), untagged_not_truncated=238/33793 (0.7%), empty_retries=0
+  placebo: invalid=7977/34237 (23.3%), truncated=1143/34237 (3.3%), untagged_not_truncated=947/34237 (2.8%), empty_retries=0
+  random_same_type: invalid=10946/33622 (32.6%), truncated=1583/33622 (4.7%), untagged_not_truncated=583/33622 (1.7%), empty_retries=0
+  retrieved_task: invalid=10730/30404 (35.3%), truncated=1204/30404 (4.0%), untagged_not_truncated=474/30404 (1.6%), empty_retries=0
+
 Sensitivity (98.75%, described, no verdict)
-  wins without the object put down at the target: {'random_same_type': 2, 'none': 2, 'placebo': 1, 'retrieved_task': 1}
+  wins without the object put down at the target: 6 {'random_same_type': 2, 'none': 2, 'placebo': 1, 'retrieved_task': 1} all_two_places=True all_mug_coffeemachine=True
   matching examples beat no memory, 20 steps; those wins counted as losses: n=285 +0.0912 [+0.0400, +0.1425] better/worse 79/42 (positive)
   matching examples beat filler, 20 steps; those wins counted as losses: n=285 +0.1158 [+0.0637, +0.1679] better/worse 84/34 (positive)
   matching examples beat random examples of the same task type, 20 steps; those wins counted as losses: n=285 +0.0936 [+0.0414, +0.1457] better/worse 84/41 (positive)
   matching examples beat no memory, whole game of 50 steps; those wins counted as losses: n=285 +0.0749 [+0.0150, +0.1348] better/worse 86/58 (positive)
-  episodes whose actions equal a shown example: 7, in 5 games
+  episodes whose actions equal a shown example: 7, in 5 games, arms={'retrieved_task': 7}, won=7/7, solved_20=7/7
   matching examples beat random examples of the same task type, 20 steps; without those games: n=280 +0.0857 [+0.0342, +0.1373] better/worse 81/41 (positive)
   matching examples beat no memory, 20 steps; a matching example has the same object and destination: n=149 +0.1141 [+0.0406, +0.1876] better/worse 41/17 (positive)
   matching examples beat filler, 20 steps; a matching example has the same object and destination: n=149 +0.1320 [+0.0585, +0.2055] better/worse 44/15 (positive)

@@ -42,6 +42,30 @@ hashes, `confirm_agent_sha256`, `games_sha256`, `batch_sha256`, `vllm_version`, 
 unchanged. The SHA-256 of the unredacted `card.json` written into `records.jsonl.card` during the run was
 `4582b8f528e84654ee585a5469a5c5e9fd41305474a3c04be7ffa60a716a4bc2`.
 
+### Analysis and verification commands
+
+`report.json` was generated on the unredacted run directory (where `records.jsonl.card` matches the unredacted
+`card.json`) with:
+
+```bash
+python tools/alfworld_ladder/rule_v2/src/confirm_analysis.py report \
+  --records <run_dir>/records.jsonl \
+  --card <run_dir>/card.json \
+  --json data/contrib/confirm-llama31-8b-hoyant-su/report.json
+```
+
+`per_episode.csv` was extracted directly from `records.jsonl` joined with
+`tools/alfworld_ladder/rule_v2/data/confirm_games.json` (`two_places`) and `tools/alfworld_ladder/v6/data/bank.jsonl`
+(`copied`, exact equality between an episode's `actions` and a shown `memory_sources` walkthrough; `put_down`, whether
+any `move`/`put` action targets the task destination receptacle). Every row and derived column of `per_episode.csv`
+(including `source_1`/`source_2` against `memory_sources`, `two_places`, `put_down`, and `copied`), the per-step
+invalid/format rates, the sensitivity breakdowns, the `Δplace_right` repeat-invariance check, and all `report.json`
+statistics are independently recomputed and verified from the published files by:
+
+```bash
+python data/contrib/confirm-llama31-8b-hoyant-su/check.py
+```
+
 ## The four claims
 
 Unit: a game, its value the share of wins over three repeats. The four claims share a 5% error rate, so each interval
