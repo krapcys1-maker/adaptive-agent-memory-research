@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="110" height="36" viewBox="0 0 110 36" role="img" aria-labelledby="title desc">
+<title id="title">Lend a GPU</title>
+<desc id="desc">Button: Lend a GPU</desc>
+<rect width="110" height="36" rx="7" fill="#59636e"/>
+<text x="55.0" y="23" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#ffffff">Lend a GPU</text>
+</svg>

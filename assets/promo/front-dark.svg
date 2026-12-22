@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="492" viewBox="0 0 860 492" role="img" aria-labelledby="title desc">
+<title id="title">Two solved examples with a similar goal win more games</title>
+<desc id="desc">Share of ALFWorld games won within 20 steps, three plays per game. 285 games kept out of our earlier studies. Qwen3.5-9B: no memory 46.8%, filler 48.7%, random examples 67.8%, similar examples 75.9%. Qwen3-4B: no memory 34.3%, filler 33.1%, random examples 39.1%, similar examples 53.8%. Llama-3.1-8B: no memory 22.2%, filler 19.5%, random examples 21.9%, similar examples 31.2%. 134 games in four rooms the example bank never saw. Qwen3.5-9B: no memory 37.3%, filler 35.8%, random examples 60.9%, similar examples 67.2%. Qwen3-4B: no memory 28.9%, filler 25.4%, random examples 37.1%, similar examples 49.5%. gpt-6-luna: no memory 60.7%, filler 62.4%, random examples not run, similar examples 87.3%.</desc>
+<rect x=".5" y=".5" width="859" height="491" rx="12" fill="#0d1117" stroke="#3d444d"/>
+<g font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<text x="28" y="38" font-size="21" font-weight="700" fill="#f0f6fc">Two solved examples with a similar goal win more games</text>
+<text x="28" y="60" font-size="14" fill="#9198a1">Share of ALFWorld games won within 20 steps, three plays per game</text>
+<circle cx="36" cy="82" r="6" fill="#9198a1" stroke="#0d1117" stroke-width="2"/><text x="50" y="87" font-size="14" fill="#f0f6fc">no memory</text><circle cx="144" cy="82" r="6" fill="#0d1117" stroke="#9198a1" stroke-width="2"/><text x="158" y="87" font-size="14" fill="#f0f6fc">filler, same length</text><circle cx="302" cy="82" r="6" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/><text x="316" y="87" font-size="14" fill="#f0f6fc">two random examples, same task type</text><circle cx="572" cy="82" r="8" fill="#58a6ff" stroke="#0d1117" stroke-width="2"/><text x="586" y="87" font-size="14" fill="#f0f6fc">two examples, similar goal</text>
+<path d="M200 106V450" stroke="#262c36"/><text x="200" y="472" font-size="13" text-anchor="middle" fill="#9198a1">0%</text><path d="M350 106V450" stroke="#262c36"/><text x="350" y="472" font-size="13" text-anchor="middle" fill="#9198a1">25%</text><path d="M500 106V450" stroke="#262c36"/><text x="500" y="472" font-size="13" text-anchor="middle" fill="#9198a1">50%</text><path d="M650 106V450" stroke="#262c36"/><text x="650" y="472" font-size="13" text-anchor="middle" fill="#9198a1">75%</text><path d="M800 106V450" stroke="#262c36"/><text x="800" y="472" font-size="13" text-anchor="middle" fill="#9198a1">100%</text>
+<text x="28" y="128" font-size="14" font-weight="600" fill="#9198a1">285 games kept out of our earlier studies</text>
+<text x="28" y="169" font-size="16" fill="#f0f6fc">Qwen3.5-9B</text>
+<path d="M480.7 164H655.4" stroke="#58a6ff" stroke-opacity=".35" stroke-width="4"/>
+<circle cx="491.9" cy="164" r="6" fill="#0d1117" stroke="#9198a1" stroke-width="2"/><circle cx="480.7" cy="164" r="6" fill="#9198a1" stroke="#0d1117" stroke-width="2"/>
+<circle cx="607.0" cy="164" r="6" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="655.4" cy="164" r="8" fill="#58a6ff" stroke="#0d1117" stroke-width="2"/>
+<text x="670.4" y="170" font-size="16" font-weight="700" fill="#f0f6fc">76%</text>
+<text x="467.7" y="169" font-size="14" text-anchor="end" fill="#9198a1">47%</text>
+<text x="28" y="211" font-size="16" fill="#f0f6fc">Qwen3-4B</text>
+<path d="M398.6 206H522.8" stroke="#58a6ff" stroke-opacity=".35" stroke-width="4"/>
+<circle cx="398.6" cy="206" r="6" fill="#0d1117" stroke="#9198a1" stroke-width="2"/><circle cx="405.6" cy="206" r="6" fill="#9198a1" stroke="#0d1117" stroke-width="2"/>
+<circle cx="434.4" cy="206" r="6" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="522.8" cy="206" r="8" fill="#58a6ff" stroke="#0d1117" stroke-width="2"/>
+<text x="537.8" y="212" font-size="16" font-weight="700" fill="#f0f6fc">54%</text>
+<text x="385.6" y="211" font-size="14" text-anchor="end" fill="#9198a1">34%</text>
+<text x="28" y="248" font-size="16" fill="#f0f6fc">Llama-3.1-8B</text>
+<text x="28" y="264" font-size="12" fill="#9198a1">run by @Hoyant-Su</text>
+<path d="M317.2 248H387.4" stroke="#58a6ff" stroke-opacity=".35" stroke-width="4"/>
+<circle cx="317.2" cy="248" r="6" fill="#0d1117" stroke="#9198a1" stroke-width="2"/><circle cx="333.3" cy="248" r="6" fill="#9198a1" stroke="#0d1117" stroke-width="2"/>
+<circle cx="331.2" cy="248" r="6" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="387.4" cy="248" r="8" fill="#58a6ff" stroke="#0d1117" stroke-width="2"/>
+<text x="402.4" y="254" font-size="16" font-weight="700" fill="#f0f6fc">31%</text>
+<text x="304.2" y="253" font-size="14" text-anchor="end" fill="#9198a1">22%</text>
+<text x="28" y="302" font-size="14" font-weight="600" fill="#9198a1">134 games in four rooms the example bank never saw</text>
+<text x="28" y="343" font-size="16" fill="#f0f6fc">Qwen3.5-9B</text>
+<path d="M414.9 338H603.0" stroke="#58a6ff" stroke-opacity=".35" stroke-width="4"/>
+<circle cx="414.9" cy="338" r="6" fill="#0d1117" stroke="#9198a1" stroke-width="2"/><circle cx="423.9" cy="338" r="6" fill="#9198a1" stroke="#0d1117" stroke-width="2"/>
+<circle cx="565.7" cy="338" r="6" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="603.0" cy="338" r="8" fill="#58a6ff" stroke="#0d1117" stroke-width="2"/>
+<text x="618.0" y="344" font-size="16" font-weight="700" fill="#f0f6fc">67%</text>
+<text x="401.9" y="343" font-size="14" text-anchor="end" fill="#9198a1">37%</text>
+<text x="28" y="385" font-size="16" fill="#f0f6fc">Qwen3-4B</text>
+<path d="M352.2 380H497.0" stroke="#58a6ff" stroke-opacity=".35" stroke-width="4"/>
+<circle cx="352.2" cy="380" r="6" fill="#0d1117" stroke="#9198a1" stroke-width="2"/><circle cx="373.1" cy="380" r="6" fill="#9198a1" stroke="#0d1117" stroke-width="2"/>
+<circle cx="422.4" cy="380" r="6" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="497.0" cy="380" r="8" fill="#58a6ff" stroke="#0d1117" stroke-width="2"/>
+<text x="512.0" y="386" font-size="16" font-weight="700" fill="#f0f6fc">50%</text>
+<text x="339.2" y="385" font-size="14" text-anchor="end" fill="#9198a1">29%</text>
+<text x="28" y="422" font-size="16" fill="#f0f6fc">gpt-6-luna</text>
+<text x="28" y="438" font-size="12" fill="#9198a1">second use of these games</text>
+<path d="M564.2 422H723.9" stroke="#58a6ff" stroke-opacity=".35" stroke-width="4"/>
+<circle cx="574.6" cy="422" r="6" fill="#0d1117" stroke="#9198a1" stroke-width="2"/><circle cx="564.2" cy="422" r="6" fill="#9198a1" stroke="#0d1117" stroke-width="2"/>
+<circle cx="723.9" cy="422" r="8" fill="#58a6ff" stroke="#0d1117" stroke-width="2"/>
+<text x="738.9" y="428" font-size="16" font-weight="700" fill="#f0f6fc">87%</text>
+<text x="551.2" y="427" font-size="14" text-anchor="end" fill="#9198a1">61%</text>
+</g>
+</svg>
