@@ -194,7 +194,7 @@ Use the weakest label the evidence supports.
 
 ## Making a change
 
-Work on a branch and open a pull request. CI runs the suite on Python 3.11 and 3.12, runs the memory module's tests on Python 3.14 (pytest only), runs the kernel mutation checks and the LifeSim suites on Windows and macOS, verifies the memory log, runs the repository claim audit (it fails on a critical finding, that is a declared hash that no longer matches a frozen file), recomputes the published autolab numbers, and rejects any pull request that deletes or rewrites a line of `memory/events.jsonl`.
+Work on a branch and open a pull request. CI runs the suite on Python 3.11 and 3.12, runs the memory module's tests on Python 3.14 (pytest only), runs the kernel mutation checks and the LifeSim suites on Windows (macOS runs weekly and when LifeSim changes), verifies the memory log, runs the repository claim audit (it fails on a critical finding, that is a declared hash that no longer matches a frozen file), recomputes the published autolab numbers, and rejects any pull request that deletes or rewrites a line of `memory/events.jsonl`.
 
 That last rule is not a formality. The canonical log is append-only: a conclusion is revised by appending a supersession that records the reason, never by editing history so it looks consistent in hindsight.
 

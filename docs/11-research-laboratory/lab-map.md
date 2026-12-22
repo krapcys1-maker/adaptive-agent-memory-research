@@ -103,7 +103,7 @@ python scripts/wmb/mutate_kernel.py --module scripts/wmb/kernel/memory_kernel.py
 | `python scripts/audit_repository_claims.py --format text` | Declared hashes, paths and references; exit 0 does not mean medium/low findings disappeared | 8.766 s |
 | `python tasks.py check` | Full tests, memory integrity and claim audit; optional/private dependencies can skip tests | 323.921 s |
 
-The first three checks are cheap. The full gate includes all repository suites, not only the focused commands above. CI adds the append-only diff guard, kernel Python 3.14, both mutation catalogues, and LifeSim's Windows/macOS Python 3.13/3.14 matrix. See [CI](../../.github/workflows/ci.yml).
+The first three checks are cheap. The full gate includes all repository suites, not only the focused commands above. CI adds the append-only diff guard, kernel Python 3.14, both mutation catalogues, and LifeSim's Windows Python 3.13/3.14 matrix. See [CI](../../.github/workflows/ci.yml). The same suites run [on macOS](../../.github/workflows/macos.yml) weekly and when LifeSim changes.
 
 ## Read status chronologically
 
