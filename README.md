@@ -38,7 +38,7 @@ In the earlier studies, agents solved more tasks with **two similar examples** t
 | [Can an LLM agent learn from its own successful runs?](docs/questions/own-experience.md) | Claude Haiku 5.5 did: +17.7 and +21.3 points over placebo in two studies. In Qwen3.5-9B its own runs helped less than expert ones (one run). |
 | [Should agent memory store rules or worked examples?](docs/questions/rules-or-examples.md) | Two examples beat a short rule in Claude Haiku 5.5 and Qwen3-4B when games were scored at step 20. A run on Qwen3.5-9B agrees. |
 | [Do irrelevant examples help an LLM agent?](docs/questions/irrelevant-examples.md) | Mostly not measurably, and less than relevant ones in four of five studies. In RELEVANCE-4B, random examples of another task type showed no clear gain. |
-| [Why does an agent memory benchmark need a placebo?](docs/questions/placebo-control.md) | Adding a block of filler went with changes of −10 to +13 points. |
+| [Why does an agent memory benchmark need a placebo?](docs/questions/placebo-control.md) | Filler is not neutral: in one study it went with 10 points fewer solved tasks. |
 | [What happens when an agent's memory is out of date?](docs/questions/outdated-memory.md) | A stale note hurt three models in a crafting task, even with a reminder to check it. |
 
 [Method](#how-we-work-the-ladder) · [Open problems](#open-problems) · [All results](#lab-tables) · [How to help](#where-to-help-now)
