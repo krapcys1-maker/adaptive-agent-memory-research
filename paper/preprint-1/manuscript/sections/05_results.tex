@@ -228,7 +228,7 @@ known; its claims and analysis were not changed for it. Within 20 steps the simi
 (\ev{ConfLlama/t3/ci}); within the whole game of 50 steps they beat no memory by \ev{ConfLlama/t4/diff}
 (\ev{ConfLlama/t4/ci}). Of \ev{ConfLlama/plays} plays per arm, \ev{ConfLlama/won20/none} were won within 20 steps without
 memory, \ev{ConfLlama/won20/placebo} with the placebo, \ev{ConfLlama/won20/same} with random walkthroughs and
-\ev{ConfLlama/won20/rt} with the similar ones. Like Qwen3-4B, this model gained nothing from random walkthroughs of the
+\ev{ConfLlama/won20/rt} with the similar ones. Like Qwen3-4B, which gained little from them, this model gained nothing from random walkthroughs of the
 right type (\ev{ConfLlama/same-none/20/diff}, \ev{ConfLlama/same-none/20/ci}, 95\%, described). Unlike both Qwen models,
 the placebo lowered its wins within 20 steps (\ev{ConfLlama/placebo-none/20/diff}, \ev{ConfLlama/placebo-none/20/ci});
 within 50 steps the difference was \ev{ConfLlama/placebo-none/50/diff} (\ev{ConfLlama/placebo-none/50/ci}). Part of the
@@ -363,31 +363,45 @@ not that a sequence of actions without its goal is enough. The actions-only arm 
 would have failed the rule used for V4 (Section~\ref{sec:methods}). The abstract-plan arm
 (\ev{VsixQ/retrieved_plan-placebo/diff}) is a format measurement problem and supports no conclusion [C3].
 
-\paragraph{Place or procedure, with another player.} \textbf{For a GPT player on the \ev{PP/n} \texttt{valid\_unseen}
-games, the rest of a walkthrough added to its places alone; which half weighs more is open.} A run with a plan fixed before
-its first episode (\rec{504}, \rec{507}) played the games of Section~\ref{sec:unseen} with gpt-6-luna (OpenAI API,
-reasoning effort low), not with a Qwen model, in six conditions and three samples per game: \arm{none}, \arm{placebo}, the
-two similar walkthroughs (\arm{full}), the same walkthroughs with every place hidden (\arm{masked}), with the places
-replaced by wrong ones (\arm{stale}), and their places alone, padded (\arm{places\_only}). Within 20 steps the walkthroughs
-beat no memory by \ev{PP/gate/diff} (\ev{PP/gate/ci}) and the placebo by \ev{PP/gateplacebo/diff} (\ev{PP/gateplacebo/ci};
-95\%, the wider of games independent and grouped by goal and room, \ev{PP/families} groups). Of the three primary
-contrasts (97.5\% each) only one is shown: the walkthroughs beat their places alone by \ev{PP/proc/diff} (\ev{PP/proc/ci}).
-Hiding the places cost \ev{PP/place/diff} (\ev{PP/place/ci}), and the walkthroughs without places against the places alone
-gave \ev{PP/dom/diff} (\ev{PP/dom/ci}); so, by the plan's rule, the run's reading is ``\ev{PP/reading}'': it does not say
-which half carries more, and a difference below about \ev{PP/dom/reach} was out of its reach. Each half alone beat the placebo
-(\ev{PP/masked-placebo/diff}, \ev{PP/masked-placebo/ci}, and \ev{PP/places-placebo/diff}, \ev{PP/places-placebo/ci}; 97.5\%), and
-wrong places did worse than hidden ones (\ev{PP/stale-masked/diff}, \ev{PP/stale-masked/ci}, 95\%, described). An extra
-arm, added to the plan before its first episode, kept the layout of the walkthroughs and emptied every word: it was not
-above no memory (\ev{PP/skel-none/diff}, \ev{PP/skel-none/ci}) or the placebo (\ev{PP/skel-placebo/diff},
-\ev{PP/skel-placebo/ci}), and the walkthroughs beat it by \ev{PP/full-skel/diff} (\ev{PP/full-skel/ci}), so most of the gain
-is in their content: the form and length alone gave at most about the upper end of that first interval. Plays won within 20 steps, of \ev{PP/plays} per condition:
-\ev{PP/won20/none} with no memory, \ev{PP/won20/placebo} with the placebo, \ev{PP/won20/full} with the walkthroughs,
-\ev{PP/won20/masked} with places hidden, \ev{PP/won20/stale} with wrong places, \ev{PP/won20/placesonly} with places only
-and \ev{PP/won20/skeleton} with the empty layout. This player wins almost every game within 50 steps
-(\ev{PP/none50/share}\% of the plays with no memory, \ev{PP/won50/none} of \ev{PP/plays}), so here a win within 20 steps
-measures speed, not ability, and the result does not carry over one to one to the Qwen runs above. It is the second use of
-the \texttt{valid\_unseen} games, one player and four rooms in which room and task type are tied, and the package states
-its status as after audit by a model that did not write the analysis [C39].
+\paragraph{Place or procedure, with a GPT model.} \textbf{For gpt-6-luna on the \ev{PP/n} \texttt{valid\_unseen}
+games, the full walkthroughs gave more than their places alone. Whether the places or the rest of a walkthrough matter
+more is open.} A walkthrough names places (where its object was found) and shows a procedure (which steps, in which
+order, written how). This run asks which of the two helps. Its plan was fixed before the first episode (\rec{504},
+\rec{507}). It played the games of Section~\ref{sec:unseen} with gpt-6-luna (OpenAI API, reasoning effort low), three
+samples per game, in six conditions: \arm{none}; \arm{placebo}; the two similar walkthroughs (\arm{full}); the same
+walkthroughs with every place hidden (\arm{masked}); the same walkthroughs with the places replaced by wrong ones
+(\arm{stale}); and their places alone, padded (\arm{places\_only}). A seventh condition, added to the plan before the
+first episode, keeps the layout of the walkthroughs and empties every word.
+
+One caution comes first. This model wins almost every game within 50 steps without memory
+(\ev{PP/won50/none} of \ev{PP/plays} plays, \ev{PP/none50/share}\%; \ev{PP/won50/full} with the walkthroughs). A win
+within 20 steps therefore measures speed, not ability, and the numbers below do not carry over one to one to the Qwen
+runs above.
+
+\emph{The words of the walkthroughs did the work.} Within 20 steps the walkthroughs beat no memory by
+\ev{PP/gate/diff} (\ev{PP/gate/ci}) and the placebo by \ev{PP/gateplacebo/diff} (\ev{PP/gateplacebo/ci}; 95\%, the wider
+of two intervals, with games independent and with games grouped by goal and room, \ev{PP/families} groups). The empty
+layout was not above no memory (\ev{PP/skel-none/diff}, \ev{PP/skel-none/ci}) or the placebo (\ev{PP/skel-placebo/diff},
+\ev{PP/skel-placebo/ci}), and the walkthroughs beat it by \ev{PP/full-skel/diff} (\ev{PP/full-skel/ci}). Form and
+length alone therefore explain little of the gain.
+
+\emph{Places or the rest.} The plan had three primary contrasts, with 97.5\% intervals. One is shown: the walkthroughs
+beat their places alone by \ev{PP/proc/diff} (\ev{PP/proc/ci}). Two are not. Hiding the places cost
+\ev{PP/place/diff} (\ev{PP/place/ci}). The walkthroughs without places, against the places alone, gave
+\ev{PP/dom/diff} (\ev{PP/dom/ci}). By the plan's rule the reading is ``\ev{PP/reading}'': the run does not say which
+half carries more, and it could not have detected a difference below about \ev{PP/dom/reach}. Each half alone beat the
+placebo (\ev{PP/masked-placebo/diff}, \ev{PP/masked-placebo/ci}, without places; \ev{PP/places-placebo/diff},
+\ev{PP/places-placebo/ci}, places alone; 97.5\%). Wrong places did worse than hidden ones (\ev{PP/stale-masked/diff},
+\ev{PP/stale-masked/ci}; 95\%, described).
+
+Plays won within 20 steps, of \ev{PP/plays} per condition: \ev{PP/won20/none} with no memory, \ev{PP/won20/placebo}
+with the placebo, \ev{PP/won20/full} with the walkthroughs, \ev{PP/won20/masked} with places hidden,
+\ev{PP/won20/stale} with wrong places, \ev{PP/won20/placesonly} with places alone and \ev{PP/won20/skeleton} with the
+empty layout.
+
+\emph{Limits.} This is the second use of the \texttt{valid\_unseen} games. It has one model and four rooms, in which
+room and task type are tied. The same question was put to the two Qwen models on \texttt{train} games in \rec{357}
+(Section~\ref{sec:pending}). An AI model that did not write the analysis audited the package [C39].
 
 \paragraph{Where the gain sits.} \textbf{In V5B, most of Qwen3-4B's net gain over placebo came from three task types.}
 The paired re-analysis (\repo{data/contrib/2018cx-alfworld-ladder-r4-v5b-reanalysis}; \rec{239}) found that cleaning
@@ -1010,18 +1024,27 @@ placebo was \ev{swap/early/diff} at the registered limit of 1.25 times the exper
 point, the gain over no memory fell from \ev{ConfFour/t1/diff} to \ev{ConfFour/t4/diff} with Qwen3-4B and from
 \ev{ConfNine/t1/diff} to \ev{ConfNine/t4/diff} with Qwen3.5-9B, and stayed above zero.
 
-\textbf{Walkthroughs shown only in the first five steps helped Qwen3-4B; whether they are enough is open (supporting
-evidence).} A later run with a plan fixed before its first episode (\rec{502}) played the \ev{First/n} RULE-V2 games
-without memory, with the two similar walkthroughs in every step, and with the same two walkthroughs in steps 1 to 5 only.
-Its two tests share a 5\% error (97.5\% intervals, the wider of games independent and grouped by floor plan), on wins within
-50 steps. Walkthroughs in the first five steps beat no memory by \ev{First/t2/diff} (\ev{First/t2/ci}), and they
-did \ev{First/t1/diff} (\ev{First/t1/ci}) against walkthroughs in every step. The plan calls five steps \emph{enough} if
-that interval lies above \ev{First/limit}; it reaches below it and above zero, so neither ``enough'' nor ``worse'' is
-shown. The run is read because the known effect held (walkthroughs in every step over no memory within 20 steps,
-\ev{First/known/diff}, \ev{First/known/ci}, 95\%) and all \ev{First/replay} episodes gave the recorded result when replayed
-without the model. A second round, which by the plan adds an estimate and no verdict, stopped when the rented machine ran out
-of credit (\ev{First/round2/games} of \ev{First/n} games per condition) and is not used here. One model, one cut point and
-\texttt{train} games that earlier runs had used [C40].
+\textbf{Walkthroughs shown only in the first five steps still helped Qwen3-4B. Whether five steps are as good as
+every step is open.} Does the agent need the walkthroughs during the whole game, or only at the start? A run with a
+plan fixed before its first episode (\rec{502}) played \ev{First/n} \texttt{train} games, the pool of RULE-V2, once
+each in three conditions: no memory, the two similar walkthroughs in every step, and the same two walkthroughs in
+steps 1 to 5 only. There is no placebo. For this model the comparisons with no memory therefore carry the format
+confound of Section~\ref{sec:placebofmt}.
+
+The end point is a win within 50 steps. The two tests share a 5\% error (97.5\% intervals, the wider of two, with games
+independent and with games grouped by floor plan). First, walkthroughs in the first five steps beat no memory by
+\ev{First/t2/diff} (\ev{First/t2/ci}). Second, against walkthroughs in every step they scored \ev{First/t1/diff}
+(\ev{First/t1/ci}). The plan calls five steps \emph{enough} if this interval lies above \ev{First/limit}. It reaches
+below that limit and above zero, so the run shows neither ``enough'' nor ``worse''. Games won within 50 steps:
+\ev{First/won50/none} with no memory, \ev{First/won50/first5} with five steps and \ev{First/won50/rt} with every step;
+within 20 steps (described): \ev{First/won20/none}, \ev{First/won20/first5} and \ev{First/won20/rt}.
+
+Two checks passed. The known effect appeared: walkthroughs in every step beat no memory within 20 steps by
+\ev{First/known/diff} (\ev{First/known/ci}, 95\%). And all \ev{First/replay} recorded episodes, of both rounds, gave the recorded result
+when replayed without the model. A second round, which by the plan adds an estimate and no verdict, stopped when the
+rented machine ran out of credit (\ev{First/round2/games} of \ev{First/n} games per condition) and is not used here.
+The limits are one model, one cut point, one sample per game, and \texttt{train} games that earlier runs had used
+[C40].
 
 Appendix~\ref{app:budgetcontrols}
 follows later wins in RULE-V2 and RT-SWAP and examines the heating subgroup with both controls.

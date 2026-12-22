@@ -1,6 +1,6 @@
 # Who does what in preprint 1
 
-State on 22 December 2026, after the merge of #505 and the result of #507. Sources: the commits on this branch, the comments in #342, #274,
+State on 22 December 2026, after the merge of #505, the result of #507 and the review of the maintainer's sections on 22 December. Sources: the commits on this branch, the comments in #342, #274,
 #344 and #345, and the registers. If a line about you is wrong, please say so in #274.
 
 **The order of authors was decided by the maintainer on 20 December 2026:** Krzysztof Teodorowski and Minchul Kang (@kangtegong) as
@@ -59,13 +59,14 @@ about the order of authors. Details are in
 | Confirmation on `valid_unseen` | Maintainer | result merged (#499); §5 text added on 2026-12-21, no human reviewer yet | #276, #477, #478, #484, #499 |
 | First five steps with the walkthroughs (Qwen3-4B) | Maintainer | result merged (#502); §5 text added on 2026-12-21 (C40), no human reviewer yet | #502 |
 | Place or procedure (gpt-6-luna, `valid_unseen`) | Maintainer | result merged (#507); §5 RQ3 text added on 2026-12-22 (C39), no human reviewer yet | #504, #507 |
+| Confirmation on the 285 games with Llama-3.1-8B-Instruct | @Hoyant-Su (run), maintainer (§5 text) | result merged (#506); §5 text added on 2026-12-22 (C41); the contributor is asked to check it and to confirm the §9 entry | #463, #494, #506 |
 | Answer format in the Qwen runs | @kangtegong | counts and replay merged (#483); the repair pilot (#496) is in §6; the run that tests the mechanism follows after the text freeze (#466) | #466, #483, #496 |
 
 ## Registers
 
 | File | Writes | Reviewed by | State |
 |---|---|---|---|
-| [`claims_evidence.md`](registers/claims_evidence.md) | Maintainer; @kangtegong for the studies they wrote up | Maintainer (#450, #458, #481) | done up to C40; C30 narrowed on 20 December |
+| [`claims_evidence.md`](registers/claims_evidence.md) | Maintainer; @kangtegong for the studies they wrote up | Maintainer (#450, #458, #481) | done up to C41; C30 narrowed on 20 December |
 | [`literature_review.md`](registers/literature_review.md) | Maintainer | no contributor yet | done: 103 sources, all cited |
 | [`missing_experiments.md`](registers/missing_experiments.md) | Maintainer; @kangtegong for the studies they wrote up | Maintainer (#450, #481) | done; next change with the next result |
 | [`review_log.md`](registers/review_log.md) | Maintainer; @kangtegong for Y48 and their studies | reviewers, for their own rows | done up to Y55; grows with each review |

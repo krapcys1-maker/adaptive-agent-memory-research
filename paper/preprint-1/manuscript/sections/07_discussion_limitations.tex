@@ -1,21 +1,30 @@
 \section{Discussion}
 \label{sec:discussion}
 
-\paragraph{Walkthroughs carry content.} Two goal-similar expert walkthroughs carry information that a filler block of
-about the same length does not. For Qwen3-4B in ALFWorld they raised the solve rate over the placebo by
-\ev{VsixQ/retrieved_task-placebo/diff} within 50 steps in the replication program V6, and in V5B dissimilar walkthroughs of other task
-types scored about the same as the placebo, consistent with earlier evidence that task similarity matters
-\citep{zhao2024expel,verma2024brittle}. For Claude Haiku 5.5, under an instrument chosen for headroom, the gain was of
-similar size, and the dissimilar walkthroughs also beat the placebo. On \ev{ConfFour/n} other ALFWorld games, with the
-claims fixed before the first game, the gain over the placebo within 20 steps was \ev{ConfFour/t2/diff} for Qwen3-4B and
-\ev{ConfNine/t2/diff} for Qwen3.5-9B, and both models also beat no memory over the whole game of 50 steps
-(Section~\ref{sec:confirm}).
-In compound TextCraft the gain for Haiku was larger still, \ev{TCB/experience_memory-placebo/diff}, and it held
-at \ev{TCS/retrieved_task-placebo/diff} when the roles of bank and test were swapped, with no established gain from
-walkthroughs of other targets. Both TextCraft gains are \emph{practical} in the registered analysis clustered by
-target, the second only just, and only \emph{\ev{TCS/clnoleak/label}} (\ev{TCS/noleak/retrieved_task-placebo/diff}) without the
-\ev{TCS/leak/n} units where a shown walkthrough contained a target's full solution. With twice the expert path as the limit,
-the second lead shrinks to \ev{swap/late/diff}.
+\paragraph{The answer in brief.} We asked how much of the benefit of two retrieved walkthroughs is content, and which
+content. Where we tested it with claims fixed in advance, the benefit was content. On the \ev{ConfFour/n} new games the
+placebo stayed close to no memory (\ev{ConfFour/placebo-none/20/diff} for Qwen3-4B and
+\ev{ConfNine/placebo-none/20/diff} for Qwen3.5-9B, within 20 steps), while the walkthroughs led the placebo by
+\ev{ConfFour/t2/diff} and \ev{ConfNine/t2/diff}. In four rooms outside the memory bank the lead over the placebo was
+\ev{UnsFour/c2/diff} and \ev{UnsNine/c2/diff}, and the placebo was again not above no memory
+(Sections~\ref{sec:confirm} and~\ref{sec:unseen}). A contributor's run with Llama-3.1-8B-Instruct on the same \ev{ConfFour/n} games
+confirmed the same claims, with a lead of \ev{ConfLlama/t2/diff} over the placebo. For gpt-6-luna a block with the layout of the walkthroughs and no
+words gave no gain that we could measure. The earlier programs agree in direction for Qwen3-4B, for Claude Haiku 5.5
+and in compound TextCraft.
+
+Two cautions belong to this answer. For Qwen3-4B any block changes the format of the answers, so its comparisons
+with no memory are confounded; its comparisons with the placebo are not. And the placebo is not neutral everywhere: it
+lowered the solve rate of Claude Haiku 5.5 in one of four runs (Section~\ref{sec:placebo}) and the wins of
+Llama-3.1-8B-Instruct within 20 steps (Section~\ref{sec:confirm}).
+
+\paragraph{Part of the gain is speed.} The lead shrinks when the agent has more steps. On the \ev{ConfFour/n} games the
+lead over no memory fell from \ev{ConfFour/t1/diff} within 20 steps to \ev{ConfFour/t4/diff} within 50 for Qwen3-4B and
+from \ev{ConfNine/t1/diff} to \ev{ConfNine/t4/diff} for Qwen3.5-9B. In compound TextCraft the lead over the placebo
+fell from \ev{swap/early/diff} to \ev{swap/late/diff} at twice the expert path. gpt-6-luna won
+\ev{PP/won50/none} of \ev{PP/plays} plays within 50 steps without any memory, and the walkthroughs still raised its
+wins within 20 steps. A walkthrough therefore saves steps in every run, and how much it raises the solve rate depends on the
+step limit and the model. For Qwen3-4B, walkthroughs shown only in the first five steps kept a gain over no memory; whether they are
+as good as walkthroughs in every step is open (\rec{502}). A gain at 20 steps should not be read as the same gain in what the agent can solve.
 
 \paragraph{The right type or the right goal.} Part of the gain comes from seeing any solved game of the right task type, and
 part from choosing a similar goal, and the two Qwen models split these parts differently. On the \ev{ConfFour/n} new games
@@ -24,13 +33,13 @@ random walkthroughs of the same type gave Qwen3.5-9B most of its gain over no me
 pattern appeared before on V6's games \rec{409}, and again on the \ev{UnsFour/n} \texttt{valid\_unseen} games, where random walkthroughs of the same type gave
 Qwen3.5-9B \ev{UnsNine/same-none/20/diff} of its \ev{UnsNine/c1/diff} over no memory and Qwen3-4B \ev{UnsFour/same-none/20/diff} of
 \ev{UnsFour/c1/diff} (Section~\ref{sec:unseen}). So the value of better retrieval may depend on the model and on the step
-limit (the verdicts differ, but on the same games the difference between the two models' leads is not shown): within 50 steps the choice by goal is not shown to matter for Qwen3.5-9B. The two models differ in generation and
+limit (on the \texttt{valid\_unseen} games the verdicts differ but the difference between the two models' leads is not shown; on the \ev{ConfFour/n} games it is, \ev{models/conf/rt-same/20/diff}): within 50 steps the choice by goal is not shown to matter for Qwen3.5-9B. The two models differ in generation and
 precision as well as in size, so this is no statement about size.
 
 \paragraph{Demonstrations against the rule cards we tried.} For Qwen, in an exploratory split, the gain was larger in the transform task
 types, where a goal implies an appliance step, as expected
 if walkthroughs transmit a procedural convention \citep{kohar2025procedural,wang2025awm}.
-Six results suggest that the walkthroughs carry more than the steps written on these cards. In the registered RULE-V2 program a
+On the 300 games used throughout, the walkthroughs scored above these cards within 20 steps for all three models we tried. On the \ev{UnsFour/n} \texttt{valid\_unseen} games, in rooms the bank does not contain, this lead was confirmed only for Qwen3.5-9B (\ev{UnsNine/c5/diff}; \ev{UnsFour/c5/diff}, open, for Qwen3-4B), and within 50 steps it was shown for neither model (Section~\ref{sec:unseen}). On the 300 games: in the registered RULE-V2 program a
 type-level procedure card, padded or bare, was equivalent to no memory for Haiku, and walkthroughs beat it by
 \ev{RuleD/rr/retrieved_task-type_rule/diff}. In a repeat on Qwen3-4B they scored above the padded card by
 \ev{RuleQ/retrieved_task-type_rule/diff} within 20 steps, although there the bare card scored a little above no
@@ -114,10 +123,10 @@ the cost of building the memory, because the two can change the answer to whethe
   no memory within 50 steps falls from \ev{UnsNine/c4/diff} to \ev{UnsNine/baddemos/c4/diff}. We did not check the effect
   on the earlier runs that used this bank.
   \item \textbf{Generalisation.} The results cover two environments, one open model (Qwen3-4B) in most programs and a second one
-  (Qwen3.5-9B) on V6's games, on the \ev{ConfFour/n} games of the confirmation and on the \ev{UnsFour/n} \texttt{valid\_unseen} games, one small closed model (Claude Haiku 5.5), 200--300
+  (Qwen3.5-9B) on V6's games, on the \ev{ConfFour/n} games of the confirmation and on the \ev{UnsFour/n} \texttt{valid\_unseen} games, one small closed model (Claude Haiku 5.5), two more models in one run each (Llama-3.1-8B-Instruct on the \ev{ConfLlama/n} games, run by a contributor, and gpt-6-luna on the \ev{UnsFour/n} \texttt{valid\_unseen} games, \rec{507}), 200--300
   \texttt{train} games per ALFWorld program (apart from the invalid V3, with 100 \texttt{valid\_seen} games, the
   instrument program K0P, with 36, and the \ev{UnsFour/n} \texttt{valid\_unseen} games) and one retrieval rule. The \texttt{valid\_unseen} games lie in rooms that the bank
-  does not contain, but these are only \ev{UnsFour/rooms} rooms, of which the kitchen holds \ev{UnsFour/room/kitchen/n} games; no Claude model played them; in a third environment, ScienceWorld, we have one run used as evidence, without a
+  does not contain, but these are only \ev{UnsFour/rooms} rooms, of which the kitchen holds \ev{UnsFour/room/kitchen/n} games; no Claude model played them (gpt-6-luna did); in a third environment, ScienceWorld, we have one run used as evidence, without a
   placebo, and an exploratory pilot on Qwen3-4B. They do not establish the
   benefit for other environments, other open models or other retrieval rules, and we did not compare with published
   memory systems under the same harness.
