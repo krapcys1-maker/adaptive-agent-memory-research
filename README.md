@@ -44,6 +44,7 @@ In the earlier studies, agents solved more tasks with **two similar examples** t
 | --- | --- | --- |
 | 15 minutes and a browser | Check one published number against its source | [quick start](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee+label%3Aquick-start) |
 | An evening and a laptop | Try to break one of our newest results | [no GPU needed](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee+label%3Ano-gpu-needed) |
+| An API key and a few dollars | Test one more model on 40 games ([guide and cost](tools/alfworld_ladder/rule_v2/API_CELL.md)) | [API key](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee+label%3Aapi-key) |
 | A 12 GB GPU | Ask for a placebo check of 20 games, about two hours | [GPU board](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/179) |
 | A 24 GB GPU or more | Run a full study that fits your card | [long GPU jobs](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee+label%3Agpu-volunteer+label%3Aeffort%3AL) |
 
