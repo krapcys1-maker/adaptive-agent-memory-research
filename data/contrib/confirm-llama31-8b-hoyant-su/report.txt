@@ -1,0 +1,75 @@
+=== confirm_llama31_agent.py status ===
+3420/3420 records; 3420 starts, 0 errors, 0 starts without an end (running or interrupted); 0 jobs given up after 3 tries
+none: 855 episodes; per step: untagged_not_truncated 0.007, truncated 0.039, multi_action_answers 0.000, empty_retries 0.000
+placebo: 855 episodes; per step: untagged_not_truncated 0.028, truncated 0.033, multi_action_answers 0.000, empty_retries 0.000
+random_same_type: 855 episodes; per step: untagged_not_truncated 0.017, truncated 0.047, multi_action_answers 0.001, empty_retries 0.000
+retrieved_task: 855 episodes; per step: untagged_not_truncated 0.016, truncated 0.040, multi_action_answers 0.000, empty_retries 0.000
+
+=== data/contrib/confirm-llama31-8b-hoyant-su/check.py ===
+Raw records & replay verified: 3420/3420 ok=True, 0 errors, runner=5819f10823f0, batch_sha256=f0113dbf5a76
+wins within 20 steps, of 855 each: {'none': 190, 'placebo': 167, 'random_same_type': 187, 'retrieved_task': 267}
+wins within 50 steps, of 855 each: {'none': 283, 'placebo': 267, 'random_same_type': 280, 'retrieved_task': 346}
+
+The four claims (98.75% each; only these get a verdict)
+  matching examples beat no memory, 20 steps: n=285 +0.0901 [+0.0390, +0.1411] better/worse 79/42 -> confirmed
+  matching examples beat filler, 20 steps: n=285 +0.1170 [+0.0649, +0.1691] better/worse 85/34 -> confirmed
+  matching examples beat random examples of the same task type, 20 steps: n=285 +0.0936 [+0.0414, +0.1457] better/worse 84/41 -> confirmed
+  matching examples beat no memory, whole game of 50 steps: n=285 +0.0737 [+0.0138, +0.1335] better/worse 85/58 -> confirmed
+
+Checks of the plan (95%)
+  matching examples beat no memory, 20 steps; every task type counts the same: n=285 +0.0755 [+0.0389, +0.1122] better/worse 79/42 (positive)
+  matching examples beat no memory, 20 steps; without the 7 games whose object starts in two places: n=278 +0.0875 [+0.0467, +0.1283] better/worse 75/42 (positive)
+  matching examples beat filler, 20 steps; every task type counts the same: n=285 +0.1053 [+0.0657, +0.1450] better/worse 85/34 (positive)
+  matching examples beat filler, 20 steps; without the 7 games whose object starts in two places: n=278 +0.1151 [+0.0740, +0.1563] better/worse 80/33 (positive)
+  matching examples beat random examples of the same task type, 20 steps; every task type counts the same: n=285 +0.0712 [+0.0305, +0.1120] better/worse 84/41 (positive)
+  matching examples beat random examples of the same task type, 20 steps; without the 7 games whose object starts in two places: n=278 +0.0947 [+0.0537, +0.1357] better/worse 82/38 (positive)
+  matching examples beat no memory, whole game of 50 steps; every task type counts the same: n=285 +0.0629 [+0.0128, +0.1130] better/worse 85/58 (positive)
+  matching examples beat no memory, whole game of 50 steps; without the 7 games whose object starts in two places: n=278 +0.0719 [+0.0244, +0.1195] better/worse 81/56 (positive)
+
+Described comparisons (95%)
+  placebo - none, 20 steps: n=285 -0.0269 [-0.0531, -0.0007] better/worse 34/56 (negative)
+  random_same_type - none, 20 steps: n=285 -0.0035 [-0.0375, +0.0305] better/worse 57/53 (open)
+  random_same_type - placebo, 20 steps: n=285 +0.0234 [-0.0093, +0.0561] better/worse 56/41 (open)
+  placebo - none, 50 steps: n=285 -0.0187 [-0.0489, +0.0115] better/worse 44/54 (open)
+  random_same_type - none, 50 steps: n=285 -0.0035 [-0.0415, +0.0345] better/worse 63/63 (open)
+  random_same_type - placebo, 50 steps: n=285 +0.0152 [-0.0252, +0.0556] better/worse 71/61 (open)
+  retrieved_task - placebo, 50 steps: n=285 +0.0924 [+0.0474, +0.1374] better/worse 90/53 (positive)
+  retrieved_task - random_same_type, 50 steps: n=285 +0.0772 [+0.0331, +0.1212] better/worse 90/59 (positive)
+
+Wins by task type, of 3 x games
+  20 steps, pick_and_place_simple (106 games): {'none': 140, 'placebo': 131, 'random_same_type': 118, 'retrieved_task': 164}
+  20 steps, pick_clean_then_place_in_recep (65 games): {'none': 26, 'placebo': 18, 'random_same_type': 40, 'retrieved_task': 64}
+  20 steps, pick_cool_then_place_in_recep (46 games): {'none': 8, 'placebo': 12, 'random_same_type': 17, 'retrieved_task': 25}
+  20 steps, pick_heat_then_place_in_recep (26 games): {'none': 11, 'placebo': 5, 'random_same_type': 8, 'retrieved_task': 11}
+  20 steps, pick_two_obj_and_place (42 games): {'none': 5, 'placebo': 1, 'random_same_type': 4, 'retrieved_task': 3}
+  50 steps, pick_and_place_simple (106 games): {'none': 181, 'placebo': 177, 'random_same_type': 157, 'retrieved_task': 191}
+  50 steps, pick_clean_then_place_in_recep (65 games): {'none': 39, 'placebo': 40, 'random_same_type': 61, 'retrieved_task': 85}
+  50 steps, pick_cool_then_place_in_recep (46 games): {'none': 19, 'placebo': 22, 'random_same_type': 30, 'retrieved_task': 38}
+  50 steps, pick_heat_then_place_in_recep (26 games): {'none': 18, 'placebo': 11, 'random_same_type': 17, 'retrieved_task': 19}
+  50 steps, pick_two_obj_and_place (42 games): {'none': 26, 'placebo': 17, 'random_same_type': 15, 'retrieved_task': 13}
+
+Sensitivity (98.75%, described, no verdict)
+  wins without the object put down at the target: {'random_same_type': 2, 'none': 2, 'placebo': 1, 'retrieved_task': 1}
+  matching examples beat no memory, 20 steps; those wins counted as losses: n=285 +0.0912 [+0.0400, +0.1425] better/worse 79/42 (positive)
+  matching examples beat filler, 20 steps; those wins counted as losses: n=285 +0.1158 [+0.0637, +0.1679] better/worse 84/34 (positive)
+  matching examples beat random examples of the same task type, 20 steps; those wins counted as losses: n=285 +0.0936 [+0.0414, +0.1457] better/worse 84/41 (positive)
+  matching examples beat no memory, whole game of 50 steps; those wins counted as losses: n=285 +0.0749 [+0.0150, +0.1348] better/worse 86/58 (positive)
+  episodes whose actions equal a shown example: 7, in 5 games
+  matching examples beat random examples of the same task type, 20 steps; without those games: n=280 +0.0857 [+0.0342, +0.1373] better/worse 81/41 (positive)
+  matching examples beat no memory, 20 steps; a matching example has the same object and destination: n=149 +0.1141 [+0.0406, +0.1876] better/worse 41/17 (positive)
+  matching examples beat filler, 20 steps; a matching example has the same object and destination: n=149 +0.1320 [+0.0585, +0.2055] better/worse 44/15 (positive)
+  matching examples beat random examples of the same task type, 20 steps; a matching example has the same object and destination: n=149 +0.0984 [+0.0273, +0.1696] better/worse 44/20 (positive)
+  matching examples beat no memory, whole game of 50 steps; a matching example has the same object and destination: n=149 +0.1096 [+0.0208, +0.1984] better/worse 45/29 (positive)
+  matching examples beat no memory, 20 steps; none has: n=136 +0.0637 [-0.0111, +0.1385] better/worse 38/25 (open)
+  matching examples beat filler, 20 steps; none has: n=136 +0.1005 [+0.0131, +0.1879] better/worse 41/19 (positive)
+  matching examples beat random examples of the same task type, 20 steps; none has: n=136 +0.0882 [+0.0103, +0.1661] better/worse 40/21 (positive)
+  matching examples beat no memory, whole game of 50 steps; none has: n=136 +0.0343 [-0.0490, +0.1177] better/worse 40/29 (open)
+
+Post-hoc Delta place_right split (retrieved_task - random_same_type, 20 steps, 95%)
+  Delta place_right < 0: n=41 +0.0000 [-0.0815, +0.0815] better/worse 8/7 (open)
+  Delta place_right == 0: n=128 +0.0208 [-0.0297, +0.0714] better/worse 20/20 (open)
+  Delta place_right > 0: n=116 +0.2069 [+0.1321, +0.2817] better/worse 56/14 (positive)
+  Delta place_right == +1: n=99 +0.1953 [+0.1158, +0.2748] better/worse 45/11 (positive)
+  Delta place_right == +2: n=17 +0.2745 [+0.0374, +0.5116] better/worse 11/3 (positive)
+
+All recomputed numbers agree with report.json.
