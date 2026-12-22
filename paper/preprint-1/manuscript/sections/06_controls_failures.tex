@@ -1,10 +1,11 @@
-\section{Control studies: the placebo is not neutral}
+\section{Control studies: the placebo is not always neutral}
 \label{sec:placebo}
 
 The placebo was meant to be inert relative to no text. For Qwen3-4B it was not: in ALFWorld it lowered the solve rate slightly
-and changed the format of the answers. The format change may explain part of the drop: a rough count after the results puts
+in V5B and V6, though not again in the confirmation on \ev{ConfFour/n} games, and it changed the format of the answers. The format change may explain part of the drop: a rough count after the results puts
 the wasted steps at about a third of it (\ev{Waste/past} of a net \ev{Waste/net}, very uncertain); no arm tested this [C5, C35]. For Claude
-Haiku 5.5 it was neutral in Haiku~A but harmful when RULE-V2 played the same games again [C17].
+Haiku 5.5 it was neutral in Haiku~A but harmful when RULE-V2 played the same games again [C17]. For Llama-3.1-8B-Instruct
+it lowered the wins slightly within 20 steps (Section~\ref{sec:confirm}).
 
 \subsection{Placebo against no memory}
 \begin{itemize}
@@ -32,7 +33,9 @@ Haiku 5.5 it was neutral in Haiku~A but harmful when RULE-V2 played the same gam
   $p=\ev{HardA/type/heat/placebo-none/pmcnemar}$, Holm-adjusted over the six types
   $p=\ev{HardA/type/heat/placebo-none/pholm}$), is within noise: the two byte-identical arms of the same program
   differed by \ev{HardA/aa/maxtype/diff} in \ev{HardA/aa/maxtype} games (\ev{HardA/aa/maxtype/wl},
-  $p=\ev{HardA/aa/maxtype/p}$).
+  $p=\ev{HardA/aa/maxtype/p}$). Across all four Haiku samples, though, heating scored below no memory every time (pooled,
+  chosen after the results: \ev{pooled/heat/placebo-none/diff}, \ev{pooled/heat/placebo-none/ci};
+  Appendix~\ref{app:budgetcontrols}), so in heating games the gain over the placebo overstates the gain over no memory.
   In RULE-V2, a fresh sample of the same \ev{RuleD/n} games, the placebo lowered the solve rate by
   \ev{RuleD/placebo-none/diff} (\ev{RuleD/placebo-none/ci}; \ev{RuleD/placebo-none/wl} games gained/lost), against
   \ev{HardA/placebo-none/diff} in A. Two other fresh samples of the same model gave \ev{SelfC/placebo-none/diff}
@@ -43,6 +46,10 @@ Haiku 5.5 it was neutral in Haiku~A but harmful when RULE-V2 played the same gam
   was \ev{between/mean/placebo-none/diff} (\ev{between/mean/placebo-none/ci}). For Haiku the placebo is therefore not
   reliably neutral either. Unlike in A, its effect also differed between task types in REP-T20-V1B and SELFBANK-V1
   (Cochran's $p=\ev{RepB/plnone/cochranQ/p}$ and $p=\ev{SelfC/plnone/cochranQ/p}$, exploratory).
+  \item \textbf{Llama-3.1-8B-Instruct, ALFWorld: a small harm within 20 steps.} On the \ev{ConfFour/n} games of the
+  confirmation, played three times per arm, the placebo was \ev{ConfLlama/placebo-none/20/diff} within 20 steps
+  (\ev{ConfLlama/placebo-none/20/ci}) and \ev{ConfLlama/placebo-none/50/diff} within 50 (\ev{ConfLlama/placebo-none/50/ci}),
+  described with 95\% intervals (Section~\ref{sec:confirm}).
   \item \textbf{Claude Haiku 5.5, TextCraft.} Close to no memory in both programs (\ev{TCB/placebo-none/diff} and
   \ev{TCS/placebo-none/diff}); clustered by target the intervals are wide (\ev{TCB/cl/placebo-none/ci} and
   \ev{TCS/cl/placebo-none/ci}).
@@ -77,6 +84,12 @@ from ``meaningless text'' as such; no arm tested this mechanism directly. Haiku 
 no untagged answers in any arm (\ev{HardA/untagged/none}). The laboratory had already tested a prose placebo
 (\arm{placebo\_v2}, K0P, $n=\ev{KzeroP/n}$) as a candidate replacement; its registered decision was \emph{not
 better}, and solve rates there are descriptive.
+
+\begin{takeaway}{Is the placebo neutral?}
+Not always. Content-free filler changed Qwen3-4B's answer format and lowered the solve rate of Claude Haiku 5.5 in one run
+and, slightly, that of Llama-3.1-8B-Instruct within 20 steps. A memory should therefore be compared with both filler and no
+memory, and reported with its effect on answer format.
+\end{takeaway}
 
 \paragraph{What the public counts add.} \textbf{Without memory Qwen3-4B left out the tag least; the walkthroughs
 added some answers without a tag and, above all, refused commands, many of them copied.} These counts were made after the

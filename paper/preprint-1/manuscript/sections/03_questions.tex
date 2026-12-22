@@ -1,39 +1,16 @@
-\section{Research questions and hypotheses}
+\section{Research questions}
 \label{sec:questions}
 
-The questions below are those registered in the programs' protocols (the \texttt{hypothesis} and
-\texttt{protocol} objects in each package's \texttt{knowledge.jsonl}); we group them for the reader and add no new
-confirmatory hypothesis in this report. The confirmation on \ev{ConfFour/n} other games (\rec{456}, Section~\ref{sec:confirm})
-asks RQ1 to RQ3 again as four claims of its own, fixed before its first game. The analyses we add (transform-versus-other split, same-goal split,
-re-weighting, D8 comparisons) are exploratory.
+We ask four questions. The programs registered them in more detail, as RQ1 to RQ6; Appendix~\ref{app:questions} gives
+that list, and Appendix~\ref{app:hypotheses} the predictions registered in the programs' packages with their outcomes, also the refuted ones.
 
 \begin{description}
-  \item[RQ1 (content over presence).] Do two goal-similar expert walkthroughs raise the solve rate over a
-  length-matched placebo? Registered as a primary contrast \arm{retrieved\_task} $-$ \arm{placebo} (or
-  \arm{experience\_memory} $-$ \arm{placebo} for the package) in every memory program except RULE-V2, whose primary
-  decision compares walkthroughs with the procedure cards; SELFBANK-V1 lists own experience $-$ placebo first. All use
-  a smallest effect size of
-  interest (SESOI) of $0.12$ (V3: $0.18$).
-  \item[RQ2 (benefit over nothing).] Do they raise it over no memory? Registered as secondary in V3--V6 and Haiku~A (ALFWORLD-API-HAIKU-HARD-V1 in the tables),
-  as a co-primary non-inferiority condition in EM7.
-  \item[RQ3 (which content).] Is the benefit specific to task type (\arm{mismatched\_type},
-  \arm{mismatched\_target}), to the task-type procedure rather than shared objects (\arm{type\_only} versus
-  \arm{entity\_only}, REP-T20-V1B), and to the full walkthrough rather than its actions or plan
-  (\arm{retrieved\_steps}, \arm{retrieved\_plan}, V6)?
-  \item[RQ4 (product).] Does the released package (\texttt{experience\_memory} 0.1.0) reproduce the effect on games
-  reserved for its acceptance (V6-W2), and is it byte-identical to the research arm (Haiku A)?
-  \item[RQ5 (transfer).] Does the effect appear for a second model family (Haiku A) and in a second environment
-  (TextCraft: EM7, compound V1B)?
-  \item[RQ6 (source of experience, rule versus demonstration).] Does a bank of the agent's own successes match the
-  expert bank, and does a single task-type rule match the walkthroughs? Registered for Claude Haiku 5.5 as RULE-V2
-  (arm $-$ arm contrasts) and SELFBANK-V1 (own and expert bank against the placebo); for Qwen3-4B there is a repeat of
-  RULE-V2, whose plan was not registered publicly, and exploratory across-run evidence (D8); for Qwen3.5-9B there is a
-  repeat by a co-author: one seed suggested the questions, and two more seeds tested them under plans that were public before the runs (\rec{359}, \rec{403}). Seeds 1 and 2 of the
-  Qwen3-4B repeat follow the public plan of \rec{403}. All are in
-  Section~\ref{sec:pending}. In TextCraft, for Qwen3-4B, SYNTAX-V1 compares two retrieved solved games with one sentence
-  about commands and two invented examples; its plan was public before the run (\rec{427}; Section~\ref{sec:results}, RQ5).
+  \item[Is the gain content?] Do two walkthroughs with a similar goal raise the share of games won over a placebo of the same
+  length, and over no memory? (Sections~\ref{sec:confirm} and~\ref{sec:unseen})
+  \item[Which content?] Is a similar goal needed, or is the right task type enough? Is it the places or the
+  procedure? Can a written rule, or the agent's own solved games, replace the expert's walkthroughs?
+  (Sections~\ref{sec:which} and~\ref{sec:pending})
+  \item[Does the gain last?] Does the agent solve more games, or the same games sooner? (Section~\ref{sec:speed})
+  \item[Does it hold elsewhere?] Does the effect appear in other environments, and with the memory package that the project
+  released? (Section~\ref{sec:othertasks})
 \end{description}
-
-The laboratory's registered predictions and their outcomes, including refuted ones, are listed per program in
-Appendix~\ref{app:hypotheses} (generated from the packages' \texttt{finding} objects). Predictions written only in a
-program's instrument files, such as those of V6's frozen instrument, are not in that table.

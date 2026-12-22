@@ -1123,6 +1123,9 @@ def main():
     import review_analyses  # analyses added in response to the reviewer roles
     extra.update(review_analyses.run(sys.modules[__name__], progs, cells))
 
+    import readable  # Sections 4 and 5: the design schematic, one example, the shares won and the plot of both confirmations
+    readable.run(sys.modules[__name__], extra)
+
     import stopped_programs  # registered programs that stopped before any game had an outcome
     extra.update(stopped_programs.run(sys.modules[__name__], progs))
     n_int = int(extra["checks/intervals"])  # counted after the last check, so that the appendix and CHECKS.md agree
@@ -1171,7 +1174,7 @@ def main():
                                  + repeated_runs.input_files() + place_tests.input_files() + seed_places.input_files()
                                  + confirm_games.input_files() + unseen_games.input_files() + pilots.input_files() + first_steps.input_files() + place_procedure.input_files() + confirm_llama.input_files() + confirm_format.input_files() + other_tasks.input_files()
                                  + textcraft_syntax.input_files() + section6.input_files()
-                                 + stopped_programs.input_files() + ["tools/api_studies/MANIFEST.json"]},
+                                 + stopped_programs.input_files() + readable.input_files() + ["tools/api_studies/MANIFEST.json"]},
                 "extra": extra, "unit_overlap": dep_matrix, "checks": CHECKS}
     write(os.path.join(OUT_DERIVED, "evidence.json"), json.dumps(evidence, indent=1, ensure_ascii=False, sort_keys=False))
     failed = [c for c in CHECKS if not c["ok"]]

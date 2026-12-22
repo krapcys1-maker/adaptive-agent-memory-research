@@ -22,6 +22,10 @@
 \setlist{itemsep=1pt,topsep=3pt}
 
 \input{generated/macros.tex}
+% box with only xcolor, so that the text builds without another package
+\newsavebox{\takeawaybox}
+\newenvironment{takeaway}[1]{\par\medskip\noindent\begin{lrbox}{\takeawaybox}\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}\textbf{Key takeaway: #1}\ \ignorespaces}%
+  {\end{minipage}\end{lrbox}\fcolorbox{black!70}{black!4}{\usebox{\takeawaybox}}\par\medskip}
 \newcommand{\pending}[1]{\textcolor{orange!80!black}{\textbf{[PENDING: #1]}}}
 \newcommand{\ownerdecision}[1]{\textcolor{red!70!black}{\textbf{[OWNER DECISION: #1]}}}
 \newcommand{\arm}[1]{\texttt{#1}}
@@ -60,5 +64,10 @@
 \appendix
 \input{sections/10_appendix}
 \input{sections/11_budget_controls}
+\input{sections/12_design_in_full}
+\input{sections/13_results_in_full}
+\input{sections/14_limits_in_full}
+\input{sections/15_related_in_full}
+\input{sections/16_reproducibility_in_full}
 
 \end{document}

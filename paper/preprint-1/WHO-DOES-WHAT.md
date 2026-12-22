@@ -19,6 +19,22 @@ about the order of authors. Details are in
 | 6 January 2027, 23:59 UTC | Cut-off for contributions (#84) |
 | after the cut-off | The maintainer confirms the author list, and every author approves the final text (AUTHORSHIP.md §4) |
 
+## Layout since 22 December
+
+The main text is short; every detail is in the appendix.
+
+| Main text | Full text |
+|---|---|
+| `02_related_work` | `15_related_in_full` (Appendix P) |
+| `03_questions`, `04_methods` | `12_design_in_full` (Appendix L) |
+| `05_results` | `13_results_in_full` (Appendix M) |
+| `07_discussion_limitations` | `14_limits_in_full` (Appendices N and O) |
+| `08_reproducibility_ethics` | `16_reproducibility_in_full` (Appendix Q) |
+
+The longer paragraphs by contributors in §5 keep their own files. `05a_hint_test` (#427) and `05b_place_tests`
+(#357, #403, #404, #409, #448) by @kangtegong stand word for word in the appendix (Results in full), and the main text has a short version of each by @kangtegong (`05a_hint_test_short`, `05b_place_tests_short`); `05c_where_the_gain_sits` by @2018cx stays in the main text. Smaller edits by contributors inside the old paragraphs moved to the
+appendix with those paragraphs. `06_controls_failures` stays whole, with updates by @kangtegong. New detail goes to the appendix file; the main text gets a sentence.
+
 ## Sections
 
 - **§ numbers** follow the file names in `manuscript/sections/`, as in #274 and #344. Files 06, 07 and 08 hold two sections
@@ -43,10 +59,10 @@ about the order of authors. Details are in
 | §5 Results, RQ6 | Maintainer; #357, #409, #403 on Qwen3.5-9B, #404 and #448 by @kangtegong | @kangtegong (H5, H6, H8); their own text by the maintainer | done | – | #344, #445, #458 |
 | §5 Results, confirmation on 285 games | Maintainer | no contributor yet | waiting for a reviewer | freeze | #456 |
 | §6 Control studies and failure analysis (PDF: 6, 7) | **@kangtegong leads.** Nobody else rewrites it in the meantime. The failure-tag paragraph is already theirs | @Yusyer174 (the passage on two B07 games, Y14) | in progress | 26 December | #274, #389 |
-| §6, answer format | @kangtegong | Maintainer; five text changes asked for | in progress, pull request open | 23 December | #466, #483 |
-| §7 Discussion and limitations (PDF: 8, 9) | Maintainer; parts by @kangtegong; W2 paragraph by @2018cx | @2018cx | done | – | #450, #458, #480, #481 |
-| §8 Reproducibility, ethics and AI disclosure (PDF: 10, 11) | Maintainer; note on #427 by @kangtegong | @kangtegong (H3; clean build on Linux) | waiting for a second clean build, taken by @jay23606 | freeze | #344, #345, #481 |
-| §9 Author contributions (PDF: 12) | Maintainer | each person, their own entry | waiting, see below | 6 January | #274 |
+| §6, answer format | @kangtegong | Maintainer | merged | – | #466, #483, #488 |
+| §7 Discussion and limitations (PDF: 8, 9, 10) | Maintainer; parts by @kangtegong; W2 paragraph by @2018cx | @2018cx | done | – | #450, #458, #480, #481 |
+| §8 Reproducibility, ethics and AI disclosure (PDF: 11, 12) | Maintainer; note on #427 by @kangtegong | @kangtegong (H3; clean build on Linux) | waiting for a second clean build, taken by @jay23606 | freeze | #344, #345, #481 |
+| §9 Author contributions (PDF: 13) | Maintainer | each person, their own entry | waiting, see below | 6 January | #274 |
 | Appendices | Maintainer; list of records extended by @kangtegong | @kangtegong (B01 table, H3), @2018cx (B03, H4) | waiting for a full review | freeze | #344, #378, #450 |
 
 @Yusyer174 also recomputed published numbers that §5 uses: all 24 comparisons of the Haiku programs HARD-V1, COMPOUND-V1B, RULE-V2 and RT-SWAP-V1

@@ -5,85 +5,56 @@ An agent that acts in a text environment can be shown records of earlier episode
 insights, workflows or rules
 \citep{zhao2024expel,zheng2024synapse,wang2025awm,kagaya2024rap,shinn2023reflexion,sarukkai2025selfgen}.
 Such ``experience memory'' is often evaluated by comparing the agent with and without the memory block. That
-comparison changes two things at once: the content of the prompt and its length and structure. A longer prompt
-can help or hurt for reasons unrelated to what it says, for example by changing the position of the instructions,
-by giving the model more context to attend to, or by distracting it
-\citep{shi2023distracted,liu2024lost,cuconasu2024power,pfau2024dot}. Work on in-context learning has long used
-content-free or randomised demonstrations to separate these factors \citep{zhao2021calibrate,min2022rethinking};
-in agent-memory evaluations the controls that our search found are recent
-\citep{jia2026drivingmemory,xu2026memcryst,yu2026skillrsi}
-(Section~\ref{sec:related}) [C14].
+comparison changes two things at once: what the prompt says, and how long it is. A longer prompt can help or hurt for
+reasons unrelated to its content \citep{shi2023distracted,liu2024lost,cuconasu2024power,pfau2024dot}. Work on in-context
+learning has long separated the two with content-free or randomised demonstrations
+\citep{zhao2021calibrate,min2022rethinking}; in agent-memory evaluations the controls that our search found are recent
+\citep{jia2026drivingmemory,xu2026memcryst,yu2026skillrsi} (Section~\ref{sec:related}) [C14].
 
 This report asks one question: \emph{when an agent is shown two expert walkthroughs retrieved by goal similarity,
 how much of the benefit comes from their content rather than from the presence of a block of text, and which part of
-the content matters?} One design answers it throughout. The memory arm is compared with a \emph{placebo}, which is
-content-free filler of the same token length in the same place in the prompt, and with no memory. Further arms change
-one thing about the content. They show walkthroughs of another task type, random walkthroughs of the same task type,
-or the same walkthroughs with their places hidden or changed; or they replace the walkthroughs by a short written
-procedure for the task type (a \emph{procedure card}). Four runs lack one of the two baselines: \rec{430}, \rec{502}
-and the ScienceWorld run have no placebo, and \rec{409} has no arm without memory.
+the content matters?} We compare the walkthroughs with a \emph{placebo}, content-free filler of the same length in the same
+place in the prompt, and with no memory. Further conditions change the content: random walkthroughs of the
+same task type, walkthroughs of another type, the same walkthroughs with their places hidden or changed, or a short written
+procedure for the task type (a \emph{procedure card}). Figure~\ref{fig:design} shows the design.
 
+\paragraph{Findings.} That retrieved trajectories help an agent is known. What we add is a controlled estimate of what
+they give.
+\begin{enumerate}
+  \item \textbf{The gain is content, not added text.} In two tests with claims fixed in public before the first game, the
+  walkthroughs beat the placebo on every model tested: three models on \ev{ConfFour/n} new games, and two on
+  \ev{UnsFour/n} games in rooms that the memory bank does not contain. The placebo showed no gain over no memory
+  (Sections~\ref{sec:confirm} and~\ref{sec:unseen}) [C30, C37, C41].
+  \item \textbf{Which content helps depends on the model.} Within 20 steps, two random walkthroughs of the right task type gave Qwen3.5-9B most of
+  its gain. For Qwen3-4B and Llama-3.1-8B most of the gain came only with a similar goal (Sections~\ref{sec:confirm}
+  and~\ref{sec:which}) [C30, C41]. A procedure card did not replace the walkthroughs for Claude Haiku 5.5 in a registered
+  test [C16]; in new rooms the lead over the card was confirmed within 20 steps for Qwen3.5-9B only, and within the whole
+  game for neither model [C37]. For Qwen3-4B on single
+  TextCraft targets,
+  two retrieved solved games beat filler but not one sentence about commands with two invented examples [C34].
+  \item \textbf{Part of the gain is speed.} The lead shrinks when the agent has more steps. For the two Qwen models the lead over
+  no memory stays above zero in the whole game. A stronger model, gpt-6-luna, wins \ev{PP/none50/share}\% of its plays in the end
+  without memory, so there the walkthroughs mostly make the wins come sooner (Section~\ref{sec:speed}) [C30, C39].
+  \item \textbf{The placebo is an active control.} It changed the format of Qwen3-4B's answers and lowered the wins of
+  Claude Haiku 5.5 in one run of four and of Llama-3.1-8B within 20 steps. Both baselines must therefore be reported
+  together, with counts of malformed answers (Section~\ref{sec:placebo}) [C5, C6, C17, C41].
+  \item \textbf{A public evidence trail, including what failed.} Per-game outcomes, plans, errata, re-runs by outside
+  contributors, and a build script that regenerates every table, figure and number of this paper from the public
+  records [C12].
+\end{enumerate}
+
+\paragraph{How the work was done.}
 Most programs were designed, run and analysed by the open laboratory pipeline of the Adaptive Agent Memory Research
 (AAMR) project: language-model roles propose and criticise designs, code computes every number from raw records, and
-each protocol is frozen inside the laboratory before measurement. The runs that the maintainer and co-authors made on
-their own hardware did not go through it: the Qwen repeats and tests, SYNTAX-V1 and the confirmation on 285 games. Their plans were public before the
+each protocol is frozen inside the laboratory before measurement. The runs that the maintainer and contributors made
+themselves, on their own or rented cards or through an API, did not go through it: the Qwen repeats and tests, SYNTAX-V1,
+the confirmations on \ev{ConfFour/n} games (both Qwen models and Llama-3.1-8B-Instruct) and on the \texttt{valid\_unseen}
+games, the first-steps run \rec{502} and the place-or-procedure run \rec{507}. Their plans were public before the
 run, except the plan of the first Qwen3-4B repeat, a private note, and one comparison of the first Qwen3.5-9B
-repeat (Sections~\ref{sec:methods} and~\ref{sec:pending}). Research pipelines run by
+repeat (Appendices~\ref{app:methods} and~\ref{app:rule}). Research pipelines run by
 language models are not new \citep{lu2024aiscientist,schmidgall2025agentlaboratory}; here the pipeline is the instrument, not
-the subject. The series includes
-invalid programs, an uninformative acceptance test and corrections, all reported here. Outside contributors re-ran
-cells on their own hardware and re-analysed the published tables; the errors they found are corrected in published
-errata.
+the subject. The series includes invalid programs, an uninformative acceptance test and corrections, all reported here.
 
-Most of the ALFWorld results come from the same 300 games. We therefore repeated the main comparisons on
-\ev{ConfFour/n} games that no earlier study of ours had played, with the claims fixed in public before the first game, three
-samples per game and arm, and two models (Section~\ref{sec:confirm}). The 285 games are new but their rooms mostly are not,
-so a second test, also fixed in public beforehand, used the \ev{UnsFour/n} \texttt{valid\_unseen} games in \ev{UnsFour/rooms} rooms that the bank
-does not contain (Section~\ref{sec:unseen}).
-
-\paragraph{Findings.} Retrieving trajectories for an agent is established practice (Section~\ref{sec:related}). What we
-add is a controlled estimate of what the trajectories give. The strongest evidence is in Sections~\ref{sec:confirm}
-and~\ref{sec:unseen}: two tests whose claims were fixed in public before the first game. The other runs came earlier,
-or follow up one question each.
-\begin{enumerate}
-  \item \textbf{The gain is content, not added text.} On \ev{ConfFour/n} ALFWorld games that no earlier run of ours had
-  played, the walkthroughs beat the placebo within 20 steps by \ev{ConfFour/t2/diff} for Qwen3-4B and by
-  \ev{ConfNine/t2/diff} for Qwen3.5-9B. The placebo itself was close to no memory
-  (\ev{ConfFour/placebo-none/20/diff} and \ev{ConfNine/placebo-none/20/diff}) [C30]. A contributor ran the same games with a third model family,
-  Llama-3.1-8B-Instruct: all four claims held again (\ev{ConfLlama/t2/diff} over the placebo), although for this model the placebo
-  itself cost wins [C41]. On \ev{UnsFour/n} held-out games in
-  \ev{UnsFour/rooms} rooms that the memory bank does not contain, the lead over the placebo was \ev{UnsFour/c2/diff} and
-  \ev{UnsNine/c2/diff} [C37]. The earlier runs point the same way: \ev{VsixQ/retrieved_task-placebo/diff} for Qwen3-4B
-  within 50 steps [C1], \ev{HardA/retrieved_task-placebo/diff} for Claude Haiku 5.5 within 20 steps on the same games
-  [C2], and \ev{TCB/experience_memory-placebo/diff} and \ev{TCS/retrieved_task-placebo/diff} for Claude Haiku 5.5 in two
-  compound TextCraft runs [C9, C18]. With another model, gpt-6-luna, a block that kept the layout of the walkthroughs
-  and emptied every word was not above no memory, and the walkthroughs beat it by \ev{PP/full-skel/diff} [C39].
-  \item \textbf{Which content helps depends on the model.} Two random walkthroughs of the right task type gave
-  Qwen3.5-9B most of its gain over no memory (\ev{ConfNine/same-none/20/diff} of \ev{ConfNine/t1/diff}). Qwen3-4B got
-  little from them (\ev{ConfFour/same-none/20/diff} of \ev{ConfFour/t1/diff}) and needed walkthroughs with a similar
-  goal [C30]. In the new rooms the lead of similar over random walkthroughs was confirmed for Qwen3-4B only [C37]. A
-  procedure card did not replace the walkthroughs for Claude Haiku 5.5 in a registered test [C16], and within 20 steps
-  the walkthroughs also scored above the card on both Qwen models [C19, C22]. In the new rooms that lead was confirmed
-  for Qwen3.5-9B only, and within 50 steps for neither [C37]. For gpt-6-luna the walkthroughs beat their places alone
-  by \ev{PP/proc/diff}; whether the places or the rest of a walkthrough matter more stayed open [C39]. For Qwen3-4B on single TextCraft targets,
-  two retrieved solved games beat filler but not one sentence about commands with two invented examples [C34].
-  \item \textbf{Part of the gain is speed.} On the \ev{ConfFour/n} games the lead over no memory fell from
-  \ev{ConfFour/t1/diff} within 20 steps to \ev{ConfFour/t4/diff} within the whole game of 50 steps for Qwen3-4B, and
-  from \ev{ConfNine/t1/diff} to \ev{ConfNine/t4/diff} for Qwen3.5-9B. Both stayed above zero [C30]. In compound
-  TextCraft the lead of Claude Haiku 5.5 over the placebo fell from \ev{swap/early/diff} to
-  \ev{swap/late/diff} when the step limit was raised to twice the expert path [C18]. gpt-6-luna won
-  \ev{PP/won50/none} of \ev{PP/plays} plays within 50 steps without memory, so its gain within 20 steps
-  (\ev{PP/gateplacebo/diff} over the placebo) is a gain in speed [C39]. Shown to Qwen3-4B only in the first five steps,
-  the walkthroughs still beat no memory within 50 steps (\ev{First/t2/diff}); whether that is as good as showing them
-  in every step is open [C40].
-  \item \textbf{The placebo is an active control.} For Qwen3-4B any block in the prompt, filler or memory, changes
-  the format of the answers. Walkthroughs and placebo are balanced on the format measure; walkthroughs and no memory
-  are not. For this model every comparison with no memory is therefore confounded by format, and both baselines must
-  be reported together with counts of malformed answers [C5, C6]. For Claude Haiku 5.5 the placebo was neutral in three
-  runs and lowered the solve rate in a fourth [C17]. For Llama-3.1-8B-Instruct it lowered the wins within 20 steps [C41].
-  \item \textbf{A public evidence trail, including what failed.} Per-game outcomes, plans fixed before each run,
-  errata, re-runs by outside contributors, and a build script that regenerates every table, figure and number of this
-  paper from the public records [C12]. Two programs gave no evidence and are reported as such: the acceptance test of
-  the released memory package ran on a pool that lacked the task types carrying the gain [C7], and the Qwen3-4B
-  TextCraft program failed its registered format check [C8].
-\end{enumerate}
+The main text gives the design, the main results and their limits. Every further analysis, with all its numbers, is in the
+appendix: the design in full (Appendix~\ref{app:methods}), the results in full (Appendix~\ref{app:results}), and the limits
+(Appendix~\ref{app:limits}).

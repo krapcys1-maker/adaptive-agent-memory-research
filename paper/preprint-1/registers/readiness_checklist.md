@@ -50,9 +50,9 @@ Legend: [x] done · [ ] open · [~] partly done · **(O)** needs the owner's dec
 ## Review
 
 - [x] Round 1 of six independent reviewer roles: 88 objections logged with responses in `registers/review_log.md`
-  (68 fixed, 13 partly, 4 open, 2 owner, 1 rejected).
+  (71 fixed, 11 partly, 3 open, 2 owner, 1 rejected).
 - [ ] Round 2 of the reviewer roles on the revised text.
-- [ ] Readability edit, glossary and a design figure (review X11, X15).
+- [x] Readability edit and a design figure (review X11, X15), 2026-12-22: short main text, details in Appendices L to Q, table of run names instead of a glossary. Open: whether the paragraphs by @kangtegong and @2018cx in §5 also move to the appendix is their decision.
 - [ ] Contributors review the draft (AUTHORSHIP.md §2: every author is invited to review).
 - [~] Open invitation to review and join in #274 (`community/FINAL-274.md`); draft PR #342 opened 2026-12-09.
 

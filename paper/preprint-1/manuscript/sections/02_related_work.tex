@@ -1,111 +1,28 @@
 \section{Related work}
 \label{sec:related}
-% Entries were verified on 2026-12-09 and 2026-12-19 (landing page or full text); see registers/literature_review.md.
+% The full overview is in 15_related_in_full.tex. Entries were verified on 2026-12-09 and 2026-12-19; see registers/literature_review.md.
 
-\paragraph{Experience and trajectory memory for agents.}
-ALFWorld \citep{shridhar2021alfworld}, built on TextWorld \citep{cote2018textworld}, has been the standard testbed
-for in-context experience since ReAct prompted agents with annotated trajectories of the same task type
-\citep{yao2023react}. Synapse retrieves whole trajectories as exemplars \citep{zheng2024synapse}; ExpeL
-extracts insights and retrieves successful trajectories, and reports that task-similarity retrieval beats random
-sampling \citep{zhao2024expel}; RAP, TRAD and AdaMEM retrieve experience per state or per step
-\citep{kagaya2024rap,zhou2024trad,adamem2026}. Reflexion stores verbal self-feedback \citep{shinn2023reflexion},
-Voyager a skill library \citep{wang2024voyager}, and CLIN and ReasoningBank accumulate distilled lessons
-\citep{majumder2023clin,ouyang2026reasoningbank}. Our ALFWorld harness, prompts and retrieval wrapper come from
-the public AdaMEM code \citep{adamem2026code}. Surveys cover the wider design space
-\citep{zhang2025memorysurvey,hu2025memoryage}. Retrieved demonstrations are brittle: their benefit depends on how
-similar they are to the task \citep{verma2024brittle}, and in ALFWorld demonstration effects are large on some task
-types, including the two-object task \citep{wang2025dice}. A randomly chosen trajectory can already carry much of the gain:
-on AppWorld it raised task completion from 35.1 to 58.9\%, and selection by similarity raised it further to 64.0\%
-\citep{gupta2025leveraging}. Gains in new rooms are not guaranteed: with Qwen3-8B an agent without memory solved 76.9\% of
-ALFWorld's \texttt{valid\_unseen} games, against 70.2\% with BM25 retrieval; with Qwen3-4B the two were close (50.0 and 52.2\%, \citealp{liang2026upliftmem}). In contrast,
-two of three memories built from 500 \texttt{train} games raised Qwen3-14B from 11.4 to about 50\% on the same split, and the third, a procedural memory,
-to 21.9\%; the prompt explained no rules of the game \citep{schwalb2026controlled}. Apart from the invalid V3 and two runs on the same 134 \texttt{valid\_unseen} games (Section~\ref{sec:unseen} and \rec{507}), our ALFWorld
-results cover \texttt{train} games only. \citet{li2026mate} retrieve trajectories written in an
-outdated action syntax in ALFWorld and find that normalising the actions is the main step that restores their benefit.
-Memory raised the tokens per game in the three ALFWorld studies of cost that we found
-\citep{sarukkai2025distillation,he2026memorytax,wang2026evomembench}; only in \citet{sarukkai2025distillation} did a win become much cheaper (Section~\ref{sec:confirm}).
-In TextCraft, ADaPT decomposes tasks recursively
-\citep{prasad2024adapt} and dual-memory agents have been proposed \citep{wen2026dualmemory}. The effect we measure -- retrieved trajectories help in ALFWorld --
-is therefore not new; what we add is an estimate of how much of it survives a length-matched control and where it
-comes from.
+\paragraph{Experience memory for agents.} Showing an agent solved episodes is established practice in ALFWorld
+\citep{shridhar2021alfworld} since ReAct \citep{yao2023react}. Later systems retrieve whole trajectories
+\citep{zheng2024synapse,zhao2024expel}, retrieve experience per state or step \citep{kagaya2024rap,zhou2024trad,adamem2026},
+or store reflections, skills and lessons \citep{shinn2023reflexion,wang2024voyager,ouyang2026reasoningbank}. Our harness,
+prompts and memory wrapper come from the public AdaMEM code \citep{adamem2026code}. The benefit depends on how similar the
+shown example is to the task \citep{verma2024brittle}, but a random trajectory can already carry much of it
+\citep{gupta2025leveraging}, and in new rooms retrieval does not always help \citep{liang2026upliftmem}.
 
-\paragraph{Procedural memory, rules and abstraction.}
-Several systems turn trajectories into procedures: workflows with abstracted variables
-\citep{wang2025awm}, step instructions and scripts \citep{fang2026memp}, rule manuals \citep{chen2024automanual},
-cheatsheets \citep{suzgun2026dynamic} and in-context abstractions \citep{sarch2024ical}. Closer to our type-versus-entity
-question, \citet{kohar2025procedural} study retrieval of equivalent procedures with different objects in ALFWorld,
-and \citet{hu2026experiencereuse} report that abstract procedural memories transfer more reliably across task
-families, while detailed trajectories are highly informative within a family: in one transfer direction in ALFWorld, filling the
-memory first with another task changed success by $-9.5$ points for raw trajectories and $+6.5$ for insights; both ended at a
-similar level (71.0 and 72.0\%), above the 54\% without memory. \citet{xing2026agentsreaddemos} find that subgoal structure is the active ingredient of web-agent
-demonstrations. Counter-evidence that raw episodes are competitive with abstractions also exists
-\citep{zhang2026faulty,wang2026antipersistence,lei2026skillevolbench}: in ALFWorld, summarised trajectories gave GPT-5.4-mini 91.1\%, against 75.3\% for
-the best of three lesson-style memories built from them \citep{zhang2026faulty}. With Qwen3-Coder-Next, raw trajectories and stored
-abstractions did equally well there (84.4 and 84.7\%), and an agent that chose for each task whether to use trajectories directly or turn them into
-temporary guidance reached 96.0\%; with Gemma-4-31B its lead over raw trajectories was only 1.3 points \citep{wang2026antipersistence}. On the Gaia2 benchmark it was the other way round: written heuristics helped
-GPT-5-mini and raw trajectories did not (56.1 and 46.4\%, against 48.3\% without memory), and heuristics also led at equal length \citep{allard2026erl}. On local rules of fictional teams, GPT-5.2 solved 78.9\% of the pairs of
-situations when the rule was stated and 34.6\% when only past cases that follow it were shown; this was the largest gap among nine models,
-and three of them did about equally well with both \citep{lu2026experiencereader}. The evidence on rules against trajectories is mixed: in ALFWorld,
-hand-written rules helped more than episodic memory when every arm, also the one without memory, already contained a
-demonstration \citep{yuan2026rpms}; and one trajectory cut to the token budget of a compiled set of procedure, rules and statistics
-did much worse than that set, while up to eight whole trajectories came closer to it (28.6, 86.4 and 79.7\% with Qwen3-8B on
-seen games, \citealp{yu2026skillrsi}).
+\paragraph{Rules or examples.} Many systems turn trajectories into workflows, scripts or rules
+\citep{wang2025awm,fang2026memp,chen2024automanual}. The evidence on which form is better is mixed: raw trajectories were
+as good or better in some studies \citep{zhang2026faulty,wang2026antipersistence}, written procedures in others
+\citep{zhu2026uce,yuan2026rpms,allard2026erl}. Trajectories seem most useful within a task family and abstractions across
+families \citep{hu2026experiencereuse}. We test one kind of written rule, derived mechanically from the walkthroughs, so
+our result is about these cards and not about rules in general.
 
-Other studies find that written procedures can do very well. With a stored procedure for each task type, GPT-4.1-mini solved 97.0\%
-of the ALFWorld games in its best cycle, chosen by the result, against 75.4\% without stored knowledge \citep{zhu2026uce}. The agent's
-prompt already contained a few worked examples in both cases. A baseline with insights and retrieved successful trajectories reached 85.1\%;
-no arm added retrieved trajectories alone. In another study consolidated workflows did about as well in ALFWorld as a memory that
-grows with every trajectory, and their store was five to nine times smaller \citep{narashiman2026workflows}.
-Our card comparison pads the rule to the length of two whole walkthroughs; our cards are derived mechanically, not written by a model. In our data the gain for Qwen3-4B is concentrated in convention-heavy task types, yet a
-type-level procedure card did not replace the walkthroughs for Claude Haiku 5.5, nor for Qwen3-4B or Qwen3.5-9B within 20 steps on the 300 \texttt{train} games (Section~\ref{sec:pending}); in new rooms that lead was confirmed only for Qwen3.5-9B (Section~\ref{sec:unseen}).
-
-\paragraph{Own versus expert experience.}
-An agent's own successful trajectories can serve as in-context examples \citep{sarukkai2025selfgen}; ExpRAG retrieves expert trajectories and the agent's own failed first attempts, includes a mismatched-expert
-control, and reports that its fine-tuned variant helps in ALFWorld but not in ScienceWorld \citep{ferraz2026exprag}.
-ExpeL, ReasoningBank, AdaMEM and Memp build banks from the agent's own successes
-\citep{zhao2024expel,ouyang2026reasoningbank,adamem2026,fang2026memp}. In our RULE-V2 program the agent's own
-successful trajectories did as well as the expert walkthroughs for Claude Haiku 5.5 (a descriptive comparison);
-a repeat on Qwen3-4B was inconclusive, and on Qwen3.5-9B the own bank did worse than the expert bank (Section~\ref{sec:pending}).
-
-\paragraph{Controls for added context.}
-In in-context learning, content-free inputs \citep{zhao2021calibrate} and randomised labels \citep{min2022rethinking}
-separate the format of demonstrations from their content, and similarity-based selection of demonstrations is known
-to matter \citep{liu2022makes,rubin2022learning}. Added text can hurt -- irrelevant context distracts
-\citep{shi2023distracted}, longer inputs degrade reasoning \citep{levy2024same,du2025context}, and position matters
-\citep{liu2024lost} -- or help: random documents improved RAG accuracy \citep{cuconasu2024power}, and filler or pause
-tokens can add computation \citep{goyal2024pause,pfau2024dot}. The formatting of a prompt alone can also change accuracy
-strongly \citep{sclar2024quantifying}. A non-neutral placebo is therefore expected in
-principle; the direction is not.
-For agent memory specifically, \citet{jia2026drivingmemory} compared experience memory in closed-loop driving with
-explicitly irrelevant filler matched in token count: in their merging task the strongest of several fillers did better than the
-retrieved memories, while a comparison with no memory on a single memory pool could have shown spurious gains. In a multi-agent
-system with a 235-billion-parameter Qwen3 model in ALFWorld, irrelevant trajectories in place of the human-written reference ones
-lowered success from 78.4 to 47.8\%, while filler symbols in place of distilled insights changed little \citep{zhao2026faithful}: the two forms of memory are not used alike. In ALFWorld itself, MemCryst compared crystallised memory with length-matched random records
-\citep{xu2026memcryst}. SkillRSI used a placebo of the same length and structure as its skills: it changed the solve rate by
-$+2.2$ points in ALFWorld and $-6.8$ in WebShop, and the real procedure was 20.6 points better than it in ALFWorld. That
-study also put a random successful trajectory of the same type next to its procedure and saw little change near the ceiling
-(97.8 to 96.1\%); its own method had attached an example in none of the 180 ALFWorld games, so this does not compare a chosen
-example with a random one \citep{yu2026skillrsi}. Content does not dominate length everywhere: in web development an
-equally long irrelevant skill accounted for most of the loss in two of four models \citep{yang2026signalnoise}. Further, a self-simulation study replaced its notes with placebo notes
-\citep{chen2026selfsimulation}. Skills have been tested in the same way: in
-one-shot data-science tasks a generated skill did no better than irrelevant text of the same length or no skill (67.5, 66.9 and 68.3\%) \citep{huang2026skills},
-and a pre-registered study found no clear lead of a coding skill over a placebo of the same length with
-generic coding advice \citep{iscan2026scaffold}. In the games of ARC-AGI-3,
-true but unhelpful rules of the same length recovered about 38\% of the gain from stating the key idea of a level, though their own lead over no added text was not
-established \citep{dwivedi2026ideagap}. Length-matched controls also appear in \citet{fan2026statemem}, and
-\citet{hajimiri2026worth} match the compute budget. In conversational memory, \citet{wang2026memdelta} change one component at a
-time and \citet{he2026memorytax} find that many dedicated memory systems do worse than plain retrieval.
-Length-matched controls for agent memory thus predate this work, and so do random examples of the same task type. Our design combines content-free filler
-token-matched per game in the same wrapper with random walkthroughs of the same task type, wrong-type and wrong-target walkthroughs, process (format) counters for
-every arm, two model families on the same games, and a confirmation on other games with claims fixed in advance (search documented in \texttt{registers/literature\_review.md}).
-
-\paragraph{Statistics of agent evaluations.}
-We follow recommendations to report paired differences and clustered standard errors \citep{miller2024errorbars},
-and we report score intervals \citep{newcombe1998improved} and exact McNemar tests \citep{mcnemar1947note} next to Wald intervals because Wald intervals are
-unreliable for small subsets \citep{bowyer2025clt}. Concerns about seeds and reporting practice in deep RL
-\citep{henderson2018deep,agarwal2021precipice,dodge2019show} apply, and language models can give different results for the same input even
-under settings meant to be deterministic \citep{atil2024nondeterminism}: the laboratory's programs use a single seed; \rec{452} uses two, \rec{456} uses three, and \rec{403} and \rec{404} on Qwen3.5-9B test two new seeds next to a first one that suggested their questions.
-
-\paragraph{Open, many-author science.}
-Our authorship rule follows BIG-bench's cut-off-based inclusion \citep{srivastava2022bigbench}, and contributions are
-recorded with the CRediT taxonomy \citep{brand2015beyond,niso2022credit}.
+\paragraph{Controls for added text.} In in-context learning, content-free inputs \citep{zhao2021calibrate} and random labels
+\citep{min2022rethinking} separate format from content. For agent memory, \citet{jia2026drivingmemory} compared retrieved
+memories with irrelevant filler of the same token count in simulated driving, and the filler sometimes did better.
+In ALFWorld, MemCryst used length-matched random records \citep{xu2026memcryst} and SkillRSI a placebo of the
+same length and structure as its skills \citep{yu2026skillrsi}. Length-matched controls for agent memory thus predate this
+work, and so do random examples of the same task type. We combine them: filler matched per game in the same wrapper, random
+walkthroughs of the same type, walkthroughs of other types, format counts for every condition, three model families on the
+same games, and claims fixed in advance on games not used before. Appendix~\ref{app:related} discusses these and further
+studies, with their numbers.
