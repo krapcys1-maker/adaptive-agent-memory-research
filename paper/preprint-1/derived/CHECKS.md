@@ -1,6 +1,6 @@
 # Reproduction checks (generated)
 
-317 of 317 checks passed.
+323 of 323 checks passed.
 
 | ok | check | detail |
 |---|---|---|
@@ -262,6 +262,12 @@
 | yes | place-or-procedure-v1: reading 'open' (PROC above 0, PLACE and DOM not shown), gate above 0, skeleton not above none or placebo | reading open |
 | yes | place-or-procedure-v1: the player is gpt-6-luna with reasoning effort low, 20 primary steps, three complete repeats | {"model": "gpt-6-luna", "temperature": null, "reasoning_effort": "low", "max_tokens": 2048} |
 | yes | place-or-procedure-v1: within 50 steps no memory wins most plays, as the README says | none within 50: 93% |
+| yes | confirm-llama: the package's check.py checks the records against the card and recomputes report.json | check.py |
+| yes | confirm-llama: wins per condition, recounted by this build from records.jsonl, equal report.json | {"20": {"placebo": 167, "random_same_type": 187, "none": 190, "retrieved_task": 267}, "50": {"placebo": 267, "random_same_type": 280, "none": 283, "retrieved_task": 346}} |
+| yes | confirm-llama: the four claims, their 98.75% intervals and verdicts, recomputed, equal report.json |  |
+| yes | confirm-llama: the described comparisons (95%) equal report.json | 12 rows |
+| yes | confirm-llama: the model, the two RTX 4090 cards and the answer limit are those of the card and report | 2x NVIDIA GeForce RTX 4090 |
+| yes | confirm-llama: the wins in the text appear in the contributor's README | all found |
 | yes | #427 Qwen3-4B: eight chunks of 508 episodes, each item once per condition in its chunk, of one program | 4064 episodes, 508 items |
 | yes | #427 Qwen3-4B: every measured item has a group of raw materials | 255 groups |
 | yes | #427 Qwen3-4B: program as printed by decide | textcraft-syntax-v1 |

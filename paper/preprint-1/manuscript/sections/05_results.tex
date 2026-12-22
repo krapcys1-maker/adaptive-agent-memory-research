@@ -218,6 +218,29 @@ Qwen3.5-9B each arm had fewer than ten answers without a tag that were not cut o
 \begin{adjustbox}{max width=\textwidth}\input{generated/tab_confirm_format.tex}\end{adjustbox}
 \end{table}
 
+\paragraph{The same games with a third model family.} \textbf{A contributor ran the \ev{ConfLlama/n} games with
+Llama-3.1-8B-Instruct, and all four claims held again.} @Hoyant-Su ran the games, walkthroughs, samples and analysis of
+\rec{456} unchanged on two RTX 4090 cards, \ev{ConfLlama/episodes} episodes, with the filler matched in length under this
+model's tokenizer (\rec{463}, \rec{494}, \rec{506}). Unlike the two Qwen runs, this run came after the Qwen results were
+known; its claims and analysis were not changed for it. Within 20 steps the similar walkthroughs beat no memory by
+\ev{ConfLlama/t1/diff} (98.75\% interval \ev{ConfLlama/t1/ci}), the placebo by \ev{ConfLlama/t2/diff}
+(\ev{ConfLlama/t2/ci}) and two random walkthroughs of the same task type by \ev{ConfLlama/t3/diff}
+(\ev{ConfLlama/t3/ci}); within the whole game of 50 steps they beat no memory by \ev{ConfLlama/t4/diff}
+(\ev{ConfLlama/t4/ci}). Of \ev{ConfLlama/plays} plays per arm, \ev{ConfLlama/won20/none} were won within 20 steps without
+memory, \ev{ConfLlama/won20/placebo} with the placebo, \ev{ConfLlama/won20/same} with random walkthroughs and
+\ev{ConfLlama/won20/rt} with the similar ones. Like Qwen3-4B, this model gained nothing from random walkthroughs of the
+right type (\ev{ConfLlama/same-none/20/diff}, \ev{ConfLlama/same-none/20/ci}, 95\%, described). Unlike both Qwen models,
+the placebo lowered its wins within 20 steps (\ev{ConfLlama/placebo-none/20/diff}, \ev{ConfLlama/placebo-none/20/ci});
+within 50 steps the difference was \ev{ConfLlama/placebo-none/50/diff} (\ev{ConfLlama/placebo-none/50/ci}). Part of the
+lead over the placebo is therefore the placebo's own cost, and the lead over no memory is the cleaner number for this
+model. Every episode gave its recorded result when replayed from its actions without the model. The runner did not keep
+the model's full answers, so what we say about them rests on the recorded actions and the answer excerpts the records keep.
+At least one answer stopped at the limit of \ev{ConfLlama/maxtokens} tokens in \ev{ConfLlama/cut/none/episodes},
+\ev{ConfLlama/cut/placebo/episodes}, \ev{ConfLlama/cut/same/episodes} and \ev{ConfLlama/cut/rt/episodes} of the
+\ev{ConfLlama/plays} episodes per arm (no memory, placebo, random, similar), \ev{ConfLlama/cut/none/share},
+\ev{ConfLlama/cut/placebo/share}, \ev{ConfLlama/cut/same/share} and \ev{ConfLlama/cut/rt/share}\% of the steps, at
+similar rates in every arm. The run is a contributor's, checked by the build from its public records [C41].
+
 \subsection{Confirmation on 134 \texttt{valid\_unseen} games in four new rooms}
 \label{sec:unseen}
 \textbf{In four rooms that the memory bank does not contain, four of five planned claims were confirmed on each model; the
