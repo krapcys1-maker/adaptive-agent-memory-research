@@ -1,6 +1,6 @@
 \section{Reproducibility}
 \label{sec:repro}
-Every program has a public package with one row per game and condition, the protocol, the results and a script that checks them. This paper is
+Every program has a public package with one row per game and condition and the results; almost all also hold the protocol and a script that checks them. This paper is
 built by \repo{paper/preprint-1/scripts/build_evidence.py}, which reads only public files, computes every number, table and figure, and fails if a
 published interval cannot be reproduced; one exception is stated in the appendix. Instructions are in \repo{paper/preprint-1/REPRODUCE.md}.
 The analyses can be reproduced from public data. The experiments can be repeated for the runs whose code, games and memory bank are public, among them both
@@ -40,5 +40,5 @@ used, with their consent to be confirmed before posting (Section~\ref{sec:credit
 \end{itemize}
 
 \paragraph{Compute and cost.} Qwen3-4B programs ran on a single local GPU (see \repo{docs/research-map/VOLUNTEER_COMPUTE.md}); volunteer cells and the Qwen3.5-9B repeat ran on
-the volunteers' own hardware; the laboratory has one GPU and runs one measurement at a time. The confirmation on
+the volunteers' own hardware; the laboratory has one GPU and runs one measurement at a time. The Qwen runs of the confirmation on
 \ev{ConfFour/n} games ran on rented RTX~3090 cards, and so did the Qwen runs on the \texttt{valid\_unseen} games; \rec{502} ran on a rented machine with an RTX~3060; a contributor ran the Llama confirmation on two RTX~4090 cards of their own. The gpt-6-luna run of \rec{507} was a paid API run. Paid API runs used a capped budget with a per-call ledger.

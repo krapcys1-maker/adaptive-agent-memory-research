@@ -14,7 +14,7 @@ learning has long separated the two with content-free or randomised demonstratio
 This report asks one question: \emph{when an agent is shown two expert walkthroughs retrieved by goal similarity,
 how much of the benefit comes from their content rather than from the presence of a block of text, and which part of
 the content matters?} We compare the walkthroughs with a \emph{placebo}, content-free filler of the same length in the same
-place in the prompt, and with no memory. Further conditions change one thing about the content: random walkthroughs of the
+place in the prompt, and with no memory. Further conditions change the content: random walkthroughs of the
 same task type, walkthroughs of another type, the same walkthroughs with their places hidden or changed, or a short written
 procedure for the task type (a \emph{procedure card}). Figure~\ref{fig:design} shows the design.
 
@@ -23,9 +23,9 @@ they give.
 \begin{enumerate}
   \item \textbf{The gain is content, not added text.} In two tests with claims fixed in public before the first game, the
   walkthroughs beat the placebo on every model tested: three models on \ev{ConfFour/n} new games, and two on
-  \ev{UnsFour/n} games in rooms that the memory bank does not contain. The placebo was no better than no memory
+  \ev{UnsFour/n} games in rooms that the memory bank does not contain. The placebo showed no gain over no memory
   (Sections~\ref{sec:confirm} and~\ref{sec:unseen}) [C30, C37, C41].
-  \item \textbf{Which content helps depends on the model.} Two random walkthroughs of the right task type gave Qwen3.5-9B most of
+  \item \textbf{Which content helps depends on the model.} Within 20 steps, two random walkthroughs of the right task type gave Qwen3.5-9B most of
   its gain. For Qwen3-4B and Llama-3.1-8B most of the gain came only with a similar goal (Sections~\ref{sec:confirm}
   and~\ref{sec:which}) [C30, C41]. A procedure card did not replace the walkthroughs for Claude Haiku 5.5 in a registered
   test [C16]; in new rooms the lead over the card was confirmed within 20 steps for Qwen3.5-9B only, and within the whole

@@ -20,13 +20,13 @@ Table~\ref{tab:example} shows what stands in it. The public records call the con
 \begin{description}
   \item[No memory] (\arm{none}): the prompt without a block.
   \item[Placebo] (\arm{placebo}): fixed sentences that carry no information, repeated to the length of the walkthroughs
-  of the same game.
-  \item[Similar walkthroughs] (\arm{retrieved\_task}): the two solved games in the memory bank whose goal shares the most
-  words with the goal of the game, with actions and observations. The choice does not look at the task type, so a pair
+  of the same game. The length is counted with the Qwen tokenizer; in Haiku's own tokens the ALFWorld placebo is about \ev{HardA/placebolength/pct}\% longer.
+  \item[Similar walkthroughs] (\arm{retrieved\_task}): the two solved games in the memory bank whose goal is most similar
+  to the goal of the game (Jaccard similarity of the content words), with actions and observations. The choice does not look at the task type, so a pair
   sometimes contains another type. The bank of most runs holds 350 games solved by
   the environment's own planner. It has no game of the same family (task type, objects, target and floor plan).
   \item[Random walkthroughs, same type] (\arm{random\_same\_type}): two random solved games of the same task type, about as
-  long as the similar pair.
+  long as the similar pair (in the first confirmation, \ev{Conf/pairs/same/offlength} pairs differ by more than 3\%).
   \item[Procedure card] (\arm{type\_rule}): the steps that at least 80\% of the walkthroughs of this task type share, written
   with symbols for objects and places. It is padded with filler to the length of the walkthroughs, or shown bare
   (\arm{type\_rule\_bare}).
@@ -45,8 +45,9 @@ shown is the one of this task type.}
 
 \paragraph{Models.} Qwen3-4B, Qwen3.5-9B and Llama-3.1-8B-Instruct ran with vLLM on local or rented cards at temperature 0.7.
 Claude Haiku 5.5 and gpt-6-luna were called through their APIs. The open models and gpt-6-luna choose from a list of allowed
-actions. Haiku gets the command grammar without a list, and its runs count wins within 20 steps, because a pilot showed that it wins most
-games within 50 steps even without memory.
+actions. In ALFWorld, Haiku gets the command grammar without a list, and its
+runs count wins within 20 steps, because a pilot showed that it wins most games within 50 steps even without memory. The rule of that pilot was made
+stricter before the main run, which moved the limit from 30 to 20 steps (Appendix~\ref{app:methods}).
 
 \paragraph{The two confirmations.} Most earlier ALFWorld runs used the same 300 games, which we looked at many times. Our main
 evidence is therefore two later tests. Their games, shown walkthroughs, analysis and claims were fixed in the public
@@ -67,9 +68,9 @@ reported here. Three programs failed their own checks and are used for no claim
 (Section~\ref{sec:failures}). Unless stated otherwise, intervals of these runs are unadjusted 95\% intervals. Splits by task type or by a property of
 the shown walkthrough are descriptive.
 
-A condition whose rate of malformed answers differs from the placebo's by more than 0.03 per step counts as a
-\emph{measurement problem}. For Qwen3-4B, every comparison with no memory crosses this line, because any block changes the
-format of its answers (Section~\ref{sec:placebofmt}); we call such comparisons \emph{format-confounded}.
+A condition is a \emph{measurement problem} when its rate of answers without an action tag, cut-off answers left out, differs from the placebo's by more
+than 0.03 per step and the interval of the difference excludes zero. We apply the same limit to comparisons with no memory. For Qwen3-4B they crossed it wherever
+we counted, because any block changes the format of its answers (Section~\ref{sec:placebofmt}); we call such comparisons \emph{format-confounded}.
 Appendix~\ref{app:methods} gives the full design, the exact settings, the statistical rules, a change of the format rule after one
 program had failed, and which programs share games.
 
@@ -90,11 +91,11 @@ development run & V5B & Qwen3-4B & \ev{VfiveB/n} & supporting; stopped early \\
 Haiku run & HARD-V1 (Haiku~A) & Claude Haiku 5.5 & the same \ev{HardA/n} & supporting \\
 card test & RULE-V2 & Claude Haiku 5.5; repeated on both Qwen & the same \ev{RuleD/n} & card, own experience \\
 own-experience test & SELFBANK-V1 & Claude Haiku 5.5 & the same \ev{SelfC/n} & own experience \\
-type-or-object run & REP-T20-V1B & Claude Haiku 5.5 & \ev{RepB/n} & which content (appendix) \\
 place test & \rec{357} & Qwen3-4B, Qwen3.5-9B & the same \ev{StaleFour/n} & which content \\
 relevance test & \rec{409} & Qwen3-4B, Qwen3.5-9B & the same \ev{ShortFour/n} & which content \\
 place-or-procedure run & \rec{504}, \rec{507} & gpt-6-luna & the same \ev{PP/n}, new rooms & which content \\
 first-steps run & \rec{502} & Qwen3-4B & the same \ev{First/n} & speed \\
+type-or-object run & REP-T20-V1B & Claude Haiku 5.5 & \ev{RepB/n}, other games & which content (appendix) \\
 package test & W2 & Qwen3-4B & \ev{WtwoQ/n} & released package \\
 \midrule
 two compound TextCraft runs & COMPOUND-V1B, RT-SWAP-V1 & Claude Haiku 5.5 & \ev{TCB/n} and \ev{TCS/n} & supporting \\

@@ -2,7 +2,7 @@
 \label{sec:discussion}
 
 \paragraph{The answer in brief.} Where we tested it with claims fixed in advance, the benefit of two retrieved walkthroughs was
-content: text of the same length without content added no wins on the Qwen models and cost Llama some, while
+content: text of the same length without content showed no gain on the Qwen models and cost Llama some, while
 the walkthroughs led it on every model. ``Content'' here includes how commands are written: the confirmations do not separate that from knowledge of the task. Two cautions belong to this answer. For Qwen3-4B any block changes the format of the answers, so its
 comparisons with no memory are confounded. Its comparisons with the placebo pass the laboratory's format rule in the first confirmation;
 in the second, format was not counted. And the placebo is not neutral everywhere
@@ -12,9 +12,9 @@ in the second, format was not counted. And the placebo is not neutral everywhere
 steps; in another study a memory's lead grew with more steps (Appendix~\ref{app:discussion}). A walkthrough saves steps; how much it raises the number of tasks solved depends on the limit and on the model. A gain
 at 20 steps should not be read as the same gain in what the agent can solve.
 
-\paragraph{The right type or the right goal.} For Qwen3.5-9B most of the gain comes from seeing any solved game of the right type; for
+\paragraph{The right type or the right goal.} Within 20 steps most of Qwen3.5-9B's gain comes from random solved games of the right type; for
 Qwen3-4B and Llama-3.1-8B the choice of a similar goal matters. The value of better retrieval may therefore depend on the model. For Claude
-Haiku 5.5 a further gain from a similar goal is not established.
+Haiku 5.5 a further gain from a similar goal is not established in ALFWorld; in both compound TextCraft runs it is.
 The models differ in generation, precision and family as well as in size, so this is no statement about size.
 
 \paragraph{Examples and rules.} In ALFWorld a mechanically derived card did not replace the walkthroughs within 20 steps on the 300 games, and
@@ -55,10 +55,10 @@ These are the main limits. Appendix~\ref{app:limits} has the full list with the 
   its \ev{UnsFour/n} games have been used twice.
   \item \textbf{Few models, environments and one retrieval rule.} We did not compare with published memory systems under the same
   conditions, and the results do not establish the benefit elsewhere.
-  \item \textbf{The placebo is not inert} (Section~\ref{sec:placebo}). It changes the format of Qwen3-4B's answers, and for Haiku its length matches
-  only approximately. How the format change lowers the number of wins is inferred from counts, not tested by a condition.
+  \item \textbf{The placebo is not inert} (Section~\ref{sec:placebo}). It changes the format of Qwen3-4B's answers, and for Haiku it is
+  longer than the walkthroughs (about \ev{HardA/placebolength/pct}\% in ALFWorld). How the format change lowers the number of wins is inferred from counts, not tested by a condition.
   \item \textbf{A defect in the bank.} \ev{Conf/baddemos/n} of its \ev{Conf/baddemos/bank} walkthroughs end without the final move. Without the
-  games that saw them, and without those whose object starts in two places, no difference in the confirmations changes its sign. We did
+  games that saw them, and without those whose object starts in two places, no difference in the Qwen confirmations changes its sign, but some shrink. We did
   not check the earlier runs that used this bank.
   \item \textbf{The cards are one kind of rule.} The runs on the card and on places with Claude Haiku 5.5 and the Qwen models use the same 300 games, except the
   second confirmation, and their splits by a right place are not randomised. They do not show why walkthroughs help.
@@ -74,8 +74,8 @@ These are the main limits. Appendix~\ref{app:limits} has the full list with the 
 \section{Conclusion}
 \label{sec:conclusion}
 Two expert walkthroughs with a similar goal helped language-model agents in ALFWorld because of what they say, including how
-commands are written, and not because they make the prompt longer. This held on games and rooms that were new to our studies, with the claims fixed in advance. What in them helps depends on the model: for one,
-any example of the right task type gave most of the gain; for Qwen3-4B and Llama a similar goal mattered more. Part of the gain is speed, so it should be reported at
+commands are written, and not because they make the prompt longer. This held on games that no study of ours had played, among them games in four rooms outside the memory bank, with the claims fixed in advance. What in them helps depends on the model: within 20 steps, for one,
+random examples of the right task type gave most of the gain; for Qwen3-4B and Llama a similar goal mattered more. Part of the gain is speed, so it should be reported at
 more than one step limit. And a placebo is itself a treatment: it can change how a model answers. We therefore recommend that studies of agent
 memory report no memory and a length-matched placebo side by side, count malformed answers in both, and add a short written rule as a rival to
 the memory. The open questions are which part of a walkthrough carries the gain, and whether the result holds in more rooms, in other environments and
