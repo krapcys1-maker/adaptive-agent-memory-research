@@ -188,16 +188,30 @@ class SpendLedgerV2:
                                 f"Refusing; remove the lock only after checking that no proxy uses this ledger") from None
                         time.sleep(0.01)
                         continue
+                    except PermissionError as error:           # Windows: also the answer while another process is just deleting the lock
+                        if time.monotonic() >= deadline:
+                            raise LedgerUnreadable(f"{ledger.lock_path} cannot be created ({error}). Refusing") from None
+                        time.sleep(0.01)
+                        continue
                     os.write(handle, str(os.getpid()).encode())
                     os.close(handle)
                     return self_inner
 
             def __exit__(self_inner, *exc):
-                try:
-                    os.unlink(ledger.lock_path)
-                except FileNotFoundError:
-                    pass
-                return False
+                deadline = time.monotonic() + ledger.lock_timeout_s
+                while True:
+                    try:
+                        os.unlink(ledger.lock_path)
+                    except FileNotFoundError:
+                        pass
+                    except PermissionError as error:           # Windows: also the answer while another process has the lock open
+                        if time.monotonic() >= deadline:
+                            raise LedgerUnreadable(
+                                f"{ledger.lock_path} cannot be removed ({error}) and stays behind. Every later call will refuse; "
+                                f"remove it by hand after checking that no proxy uses this ledger") from error
+                        time.sleep(0.01)
+                        continue
+                    return False
 
         return _Lock()
 
