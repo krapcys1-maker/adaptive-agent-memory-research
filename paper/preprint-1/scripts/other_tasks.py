@@ -107,6 +107,7 @@ def syntax_part(be, out):
     out["Syntax/allwon/n"] = str(len(all_won))
     for c in CONDS:
         out[f"Syntax/allwon/steps/{KEY[c]}"] = f"{sum(r['steps'] for r in recs if r['cond'] == c and (r['chunk'], r['target']) in all_won) / len(all_won):.2f}"
+        out[f"Syntax/allwon/tokens/{KEY[c]}"] = f"{sum(r['prompt_tokens'] + r['answer_tokens'] for r in recs if r['cond'] == c and (r['chunk'], r['target']) in all_won) / len(all_won) / 1000:.1f}"
     for x, y in (("experience_memory", "syntax_hint"), ("syntax_hint", "placebo"), ("syntax_hint", "none"),
                  ("experience_memory", "placebo"), ("experience_memory", "none"), ("placebo", "none")):
         pairs = [(t, won[c, t, x] - won[c, t, y]) for c, t in games]

@@ -473,7 +473,8 @@ and on tasks used before [C32].
 \paragraph{Qwen3-4B, a memory against one sentence about commands (SYNTAX-V1).} \textbf{Two retrieved solved games did
 no better than one sentence and two invented examples: by the registered rule, the hint is enough.} TEXTCRAFT-SYNTAX-V1
 \rec{427} asks whether the gain of LOOP-V1 needs a memory at all. Its plan, with the decision table, was fixed on 14
-December 2026 and public before the first counted episode, and the clearer message of \rec{452} was in place by then.
+December 2026 and amended on 15 December (the decision table) and 17 December (wording and the game's message), all
+public before the first counted episode, and the clearer message of \rec{452} was in place by then.
 Every item was played with no help, with filler, with the hint (the sentence ``Rule: the number after craft must be a
 full batch of the recipe or a multiple of it, even if you need only one; copy names exactly, with spaces, and get one
 kind of raw item at a time.'' and two worked examples that craft invented items, then filler) and with the package's
@@ -505,8 +506,9 @@ $-$ hint \ev{Syntax/step/memory-hint/diff}); in the other \ev{Syntax/nostep/n} g
 results, against unrelated examples \rec{417}; here the split was named in advance, but it has no interval and decides
 nothing. Chosen after the run: in the \ev{Syntax/allwon/n} games that all four conditions won, the memory took
 \ev{Syntax/allwon/steps/memory} steps on average, against \ev{Syntax/allwon/steps/hint} with the hint and
-\ev{Syntax/allwon/steps/none} without help, and it used the fewest tokens per win (\ev{Syntax/tokensperwin/memory}
-thousand, against \ev{Syntax/tokensperwin/hint} thousand with the hint). The game lists every recipe that a task needs,
+\ev{Syntax/allwon/steps/none} without help, and it used the fewest tokens per win (\ev{Syntax/allwon/tokens/memory}
+thousand, against \ev{Syntax/allwon/tokens/hint} thousand with the hint and \ev{Syntax/allwon/tokens/none} thousand
+without help). The game lists every recipe that a task needs,
 so there is little to remember: the result does not show that memory is useless where knowledge is missing. Of the
 \ev{Syntax/items} items, \ev{Syntax/earlier} are the tasks of EM7 and LOOP-V1, whose lost games gave the list of
 mistakes behind the sentence. On Qwen3.5-9B, the plan's second model, the tune run solved \ev{Syntax/tune/won} of
@@ -730,8 +732,8 @@ better than filler and than no memory on both models.} A co-author ran five arms
 with both Qwen models (\rec{357}, arms built in \rec{390}, \repo{data/contrib/stale357-kangtegong-2026-12/}).
 Besides \arm{none}, \arm{placebo} and
 \arm{retrieved\_task}, two arms show the same two walkthroughs with one change: in \arm{loc\_masked} the receptacle
-where each walkthrough found its object is replaced by the symbol P, and in \arm{loc\_stale} by another receptacle of
-the same room. Design, arms and the three comparisons were public in \rec{357} before the run (Table~\ref{tab:stale}).
+where each walkthrough found its object is replaced by the symbol P, with one sentence before the walkthroughs that
+explains the symbol, and in \arm{loc\_stale} by another receptacle of the same room. Design, arms and the three comparisons were public in \rec{357} before the run (Table~\ref{tab:stale}).
 With Qwen3-4B, \arm{retrieved\_task} $-$ \arm{loc\_masked} was \ev{StaleFour/rt-masked/diff}
 (\ev{StaleFour/rt-masked/ci}, adjusted for three comparisons), and a wrong place cost no more than a hidden one:
 \arm{loc\_stale} $-$ \arm{loc\_masked} was \ev{StaleFour/stale-masked/diff} (\ev{StaleFour/stale-masked/ci}).
@@ -746,11 +748,18 @@ the models: \arm{loc\_stale} $-$ \arm{loc\_masked} on Qwen3-4B minus the same on
 results). Within 20 steps
 \arm{loc\_stale} won more games than \arm{placebo} on both models (\ev{StaleNine/stale-placebo/diff} with
 Qwen3.5-9B and \ev{StaleFour/stale-placebo/diff} with Qwen3-4B) and more than \arm{none}
-(\ev{StaleNine/stale-none/diff} and \ev{StaleFour/stale-none/diff}), all with adjusted intervals above zero.
+(\ev{StaleNine/stale-none/diff} and \ev{StaleFour/stale-none/diff}; this comparison was chosen after the results),
+all with intervals above zero at the planned adjustment.
 Within 50 steps this stays clear only for Qwen3.5-9B (\ev{StaleNine/T50/stale-placebo/diff} and
 \ev{StaleNine/T50/stale-none/diff}). For Qwen3-4B, \arm{loc\_stale} $-$ \arm{placebo} was then
 \ev{StaleFour/T50/stale-placebo/diff} (\ev{StaleFour/T50/stale-placebo/ci}) and \arm{loc\_stale} $-$
-\arm{none} \ev{StaleFour/T50/stale-none/diff} (\ev{StaleFour/T50/stale-none/ci}), with the same adjustment. A
+\arm{none} \ev{StaleFour/T50/stale-none/diff} (\ev{StaleFour/T50/stale-none/ci}), with the same adjustment. In
+\ev{StaleNine/rholds/n} games the kind of receptacle put in as the wrong place does hold an object of the target type
+at the start, so there it is not wrong. Without them, \arm{loc\_stale} $-$ \arm{loc\_masked} was
+\ev{StaleNine/norholds/stale-masked/diff} (\ev{StaleNine/norholds/stale-masked/ci}) with Qwen3.5-9B and
+\ev{StaleFour/norholds/stale-masked/diff} (\ev{StaleFour/norholds/stale-masked/ci}) with Qwen3-4B, and
+\arm{loc\_stale} $-$ \arm{placebo} \ev{StaleNine/norholds/stale-placebo/diff} and
+\ev{StaleFour/norholds/stale-placebo/diff} (95\%, not adjusted, described). A
 wrong place makes the walkthroughs less useful than they could be; it does not make them worse than filler or than no
 memory [C26].
 
@@ -765,8 +774,8 @@ does not explain the difference between the groups, because the groups are not r
 the wrong place, the first \texttt{go to} led to the changed receptacle in \ev{StaleNine/stale/firstR} games with
 Qwen3.5-9B and in \ev{StaleFour/stale/firstR} with Qwen3-4B, against \ev{StaleNine/masked/firstR} and
 \ev{StaleFour/masked/firstR} with the place hidden, so the difference between the models is not that the smaller
-one ignores the wrong place. Qwen3.5-9B also often went back to it after the game had shown that the object was not
-there (\ev{StaleNine/stale/back} games, against \ev{StaleFour/stale/back} with Qwen3-4B; descriptive, from a
+one ignores the wrong place. Qwen3.5-9B also often went back to it, or asked to take the object from it, after the game had shown that the
+object was not there (\ev{StaleNine/stale/back} games, against \ev{StaleFour/stale/back} with Qwen3-4B; descriptive, from a
 replay of all episodes). Each arm was played once per game, so these runs cannot show how much the results vary between
 samples [C26]. That agents act on a retrieved memory even when it is wrong has been reported before: they follow entries
 closely when the new task looks similar \citep{xiong2025experiencefollowing}, and in web tasks they adopted a conflicting memory
@@ -795,14 +804,17 @@ type was larger on Qwen3-4B by \ev{models/rel/rt-same/diff} (\ev{models/rel/rt-s
 compares two separate runs, and the two models differ in family and precision as well as in size. Neither run has an arm
 without any text, so filler is the only floor within \rec{409} [C27].
 
-\textbf{On Qwen3.5-9B the lead of similar goals also follows the place, and walkthroughs of the right type show the
-procedure.} The plan of \rec{409} split the games by whether a similar walkthrough names a right kind of place, the same
+\textbf{On Qwen3.5-9B the plan's rule leaves the place explanation open; described, the lead of similar goals is larger
+where a walkthrough names a right place, and walkthroughs of the right type show the procedure.} The plan's rule for the
+explanation needs comparison~1 (similar goals $-$ random walkthroughs of the same type) and the difference in trying
+the right object by step~5 both above zero. On Qwen3.5-9B comparison~1 was not (\ev{RelNine/rt-same/ci}), so the rule
+gives \emph{open}, as the package says. The plan of \rec{409} also split the games by whether a similar walkthrough names a right kind of place, the same
 \ev{split/place/yes/n} and \ev{split/place/no/n} games as above. With Qwen3.5-9B, \arm{retrieved\_task} $-$
 \arm{random\_same\_type} was \ev{RelNine/rt-same/yes/diff} (\ev{RelNine/rt-same/yes/ci}) in the first group
 and \ev{RelNine/rt-same/no/diff} (\ev{RelNine/rt-same/no/ci}) in the second. The difference between the groups
 was \ev{RelNine/rt-same/gap/diff} (\ev{RelNine/rt-same/gap/ci}), against \ev{RelFour/rt-same/gap/diff}
 (\ev{RelFour/rt-same/gap/ci}) with Qwen3-4B. These groups may differ in more than the place. In the same games
-\rec{357} changes only the place, and the same split of its \arm{retrieved\_task} $-$ \arm{loc\_masked} gives a
+\rec{357} changes only the place (and \arm{loc\_masked} adds the sentence that explains P), and the same split of its \arm{retrieved\_task} $-$ \arm{loc\_masked} gives a
 difference of \ev{StaleNine/rt-masked/gap/diff} (\ev{StaleNine/rt-masked/gap/ci}) for Qwen3.5-9B, about half
 of the one in \rec{409}; this comparison was chosen after the results. In the \ev{RelNine/hc/n} heating and cooling
 games, walkthroughs of other types led Qwen3.5-9B to pick up the object as often as those of the same type
