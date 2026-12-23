@@ -90,7 +90,9 @@ Every note has the same three lines. Only the words after "Note:" differ, and th
 
 - **The mistakes are real.** They come from four games of our earlier run ([CONFIRM_PLAN.md](CONFIRM_PLAN.md)). In each,
   both models, in all three episodes without memory, held the object, put it into the asked place without having cleaned
-  or cooled it, never did so later, and lost. The counts are in [`data/failure_notes.json`](data/failure_notes.json).
+  or cooled it, never did so later, and lost. In all six episodes with the mug, and in three of the six with the pot, the
+  object already stood in the asked place: the agent took it from there and soon put it back. The counts are in
+  [`data/failure_notes.json`](data/failure_notes.json).
 - **The words are ours.** We chose what matters in the failure. The game never tells the agent that the fork was dirty.
   So this run is about how to write down a mistake that was understood. It says nothing about whether an agent
   understands it by itself.
