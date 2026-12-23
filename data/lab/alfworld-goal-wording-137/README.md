@@ -43,7 +43,7 @@ not one of the planned claims.
 | Qwen3.5-9B | named action | 27.3% | 28.5% | 43.1% | 65.5% |
 | Qwen3.5-9B | adjective | 6.8% | 4.9% | 43.1% | 58.6% |
 
-Each cell has 411 episodes. Filler, card and examples have nearly the same length in every game (within 1%). Filler
+Each cell has 411 episodes. In every game, filler and card are each within 1% of the length of the two examples. Filler
 alone does not help: against no memory it is at −4.6 [−7.7, −1.6] and −4.4 [−8.4, −0.4] points with the adjective and −5.4
 [−11.9, 1.2] and −1.2 [−4.9, 2.5] with the named action (4B and 9B, 50 steps, 95%).
 
@@ -101,10 +101,10 @@ recorded episodes: it read all 258 pick-ups, all 156 actions and all 212 put-dow
 | heat | 26 | 66.7 → 79.5% | 52.6 → 75.6% | 23.1 → 47.4% | 14.1 → 56.4% |
 | cool | 46 | 55.8 → 52.9% | 5.1 → 57.2% | 15.9 → 69.6% | 3.6 → 73.2% |
 
-Even when the goal says "cool some cup", Qwen3.5-9B did so in only 18.1% of the episodes without memory, and with the
-examples in 71.7%. So the lead it keeps with the named action comes mostly from cooling. In 32 of the 78 heating
-episodes it put the object into the microwave and never used the command `heat` on it (counted from the actions, which are not published). So for
-this model the examples seem to show *how*, not only *that*.
+Even when the goal names the action "cool", Qwen3.5-9B cooled the object in only 18.1% of the episodes without memory,
+and with the examples in 71.7%. So the lead it keeps with the named action comes mostly from cooling. In 32 of the 78
+heating episodes with the named action and without memory it put the object into the microwave and never used the command `heat` on it (counted from the actions, which are not published). A
+possible reading, not tested: for this model the examples show *how*, not only *that*.
 
 ## Checks
 
@@ -153,7 +153,7 @@ with the named action, 62 with the adjective. From the published files of the 28
 - anything about the other ALFWorld tasks, other games, other models or other ways of stating a goal. The two wordings
   were not varied further;
 - which part of the sentence matters. The two wordings differ in more than the named action: the first word, the order,
-  the length (2 or 4 tokens, the goal stands in the prompt twice) and "and put it". For heating the word changes too, and only the named action uses the
+  the length (2 tokens per mention; the goal stands in the prompt once at the first step and twice later) and "and put it". For heating the word changes too, and only the named action uses the
   verb of the game's own command (`heat`, not `hot`);
 - how examples would do if they were chosen by the sentence shown. They were chosen by the game's own goal and are the
   same in both wordings;

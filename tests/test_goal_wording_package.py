@@ -65,3 +65,13 @@ def test_chart_follows_the_data():
     chart = load("make_chart")
     for theme in chart.THEMES:
         assert (PACKAGE / f"chart-{theme}.svg").read_text(encoding="utf-8") == chart.chart(theme)
+
+
+def test_later_wins_named_in_the_readme():
+    """check.py only prints these two counts, because the reports do not have them."""
+    rows = list(load("check").csv.DictReader((PACKAGE / "per_episode.csv").open(encoding="utf-8", newline="")))
+    readme = (PACKAGE / "README.md").read_text(encoding="utf-8")
+    for model, seen, won in (("Qwen3-4B", 259, 13), ("Qwen3.5-9B", 273, 54)):
+        early = [r for r in rows if (r["model"], r["wording"], r["arm"]) == (model, "adjective", "none") and r["put_down_without_seen_action"]]
+        assert (len(early), sum(r["won"] == "1" for r in early)) == (seen, won)
+        assert f"{won} of {seen}" in readme
