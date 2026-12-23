@@ -12,7 +12,7 @@
 **The catch:** part of the gain is speed. With 50 steps instead of 20, the lead over no memory on the 285 games shrinks to 7 to 21 points. After 50 steps in the four new rooms, neither Qwen model showed a clear advantage over a short written rule (+5.7 and −4.5 points).
 
 <details>
-<summary><strong>The numbers behind the chart, and six limits</strong></summary>
+<summary><strong>The numbers behind the chart, and seven limits</strong></summary>
 
 The claims for each set of games were fixed in public before its first game.
 
@@ -29,6 +29,7 @@ The claims for each set of games were fixed in public before its first game.
 - **Which example helps depends on the model.** Any solved game of the right type gave Qwen3.5-9B most of its gain. Qwen3-4B and Llama needed a similar goal.
 - **A short rule is a strong rival.** In the four new rooms the examples beat a rule for the task type within 20 steps only with Qwen3.5-9B (+13.4 points; Qwen3-4B +6.7, open). Over 50 steps neither model shows a lead, and with Qwen3-4B the rule is 4.5 points ahead (open).
 - **Four rooms are few.** 77 of the 134 games are in one kitchen. Over 50 steps Qwen3.5-9B gained 39.4 points there and 2.3 (−2.9 to +7.6) in the other three rooms. Grouped by room, 4 of the 8 confirmed claims of the two Qwen models have an interval that contains 0.
+- **The wording of the goal matters.** In 137 `train` games that need an object cleaned, heated or cooled, "clean some mug and put it in cabinet" was won far more often without memory than "put a clean mug in cabinet": 60.6% against 11.9% with Qwen3-4B and 47.0% against 20.7% with Qwen3.5-9B, within 50 steps. Two similar examples added more points under the second wording ([data](data/lab/alfworld-goal-wording-137/README.md)).
 - **Place or procedure?** With gpt-6-luna the full examples beat their places alone by 10.4 points (4.7 to 16.2). Which half matters more is open.
 - **Do the examples have to stay in the prompt?** On 300 `train` games with Qwen3-4B, showing them only in the first five steps gave +9.7 points over no memory (2.9 to 16.4) within 50 steps. Whether that is as good as every step is open ([data](data/lab/alfworld-first-steps-300-qwen3-4b/README.md)).
 
