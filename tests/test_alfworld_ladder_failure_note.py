@@ -88,7 +88,7 @@ def test_a_note_shares_neither_object_nor_place_with_the_game():
         assert n["object"] != me["object"] and n["destination"] != me["destination"] and n["source_game"] != t
         assert f"pick_{n['verb']}_" in t and N.note_for(t) is n
         near += n["destination"] in W.games()[t]["holding"]
-    assert used == {n["id"] for n in N.notes()} and near == 1
+    assert used == {n["id"] for n in N.notes()} and near == 5
 
 
 # --- what the agent sees --------------------------------------------------------------------------------------------------
@@ -281,6 +281,28 @@ def test_the_limit_of_10_points_is_judged_before_rounding():
         X.F.room = old
     assert (near["ci"][1], far["ci"][1]) == (0.1, 0.1001) and near["within"] and not far["within"]
     assert X.verdict(near, True) == X.CLOSE and X.verdict(far, True) == X.OPEN
+
+
+def test_the_sentences_that_limit_a_verdict():
+    def tab(fact, ban, advice, filler):
+        return {t: {("a", X.FACT): fact(i), ("a", X.BAN): ban(i), ("a", X.ADVICE): advice(i), ("a", X.FILLER): filler(i),
+                    ("a", X.CARD): 1.0} for i, t in enumerate(W.units())}
+
+    def low(i):
+        return (i % 7 == 0) / 3
+
+    def high(i):
+        return 1 - (i % 5 == 0) / 3
+    said = X.remarks(tab(low, low, lambda i: (i % 9 == 0) / 3, lambda i: (i % 8 == 0) / 3), [X.OPEN, X.CLOSE, X.CLOSE])
+    assert said == ("Neither the plain fact nor the advice is shown to win more games than filler. "
+                    "Neither the ban nor the advice is shown to win more games than filler.")
+    said = X.remarks(tab(high, high, lambda i: 1 - (i % 6 == 0) / 3, low), [X.YES, X.CLOSE, X.OPEN])
+    assert said == "With the plain fact and the advice at least 85% of the games are won, so there was little room for a difference."
+    said = X.remarks(tab(lambda i: .5 - (i % 5 == 0) / 3, high, lambda i: .5, low), [X.YES, X.NO, X.OPEN])
+    assert said == "The difference between the plain fact and the advice is small (less than 10 points)."
+    for text in ("Neither the plain fact nor the advice is shown to win more games than filler.", said,
+                 "With the plain fact and the advice at least 85% of the games are won, so there was little room for a difference."):
+        assert text in PLAN
 
 
 def test_an_open_run_gets_no_report(tmp_path, full):

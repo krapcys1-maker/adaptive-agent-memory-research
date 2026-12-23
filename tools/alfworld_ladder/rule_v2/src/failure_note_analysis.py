@@ -36,6 +36,7 @@ ALPHA = 0.05 / 3                                                  # three claims
 FULL_GAMES = 174                                                  # a repeat counts from 97% of the 179 games
 MIN_GAMES = 164                                                   # three repeats with 5 games missing each leave 164
 SAME = 0.10                                                       # "about the same": the whole interval within this
+HIGH = 0.85                                                       # from here a tie says little: no room to differ
 YES, NO, OPEN, NONE, CLOSE = "first wins more", "first wins fewer", "open", S.NONE, "about the same"
 STOPPED = ("limit of money: ", "broken off: ")                    # the only reasons for a run with jobs left, see the plan
 FACT, BAN, ADVICE, CARD, FILLER = "note_fact", "note_ban", "note_advice", "type_rule", "placebo"
@@ -87,6 +88,20 @@ def reading(v: list) -> str:
     return " ".join(t.get(x, f"No verdict on claim {i}.") for i, (t, x) in enumerate(zip((_1, _2, _3), v), 1))
 
 
+def remarks(tab: dict, verdicts: list) -> str:
+    """The sentences that must follow a verdict on claim 2 or 3 so that it is not read as more than it is (see the plan)."""
+    out, share = [], means(tab)
+    for (_, x, y), v, c in zip(CLAIMS[1:], verdicts[1:], (compare(tab, x, y) for _, x, y in CLAIMS[1:])):
+        both = f"{NAMES[x]} and {NAMES[y]}"
+        if v == CLOSE and not any(compare(tab, a, FILLER)["sign"] > 0 for a in (x, y)):
+            out.append(f"Neither {NAMES[x]} nor {NAMES[y]} is shown to win more games than filler.")
+        if v == CLOSE and min(share[x], share[y]) >= HIGH:
+            out.append(f"With {both} at least {HIGH:.0%} of the games are won, so there was little room for a difference.")
+        if v in (YES, NO) and c["within"]:
+            out.append(f"The difference between {both} is small (less than 10 points).")
+    return " ".join(out)
+
+
 def groups() -> dict:
     meta = W.games()
 
@@ -116,7 +131,8 @@ def analyse(recs: list, replay: list) -> dict:
                               **S.details(tabs[50], minus(x, y), ALPHA, planned - n, 1)})
         out["checks"] += [{"check": f"{name}; {g}", **S.contrast({t: v for t, v in tabs[50].items() if ok(t)}, minus(x, y), 0.05)}
                           for g, ok in groups().items()]
-    out["what_we_write"] = reading([c["verdict"] for c in out["claims"]])
+    verdicts = [c["verdict"] for c in out["claims"]]
+    out["what_we_write"] = " ".join(x for x in (reading(verdicts), remarks(tabs[50], verdicts) if n else "") if x)
     if not n:
         return out
     out["described"] = [{"first": x, "second": y, "steps": lim, **S.contrast(tabs[lim], minus(x, y), 0.05)}

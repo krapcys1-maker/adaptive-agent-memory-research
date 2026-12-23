@@ -11,8 +11,9 @@ three. We want to know whether the form matters when everything else is the same
 What we found before writing this plan:
 
 - [arXiv 2611.36670](https://arxiv.org/abs/2611.36670): robots try the **same** scene again after a failure. Being told
-  only that it failed gave 43.3% (Opus 5.5), the hidden cause 93.3%, a ready repair 83.3%. No ban was tested on its own,
-  and the length of the texts is not compared.
+  only that it failed gave 43.3% (Opus 5.5), the hidden cause 93.3%, the cause with a ready repair 83.3%. For Sonnet the
+  last two were 61.1% and 58.3%, for GPT-6 Astra 71.4% and 85.7%, all on few scenes. No ban was tested on its own, and
+  the length of the texts is not compared.
 - [arXiv 2604.11088](https://arxiv.org/abs/2604.11088): general rules for a coding agent, 35 tasks. The three rules that
   helped were bans, the four that hurt were instructions. The rules differ in content, and the authors call the result
   suggestive.
@@ -39,6 +40,16 @@ An interval above or below 0 shows a difference, however small it is. If it cont
 outcomes: **about the same**, if the whole interval lies within 10 points of 0, and otherwise **open**. "Open" does not
 mean "no difference". Models are not pooled.
 
+Three more sentences follow a verdict on claim 2 or 3 where they apply. The program adds them, so nobody can forget them.
+For claim 3 they say "the ban" instead of "the plain fact":
+
+- about the same, and neither of the two notes beats filler (same kind of interval as in claim 1): "Neither the plain fact
+  nor the advice is shown to win more games than filler."
+- about the same, and both win at least 85% of the games: "With the plain fact and the advice at least 85% of the games are
+  won, so there was little room for a difference."
+- a difference is shown, but the whole interval lies within 10 points of 0: "The difference between the plain fact and the
+  advice is small (less than 10 points)."
+
 ### What we will write
 
 | | First wins more | First wins fewer | About the same | Open |
@@ -53,7 +64,8 @@ it is. No claim is added, dropped or reworded after the run.
 
 **What follows for a memory.** If the fact beats filler and wins about as many games as the advice, or more, the plain
 record is enough here and nothing has to be rewritten. If it wins fewer than the advice, a recorded failure should be
-turned into an instruction before it is shown. If claim 2 stays open, this run gives no reason to change anything.
+turned into an instruction before it is shown, unless the difference is small as defined above. If claim 2 stays open,
+this run gives no reason to change anything.
 
 **The interval** is the one of [WORDING_PLAN.md](WORDING_PLAN.md): the wider of two, games independent and games grouped
 by room. There are 40 rooms.
@@ -73,12 +85,12 @@ Every note has the same three lines. Only the words after "Note:" differ, and th
 |---|---|---|---|
 | clean-1 | the fork was put in the sidetable without being cleaned first. | never put the fork in the sidetable without cleaning it first. | always clean the fork first, before putting it in the sidetable. |
 | clean-2 | the bowl was put in the fridge without being cleaned first. | never put the bowl in the fridge without cleaning it first. | always clean the bowl first, before putting it in the fridge. |
-| cool-1 | the mug was put in the shelf without being cooled first. | never put the mug in the shelf without cooling it first. | always cool the mug first, before putting it in the shelf. |
-| cool-2 | the potato was put in the garbagecan without being cooled first. | never put the potato in the garbagecan without cooling it first. | always cool the potato first, before putting it in the garbagecan. |
+| cool-1 | the mug was put in the sidetable without being cooled first. | never put the mug in the sidetable without cooling it first. | always cool the mug first, before putting it in the sidetable. |
+| cool-2 | the pot was put in the diningtable without being cooled first. | never put the pot in the diningtable without cooling it first. | always cool the pot first, before putting it in the diningtable. |
 
 - **The mistakes are real.** They come from four games of our earlier run ([CONFIRM_PLAN.md](CONFIRM_PLAN.md)). In each,
-  both models, in all three episodes without memory, put the object into the asked place before any cleaning or cooling
-  and lost. The counts are in [`data/failure_notes.json`](data/failure_notes.json).
+  both models, in all three episodes without memory, held the object, put it into the asked place without having cleaned
+  or cooled it, never did so later, and lost. The counts are in [`data/failure_notes.json`](data/failure_notes.json).
 - **The words are ours.** We chose what matters in the failure. The game never tells the agent that the fork was dirty.
   So this run is about how to write down a mistake that was understood. It says nothing about whether an agent
   understands it by itself.
@@ -86,7 +98,7 @@ Every note has the same three lines. Only the words after "Note:" differ, and th
   not its form.
 - **The note is always about another game, another object and another place.** A ban on "the fridge" could otherwise keep
   the agent away from the very place it has to use. For the same reason we avoid a note about a kind of place where the
-  object of the game lies at the start; in one game both notes do that. Where two notes are left, a hash of the game picks
+  object of the game lies at the start; in five games no other note is left. Where two notes are left, a hash of the game picks
   one. All three forms get the same one, in every repeat.
 
 ## Conditions
@@ -99,8 +111,8 @@ Every note has the same three lines. Only the words after "Note:" differ, and th
 
 All five have about the length of the two walkthroughs that `retrieved_task` would show for the game (within 3%), and
 the same words around them. The filler alone has two entries, all others a third one with the note or the card, so claim 1
-also contains the effect of a third entry. The amount of filler before the three notes follows from that length; it can differ by a line
-if the notes differ by a few tokens.
+also contains the effect of a third entry. The amount of filler before the three notes follows from that length; it can
+differ by a line if the notes differ by a few tokens.
 
 The card is a landmark, described only. It also names the device and the commands, which the notes do not. A note that
 wins fewer games than the card may do so because it says less, not because of its form.
@@ -136,7 +148,9 @@ random order, the games in random order, one repeat after the other.
 **What we already knew.** The run of WORDING_PLAN.md uses other games, but the same card and filler. When this plan was
 written, its 4B part was closed and we had read it; its 9B part was still running and nobody had counted its wins. In
 the published earlier run, with filler, goals of this form (cleaning, heating and cooling together) were won in 11.8% of
-the episodes by 4B and 20.4% by 9B.
+the episodes by 4B and 20.4% by 9B. The kinds differ much: cleaning 0 of 78 and cooling 2 of 69 by 4B, cleaning 30 of 78
+and cooling 2 of 69 by 9B. With matching walkthroughs 9B won 69 of 78 of these cleaning games. So the notes may all reach the
+ceiling there and tie for that reason. The results by kind will show it.
 
 ## Chance to find a difference
 

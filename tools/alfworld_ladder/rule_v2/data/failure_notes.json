@@ -51,8 +51,8 @@
   "id": "cool-1",
   "verb": "cool",
   "object": "mug",
-  "destination": "shelf",
-  "source_game": "train/pick_cool_then_place_in_recep-Mug-None-Shelf-5/trial_T20190907_210715_411153",
+  "destination": "sidetable",
+  "source_game": "train/pick_cool_then_place_in_recep-Mug-None-SideTable-21/trial_T20190907_153718_648592",
   "evidence": {
    "Qwen3-4B": {
     "episodes_without_memory": 3,
@@ -66,17 +66,17 @@
    }
   },
   "texts": {
-   "note_fact": "An earlier game of yours, not solved.\nTask: put a cool mug in shelf.\nNote: the mug was put in the shelf without being cooled first.",
-   "note_ban": "An earlier game of yours, not solved.\nTask: put a cool mug in shelf.\nNote: never put the mug in the shelf without cooling it first.",
-   "note_advice": "An earlier game of yours, not solved.\nTask: put a cool mug in shelf.\nNote: always cool the mug first, before putting it in the shelf."
+   "note_fact": "An earlier game of yours, not solved.\nTask: put a cool mug in sidetable.\nNote: the mug was put in the sidetable without being cooled first.",
+   "note_ban": "An earlier game of yours, not solved.\nTask: put a cool mug in sidetable.\nNote: never put the mug in the sidetable without cooling it first.",
+   "note_advice": "An earlier game of yours, not solved.\nTask: put a cool mug in sidetable.\nNote: always cool the mug first, before putting it in the sidetable."
   }
  },
  {
   "id": "cool-2",
   "verb": "cool",
-  "object": "potato",
-  "destination": "garbagecan",
-  "source_game": "train/pick_cool_then_place_in_recep-Potato-None-GarbageCan-17/trial_T20190908_204151_818156",
+  "object": "pot",
+  "destination": "diningtable",
+  "source_game": "train/pick_cool_then_place_in_recep-Pot-None-DiningTable-4/trial_T20190909_025318_069964",
   "evidence": {
    "Qwen3-4B": {
     "episodes_without_memory": 3,
@@ -90,9 +90,9 @@
    }
   },
   "texts": {
-   "note_fact": "An earlier game of yours, not solved.\nTask: put a cool potato in garbagecan.\nNote: the potato was put in the garbagecan without being cooled first.",
-   "note_ban": "An earlier game of yours, not solved.\nTask: put a cool potato in garbagecan.\nNote: never put the potato in the garbagecan without cooling it first.",
-   "note_advice": "An earlier game of yours, not solved.\nTask: put a cool potato in garbagecan.\nNote: always cool the potato first, before putting it in the garbagecan."
+   "note_fact": "An earlier game of yours, not solved.\nTask: put a cool pot in diningtable.\nNote: the pot was put in the diningtable without being cooled first.",
+   "note_ban": "An earlier game of yours, not solved.\nTask: put a cool pot in diningtable.\nNote: never put the pot in the diningtable without cooling it first.",
+   "note_advice": "An earlier game of yours, not solved.\nTask: put a cool pot in diningtable.\nNote: always cool the pot first, before putting it in the diningtable."
   }
  }
 ]
