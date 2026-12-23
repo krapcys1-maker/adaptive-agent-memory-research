@@ -227,7 +227,9 @@ plays the 137 games that need cleaning, heating or cooling in both wordings. The
 rule for stopping are fixed before the first game: [`WORDING_PLAN.md`](WORDING_PLAN.md). Played on 22 and 23 December 2026.
 [Result](../../../data/lab/alfworld-goal-wording-137/README.md): all claims confirmed on both models. Without memory
 Qwen3-4B won 60.6% of the plays with the named action and 11.9% with the adjective, Qwen3.5-9B 47.0% and 20.7% (50 steps); two
-walkthroughs add more points under the adjective. An effect of the wording is not shown for heating alone.
+walkthroughs add more points under the adjective, which starts lower and has more room to gain: of the games lost
+without memory they save (net) 10.5% and 52.8% under the named action, 45.0% and 69.3% under the adjective. For heating
+alone an effect of the wording without memory is not shown.
 `tests/test_alfworld_ladder_wording.py` (CPU only) uses invented games.
 
 ## How should an agent write down a mistake: as a fact, a ban or advice? (planned)

@@ -13,6 +13,7 @@ from pathlib import Path
 from statistics import NormalDist
 
 HERE = Path(__file__).resolve().parent
+EARLIER = HERE.parent / "alfworld-confirm-285-qwen35-9b" / "per_episode.csv"
 REPORTS = {"Qwen3-4B": "report-qwen3-4b.json", "Qwen3.5-9B": "report-qwen35-9b.json"}
 ARMS, WORDINGS = ("none", "placebo", "type_rule", "retrieved_task"), {"named": "named action", "adjective": "adjective"}
 PAIRS = (("retrieved_task", "none"), ("retrieved_task", "placebo"), ("retrieved_task", "type_rule"),
@@ -48,7 +49,7 @@ def contrast(tab, f, level):
 
 def same(ours, theirs, what):
     if any(ours[x] != theirs[x] for x in ("n", "rooms", "better", "worse")) or abs(ours["diff"] - theirs["diff"]) > 6e-5 or \
-            (ours["ci"] is None) != (theirs["ci"] is None) or \
+            (ours["ci"] is None) != (theirs["ci"] is None) or (ours["ci"] and len(theirs["ci"]) != 2) or \
             (ours["ci"] and any(abs(a - b) > 6e-5 for a, b in zip(ours["ci"], theirs["ci"]))):
         fail(f"{what} differs from the report")
 
@@ -84,18 +85,46 @@ CLAIMS = (("1", "without memory: named - adjective", wording("none")),
           ("4", "(walkthroughs - filler): adjective - named", extra("retrieved_task", "placebo")))
 
 
+def action(g):
+    return g.split("pick_")[1].split("_")[0]
+
+
+def check_rows(rows, rep, pairs):
+    """Steps in range, the examples of the earlier run, and tokens and answers as in the report."""
+    for r in rows:
+        steps, done, tried = int(r["steps"]), r["action_done"], r["action_tried"]
+        if not 1 <= steps <= 50 or any(r[s] and not 1 <= int(r[s]) <= steps for s in STAGES) \
+                or r["won"] == "1" and int(r["won_step"]) != steps or r["won"] == "0" and steps != 50 \
+                or done and not (tried and int(tried) <= int(done)):
+            fail(f"steps do not fit together: {r['task']} {r['repeat']} {r['wording']} {r['arm']}")
+        if (r["source_1"], r["source_2"]) != (pairs[r["task"]] if r["arm"] == "retrieved_task" else ("", "")):
+            fail(f"other examples than in the earlier run: {r['task']}")
+    for w, name in WORDINGS.items():
+        for a in ARMS:
+            cell, theirs = [r for r in rows if (r["wording"], r["arm"]) == (w, a)], rep["process"][f"{name}, {a}"]
+            steps = sum(int(r["steps"]) for r in cell)
+            if abs(steps / 411 - theirs["steps_per_episode"]) > .051 or abs(sum(int(r["tokens"]) for r in cell) / 411 - theirs["tokens_per_episode"]) > .51 \
+                    or any(abs(sum(int(r[x]) for r in cell) / steps - theirs[f"{y}_per_step"]) > 6e-5 for x, y in (("invalid_actions", "invalid_actions"), ("truncated", "truncated"))):
+                fail(f"steps, tokens or answers differ from the report: {name}, {a}")
+
+
 def groups(rows):
     own = {r["task"]: r["wording"] for r in rows if r["written_as"] == "own"}
     two = {r["task"] for r in rows if r["two_places"] == "1"}
-    kind = {g: g.split("pick_")[1].split("_")[0] for g in own}
+    stated, kind = {r["task"]: r["goal_in_examples"] for r in rows}, {g: action(g) for g in own}
     return {"games written with the named action": lambda g: own[g] == "named",
             "games written with the adjective": lambda g: own[g] == "adjective",
+            "no shown walkthrough states the goal of either wording": lambda g: stated[g] == "neither",
+            "a shown walkthrough states the named goal only": lambda g: stated[g] == "named",
+            "a shown walkthrough states the adjective goal only": lambda g: stated[g] == "adjective",
             "heating": lambda g: kind[g] == "heat", "cleaning": lambda g: kind[g] == "clean",
             "cooling": lambda g: kind[g] == "cool", "without games whose object": lambda g: g not in two}
 
 
 def main():
     every = list(csv.DictReader(open(HERE / "per_episode.csv", encoding="utf-8", newline="")))
+    pairs = {r["task"]: (r["source_1"], r["source_2"]) for r in csv.DictReader(open(EARLIER, encoding="utf-8", newline=""))
+             if r["arm"] == "retrieved_task"}
     for model, file in REPORTS.items():
         rows, rep = [r for r in every if r["model"] == model], json.load(open(HERE / file, encoding="utf-8"))
         games = {r["task"] for r in rows}
@@ -107,6 +136,7 @@ def main():
             s = int(r["won_step"] or 0)
             if (r["won"], r["solved"]) != (str(int(s > 0)), str(int(0 < s <= 20))) or s > 50:
                 fail(f"won / solved do not follow won_step: {r['task']}")
+        check_rows(rows, rep, pairs)
         tabs = {n: table(rows, n) for n in (20, 50)}
         print(f"\n=== {model}: share of games won, %")
         for n in (20, 50):
@@ -129,13 +159,26 @@ def main():
                 c = contrast({g: v for g, v in tabs[50].items() if keep(g)}, f, 0.95)
                 same(c, next(x for x in rep["checks"] if x["check"].startswith(no) and name in x["check"]), name)
                 show(f"{no}; {name} (n={c['n']})", c)
-        fake = [r for r in rows if r["won"] == "1" and not (r["put_down_without_seen_action"] or r["put_down_after_seen_action"])]
-        print(f" Not in the plan: the claims with {len(fake)} wins without the object put down, in"
+        fake = [r for r in rows if r["won"] == "1" and not r["put_down_after_seen_action"]]
+        print(f" Not in the plan: the claims with {len(fake)} wins without the prepared object put down, in"
               f" {len({r['task'] for r in fake})} games, counted as losses (97.5%, no verdict)")
         ids = {id(r) for r in fake}
         strict = table([{**r, "won_step": ""} if id(r) in ids else r for r in rows], 50)
         for no, name, f in CLAIMS:
             show(f"{no}. {name}", contrast(strict, f, 0.975))
+        print(" Not in the plan: without memory and with the examples, by action (share of episodes, %; no intervals)")
+        for w in WORDINGS:
+            for k in ("clean", "heat", "cool"):
+                for a in ("none", "retrieved_task"):
+                    cell = [r for r in rows if (r["wording"], r["arm"], action(r["task"])) == (w, a, k)]
+                    got = {"won": "won", "prepared": "action_done", "put down first": "put_down_without_seen_action"}
+                    print(f"  {w}, {k}, {a}:", {n: round(100 * sum(r[f] not in ("", "0") for r in cell) / len(cell), 1) for n, f in got.items()})
+        for w in WORDINGS:
+            early = [r for r in rows if (r["wording"], r["arm"]) == (w, "none") and r["put_down_without_seen_action"]]
+            print(f"  {w}, no memory: {len(early)} episodes with the object put down unprepared; {sum(r['won'] == '1' for r in early)} of them won later")
+        heatless = {g: v for g, v in tabs[50].items() if action(g) != "heat"}
+        for no, name, f in CLAIMS:
+            show(f"without heating (n=111), {no}. {name}", contrast(heatless, f, 0.975))
         print(" Described comparisons (95%)")
         named = [(f"named - adjective, {a}", wording(a)) for a in ARMS] \
             + [(f"{x} - {y}, {WORDINGS[w]}", gain(w, x, y)) for x, y in PAIRS for w in WORDINGS] \
