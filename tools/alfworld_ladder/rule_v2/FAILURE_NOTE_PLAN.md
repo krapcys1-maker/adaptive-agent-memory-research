@@ -165,7 +165,7 @@ is an assumption: the difference between two notes varies between games with a s
 | all three notes help the same, 45% wins | 100% | 1% | 70% | 64% |
 | all three notes help the same, 60% wins | 100% | 0% | 70% | 70% |
 | fact 8 points behind | 100% | 65% | 4% | 64% |
-| fact 10 points behind | 100% | 82% | 1% | 68% |
+| fact 10 points behind | 100% | 82% | 1% | 69% |
 | fact 12 points behind | 100% | 95% | 0% | 66% |
 | the fact adds 8 points to filler | 56% | 100% | 0% | 66% |
 | the fact adds 12 points to filler | 91% | 100% | 0% | 68% |
