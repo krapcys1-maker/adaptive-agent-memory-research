@@ -92,7 +92,8 @@ Every note has the same three lines. Only the words after "Note:" differ, and th
   both models, in all three episodes without memory, held the object, put it into the asked place without having cleaned
   or cooled it, never did so later, and lost. In all six episodes with the mug, and in three of the six with the pot, the
   object already stood in the asked place: the agent took it from there and soon put it back. The counts are in
-  [`data/failure_notes.json`](data/failure_notes.json).
+  [`data/failure_notes.json`](data/failure_notes.json). The published files of that run confirm the losses and the put-down
+  objects; the order of the steps comes from the full records, which are not published.
 - **The words are ours.** We chose what matters in the failure. The game never tells the agent that the fork was dirty.
   So this run is about how to write down a mistake that was understood. It says nothing about whether an agent
   understands it by itself.

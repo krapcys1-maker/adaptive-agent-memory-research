@@ -74,7 +74,7 @@ def test_the_three_forms_differ_in_their_last_sentence_only():
         assert set(n["evidence"]) == set(PUBLISHED)
         for model, folder in PUBLISHED.items():
             e = n["evidence"][model]
-            assert len(e) == 3 and {"episodes_without_memory", "lost"} < set(e) and set(e.values()) == {3}
+            assert set(e) == {"episodes_without_memory", "lost", f"put_down_before_any_{n['verb']}ing"} and set(e.values()) == {3}
             with open(folder / "per_episode.csv", encoding="utf-8", newline="") as f:
                 rows = [r for r in csv.DictReader(f) if (r["task"], r["arm"]) == (n["source_game"], "none")]
             assert [(r["won"], r["put_down"]) for r in rows] == [("0", "1")] * 3   # published; the order of steps is not
@@ -281,6 +281,34 @@ def test_the_limit_of_10_points_is_judged_before_rounding():
         X.F.room = old
     assert (near["ci"][1], far["ci"][1]) == (0.1, 0.1001) and near["within"] and not far["within"]
     assert X.verdict(near, True) == X.CLOSE and X.verdict(far, True) == X.OPEN
+
+
+def test_the_way_from_the_files_to_the_report(tmp_path, full, capsys):
+    recs, card, replay = full
+
+    def files(name, n):
+        d = tmp_path / name
+        d.mkdir()
+        path, c = d / "records.jsonl", d / "card.json"
+        c.write_text(json.dumps(card), encoding="utf-8")
+        for end, rows in (("", recs[:n]), (".replay.jsonl", replay[:n])):
+            (d / f"records.jsonl{end}").write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+        (d / "records.jsonl.card").write_text(W.R.sha256(str(c)), encoding="utf-8")
+        return ["--records", str(path), "--card", str(c)], str(d / "out.json")
+    (done, out), (part, part_out) = files("done", 2685), files("part", 1790)
+    money = ["--stopped", "limit of money: 38"]
+    assert X.main(["technical", *done, "--stopped", ""]) == 0 and X.main(["report", *done, "--json", out]) == 0
+    assert X.main(["technical", *part]) == 3 and X.main(["technical", *part, *money]) == 0
+    with pytest.raises(SystemExit, match="895 jobs are left"):
+        X.main(["report", *part, "--json", part_out])
+    assert X.main(["report", *part, *money, "--json", part_out]) == 0
+    a, b = (json.loads(pathlib.Path(p).read_text(encoding="utf-8")) for p in (out, part_out))
+    assert (a["repeats_counted"], b["repeats_counted"], b["stopped"]) == ([1, 2, 3], [1, 2], money[1])
+    assert len(a["claims"]) == 3 and a["what_we_write"].startswith(X._1[X.YES])
+    pathlib.Path(part[1] + ".INSTRUMENT").write_text("broken", encoding="utf-8")
+    with pytest.raises(SystemExit, match="instrument error"):
+        X.main(["technical", *part, *money])
+    capsys.readouterr()
 
 
 def test_the_sentences_that_limit_a_verdict():
