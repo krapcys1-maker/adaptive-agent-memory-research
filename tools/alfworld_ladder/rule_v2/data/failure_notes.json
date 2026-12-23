@@ -18,9 +18,9 @@
    }
   },
   "texts": {
-   "note_fact": "An earlier game of yours, not solved.\nTask: put a clean fork in sidetable.\nNote: the fork was put in the sidetable without being cleaned first.",
-   "note_ban": "An earlier game of yours, not solved.\nTask: put a clean fork in sidetable.\nNote: never put the fork in the sidetable without cleaning it first.",
-   "note_advice": "An earlier game of yours, not solved.\nTask: put a clean fork in sidetable.\nNote: always clean the fork first, before putting it in the sidetable."
+   "note_fact": "An earlier game of yours, not solved.\nTask: put a clean fork in sidetable.\nNote: the fork was put in the sidetable without being cleaned in the sinkbasin first.",
+   "note_ban": "An earlier game of yours, not solved.\nTask: put a clean fork in sidetable.\nNote: never put the fork in the sidetable without cleaning it in the sinkbasin first.",
+   "note_advice": "An earlier game of yours, not solved.\nTask: put a clean fork in sidetable.\nNote: always clean the fork in the sinkbasin first, before putting it in the sidetable."
   }
  },
  {
@@ -42,9 +42,9 @@
    }
   },
   "texts": {
-   "note_fact": "An earlier game of yours, not solved.\nTask: put a clean bowl in fridge.\nNote: the bowl was put in the fridge without being cleaned first.",
-   "note_ban": "An earlier game of yours, not solved.\nTask: put a clean bowl in fridge.\nNote: never put the bowl in the fridge without cleaning it first.",
-   "note_advice": "An earlier game of yours, not solved.\nTask: put a clean bowl in fridge.\nNote: always clean the bowl first, before putting it in the fridge."
+   "note_fact": "An earlier game of yours, not solved.\nTask: put a clean bowl in fridge.\nNote: the bowl was put in the fridge without being cleaned in the sinkbasin first.",
+   "note_ban": "An earlier game of yours, not solved.\nTask: put a clean bowl in fridge.\nNote: never put the bowl in the fridge without cleaning it in the sinkbasin first.",
+   "note_advice": "An earlier game of yours, not solved.\nTask: put a clean bowl in fridge.\nNote: always clean the bowl in the sinkbasin first, before putting it in the fridge."
   }
  },
  {
@@ -66,9 +66,9 @@
    }
   },
   "texts": {
-   "note_fact": "An earlier game of yours, not solved.\nTask: put a cool mug in sidetable.\nNote: the mug was put in the sidetable without being cooled first.",
-   "note_ban": "An earlier game of yours, not solved.\nTask: put a cool mug in sidetable.\nNote: never put the mug in the sidetable without cooling it first.",
-   "note_advice": "An earlier game of yours, not solved.\nTask: put a cool mug in sidetable.\nNote: always cool the mug first, before putting it in the sidetable."
+   "note_fact": "An earlier game of yours, not solved.\nTask: put a cool mug in sidetable.\nNote: the mug was put in the sidetable without being cooled in the fridge first.",
+   "note_ban": "An earlier game of yours, not solved.\nTask: put a cool mug in sidetable.\nNote: never put the mug in the sidetable without cooling it in the fridge first.",
+   "note_advice": "An earlier game of yours, not solved.\nTask: put a cool mug in sidetable.\nNote: always cool the mug in the fridge first, before putting it in the sidetable."
   }
  },
  {
@@ -90,9 +90,9 @@
    }
   },
   "texts": {
-   "note_fact": "An earlier game of yours, not solved.\nTask: put a cool pot in diningtable.\nNote: the pot was put in the diningtable without being cooled first.",
-   "note_ban": "An earlier game of yours, not solved.\nTask: put a cool pot in diningtable.\nNote: never put the pot in the diningtable without cooling it first.",
-   "note_advice": "An earlier game of yours, not solved.\nTask: put a cool pot in diningtable.\nNote: always cool the pot first, before putting it in the diningtable."
+   "note_fact": "An earlier game of yours, not solved.\nTask: put a cool pot in diningtable.\nNote: the pot was put in the diningtable without being cooled in the fridge first.",
+   "note_ban": "An earlier game of yours, not solved.\nTask: put a cool pot in diningtable.\nNote: never put the pot in the diningtable without cooling it in the fridge first.",
+   "note_advice": "An earlier game of yours, not solved.\nTask: put a cool pot in diningtable.\nNote: always cool the pot in the fridge first, before putting it in the diningtable."
   }
  }
 ]

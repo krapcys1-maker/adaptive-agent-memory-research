@@ -5,7 +5,7 @@
 ## Why
 
 An agent loses a game and keeps a note about it. How should the note be written? As what happened ("the fork was put in
-the sidetable without being cleaned first"), as a ban ("never ...") or as advice ("always ...")? Memory systems do all
+the sidetable without being cleaned in the sinkbasin first"), as a ban ("never ...") or as advice ("always ...")? Memory systems do all
 three. We want to know whether the form matters when everything else is the same.
 
 What we found before writing this plan:
@@ -83,10 +83,10 @@ Every note has the same three lines. Only the words after "Note:" differ, and th
 
 | | Fact | Ban | Advice |
 |---|---|---|---|
-| clean-1 | the fork was put in the sidetable without being cleaned first. | never put the fork in the sidetable without cleaning it first. | always clean the fork first, before putting it in the sidetable. |
-| clean-2 | the bowl was put in the fridge without being cleaned first. | never put the bowl in the fridge without cleaning it first. | always clean the bowl first, before putting it in the fridge. |
-| cool-1 | the mug was put in the sidetable without being cooled first. | never put the mug in the sidetable without cooling it first. | always cool the mug first, before putting it in the sidetable. |
-| cool-2 | the pot was put in the diningtable without being cooled first. | never put the pot in the diningtable without cooling it first. | always cool the pot first, before putting it in the diningtable. |
+| clean-1 | the fork was put in the sidetable without being cleaned in the sinkbasin first. | never put the fork in the sidetable without cleaning it in the sinkbasin first. | always clean the fork in the sinkbasin first, before putting it in the sidetable. |
+| clean-2 | the bowl was put in the fridge without being cleaned in the sinkbasin first. | never put the bowl in the fridge without cleaning it in the sinkbasin first. | always clean the bowl in the sinkbasin first, before putting it in the fridge. |
+| cool-1 | the mug was put in the sidetable without being cooled in the fridge first. | never put the mug in the sidetable without cooling it in the fridge first. | always cool the mug in the fridge first, before putting it in the sidetable. |
+| cool-2 | the pot was put in the diningtable without being cooled in the fridge first. | never put the pot in the diningtable without cooling it in the fridge first. | always cool the pot in the fridge first, before putting it in the diningtable. |
 
 - **The mistakes are real.** They come from four games of our earlier run ([CONFIRM_PLAN.md](CONFIRM_PLAN.md)). In each,
   both models, in all three episodes without memory, held the object, put it into the asked place without having cleaned
@@ -95,14 +95,19 @@ Every note has the same three lines. Only the words after "Note:" differ, and th
   [`data/failure_notes.json`](data/failure_notes.json). The published files of that run confirm the losses and the put-down
   objects; the order of the steps comes from the full records, which are not published.
 - **The words are ours.** We chose what matters in the failure. The game never tells the agent that the fork was dirty.
-  So this run is about how to write down a mistake that was understood. It says nothing about whether an agent
-  understands it by itself.
+  Nor does it tell which device does it. So this run is about how to write down a mistake that was understood. It says
+  nothing about whether an agent understands it by itself.
 - **All three forms speak of that one object.** A general ban beside a specific fact would test how general a note is,
   not its form.
+- **All three forms name the device** (sinkbasin or fridge). Without it they would say no more than the goals of the form
+  "cool some mug and put it in cabinet", and those are not enough for Qwen3.5-9B: without memory it won 13 of 69 such
+  plays in our earlier run. In the 48 where it took the object it cooled it 15 times; it often went to the sinkbasin or
+  the microwave instead. With matching walkthroughs it cooled the object in 51 of 53. For cleaning the word was enough
+  (89 of 96).
 - **The note is always about another game, another object and another place.** A ban on "the fridge" could otherwise keep
   the agent away from the very place it has to use. For the same reason we avoid a note about a kind of place where the
-  object of the game lies at the start; in five games no other note is left. Where two notes are left, a hash of the game picks
-  one. All three forms get the same one, in every repeat.
+  object of the game lies at the start; in five games no other note is left. Where two notes are left, a hash of the game
+  picks one. All three forms get the same one, in every repeat.
 
 ## Conditions
 
@@ -117,7 +122,7 @@ the same words around them. The filler alone has two entries, all others a third
 also contains the effect of a third entry. The amount of filler before the three notes follows from that length; it can
 differ by a line if the notes differ by a few tokens.
 
-The card is a landmark, described only. It also names the device and the commands, which the notes do not. A note that
+The card is a landmark, described only. It also gives the commands and the order of all steps, which the notes do not. A note that
 wins fewer games than the card may do so because it says less, not because of its form.
 
 ## Games

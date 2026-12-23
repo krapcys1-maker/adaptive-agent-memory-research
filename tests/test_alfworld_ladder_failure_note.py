@@ -64,6 +64,8 @@ def test_the_three_forms_differ_in_their_last_sentence_only():
         assert len(set(heads)) == 1 and len(set(ends)) == 3
         assert heads[0] == f"An earlier game of yours, not solved.\nTask: put a {n['verb']} {n['object']} in {n['destination']}.\n"
         assert len({len(e.split()) for e in ends}) == 1
+        device = {"clean": "sinkbasin", "cool": "fridge"}[n["verb"]]
+        assert n["destination"] != device and all(e.count(f" in the {device} first") == 1 for e in ends)
         for e in ends:                                                 # all name the same object, place and step
             assert e.count(f"the {n['object']}") == 1 and e.count(f"the {n['destination']}") == 1 and n["verb"] in e
         assert [len(re.findall(rf"\b{n['verb']}\b", e)) for e in ends] == [0, 0, 1]          # disclosed in the plan
