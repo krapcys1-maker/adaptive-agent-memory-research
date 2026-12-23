@@ -102,6 +102,21 @@ goal place without preparing it. With the rule card this happens in 1.0 to 9.0% 
 - **Same results on replay.** All 6,576 episodes were replayed without the model and gave the same result, with the
   same prompts. No episode failed, was given up or was played twice.
 
+## Our earlier results for these tasks, by wording
+
+The plan promised this split if claim 1 is confirmed. Same 137 games, each in the wording ALFWorld gave it: 75 games
+with the named action, 62 with the adjective. From the published files of the 285-game confirmation; share won within
+50 steps, in brackets within 20. Different games are compared here, so this is a description.
+
+| Model | Goal | No memory | Filler | Random examples of the same type | Two similar examples |
+|---|---|---:|---:|---:|---:|
+| Qwen3-4B | named action | 61.3% (31.6%) | 60.4% (30.2%) | 64.9% (42.2%) | 66.7% (52.0%) |
+| Qwen3-4B | adjective | 10.8% (3.2%) | 11.8% (7.0%) | 35.5% (21.0%) | 52.2% (40.9%) |
+| Qwen3.5-9B | named action | 49.8% (28.0%) | 45.3% (32.0%) | 72.4% (57.3%) | 76.9% (70.7%) |
+| Qwen3.5-9B | adjective | 20.4% (6.5%) | 20.4% (7.5%) | 77.4% (53.8%) | 74.7% (60.8%) |
+| Llama-3.1-8B-Instruct, [run by @Hoyant-Su](../../contrib/confirm-llama31-8b-hoyant-su/README.md) | named action | 29.8% (18.2%) | 30.2% (15.6%) | 36.0% (21.8%) | 43.1% (34.2%) |
+| Llama-3.1-8B-Instruct, run by @Hoyant-Su | adjective | 4.8% (2.2%) | 2.7% (0.0%) | 14.5% (8.6%) | 24.2% (12.4%) |
+
 ## What this does not show
 
 - anything about the other ALFWorld tasks, other games, other models or other ways of stating a goal. The two wordings

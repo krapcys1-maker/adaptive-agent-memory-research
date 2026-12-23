@@ -93,6 +93,10 @@ example is about the same kind of object). Over all games, matching examples gai
 did pick its object up from that kind of place (175 games) and +9.4 where none did (110 games). This is a description,
 not a measured cause.
 
+**Added on 24 December 2026.** In the games that need an object cleaned, heated or cooled, these results depend on how
+the goal is worded. A later study played the same games in both wordings and shows this table split by wording:
+[goal wording](../alfworld-goal-wording-137/README.md).
+
 ## What this does not show
 
 - that choosing examples by goal beats random examples of the same type over the whole game;
