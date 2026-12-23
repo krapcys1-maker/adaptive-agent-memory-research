@@ -224,8 +224,16 @@ random examples of the same type already give 79% of it. Over the whole game of 
 ALFWorld states the same kind of task as "clean some mug and put it in cabinet" or as "put a clean mug in cabinet". In our
 285-game confirmation most of the extra wins with walkthroughs came from games of the second kind. `src/wording_agent.py` will
 play the 137 games that need cleaning, heating or cooling in both wordings. The claims, the sentences we may write and the
-rule for stopping are fixed before the first game: [`WORDING_PLAN.md`](WORDING_PLAN.md). No game has been played yet.
+rule for stopping are fixed before the first game: [`WORDING_PLAN.md`](WORDING_PLAN.md). The run was started on 22 December 2026; its result comes when both models are done.
 `tests/test_alfworld_ladder_wording.py` (CPU only) uses invented games.
+
+## How should an agent write down a mistake: as a fact, a ban or advice? (planned)
+
+The same real mistake (an object put down without cleaning or cooling it) is shown in three forms of equal length, next to
+filler and to the card of steps, on 179 games that no study of ours has used. `src/failure_note_agent.py` plays them. The
+claims, the sentences we may write and the rule for stopping are fixed before the first game:
+[`FAILURE_NOTE_PLAN.md`](FAILURE_NOTE_PLAN.md). No game has been played yet.
+`tests/test_alfworld_ladder_failure_note.py` (CPU only) uses invented games.
 
 ## Is part of the gain a format effect? (#466)
 

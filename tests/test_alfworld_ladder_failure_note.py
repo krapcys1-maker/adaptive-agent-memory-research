@@ -1,5 +1,6 @@
 """The failure-note test: its games, the three forms of the note, the check before the run and the analysis (invented games
 and an invented model). The engine is `wording_agent.py`, tested in test_alfworld_ladder_wording.py."""
+import csv
 import hashlib
 import importlib.util
 import json
@@ -20,6 +21,8 @@ if _before is not None:
 N, S, W = X.N, X.S, X.W
 PLAN = " ".join((RULE_V2 / "FAILURE_NOTE_PLAN.md").read_text(encoding="utf-8").split())
 NINE = "Qwen/Qwen3.5-9B"
+LAB = RULE_V2.parents[2] / "data" / "lab"
+PUBLISHED = {"Qwen3-4B": LAB / "alfworld-confirm-285-qwen3-4b", "Qwen3.5-9B": LAB / "alfworld-confirm-285-qwen35-9b"}
 CARD_LINE = "NVIDIA GeForce RTX 3090, 24576 MiB, 595.71.05"
 CLEAN, COOL = (next(t for t in W.units() if k in t) for k in ("pick_clean", "pick_cool"))
 
@@ -63,22 +66,29 @@ def test_the_three_forms_differ_in_their_last_sentence_only():
         assert len({len(e.split()) for e in ends}) == 1
         for e in ends:                                                 # all name the same object, place and step
             assert e.count(f"the {n['object']}") == 1 and e.count(f"the {n['destination']}") == 1 and n["verb"] in e
+        assert [len(re.findall(rf"\b{n['verb']}\b", e)) for e in ends] == [0, 0, 1]          # disclosed in the plan
         assert "never" in ends[1] and "always" in ends[2] and not re.search("never|always", ends[0])
         assert f"put a {n['verb']} {n['object']} in {n['destination']}" in json.dumps(
             [g["goal"] for g in json.loads((RULE_V2 / "data" / "confirm_games.json").read_text(encoding="utf-8"))
              if g["task"] == n["source_game"]])
-        for e in n["evidence"].values():
-            assert set(e.values()) == {3}
+        assert set(n["evidence"]) == set(PUBLISHED)
+        for model, folder in PUBLISHED.items():
+            e = n["evidence"][model]
+            assert len(e) == 3 and {"episodes_without_memory", "lost"} < set(e) and set(e.values()) == {3}
+            with open(folder / "per_episode.csv", encoding="utf-8", newline="") as f:
+                rows = [r for r in csv.DictReader(f) if (r["task"], r["arm"]) == (n["source_game"], "none")]
+            assert [(r["won"], r["put_down"]) for r in rows] == [("0", "1")] * 3   # published; the order of steps is not
 
 
 def test_a_note_shares_neither_object_nor_place_with_the_game():
-    used = set()
+    used, near = set(), 0
     for t in W.units():
         n, me = N.note_for(t), W.V.parts(t)
         used.add(n["id"])
         assert n["object"] != me["object"] and n["destination"] != me["destination"] and n["source_game"] != t
         assert f"pick_{n['verb']}_" in t and N.note_for(t) is n
-    assert used == {n["id"] for n in N.notes()}
+        near += n["destination"] in W.games()[t]["holding"]
+    assert used == {n["id"] for n in N.notes()} and near == 1
 
 
 # --- what the agent sees --------------------------------------------------------------------------------------------------
@@ -194,7 +204,7 @@ def run_of(rate):
              "evidence": f"goal: {goal} | won: {won}",
              "metrics": {**W.FIXED, "model": NINE, "runner": runner, "stage": N.PROGRAM, "won": won, "steps": n,
                          "won_step": n if won else None, "wording": w, "goal_own": own, "goal_shown": goal,
-                         "suffix_sha256": next(iter(W.planned_text(t, j["arm"])[1])), "tokens": 9, "truncated": 0,
+                         "suffix_sha256": W.sha(shown(t, j["arm"])["suffix"]), "tokens": 9, "truncated": 0,
                          "untagged_not_truncated": 0, "multi_action_answers": 1, "invalid_actions": 2, "block_length_diff": 0.0}}
         recs.append(r)
         replay.append({"unit": j["unit"], "arm": j["arm"], "ok": True, "prompts_ok": True,
@@ -206,14 +216,18 @@ def run_of(rate):
             "weights": {"sha256": W.MODELS[NINE]["sha256"], "revision": [W.MODELS[NINE]["revision"]]},
             "text_files_sha256": {"tokenizer.json": "t"}, "frozen_files": W.frozen_files(),
             "equiv": {"ok": True, "archive_sha256": N.FILES_SHA256, "games": 179, "runner": runner, "tokenizer_sha256": "t",
-                      "texts": {t: {x: next(iter(W.planned_text(t, x)[1])) for x in N.ARMS} for t in W.units()}}}
+                      "texts": {t: {x: W.sha(shown(t, x)["suffix"]) for x in N.ARMS} for t in W.units()}}}
     return recs, card, replay
 
 
 @pytest.fixture(scope="module")
 def full():
-    W.load_instrument()
-    return run_of({"placebo": 1, "note_fact": 3, "note_ban": 6, "note_advice": 6, "type_rule": 8})
+    with pytest.MonkeyPatch.context() as m:                            # the texts come from the real selection, padded
+        m.setattr(W.A, "count_tokens", lambda text: len(text.split()))
+        m.setattr(W, "_PLANNED", {})
+        W.V._STATES.update({g["task"]: {"target": g["target"], "holding": g["holding"]} for g in W.C.games()})
+        W.load_instrument()
+        return run_of({"placebo": 1, "note_fact": 3, "note_ban": 6, "note_advice": 6, "type_rule": 8})
 
 
 def test_a_planted_effect_is_found_with_its_sign_and_size(full):
@@ -222,7 +236,7 @@ def test_a_planted_effect_is_found_with_its_sign_and_size(full):
     out = X.analyse(recs, replay)
     assert (out["games"], out["repeats_counted"]) == (179, [1, 2, 3])
     fact, advice, ban = out["claims"]
-    assert [c["verdict"] for c in out["claims"]][:2] == [S.YES, S.NO] and ban["verdict"] in (X.CLOSE, S.OPEN)
+    assert [c["verdict"] for c in out["claims"]][:2] == [X.YES, X.NO] and ban["verdict"] in (X.CLOSE, X.OPEN)
     assert abs(fact["diff"] - 0.2) < 0.03 and abs(advice["diff"] + 0.3) < 0.03 and abs(ban["diff"]) < 0.03
     own = sum(r["metrics"]["won"] for r in recs if r["arm"] == "note_fact") / 537          # counted here once more
     assert out["share_of_wins"]["50 steps"]["note_fact"] == round(own, 4) and out["share_of_wins"]["20 steps"]["note_fact"] == 0
@@ -231,13 +245,16 @@ def test_a_planted_effect_is_found_with_its_sign_and_size(full):
 
 def test_a_spoiled_run_gets_no_report(full):
     recs, card, replay = full
-    r = recs[7]
+    r, reasons = recs[7], []
     for bad in ({**r, "arm": "none"}, {**r, "memory_sources": ["x"]}, {**r, "unit": r["unit"].replace("fn1a", "fn9a")},
                 {**r, "metrics": {**r["metrics"], "suffix_sha256": recs[8]["metrics"]["suffix_sha256"]}},
                 {**r, "metrics": {**r["metrics"], "stage": "goal-wording-v1"}},
                 {**r, "metrics": {**r["metrics"], "goal_shown": "clean some mug and put it in cabinet"}}):
-        with pytest.raises((ValueError, KeyError)):
-            S.check_records([*recs[:7], bad, *recs[8:]], card, replay)
+        again = {**replay[7], "unit": bad["unit"], "arm": bad["arm"], "record_sha256": W.C.record_digest(bad)}
+        with pytest.raises((ValueError, KeyError)) as e:               # not only because the replay is of another record
+            S.check_records([*recs[:7], bad, *recs[8:]], card, [*replay[:7], again, *replay[8:]])
+        reasons.append(str(e.value))
+    print(reasons)
     with pytest.raises(ValueError):
         S.check_records(recs, {**card, "program": "goal-wording-v1"}, replay)
     assert S.technical(recs, card, replay, [])["technically_correct"]
@@ -246,10 +263,34 @@ def test_a_spoiled_run_gets_no_report(full):
 
 def test_verdicts():
     def v(lo, hi, two=True, n=179):
-        return X.verdict({"n": n, "ci": [lo, hi], "sign": 1 if lo > 0 else -1 if hi < 0 else 0}, two)
-    assert [v(.01, .2), v(-.2, -.01), v(-.09, .09), v(-.11, .02), v(-.05, .1)] == [S.YES, S.NO, X.CLOSE, S.OPEN, S.OPEN]
-    assert v(.01, .05) == S.YES and v(-.09, .09, two=False) == S.OPEN and v(.01, .2, n=163) == S.NONE
-    assert X.verdict({"n": 179, "ci": None, "sign": 0}, True) == S.NONE
+        return X.verdict({"n": n, "ci": [lo, hi], "within": -.1 < lo and hi < .1, "sign": 1 if lo > 0 else -1 if hi < 0 else 0}, two)
+    assert [v(.01, .2), v(-.2, -.01), v(-.09, .09), v(-.11, .02), v(-.05, .1)] == [X.YES, X.NO, X.CLOSE, X.OPEN, X.OPEN]
+    assert v(.01, .05) == X.YES and v(-.09, .09, two=False) == X.OPEN and v(.01, .2, n=163) == X.NONE
+    assert X.verdict({"n": 179, "ci": None, "sign": 0}, True) == X.NONE
+
+
+def test_the_limit_of_10_points_is_judged_before_rounding():
+    wins = [2] * 15 + [-2] * 15 + [1] * 53 + [-1] * 34 + [0] * 62           # the interval ends at 9.99985 points
+    rooms = {t: f"room{i}" for i, t in enumerate(W.units())}
+    tab = {t: {("a", X.BAN): d / 3, ("a", X.ADVICE): 0.0} for t, d in zip(W.units(), wins)}
+    old, X.F.room = X.F.room, rooms.get
+    try:
+        near = X.compare(tab, X.BAN, X.ADVICE)
+        far = X.compare({t: {**c, ("a", X.ADVICE): -.0001} for t, c in tab.items()}, X.BAN, X.ADVICE)
+    finally:
+        X.F.room = old
+    assert (near["ci"][1], far["ci"][1]) == (0.1, 0.1001) and near["within"] and not far["within"]
+    assert X.verdict(near, True) == X.CLOSE and X.verdict(far, True) == X.OPEN
+
+
+def test_an_open_run_gets_no_report(tmp_path, full):
+    path = tmp_path / "records.jsonl"
+    path.write_text("".join(json.dumps(r) + "\n" for r in full[0][:895]), encoding="utf-8")
+    assert X.jobs_left(str(path)) == 1790 and not X.closed(str(path), None) and not X.closed(str(path), "paused")
+    assert X.closed(str(path), "limit of money: 38") and X.closed(str(path), "broken off: machine lost")
+    for more in ([], ["--stopped", "paused"]):
+        with pytest.raises(SystemExit, match="1790 jobs are left"):
+            X.main(["report", "--records", str(path), "--card", "none", *more])
 
 
 def test_the_plan_names_the_sentences_claims_and_numbers_of_the_code():
@@ -266,5 +307,5 @@ def test_the_plan_names_the_sentences_claims_and_numbers_of_the_code():
 
 def test_power_knows_a_large_difference_from_none():
     a, b = X.power(20, scenarios=(("x", (.15, .15, .5, .5, .6)), ("y", (.15, .5, .5, .5, .6))), repeats=(3,))
-    assert a[f"claim 2: {S.NO}"] == 1 and a[f"claim 1: {S.OPEN}"] >= .8
-    assert b[f"claim 1: {S.YES}"] == 1 and b.get(f"claim 2: {X.CLOSE}", 0) > .3 and b.get(f"claim 2: {S.NO}", 0) <= .15
+    assert a[f"claim 2: {X.NO}"] == 1 and a[f"claim 1: {X.OPEN}"] >= .8
+    assert b[f"claim 1: {X.YES}"] == 1 and b.get(f"claim 2: {X.CLOSE}", 0) > .3 and b.get(f"claim 2: {X.NO}", 0) <= .15

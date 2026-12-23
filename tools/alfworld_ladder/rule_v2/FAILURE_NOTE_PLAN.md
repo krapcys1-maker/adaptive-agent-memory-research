@@ -85,8 +85,9 @@ Every note has the same three lines. Only the words after "Note:" differ, and th
 - **All three forms speak of that one object.** A general ban beside a specific fact would test how general a note is,
   not its form.
 - **The note is always about another game, another object and another place.** A ban on "the fridge" could otherwise keep
-  the agent away from the very place it has to use. Where both notes of a kind fit a game, a hash of the game picks one.
-  All three forms get the same one, in every repeat.
+  the agent away from the very place it has to use. For the same reason we avoid a note about a kind of place where the
+  object of the game lies at the start; in one game both notes do that. Where two notes are left, a hash of the game picks
+  one. All three forms get the same one, in every repeat.
 
 ## Conditions
 
@@ -97,7 +98,8 @@ Every note has the same three lines. Only the words after "Note:" differ, and th
 | `type_rule` | filler, then the card of steps of the earlier runs |
 
 All five have about the length of the two walkthroughs that `retrieved_task` would show for the game (within 3%), and
-the same words around them. The amount of filler before the three notes follows from that length; it can differ by a line
+the same words around them. The filler alone has two entries, all others a third one with the note or the card, so claim 1
+also contains the effect of a third entry. The amount of filler before the three notes follows from that length; it can differ by a line
 if the notes differ by a few tokens.
 
 The card is a landmark, described only. It also names the device and the commands, which the notes do not. A note that
@@ -108,7 +110,9 @@ wins fewer games than the card may do so because it says less, not because of it
 **179 games** of ALFWorld's training set, 92 that need cleaning and 87 that need cooling. None was played, shown or
 reserved in a study of ours, and no game of `valid_unseen` is used. They are the unused games of
 [`data/confirm_unused.txt`](data/confirm_unused.txt), one from each family (same kind, object, place and room), drawn by
-`failure_note_agent.py pool`. Other games of some of these families were used before, in the bank or in earlier runs.
+`failure_note_agent.py pool`. So the games are new, but not the rooms and tasks: another game of **every** one of these
+families was used before (17 in the 285 games, 77 in the 300 games, 85 in the bank of walkthroughs). The models do not
+learn from one run to the next, and no walkthrough is shown here.
 
 - **All goals have the same form:** "put a clean mug in cabinet". The agent has to infer the step that the note is about.
   ALFWorld writes about half of these games as "clean some mug and put it in cabinet"; there the goal line is rewritten,
@@ -141,7 +145,7 @@ is an assumption: the difference between two notes varies between games with a s
 
 | Case, 3 repeats | Fact beats filler | Fact wins fewer than advice | Fact and advice about the same | Ban and advice about the same |
 |---|---:|---:|---:|---:|
-| nothing helps | 1% | 0% | 95% | 96% |
+| none of the three notes helps | 1% | 0% | 95% | 96% |
 | all three notes help the same, 45% wins | 100% | 1% | 70% | 64% |
 | all three notes help the same, 60% wins | 100% | 0% | 70% | 70% |
 | fact 8 points behind | 100% | 65% | 4% | 64% |
@@ -174,6 +178,8 @@ Those of WORDING_PLAN.md, with these numbers and one other check before the run:
 - A technical test of 2 games (10 episodes, other sampling seeds) is played first and never counted.
 - Nobody looks at wins before the run of that model is closed. It is closed when every job is played or given up after
   three errors, or when the limit of money set before the first episode is reached. In that case the full repeats count.
+  If the machine is lost and the run cannot go on, we close it before anybody looks at wins, and say so. The program gives
+  no report for a run with jobs left unless one of these two reasons is given, and 9B is not started before 4B is closed.
 - Every episode is replayed without the model, and every prompt is rebuilt and compared. One difference and there is no
   report.
 - The digests of this plan and of the analysis are on the card of the run.
@@ -182,10 +188,18 @@ Those of WORDING_PLAN.md, with these numbers and one other check before the run:
 
 One game, two small models, two kinds of skipped step, four mistakes. The notes were written by us and are correct; a
 wrong note may do more harm as a ban or as advice than as a fact. The notes contain the word "clean" or "cool", which the
-filler does not, so a part of what they add over filler may be a reminder of a word from the goal. This does not touch
-claims 2 and 3, because the word stands in all three forms.
+filler does not, so a part of what they add over filler may be a reminder of a word from the goal.
+
+The three forms are not equal in every word either. The advice names the step as the game's command does ("clean the
+fork"), the ban says "cleaning" and the fact "cleaned". That belongs to the form: advice says what to do. But if the advice
+wins more games, this run cannot tell whether that is because it is an instruction or because it repeats the word of the
+command. The sentences above are about these texts.
 
 ## Run it
+
+Each of the four runs (technical test and main run, 4B and 9B) gets **its own folder**: a second card in the same folder
+would overwrite the first, and then its records can no longer be checked. This is one of them; `check.json` is made once per
+model.
 
 ```sh
 cd tools/alfworld_ladder/rule_v2/src

@@ -1,6 +1,7 @@
 """Analysis of the failure-note test, fixed before the run (../FAILURE_NOTE_PLAN.md). Standard library only.
 
-    python failure_note_analysis.py technical|report --records records.jsonl --card card.json [--json out.json]
+    python failure_note_analysis.py technical|report --records records.jsonl --card card.json [--stopped "<why>"]
+                                    [--json out.json]                                       (--json: report only)
     python failure_note_analysis.py power
 
 The unit is a game; its value in a condition is the share of wins over the repeats that count. One model at a time. The
@@ -35,7 +36,8 @@ ALPHA = 0.05 / 3                                                  # three claims
 FULL_GAMES = 174                                                  # a repeat counts from 97% of the 179 games
 MIN_GAMES = 164                                                   # three repeats with 5 games missing each leave 164
 SAME = 0.10                                                       # "about the same": the whole interval within this
-YES, NO, OPEN, NONE, CLOSE = S.YES, S.NO, S.OPEN, S.NONE, "about the same"
+YES, NO, OPEN, NONE, CLOSE = "first wins more", "first wins fewer", "open", S.NONE, "about the same"
+STOPPED = ("limit of money: ", "broken off: ")                    # the only reasons for a run with jobs left, see the plan
 FACT, BAN, ADVICE, CARD, FILLER = "note_fact", "note_ban", "note_advice", "type_rule", "placebo"
 NAMES = {FACT: "the plain fact", BAN: "the ban", ADVICE: "the advice", CARD: "the card of steps", FILLER: "filler"}
 
@@ -62,6 +64,14 @@ _3 = {YES: "The ban wins more games than the advice.", NO: "The ban wins fewer g
       OPEN: "Whether the ban or the advice wins more games stays open."}
 
 
+def compare(tab: dict, x: str, y: str) -> dict:
+    """The difference x - y with its interval; `within`: the whole interval lies inside -10 to +10 points. Like `sign`,
+    this comes from the limits before rounding: shifted by 10 points, the interval must exclude 0 on both sides."""
+    f = minus(x, y)
+    up, down = (S.contrast(tab, lambda c, s=s: float(f(c)) + s, ALPHA)["sign"] for s in (SAME, -SAME))
+    return {**S.contrast(tab, f, ALPHA), "within": up > 0 > down}
+
+
 def verdict(c: dict, two_sided: bool) -> str:
     """For claims 2 and 3 a difference that is not shown is split: the whole interval within 10 points, or open. A
     shown difference stays one, also if it is small."""
@@ -69,7 +79,7 @@ def verdict(c: dict, two_sided: bool) -> str:
         return NONE
     if c["sign"]:
         return YES if c["sign"] > 0 else NO
-    return CLOSE if two_sided and -SAME < c["ci"][0] and c["ci"][1] < SAME else OPEN
+    return CLOSE if two_sided and c["within"] else OPEN
 
 
 def reading(v: list) -> str:
@@ -101,7 +111,7 @@ def analyse(recs: list, replay: list) -> dict:
            "complete_games_by_repeat": {r: len(g) for r, g in sorted(S.by_repeat(recs, lambda r: 0).items())},
            "share_of_wins": {f"{lim} steps": means(t) for lim, t in tabs.items()}, "claims": [], "checks": []}
     for i, (name, x, y) in enumerate(CLAIMS):
-        c = S.contrast(tabs[50], minus(x, y), ALPHA)
+        c = compare(tabs[50], x, y)
         out["claims"].append({"claim": name, "first": x, "second": y, **c, "verdict": verdict(c, i > 0),
                               **S.details(tabs[50], minus(x, y), ALPHA, planned - n, 1)})
         out["checks"] += [{"check": f"{name}; {g}", **S.contrast({t: v for t, v in tabs[50].items() if ok(t)}, minus(x, y), 0.05)}
@@ -124,7 +134,7 @@ def analyse(recs: list, replay: list) -> dict:
 
 # --- chance to find a difference -----------------------------------------------------------------------------------------
 # share of wins: filler, fact, ban, advice, card
-SCENARIOS = (("nothing helps", (.15, .15, .15, .15, .60)), ("all three help the same, low start", (.10, .45, .45, .45, .60)),
+SCENARIOS = (("no note helps", (.15, .15, .15, .15, .60)), ("all three help the same, low start", (.10, .45, .45, .45, .60)),
              ("all three help the same, high start", (.20, .60, .60, .60, .70)),
              ("fact 8 points behind", (.15, .42, .50, .50, .60)), ("fact 10 points behind", (.15, .40, .50, .50, .60)),
              ("fact 12 points behind", (.15, .38, .50, .50, .60)), ("fact 15 points behind", (.15, .35, .50, .50, .60)),
@@ -168,7 +178,7 @@ def power(runs: int = 1000, seed: int = 1, scenarios=SCENARIOS, repeats=(3, 2, 1
             for rep in repeats:
                 tab = {t: {("a", k): sum(v[i] for v in w[:rep]) / rep for i, k in enumerate(arms)} for t, w in won.items()}
                 for i, (_, x, y) in enumerate(CLAIMS):
-                    hit[rep][f"claim {i + 1}: {verdict(S.contrast(tab, minus(x, y), ALPHA), i > 0)}"] += 1
+                    hit[rep][f"claim {i + 1}: {verdict(compare(tab, x, y), i > 0)}"] += 1
                 d = [minus(FACT, ADVICE)(c) for c in tab.values()]
                 m = sum(d) / len(d)
                 sd[rep] += math.sqrt(sum((v - m) ** 2 for v in d) / (len(d) - 1)) / runs
@@ -181,10 +191,33 @@ def power(runs: int = 1000, seed: int = 1, scenarios=SCENARIOS, repeats=(3, 2, 1
 S.W, S.CELLS, S.FULL_GAMES, S.MIN_GAMES, S.analyse = W, CELLS, FULL_GAMES, MIN_GAMES, analyse
 
 
+def jobs_left(records: str) -> int:
+    """How many planned episodes were neither played nor given up after three errors."""
+    have = {W.V.key(r) for r in W.V.read_jsonl(records)}
+    return len({W.V.key(j) for j in W.jobs_for(W.units())} - have - W.V.used_up(records))
+
+
+def closed(records: str, stopped: str | None) -> bool:
+    return not jobs_left(records) or (stopped or "").startswith(STOPPED)
+
+
 def main(argv=None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
+    if argv[:1] in (["technical"], ["report"]):
+        ap = argparse.ArgumentParser()
+        ap.add_argument("cmd")
+        ap.add_argument("--records", required=True)
+        ap.add_argument("--stopped", help=f"why jobs are left; starts with one of {STOPPED}")
+        a, rest = ap.parse_known_args(argv)
+        done = closed(a.records, a.stopped)
+        if a.cmd == "report" and not done:
+            sys.exit(f"no report: {jobs_left(a.records)} jobs are left; --stopped must start with one of {STOPPED}")
+        if a.cmd == "report":
+            return S.main(argv)
+        bad = S.main(["technical", "--records", a.records, *rest])
+        return bad or (0 if done else 3)                              # 3: correct so far, but not closed
     if argv[:1] != ["power"]:
-        return S.main(argv)
+        sys.exit(__doc__)
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd")
     ap.add_argument("--runs", type=int, default=1000)

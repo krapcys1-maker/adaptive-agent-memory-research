@@ -75,8 +75,10 @@ def fitting_notes(task: str) -> list:
 
 
 def note_for(task: str) -> dict:
-    """One of them, drawn by a hash of the game: the same for all three forms and in every repeat."""
+    """One of them, drawn by a hash of the game: the same for all three forms and in every repeat. A note whose place is
+    also a kind of place where the object of this game lies at the start is taken only if there is no other."""
     fit = fitting_notes(task)
+    fit = [n for n in fit if n["destination"] not in W.games()[task]["holding"]] or fit
     if not fit:
         raise ValueError(f"no note fits {task}")
     return fit[A._h(PROGRAM, "note", task) % len(fit)]
