@@ -1,7 +1,8 @@
 # Plan: does deleting old memories also delete what was learned from them?
 
 Written on 24 December 2026, before the first game of this study and before the result that decides whether it starts (see [When we start](#when-we-start)).
-**Status: not started.** If the condition is not met, we will say so here and not run it.
+**Status: not started.** The condition is met, for the advice (see [When we start](#when-we-start)); the first game is planned for the evening of 24 December 2026.
+The section [Added before the first game](#added-before-the-first-game) changes how we read a tie.
 
 ## The question
 
@@ -46,11 +47,22 @@ The measure is games won. Three comparisons, H − S, W − S and W − H, each 
 | better | better | Deleting whole old events costs wins. W − H says what to do instead: remove only the old place (better), keep the history (worse), either (about the same) |
 | better | anything else | Keeping the event without its old place helps; we did not show that for the whole history. If W − H is better, the old places get in the way |
 | anything else | better | The history helps, but the event alone did not repeat it, so the reason need not be the lesson |
-| about the same | about the same | Deleting these events cost nothing here, within 10 points (unless W − H shows a difference) |
+| about the same | about the same | Deleting these events cost nothing here, within 10 points (unless W − H shows a difference; only if W beats its control, see [below](#added-before-the-first-game)) |
 | every other result | | We did not show a lesson that can be lost, and advise no change |
 
 We speak of a **lost lesson** only if W − S is better and W also wins more games than its control (95% interval above 0). Otherwise we do not know whether the content of the mistake is the reason. Everything else, such as whether the step was done, where the agent went first and
 the results by step and by note, is described and decides nothing. Only a complete run gets a verdict.
+
+## Added before the first game
+
+Added on 24 December 2026, after the Qwen3-4B part of the failure-note study was closed and before the first game of this study. Nothing else in the plan changes: same games, versions, limits and three comparisons.
+
+**Why.** In that study the advice helped Qwen3-4B mostly in the cooling games and hardly at all in the cleaning games. Nearly half of the games here are cleaning games. If the lesson has no effect, all versions
+win about the same, and the table above would make us say that deleting costs nothing. That would be wrong: there may have been nothing to lose. We publish the numbers of that study when its second model is done.
+
+1. We say "deleting these events cost nothing here" only if W also wins more games than its control (95% interval above 0). Otherwise we say that we did not show the lesson works here, so we cannot tell what deleting costs.
+2. If neither W nor H wins more games than its own control, "about the same" in W − H says nothing about the old places.
+3. We report cleaning and cooling separately next to the main result, with the share of games in which the step was done once the object was in hand. We expect the lesson to work mainly in cooling. This is described and gets no verdict of its own.
 
 ## When we start
 
