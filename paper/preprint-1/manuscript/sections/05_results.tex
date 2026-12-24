@@ -132,6 +132,18 @@ heating and cooling, where the goal needs an extra step at an appliance.
 
 \noindent The Haiku runs disagree on this split, so we report it only for Qwen3-4B (Appendix~\ref{app:results}).
 
+\textbf{The wording of the goal.} ALFWorld states transform goals in two ways. ``Clean some mug and put it in cabinet'' names
+the action; ``put a clean mug in cabinet'' only describes the object. With claims fixed in public before the first game \rec{516},
+both Qwen models played the \ev{Word/n} transform games of the first confirmation in both wordings. Within 50 steps and without memory they
+won far fewer games when the action was not named: \ev{WordFour/won50/adj/none}\% against \ev{WordFour/won50/named/none}\%
+(Qwen3-4B) and \ev{WordNine/won50/adj/none}\% against \ev{WordNine/won50/named/none}\% (Qwen3.5-9B). There the walkthroughs also
+added more over the placebo, by \ev{WordFour/more-placebo/diff} (\ev{WordFour/more-placebo/ci}, 97.5\%) and
+\ev{WordNine/more-placebo/diff} (\ev{WordNine/more-placebo/ci}). So on these games part of the gain depends on how the goal is
+phrased. It is not all of it for Qwen3.5-9B: with the action named, the walkthroughs still led the placebo by
+\ev{WordNine/named-rt-placebo/diff} (\ev{WordNine/named-rt-placebo/ci}, 95\%, described), against
+\ev{WordFour/named-rt-placebo/diff} (\ev{WordFour/named-rt-placebo/ci}) for Qwen3-4B. For heating alone an effect of the wording
+without memory is not shown, and the two sentences differ in more than the action (Appendix~\ref{app:results}) [C42].
+
 \subsection{A written rule, own experience, and the place of the object}
 \label{sec:pending}
 \textbf{For Haiku the procedure card did not replace the walkthroughs.} The card test (RULE-V2) played the 300 games again. The

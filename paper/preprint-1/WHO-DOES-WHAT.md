@@ -55,6 +55,7 @@ appendix with those paragraphs. `06_controls_failures` stays whole, with updates
 | §4 Methods | Maintainer; additions by @kangtegong | no contributor yet | waiting for a reviewer | freeze | #344, #458, #481 |
 | §5 Results, RQ1 to RQ4 | Maintainer; edits to RQ1, RQ3 and the Figure 1 caption by @2018cx | @2018cx (V5B task types, Figure 1, B03; H4, #480), @kangtegong (B07, RQ4; H2, H7) | done | – | #344, #480 |
 | §5 Results, RQ3: place or procedure (#504, #507) and §5, time budget: first five steps (#502) | Maintainer (the maintainer's runs of 21 and 22 December) | no contributor yet | waiting for a reviewer | freeze | #502, #504, #507 |
+| §5 Results, which content: the wording of the goal (#516, #533) | Maintainer (the maintainer's run of 22 and 23 December) | no contributor yet | waiting for a reviewer | freeze | #516, #533 |
 | §5 Results, RQ5 (TextCraft) and ScienceWorld | Maintainer; #427 and #459 by @kangtegong. The paragraph on the ScienceWorld pilot on Qwen3-4B (#486, @kangtegong's study) was drafted by the maintainer and checked by @kangtegong (#274) | the text on #427 and #459 by the maintainer; the rest by no contributor yet | waiting for a reviewer | freeze | #452, #462, #481, #486 |
 | §5 Results, RQ6 | Maintainer; #357, #409, #403 on Qwen3.5-9B, #404 and #448 by @kangtegong | @kangtegong (H5, H6, H8); their own text by the maintainer | done | – | #344, #445, #458 |
 | §5 Results, confirmation on 285 games | Maintainer | no contributor yet | waiting for a reviewer | freeze | #456 |
@@ -75,6 +76,7 @@ appendix with those paragraphs. `06_controls_failures` stays whole, with updates
 | Confirmation on `valid_unseen` | Maintainer | result merged (#499); §5 text added on 2026-12-21, no human reviewer yet | #276, #477, #478, #484, #499 |
 | First five steps with the walkthroughs (Qwen3-4B) | Maintainer | result merged (#502); §5 text added on 2026-12-21 (C40), no human reviewer yet | #502 |
 | Place or procedure (gpt-6-luna, `valid_unseen`) | Maintainer | result merged (#507); §5 RQ3 text added on 2026-12-22 (C39), no human reviewer yet | #504, #507 |
+| The wording of the goal (both Qwen models) | Maintainer | result merged (#533); §5 text added on 2026-12-24 (C42), no human reviewer yet | #516, #533 |
 | Confirmation on the 285 games with Llama-3.1-8B-Instruct | @Hoyant-Su (run), maintainer (§5 text) | result merged (#506); §5 text added on 2026-12-22 (C41); the contributor checked the text and confirmed the §9 entry on 2026-12-22 | #463, #494, #506 |
 | Answer format in the Qwen runs | @kangtegong | counts and replay merged (#483); the repair pilot (#496) is in §6; the run that tests the mechanism follows after the text freeze (#466) | #466, #483, #496 |
 

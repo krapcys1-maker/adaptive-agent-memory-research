@@ -412,6 +412,53 @@ empty layout.
 room and task type are tied. The same question was put to the two Qwen models on \texttt{train} games in \rec{357}
 (Section~\ref{sec:pending}). An AI model that did not write the analysis audited the package [C39].
 
+\paragraph{The wording of the goal.} \textbf{Without memory both Qwen models won far fewer games when the goal did not name the
+action, and there the walkthroughs added more.} The run used the \ev{Word/n} cleaning, heating and cooling games of
+the first confirmation, so these games are not new, and its question came from that confirmation. Every game was
+played in both wordings, in four conditions (\arm{none}, \arm{placebo}, the padded card \arm{type\_rule}, \arm{retrieved\_task}) and three times:
+\ev{WordFour/episodes} episodes per model, \ev{Word/plays} per cell below. The walkthroughs were chosen by the goal that ALFWorld gave the game
+and are the same in both wordings. The five claims share a 5\% error with 97.5\% intervals, the wider of two (games
+independent, or grouped by room); the plan (\rec{516}) was public before the first game and the result is \rec{533}.
+
+\begin{center}\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Games won within 50 steps, \% & Goal & No memory & Placebo & Card & Walkthroughs \\
+\midrule
+Qwen3-4B & action named & \ev{WordFour/won50/named/none} & \ev{WordFour/won50/named/placebo} & \ev{WordFour/won50/named/card} & \ev{WordFour/won50/named/rt} \\
+ & not named & \ev{WordFour/won50/adj/none} & \ev{WordFour/won50/adj/placebo} & \ev{WordFour/won50/adj/card} & \ev{WordFour/won50/adj/rt} \\
+Qwen3.5-9B & action named & \ev{WordNine/won50/named/none} & \ev{WordNine/won50/named/placebo} & \ev{WordNine/won50/named/card} & \ev{WordNine/won50/named/rt} \\
+ & not named & \ev{WordNine/won50/adj/none} & \ev{WordNine/won50/adj/placebo} & \ev{WordNine/won50/adj/card} & \ev{WordNine/won50/adj/rt} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All five claims were confirmed on both models (Qwen3-4B first, then Qwen3.5-9B). Without memory the named action won more by
+\ev{WordFour/wording/diff} (\ev{WordFour/wording/ci}) and \ev{WordNine/wording/diff} (\ev{WordNine/wording/ci}). With the action
+not named, the walkthroughs beat no memory by \ev{WordFour/rt-none/diff} (\ev{WordFour/rt-none/ci}) and \ev{WordNine/rt-none/diff}
+(\ev{WordNine/rt-none/ci}), and the placebo by \ev{WordFour/rt-placebo/diff} (\ev{WordFour/rt-placebo/ci}) and
+\ev{WordNine/rt-placebo/diff} (\ev{WordNine/rt-placebo/ci}). These gains were larger than with the action named: over no memory by
+\ev{WordFour/more-none/diff} (\ev{WordFour/more-none/ci}) and \ev{WordNine/more-none/diff} (\ev{WordNine/more-none/ci}), over the
+placebo by \ev{WordFour/more-placebo/diff} (\ev{WordFour/more-placebo/ci}) and \ev{WordNine/more-placebo/diff}
+(\ev{WordNine/more-placebo/ci}). The wording that starts higher has less room to gain. For Qwen3-4B the comparisons of the
+walkthroughs with no memory are format-confounded here too; those with the placebo are not.
+
+\emph{What the agent did} (described). Without memory and with the action not named, the object was put at the goal place without
+having been cleaned, heated or cooled in \ev{WordFour/skipped/adj/none}\% and \ev{WordNine/skipped/adj/none}\% of the episodes, against
+\ev{WordFour/skipped/named/none}\% and \ev{WordNine/skipped/named/none}\% with the action named. With the walkthroughs this fell to
+\ev{WordFour/skipped/adj/rt}\% and \ev{WordNine/skipped/adj/rt}\%, with the card to \ev{WordFour/skipped/adj/card}\% and
+\ev{WordNine/skipped/adj/card}\%. With the card a difference between the wordings is not shown
+(\ev{WordFour/card-wording/diff}, \ev{WordFour/card-wording/ci}, and \ev{WordNine/card-wording/diff}, \ev{WordNine/card-wording/ci}; 95\%).
+With the action named, the walkthroughs' lead over no memory is not shown for Qwen3-4B
+(\ev{WordFour/named-rt-none/diff}, \ev{WordFour/named-rt-none/ci}) and stays for Qwen3.5-9B (\ev{WordNine/named-rt-none/diff},
+\ev{WordNine/named-rt-none/ci}). For that model the walkthroughs therefore do more than supply an action that the goal leaves out.
+
+\emph{Limits.} The effect of the wording without memory is above zero for cleaning (\ev{WordFour/clean/diff} and
+\ev{WordNine/clean/diff}) and cooling (\ev{WordFour/cool/diff} and \ev{WordNine/cool/diff}); for the \ev{Word/n/heat} heating games it is not
+shown (\ev{WordFour/heat/diff}, \ev{WordFour/heat/ci}, and \ev{WordNine/heat/diff}, \ev{WordNine/heat/ci}). The two
+sentences also differ in word order and length, so the run does not say which part of the wording matters. It has two
+models of one family and one environment. An AI model that did not write the analysis audited the package [C42].
+
 \paragraph{Where the gain sits: the other runs.} The analysis of V5B and V6 by task type is in Section~\ref{sec:which}.
 \textbf{The Haiku runs disagree on this split.} The transform-minus-other difference was
 \ev{HardA/main/trminusot/diff} (\ev{HardA/main/trminusot/ci}) in Haiku~A, \ev{RepB/main/trminusot/diff}
