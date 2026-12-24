@@ -28,7 +28,7 @@ Nobody has direct write access to `main` by default; maintainers merge reviewed 
 
 Ordinary engineering with explicit acceptance criteria. The standard-library-only memory engine (`tools/project_memory/`) takes no new dependencies without a prior proposal in an issue.
 
-- Small: [#46](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/46) inspect a harness catalogued as a benchmark; [#114](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/114) an advisory Markdown link check in CI; [#115](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/115) `reuse lint` in CI, or a documented reason it cannot run.
+- Small: [#46](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/46) inspect a harness catalogued as a benchmark; [#114](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/114) an advisory Markdown link check in CI.
 - Medium: [#74](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/74) a public labelled set for the reference guard.
 - Large: [#39](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/39) temporal query layer, [#41](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/41) the first history family, [#80](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/80) and [#81](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/81) LifeSim instrument gates (development seeds only).
 
