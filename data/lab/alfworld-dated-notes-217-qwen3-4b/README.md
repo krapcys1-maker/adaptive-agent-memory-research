@@ -1,7 +1,8 @@
 # Notes go out of date: is a date enough, or must old notes be removed?
 
 Played on 23 December 2026 on one RTX 3060. Model: Qwen3-4B-Instruct-2507 (FP8). Game: ALFWorld. Only the **first move to a
-place** is measured, not whether the game is won. A run of whole games with four of these versions follows.
+place** is measured, not whether the game is won. For wins see the [whole games](../alfworld-dated-notes-whole-games-180-qwen3-4b/README.md) with four of these versions:
+there the date added 6.7 points.
 
 An agent has notes about where the object it needs has been. The object was moved, so some notes are old. Where does the
 agent go first?
@@ -12,8 +13,8 @@ newest first count as the same by our rule; whether oldest first is better than 
 [1.7, 11.1] more than all notes with dates from oldest to newest. That is below the 10 points that our plan asked for, so by the
 plan it stays open.
 
-"The current place" is the one named by the latest note. The object lies there. In 115 of the 180 games another object of the same kind lies
-somewhere else too; going there counts as "elsewhere". Counting every place that holds one changes the numbers for 4 moves by at most 0.6 points,
+"The current place" is the one named by the latest note. The object lies there. In 115 of the 180 games an object of the same kind lies
+somewhere else too (in 3 of them it is one mug that the game lists in two places); going there counts as "elsewhere". Counting every place that holds one changes the numbers for 4 moves by at most 0.6 points,
 except without notes (10.6% instead of 5.0%).
 
 <picture>
