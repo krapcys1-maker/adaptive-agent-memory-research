@@ -35,10 +35,13 @@ and in another one, with the name of **your** model in both places:
 ```sh
 export LADDER_VLLM=http://127.0.0.1:8001 LADDER_MODEL=Qwen/Qwen3-4B-Instruct-2507-FP8
 python tools/alfworld_ladder/dated_notes/first_move.py run trial.jsonl --games 3
-python tools/alfworld_ladder/dated_notes/first_move.py run plays.jsonl
 ```
 
-The first run is a trial with 24 plays. Look at a few answers in `trial.jsonl` before you start the full test.
+This is a trial with 24 plays. Look at a few answers in `trial.jsonl`: does the model name a place in the form `<action>go to ...</action>`? If it does, start the full test:
+
+```sh
+python tools/alfworld_ladder/dated_notes/first_move.py run plays.jsonl
+```
 
 ## B. With an API key, no graphics card
 
@@ -61,7 +64,8 @@ Then a trial with 3 games. Replace the address, the model and the two prices (US
 python tools/alfworld_ladder/dated_notes/with_a_key.py run trial.jsonl --base-url https://YOUR-PROVIDER/v1 --model MODEL-NAME --key-env MY_KEY --price-in 0.10 --price-out 0.40 --max-usd 0.10 --games 3
 ```
 
-For the full test use a new file, leave out `--games 3` and set `--max-usd` to what you are willing to pay:
+The full test is 120 times as large as the trial, so multiply the cost of the trial by 120. Look at a few answers in `trial.jsonl`, too: the model should name a place in the form `<action>go to ...</action>`.
+Then use a new file, leave out `--games 3` and set `--max-usd` to what you are willing to pay:
 
 ```sh
 python tools/alfworld_ladder/dated_notes/with_a_key.py run plays.jsonl --base-url https://YOUR-PROVIDER/v1 --model MODEL-NAME --key-env MY_KEY --price-in 0.10 --price-out 0.40 --max-usd 3
@@ -70,11 +74,11 @@ python tools/alfworld_ladder/dated_notes/with_a_key.py run plays.jsonl --base-ur
 **About the limit.** Before each request the program sets aside the most it can cost and does not send it if that could pass `--max-usd`. This relies on your prices and on a provider that respects
 the output limit. An answer billed above it stops the run, but that answer and those under way can go over. Fees and taxes are not counted, and the trial has its own limit. **Set a limit at your provider too.**
 
-Some providers need another option:
+The provider must accept `temperature`, because the plan fixes it at 0.7. Some providers need another option:
 
 - it refuses `seed`: `--no-seed`;
 - it wants another name for the output limit: `--max-tokens-field max_completion_tokens`;
-- the model spends its whole answer on reasoning: turn that off, for example with `--extra '{"reasoning": {"enabled": false}}'` (the name differs between providers), or give it room with `--max-tokens 8192`.
+- the model spends its whole answer on reasoning: turn that off, for example with `--extra '{"reasoning": {"enabled": false}}'` (the name differs between providers; in Windows PowerShell write `'{\"reasoning\": {\"enabled\": false}}'`), or give it room with `--max-tokens 8192`.
 
 ## When it stops
 
@@ -84,8 +88,9 @@ Some providers need another option:
 | "the spending limit" | The same command with a higher `--max-usd`. It counts everything spent on this file. |
 | You want another model, `--max-tokens` or `--extra` | Start a new file. One file holds plays of one model with one set of settings. |
 | You want to pause | Create an empty file `STOP` in the folder of `plays.jsonl`. Delete it to go on. |
+| "a filter of the provider" | Tell us in the task. Asking again until an answer passes would change the result. |
 
-Keep `plays.jsonl.spent` next to `plays.jsonl`. Without it the program does not know what was spent and refuses to go on.
+Keep `plays.jsonl.spent` next to `plays.jsonl` and do not delete it or put an older copy back. The program counts your money from it, and it cannot always notice that something is missing.
 
 ## Hand in
 

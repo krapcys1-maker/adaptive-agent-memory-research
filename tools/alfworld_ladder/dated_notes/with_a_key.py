@@ -97,7 +97,7 @@ class Endpoint:
         body = {"model": self.model, "messages": [{"role": "user", "content": prompt}], "temperature": 0.7, self.field: self.max_tokens, **self.extra}
         if self.seed:
             body["seed"] = seed
-        most = self.purse.cost(len(prompt.encode("utf-8")) + 64, self.max_tokens)
+        most = self.purse.cost(len(prompt.encode("utf-8")) + len(json.dumps(self.extra)) + 64, self.max_tokens)
         if not self.purse.reserve(most):
             self.halt("the spending limit")
         req = urllib.request.Request(self.url + "/chat/completions", method="POST", data=json.dumps(body).encode(),
@@ -131,9 +131,13 @@ class Endpoint:
             text = "".join(x["text"] for x in text)
         if text is not None and not isinstance(text, str):
             self.halt("the endpoint answers in a form this program does not know")
+        if finish == "content_filter":
+            self.halt("a filter of the provider blocked an answer; asking again until one passes would change the result")
         if finish not in ("stop", "length") or choice.get("error"):
-            return None                                          # filtered, broken off or an error: not an answer of the model
-        if not self.purse.same_model(CELL.redact(j.get("model") or "")[:100]):
+            return None                                          # broken off or an error: not an answer of the model
+        if not (text or "").strip() and isinstance(message.get("refusal"), str):
+            text = message["refusal"]                            # the model said no: that is its answer, and it stays in the file
+        if not self.purse.same_model(CELL.redact(str(j.get("model") or ""))):
             self.halt("the endpoint now names another model than before; one file holds the plays of one model")
         return CELL.strip_key(text or ""), finish
 
@@ -162,13 +166,27 @@ def use(chat, settings):
     return AGENT
 
 
+def short(x, depth=0):
+    """--extra may switch things on and off; it may not carry texts into the request."""
+    if isinstance(x, dict):
+        return depth < 3 and all(short(v, depth + 1) for v in x.values())
+    return short_list(x, depth) if isinstance(x, list) else x is None or isinstance(x, (bool, int, float)) or isinstance(x, str) and len(x) <= 60
+
+
+def short_list(x, depth):
+    return len(x) <= 8 and all(isinstance(v, str) and short(v, depth) for v in x)
+
+
 def cmd_run(a):
     url, key, extra = CELL.clean_url(a.base_url), CELL.read_key(a.key_env), json.loads(a.extra)
-    if not isinstance(extra, dict) or set(extra) - set(CELL.EXTRA_KEYS):
-        raise SystemExit(f"--extra takes a JSON object with only {', '.join(CELL.EXTRA_KEYS)}")
-    agent = use(None, {"model": a.model, "endpoint": CELL.urllib.parse.urlsplit(url).hostname, "temperature": 0.7, "max_tokens": a.max_tokens, "min_tokens": None,
-                       "format_reminder": True, "seeds": "note-order", "seed_sent": not a.no_seed, "extra": extra,
-                       "limit_field": a.max_tokens_field, "address_sha256": hashlib.sha256(url.encode()).hexdigest()})
+    if not isinstance(extra, dict) or set(extra) - set(CELL.EXTRA_KEYS) or not short(extra) or len(a.extra) > 400:
+        raise SystemExit(f"--extra takes a short JSON object with switches, only {', '.join(CELL.EXTRA_KEYS)}")
+    settings = {"model": a.model, "endpoint": CELL.urllib.parse.urlsplit(url).hostname, "temperature": 0.7, "max_tokens": a.max_tokens, "min_tokens": None,
+                "format_reminder": True, "seeds": "note-order", "seed_sent": not a.no_seed, "extra": extra,
+                "limit_field": a.max_tokens_field, "address_sha256": hashlib.sha256(url.encode()).hexdigest()}
+    if key in json.dumps([settings, a.base_url, str(a.out)], ensure_ascii=False):
+        raise SystemExit("your key is in one of the options, and the options are saved with every play: take it out")
+    agent = use(None, settings)
     if agent.CFG["temperature"] != 0.7 or not agent.CFG["format_reminder"]:
         raise SystemExit("unset the LADDER_ variables: this run uses temperature 0.7 and the format reminder")
     purse = Purse(a.out.with_name(a.out.name + ".spent"), a.max_usd, a.price_in, a.price_out)
@@ -187,6 +205,10 @@ def possible(x):
     return 0 <= x["empty_before"] < EMPTY and x["finish"] in ("stop", "length") if x["text"].strip() else x["text"] == "" and x["empty_before"] == EMPTY and x["finish"] is None
 
 
+def as_planned(s):
+    return s.get("temperature") == 0.7 and s.get("format_reminder") is True and s.get("seeds") == "note-order" and bool(s.get("model")) and type(s.get("max_tokens")) is int
+
+
 def check(out):
     """Plays every play again from its saved answers. Shows that the counts follow from the answers, not which model gave them."""
     rows, done = MOVE.read(out)
@@ -202,6 +224,8 @@ def check(out):
             again = MOVE.play(agent, *plan[k], row["version"], row["repeat"])
         except (KeyError, agent.ServerError, RuntimeError) as e:
             again = repr(e)
+        if not as_planned(row["settings"]):
+            bad.append(f"not the settings of the plan: {k}")
         if again != row or not all(map(possible, row["answers"])):
             bad.append(f"does not follow from its answers: {k}")
     return rows, bad

@@ -154,7 +154,7 @@ def test_the_limit_holds_with_several_workers_and_a_timeout_stays_paid(tool, ser
     limit = 0.0031
     for _ in range(3):
         assert start(tool, url, out, "--max-usd", str(limit), "--workers", "4") == 5
-    most = sum((len(b["messages"][0]["content"].encode()) + 64) * 0.1 + 2048 * 0.4 for _, b in handler.seen) / 1e6
+    most = sum((len(b["messages"][0]["content"].encode()) + 64 + len("{}")) * 0.1 + 2048 * 0.4 for _, b in handler.seen) / 1e6
     assert 0 < len(handler.seen) <= 3 and most <= limit and spent(out) == pytest.approx(most)
 
 
@@ -222,3 +222,41 @@ def test_the_check_refuses_answers_no_run_can_save(tool, server, tmp_path, chang
     row["answers"][0].update(change)
     out.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
     assert tool.main(["check", str(out)]) == 1
+
+
+def test_a_refusal_is_the_answer_of_the_model_and_a_filter_stops_the_run(tool, server, tmp_path, capsys):
+    handler, url = server
+    def no(body, n):
+        j = reply(None)[1]
+        j["choices"][0]["message"]["refusal"] = "I cannot help with that"
+        return (200, j) if n == 1 else good(body, n)
+    handler.answer = staticmethod(no)
+    out = tmp_path / "o.jsonl"
+    assert start(tool, url, out, "--max-usd", "1", "--workers", "1") == 0
+    first = json.loads(out.read_text(encoding="utf-8").splitlines()[0])["answers"][0]
+    assert first["text"] == "I cannot help with that" and not first["valid"] and first["empty_before"] == 0
+    n = len(handler.seen)
+    handler.answer = staticmethod(lambda body, n: reply("x", "content_filter"))
+    assert start(tool, url, tmp_path / "p.jsonl", "--max-usd", "1", "--workers", "1") == 5
+    assert len(handler.seen) == n + 1 and "a filter of the provider" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("extra", [{"provider": {"api_key": KEY}}, {"provider": {"order": [KEY]}}, {"chat_template_kwargs": {"documents": "x" * 200}},
+                                   {"chat_template_kwargs": {"documents": [{"text": "a"}]}}, {"max_tokens": 9}])
+def test_extra_carries_no_key_and_no_texts(tool, tmp_path, extra):
+    with pytest.raises(SystemExit) as e:
+        start(tool, "http://127.0.0.1:9/v1", tmp_path / "o.jsonl", "--max-usd", "1", "--extra", json.dumps(extra))
+    assert KEY not in str(e.value) and not list(tmp_path.iterdir())
+
+
+@pytest.mark.parametrize("settings", [{}, {"temperature": 0}, {"seeds": "other"}, {"model": ""}])
+def test_the_check_wants_the_settings_of_the_plan(tool, server, tmp_path, capsys, settings):
+    handler, url = server
+    handler.answer = staticmethod(good)
+    out = tmp_path / "o.jsonl"
+    assert start(tool, url, out, "--max-usd", "1") == 0
+    rows = [json.loads(x) for x in out.read_text(encoding="utf-8").splitlines()]
+    for r in rows:
+        r["settings"] = {**r["settings"], **settings} if settings else {}
+    out.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+    assert tool.main(["check", str(out)]) == 1 and "not the settings of the plan" in capsys.readouterr().out
