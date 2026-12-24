@@ -44,8 +44,8 @@ The measure is games won. Three comparisons, H − S, W − S and W − H, each 
 | W − S | H − S | What we will say |
 |---|---|---|
 | better | better | Deleting whole old events costs wins. W − H says what to do instead: remove only the old place (better), keep the history (worse), either (about the same) |
-| better | anything else | The lesson helps, but we did not show it inside the whole history. If W − H is better, the old places get in its way |
-| anything else | better | The history helps, but the reason need not be the lesson |
+| better | anything else | Keeping the event without its old place helps; we did not show that for the whole history. If W − H is better, the old places get in the way |
+| anything else | better | The history helps, but the event alone did not repeat it, so the reason need not be the lesson |
 | about the same | about the same | Deleting these events cost nothing here, within 10 points (unless W − H shows a difference) |
 | every other result | | We did not show a lesson that can be lost, and advise no change |
 
