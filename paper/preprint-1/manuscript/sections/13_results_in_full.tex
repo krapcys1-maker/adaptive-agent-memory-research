@@ -465,6 +465,17 @@ shown (\ev{WordFour/heat/diff}, \ev{WordFour/heat/ci}, and \ev{WordNine/heat/dif
 sentences also differ in word order and length, so the run does not say which part of the wording matters. It has two
 models of one family and one environment. An AI model that did not write the analysis audited the package [C42].
 
+\paragraph{Notes that go out of date.} \textbf{With dates on its notes Qwen3-4B went to the right place first far more often, and won
+a little more.} These two runs do not use walkthroughs. The agent got short notes about where objects of the room had been: four old places, which we
+invented, and the place where the object really was. In \ev{Dated/n} \texttt{train} games with five such notes in mixed order, the first place visited was the one of the
+latest note in \ev{Dated/first/undated}\% of the games without dates and in \ev{Dated/first/dated}\% with dates
+(\ev{Dated/first/diff}, \ev{Dated/first/ci}; 98.75\%). We then played the same games to the end, at most 20 steps and twice per version (\ev{Dated/plays} plays). The model won
+\ev{Dated/won/undated}\% without dates and \ev{Dated/won/dated}\% with dates (\ev{Dated/won/diff}, \ev{Dated/won/ci}; 97.5\%). A list with only current
+notes, which also covers more objects, won \ev{Dated/won/current}\%, about the same as the dated list by the limit of the plan (\ev{Dated/only/diff}, \ev{Dated/only/ci}; 97.5\%).
+Without notes it won \ev{Dated/won/none}\% (described).
+\emph{Limits.} One small model, one environment, notes written by us. The plans of both runs were not public before them, and the second run uses the games of the
+first, so neither is a confirmation. The runs do not test deleting old notes from a memory. An AI model that did not write the analysis audited both packages [C43].
+
 \paragraph{Where the gain sits: the other runs.} The analysis of V5B and V6 by task type is in Section~\ref{sec:which}.
 \textbf{The Haiku runs disagree on this split.} The transform-minus-other difference was
 \ev{HardA/main/trminusot/diff} (\ev{HardA/main/trminusot/ci}) in Haiku~A, \ev{RepB/main/trminusot/diff}

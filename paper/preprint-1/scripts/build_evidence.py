@@ -1108,6 +1108,8 @@ def main():
     extra.update(place_procedure.run(sys.modules[__name__]))
     import goal_wording  # Section 5, which content: the two wordings of the goal on both Qwen models (#516, #533)
     extra.update(goal_wording.build(sys.modules[__name__]))
+    import dated_notes  # Appendix C: notes that go out of date, Qwen3-4B (#536 and the whole games)
+    extra.update(dated_notes.build(sys.modules[__name__]))
     import confirm_llama  # Section 5: the 285 games with Llama-3.1-8B-Instruct, by @Hoyant-Su (#463, #494, #506)
     extra.update(confirm_llama.run(sys.modules[__name__]))
     import textcraft_syntax  # Section 5: the registered intervals and answer of #427, checked against other_tasks.py
@@ -1174,7 +1176,7 @@ def main():
                                  consistency_analyses.input_files() + audit_supplement.input_files()
                                  + double_placement.input_files() + hint_split.input_files()
                                  + repeated_runs.input_files() + place_tests.input_files() + seed_places.input_files()
-                                 + confirm_games.input_files() + unseen_games.input_files() + pilots.input_files() + first_steps.input_files() + place_procedure.input_files() + goal_wording.input_files() + confirm_llama.input_files() + confirm_format.input_files() + other_tasks.input_files()
+                                 + confirm_games.input_files() + unseen_games.input_files() + pilots.input_files() + first_steps.input_files() + place_procedure.input_files() + goal_wording.input_files() + dated_notes.input_files() + confirm_llama.input_files() + confirm_format.input_files() + other_tasks.input_files()
                                  + textcraft_syntax.input_files() + section6.input_files()
                                  + stopped_programs.input_files() + readable.input_files() + ["tools/api_studies/MANIFEST.json"]},
                 "extra": extra, "unit_overlap": dep_matrix, "checks": CHECKS}
