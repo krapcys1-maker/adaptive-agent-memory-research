@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="432" viewBox="0 0 800 432" role="img" aria-labelledby="title desc">
+<title id="title">A date helps the agent find the object, and a little to win</title>
+<desc id="desc">Game won within 20 steps, no notes: 34.2%. Game won within 20 steps, no dates: 53.1%. Game won within 20 steps, dates: 59.7%. Game won within 20 steps, only the current notes: 60.6%. First place visited is the current one, no notes: 4.4%. First place visited is the current one, no dates: 10.8%. First place visited is the current one, dates: 82.8%. First place visited is the current one, only the current notes: 96.7%.</desc>
+<rect x=".5" y=".5" width="799" height="431" rx="12" fill="#ffffff" stroke="#d1d9e0"/>
+<g font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<text x="28" y="38" font-size="20" font-weight="700" fill="#1f2328">A date helps the agent find the object, and a little to win</text>
+<text x="28" y="60" font-size="14" fill="#59636e">Five notes about each object, one of them current; 180 games, two plays each, Qwen3-4B</text>
+<text x="28" y="96" font-size="15" font-weight="600" fill="#1f2328">Game won within 20 steps</text>
+<path d="M220 104V220" stroke="#e6e9ed"/><text x="220" y="237" font-size="13" text-anchor="middle" fill="#59636e">0%</text>
+<path d="M345 104V220" stroke="#e6e9ed"/><text x="345" y="237" font-size="13" text-anchor="middle" fill="#59636e">25%</text>
+<path d="M470 104V220" stroke="#e6e9ed"/><text x="470" y="237" font-size="13" text-anchor="middle" fill="#59636e">50%</text>
+<path d="M595 104V220" stroke="#e6e9ed"/><text x="595" y="237" font-size="13" text-anchor="middle" fill="#59636e">75%</text>
+<path d="M720 104V220" stroke="#e6e9ed"/><text x="720" y="237" font-size="13" text-anchor="middle" fill="#59636e">100%</text>
+<text x="208" y="125" font-size="14" text-anchor="end" fill="#1f2328">no notes</text>
+<path d="M220 110h166.8a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-166.8z" fill="#0969da"/>
+<text x="398.8" y="125" font-size="14" fill="#1f2328">34%</text>
+<text x="208" y="153" font-size="14" text-anchor="end" fill="#1f2328">no dates</text>
+<path d="M220 138h261.3a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-261.3z" fill="#0969da"/>
+<text x="493.3" y="153" font-size="14" fill="#1f2328">53%</text>
+<text x="208" y="181" font-size="14" text-anchor="end" fill="#1f2328">dates</text>
+<path d="M220 166h294.6a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-294.6z" fill="#0969da"/>
+<text x="526.6" y="181" font-size="14" fill="#1f2328">60%</text>
+<text x="208" y="209" font-size="14" text-anchor="end" fill="#1f2328">only the current notes</text>
+<path d="M220 194h298.8a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-298.8z" fill="#0969da"/>
+<text x="530.8" y="209" font-size="14" fill="#1f2328">61%</text>
+<text x="28" y="270" font-size="15" font-weight="600" fill="#1f2328">First place visited is the current one</text>
+<path d="M220 278V394" stroke="#e6e9ed"/><text x="220" y="411" font-size="13" text-anchor="middle" fill="#59636e">0%</text>
+<path d="M345 278V394" stroke="#e6e9ed"/><text x="345" y="411" font-size="13" text-anchor="middle" fill="#59636e">25%</text>
+<path d="M470 278V394" stroke="#e6e9ed"/><text x="470" y="411" font-size="13" text-anchor="middle" fill="#59636e">50%</text>
+<path d="M595 278V394" stroke="#e6e9ed"/><text x="595" y="411" font-size="13" text-anchor="middle" fill="#59636e">75%</text>
+<path d="M720 278V394" stroke="#e6e9ed"/><text x="720" y="411" font-size="13" text-anchor="middle" fill="#59636e">100%</text>
+<text x="208" y="299" font-size="14" text-anchor="end" fill="#1f2328">no notes</text>
+<path d="M220 284h18.2a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-18.2z" fill="#0969da"/>
+<text x="250.2" y="299" font-size="14" fill="#1f2328">4%</text>
+<text x="208" y="327" font-size="14" text-anchor="end" fill="#1f2328">no dates</text>
+<path d="M220 312h50.2a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-50.2z" fill="#0969da"/>
+<text x="282.2" y="327" font-size="14" fill="#1f2328">11%</text>
+<text x="208" y="355" font-size="14" text-anchor="end" fill="#1f2328">dates</text>
+<path d="M220 340h409.9a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-409.9z" fill="#0969da"/>
+<text x="641.9" y="355" font-size="14" fill="#1f2328">83%</text>
+<text x="208" y="383" font-size="14" text-anchor="end" fill="#1f2328">only the current notes</text>
+<path d="M220 368h479.3a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-479.3z" fill="#0969da"/>
+<text x="711.3" y="383" font-size="14" fill="#1f2328">97%</text>
+</g>
+</svg>
