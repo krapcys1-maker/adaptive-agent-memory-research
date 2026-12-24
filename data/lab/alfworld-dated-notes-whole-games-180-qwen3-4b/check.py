@@ -26,13 +26,40 @@ need = first_move.need
 
 
 def load():
-    games, notes, _ = first_move.load()
+    games, notes, plays = first_move.load()
+    first_move.check_notes(games, notes)
     records = [json.loads(x) for x in (HERE / "records.jsonl").read_text(encoding="utf-8").splitlines()]
+    before = {(p["task"], p["version"]): p["first_prompt_sha256"] for p in plays if p["moves"] == ("0" if p["version"] == "none" else "4")}
+    need(all(before[r["task"], r["version"]] == r["first_prompt_sha256"] for r in records), "a first prompt differs from the first-move study")
     return games, {t: n for (t, moves), n in notes.items() if moves == 4 and "look_at_obj" not in t}, records
 
 
+def goal_reached(task, where, r):
+    """Number of the first action after which the goal holds, or None. Follows every single object through the replies of the game."""
+    kind, thing, _, goal, _ = task.split("/")[1].rsplit("-", 4)
+    step = {"pick_clean_then_place_in_recep": "clean", "pick_heat_then_place_in_recep": "heat", "pick_cool_then_place_in_recep": "cool"}.get(kind)
+    name = lambda x: x.rsplit(" ", 1)[0]
+    at = {o: set(p) for o, p in where.items() if name(o) == thing.lower()}
+    state = {o: set() for o in at}
+    for i, (action, reply) in enumerate(zip(r["actions"], r["replies"]), 1):
+        m = re.fullmatch(r"(take|move|heat|cool|clean) (.+? \d+) (?:from|to|with) (.+)", action or "")
+        done = {"take": "You pick up the ", "move": "You move the ", "heat": "You heat the ", "cool": "You cool the ", "clean": "You clean the "}
+        if m and m[2] in at and reply.startswith(done[m[1]] + m[2]):
+            if m[1] == "take":
+                at[m[2]].discard(m[3])
+            elif m[1] == "move":
+                at[m[2]].add(m[3])
+            else:
+                state[m[2]] -= {"heat", "cool"} if m[1] != "clean" else set()
+                state[m[2]].add(m[1])
+        there = [(p, o) for o, places in at.items() for p in places if name(p) == goal.lower() and (step is None or step in state[o])]
+        if len({o for _, o in there}) > 0 and (kind != "pick_two_obj_and_place" or any(sum(q == p for q, _ in there) >= 2 for p, _ in there)):
+            return i
+    return None
+
+
 def taken(r, thing):
-    """Number of the action that put the object in the agent's hand and the place it was taken from, or (None, None)."""
+    """Number of the first action that put an object of the wanted kind in the agent's hand and the place it was taken from, or (None, None)."""
     for i, (action, reply) in enumerate(zip(r["actions"], r["replies"]), 1):
         if (action or "").startswith(f"take {thing} ") and "You pick up" in reply:
             return i, action.split(" from ")[1]
@@ -40,7 +67,7 @@ def taken(r, thing):
 
 
 def placed(r):
-    """The object is put down by the last action. In 26 wins it is not: the mug also counts as standing in the coffee machine at the start (see README)."""
+    """The object is put down by the last action. In 26 wins it is not: at the start the game lists that mug in the coffee machine too (see README)."""
     return r["won"] and r["replies"][-1].startswith("You move the ")
 
 
@@ -67,12 +94,7 @@ def check_records(games, notes, records, agent):
         for action, reply in zip(r["actions"], r["replies"]):
             if "You arrive at" in reply:
                 need(reply.startswith(f"You arrive at {(action or '')[6:]}."), f"reply in {where}")
-        if r["won"]:                                     # a win ends the play
-            goal, last = task.split("/")[1].split("-")[3].lower(), r["actions"][-1] or ""
-            done = re.fullmatch(rf"(?:heat|cool|clean) ({n['object']} \d+) with .*", last)
-            there = done and any(p.rsplit(" ", 1)[0] == goal for p in g["where"][done[1]])
-            need(there or placed(r) and re.fullmatch(rf"move {n['object']} \d+ to {goal} \d+", last), f"win of {where}")
-            need(taken(r, n["object"])[0], f"win without the object in {where}")
+        need(goal_reached(task, g["where"], r) == (k if r["won"] else None), f"win or loss of {where}")
     need(seen == {(t, v, p) for t in notes for v in VERSIONS for p in (1, 2)}, "plays missing")
 
 
@@ -111,7 +133,7 @@ def numbers(notes, records):
         for name in sorted({of(t) for t in tasks}):
             chosen = [t for t in tasks if of(t) == name]
             won = {v: 100 * sum(by[t, v, p]["won"] for t in chosen for p in (1, 2)) / (2 * len(chosen)) for v in VERSIONS}
-            parts[kind, name] = (len(chosen), won, {n: pair(x, y, win, 0.95, chosen) for n, x, y in PLANNED} if kind == "goal" else {})
+            parts[kind, name] = (len(chosen), won, {n: pair(x, y, win, 0.95, chosen) for n, x, y in PLANNED})
     return table, planned, other, parts
 
 
@@ -122,7 +144,7 @@ def verdict(low, high):
 def lines(notes, records):
     table, planned, other, parts = numbers(notes, records)
     show = lambda a: f"{a[0]:+5.1f} [{a[1]:+.1f}, {a[2]:+.1f}]"
-    out = [f"{v:14s} won {a['won']:5.1f} | took the object {a['took']:5.1f}, median action {a['median']}, won of those {a['won_after']:5.1f} | first place: "
+    out = [f"{v:14s} won {a['won']:5.1f} | took an object of the kind {a['took']:5.1f}, median action {a['median']}, won of those {a['won_after']:5.1f} | first place: "
            f"current {a['first_current']:5.1f}, old {a['first_old']:5.1f}" for v, a in table.items()]
     out += ["planned, 97.5% intervals"] + [f"  {n:42s} {show(a)} {verdict(*a[1:])}" for n, a in planned.items()]
     out += ["descriptive, 95% intervals (97.5% in the two lines about putting it down)"] + [f"  {n:82s} {show(a)}" for n, a in other.items()]

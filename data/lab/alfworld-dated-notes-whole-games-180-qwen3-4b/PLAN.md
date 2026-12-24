@@ -24,6 +24,9 @@ The 180 games of the first-move study that are not lamp games, after 4 moves of 
 mixed; dates, mixed; only the current notes. The first prompts are word for word those of the first-move study (checked by hash).
 180 × 4 × 2 = 1,440 plays. The second repeat starts after the whole first one. If the run breaks off, only full repeats count.
 
+*Note added after the run:* "only the current notes" also shows current notes about other objects in the free lines, so comparison 2 does not isolate the
+removal of old notes. How that list is made was fixed in the first-move study.
+
 Qwen3-4B-Instruct-2507 (FP8), settings as in the first-move study, new random seeds.
 
 ## Descriptive only (95% intervals)

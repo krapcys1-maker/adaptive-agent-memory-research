@@ -1,7 +1,7 @@
-none           won  34.2 | took the object  52.2, median action 9, won of those  65.4 | first place: current   4.4, old  31.4
-undated_mixed  won  53.1 | took the object  86.4, median action 8, won of those  61.4 | first place: current  10.8, old  84.4
-dated_mixed    won  59.7 | took the object  93.6, median action 3, won of those  63.8 | first place: current  82.8, old  13.1
-current_only   won  60.6 | took the object  95.0, median action 2, won of those  63.7 | first place: current  96.7, old   0.0
+none           won  34.2 | took an object of the kind  52.2, median action 9, won of those  65.4 | first place: current   4.4, old  31.4
+undated_mixed  won  53.1 | took an object of the kind  86.4, median action 8, won of those  61.4 | first place: current  10.8, old  84.4
+dated_mixed    won  59.7 | took an object of the kind  93.6, median action 3, won of those  63.8 | first place: current  82.8, old  13.1
+current_only   won  60.6 | took an object of the kind  95.0, median action 2, won of those  63.7 | first place: current  96.7, old   0.0
 planned, 97.5% intervals
   1. dated - undated, both mixed              +6.7 [+2.2, +11.4] difference
   2. only current - dated, mixed              +0.8 [-3.3, +4.6] about the same
@@ -23,7 +23,17 @@ goal: step named as an adjective, 31 games, won: none 9.7, undated_mixed 14.5, d
   1. dated - undated, both mixed              +4.8 [-4.8, +16.1]
   2. only current - dated, mixed              -1.6 [-12.9, +9.7]
 type: pick_and_place_simple, 72 games, won: none 62.5, undated_mixed 96.5, dated_mixed 100.0, current_only 100.0
+  1. dated - undated, both mixed              +3.5 [+0.7, +7.4]
+  2. only current - dated, mixed              +0.0 [+0.0, +0.0]
 type: pick_clean_then_place_in_recep, 8 games, won: none 6.2, undated_mixed 12.5, dated_mixed 12.5, current_only 18.8
+  1. dated - undated, both mixed              +0.0 [+0.0, +0.0]
+  2. only current - dated, mixed              +6.2 [+0.0, +18.8]
 type: pick_cool_then_place_in_recep, 8 games, won: none 12.5, undated_mixed 50.0, dated_mixed 50.0, current_only 50.0
+  1. dated - undated, both mixed              +0.0 [+0.0, +0.0]
+  2. only current - dated, mixed              +0.0 [+0.0, +0.0]
 type: pick_heat_then_place_in_recep, 52 games, won: none 25.0, undated_mixed 38.5, dated_mixed 53.8, current_only 51.0
+  1. dated - undated, both mixed             +15.4 [+3.8, +27.8]
+  2. only current - dated, mixed              -2.9 [-13.2, +6.9]
 type: pick_two_obj_and_place, 40 games, won: none 5.0, undated_mixed 2.5, dated_mixed 6.2, current_only 12.5
+  1. dated - undated, both mixed              +3.8 [-1.3, +9.2]
+  2. only current - dated, mixed              +6.2 [-1.1, +13.9]

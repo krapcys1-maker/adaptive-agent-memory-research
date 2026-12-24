@@ -29,6 +29,18 @@ def test_check_passes():
     load("check").main()
 
 
+def heated_mug_only_looked_at(rows):
+    """Still a win by its last action, but the mug was never heated."""
+    r = next(r for r in rows if r["won"] and any((a or "").startswith("heat mug") for a in r["actions"]) and r["actions"][-1].startswith("move "))
+    i = next(i for i, a in enumerate(r["actions"]) if a.startswith("heat mug"))
+    r["actions"][i], r["replies"][i] = "look", "You look around."
+
+
+def loss_with_the_object_put_down(rows):
+    r = next(r for r in rows if not r["won"] and r["actions"][-1].startswith("move ") and r["replies"][-1].startswith("You move the "))
+    r["won"] = True
+
+
 def swap_version(rows):
     a, b = rows[2], rows[1]
     a["version"], b["version"] = b["version"], a["version"]
@@ -36,8 +48,10 @@ def swap_version(rows):
 
 @pytest.mark.parametrize("edit, message", [
     (lambda rows: next(r for r in rows if r["won"]).update(won=False), "length of"),
-    (lambda rows: next(r for r in rows if not r["won"]).update(won=True), "win of"),
-    (swap_version, "prompt of"),
+    (lambda rows: next(r for r in rows if not r["won"]).update(won=True), "win or loss of"),
+    (swap_version, "first prompt differs"),
+    (heated_mug_only_looked_at, "win or loss of"),
+    (loss_with_the_object_put_down, "win or loss of"),
     (lambda rows: rows.append(rows[0]), "number of rows"),
     (lambda rows: rows[0]["replies"].pop(), "length of"),
     (lambda rows: next(r for r in rows if (r["actions"][0] or "").startswith("go to ")).update(replies=["You arrive at nowhere 1."] * 20, actions=["go to shelf 1"] * 20, won=False), "reply in"),

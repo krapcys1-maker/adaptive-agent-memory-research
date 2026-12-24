@@ -40,14 +40,14 @@ of date, so test valid and stale notes separately: an average hides the loss.
 
 ## Does a date on the note help?
 
-A separate study in ALFWorld, with one small model (Qwen3-4B) and notes about where an object is. The object had been moved four times, and
-the agent saw all five notes in mixed order.
+A separate study in ALFWorld, with one small model (Qwen3-4B) and notes about where an object is. The agent saw five notes about each
+object in mixed order: four invented old places and the place where the object really was.
 
-- **First step:** with dates the agent went to the current place first in 86.7% of 180 games, without dates in 15.6%.
-- **Whole games:** 59.7% won with dates, 53.1% without: +6.7 points (2.2 to 11.4). Removing the old notes gave about the same as dating
-  them (+0.8 points, −3.3 to +4.6). Without any notes the agent won 34.2%.
+- **First place visited:** with dates it was the current one in 86.7% of 180 games, without dates in 15.6%.
+- **Whole games:** 59.7% won with dates, 53.1% without: +6.7 points (2.2 to 11.4). A list of only current notes gave about the same as
+  the dated list (+0.8 points, −3.3 to +4.6). Without any notes the agent won 34.2%.
 
-So here even undated old notes were far better than none, because the right place was among them. The plans of these two runs were not public before them.
+So here even an undated list was far better than no notes. It always contained the right place; we did not test a list with old places only. The plans of these two runs were not public before them.
 [First move](../../data/lab/alfworld-dated-notes-217-qwen3-4b/README.md) · [Whole games](../../data/lab/alfworld-dated-notes-whole-games-180-qwen3-4b/README.md)
 
 ## How far this goes
