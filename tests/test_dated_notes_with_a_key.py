@@ -135,7 +135,8 @@ def test_without_games_the_whole_plan_is_played(tool, tmp_path, monkeypatch, cap
     def send(self, prompt, seed):
         assert self.purse.reserve(1e-6)
         self.purse.settle(answer=1)
-        return f"<action>{re.findall(r"'(go to [^']+)'", prompt)[0]}</action>", "stop"
+        place = re.findall(r"'(go to [^']+)'", prompt)[0]
+        return f"<action>{place}</action>", "stop"
 
     monkeypatch.setattr(tool.Endpoint, "send", send)
     out = tmp_path / "o.jsonl"
