@@ -1,0 +1,15 @@
+{
+  "settings": {
+    "model": "Qwen/Qwen3-4B-Instruct-2507-FP8",
+    "temperature": 0.7,
+    "max_tokens": 2048,
+    "min_tokens": 8,
+    "format_reminder": true,
+    "seeds": "note-order"
+  },
+  "plays_with_these_settings": 2880,
+  "start": "2026-12-24 18:04:46 +0200",
+  "end": "2026-12-24 19:38:51 +0200",
+  "last_line_of_the_program": "end, left 0, server errors 0",
+  "exit_code": 0
+}
