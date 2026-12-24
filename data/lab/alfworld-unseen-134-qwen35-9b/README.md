@@ -2,9 +2,10 @@
 
 Played on 19–21 December 2026 on two rented RTX 3090 cards. Model: Qwen3.5-9B. Game: ALFWorld, the `valid_unseen` split: 134
 games in **four rooms** (a kitchen with 77 games, a bedroom with 27, a bathroom with 19, a living room with 11) that the memory
-bank, built from `train` games, never saw. The [plan](../../../tools/alfworld_ladder/rule_v2/UNSEEN_PLAN.md) (#477, #478), the
-[notes written during the run](../../../tools/alfworld_ladder/rule_v2/UNSEEN_NOTES.md) and the frozen prediction were
-published before the games were opened; five conditions, three repeats, 2,010 episodes per model. The same games, examples and
+bank, built from `train` games, never saw. The [plan](../../../tools/alfworld_ladder/rule_v2/UNSEEN_PLAN.md) (#477, #478) and the
+frozen prediction were published before the games were opened; the [notes](../../../tools/alfworld_ladder/rule_v2/UNSEEN_NOTES.md)
+were written during the run, about eleven hours after the games were opened and before anyone had looked at a win;
+five conditions, three repeats, 2,010 episodes per model. The same games, examples and
 rules were used for [Qwen3-4B](../alfworld-unseen-134-qwen3-4b/README.md); each model is judged alone. **Status: after one round of
 audit by a model of another family; its objections are answered in [the prediction folder](../alfworld-unseen-134-prediction/README.md).**
 

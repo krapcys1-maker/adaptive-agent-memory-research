@@ -1,0 +1,957 @@
+{
+ "program": "api-cell-v1",
+ "rule": "of the 285 games of confirm_games.json without two_places: 8 of each task type, random.Random('api-cell-v1|<type>').sample(sorted games, 8)",
+ "source_games_sha256": "1d74f82738f7ef74212a74d84da2753f6c7397de9e0ff70cacde9dd4b5b3a52f",
+ "tokenizer": "Qwen/Qwen3-4B-Instruct-2507-FP8",
+ "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+ "games": [
+  {
+   "task": "train/pick_and_place_simple-Book-None-Desk-304/trial_T20190908_141341_073879",
+   "goal": "put some book on desk",
+   "sources": [
+    "train/pick_and_place_simple-KeyChain-None-Desk-304/trial_T20190907_192638_964457",
+    "train/pick_and_place_simple-CellPhone-None-Desk-305/trial_T20190907_231028_856423"
+   ],
+   "placebo_block": 0,
+   "block_sha256": {
+    "placebo": "95994a6f33e63c3be740b7ec998aef928e66201112e4e66523ff4b79dbc558fe",
+    "retrieved_task": "76738577d47e75e1c9efa94ed1abedf7f9d1bcd8d7d498301d5fe87aedfa29ce"
+   },
+   "memory_tokens": {
+    "none": 0,
+    "placebo": 667,
+    "retrieved_task": 662
+   },
+   "step0_sha256": {
+    "none": "32b7cea8e49abe1db9778a929d07adb3a3516fd30e290f3979ddf6268b96ed2c",
+    "placebo": "704b7561799386fde21877861e0d543b1377b56f74d44c7f33f73b573687d21a",
+    "retrieved_task": "2fb040656c890a3c634f7abbb94ab2d032a61db0f939d4bb16707764bd0d4e36"
+   }
+  },
+  {
+   "task": "train/pick_and_place_simple-Candle-None-CounterTop-417/trial_T20190909_142300_396155",
+   "goal": "put some candle on countertop",
+   "sources": [
+    "train/pick_and_place_simple-Pan-None-CounterTop-8/trial_T20190908_105438_904625",
+    "train/pick_and_place_simple-Candle-None-Cabinet-407/trial_T20190909_073645_454627"
+   ],
+   "placebo_block": 1,
+   "block_sha256": {
+    "placebo": "37ffa0950312c833f17fd5f1f03da232dee405d8a60f777b9b37005e45a65daa",
+    "retrieved_task": "147c960fb3709509c18b5489c5609a6eb1ec1ca38adc854bbb1daa8d621be106"
+   },
+   "memory_tokens": {
+    "none": 0,
+    "placebo": 706,
+    "retrieved_task": 703
+   },
+   "step0_sha256": {
+    "none": "ef3de4a8fb5211985fec52a766d5b5e9a9284619bbc1c2d0fe699cfd766c6487",
+    "placebo": "7e8741318aaa56342cc0057dab563f9e3941ec3cf0ff49a3811fe1cf1dd572a8",
+    "retrieved_task": "8ad52852ecf34334cca548cbe3b9149374e6b562239d17ff420994131d6e34ad"
+   }
+  },
+  {
+   "task": "train/pick_and_place_simple-Pen-None-Desk-310/trial_T20190908_030156_053101",
+   "goal": "put a pen in desk",
+   "sources": [
+    "train/pick_and_place_simple-CellPhone-None-Desk-327/trial_T20190907_162342_304038",
+    "train/pick_and_place_simple-Pen-None-Shelf-319/trial_T20190907_203141_178191"
+   ],
+   "placebo_block": 2,
+   "block_sha256": {
+    "placebo": "64044e1111206930c410e6ca1d6164bb63dcf6d8ea58ed28edea575a4d382c5e",
+    "retrieved_task": "452893f0db7c8cb89a7a9a62a9e6f0babecf8212fe3b7f26aad33d368e53a14d"
+   },
+   "memory_tokens": {
+    "none": 0,
+    "placebo": 700,
+    "retrieved_task": 698
+   },
+   "step0_sha256": {
+    "none": "74b39e78a3c75f46b7d299996bb68fbc4181e95377c27160a902f6170f95a5f5",
+    "placebo": "3133fd2c5763216e738eaf0b10ce92a8a7aaf4c6efdbbf5b4da2a5c5a7a5e491",
+    "retrieved_task": "603e23269328b1b827c68126f5c0163c28bcbffce4861daf0d719dec55536a62"
+   }
+  },
+  {
+   "task": "train/pick_and_place_simple-Pen-None-SideTable-322/trial_T20190909_055242_347953",
+   "goal": "put some pen on sidetable",
+   "sources": [
+    "train/pick_two_obj_and_place-Pen-None-SideTable-329/trial_T20190906_203209_061579",
+    "train/pick_two_obj_and_place-Pen-None-SideTable-330/trial_T20190908_121048_491026"
+   ],
+   "placebo_block": 3,
+   "block_sha256": {
+    "placebo": "c9467aaaa6e310a5938e8432bf6a0edc977d2054e435f78cfdc924d1546be0b2",
+    "retrieved_task": "321b6d62219d90ece9a6c3afc45b659fd9af37535af144dd94e496c12f28175b"
+   },
+   "memory_tokens": {
+    "none": 0,
+    "placebo": 1063,
+    "retrieved_task": 1064
+   },
+   "step0_sha256": {
+    "none": "abc6acc0197018347e5d282720ef5bad2e534bc1efd5a4cdc0fcaecb2e37c6f8",
+    "placebo": "fbf139d00b37178e145c6f43289bbb6a0a0cb69eaf7bb3217dbb81b27dad8ad5",
+    "retrieved_task": "121e68977bb5473fbbf92fc93a03d3389c31c1ce5c2d647649803d46a527cb3a"
+   }
+  },
+  {
+   "task": "train/pick_and_place_simple-RemoteControl-None-ArmChair-206/trial_T20190909_035937_333619",
+   "goal": "put a remotecontrol in armchair",
+   "sources": [
+    "train/pick_and_place_simple-RemoteControl-None-ArmChair-207/trial_T20190908_140615_941385",
+    "train/pick_two_obj_and_place-RemoteControl-None-ArmChair-230/trial_T20190907_195543_135937"
+   ],
+   "placebo_block": 4,
+   "block_sha256": {
+    "placebo": "183d23bf792e75e4d69d4741c69a7fe4b3cbd46fae143878563b3f7c9a8a34be",
+    "retrieved_task": "543098cd70fe222e89da108d55b2b33c9f4baf67244ca4415feeb5cc24994192"
+   },
+   "memory_tokens": {
+    "none": 0,
+    "placebo": 848,
+    "retrieved_task": 845
+   },
+   "step0_sha256": {
+    "none": "e7eca5b861fb9c556a1d9bae477e08a7183d41cb06a3cea4c97f91a5e27d5fc4",
+    "placebo": "966c18edea3956a6fea7f354549add779711f2f17cd541cd50b820684b02e6fc",
+    "retrieved_task": "440c70d484652917ae76899fd335dfbe218213a2bad9b98f6206c0c08819dfd5"
+   }
+  },
+  {
+   "task": "train/pick_and_place_simple-RemoteControl-None-Ottoman-208/trial_T20190909_100923_960630",
+   "goal": "put some remotecontrol on ottoman",
+   "sources": [
+    "train/pick_two_obj_and_place-RemoteControl-None-Ottoman-210/trial_T20190906_202015_373575",
+    "train/pick_and_place_simple-Newspaper-None-Ottoman-210/trial_T20190907_144826_184935"
+   ],
+   "placebo_block": 5,
+   "block_sha256": {
+    "placebo": "83cff2fa6951b0ad5399b62a542275d11295285f6c80dc6ce6350f9ba844d1a7",
+    "retrieved_task": "e73e40fd280e1a61a97c2bcc5aa4726b4b432f53cd0a8863311f6d08e3246b23"
+   },
+   "memory_tokens": {
+    "none": 0,
+    "placebo": 832,
+    "retrieved_task": 830
+   },
+   "step0_sha256": {
+    "none": "5bf8b51744528b0da5df7c79051a827064fde76d66defe4a2cdb79d05aaf5ae3",
+    "placebo": "6d65a6e4e1ae1db3bf36e9bf2e5d09eb624dff97de38dfa443b934f08b3727fb",
+    "retrieved_task": "a959d944a8998eee356f576dabf88f15878c063719bc55fbd01a0604f8792bbe"
+   }
+  },
+  {
+   "task": "train/pick_and_place_simple-SprayBottle-None-GarbageCan-410/trial_T20190908_122510_105385",
+   "goal": "put a spraybottle in garbagecan",
+   "sources": [
+    "train/pick_two_obj_and_place-SprayBottle-None-GarbageCan-418/trial_T20190909_071739_357749",
+    "train/pick_two_obj_and_place-SprayBottle-None-GarbageCan-413/trial_T20190912_044047_465184"
+   ],
+   "placebo_block": 6,
+   "block_sha256": {
+    "placebo": "93956cec1c7dc2a0607e2633928e46e1cb65092d509dc980fa34e1c42e8c9762",
+    "retrieved_task": "82a4e13b3a7eb58127496d4fd61e4c14995db59154ff366150f6b2475f1e4657"
+   },
+   "memory_tokens": {
+    "none": 0,
+    "placebo": 1021,
+    "retrieved_task": 1021
+   },
+   "step0_sha256": {
+    "none": "169ebe2964c04197497d6314c5608071f0cdf057591d9b308ddb1be0eea47455",
+    "placebo": "44688c3f4c0604732fdca2a5d373a61c501e3b29dbf12bc51de7e4f834f1ffd9",
+    "retrieved_task": "b86fd354d88499ae563f445a046c770c28db92507bac37786d251645ecadd581"
+   }
+  },
+  {
+   "task": "train/pick_and_place_simple-SprayBottle-None-Toilet-420/trial_T20190909_113816_097874",
+   "goal": "put a spraybottle in toilet",
+   "sources": [
+    "train/pick_and_place_simple-SprayBottle-None-Toilet-422/trial_T20190909_124852_071149",
+    "train/pick_and_place_simple-SprayBottle-None-Toilet-426/trial_T20190908_155225_439006"
+   ],
+   "placebo_block": 7,
+   "block_sha256": {
+    "placebo": "a41fdd2f1b91899fbd0fd984cd343d8b2e847d11cacd8beed1342b9d64d79226",
+    "retrieved_task": "aca4ec7761afc6fe61cc6fb154a67a4f1bfe11bdede5762597a86bd37fe2772b"
+   },
+   "memory_tokens": {
+    "none": 0,
+    "placebo": 675,
+    "retrieved_task": 676
+   },
+   "step0_sha256": {
+    "none": "43f7a2c39ee6f5c4ede080d9b9b459a94e837c56bd5d8363bea05598eb010410",
+    "placebo": "2eb8e23a7522b67aa689fdcd499357259298f1c17738f886c52676624fdbc22d",
+    "retrieved_task": "82606a2339884906f0dc1c0953ac53a9543a05604f983848dfb8fb70ec422345"
+   }
+  },
+  {
+   "task": "train/pick_clean_then_place_in_recep-Apple-None-Microwave-8/trial_T20190909_113149_458865",
+   "goal": "put a clean apple in microwave",
+   "sources": [
+    "train/pick_clean_then_place_in_recep-Apple-None-Microwave-24/trial_T20190907_133245_678353",
+    "train/pick_clean_then_place_in_recep-Apple-None-SideTable-21/trial_T20190908_041728_759551"
+   ],
+   "placebo_block": 8,
+   "block_sha256": {
+    "placebo": "c3489464e48ed3e089413a5558001afd69c57c73d8729a82cf3afe12c312e982",
+    "retrieved_task": "f3cbdf8ec77b73dfd3cef0b844ef1831ca6da7c4362f58af2221f23d66a16dbc"
+   },
+   "memory_tokens": {
+    "none": 0,
+    "placebo": 914,
+    "retrieved_task": 911
+   },
+   "step0_sha256": {
+    "none": "ba14c11ee677b13e7bf5ed3a12afa3abd75c9427bf7c5b11eda81ff3a45dfa7b",
+    "placebo": "2470b09d4fdd94951e193c038b852c0b1595e96c05b1cc942a7218ca4ef62df3",
+    "retrieved_task": "a43c7401b02991f8b935d5503def27437b272b750d4f2508a4dcfd9fc8335315"
+   }
+  },
+  {
+   "task": "train/pick_clean_then_place_in_recep-Bowl-None-DiningTable-21/trial_T20190907_000000_060760",
+   "goal": "clean some bowl and put it in diningtable",
+   "sources": [
+    "train/pick_clean_then_place_in_recep-Bowl-None-DiningTable-23/trial_T20190907_221803_588693",
+    "train/pick_clean_then_place_in_recep-Fork-None-DiningTable-24/trial_T20190906_205125_257251"
+   ],
+   "placebo_block": 6,
+   "block_sha256": {
+    "placebo": "93956cec1c7dc2a0607e2633928e46e1cb65092d509dc980fa34e1c42e8c9762",
+    "retrieved_task": "d8efca77cc5cb415f5dc294c9b6549a9c8c79aae6d001ae8dc32f18bedeecc4a"
+   },
+   "memory_tokens": {
+    "none": 0,
+    "placebo": 1021,
+    "retrieved_task": 1019
+   },
+   "step0_sha256": {
+    "none": "af46e68eb33d3262fb2ce721bc16304253d188ce0417c32d763ed1240d9df683",
+    "placebo": "4296582c352e0b33ba847332f727256cb06dbb93f1e40f1ba59662f59ea9d9c1",
+    "retrieved_task": "e6c0d79ea1a55811a54764bd5d4f27d9097b49f846a74ac206ff5c05e56c4b4c"
+   }
+  },
+  {
+   "task": "train/pick_clean_then_place_in_recep-ButterKnife-None-Drawer-30/trial_T20190908_051931_072703",
+   "goal": "clean some butterknife and put it in drawer",
+   "sources": [
+    "train/pick_clean_then_place_in_recep-Cloth-None-Drawer-427/trial_T20190909_070356_398456",
+    "train/pick_clean_then_place_in_recep-ButterKnife-None-CounterTop-12/trial_T20190909_105721_508235"
+   ],
+   "placebo_block": 4,
+   "block_sha256": {
+    "placebo": "183d23bf792e75e4d69d4741c69a7fe4b3cbd46fae143878563b3f7c9a8a34be",
+    "retrieved_task": "3bd43e0a97edfdc542edaa01312bc0e34ff8390d6edaa7c92d47fdd6e992fabe"
+   },
+   "memory_tokens": {
+    "none": 0,
+    "placebo": 848,
+    "retrieved_task": 848
+   },
+   "step0_sha256": {
+    "none": "1c1a5861937d0e680a86af4e741c63798db0bd8559403d92bf7c38a1af5fdb78",
+    "placebo": "588ec8c4d9abddcc1dca78893c078f4eeb115d76709e23233ae93bbb086d6f6e",
+    "retrieved_task": "0e351029178d5a3c14f496bdc9b85bc4b99b476f550c625801e2142e166ffcdf"
+   }
+  },
+  {
+   "task": "train/pick_clean_then_place_in_recep-Fork-None-SideTable-21/trial_T20190909_041451_615253",
+   "goal": "clean some fork and put it in sidetable",
+   "sources": [
+    "train/pick_clean_then_place_in_recep-Knife-None-SideTable-3/trial_T20190906_210621_936693",
+    "train/pick_clean_then_place_in_recep-Spoon-None-SideTable-21/trial_T20190908_231958_358508"
+   ],
+   "placebo_block": 9,
+   "block_sha256": {
+    "placebo": "392ee8a419785688d07bee1e4198b4d4f6b326646a976101acef97c35089f444",
+    "retrieved_task": "db3876b5fdf557a8518af4d8f4e8312bf166841b731fe30d32f15e03c26f8ac1"
+   },
+   "memory_tokens": {
+    "none": 0,
+    "placebo": 921,
+    "retrieved_task": 921
+   },
+   "step0_sha256": {
+    "none": "6617fb58f63fbd66a89123cf20a8a6bd4682c31bfb179dce20c1edce665b3cbe",
+    "placebo": "a3455777c54f1046e70c292ad7a1092a097dc62f694eb167c19ee22d2bb89192",
+    "retrieved_task": "e6f32d6279543b6d21028ade21cdb430e0fa4dd67b7f9e9cfc7fa389b2dc63f9"
+   }
+  },
+  {
+   "task": "train/pick_clean_then_place_in_recep-Plate-None-CounterTop-19/trial_T20190908_212756_405192",
+   "goal": "clean some plate and put it in countertop",
+   "sources": [
+    "train/pick_heat_then_place_in_recep-Plate-None-CounterTop-13/trial_T20190909_100939_867117",
+    "train/pick_clean_then_place_in_recep-Lettuce-None-CounterTop-18/trial_T20190909_071129_660883"
+   ],
+   "placebo_block": 10,
+   "block_sha256": {
+    "placebo": "7a3a961b934f04f3c7bf83cbde07787c6454e0df6239ba41fa0855509b69d6c1",
+    "retrieved_task": "3459f9db93de0157564df169b3ffaf69036d38551d10cbd0d32d4ba99164ee94"
+   },
+   "memory_tokens": {
+    "none": 0,
+    "placebo": 955,
+    "retrieved_task": 959
+   },
+   "step0_sha256": {
+    "none": "ab14a5f4c4c53d66f649fbd59772c021b786d3d3a86aabefbfb09a60449301a1",
+    "placebo": "b2d4e46091393b89d34e93045f1f05f1aa449f454a37ef5439e07a70bea6819f",
+    "retrieved_task": "e94e1ffdcbbcd997ae721013dab6a6425823e0d57cc41ff1fad86879b5dfc9cb"
+   }
+  },
+  {
+   "task": "train/pick_clean_then_place_in_recep-Plate-None-DiningTable-19/trial_T20190909_045331_010733",
+   "goal": "clean some plate and put it in diningtable",
+   "sources": [
+    "train/pick_clean_then_place_in_recep-Spatula-None-DiningTable-19/trial_T20190909_081214_166116",
+    "train/pick_clean_then_place_in_recep-Plate-None-Shelf-7/trial_T20190908_230022_030239"
+   ],
+   "placebo_block": 11,
+   "block_sha256": {
+    "placebo": "699de76c0f02dce96ba8b7e6327541174e90ed9c81246f0d27a491a6db43ca56",
+    "retrieved_task": "3ae53664243bb176e4fb5822138b497001f019f8eb624c7c54871578482979de"
+   },
+   "memory_tokens": {
+    "none": 0,
+    "placebo": 970,
+    "retrieved_task": 971
+   },
+   "step0_sha256": {
+    "none": "2511c0144cf148f11c19d002e460d0e5735c2e00cb9c02ce2a7575099d2b9931",
+    "placebo": "9fdd9fb31f07e56eccd1cb0a7219385e0a401aa337b8b881521eeae0608bb58f",
+    "retrieved_task": "dc003d62b3979d46fbccd3dfd21d8c641d312cb86d7631f5e6f2c2228b4ed04a"
+   }
+  },
+  {
+   "task": "train/pick_clean_then_place_in_recep-SoapBar-None-CounterTop-414/trial_T20190908_215341_036775",
+   "goal": "put a clean soapbar in countertop",
+   "sources": [
+    "train/pick_clean_then_place_in_recep-SoapBar-None-CounterTop-428/trial_T20190908_185056_640223",
+    "train/pick_clean_then_place_in_recep-SoapBar-None-GarbageCan-426/trial_T20190908_060552_772210"
+   ],
+   "placebo_block": 12,
+   "block_sha256": {
+    "placebo": "c558915863a33f124185a1d20f3c75e00fa040690aef5484ae90fb1480173f4b",
+    "retrieved_task": "825b0fdd9da4dfe627d831c86d96d012ba4c1df65f6ee312cdb1020681645c8e"
+   },
+   "memory_tokens": {
+    "none": 0,
+    "placebo": 815,
+    "retrieved_task": 814
+   },
+   "step0_sha256": {
+    "none": "0795c16e8fe2f4353286229928c9179ddaba1aa39029bf31bf22dd3835d7cb38",
+    "placebo": "8fb68c162b285c8de43231ab63e192a75a7b430f2d287986965ffbc9d1e1124b",
+    "retrieved_task": "07550527bed61ec7ef633697f062c6583315759d1793c893c5254f45759b7e52"
+   }
+  },
+  {
+   "task": "train/pick_clean_then_place_in_recep-Spatula-None-CounterTop-19/trial_T20190906_181259_314797",
+   "goal": "clean some spatula and put it in countertop",
+   "sources": [
+    "train/pick_clean_then_place_in_recep-SoapBar-None-CounterTop-428/trial_T20190908_185056_640223",
+    "train/pick_clean_then_place_in_recep-Lettuce-None-CounterTop-18/trial_T20190909_071129_660883"
+   ],
+   "placebo_block": 13,
+   "block_sha256": {
+    "placebo": "b251e532e3ece04d4013bedeab8502d47c25f9f02c3d39181604f74802bfcd79",
+    "retrieved_task": "a0c2bc6b30a68219a7d41d1cfc361a39b7220c249c783445f65352e44f71a3e3"
+   },
+   "memory_tokens": {
+    "none": 0,
+    "placebo": 881,
+    "retrieved_task": 884
+   },
+   "step0_sha256": {
+    "none": "e871c66b0c29308ec0aa7348926e7a08b519494ae2996927b56400d2f3bba20c",
+    "placebo": "d435e6516a5d4820bdca3a4e673bf99e824a95fa9d88f138cfff3cb3bd372e00",
+    "retrieved_task": "74c3701ff05f819990a9ba7acd53e325c1cac826d5de681176f67aebcd3c640a"
+   }
+  },
+  {
+   "task": "train/pick_cool_then_place_in_recep-Apple-None-GarbageCan-5/trial_T20190908_111747_660187",
+   "goal": "cool some apple and put it in garbagecan",
+   "sources": [
+    "train/pick_cool_then_place_in_recep-Apple-None-GarbageCan-19/trial_T20190908_121544_758256",
+    "train/pick_cool_then_place_in_recep-Potato-None-GarbageCan-18/trial_T20190909_044319_709757"
+   ],
+   "placebo_block": 14,
+   "block_sha256": {
+    "placebo": "eb98141020a387283a3852c04568051e293c2f87a6c2de7665d3770e4aefcec6",
+    "retrieved_task": "51e38aae030961d1fe1280d28424894fc2d499b1359cc77ef898254f9cdbfca1"
+   },
+   "memory_tokens": {
+    "none": 0,
+    "placebo": 772,
+    "retrieved_task": 776
+   },
+   "step0_sha256": {
+    "none": "82371809020e6eb2cdfa6479f76e80614675d8a5ed0ea1a146b712a17f090b88",
+    "placebo": "9d291e6057d419392fc8d75c3534c0dc867933978564b8f3a792039a3c9d1e92",
+    "retrieved_task": "c92c9e1a7f9ef6179648332b04639e1d3547ca349fc7c79d79bbaf1345878fc6"
+   }
+  },
+  {
+   "task": "train/pick_cool_then_place_in_recep-Cup-None-Cabinet-23/trial_T20190908_213412_568864",
+   "goal": "cool some cup and put it in cabinet",
+   "sources": [
+    "train/pick_cool_then_place_in_recep-Cup-None-Cabinet-26/trial_T20190911_041711_460175",
+    "train/pick_cool_then_place_in_recep-Cup-None-Cabinet-12/trial_T20190909_102554_108303"
+   ],
+   "placebo_block": 14,
+   "block_sha256": {
+    "placebo": "eb98141020a387283a3852c04568051e293c2f87a6c2de7665d3770e4aefcec6",
+    "retrieved_task": "3c5fac1e1ec74f1f32a4b87e061f988764bc4d0a27c5bb7b77bae667f2579888"
+   },
+   "memory_tokens": {
+    "none": 0,
+    "placebo": 772,
+    "retrieved_task": 770
+   },
+   "step0_sha256": {
+    "none": "4a1339dd8b35cae9deb8915c30b644b0a2a6d4d5255f29cdc5b42e715ea91fcc",
+    "placebo": "8a8a50eebbf96fdb6b2c0d4ce83f94ffeac5d5b9468fb5156d726dae355ef7ec",
+    "retrieved_task": "19d3906babfc21b9962c2dc2402a8e6cb359e2fa8757a898a1335f4cef401862"
+   }
+  },
+  {
+   "task": "train/pick_cool_then_place_in_recep-Cup-None-Shelf-1/trial_T20190907_181551_510121",
+   "goal": "put a cool cup in shelf",
+   "sources": [
+    "train/pick_cool_then_place_in_recep-Cup-None-Shelf-7/trial_T20190906_222304_743502",
+    "train/pick_cool_then_place_in_recep-Bowl-None-Shelf-1/trial_T20190907_073835_452186"
+   ],
+   "placebo_block": 5,
+   "block_sha256": {
+    "placebo": "83cff2fa6951b0ad5399b62a542275d11295285f6c80dc6ce6350f9ba844d1a7",
+    "retrieved_task": "d28194ba26c0e46e444ad87de561b72a1fe980568ec83eee5574a8d0f64eeb66"
+   },
+   "memory_tokens": {
+    "none": 0,
+    "placebo": 832,
+    "retrieved_task": 829
+   },
+   "step0_sha256": {
+    "none": "ea03e08cb9276f676c4d1a7389c25a75e4317ca7df2ab2c5c1680c6456f64881",
+    "placebo": "1e5c355d02d987b5ec8d8249423b4bb6274e63baa9090e290add9a877409ddca",
+    "retrieved_task": "3b9e0f3414fe95771238dd08cf514d7d4b3a7cdf468c3e672d2dea45a17085bc"
+   }
+  },
+  {
+   "task": "train/pick_cool_then_place_in_recep-Egg-None-Microwave-6/trial_T20190909_035020_801070",
+   "goal": "cool some egg and put it in microwave",
+   "sources": [
+    "train/pick_cool_then_place_in_recep-Egg-None-Microwave-20/trial_T20190908_052011_844993",
+    "train/pick_cool_then_place_in_recep-Bowl-None-Microwave-25/trial_T20190906_180413_806436"
+   ],
+   "placebo_block": 15,
+   "block_sha256": {
+    "placebo": "82c62da3729dc82de433001365ec5fa18c208589a7dc407e7ae65a9548a82915",
+    "retrieved_task": "3cb120da5a47fe1d6763fe1c739b1eba87888e02a9c18894d0b3512d2249e916"
+   },
+   "memory_tokens": {
+    "none": 0,
+    "placebo": 838,
+    "retrieved_task": 840
+   },
+   "step0_sha256": {
+    "none": "c78cc8f320456a4bf483dcb769d5896eb51e14fbc2833e66025069945dc5198f",
+    "placebo": "8b364d5a3ae136a87d038be1aa5a32e5e5a35838cec8918fb3db3b770eff91c8",
+    "retrieved_task": "c7af9c7e94d18032be881a470da95769c3548ec7eff44af15ff62f57124b0810"
+   }
+  },
+  {
+   "task": "train/pick_cool_then_place_in_recep-Pot-None-StoveBurner-17/trial_T20190907_032142_610203",
+   "goal": "cool some pot and put it in stoveburner",
+   "sources": [
+    "train/pick_cool_then_place_in_recep-Pot-None-StoveBurner-1/trial_T20190907_073551_639783",
+    "train/pick_cool_then_place_in_recep-Pot-None-StoveBurner-25/trial_T20190907_114818_818003"
+   ],
+   "placebo_block": 16,
+   "block_sha256": {
+    "placebo": "674f4ce0b7c793308c03e1aa451ce7e493ce0e821e671938cd99cd99fed2cff7",
+    "retrieved_task": "990d5530e2767bc943273452b3619b4a19d84ecbfea49e2972e65f41570e5bdb"
+   },
+   "memory_tokens": {
+    "none": 0,
+    "placebo": 766,
+    "retrieved_task": 768
+   },
+   "step0_sha256": {
+    "none": "2297653ad48262feab5486e6e882e704369f182b1edb5dbf508ab5f8ae2c4db2",
+    "placebo": "e15e0923d811985d3450f44a3c10e23a08ba262a1b3b494c5702da5189242169",
+    "retrieved_task": "7bba995a2311b59d5dc33deee5a1721f9049e63e7d2f1b05fd7e7a7d33931f61"
+   }
+  },
+  {
+   "task": "train/pick_cool_then_place_in_recep-Potato-None-DiningTable-19/trial_T20190908_010036_401629",
+   "goal": "put a cool potato in diningtable",
+   "sources": [
+    "train/pick_cool_then_place_in_recep-Potato-None-GarbageCan-2/trial_T20190908_101621_422961",
+    "train/pick_heat_then_place_in_recep-Potato-None-DiningTable-16/trial_T20190908_015247_818796"
+   ],
+   "placebo_block": 9,
+   "block_sha256": {
+    "placebo": "392ee8a419785688d07bee1e4198b4d4f6b326646a976101acef97c35089f444",
+    "retrieved_task": "960a62b90342e3ed198e8a09ec1aa3236f624480f133c8d72be1d2019ac88f56"
+   },
+   "memory_tokens": {
+    "none": 0,
+    "placebo": 921,
+    "retrieved_task": 920
+   },
+   "step0_sha256": {
+    "none": "cf7018881847da21b496c4cdb06d5506767bbb3861f7add5b17bf840995bcf43",
+    "placebo": "0c10ab5c09b4f9f39c9ff1a7c71965d36bdb5e2a4dc130801362dc07a3dcb959",
+    "retrieved_task": "7f008084607b5843a55945157ac2e0ac368c0a980f654c3fbc6938aab22067d1"
+   }
+  },
+  {
+   "task": "train/pick_cool_then_place_in_recep-Tomato-None-GarbageCan-15/trial_T20190907_082856_431960",
+   "goal": "cool some tomato and put it in garbagecan",
+   "sources": [
+    "train/pick_cool_then_place_in_recep-Potato-None-GarbageCan-6/trial_T20190907_164308_014097",
+    "train/pick_cool_then_place_in_recep-Lettuce-None-GarbageCan-17/trial_T20190907_114546_602779"
+   ],
+   "placebo_block": 14,
+   "block_sha256": {
+    "placebo": "eb98141020a387283a3852c04568051e293c2f87a6c2de7665d3770e4aefcec6",
+    "retrieved_task": "e98f600f94fd3c3ac6a8df65b42d1fa58ffaf98da2529f9ebca5726c5be24f5c"
+   },
+   "memory_tokens": {
+    "none": 0,
+    "placebo": 772,
+    "retrieved_task": 773
+   },
+   "step0_sha256": {
+    "none": "7ca1fd579c399a4634f8f0ecbb666f3b7300d0210eef00bb01b3d3747c050ebb",
+    "placebo": "aee556bfebcab594e99156cfcfac7612f0000b75b5cc16fbaa7dafe9f815df75",
+    "retrieved_task": "96ce4cb024f09088917578e3670748bd26fd4051a0d185d7fde2e6809d7279d0"
+   }
+  },
+  {
+   "task": "train/pick_cool_then_place_in_recep-WineBottle-None-Cabinet-16/trial_T20190907_084141_322809",
+   "goal": "cool some winebottle and put it in cabinet",
+   "sources": [
+    "train/pick_cool_then_place_in_recep-WineBottle-None-Cabinet-17/trial_T20190907_064240_113879",
+    "train/pick_cool_then_place_in_recep-Pot-None-Cabinet-5/trial_T20190906_235356_747730"
+   ],
+   "placebo_block": 17,
+   "block_sha256": {
+    "placebo": "a633c8899e3e96d117a0d636f37b97da09414fb68ccd7eae2991209c830b98ca",
+    "retrieved_task": "a53ad6aa622100f7a4a5a4067961fa1c95d90a5db408b036cef3a7d64ac304de"
+   },
+   "memory_tokens": {
+    "none": 0,
+    "placebo": 865,
+    "retrieved_task": 865
+   },
+   "step0_sha256": {
+    "none": "194e77dec82b47224b8b397b2e846a6df0cf75a4b296e1b13f7699ef36fdbcfe",
+    "placebo": "aa8ca5fc01d8a64bd4e407e446dc79e1a2edcb0c2da5645ace1054ec61c05dae",
+    "retrieved_task": "68b2c2e2c480d2bbe34441d35617170b68612c2e28efa03976613b05c09f5e9f"
+   }
+  },
+  {
+   "task": "train/pick_heat_then_place_in_recep-Cup-None-CounterTop-13/trial_T20190907_013610_766116",
+   "goal": "heat some cup and put it in countertop",
+   "sources": [
+    "train/pick_heat_then_place_in_recep-Cup-None-Shelf-1/trial_T20190906_230209_175441",
+    "train/pick_heat_then_place_in_recep-Cup-None-SideTable-28/trial_T20190907_165203_052598"
+   ],
+   "placebo_block": 18,
+   "block_sha256": {
+    "placebo": "dda86bd55f8dbd237bc187fc0a1944c487f9ebac09cf267cb75f326cc2440e0d",
+    "retrieved_task": "0aca3bfc886d6b788172d6c39f71a5b90bdc42fcd66284b099ef6236f5826f4d"
+   },
+   "memory_tokens": {
+    "none": 0,
+    "placebo": 873,
+    "retrieved_task": 870
+   },
+   "step0_sha256": {
+    "none": "f000c3c150916967c3901efe9f837dba0df34ae468445d1743f13703463a2f73",
+    "placebo": "f3b9c89fa33f602899fc4e49a1e83613c8ab85dc9193780c6c4ce367ae06a083",
+    "retrieved_task": "007930e7bec881afe203db7a466dd601186a21152595ea2ae9633ab8a7e5403b"
+   }
+  },
+  {
+   "task": "train/pick_heat_then_place_in_recep-Egg-None-CounterTop-2/trial_T20190908_122832_412609",
+   "goal": "heat some egg and put it in countertop",
+   "sources": [
+    "train/pick_heat_then_place_in_recep-Egg-None-GarbageCan-8/trial_T20190909_120700_524631",
+    "train/pick_heat_then_place_in_recep-Egg-None-GarbageCan-12/trial_T20190908_181854_326947"
+   ],
+   "placebo_block": 19,
+   "block_sha256": {
+    "placebo": "441c2f21da533464dd142e95f9332d08c985d0b49a5c0c2290e85a3f67f82614",
+    "retrieved_task": "a3849b9283c5b43cde7e9eb9415061600cc9db7e5571b6e0e1a2f6aeb6f44a4f"
+   },
+   "memory_tokens": {
+    "none": 0,
+    "placebo": 823,
+    "retrieved_task": 822
+   },
+   "step0_sha256": {
+    "none": "005ee9eecc6638d97817a75bb63f9a5bafba2212f2d675584035e0c5e4c1512b",
+    "placebo": "c30131a19da064b781a4b37eb06a85cf9214013fa3fce80e430df3e1dca2b41e",
+    "retrieved_task": "0f2075b3289301685fc9a873a2cc44cb878937f1c3b3973a561bf0a259b11d15"
+   }
+  },
+  {
+   "task": "train/pick_heat_then_place_in_recep-Potato-None-CounterTop-15/trial_T20190908_231554_091340",
+   "goal": "heat some potato and put it in countertop",
+   "sources": [
+    "train/pick_cool_then_place_in_recep-Potato-None-CounterTop-30/trial_T20190908_111718_406246",
+    "train/pick_heat_then_place_in_recep-Apple-None-CounterTop-30/trial_T20190908_103606_028358"
+   ],
+   "placebo_block": 4,
+   "block_sha256": {
+    "placebo": "183d23bf792e75e4d69d4741c69a7fe4b3cbd46fae143878563b3f7c9a8a34be",
+    "retrieved_task": "b7c751086cb5977d4477bef97b9ed577b3103e98c51961cba47615df298026db"
+   },
+   "memory_tokens": {
+    "none": 0,
+    "placebo": 848,
+    "retrieved_task": 846
+   },
+   "step0_sha256": {
+    "none": "8242188b3448f132141c2d8998ec3846dfbc6fc02f93a9a110ad9b6e25581b3f",
+    "placebo": "9ed3a916b98575a04413b8d904a0bc1f816ae7300e9d9601b92f92f547c4d74c",
+    "retrieved_task": "10575588d00f0495b31af34835c83d7c1682634f3284d0961ebd5613bf5f32d0"
+   }
+  },
+  {
+   "task": "train/pick_heat_then_place_in_recep-Potato-None-Fridge-16/trial_T20190907_210901_310933",
+   "goal": "heat some potato and put it in fridge",
+   "sources": [
+    "train/pick_heat_then_place_in_recep-Potato-None-Fridge-6/trial_T20190907_125528_464872",
+    "train/pick_heat_then_place_in_recep-Potato-None-SideTable-3/trial_T20190909_025547_305753"
+   ],
+   "placebo_block": 13,
+   "block_sha256": {
+    "placebo": "b251e532e3ece04d4013bedeab8502d47c25f9f02c3d39181604f74802bfcd79",
+    "retrieved_task": "01012fe4899b1205c3f86a838ea0fdeca0f598b286a72d86368d7271258cecaf"
+   },
+   "memory_tokens": {
+    "none": 0,
+    "placebo": 881,
+    "retrieved_task": 878
+   },
+   "step0_sha256": {
+    "none": "abd4bc50c17e0c6ed3951d3a948beeda66aed8f9d5db85644a7116177963e678",
+    "placebo": "0a2ad160b26744efd4aed589e062f2dba987b2dff1da15edf2638f0fe75a2a66",
+    "retrieved_task": "30af182852aae8d98a10fb358f28d0c0fcc6c1d990a0b40370bb1c9b31a3d012"
+   }
+  },
+  {
+   "task": "train/pick_heat_then_place_in_recep-Potato-None-GarbageCan-14/trial_T20190909_114015_210188",
+   "goal": "heat some potato and put it in garbagecan",
+   "sources": [
+    "train/pick_heat_then_place_in_recep-Potato-None-GarbageCan-12/trial_T20190910_225228_723273",
+    "train/pick_heat_then_place_in_recep-Bread-None-GarbageCan-15/trial_T20190906_230203_099939"
+   ],
+   "placebo_block": 12,
+   "block_sha256": {
+    "placebo": "c558915863a33f124185a1d20f3c75e00fa040690aef5484ae90fb1480173f4b",
+    "retrieved_task": "8d99a9a639bdfc1f2ded36d482226fda6643ba53df0bc1c0f6b118c4d7736768"
+   },
+   "memory_tokens": {
+    "none": 0,
+    "placebo": 815,
+    "retrieved_task": 816
+   },
+   "step0_sha256": {
+    "none": "0efc5f365ed0bdaf677d625b0b3acaabc1906ff46ba9fba558b5bc286029478c",
+    "placebo": "59ee9e93beea276dcc7ee0b83b39ab9fac0ad4c84ea2b3d5e1d4c37ea9a67e2b",
+    "retrieved_task": "e46c6c102383707604688b65e125c782ea88126993c104f25da6d352a74a1c83"
+   }
+  },
+  {
+   "task": "train/pick_heat_then_place_in_recep-Tomato-None-CounterTop-26/trial_T20190907_005525_499114",
+   "goal": "heat some tomato and put it in countertop",
+   "sources": [
+    "train/pick_heat_then_place_in_recep-Plate-None-CounterTop-7/trial_T20190909_100747_111240",
+    "train/pick_heat_then_place_in_recep-Tomato-None-GarbageCan-2/trial_T20190908_111801_490050"
+   ],
+   "placebo_block": 13,
+   "block_sha256": {
+    "placebo": "b251e532e3ece04d4013bedeab8502d47c25f9f02c3d39181604f74802bfcd79",
+    "retrieved_task": "e095a1b0ef71edc8d213b67919e72259227229f06eacc6b0b1120ecb027589ab"
+   },
+   "memory_tokens": {
+    "none": 0,
+    "placebo": 881,
+    "retrieved_task": 877
+   },
+   "step0_sha256": {
+    "none": "0dd77ef337a5d261b73f5f1dd6f2e35e29ad52518dc20c6687930b8dfc07b67d",
+    "placebo": "46a2bda258dab6b0e5e41060f7a448856d135f92a8a6597cbd009de6be4307e8",
+    "retrieved_task": "92209080fb9972d83446512d28d7171f5b390b28b509a5439f4af240266f7c1f"
+   }
+  },
+  {
+   "task": "train/pick_heat_then_place_in_recep-Tomato-None-SideTable-21/trial_T20190909_012146_287700",
+   "goal": "put a hot tomato in sidetable",
+   "sources": [
+    "train/pick_heat_then_place_in_recep-Tomato-None-SideTable-3/trial_T20190907_140821_716243",
+    "train/pick_heat_then_place_in_recep-Tomato-None-GarbageCan-16/trial_T20190906_171701_034036"
+   ],
+   "placebo_block": 19,
+   "block_sha256": {
+    "placebo": "441c2f21da533464dd142e95f9332d08c985d0b49a5c0c2290e85a3f67f82614",
+    "retrieved_task": "e3dbc1e43c216aaf18ea400a6d5c3b0ccac32fd378e36cf4c69c8b04d374dd39"
+   },
+   "memory_tokens": {
+    "none": 0,
+    "placebo": 823,
+    "retrieved_task": 826
+   },
+   "step0_sha256": {
+    "none": "8c5471a51be3f3fe9ba5250577bdaa2d7c04ac296fe296af1de79c86ad8ab4d5",
+    "placebo": "3dda256834d381907697158133f46600cb67a4cbbd94d01ed82b4f8bc15434c8",
+    "retrieved_task": "c627d729cba316713c3750c62d80f26218673b4d8f9eba31e41af119fb0d5618"
+   }
+  },
+  {
+   "task": "train/pick_heat_then_place_in_recep-Tomato-None-SideTable-28/trial_T20190908_031531_364896",
+   "goal": "heat some tomato and put it in sidetable",
+   "sources": [
+    "train/pick_heat_then_place_in_recep-Tomato-None-DiningTable-24/trial_T20190907_072944_373627",
+    "train/pick_heat_then_place_in_recep-Potato-None-SideTable-3/trial_T20190909_025547_305753"
+   ],
+   "placebo_block": 20,
+   "block_sha256": {
+    "placebo": "744743c1e7b12d503947c7a53d89e03c854dd5d3b5647097b4f21631243a03c3",
+    "retrieved_task": "f67c5a7fc7232ed4ad3ef823b997ef88523b16bb968adf0f79fe2681835afc97"
+   },
+   "memory_tokens": {
+    "none": 0,
+    "placebo": 931,
+    "retrieved_task": 928
+   },
+   "step0_sha256": {
+    "none": "172afe575b7d1c24abc4fe98741dfd0d4e1225419341b83f6c84d1b3b1e535b2",
+    "placebo": "a441c4f6340870a9fa004f4a3afef56fd1a308a8d1b5349268377fd94f1cf382",
+    "retrieved_task": "b8577da0ab0c9b2a57615beb10435f0988e1e5c5e0be7c5ea61cb8a295083e64"
+   }
+  },
+  {
+   "task": "train/pick_two_obj_and_place-AlarmClock-None-Desk-307/trial_T20190907_013719_752378",
+   "goal": "put two alarmclock in desk",
+   "sources": [
+    "train/pick_two_obj_and_place-AlarmClock-None-Desk-313/trial_T20190909_054612_605208",
+    "train/pick_two_obj_and_place-Pencil-None-Desk-303/trial_T20190908_220248_075224"
+   ],
+   "placebo_block": 21,
+   "block_sha256": {
+    "placebo": "a08b82e1ee3dbd71a271bcdf06674475fe13cf888c26b6e162c79d83d0ffbe28",
+    "retrieved_task": "f97cf02a4e957ea651cffb1d3a37ff46bac44a4ce2ff291dfa9128c21dd0beb2"
+   },
+   "memory_tokens": {
+    "none": 0,
+    "placebo": 1046,
+    "retrieved_task": 1047
+   },
+   "step0_sha256": {
+    "none": "5a3e1e08a86165cf9d4a2ce2c77aa7e73336e10fcf9efa8a349794b7c619b294",
+    "placebo": "01e27f5eb6ed9613a0e3feeb11a36f6a6099ba8558bcaa5a4b179914a6d38571",
+    "retrieved_task": "c4aa930c49f53cacc819b28f4a34951ab7051c892c53d1c55fb121a0a730f2fb"
+   }
+  },
+  {
+   "task": "train/pick_two_obj_and_place-Book-None-Drawer-307/trial_T20190909_111455_006363",
+   "goal": "put two book in drawer",
+   "sources": [
+    "train/pick_two_obj_and_place-PepperShaker-None-Drawer-15/trial_T20190909_022741_011150",
+    "train/pick_two_obj_and_place-CellPhone-None-Drawer-318/trial_T20190910_054705_146286"
+   ],
+   "placebo_block": 6,
+   "block_sha256": {
+    "placebo": "93956cec1c7dc2a0607e2633928e46e1cb65092d509dc980fa34e1c42e8c9762",
+    "retrieved_task": "626848f0251c09083595946d21f848ab92dd4af1fc0a6fd4c97b943dc1bb0272"
+   },
+   "memory_tokens": {
+    "none": 0,
+    "placebo": 1021,
+    "retrieved_task": 1024
+   },
+   "step0_sha256": {
+    "none": "8e36b3496ec7cf0701cb613dd520b5ec4da524dc719cc1c59c29aed38526e55e",
+    "placebo": "72f8e82b0d3c272602a5622cc6ae544a652b3e2f07d362c83b371e6c0fb4bcf8",
+    "retrieved_task": "fb22e18e97329eed6cfc926de18e7c6340f3a6f59b7ec9041e96c096bda10305"
+   }
+  },
+  {
+   "task": "train/pick_two_obj_and_place-Bowl-None-Desk-327/trial_T20190908_040715_288858",
+   "goal": "find two bowl and put them in desk",
+   "sources": [
+    "train/pick_two_obj_and_place-Pencil-None-Desk-314/trial_T20190907_044915_976409",
+    "train/pick_two_obj_and_place-Pencil-None-Desk-303/trial_T20190908_220248_075224"
+   ],
+   "placebo_block": 22,
+   "block_sha256": {
+    "placebo": "49ce7354b4ac4ab062f588a304a290e45f27d94043106e58566420ed8d0c32f5",
+    "retrieved_task": "ba2b8381cef3a589a9dc2e3539e933820d751e0cc636a109ada9614fd469979f"
+   },
+   "memory_tokens": {
+    "none": 0,
+    "placebo": 1053,
+    "retrieved_task": 1051
+   },
+   "step0_sha256": {
+    "none": "cc77e54b95d8ace00d2edc13d5af1ca041dbb56954ae1b7a12d682362edb09f9",
+    "placebo": "f326c6869d4d36f77e0c5597c02550f3d91b54252dc57a8e09515d79248af123",
+    "retrieved_task": "a0fa52ae2575f0baa21121895e7d876c38c396924c1845fa402f655121c1620a"
+   }
+  },
+  {
+   "task": "train/pick_two_obj_and_place-Candle-None-Toilet-417/trial_T20190907_182659_461774",
+   "goal": "put two candle in toilet",
+   "sources": [
+    "train/pick_and_place_simple-Candle-None-Toilet-418/trial_T20190907_185015_671728",
+    "train/pick_two_obj_and_place-Candle-None-Cabinet-406/trial_T20190908_165628_335781"
+   ],
+   "placebo_block": 23,
+   "block_sha256": {
+    "placebo": "446db6a846d4a04e5740b7593c1ae9cd7cb2fa694b49918c8dc59c7980055290",
+    "retrieved_task": "032b52efc82a7a8b261f511c8b61c569d11d444bf3feb79c2b4fd9df656fa549"
+   },
+   "memory_tokens": {
+    "none": 0,
+    "placebo": 855,
+    "retrieved_task": 855
+   },
+   "step0_sha256": {
+    "none": "54c9c1c741746ce5b729083b620d8df0315de8f800f1080129b74003362965f4",
+    "placebo": "33290bb213b0e279fdca23531e12396cc952dabdfd947fa15c3896cea85c4041",
+    "retrieved_task": "f89a9a1dc0023407b2a33e0b1f212629d026dbb853f413db5eef83c5e456ff75"
+   }
+  },
+  {
+   "task": "train/pick_two_obj_and_place-RemoteControl-None-ArmChair-224/trial_T20190908_140940_290533",
+   "goal": "put two remotecontrol in armchair",
+   "sources": [
+    "train/pick_two_obj_and_place-RemoteControl-None-ArmChair-230/trial_T20190907_195543_135937",
+    "train/pick_two_obj_and_place-RemoteControl-None-ArmChair-220/trial_T20190906_190318_357577"
+   ],
+   "placebo_block": 24,
+   "block_sha256": {
+    "placebo": "66b28d64244ad347ef35e13a58128f9d9caf05fc69d9c8cf7a8935e2e8efa061",
+    "retrieved_task": "dd06ad95c023aa73b638a74ee0a0b5fa0335feaa795dd68148aac6787058ece5"
+   },
+   "memory_tokens": {
+    "none": 0,
+    "placebo": 997,
+    "retrieved_task": 997
+   },
+   "step0_sha256": {
+    "none": "448fec24bb236b9dc286e58abdf5a0cd37ec5bd7519325fd990e035fa1d7b310",
+    "placebo": "0ef04991152d93fc386e80e11bdd2ac3f05c146910d1ef83c716b380b7bf99b2",
+    "retrieved_task": "6dd881389d90fb079b00267c3cedb5d2cd13a4c1fcb401c2919b12e3e656ad37"
+   }
+  },
+  {
+   "task": "train/pick_two_obj_and_place-SoapBar-None-Toilet-412/trial_T20190908_071724_491033",
+   "goal": "put two soapbar in toilet",
+   "sources": [
+    "train/pick_clean_then_place_in_recep-SoapBar-None-Toilet-408/trial_T20190908_122434_336174",
+    "train/pick_clean_then_place_in_recep-SoapBar-None-Toilet-422/trial_T20190908_204626_280695"
+   ],
+   "placebo_block": 19,
+   "block_sha256": {
+    "placebo": "441c2f21da533464dd142e95f9332d08c985d0b49a5c0c2290e85a3f67f82614",
+    "retrieved_task": "18068f3e38544665442e1cba6a7e9b9d183300b3ec5c9a0c3269cc2e1522e7eb"
+   },
+   "memory_tokens": {
+    "none": 0,
+    "placebo": 823,
+    "retrieved_task": 826
+   },
+   "step0_sha256": {
+    "none": "9ac7f9815b5af698f7d90856fd844862d92e957eb808457d5623bb66769d5e00",
+    "placebo": "57c1f449ef4dff9b0b941c28a7461edc9ae3161b268e2116298a3eb0eb3d77a2",
+    "retrieved_task": "cd6571843cd18fad8ac934d8cec8f803c68e1e0090bfb8d6baf0cc250d73c07c"
+   }
+  },
+  {
+   "task": "train/pick_two_obj_and_place-SprayBottle-None-Cabinet-407/trial_T20190907_144622_713062",
+   "goal": "put two spraybottle in cabinet",
+   "sources": [
+    "train/pick_two_obj_and_place-SprayBottle-None-Cabinet-417/trial_T20190909_112634_915921",
+    "train/pick_two_obj_and_place-Kettle-None-Cabinet-3/trial_T20190908_121954_912027"
+   ],
+   "placebo_block": 25,
+   "block_sha256": {
+    "placebo": "2e28c38ca2a6bb0e97ae1e2986ae96c4a9b0af4c9daf5f45438cfb7ab4113509",
+    "retrieved_task": "b83c0f52e95868b8c47d944ff180bae0358dcf837c0584fcb050fb36c7ae535a"
+   },
+   "memory_tokens": {
+    "none": 0,
+    "placebo": 1036,
+    "retrieved_task": 1033
+   },
+   "step0_sha256": {
+    "none": "3cb21f1dad9e84f7647770de70c6fa1b916bca62787f9ae191ec58d3fbe3d1a6",
+    "placebo": "3aede129d1794488fa367893c37c5f47604b22c829abd8dacfcee261707e9e1c",
+    "retrieved_task": "dc903eaa9e489ffe2d67947ffb06116b99d100194c84389e36917a0a70ae50ff"
+   }
+  },
+  {
+   "task": "train/pick_two_obj_and_place-SprayBottle-None-GarbageCan-423/trial_T20190909_012941_820281",
+   "goal": "put two spraybottle in garbagecan",
+   "sources": [
+    "train/pick_two_obj_and_place-SprayBottle-None-GarbageCan-413/trial_T20190912_044047_465184",
+    "train/pick_two_obj_and_place-SprayBottle-None-GarbageCan-418/trial_T20190909_071739_357749"
+   ],
+   "placebo_block": 6,
+   "block_sha256": {
+    "placebo": "93956cec1c7dc2a0607e2633928e46e1cb65092d509dc980fa34e1c42e8c9762",
+    "retrieved_task": "7a7e3ad32cd9e3ca42b756ad0c61c7a14c45a63f77f6b7f4dc26fff91d05f237"
+   },
+   "memory_tokens": {
+    "none": 0,
+    "placebo": 1021,
+    "retrieved_task": 1021
+   },
+   "step0_sha256": {
+    "none": "1ee581cd7a2db0480d46a53efd35b307ed7a4755405a932bea2cff8b370b0360",
+    "placebo": "a2ec3804660964372ff258e66ec9f39a45eead55331cb0756892043bf630826f",
+    "retrieved_task": "1f762d3569aada4d75676f24bf50a5852e817b84ba915281bc0f861098882508"
+   }
+  }
+ ],
+ "placebo_blocks": [
+  "Retrieved Item 0:\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\n\nRetrieved Item 1:\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.",
+  "Retrieved Item 0:\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\n\nRetrieved Item 1:\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.",
+  "Retrieved Item 0:\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\n\nRetrieved Item 1:\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.",
+  "Retrieved Item 0:\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\n\nRetrieved Item 1:\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.",
+  "Retrieved Item 0:\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\n\nRetrieved Item 1:\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.",
+  "Retrieved Item 0:\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\n\nRetrieved Item 1:\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.",
+  "Retrieved Item 0:\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\n\nRetrieved Item 1:\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.",
+  "Retrieved Item 0:\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\n\nRetrieved Item 1:\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.",
+  "Retrieved Item 0:\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\n\nRetrieved Item 1:\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.",
+  "Retrieved Item 0:\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\n\nRetrieved Item 1:\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.",
+  "Retrieved Item 0:\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\n\nRetrieved Item 1:\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.",
+  "Retrieved Item 0:\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\n\nRetrieved Item 1:\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.",
+  "Retrieved Item 0:\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\n\nRetrieved Item 1:\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.",
+  "Retrieved Item 0:\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\n\nRetrieved Item 1:\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.",
+  "Retrieved Item 0:\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\n\nRetrieved Item 1:\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.",
+  "Retrieved Item 0:\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\n\nRetrieved Item 1:\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.",
+  "Retrieved Item 0:\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\n\nRetrieved Item 1:\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.",
+  "Retrieved Item 0:\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\n\nRetrieved Item 1:\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.",
+  "Retrieved Item 0:\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\n\nRetrieved Item 1:\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.",
+  "Retrieved Item 0:\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\n\nRetrieved Item 1:\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.",
+  "Retrieved Item 0:\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\n\nRetrieved Item 1:\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.",
+  "Retrieved Item 0:\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\n\nRetrieved Item 1:\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.",
+  "Retrieved Item 0:\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\n\nRetrieved Item 1:\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.",
+  "Retrieved Item 0:\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\n\nRetrieved Item 1:\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.",
+  "Retrieved Item 0:\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\n\nRetrieved Item 1:\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.",
+  "Retrieved Item 0:\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\n\nRetrieved Item 1:\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only.\nThis line is a placeholder and carries no information.\nNothing is recorded in this slot.\nThe text here is neutral filler of fixed wording.\nNo experience is stored at this position.\nThis entry is intentionally left without content.\nPlaceholder text continues on the next line.\nThere is nothing to learn from this line.\nThis slot holds filler only."
+ ]
+}

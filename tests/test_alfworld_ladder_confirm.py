@@ -45,6 +45,11 @@ def test_no_game_of_the_list_is_named_in_another_list_of_the_tools():
     for p in LADDER.rglob("*"):
         if p.suffix in (".json", ".jsonl", ".csv", ".txt") and not p.name.startswith("confirm_"):
             text = p.read_text(encoding="utf-8")
+            if p.name == "failure_notes.json":                         # it says from which lost games its notes come
+                notes = json.loads(text)
+                sources = [n.pop("source_game") for n in notes]
+                assert len(sources) == 4 and set(sources) <= set(C.units())
+                text = json.dumps(notes)
             assert not [n for n in names if n in text], p
 
 

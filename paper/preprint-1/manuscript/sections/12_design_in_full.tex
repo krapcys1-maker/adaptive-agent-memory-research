@@ -89,6 +89,8 @@ package counts the accepted steps whose kept text has no \texttt{<think>} tag, a
 \ev{TCB/nothink} of them (\ev{TCB/answers} API answers; the others were empty and asked again). How much hidden
 reasoning the model used in TextCraft is therefore not measured. Exact settings are in the \texttt{arms} and
 \texttt{domain\_params} fields of each package's \texttt{program} object.
+In ALFWorld the prompt of each step lists the observations and actions of up to 50 earlier steps, but not the reasoning that the
+agent wrote in those steps.
 
 \paragraph{How the Haiku ALFWorld instrument was chosen.} A ceiling pilot (ANT-CEIL-2,
 \repo{data/lab/ant-ceil-1/README.md}) found that Haiku without memory solved most of 52 development games within 50

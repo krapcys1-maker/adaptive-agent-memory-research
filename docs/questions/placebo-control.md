@@ -1,13 +1,15 @@
 ---
 title: "Why does an agent memory benchmark need a placebo control?"
-description: "Adding neutral filler text changed an agent's success rate by -10 to +13 points. What a length-matched placebo can and cannot tell about memory."
+description: "Neutral filler text went with up to 10 points fewer solved tasks in our studies. What a length-matched placebo can and cannot tell about memory."
 ---
 # Why does an agent memory benchmark need a placebo control?
 
 [Project home](../../README.md) · [All questions](README.md) · [Start here](../../START_HERE.md)
 
 **Short answer: because adding a block to the prompt can change an agent's results even when the block says nothing
-useful.** In our studies, adding neutral filler went with anything from −10.0 to +13.0 percentage points of solved tasks. A test that
+useful.** In four of the studies below, adding neutral filler went with changes of −10.0 to +0.7 percentage
+points of solved tasks. The other two showed gains (+8.0 and +13.0), but they failed our check of answer format, so part
+of that gain can be a fault of the test. A test that
 compares "with memory" only with "without memory" mixes that effect with the value of the memory.
 
 ## What a placebo is here

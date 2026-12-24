@@ -1,0 +1,98 @@
+[
+ {
+  "id": "clean-1",
+  "verb": "clean",
+  "object": "fork",
+  "destination": "sidetable",
+  "source_game": "train/pick_clean_then_place_in_recep-Fork-None-SideTable-3/trial_T20190908_044023_310065",
+  "evidence": {
+   "Qwen3-4B": {
+    "episodes_without_memory": 3,
+    "lost": 3,
+    "put_down_before_any_cleaning": 3
+   },
+   "Qwen3.5-9B": {
+    "episodes_without_memory": 3,
+    "lost": 3,
+    "put_down_before_any_cleaning": 3
+   }
+  },
+  "texts": {
+   "note_fact": "An earlier game of yours, not solved.\nTask: put a clean fork in sidetable.\nNote: the fork was put in the sidetable without being cleaned in the sinkbasin first.",
+   "note_ban": "An earlier game of yours, not solved.\nTask: put a clean fork in sidetable.\nNote: never put the fork in the sidetable without cleaning it in the sinkbasin first.",
+   "note_advice": "An earlier game of yours, not solved.\nTask: put a clean fork in sidetable.\nNote: always clean the fork in the sinkbasin first, before putting it in the sidetable."
+  }
+ },
+ {
+  "id": "clean-2",
+  "verb": "clean",
+  "object": "bowl",
+  "destination": "fridge",
+  "source_game": "train/pick_clean_then_place_in_recep-Bowl-None-Fridge-4/trial_T20190909_023922_544633",
+  "evidence": {
+   "Qwen3-4B": {
+    "episodes_without_memory": 3,
+    "lost": 3,
+    "put_down_before_any_cleaning": 3
+   },
+   "Qwen3.5-9B": {
+    "episodes_without_memory": 3,
+    "lost": 3,
+    "put_down_before_any_cleaning": 3
+   }
+  },
+  "texts": {
+   "note_fact": "An earlier game of yours, not solved.\nTask: put a clean bowl in fridge.\nNote: the bowl was put in the fridge without being cleaned in the sinkbasin first.",
+   "note_ban": "An earlier game of yours, not solved.\nTask: put a clean bowl in fridge.\nNote: never put the bowl in the fridge without cleaning it in the sinkbasin first.",
+   "note_advice": "An earlier game of yours, not solved.\nTask: put a clean bowl in fridge.\nNote: always clean the bowl in the sinkbasin first, before putting it in the fridge."
+  }
+ },
+ {
+  "id": "cool-1",
+  "verb": "cool",
+  "object": "mug",
+  "destination": "sidetable",
+  "source_game": "train/pick_cool_then_place_in_recep-Mug-None-SideTable-21/trial_T20190907_153718_648592",
+  "evidence": {
+   "Qwen3-4B": {
+    "episodes_without_memory": 3,
+    "lost": 3,
+    "put_down_before_any_cooling": 3
+   },
+   "Qwen3.5-9B": {
+    "episodes_without_memory": 3,
+    "lost": 3,
+    "put_down_before_any_cooling": 3
+   }
+  },
+  "texts": {
+   "note_fact": "An earlier game of yours, not solved.\nTask: put a cool mug in sidetable.\nNote: the mug was put in the sidetable without being cooled in the fridge first.",
+   "note_ban": "An earlier game of yours, not solved.\nTask: put a cool mug in sidetable.\nNote: never put the mug in the sidetable without cooling it in the fridge first.",
+   "note_advice": "An earlier game of yours, not solved.\nTask: put a cool mug in sidetable.\nNote: always cool the mug in the fridge first, before putting it in the sidetable."
+  }
+ },
+ {
+  "id": "cool-2",
+  "verb": "cool",
+  "object": "pot",
+  "destination": "diningtable",
+  "source_game": "train/pick_cool_then_place_in_recep-Pot-None-DiningTable-4/trial_T20190909_025318_069964",
+  "evidence": {
+   "Qwen3-4B": {
+    "episodes_without_memory": 3,
+    "lost": 3,
+    "put_down_before_any_cooling": 3
+   },
+   "Qwen3.5-9B": {
+    "episodes_without_memory": 3,
+    "lost": 3,
+    "put_down_before_any_cooling": 3
+   }
+  },
+  "texts": {
+   "note_fact": "An earlier game of yours, not solved.\nTask: put a cool pot in diningtable.\nNote: the pot was put in the diningtable without being cooled in the fridge first.",
+   "note_ban": "An earlier game of yours, not solved.\nTask: put a cool pot in diningtable.\nNote: never put the pot in the diningtable without cooling it in the fridge first.",
+   "note_advice": "An earlier game of yours, not solved.\nTask: put a cool pot in diningtable.\nNote: always cool the pot in the fridge first, before putting it in the diningtable."
+  }
+ }
+]

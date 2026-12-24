@@ -219,6 +219,27 @@ The frozen prediction ("examples add most over the rule in cooling and heating")
 random examples of the same type already give 79% of it. Over the whole game of 50 steps the rule is ahead of the examples for Qwen3-4B, so examples speed games up within 20 steps; they are not shown to be needed. Where neither shown example starts in the right kind of place, the lead over random examples disappears. Hypothesis: an example teaches the place. It is not shown causally here; the test that decides it gives the same game an example with the right place and an example with a wrong place (see also the independent audit in [#465](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/465)). The verdicts are about these 134 games, not about new rooms in general.
 `tests/test_alfworld_ladder_unseen.py` (CPU only) uses invented games.
 
+## Does the wording of the goal cause failures, and does memory help more there?
+
+ALFWorld states the same kind of task as "clean some mug and put it in cabinet" or as "put a clean mug in cabinet". In our
+285-game confirmation most of the extra wins with walkthroughs came from games of the second kind. `src/wording_agent.py`
+plays the 137 games that need cleaning, heating or cooling in both wordings. The claims, the sentences we may write and the
+rule for stopping are fixed before the first game: [`WORDING_PLAN.md`](WORDING_PLAN.md). Played on 22 and 23 December 2026.
+[Result](../../../data/lab/alfworld-goal-wording-137/README.md): all claims confirmed on both models. Without memory
+Qwen3-4B won 60.6% of the plays with the named action and 11.9% with the adjective, Qwen3.5-9B 47.0% and 20.7% (50 steps); two
+walkthroughs add more points under the adjective, which starts lower and has more room to gain: of the games lost
+without memory they save (net) 10.5% and 52.8% under the named action, 45.0% and 69.3% under the adjective. For heating
+alone an effect of the wording without memory is not shown.
+`tests/test_alfworld_ladder_wording.py` (CPU only) uses invented games.
+
+## How should an agent write down a mistake: as a fact, a ban or advice? (planned)
+
+The same real mistake (an object put down without cleaning or cooling it) is shown in three forms of equal length, next to
+filler and to the card of steps, on 179 games that no study of ours has used. `src/failure_note_agent.py` plays them. The
+claims, the sentences we may write and the rule for stopping are fixed before the first game:
+[`FAILURE_NOTE_PLAN.md`](FAILURE_NOTE_PLAN.md). No game has been played yet.
+`tests/test_alfworld_ladder_failure_note.py` (CPU only) uses invented games.
+
 ## Is part of the gain a format effect? (#466)
 
 `src/repair_agent.py` runs `rule_agent.py`, unchanged and through `../guarded_run.py`, with a format repair: an answer
