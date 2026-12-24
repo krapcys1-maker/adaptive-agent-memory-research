@@ -1,13 +1,14 @@
-"""Two runs on notes that go out of date, with Qwen3-4B, for Appendix C: the first place visited and whole games (standard library).
+"""Three runs on notes that go out of date, with Qwen3-4B, for Appendix C: the first place visited, whole games, and the order of the notes (standard library).
 
-Called by build_evidence.py. Input: data/lab/alfworld-dated-notes-217-qwen3-4b/ and data/lab/alfworld-dated-notes-whole-games-180-qwen3-4b/.
-Each package's own check.py rebuilds its prompts, results and numbers.txt and stops on a difference; the build runs both, then
+Called by build_evidence.py. Input: data/lab/alfworld-dated-notes-217-qwen3-4b/, data/lab/alfworld-dated-notes-whole-games-180-qwen3-4b/ and data/lab/alfworld-note-order-180-qwen3-4b/.
+Each package's own check.py rebuilds its prompts, results and numbers.txt and stops on a difference; the build runs all three, then
 counts the shares used in the text once more with its own few lines and checks that they and the planned comparisons equal
 the packages' READMEs. The checks are written to derived/CHECKS-dated-notes.md, apart from those of the other runs; a failed
 one also goes to the build and fails it.
 """
 import contextlib
 import csv
+import gzip
 import importlib.util
 import io
 import json
@@ -16,12 +17,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 FIRST, WHOLE = "data/lab/alfworld-dated-notes-217-qwen3-4b", "data/lab/alfworld-dated-notes-whole-games-180-qwen3-4b"
+ORDER = "data/lab/alfworld-note-order-180-qwen3-4b"
 VERSIONS = {"none": "none", "undated_mixed": "undated", "dated_mixed": "dated", "current_only": "current"}
 
 
 def input_files():
     return [f"{FIRST}/{f}" for f in ("README.md", "check.py", "games.jsonl", "notes.jsonl", "numbers.txt", "per_play.csv")] + \
-           [f"{WHOLE}/{f}" for f in ("README.md", "check.py", "numbers.txt", "records.jsonl")]
+           [f"{WHOLE}/{f}" for f in ("README.md", "check.py", "numbers.txt", "records.jsonl")] + \
+           [f"{ORDER}/{f}" for f in ("README.md", "check.py", "numbers.txt", "plays.jsonl.gz")]
 
 
 def module(package, name):
@@ -73,6 +76,30 @@ def run(be):
         out[f"Dated/{key}/diff"], out[f"Dated/{key}/ci"] = be.f3(d[0] / 100), be.ci3([d[1] / 100, d[2] / 100])
         said.append(f"{d[0]:+.1f}{'**' if key != 'only' else ''} [{d[1]:.1f}, {d[2]:.1f}]" in text[package])
     be.check("dated notes: the planned comparisons used in the text equal the READMEs", all(said), str(said))
+    order = module(ORDER, "aamr_note_order_check")
+    loaded, readme = order.load(), " ".join((ROOT / ORDER / "README.md").read_text(encoding="utf-8").replace("\u2212", "-").split())
+    try:
+        order.check(*loaded)
+        ran = (ROOT / ORDER / "numbers.txt").read_text(encoding="utf-8") == order.numbers(*loaded[1:])
+    except SystemExit:
+        ran = False
+    be.check(f"dated notes: check.py of {ORDER.split('/')[-1]} rebuilds its results", ran, "check.py")
+    plays = [json.loads(x) for x in gzip.decompress((ROOT / ORDER / "plays.jsonl.gz").read_bytes()).decode("utf-8").splitlines()]
+    out["Dated/orderplays"], hit, game = f"{len(plays):,}".replace(",", "{,}"), {}, {}
+    for v, s in (("undated_oldest_first", "plain"), ("order_said_oldest_first", "said"), ("dated_oldest_first", "dated"), ("order_said_newest_first", "newest")):
+        cell = [r for r in plays if r["version"] == v]
+        hit[v] = 100 * sum(r["result"] == "current" for r in cell) / len(cell)
+        out[f"Dated/order/{s}"] = f"{hit[v]:.1f}"
+        for r in cell:
+            game[r["task"], v] = game.get((r["task"], v), 0) + (r["result"] == "current") / 2
+    names = ("no dates, oldest first", "no dates, oldest first, and it says so", "dates, oldest first", "no dates, newest first, and it says so")
+    be.check("dated notes: shares of the third run, counted from plays.jsonl.gz, equal the README",
+             len(plays) == 2880 and all(f"| {n} | {x:.1f}% |" in readme for n, x in zip(names, hit.values())), "; ".join(f"{k} {v:.1f}" for k, v in hit.items()))
+    diff = {t: game[t, "order_said_oldest_first"] - game[t, "undated_oldest_first"] for t, v in game if v == "undated_oldest_first"}
+    d, (low, high) = sum(diff.values()) / len(diff), order.interval(diff, 0.9875)
+    out["Dated/order/diff"], out["Dated/order/ci"] = be.f3(d), be.ci3([low, high])
+    be.check("dated notes: the planned comparison of the third run equals the README and is a difference by the plan",
+             f"**{100 * d:+.1f}** [{100 * low:.1f}, {100 * high:.1f}] | difference |" in readme and order.verdict(d, low, high) == "difference", f"{100 * d:+.1f} [{100 * low:.1f}, {100 * high:.1f}]")
     a, b = planned[whole.PLANNED[0][0]], planned[whole.PLANNED[1][0]]
     be.check("dated notes: readings of the plan (a difference; about the same)", a[1] > 0 and -10 <= b[1] < 0 < b[2] <= 10, "")
     return out
@@ -82,7 +109,7 @@ def build(be):
     """run(), with its checks in a file of their own; a failed check is passed on, so that the build fails."""
     checks = []
     out = run(types.SimpleNamespace(f3=be.f3, ci3=be.ci3, check=lambda name, ok, detail="": checks.append((name, bool(ok), detail))))
-    lines = ["# Checks of the two runs on dated notes", "", "Written by `scripts/dated_notes.py`; not counted in `CHECKS.md`.", "",
+    lines = ["# Checks of the three runs on dated notes", "", "Written by `scripts/dated_notes.py`; not counted in `CHECKS.md`.", "",
              f"{sum(ok for _, ok, _ in checks)} of {len(checks)} checks passed.", "", "| Passed | Check | Detail |", "|---|---|---|"]
     lines += [f"| {'yes' if ok else '**NO**'} | {name} | {detail} |" for name, ok, detail in checks]
     (ROOT / "paper/preprint-1/derived/CHECKS-dated-notes.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
