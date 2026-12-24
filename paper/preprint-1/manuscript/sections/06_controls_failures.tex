@@ -227,6 +227,16 @@ steps is not established (Section~\ref{sec:pending}), they also differ in family
 same games, bank and model. The tags read commands, not outcomes, and show where the failures moved between arms, not
 why [C36].
 
+The run on the wording of the goal (Section~\ref{sec:which}) points to one source of skipped transforms. It counted
+something close to this tag: episodes, won or lost, in which the object was put at the goal place before the game reported
+it cleaned, heated or cooled. Without memory this happened in \ev{WordFour/skipped/adj/none}\% (Qwen3-4B) and
+\ev{WordNine/skipped/adj/none}\% (Qwen3.5-9B) of the episodes when the goal did not name the action, against
+\ev{WordFour/skipped/named/none}\% and \ev{WordNine/skipped/named/none}\% when it did. With the action not named, the card
+brought it down to \ev{WordFour/skipped/adj/card}\% and \ev{WordNine/skipped/adj/card}\%, the walkthroughs to
+\ev{WordFour/skipped/adj/rt}\% and \ev{WordNine/skipped/adj/rt}\%. That the card removes most of them matches the tags
+above. That the walkthroughs leave more than the card holds there for both models, in RULE-V2 for Qwen3-4B only. Those
+are other games, and we did not count how the goals of RULE-V2 are worded [C42].
+
 The two-object tasks resisted every arm of RULE-V2 on Qwen3-4B (\ev{fail/20/two/min} to \ev{fail/20/two/max} of
 \ev{fail/20/two/n} games lost within 20 steps). In V5B, V6 and W2, whole walkthroughs scored below the placebo in the
 two-object task, with intervals spanning zero; the V6 arm with the actions only scored above it, also with an interval

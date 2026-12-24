@@ -59,7 +59,7 @@ appendix with those paragraphs. `06_controls_failures` stays whole, with updates
 | §5 Results, RQ5 (TextCraft) and ScienceWorld | Maintainer; #427 and #459 by @kangtegong. The paragraph on the ScienceWorld pilot on Qwen3-4B (#486, @kangtegong's study) was drafted by the maintainer and checked by @kangtegong (#274) | the text on #427 and #459 by the maintainer; the rest by no contributor yet | waiting for a reviewer | freeze | #452, #462, #481, #486 |
 | §5 Results, RQ6 | Maintainer; #357, #409, #403 on Qwen3.5-9B, #404 and #448 by @kangtegong | @kangtegong (H5, H6, H8); their own text by the maintainer | done | – | #344, #445, #458 |
 | §5 Results, confirmation on 285 games | Maintainer | no contributor yet | waiting for a reviewer | freeze | #456 |
-| §6 Control studies and failure analysis (PDF: 6, 7) | **@kangtegong leads.** Nobody else rewrites it in the meantime. The failure-tag paragraph is already theirs | @Yusyer174 (the passage on two B07 games, Y14) | in progress | 26 December | #274, #389 |
+| §6 Control studies and failure analysis (PDF: 6, 7) | **@kangtegong leads.** Nobody else rewrites it in the meantime. The failure-tag paragraph is already theirs | @Yusyer174 (the passage on two B07 games, Y14) | done | – | #274, #389, #488, #503, #514 |
 | §6, answer format | @kangtegong | Maintainer | merged | – | #466, #483, #488 |
 | §7 Discussion and limitations (PDF: 8, 9, 10) | Maintainer; parts by @kangtegong; W2 paragraph by @2018cx | @2018cx | done | – | #450, #458, #480, #481 |
 | §8 Reproducibility, ethics and AI disclosure (PDF: 11, 12) | Maintainer; note on #427 by @kangtegong | @kangtegong (H3; clean build on Linux) | waiting for a second clean build, taken by @jay23606 | freeze | #344, #345, #481 |
