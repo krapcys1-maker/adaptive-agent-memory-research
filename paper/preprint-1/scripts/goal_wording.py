@@ -21,14 +21,11 @@ PKG = "data/lab/alfworld-goal-wording-137"
 MODELS = {"Four": ("report-qwen3-4b.json", "Qwen3-4B"), "Nine": ("report-qwen35-9b.json", "Qwen3.5-9B")}
 WORDINGS = {"named action": "named", "adjective": "adj"}
 ARMS = {"none": "none", "placebo": "placebo", "type_rule": "card", "retrieved_task": "rt"}
-CLAIMS = ["wording", "more-none", "rt-none", "rt-placebo", "more-placebo"]  # the order of the plan
-DESCRIBED = {"named-rt-none": "retrieved_task - none, named action",
-             "named-rt-placebo": "retrieved_task - placebo, named action",
-             "card-wording": "named - adjective, type_rule",
-             "named-rt-card": "retrieved_task - type_rule, named action",
-             "adj-rt-card": "retrieved_task - type_rule, adjective",
-             "named-placebo-none": "placebo - none, named action",
-             "adj-placebo-none": "placebo - none, adjective"}
+# the order of the plan: claims 1 and 2 share a 5% error, 3 follows 2, and 4 follows 3 and needs both of its contrasts
+CLAIMS = ["wording", "more-none", "rt-none", "rt-placebo", "more-placebo"]
+DESCRIBED = {"named-rt-none": ("retrieved_task - none, named action", lambda m: m.gain("named", "retrieved_task", "none")),
+             "named-rt-placebo": ("retrieved_task - placebo, named action", lambda m: m.gain("named", "retrieved_task", "placebo")),
+             "card-wording": ("named - adjective, type_rule", lambda m: m.wording("type_rule"))}
 KINDS = {"clean": "cleaning (", "cool": "cooling (", "heat": "heating ("}
 
 
@@ -76,36 +73,54 @@ def run(be):
                 skipped = sum(r["put_down_without_seen_action"] != "" for r in cell) / len(cell)
                 same &= abs(skipped - rep["share_of_all_episodes_that_reached"]["put_down_without_seen_action"][f"{w}, {a}"]) < 6e-5
                 out[f"Word{short}/skipped/{ws}/{s}"] = pct(skipped)
-        be.check(f"goal-wording, {name}: shares of wins and of unprepared objects counted from per_episode.csv equal the report", same, "; ".join(detail))
+        be.check(f"goal-wording, {name}: shares of wins and of objects put down before the game had reported the action, counted from per_episode.csv equal the report", same, "; ".join(detail))
 
+        # differences and intervals are taken at full precision from the package's own functions, so they are rounded once
+        tab = module.table(mine, 50)
+        exact = [module.contrast(tab, f, .975) for _, _, f in module.CLAIMS]
+        be.check(f"goal-wording, {name}: the contrasts at full precision equal the report's four digits",
+                 all(abs(x - y) <= 6e-5 for e, c in zip(exact, rep["claims"]) for x, y in zip([e["diff"], *e["ci"]], [c["diff"], *c["ci"]])), "")
+        for w, ws in WORDINGS.items():
+            none, rt = (sum(r["won"] == "1" for r in mine if r["wording"] == w.split()[0] and r["arm"] == a) for a in ("none", "retrieved_task"))
+            out[f"Word{short}/saved/{ws}"] = pct((rt - none) / (rep["games"] * 3 - none))
+        be.check(f"goal-wording, {name}: the net share of losses saved equals the sentence of the plan in the report",
+                 all(out[f"Word{short}/saved/{ws}"] + "%" in rep["what_we_write"] for ws in WORDINGS.values()),
+                 "; ".join(out[f"Word{short}/saved/{ws}"] for ws in WORDINGS.values()))
         said = []
-        for key, c in zip(CLAIMS, rep["claims"]):
+        for key, c in zip(CLAIMS, exact):
             out[f"Word{short}/{key}/diff"], out[f"Word{short}/{key}/ci"] = be.f3(c["diff"]), be.ci3(c["ci"])
             said.append([100 * c["diff"], 100 * c["ci"][0], 100 * c["ci"][1]])
         column = 1 if short == "Four" else 2
         table = [re.findall(r"-?\d+\.\d+", line.split("|")[1 + column].replace("\u2212", "-"))
                  for line in raw.splitlines() if re.match(r"\| (1|2|3|4a|4b)\. ", line)]
-        be.check(f"goal-wording, {name}: all five planned claims (97.5%) are confirmed and equal the README",
-                 len(rep["claims"]) == 5 and all(c["verdict"] == "confirmed" and c["ci"][0] > 0 for c in rep["claims"])
+        be.check(f"goal-wording, {name}: the four planned claims (five contrasts, 97.5%) are confirmed and equal the README",
+                 len(rep["claims"]) == 5 and all(c["verdict"] == "confirmed" for c in rep["claims"]) and all(e["ci"][0] > 0 for e in exact)
                  and len(table) == 5 and "Intervals are 97.5%" in readme
-                 # the README rounds the full value, the report keeps four digits: 0.06 of a point covers both roundings
+                 # the README rounds the full value, the report keeps four digits: 0.06 of a point covers the rounding
                  and all(len(t) == 3 and all(abs(float(a) - b) <= 0.06 for a, b in zip(t, s)) for t, s in zip(table, said)),
                  "; ".join(f"{a:+.1f} [{b:.1f}, {c:.1f}]" for a, b, c in said))
-        by_what = {d["what"]: d for d in rep["described"] if d["steps"] == 50}
-        for key, what in DESCRIBED.items():
-            out[f"Word{short}/{key}/diff"], out[f"Word{short}/{key}/ci"] = be.f3(by_what[what]["diff"]), be.ci3(by_what[what]["ci"])
+        for key, (what, f) in DESCRIBED.items():
+            e, c = module.contrast(tab, f(module), .95), next(d for d in rep["described"] if d["steps"] == 50 and d["what"] == what)
+            module.same(e, c, what)
+            out[f"Word{short}/{key}/diff"], out[f"Word{short}/{key}/ci"] = be.f3(e["diff"]), be.ci3(e["ci"])
+        shown = []
         for kind, mark in KINDS.items():
             c = next(x for x in rep["checks"] if x["check"].startswith("1. ") and mark in x["check"])
             out[f"Word/n/{kind}"] = str(c["n"])
-            out[f"Word{short}/{kind}/diff"], out[f"Word{short}/{kind}/ci"] = be.f3(c["diff"]), be.ci3(c["ci"])
+            e = module.contrast({g: v for g, v in tab.items() if module.action(g) == kind}, module.wording("none"), .95)
+            module.same(e, c, kind)
+            out[f"Word{short}/{kind}/diff"], out[f"Word{short}/{kind}/ci"] = be.f3(e["diff"]), be.ci3(e["ci"])
+            shown.append("shown" if e["ci"][0] > 0 or e["ci"][1] < 0 else "not shown")
+        be.check(f"goal-wording, {name}: without memory the effect of the wording is shown for cleaning and cooling, not for heating",
+                 shown == ["shown", "shown", "not shown"], "; ".join(f"{k} {s}" for k, s in zip(KINDS, shown)))
         u = {k: v["untagged_not_truncated_per_step"] for k, v in rep["process"].items()}
-        gaps = {b: max(abs(u[f"{w}, retrieved_task"] - u[f"{w}, {b}"]) for w in WORDINGS) for b in ("none", "placebo")}
-        be.check(f"goal-wording, {name}: answers without a tag, walkthroughs against placebo within 0.03 per step; "
+        gaps = {b: [round(u[f"{w}, retrieved_task"] - u[f"{w}, {b}"], 4) for w in WORDINGS] for b in ("none", "placebo")}
+        if short == "Four":
+            for w, ws in WORDINGS.items():
+                out[f"WordFour/untagged/{ws}"] = be.f3(u[f"{w}, retrieved_task"] - u[f"{w}, none"])
+        be.check(f"goal-wording, {name}: answers without a tag, walkthroughs against placebo within 0.03 per step in both wordings; "
                  "against no memory " + ("outside" if short == "Four" else "within"),
-                 gaps["placebo"] <= 0.03 and (gaps["none"] > 0.03) == (short == "Four"), str(gaps))
-    heat = [json.loads((ROOT / PKG / f).read_text(encoding="utf-8")) for f, _ in MODELS.values()]
-    be.check("goal-wording: for heating alone the effect of the wording is not shown on either model",
-             all(next(x for x in r["checks"] if x["check"].startswith("1. ") and "heating (" in x["check"])["ci"][0] < 0 for r in heat), "")
+                 all(abs(g) <= 0.03 for g in gaps["placebo"]) and all((g > 0.03) == (short == "Four") for g in gaps["none"]), str(gaps))
     return out
 
 

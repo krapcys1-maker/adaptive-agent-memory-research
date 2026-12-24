@@ -417,8 +417,10 @@ action, and there the walkthroughs added more.} The run used the \ev{Word/n} cle
 the first confirmation, so these games are not new, and its question came from that confirmation. Every game was
 played in both wordings, in four conditions (\arm{none}, \arm{placebo}, the padded card \arm{type\_rule}, \arm{retrieved\_task}) and three times:
 \ev{WordFour/episodes} episodes per model, \ev{Word/plays} per cell below. The walkthroughs were chosen by the goal that ALFWorld gave the game
-and are the same in both wordings. The five claims share a 5\% error with 97.5\% intervals, the wider of two (games
-independent, or grouped by room); the plan (\rec{516}) was public before the first game and the result is \rec{533}.
+and are the same in both wordings. The plan has four claims, judged for each model alone with 97.5\% intervals, the wider of two (games
+independent, or grouped by room). The first two, the effect of the wording without memory and the larger gain over no memory when the action
+is not named, share a 5\% error. The third (a gain over no memory when the action is not named) is tested only if the second is confirmed, and the
+fourth (the second and third also hold against the placebo; both are needed) only if the third is. The plan (\rec{516}) was public before the first game and the result is \rec{533}.
 
 \begin{center}\small
 \begin{tabular}{@{}llrrrr@{}}
@@ -433,21 +435,25 @@ Qwen3.5-9B & action named & \ev{WordNine/won50/named/none} & \ev{WordNine/won50/
 \end{tabular}
 \end{center}
 
-All five claims were confirmed on both models (Qwen3-4B first, then Qwen3.5-9B). Without memory the named action won more by
+All four claims were confirmed on both models (Qwen3-4B first, then Qwen3.5-9B). Without memory the named action won more by
 \ev{WordFour/wording/diff} (\ev{WordFour/wording/ci}) and \ev{WordNine/wording/diff} (\ev{WordNine/wording/ci}). With the action
 not named, the walkthroughs beat no memory by \ev{WordFour/rt-none/diff} (\ev{WordFour/rt-none/ci}) and \ev{WordNine/rt-none/diff}
 (\ev{WordNine/rt-none/ci}), and the placebo by \ev{WordFour/rt-placebo/diff} (\ev{WordFour/rt-placebo/ci}) and
 \ev{WordNine/rt-placebo/diff} (\ev{WordNine/rt-placebo/ci}). These gains were larger than with the action named: over no memory by
 \ev{WordFour/more-none/diff} (\ev{WordFour/more-none/ci}) and \ev{WordNine/more-none/diff} (\ev{WordNine/more-none/ci}), over the
 placebo by \ev{WordFour/more-placebo/diff} (\ev{WordFour/more-placebo/ci}) and \ev{WordNine/more-placebo/diff}
-(\ev{WordNine/more-placebo/ci}). The wording that starts higher has less room to gain. For Qwen3-4B the comparisons of the
-walkthroughs with no memory are format-confounded here too; those with the placebo are not.
+(\ev{WordNine/more-placebo/ci}). The wording that starts higher has less room to gain. Of the games lost without memory, the walkthroughs saved, net,
+\ev{WordFour/saved/named}\% with the action named and \ev{WordFour/saved/adj}\% with it not named (Qwen3-4B), and \ev{WordNine/saved/named}\%
+and \ev{WordNine/saved/adj}\% (Qwen3.5-9B). Qwen3-4B again left out the action tag more often with walkthroughs than without memory, by
+\ev{WordFour/untagged/named} and \ev{WordFour/untagged/adj} per step, above the limit of 0.03, so we read its comparisons with no memory as
+format-confounded; against the placebo the difference is within the limit.
 
-\emph{What the agent did} (described). Without memory and with the action not named, the object was put at the goal place without
-having been cleaned, heated or cooled in \ev{WordFour/skipped/adj/none}\% and \ev{WordNine/skipped/adj/none}\% of the episodes, against
-\ev{WordFour/skipped/named/none}\% and \ev{WordNine/skipped/named/none}\% with the action named. With the walkthroughs this fell to
-\ev{WordFour/skipped/adj/rt}\% and \ev{WordNine/skipped/adj/rt}\%, with the card to \ev{WordFour/skipped/adj/card}\% and
-\ev{WordNine/skipped/adj/card}\%. With the card a difference between the wordings is not shown
+\emph{What the agent did} (described). We counted the episodes in which the object was put at the goal place before the game had reported that it was
+cleaned, heated or cooled. This reads the messages of the game, not the state of the object, and such an episode can still be won later.
+Without memory and with the action not named this happened in \ev{WordFour/skipped/adj/none}\% and \ev{WordNine/skipped/adj/none}\% of the episodes, against
+\ev{WordFour/skipped/named/none}\% and \ev{WordNine/skipped/named/none}\% with the action named. With the action not named, the walkthroughs brought it down to
+\ev{WordFour/skipped/adj/rt}\% and \ev{WordNine/skipped/adj/rt}\%, the card to \ev{WordFour/skipped/adj/card}\% and
+\ev{WordNine/skipped/adj/card}\%. In games won within 50 steps, a difference between the wordings is not shown with the card
 (\ev{WordFour/card-wording/diff}, \ev{WordFour/card-wording/ci}, and \ev{WordNine/card-wording/diff}, \ev{WordNine/card-wording/ci}; 95\%).
 With the action named, the walkthroughs' lead over no memory is not shown for Qwen3-4B
 (\ev{WordFour/named-rt-none/diff}, \ev{WordFour/named-rt-none/ci}) and stays for Qwen3.5-9B (\ev{WordNine/named-rt-none/diff},

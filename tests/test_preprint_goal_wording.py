@@ -18,11 +18,13 @@ def _be(checks):
 def test_all_checks_pass_on_the_package():
     checks = []
     out = gw.run(_be(checks))
-    assert len(checks) == 8 and all(ok for _, ok in checks), [n for n, ok in checks if not ok]
+    assert len(checks) == 13 and all(ok for _, ok in checks), [n for n, ok in checks if not ok]
     assert out["Word/n"] == "137" and out["Word/plays"] == "411"
     assert (out["WordFour/won50/named/none"], out["WordFour/won50/adj/none"]) == ("60.6", "11.9")
     assert (out["WordNine/won50/named/rt"], out["WordNine/won50/adj/rt"]) == ("74.9", "75.7")
     assert out["WordFour/wording/diff"] == "+0.487" and out["WordNine/more-placebo/diff"] == "+0.302"
+    assert (out["WordFour/saved/named"], out["WordNine/saved/adj"]) == ("10.5", "69.3")
+    assert out["WordFour/more-placebo/ci"] == "[+0.242, +0.453]" and out["WordNine/heat/ci"] == "[-0.060, +0.239]", "rounded once"
     assert out["WordFour/skipped/adj/none"] == "63.0" and out["WordNine/skipped/named/none"] == "24.6"
 
 
