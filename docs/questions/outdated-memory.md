@@ -48,7 +48,20 @@ object in mixed order: four invented old places and the place where the object r
   the dated list (+0.8 points, −3.3 to +4.6). Without any notes the agent won 34.2%.
 
 So here even an undated list was far better than no notes. It always contained the right place; we did not test a list with old places only. The plans of these two runs were not public before them.
-[First move](../../data/lab/alfworld-dated-notes-217-qwen3-4b/README.md) · [Whole games](../../data/lab/alfworld-dated-notes-whole-games-180-qwen3-4b/README.md)
+
+**Without dates** it depends on how the list is shown (same games, first place visited, plan public before the run):
+
+| Five notes per object | Current place first |
+| --- | ---: |
+| no dates, oldest first | 24.7% |
+| no dates, oldest first, and a sentence says so | 81.4% |
+| no dates, newest first, and a sentence says so | 51.1% |
+| no dates, mixed, the latest one marked | 89.2% |
+| dates, oldest first | 90.3% |
+
+So for this model: list notes from oldest to newest and say so, or mark the latest one. With the newest note first it often went to the place of the last note about the object, the oldest one, although the prompt gave the order.
+
+[First move](../../data/lab/alfworld-dated-notes-217-qwen3-4b/README.md) · [Whole games](../../data/lab/alfworld-dated-notes-whole-games-180-qwen3-4b/README.md) · [Order of the notes](../../data/lab/alfworld-note-order-180-qwen3-4b/README.md)
 
 ## How far this goes
 

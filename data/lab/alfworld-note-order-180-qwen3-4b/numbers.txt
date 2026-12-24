@@ -1,0 +1,44 @@
+2880 plays, 180 games
+
+share of plays by first place visited (%); 95% interval for current and old; answers of the model
+undated_mixed            current 15.3 old 82.5 other  2.2 none  0.0 | current [11.0, 19.9] | old [77.5, 87.1] | 458 answers, 14 invalid, 11 cut
+undated_oldest_first     current 24.7 old 72.2 other  3.1 none  0.0 | current [19.7, 30.1] | old [66.7, 77.5] | 460 answers, 14 invalid, 13 cut
+order_said_oldest_first  current 81.4 old 13.3 other  5.3 none  0.0 | current [76.9, 85.8] | old [9.4, 17.4] | 427 answers, 32 invalid, 27 cut
+order_said_newest_first  current 51.1 old 46.1 other  2.8 none  0.0 | current [45.4, 57.2] | old [40.2, 51.8] | 420 answers, 31 invalid, 23 cut
+latest_marked_mixed      current 89.2 old  7.5 other  3.3 none  0.0 | current [85.1, 93.0] | old [4.4, 11.0] | 417 answers, 24 invalid, 23 cut
+dated_mixed              current 83.3 old 11.9 other  4.7 none  0.0 | current [78.4, 87.8] | old [8.1, 16.2] | 460 answers, 35 invalid, 30 cut
+dated_oldest_first       current 90.3 old  4.7 other  5.0 none  0.0 | current [86.6, 93.7] | old [2.2, 7.5] | 461 answers, 36 invalid, 33 cut
+dated_mixed_no_warning   current 86.4 old  9.2 other  4.4 none  0.0 | current [82.0, 90.6] | old [5.7, 12.9] | 468 answers, 45 invalid, 42 cut
+
+planned comparisons, points, 98.75% intervals
+1. order said - not said, oldest first, no dates  +56.7 [+49.4, +63.9]  difference
+2. order said - dates, oldest first                -8.9 [-14.0, -3.9]  open
+3. latest note marked - dates, mixed               +5.8 [-0.6, +12.6]  open
+4. dates without - with the warning, mixed         +3.1 [-2.0, +8.4]  the same
+
+described only, points, 95% intervals
+dates - no dates, mixed                           +68.1 [+61.6, +74.1]
+order said: newest first - oldest first           -30.3 [-36.6, -24.0]
+latest note marked - no dates, mixed              +73.9 [+67.9, +79.6]
+
+not in the plan: plays by visited place, from the object's oldest note to its latest one; the last number is any other place
+undated_mixed            [86, 86, 61, 64, 55, 8]
+undated_oldest_first     [146, 37, 34, 43, 89, 11]
+order_said_oldest_first  [11, 2, 8, 27, 293, 19]
+order_said_newest_first  [115, 25, 17, 9, 184, 10]
+latest_marked_mixed      [7, 6, 8, 6, 321, 12]
+dated_mixed              [1, 1, 9, 32, 300, 17]
+dated_oldest_first       [2, 0, 4, 11, 325, 18]
+dated_mixed_no_warning   [1, 0, 6, 26, 311, 16]
+
+not in the plan: order_said_newest_first, 115 plays went to the place of the oldest note, the last of the five notes about the object; in 94 of them the last answer contains the words 'newest to oldest'
+
+not in the plan: games in which the two plays gave the same result (current or not), of 180
+undated_mixed            157
+undated_oldest_first     137
+order_said_oldest_first  141
+order_said_newest_first  128
+latest_marked_mixed      163
+dated_mixed              158
+dated_oldest_first       159
+dated_mixed_no_warning   159

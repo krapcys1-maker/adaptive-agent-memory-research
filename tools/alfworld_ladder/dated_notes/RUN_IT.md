@@ -2,7 +2,8 @@
 
 **The question.** An agent has five notes about where an object has been. Four are old. What must the notes say so that the agent first goes to the
 place of the latest note: a date, the order of the list, or a mark on the latest one? With one small model (Qwen3-4B), dates raised that share
-from 15.6% to 86.7% of the games ([first study](../../../data/lab/alfworld-dated-notes-217-qwen3-4b/README.md)). We do not know whether that holds for
+from 15.6% to 86.7% of the games ([first study](../../../data/lab/alfworld-dated-notes-217-qwen3-4b/README.md)). This test has been played with that model
+([result](../../../data/lab/alfworld-note-order-180-qwen3-4b/README.md)); you may prefer to look at it only after your own run. We do not know whether that holds for
 other models. The versions, the comparisons and the rules are in [PLAN.md](PLAN.md); they are the same for every model.
 
 You do not install the game. Each play asks the model for its next move, at most four times, until it names a place to go to. That first place is the

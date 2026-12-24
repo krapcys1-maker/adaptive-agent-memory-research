@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="368" viewBox="0 0 800 368" role="img" aria-labelledby="title desc">
+<title id="title">What tells the agent which note is the latest?</title>
+<desc id="desc">Share of plays in which the first place visited is the current place: 180 ALFWorld games, two plays each, five notes about each object, one of them current. no dates, mixed: 15.3%. no dates, oldest first: 24.7%. newest first, and it says so: 51.1%. oldest first, and it says so: 81.4%. mixed, latest note marked: 89.2%. dates, mixed: 83.3%. dates, oldest first: 90.3%. dates, mixed, no warning: 86.4%.</desc>
+<rect x=".5" y=".5" width="799" height="367" rx="12" fill="#0d1117" stroke="#3d444d"/>
+<g font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<text x="28" y="38" font-size="20" font-weight="700" fill="#f0f6fc">What tells the agent which note is the latest?</text>
+<text x="28" y="60" font-size="14" fill="#9198a1">First place visited is the current one; five notes per object, one current; 180 games × 2, Qwen3-4B</text>
+<path d="M250 86V334" stroke="#262c36"/><text x="250" y="352" font-size="13" text-anchor="middle" fill="#9198a1">0%</text><path d="M368 86V334" stroke="#262c36"/><text x="368" y="352" font-size="13" text-anchor="middle" fill="#9198a1">25%</text><path d="M485 86V334" stroke="#262c36"/><text x="485" y="352" font-size="13" text-anchor="middle" fill="#9198a1">50%</text><path d="M602 86V334" stroke="#262c36"/><text x="602" y="352" font-size="13" text-anchor="middle" fill="#9198a1">75%</text><path d="M720 86V334" stroke="#262c36"/><text x="720" y="352" font-size="13" text-anchor="middle" fill="#9198a1">100%</text>
+<text x="238" y="111" font-size="14" text-anchor="end" fill="#f0f6fc">no dates, mixed</text>
+<path d="M250 96h67.8a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-67.8z" fill="#58a6ff"/>
+<text x="329.8" y="111" font-size="14" fill="#f0f6fc">15%</text>
+<text x="238" y="141" font-size="14" text-anchor="end" fill="#f0f6fc">no dates, oldest first</text>
+<path d="M250 126h112.2a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-112.2z" fill="#58a6ff"/>
+<text x="374.2" y="141" font-size="14" fill="#f0f6fc">25%</text>
+<text x="238" y="171" font-size="14" text-anchor="end" fill="#f0f6fc">newest first, and it says so</text>
+<path d="M250 156h236.2a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-236.2z" fill="#58a6ff"/>
+<text x="498.2" y="171" font-size="14" fill="#f0f6fc">51%</text>
+<text x="238" y="201" font-size="14" text-anchor="end" fill="#f0f6fc">oldest first, and it says so</text>
+<path d="M250 186h378.5a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-378.5z" fill="#58a6ff"/>
+<text x="640.5" y="201" font-size="14" fill="#f0f6fc">81%</text>
+<text x="238" y="231" font-size="14" text-anchor="end" fill="#f0f6fc">mixed, latest note marked</text>
+<path d="M250 216h415.1a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-415.1z" fill="#58a6ff"/>
+<text x="677.1" y="231" font-size="14" fill="#f0f6fc">89%</text>
+<text x="238" y="261" font-size="14" text-anchor="end" fill="#f0f6fc">dates, mixed</text>
+<path d="M250 246h387.7a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-387.7z" fill="#58a6ff"/>
+<text x="649.7" y="261" font-size="14" fill="#f0f6fc">83%</text>
+<text x="238" y="291" font-size="14" text-anchor="end" fill="#f0f6fc">dates, oldest first</text>
+<path d="M250 276h420.3a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-420.3z" fill="#58a6ff"/>
+<text x="682.3" y="291" font-size="14" fill="#f0f6fc">90%</text>
+<text x="238" y="321" font-size="14" text-anchor="end" fill="#f0f6fc">dates, mixed, no warning</text>
+<path d="M250 306h402.0a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-402.0z" fill="#58a6ff"/>
+<text x="664.0" y="321" font-size="14" fill="#f0f6fc">86%</text>
+</g>
+</svg>
