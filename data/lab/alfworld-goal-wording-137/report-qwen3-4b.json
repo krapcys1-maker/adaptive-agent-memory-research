@@ -1,0 +1,1787 @@
+{
+ "model": "Qwen/Qwen3-4B-Instruct-2507-FP8",
+ "gpu": "NVIDIA GeForce RTX 3090, 24576 MiB, 595.71.05\nNVIDIA GeForce RTX 3090, 24576 MiB, 595.71.05",
+ "stopped": null,
+ "changed_files": null,
+ "jobs": {
+  "given_up_after_3_errors": 0,
+  "never_finished": 0,
+  "errors_by_cell": {},
+  "given_up_by_cell": {},
+  "starts_without_an_end": 0
+ },
+ "games": 137,
+ "planned_games": 137,
+ "repeats_counted": [
+  1,
+  2,
+  3
+ ],
+ "episodes": 3288,
+ "complete_games_by_repeat": {
+  "1": 137,
+  "2": 137,
+  "3": 137
+ },
+ "share_of_wins": {
+  "20 steps": {
+   "named action, none": 0.3066,
+   "named action, placebo": 0.309,
+   "named action, type_rule": 0.3114,
+   "named action, retrieved_task": 0.528,
+   "adjective, none": 0.0487,
+   "adjective, placebo": 0.0341,
+   "adjective, type_rule": 0.2603,
+   "adjective, retrieved_task": 0.3844
+  },
+  "50 steps": {
+   "named action, none": 0.6058,
+   "named action, placebo": 0.5523,
+   "named action, type_rule": 0.6058,
+   "named action, retrieved_task": 0.6472,
+   "adjective, none": 0.1192,
+   "adjective, placebo": 0.073,
+   "adjective, type_rule": 0.5766,
+   "adjective, retrieved_task": 0.5158
+  }
+ },
+ "claims": [
+  {
+   "claim": "1. without memory, the named action wins more often than the adjective, 50 steps",
+   "n": 137,
+   "rooms": 37,
+   "diff": 0.4866,
+   "ci": [
+    0.3929,
+    0.5803
+   ],
+   "sign": 1,
+   "better": 94,
+   "worse": 7,
+   "verdict": "confirmed",
+   "se_games": 0.0375,
+   "se_rooms": 0.04,
+   "largest_room_share": 0.073,
+   "without_one_room": {
+    "smallest": 0.4718,
+    "largest": 0.4987,
+    "signs": [
+     1
+    ]
+   },
+   "games_left_out": 0,
+   "mean_whatever_the_games_left_out_gave": [
+    0.4866,
+    0.4866
+   ]
+  },
+  {
+   "claim": "2. walkthroughs change the wins over no memory more upwards under the adjective, 50 steps",
+   "n": 137,
+   "rooms": 37,
+   "diff": 0.3552,
+   "ci": [
+    0.2375,
+    0.473
+   ],
+   "sign": 1,
+   "better": 85,
+   "worse": 20,
+   "verdict": "confirmed",
+   "se_games": 0.0444,
+   "se_rooms": 0.0503,
+   "largest_room_share": 0.073,
+   "without_one_room": {
+    "smallest": 0.3359,
+    "largest": 0.374,
+    "signs": [
+     1
+    ]
+   },
+   "games_left_out": 0,
+   "mean_whatever_the_games_left_out_gave": [
+    0.3552,
+    0.3552
+   ]
+  },
+  {
+   "claim": "3. walkthroughs raise the wins over no memory under the adjective, 50 steps",
+   "n": 137,
+   "rooms": 37,
+   "diff": 0.3966,
+   "ci": [
+    0.3189,
+    0.4743
+   ],
+   "sign": 1,
+   "better": 83,
+   "worse": 2,
+   "verdict": "confirmed",
+   "se_games": 0.0343,
+   "se_rooms": 0.0319,
+   "largest_room_share": 0.073,
+   "without_one_room": {
+    "smallest": 0.3868,
+    "largest": 0.4071,
+    "signs": [
+     1
+    ]
+   },
+   "games_left_out": 0,
+   "mean_whatever_the_games_left_out_gave": [
+    0.3966,
+    0.3966
+   ]
+  },
+  {
+   "claim": "4. claims 2 and 3 also hold against filler: walkthroughs - filler under the adjective, 50 steps",
+   "n": 137,
+   "rooms": 37,
+   "diff": 0.4428,
+   "ci": [
+    0.363,
+    0.5227
+   ],
+   "sign": 1,
+   "better": 87,
+   "worse": 2,
+   "verdict": "confirmed",
+   "se_games": 0.0352,
+   "se_rooms": 0.0312,
+   "largest_room_share": 0.073,
+   "without_one_room": {
+    "smallest": 0.4343,
+    "largest": 0.4545,
+    "signs": [
+     1
+    ]
+   },
+   "games_left_out": 0,
+   "mean_whatever_the_games_left_out_gave": [
+    0.4428,
+    0.4428
+   ]
+  },
+  {
+   "claim": "4. claims 2 and 3 also hold against filler: the difference between the wordings, 50 steps",
+   "n": 137,
+   "rooms": 37,
+   "diff": 0.3479,
+   "ci": [
+    0.2424,
+    0.4535
+   ],
+   "sign": 1,
+   "better": 80,
+   "worse": 22,
+   "verdict": "confirmed",
+   "se_games": 0.0466,
+   "se_rooms": 0.0448,
+   "largest_room_share": 0.073,
+   "without_one_room": {
+    "smallest": 0.3308,
+    "largest": 0.3613,
+    "signs": [
+     1
+    ]
+   },
+   "games_left_out": 0,
+   "mean_whatever_the_games_left_out_gave": [
+    0.3479,
+    0.3479
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "check": "1. without memory, the named action wins more often than the adjective, 50 steps; games written with the named action",
+   "n": 75,
+   "rooms": 34,
+   "diff": 0.4533,
+   "ci": [
+    0.3463,
+    0.5603
+   ],
+   "sign": 1,
+   "better": 47,
+   "worse": 4
+  },
+  {
+   "check": "1. without memory, the named action wins more often than the adjective, 50 steps; games written with the adjective",
+   "n": 62,
+   "rooms": 27,
+   "diff": 0.5269,
+   "ci": [
+    0.4201,
+    0.6337
+   ],
+   "sign": 1,
+   "better": 47,
+   "worse": 3
+  },
+  {
+   "check": "1. without memory, the named action wins more often than the adjective, 50 steps; no shown walkthrough states the goal of either wording",
+   "n": 76,
+   "rooms": 29,
+   "diff": 0.4956,
+   "ci": [
+    0.3897,
+    0.6015
+   ],
+   "sign": 1,
+   "better": 51,
+   "worse": 6
+  },
+  {
+   "check": "1. without memory, the named action wins more often than the adjective, 50 steps; a shown walkthrough states the named goal only",
+   "n": 26,
+   "rooms": 18,
+   "diff": 0.5128,
+   "ci": [
+    0.2855,
+    0.7401
+   ],
+   "sign": 1,
+   "better": 19,
+   "worse": 1
+  },
+  {
+   "check": "1. without memory, the named action wins more often than the adjective, 50 steps; a shown walkthrough states the adjective goal only",
+   "n": 28,
+   "rooms": 19,
+   "diff": 0.4405,
+   "ci": [
+    0.2847,
+    0.5963
+   ],
+   "sign": 1,
+   "better": 19,
+   "worse": 0
+  },
+  {
+   "check": "1. without memory, the named action wins more often than the adjective, 50 steps; the shown walkthroughs state both goals",
+   "n": 7,
+   "rooms": 7,
+   "diff": 0.4762,
+   "ci": null,
+   "sign": 0,
+   "better": 5,
+   "worse": 0,
+   "no_interval": "too few rooms"
+  },
+  {
+   "check": "1. without memory, the named action wins more often than the adjective, 50 steps; both walkthroughs written with the named action",
+   "n": 38,
+   "rooms": 24,
+   "diff": 0.4386,
+   "ci": [
+    0.2628,
+    0.6143
+   ],
+   "sign": 1,
+   "better": 22,
+   "worse": 3
+  },
+  {
+   "check": "1. without memory, the named action wins more often than the adjective, 50 steps; both walkthroughs written with the adjective",
+   "n": 35,
+   "rooms": 18,
+   "diff": 0.3905,
+   "ci": [
+    0.1944,
+    0.5865
+   ],
+   "sign": 1,
+   "better": 22,
+   "worse": 3
+  },
+  {
+   "check": "1. without memory, the named action wins more often than the adjective, 50 steps; heating (heat, hot: only the named action uses the verb of the game's command)",
+   "n": 26,
+   "rooms": 17,
+   "diff": 0.141,
+   "ci": [
+    -0.0282,
+    0.3102
+   ],
+   "sign": 0,
+   "better": 11,
+   "worse": 5
+  },
+  {
+   "check": "1. without memory, the named action wins more often than the adjective, 50 steps; cleaning (the same word in both)",
+   "n": 65,
+   "rooms": 34,
+   "diff": 0.6103,
+   "ci": [
+    0.5102,
+    0.7103
+   ],
+   "sign": 1,
+   "better": 53,
+   "worse": 0
+  },
+  {
+   "check": "1. without memory, the named action wins more often than the adjective, 50 steps; cooling (the same word in both)",
+   "n": 46,
+   "rooms": 21,
+   "diff": 0.5072,
+   "ci": [
+    0.3656,
+    0.6489
+   ],
+   "sign": 1,
+   "better": 30,
+   "worse": 2
+  },
+  {
+   "check": "1. without memory, the named action wins more often than the adjective, 50 steps; without games whose object starts in two places",
+   "n": 130,
+   "rooms": 37,
+   "diff": 0.5,
+   "ci": [
+    0.4232,
+    0.5768
+   ],
+   "sign": 1,
+   "better": 90,
+   "worse": 5
+  },
+  {
+   "check": "2. walkthroughs change the wins over no memory more upwards under the adjective, 50 steps; games written with the named action",
+   "n": 75,
+   "rooms": 34,
+   "diff": 0.2756,
+   "ci": [
+    0.1345,
+    0.4166
+   ],
+   "sign": 1,
+   "better": 39,
+   "worse": 14
+  },
+  {
+   "check": "2. walkthroughs change the wins over no memory more upwards under the adjective, 50 steps; games written with the adjective",
+   "n": 62,
+   "rooms": 27,
+   "diff": 0.4516,
+   "ci": [
+    0.3299,
+    0.5734
+   ],
+   "sign": 1,
+   "better": 46,
+   "worse": 6
+  },
+  {
+   "check": "2. walkthroughs change the wins over no memory more upwards under the adjective, 50 steps; no shown walkthrough states the goal of either wording",
+   "n": 76,
+   "rooms": 29,
+   "diff": 0.2632,
+   "ci": [
+    0.1398,
+    0.3865
+   ],
+   "sign": 1,
+   "better": 41,
+   "worse": 14
+  },
+  {
+   "check": "2. walkthroughs change the wins over no memory more upwards under the adjective, 50 steps; a shown walkthrough states the named goal only",
+   "n": 26,
+   "rooms": 18,
+   "diff": 0.5256,
+   "ci": [
+    0.2204,
+    0.8309
+   ],
+   "sign": 1,
+   "better": 21,
+   "worse": 4
+  },
+  {
+   "check": "2. walkthroughs change the wins over no memory more upwards under the adjective, 50 steps; a shown walkthrough states the adjective goal only",
+   "n": 28,
+   "rooms": 19,
+   "diff": 0.4167,
+   "ci": [
+    0.1936,
+    0.6398
+   ],
+   "sign": 1,
+   "better": 18,
+   "worse": 2
+  },
+  {
+   "check": "2. walkthroughs change the wins over no memory more upwards under the adjective, 50 steps; the shown walkthroughs state both goals",
+   "n": 7,
+   "rooms": 7,
+   "diff": 0.4762,
+   "ci": null,
+   "sign": 0,
+   "better": 5,
+   "worse": 0,
+   "no_interval": "too few rooms"
+  },
+  {
+   "check": "2. walkthroughs change the wins over no memory more upwards under the adjective, 50 steps; both walkthroughs written with the named action",
+   "n": 38,
+   "rooms": 24,
+   "diff": 0.2895,
+   "ci": [
+    0.0419,
+    0.537
+   ],
+   "sign": 1,
+   "better": 20,
+   "worse": 8
+  },
+  {
+   "check": "2. walkthroughs change the wins over no memory more upwards under the adjective, 50 steps; both walkthroughs written with the adjective",
+   "n": 35,
+   "rooms": 18,
+   "diff": 0.3238,
+   "ci": [
+    0.1075,
+    0.5401
+   ],
+   "sign": 1,
+   "better": 20,
+   "worse": 6
+  },
+  {
+   "check": "2. walkthroughs change the wins over no memory more upwards under the adjective, 50 steps; heating (heat, hot: only the named action uses the verb of the game's command)",
+   "n": 26,
+   "rooms": 17,
+   "diff": 0.1026,
+   "ci": [
+    -0.1035,
+    0.3087
+   ],
+   "sign": 0,
+   "better": 12,
+   "worse": 8
+  },
+  {
+   "check": "2. walkthroughs change the wins over no memory more upwards under the adjective, 50 steps; cleaning (the same word in both)",
+   "n": 65,
+   "rooms": 34,
+   "diff": 0.3179,
+   "ci": [
+    0.1882,
+    0.4477
+   ],
+   "sign": 1,
+   "better": 39,
+   "worse": 9
+  },
+  {
+   "check": "2. walkthroughs change the wins over no memory more upwards under the adjective, 50 steps; cooling (the same word in both)",
+   "n": 46,
+   "rooms": 21,
+   "diff": 0.5507,
+   "ci": [
+    0.3957,
+    0.7058
+   ],
+   "sign": 1,
+   "better": 34,
+   "worse": 3
+  },
+  {
+   "check": "2. walkthroughs change the wins over no memory more upwards under the adjective, 50 steps; without games whose object starts in two places",
+   "n": 130,
+   "rooms": 37,
+   "diff": 0.3615,
+   "ci": [
+    0.263,
+    0.4601
+   ],
+   "sign": 1,
+   "better": 82,
+   "worse": 18
+  }
+ ],
+ "what_we_write": "The wording changes the result: the named action wins more often. In percentage points of games won, the effect of the walkthroughs is more positive under the adjective than under the named action. Under the adjective, the walkthroughs win more games than no memory. The walkthroughs also win more often than filler of about the same length under the adjective, and their lead over filler is larger there. Without memory 60.6% of the games are won under the named action and 11.9% under the adjective; the wording that starts higher has less room to gain points. Of the games lost without memory, the walkthroughs save 10.5% (net) under the named action and 45.0% (net) under the adjective.",
+ "how_to_read_the_card": "If the card closes the gap between the wordings about as far as the walkthroughs do, this speaks for the missing piece being just that step. This is a description, not a tested claim, and a difference that is not shown does not mean that the two are equal.",
+ "described": [
+  {
+   "what": "named - adjective, none",
+   "steps": 20,
+   "n": 137,
+   "rooms": 37,
+   "diff": 0.2579,
+   "ci": [
+    0.1878,
+    0.328
+   ],
+   "sign": 1,
+   "better": 54,
+   "worse": 4
+  },
+  {
+   "what": "named - adjective, placebo",
+   "steps": 20,
+   "n": 137,
+   "rooms": 37,
+   "diff": 0.2749,
+   "ci": [
+    0.209,
+    0.3408
+   ],
+   "sign": 1,
+   "better": 58,
+   "worse": 1
+  },
+  {
+   "what": "named - adjective, type_rule",
+   "steps": 20,
+   "n": 137,
+   "rooms": 37,
+   "diff": 0.0511,
+   "ci": [
+    0.0102,
+    0.092
+   ],
+   "sign": 1,
+   "better": 24,
+   "worse": 10
+  },
+  {
+   "what": "named - adjective, retrieved_task",
+   "steps": 20,
+   "n": 137,
+   "rooms": 37,
+   "diff": 0.1436,
+   "ci": [
+    0.0841,
+    0.203
+   ],
+   "sign": 1,
+   "better": 47,
+   "worse": 15
+  },
+  {
+   "what": "retrieved_task - none, named action",
+   "steps": 20,
+   "n": 137,
+   "rooms": 37,
+   "diff": 0.2214,
+   "ci": [
+    0.1423,
+    0.3006
+   ],
+   "sign": 1,
+   "better": 57,
+   "worse": 23
+  },
+  {
+   "what": "retrieved_task - none, adjective",
+   "steps": 20,
+   "n": 137,
+   "rooms": 37,
+   "diff": 0.3358,
+   "ci": [
+    0.2697,
+    0.4018
+   ],
+   "sign": 1,
+   "better": 69,
+   "worse": 1
+  },
+  {
+   "what": "retrieved_task - placebo, named action",
+   "steps": 20,
+   "n": 137,
+   "rooms": 37,
+   "diff": 0.219,
+   "ci": [
+    0.1413,
+    0.2967
+   ],
+   "sign": 1,
+   "better": 54,
+   "worse": 22
+  },
+  {
+   "what": "retrieved_task - placebo, adjective",
+   "steps": 20,
+   "n": 137,
+   "rooms": 37,
+   "diff": 0.3504,
+   "ci": [
+    0.2799,
+    0.4208
+   ],
+   "sign": 1,
+   "better": 69,
+   "worse": 2
+  },
+  {
+   "what": "retrieved_task - type_rule, named action",
+   "steps": 20,
+   "n": 137,
+   "rooms": 37,
+   "diff": 0.2165,
+   "ci": [
+    0.1325,
+    0.3006
+   ],
+   "sign": 1,
+   "better": 54,
+   "worse": 23
+  },
+  {
+   "what": "retrieved_task - type_rule, adjective",
+   "steps": 20,
+   "n": 137,
+   "rooms": 37,
+   "diff": 0.1241,
+   "ci": [
+    0.0444,
+    0.2037
+   ],
+   "sign": 1,
+   "better": 45,
+   "worse": 24
+  },
+  {
+   "what": "type_rule - none, named action",
+   "steps": 20,
+   "n": 137,
+   "rooms": 37,
+   "diff": 0.0049,
+   "ci": [
+    -0.0379,
+    0.0477
+   ],
+   "sign": 0,
+   "better": 21,
+   "worse": 19
+  },
+  {
+   "what": "type_rule - none, adjective",
+   "steps": 20,
+   "n": 137,
+   "rooms": 37,
+   "diff": 0.2117,
+   "ci": [
+    0.145,
+    0.2784
+   ],
+   "sign": 1,
+   "better": 46,
+   "worse": 3
+  },
+  {
+   "what": "type_rule - placebo, named action",
+   "steps": 20,
+   "n": 137,
+   "rooms": 37,
+   "diff": 0.0024,
+   "ci": [
+    -0.0408,
+    0.0457
+   ],
+   "sign": 0,
+   "better": 20,
+   "worse": 18
+  },
+  {
+   "what": "type_rule - placebo, adjective",
+   "steps": 20,
+   "n": 137,
+   "rooms": 37,
+   "diff": 0.2263,
+   "ci": [
+    0.1622,
+    0.2903
+   ],
+   "sign": 1,
+   "better": 48,
+   "worse": 1
+  },
+  {
+   "what": "placebo - none, named action",
+   "steps": 20,
+   "n": 137,
+   "rooms": 37,
+   "diff": 0.0024,
+   "ci": [
+    -0.0347,
+    0.0395
+   ],
+   "sign": 0,
+   "better": 21,
+   "worse": 23
+  },
+  {
+   "what": "placebo - none, adjective",
+   "steps": 20,
+   "n": 137,
+   "rooms": 37,
+   "diff": -0.0146,
+   "ci": [
+    -0.0381,
+    0.0089
+   ],
+   "sign": 0,
+   "better": 3,
+   "worse": 7
+  },
+  {
+   "what": "(retrieved_task - none), adjective minus named",
+   "steps": 20,
+   "n": 137,
+   "rooms": 37,
+   "diff": 0.1144,
+   "ci": [
+    0.0352,
+    0.1935
+   ],
+   "sign": 1,
+   "better": 51,
+   "worse": 30
+  },
+  {
+   "what": "(retrieved_task - placebo), adjective minus named",
+   "steps": 20,
+   "n": 137,
+   "rooms": 37,
+   "diff": 0.1314,
+   "ci": [
+    0.0531,
+    0.2097
+   ],
+   "sign": 1,
+   "better": 52,
+   "worse": 26
+  },
+  {
+   "what": "(retrieved_task - type_rule), adjective minus named",
+   "steps": 20,
+   "n": 137,
+   "rooms": 37,
+   "diff": -0.0925,
+   "ci": [
+    -0.1568,
+    -0.0281
+   ],
+   "sign": -1,
+   "better": 27,
+   "worse": 44
+  },
+  {
+   "what": "(type_rule - none), adjective minus named",
+   "steps": 20,
+   "n": 137,
+   "rooms": 37,
+   "diff": 0.2068,
+   "ci": [
+    0.1328,
+    0.2808
+   ],
+   "sign": 1,
+   "better": 54,
+   "worse": 13
+  },
+  {
+   "what": "(type_rule - placebo), adjective minus named",
+   "steps": 20,
+   "n": 137,
+   "rooms": 37,
+   "diff": 0.2238,
+   "ci": [
+    0.1542,
+    0.2935
+   ],
+   "sign": 1,
+   "better": 54,
+   "worse": 6
+  },
+  {
+   "what": "(placebo - none), adjective minus named",
+   "steps": 20,
+   "n": 137,
+   "rooms": 37,
+   "diff": -0.017,
+   "ci": [
+    -0.063,
+    0.0289
+   ],
+   "sign": 0,
+   "better": 23,
+   "worse": 23
+  },
+  {
+   "what": "named - adjective, none",
+   "steps": 50,
+   "n": 137,
+   "rooms": 37,
+   "diff": 0.4866,
+   "ci": [
+    0.4054,
+    0.5678
+   ],
+   "sign": 1,
+   "better": 94,
+   "worse": 7
+  },
+  {
+   "what": "named - adjective, placebo",
+   "steps": 50,
+   "n": 137,
+   "rooms": 37,
+   "diff": 0.4793,
+   "ci": [
+    0.3943,
+    0.5643
+   ],
+   "sign": 1,
+   "better": 92,
+   "worse": 5
+  },
+  {
+   "what": "named - adjective, type_rule",
+   "steps": 50,
+   "n": 137,
+   "rooms": 37,
+   "diff": 0.0292,
+   "ci": [
+    -0.0267,
+    0.085
+   ],
+   "sign": 0,
+   "better": 32,
+   "worse": 22
+  },
+  {
+   "what": "named - adjective, retrieved_task",
+   "steps": 50,
+   "n": 137,
+   "rooms": 37,
+   "diff": 0.1314,
+   "ci": [
+    0.0654,
+    0.1974
+   ],
+   "sign": 1,
+   "better": 48,
+   "worse": 18
+  },
+  {
+   "what": "retrieved_task - none, named action",
+   "steps": 50,
+   "n": 137,
+   "rooms": 37,
+   "diff": 0.0414,
+   "ci": [
+    -0.0365,
+    0.1192
+   ],
+   "sign": 0,
+   "better": 37,
+   "worse": 34
+  },
+  {
+   "what": "retrieved_task - none, adjective",
+   "steps": 50,
+   "n": 137,
+   "rooms": 37,
+   "diff": 0.3966,
+   "ci": [
+    0.3288,
+    0.4644
+   ],
+   "sign": 1,
+   "better": 83,
+   "worse": 2
+  },
+  {
+   "what": "retrieved_task - placebo, named action",
+   "steps": 50,
+   "n": 137,
+   "rooms": 37,
+   "diff": 0.0949,
+   "ci": [
+    0.0121,
+    0.1777
+   ],
+   "sign": 1,
+   "better": 47,
+   "worse": 36
+  },
+  {
+   "what": "retrieved_task - placebo, adjective",
+   "steps": 50,
+   "n": 137,
+   "rooms": 37,
+   "diff": 0.4428,
+   "ci": [
+    0.3731,
+    0.5125
+   ],
+   "sign": 1,
+   "better": 87,
+   "worse": 2
+  },
+  {
+   "what": "retrieved_task - type_rule, named action",
+   "steps": 50,
+   "n": 137,
+   "rooms": 37,
+   "diff": 0.0414,
+   "ci": [
+    -0.0402,
+    0.1229
+   ],
+   "sign": 0,
+   "better": 36,
+   "worse": 32
+  },
+  {
+   "what": "retrieved_task - type_rule, adjective",
+   "steps": 50,
+   "n": 137,
+   "rooms": 37,
+   "diff": -0.0608,
+   "ci": [
+    -0.1421,
+    0.0205
+   ],
+   "sign": 0,
+   "better": 31,
+   "worse": 46
+  },
+  {
+   "what": "type_rule - none, named action",
+   "steps": 50,
+   "n": 137,
+   "rooms": 37,
+   "diff": 0.0,
+   "ci": [
+    -0.0529,
+    0.0529
+   ],
+   "sign": 0,
+   "better": 24,
+   "worse": 22
+  },
+  {
+   "what": "type_rule - none, adjective",
+   "steps": 50,
+   "n": 137,
+   "rooms": 37,
+   "diff": 0.4574,
+   "ci": [
+    0.3811,
+    0.5338
+   ],
+   "sign": 1,
+   "better": 89,
+   "worse": 4
+  },
+  {
+   "what": "type_rule - placebo, named action",
+   "steps": 50,
+   "n": 137,
+   "rooms": 37,
+   "diff": 0.0535,
+   "ci": [
+    -0.0034,
+    0.1105
+   ],
+   "sign": 0,
+   "better": 35,
+   "worse": 21
+  },
+  {
+   "what": "type_rule - placebo, adjective",
+   "steps": 50,
+   "n": 137,
+   "rooms": 37,
+   "diff": 0.5036,
+   "ci": [
+    0.4317,
+    0.5756
+   ],
+   "sign": 1,
+   "better": 96,
+   "worse": 0
+  },
+  {
+   "what": "placebo - none, named action",
+   "steps": 50,
+   "n": 137,
+   "rooms": 37,
+   "diff": -0.0535,
+   "ci": [
+    -0.1186,
+    0.0116
+   ],
+   "sign": 0,
+   "better": 20,
+   "worse": 33
+  },
+  {
+   "what": "placebo - none, adjective",
+   "steps": 50,
+   "n": 137,
+   "rooms": 37,
+   "diff": -0.0462,
+   "ci": [
+    -0.0769,
+    -0.0155
+   ],
+   "sign": -1,
+   "better": 5,
+   "worse": 18
+  },
+  {
+   "what": "(retrieved_task - none), adjective minus named",
+   "steps": 50,
+   "n": 137,
+   "rooms": 37,
+   "diff": 0.3552,
+   "ci": [
+    0.2531,
+    0.4573
+   ],
+   "sign": 1,
+   "better": 85,
+   "worse": 20
+  },
+  {
+   "what": "(retrieved_task - placebo), adjective minus named",
+   "steps": 50,
+   "n": 137,
+   "rooms": 37,
+   "diff": 0.3479,
+   "ci": [
+    0.2558,
+    0.44
+   ],
+   "sign": 1,
+   "better": 80,
+   "worse": 22
+  },
+  {
+   "what": "(retrieved_task - type_rule), adjective minus named",
+   "steps": 50,
+   "n": 137,
+   "rooms": 37,
+   "diff": -0.1022,
+   "ci": [
+    -0.1859,
+    -0.0185
+   ],
+   "sign": -1,
+   "better": 29,
+   "worse": 57
+  },
+  {
+   "what": "(type_rule - none), adjective minus named",
+   "steps": 50,
+   "n": 137,
+   "rooms": 37,
+   "diff": 0.4574,
+   "ci": [
+    0.382,
+    0.5329
+   ],
+   "sign": 1,
+   "better": 96,
+   "worse": 7
+  },
+  {
+   "what": "(type_rule - placebo), adjective minus named",
+   "steps": 50,
+   "n": 137,
+   "rooms": 37,
+   "diff": 0.4501,
+   "ci": [
+    0.3578,
+    0.5425
+   ],
+   "sign": 1,
+   "better": 90,
+   "worse": 11
+  },
+  {
+   "what": "(placebo - none), adjective minus named",
+   "steps": 50,
+   "n": 137,
+   "rooms": 37,
+   "diff": 0.0073,
+   "ci": [
+    -0.0611,
+    0.0757
+   ],
+   "sign": 0,
+   "better": 34,
+   "worse": 32
+  }
+ ],
+ "gap_between_the_two_groups_of_games": {
+  "wins without memory, 20 steps": {
+   "gap": {
+    "value": -0.27,
+    "ci": [
+     -0.3853,
+     -0.1631
+    ]
+   },
+   "wording": {
+    "value": -0.2598,
+    "ci": [
+     -0.3299,
+     -0.1938
+    ]
+   },
+   "games": {
+    "value": -0.0102,
+    "ci": [
+     -0.1024,
+     0.0854
+    ]
+   }
+  },
+  "walkthroughs - no memory, 20 steps": {
+   "gap": {
+    "value": 0.1176,
+    "ci": [
+     -0.023,
+     0.2641
+    ]
+   },
+   "wording": {
+    "value": 0.1208,
+    "ci": [
+     0.0453,
+     0.1912
+    ]
+   },
+   "games": {
+    "value": -0.0031,
+    "ci": [
+     -0.1194,
+     0.1248
+    ]
+   }
+  },
+  "walkthroughs - filler, 20 steps": {
+   "gap": {
+    "value": 0.1586,
+    "ci": [
+     0.0209,
+     0.2901
+    ]
+   },
+   "wording": {
+    "value": 0.1335,
+    "ci": [
+     0.0575,
+     0.2034
+    ]
+   },
+   "games": {
+    "value": 0.0251,
+    "ci": [
+     -0.0929,
+     0.1468
+    ]
+   }
+  },
+  "wins without memory, 50 steps": {
+   "gap": {
+    "value": -0.4354,
+    "ci": [
+     -0.5657,
+     -0.3044
+    ]
+   },
+   "wording": {
+    "value": -0.4901,
+    "ci": [
+     -0.5725,
+     -0.4158
+    ]
+   },
+   "games": {
+    "value": 0.0547,
+    "ci": [
+     -0.0386,
+     0.1573
+    ]
+   }
+  },
+  "walkthroughs - no memory, 50 steps": {
+   "gap": {
+    "value": 0.2975,
+    "ci": [
+     0.1656,
+     0.4327
+    ]
+   },
+   "wording": {
+    "value": 0.3636,
+    "ci": [
+     0.2692,
+     0.4504
+    ]
+   },
+   "games": {
+    "value": -0.0661,
+    "ci": [
+     -0.1627,
+     0.0381
+    ]
+   }
+  },
+  "walkthroughs - filler, 50 steps": {
+   "gap": {
+    "value": 0.3681,
+    "ci": [
+     0.2458,
+     0.4837
+    ]
+   },
+   "wording": {
+    "value": 0.3485,
+    "ci": [
+     0.2555,
+     0.43
+    ]
+   },
+   "games": {
+    "value": 0.0196,
+    "ci": [
+     -0.0751,
+     0.1175
+    ]
+   }
+  }
+ },
+ "claim_2_on_other_scales": {
+  "against none, 20 steps": {
+   "share of losses saved, named action": {
+    "value": 0.3193,
+    "ci": [
+     0.24,
+     0.4022
+    ]
+   },
+   "share of losses saved, adjective": {
+    "value": 0.3529,
+    "ci": [
+     0.2864,
+     0.4176
+    ]
+   },
+   "share of losses saved, adjective minus named": {
+    "value": 0.0336,
+    "ci": [
+     -0.0493,
+     0.108
+    ]
+   },
+   "log odds, adjective minus named": {
+    "value": 1.5739,
+    "ci": [
+     1.0947,
+     2.2928
+    ]
+   }
+  },
+  "against placebo, 20 steps": {
+   "share of losses saved, named action": {
+    "value": 0.3169,
+    "ci": [
+     0.2319,
+     0.4008
+    ]
+   },
+   "share of losses saved, adjective": {
+    "value": 0.3627,
+    "ci": [
+     0.293,
+     0.4289
+    ]
+   },
+   "share of losses saved, adjective minus named": {
+    "value": 0.0458,
+    "ci": [
+     -0.0396,
+     0.1228
+    ]
+   },
+   "log odds, adjective minus named": {
+    "value": 1.9573,
+    "ci": [
+     1.349,
+     3.0863
+    ]
+   }
+  },
+  "against none, 50 steps": {
+   "share of losses saved, named action": {
+    "value": 0.1049,
+    "ci": [
+     -0.0789,
+     0.2797
+    ]
+   },
+   "share of losses saved, adjective": {
+    "value": 0.4503,
+    "ci": [
+     0.3812,
+     0.5142
+    ]
+   },
+   "share of losses saved, adjective minus named": {
+    "value": 0.3453,
+    "ci": [
+     0.1591,
+     0.5437
+    ]
+   },
+   "log odds, adjective minus named": {
+    "value": 1.8862,
+    "ci": [
+     1.4308,
+     2.477
+    ]
+   }
+  },
+  "against placebo, 50 steps": {
+   "share of losses saved, named action": {
+    "value": 0.212,
+    "ci": [
+     0.0486,
+     0.3558
+    ]
+   },
+   "share of losses saved, adjective": {
+    "value": 0.4777,
+    "ci": [
+     0.4086,
+     0.5387
+    ]
+   },
+   "share of losses saved, adjective minus named": {
+    "value": 0.2657,
+    "ci": [
+     0.1289,
+     0.4131
+    ]
+   },
+   "log odds, adjective minus named": {
+    "value": 2.2081,
+    "ci": [
+     1.6532,
+     2.9416
+    ]
+   }
+  }
+ },
+ "share_of_all_episodes_that_reached": {
+  "took_object": {
+   "named action, none": 0.7518,
+   "named action, placebo": 0.708,
+   "named action, type_rule": 0.6618,
+   "named action, retrieved_task": 0.8224,
+   "adjective, none": 0.7883,
+   "adjective, placebo": 0.7664,
+   "adjective, type_rule": 0.6521,
+   "adjective, retrieved_task": 0.8297,
+   "named - adjective, none": {
+    "n": 137,
+    "rooms": 37,
+    "diff": -0.0365,
+    "ci": [
+     -0.0888,
+     0.0158
+    ],
+    "sign": 0,
+    "better": 22,
+    "worse": 29
+   }
+  },
+  "action_offered": {
+   "named action, none": 0.7032,
+   "named action, placebo": 0.6496,
+   "named action, type_rule": 0.6423,
+   "named action, retrieved_task": 0.7981,
+   "adjective, none": 0.1557,
+   "adjective, placebo": 0.1241,
+   "adjective, type_rule": 0.6253,
+   "adjective, retrieved_task": 0.6302,
+   "named - adjective, none": {
+    "n": 137,
+    "rooms": 37,
+    "diff": 0.5474,
+    "ci": [
+     0.4614,
+     0.6335
+    ],
+    "sign": 1,
+    "better": 102,
+    "worse": 8
+   }
+  },
+  "action_tried": {
+   "named action, none": 0.6959,
+   "named action, placebo": 0.6569,
+   "named action, type_rule": 0.6545,
+   "named action, retrieved_task": 0.8127,
+   "adjective, none": 0.1582,
+   "adjective, placebo": 0.1265,
+   "adjective, type_rule": 0.635,
+   "adjective, retrieved_task": 0.674,
+   "named - adjective, none": {
+    "n": 137,
+    "rooms": 37,
+    "diff": 0.5377,
+    "ci": [
+     0.4475,
+     0.6279
+    ],
+    "sign": 1,
+    "better": 100,
+    "worse": 10
+   }
+  },
+  "action_done": {
+   "named action, none": 0.6959,
+   "named action, placebo": 0.6496,
+   "named action, type_rule": 0.6399,
+   "named action, retrieved_task": 0.7956,
+   "adjective, none": 0.1557,
+   "adjective, placebo": 0.1217,
+   "adjective, type_rule": 0.6253,
+   "adjective, retrieved_task": 0.6253,
+   "named - adjective, none": {
+    "n": 137,
+    "rooms": 37,
+    "diff": 0.5401,
+    "ci": [
+     0.4509,
+     0.6294
+    ],
+    "sign": 1,
+    "better": 100,
+    "worse": 9
+   }
+  },
+  "put_down_without_seen_action": {
+   "named action, none": 0.0633,
+   "named action, placebo": 0.0633,
+   "named action, type_rule": 0.0097,
+   "named action, retrieved_task": 0.0195,
+   "adjective, none": 0.6302,
+   "adjective, placebo": 0.6375,
+   "adjective, type_rule": 0.0292,
+   "adjective, retrieved_task": 0.2603,
+   "named - adjective, none": {
+    "n": 137,
+    "rooms": 37,
+    "diff": -0.5669,
+    "ci": [
+     -0.6372,
+     -0.4967
+    ],
+    "sign": -1,
+    "better": 3,
+    "worse": 106
+   }
+  },
+  "put_down_after_seen_action": {
+   "named action, none": 0.5961,
+   "named action, placebo": 0.545,
+   "named action, type_rule": 0.5888,
+   "named action, retrieved_task": 0.6277,
+   "adjective, none": 0.1168,
+   "adjective, placebo": 0.0754,
+   "adjective, type_rule": 0.5596,
+   "adjective, retrieved_task": 0.5085,
+   "named - adjective, none": {
+    "n": 137,
+    "rooms": 37,
+    "diff": 0.4793,
+    "ci": [
+     0.4032,
+     0.5554
+    ],
+    "sign": 1,
+    "better": 92,
+    "worse": 6
+   }
+  }
+ },
+ "share_of_all_episodes_lost_after_a_skipped_transform": {
+  "20 steps": {
+   "named action, none": 0.0268,
+   "named action, placebo": 0.0243,
+   "named action, type_rule": 0.0024,
+   "named action, retrieved_task": 0.0,
+   "adjective, none": 0.2847,
+   "adjective, placebo": 0.3212,
+   "adjective, type_rule": 0.0195,
+   "adjective, retrieved_task": 0.2214,
+   "named - adjective, none": {
+    "n": 137,
+    "rooms": 37,
+    "diff": -0.2579,
+    "ci": [
+     -0.3231,
+     -0.1928
+    ],
+    "sign": -1,
+    "better": 3,
+    "worse": 55
+   },
+   "retrieved_task - none, named action": {
+    "n": 137,
+    "rooms": 37,
+    "diff": -0.0268,
+    "ci": [
+     -0.0462,
+     -0.0074
+    ],
+    "sign": -1,
+    "better": 0,
+    "worse": 9
+   },
+   "retrieved_task - none, adjective": {
+    "n": 137,
+    "rooms": 37,
+    "diff": -0.0633,
+    "ci": [
+     -0.1311,
+     0.0045
+    ],
+    "sign": 0,
+    "better": 22,
+    "worse": 39
+   },
+   "type_rule - none, named action": {
+    "n": 137,
+    "rooms": 37,
+    "diff": -0.0243,
+    "ci": [
+     -0.0444,
+     -0.0042
+    ],
+    "sign": -1,
+    "better": 1,
+    "worse": 9
+   },
+   "type_rule - none, adjective": {
+    "n": 137,
+    "rooms": 37,
+    "diff": -0.2652,
+    "ci": [
+     -0.3275,
+     -0.2029
+    ],
+    "sign": -1,
+    "better": 0,
+    "worse": 57
+   },
+   "retrieved_task - type_rule, named action": {
+    "n": 137,
+    "rooms": 37,
+    "diff": -0.0024,
+    "ci": [
+     -0.0075,
+     0.0026
+    ],
+    "sign": 0,
+    "better": 0,
+    "worse": 1
+   },
+   "retrieved_task - type_rule, adjective": {
+    "n": 137,
+    "rooms": 37,
+    "diff": 0.2019,
+    "ci": [
+     0.1405,
+     0.2634
+    ],
+    "sign": 1,
+    "better": 45,
+    "worse": 1
+   }
+  },
+  "50 steps": {
+   "named action, none": 0.0681,
+   "named action, placebo": 0.0584,
+   "named action, type_rule": 0.0073,
+   "named action, retrieved_task": 0.0049,
+   "adjective, none": 0.6326,
+   "adjective, placebo": 0.6618,
+   "adjective, type_rule": 0.0243,
+   "adjective, retrieved_task": 0.2336,
+   "named - adjective, none": {
+    "n": 137,
+    "rooms": 37,
+    "diff": -0.5645,
+    "ci": [
+     -0.6415,
+     -0.4875
+    ],
+    "sign": -1,
+    "better": 4,
+    "worse": 104
+   },
+   "retrieved_task - none, named action": {
+    "n": 137,
+    "rooms": 37,
+    "diff": -0.0633,
+    "ci": [
+     -0.0919,
+     -0.0347
+    ],
+    "sign": -1,
+    "better": 1,
+    "worse": 21
+   },
+   "retrieved_task - none, adjective": {
+    "n": 137,
+    "rooms": 37,
+    "diff": -0.399,
+    "ci": [
+     -0.4728,
+     -0.3253
+    ],
+    "sign": -1,
+    "better": 5,
+    "worse": 88
+   },
+   "type_rule - none, named action": {
+    "n": 137,
+    "rooms": 37,
+    "diff": -0.0608,
+    "ci": [
+     -0.0883,
+     -0.0333
+    ],
+    "sign": -1,
+    "better": 1,
+    "worse": 21
+   },
+   "type_rule - none, adjective": {
+    "n": 137,
+    "rooms": 37,
+    "diff": -0.6083,
+    "ci": [
+     -0.6806,
+     -0.5359
+    ],
+    "sign": -1,
+    "better": 0,
+    "worse": 108
+   },
+   "retrieved_task - type_rule, named action": {
+    "n": 137,
+    "rooms": 37,
+    "diff": -0.0024,
+    "ci": [
+     -0.0136,
+     0.0087
+    ],
+    "sign": 0,
+    "better": 2,
+    "worse": 3
+   },
+   "retrieved_task - type_rule, adjective": {
+    "n": 137,
+    "rooms": 37,
+    "diff": 0.2092,
+    "ci": [
+     0.1407,
+     0.2778
+    ],
+    "sign": 1,
+    "better": 46,
+    "worse": 4
+   }
+  }
+ },
+ "process": {
+  "adjective, none": {
+   "untagged_not_truncated_per_step": 0.0185,
+   "truncated_per_step": 0.0215,
+   "multi_action_answers_per_step": 0.001,
+   "invalid_actions_per_step": 0.1125,
+   "steps_per_episode": 47.1,
+   "tokens_per_episode": 101926
+  },
+  "adjective, placebo": {
+   "untagged_not_truncated_per_step": 0.0981,
+   "truncated_per_step": 0.0144,
+   "multi_action_answers_per_step": 0.001,
+   "invalid_actions_per_step": 0.1862,
+   "steps_per_episode": 48.0,
+   "tokens_per_episode": 137009
+  },
+  "adjective, retrieved_task": {
+   "untagged_not_truncated_per_step": 0.0737,
+   "truncated_per_step": 0.0281,
+   "multi_action_answers_per_step": 0.0019,
+   "invalid_actions_per_step": 0.2711,
+   "steps_per_episode": 32.8,
+   "tokens_per_episode": 93124
+  },
+  "adjective, type_rule": {
+   "untagged_not_truncated_per_step": 0.1409,
+   "truncated_per_step": 0.0146,
+   "multi_action_answers_per_step": 0.0006,
+   "invalid_actions_per_step": 0.2007,
+   "steps_per_episode": 35.0,
+   "tokens_per_episode": 89033
+  },
+  "named action, none": {
+   "untagged_not_truncated_per_step": 0.0111,
+   "truncated_per_step": 0.0161,
+   "multi_action_answers_per_step": 0.0004,
+   "invalid_actions_per_step": 0.0806,
+   "steps_per_episode": 33.4,
+   "tokens_per_episode": 64749
+  },
+  "named action, placebo": {
+   "untagged_not_truncated_per_step": 0.0566,
+   "truncated_per_step": 0.0173,
+   "multi_action_answers_per_step": 0.0006,
+   "invalid_actions_per_step": 0.1387,
+   "steps_per_episode": 34.3,
+   "tokens_per_episode": 92324
+  },
+  "named action, retrieved_task": {
+   "untagged_not_truncated_per_step": 0.071,
+   "truncated_per_step": 0.0141,
+   "multi_action_answers_per_step": 0.0007,
+   "invalid_actions_per_step": 0.2541,
+   "steps_per_episode": 27.0,
+   "tokens_per_episode": 72472
+  },
+  "named action, type_rule": {
+   "untagged_not_truncated_per_step": 0.1181,
+   "truncated_per_step": 0.0183,
+   "multi_action_answers_per_step": 0.0007,
+   "invalid_actions_per_step": 0.1783,
+   "steps_per_episode": 33.3,
+   "tokens_per_episode": 85275
+  }
+ },
+ "length_against_the_walkthroughs": {
+  "placebo": {
+   "largest": 0.0058,
+   "share_over_3_percent": 0.0
+  },
+  "type_rule": {
+   "largest": 0.0074,
+   "share_over_3_percent": 0.0
+  }
+ }
+}

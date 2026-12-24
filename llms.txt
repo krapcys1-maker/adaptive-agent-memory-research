@@ -1,14 +1,17 @@
 # Adaptive Agent Memory Research
 
-> Placebo-controlled experiments on memory for LLM agents. The same model plays the same games with no memory, with neutral filler of about the same length (placebo), or with solved examples from earlier games, in ALFWorld, TextCraft and ScienceWorld. Main models: Qwen3-4B, Qwen3.5-9B (open weights) and Claude Haiku 5.5 (API); one study also used Gemma 4 12B. Per-episode data, check scripts and negative results are public.
+> Placebo-controlled experiments on memory for LLM agents. The same model plays the same games with no memory, with neutral filler of about the same length (placebo), or with solved examples from earlier games, in ALFWorld, TextCraft and ScienceWorld. Main models: Qwen3-4B, Qwen3.5-9B (open weights) and Claude Haiku 5.5 (API); one study each also used Gemma 4 12B, Llama-3.1-8B-Instruct and gpt-6-luna. Per-episode data, check scripts and negative results are public.
 
 Key facts, with their limits:
 
-- On 285 ALFWorld train games that none of our studies had played or shown, with a plan frozen before the first game, two solved examples of a similar goal raised Qwen3.5-9B's wins within 20 steps from 46.8% (no memory) to 75.9%; the placebo gave 48.7% and random solved examples of the same task type 67.8%. The lead over those random examples holds within 20 steps only and is the least robust of the four planned claims. On the same games Qwen3-4B went from 34.3% (no memory) to 53.8%, random examples of the same type gave 39.1%, and all four claims were confirmed again.
+- On 285 ALFWorld train games that none of our studies had played or shown, with a plan frozen before the first game, two solved examples of a similar goal raised Qwen3.5-9B's wins within 20 steps from 46.8% (no memory) to 75.9%; the placebo gave 48.7% and random solved examples of the same task type 67.8%. The lead over those random examples holds within 20 steps only and is the least robust of the four planned claims. On the same games Qwen3-4B went from 34.3% (no memory) to 53.8%, random examples of the same type gave 39.1%, and all four claims were confirmed again. A contributor ran the same games with Llama-3.1-8B-Instruct: 22.2% with no memory, 19.5% with the placebo, 21.9% with random examples and 31.2% with similar ones; all four claims held.
+- On 134 `valid_unseen` games in four rooms the memory bank never saw (77 of them in one kitchen), similar examples raised wins within 20 steps from 37.3% to 67.2% for Qwen3.5-9B, from 28.9% to 49.5% for Qwen3-4B and from 60.7% to 87.3% for gpt-6-luna. gpt-6-luna wins 93% of the plays within 50 steps without memory, so its gain is speed.
+- The wording of the goal matters in ALFWorld. In 137 train games that need an object cleaned, heated or cooled, "clean some mug and put it in cabinet" was won without memory in 60.6% (Qwen3-4B) and 47.0% (Qwen3.5-9B) of the plays within 50 steps, "put a clean mug in cabinet" in 11.9% and 20.7%. Two similar examples added more points under the second wording (a wording that starts lower has more room to gain; of the games lost without memory the examples saved, net, 10.5% and 52.8% under the first and 45.0% and 69.3% under the second). For heating alone an effect of the wording without memory is not shown.
 - Against the placebo, two similar examples gained about 13 to 26 percentage points in most earlier studies; against no memory the gain was often smaller, and with the released memory package on fresh games (V6-W2) Qwen3-4B showed no clear gain.
 - For Claude Haiku 5.5 in ALFWorld and TextCraft, examples mostly saved steps: over the whole game the gain was 5 to 7 points in ALFWorld and 2.5 points in one TextCraft study.
+- In TextCraft with Qwen3-4B, a short hint (one sentence and two invented examples of commands) was enough by the planned 5-point margin: 892 against 902 wins in 1,016 plays each (+1.0 points for two solved games, 95% interval -1.3 to +3.3). Each task lists every recipe it needs, which may leave little to remember.
 - In ScienceWorld, one walkthrough of the same task raised Claude Haiku 5.5 from 44 to 57 solved of 72 test variations; that study had no placebo.
-- All ALFWorld results except the early V3 study (`valid_seen`) come from the `train` split; `valid_unseen` is untouched and kept for a final confirmation. One retrieval rule was tested, and no published memory system was compared under the same harness.
+- ALFWorld results come from the `train` split, except the early V3 study (`valid_seen`) and the runs on the 134 `valid_unseen` games, which have been used twice. One retrieval rule was tested, and no published memory system was compared under the same harness.
 
 ## Start here
 
@@ -21,9 +24,11 @@ Key facts, with their limits:
 
 - [Confirmation on 285 unused games, Qwen3.5-9B](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/alfworld-confirm-285-qwen35-9b/README.md)
 - [Confirmation on 285 unused games, Qwen3-4B](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/alfworld-confirm-285-qwen3-4b/README.md)
+- [Confirmation on 285 unused games, Llama-3.1-8B-Instruct, by a contributor](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/contrib/confirm-llama31-8b-hoyant-su/README.md)
 - [valid_unseen, 134 games in four rooms, Qwen3.5-9B](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/alfworld-unseen-134-qwen35-9b/README.md)
 - [valid_unseen, 134 games in four rooms, Qwen3-4B](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/alfworld-unseen-134-qwen3-4b/README.md)
 - [First five steps with the examples, 300 games, Qwen3-4B](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/alfworld-first-steps-300-qwen3-4b/README.md)
+- [Goal wording: does it cause failures, and does memory help more there? 137 games, Qwen3-4B and Qwen3.5-9B](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/alfworld-goal-wording-137/README.md)
 - [Place or procedure: why does a walkthrough help? 134 valid_unseen games, gpt-6-luna](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/alfworld-place-or-procedure-134-luna/README.md)
 - [ScienceWorld walkthroughs, Claude Haiku 5.5](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/scienceworld-walkthrough-haiku-v1/README.md)
 - [ALFWorld V5B, Qwen3-4B](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/autolab-alfworld-ladder-r4-v5b/README.md)
@@ -31,6 +36,8 @@ Key facts, with their limits:
 - [ALFWorld V6-W2, released memory package on fresh games, Qwen3-4B](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/autolab-alfworld-ladder-r4-v6-w2/README.md)
 - [Rule or examples, Claude Haiku 5.5](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/autolab-alfworld-api-haiku-rule-v2/README.md)
 - [Own successful runs as memory, Claude Haiku 5.5](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/autolab-alfworld-api-haiku-selfbank-v1/README.md)
+- [Rule or examples with two new seeds, Qwen3-4B](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/contrib/rulev2-qwen3-4b-krapcys1-maker-seeds-1-2/README.md)
+- [TextCraft: memory or a short hint about commands, Qwen3-4B, first of eight folders](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/contrib/textcraft-syntax-qwen3-4b-kangtegong-c1/README.md)
 - [TextCraft, Claude Haiku 5.5](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/autolab-textcraft-api-haiku-compound-v1b/README.md)
 - [Hugging Face dataset](https://huggingface.co/datasets/aamr-lab/alfworld-memory-placebo)
 

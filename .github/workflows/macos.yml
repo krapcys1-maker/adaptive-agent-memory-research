@@ -1,0 +1,48 @@
+# The LifeSim suites on macOS. They were part of ci.yml until 2026-12-22. GitHub often had no Mac runner to give and
+# cancelled the job after 15 minutes, which marked commits as failed although no test had run.
+name: LifeSim on macOS
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  pull_request:
+    paths:
+      - ".github/workflows/macos.yml"
+      - "scripts/corpus/lifesim/**"
+      - "tests/test_lifesim_*.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lifesim-macos:
+    name: LifeSim (macos-latest, Python ${{ matrix.python-version }})
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Record platform and interpreter
+        run: |
+          python -VV
+          python -c "import platform; print(platform.platform(), platform.machine())"
+      - name: Install pytest only
+        run: python -m pip install pytest
+      - name: Check pinned golden vectors
+        run: python -m pytest -q tests/test_lifesim_rng.py tests/test_lifesim_world.py -k golden
+      - name: Check dependency-light LifeSim suites
+        run: >-
+          python -m pytest -q tests/test_lifesim_rng.py tests/test_lifesim_world.py
+          tests/test_lifesim_schema.py tests/test_lifesim_vocab.py tests/test_lifesim_scorers.py
+          tests/test_lifesim_queries.py tests/test_lifesim_verbalise.py tests/test_lifesim_channel.py
+          tests/test_lifesim_appraisal.py tests/test_lifesim_integration.py

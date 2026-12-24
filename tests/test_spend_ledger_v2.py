@@ -8,8 +8,10 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import sys
 import threading
+import time
 from pathlib import Path
 
 import pytest
@@ -94,8 +96,8 @@ def test_concurrent_checks_never_authorise_more_than_the_cap(tmp_path):
             try:
                 ledger.check(0.1)
                 granted.append(1)
-            except TotalCapReached:
-                refused.append(1)
+            except TotalCapReached as stop:
+                refused.append(stop)
 
     threads = [threading.Thread(target=worker, args=(ledger,)) for ledger in ledgers]
     for t in threads:
@@ -103,6 +105,7 @@ def test_concurrent_checks_never_authorise_more_than_the_cap(tmp_path):
     for t in threads:
         t.join()
     assert len(granted) == 10 and len(refused) == 30
+    assert not [stop for stop in refused if isinstance(stop, LedgerUnreadable)]     # refused by the cap, not by the lock
     assert ledgers[0].scoped_usd() == pytest.approx(1.0)
 
 
@@ -187,6 +190,70 @@ def test_a_held_lock_refuses_instead_of_waiting_forever(tmp_path):
     with pytest.raises(LedgerUnreadable, match="is held"):
         ledger.check(0.01)
     assert path.read_bytes() == GOOD.encode()
+
+
+def deny_the_lock(patch, call: str, lock: Path, times: float) -> list[str]:
+    """Make os.open or os.unlink answer "permission denied" for the lock file, the first ``times`` times. Returns the attempts."""
+    real, attempts = getattr(os, call), []
+
+    def denying(path, *args, **kw):
+        if str(path) != str(lock):
+            return real(path, *args, **kw)
+        attempts.append(call)
+        if len(attempts) <= times:
+            raise PermissionError(13, "Permission denied", str(path))
+        return real(path, *args, **kw)
+
+    patch.setattr(os, call, denying)
+    return attempts
+
+
+def answer_to_check(ledger: SpendLedgerV2, usd: float):
+    """The reservation id, or whatever the check raised."""
+    try:
+        return ledger.check(usd)
+    except (TotalCapReached, OSError) as error:
+        return error
+
+
+@pytest.mark.parametrize("call", ["open", "unlink"])
+def test_a_lock_file_denied_for_a_moment_is_tried_again(tmp_path, monkeypatch, call):
+    path, lock = ledger_file(tmp_path, ""), tmp_path / "ledger.jsonl.lock"
+    ledger = v2(path)
+    deny_the_lock(monkeypatch, call, lock, times=3)
+    ident = answer_to_check(ledger, 0.5)
+    assert isinstance(ident, str)                               # authorised
+    assert [json.loads(line)["id"] for line in path.read_text(encoding="utf-8").splitlines()] == [ident]
+    assert not lock.exists()
+    assert isinstance(answer_to_check(ledger, 0.5), str) and ledger.scoped_usd() == 1.0
+
+
+def test_a_lock_file_that_can_never_be_created_refuses(tmp_path, monkeypatch):
+    path = ledger_file(tmp_path, GOOD)
+    ledger = v2(path, lock_timeout_s=0.2)
+    attempts = deny_the_lock(monkeypatch, "open", tmp_path / "ledger.jsonl.lock", times=math.inf)
+    started = time.monotonic()
+    refusal = answer_to_check(ledger, 0.01)
+    assert time.monotonic() - started < 5                       # lock_timeout_s, not the 10 s default
+    assert isinstance(refusal, LedgerUnreadable)
+    assert "cannot be created" in str(refusal) and "Permission denied" in str(refusal) and "is held" not in str(refusal)
+    assert len(attempts) > 1
+    assert path.read_bytes() == GOOD.encode()
+
+
+def test_a_lock_file_that_can_never_be_removed_refuses_and_the_reservation_stays_counted(tmp_path, monkeypatch):
+    lock = tmp_path / "ledger.jsonl.lock"
+    ledger = v2(ledger_file(tmp_path, GOOD), lock_timeout_s=0.2)
+    with monkeypatch.context() as patch:
+        attempts = deny_the_lock(patch, "unlink", lock, times=math.inf)
+        started = time.monotonic()
+        refusal = answer_to_check(ledger, 0.5)
+        assert time.monotonic() - started < 5                   # lock_timeout_s, not the 10 s default
+    assert isinstance(refusal, LedgerUnreadable)
+    assert str(lock) in str(refusal) and "Permission denied" in str(refusal) and "by hand" in str(refusal)
+    assert len(attempts) > 1
+    lock.unlink()                                               # what the message asks for
+    assert ledger.scoped_usd() == 1.5 and ledger.open_reservations() == 1
 
 
 def test_construction_refuses_unusable_settings(tmp_path):

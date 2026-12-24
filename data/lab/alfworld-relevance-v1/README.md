@@ -80,7 +80,7 @@ These groups have about 50 games each. Only the overall comparison was planned a
 
 Place and object are read from the pair. In 18 of the 163 games they come from different examples.
 
-**A wrong hint is followed too.** In the 116 games without a right place, the agent still started at a shown kind of place 57 times (12 with filler). In one game the agent had to heat a potato. One example had found a potato in the garbage can, and the agent went to the garbage can three times without success. With random examples of the same type, the agent found a potato on the counter and won.
+**A wrong hint is followed too.** In the 116 games without a right place, the agent still started at a shown kind of place 57 times (12 with filler). A misleading example can also hide a useful one. In one game outside this group, the agent had to heat a potato. One example had found a potato in the garbage can. The other had found a cup in the fridge, and in this game the fridge did hold a potato. The agent went to the garbage can three times without success and never to the fridge. With random examples of the same type, the agent found a potato on the counter and won.
 
 **How far the lost games got** (each one replayed and sorted by a script). This is the state at the end of the game, not a proven cause:
 
@@ -95,7 +95,7 @@ Place and object are read from the pair. In 18 of the 163 games they come from d
 | delivered, but the goal was not met | 2 | 1 | 1 | 4 |
 | **All lost games** | **226** | **229** | **198** | **162** |
 
-In both conditions with mostly the right task type, 13 lost games ended with the object in hand but not heated, cooled or cleaned, against 26 with filler. Some of these agents picked the object up in the last steps. Matching examples also leave fewer games in which the object was never seen.
+The two conditions with mostly the right task type each had 13 lost games in which the agent took the object but did not heat, cool or clean it, against 26 with filler. In many of these games it had already put the object down unprepared. Some of these agents picked the object up in the last steps. Matching examples also leave fewer games in which the object was never seen.
 
 ## Read this before you cite it
 
