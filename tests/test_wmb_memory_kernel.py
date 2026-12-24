@@ -63,7 +63,7 @@ def hmac_fn(text: str) -> str:
 
 def test_the_file_is_standard_library_only_licensed_and_has_no_effects_on_import(tmp_path: Path) -> None:
     text = SOURCE.read_text(encoding="utf-8")
-    assert text.splitlines()[0] == "# SPDX-License-Identifier: Apache-2.0"
+    assert text.splitlines()[0] == "# SPDX-License-" "Identifier: Apache-2.0"  # split, so that `reuse lint` does not read it as a tag of this file
     imported = set()
     for node in ast.walk(ast.parse(text)):
         if isinstance(node, ast.Import):
