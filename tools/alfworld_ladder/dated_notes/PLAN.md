@@ -9,8 +9,12 @@ the current place first in 15.6% of the games without dates and in 86.7% with da
 low too (26.7% oldest first, 33.9% newest first), but nothing in that prompt said how the list was ordered. So we do not know whether a date is needed, or only some way to
 tell which note is the latest. A memory system could do that more cheaply: keep the list in order and say so, or mark one note.
 
-We searched on 24 December and found work on out-of-date memories (for example STALE, arXiv 2605.06527, and Obsolete Facts in Agent Memory, arXiv 2610.36308), but no test of these ways to show the same
-notes side by side. It was a short search, so such a test may exist.
+We searched on 24 December and found work on out-of-date memories (for example STALE, arXiv 2605.06527, and Obsolete Facts in Agent Memory, arXiv 2610.36308).
+
+**Earlier work, added on 24 December before any play of this run.** Our first search missed the closest one: MERIT (arXiv 2609.05441, version 2 of 23 December 2026). Agents that use tools need a value that has changed. The same
+four retrieved notes led to success in 0.59 of the cases ordered by similarity, 0.88 oldest first and 0.45 newest first (three models together); a label with the session, in the order of similarity, added 0.16.
+So there the order alone helped a lot and more than a label, while in our first study the order alone helped little and dates a lot. Their notes mostly say that the new value replaces the old one, ours never do, and we measure the
+first move in a game. We do not know which of these makes the difference. The versions, comparisons, rules and expectations below were written before we knew this work and are not changed.
 
 ## Versions
 
@@ -65,6 +69,8 @@ So: 1 a difference, 2 a difference in favour of dates, 3 and 4 the same.
 - The result is published whatever it is.
 
 ## Run it yourself
+
+Step by step, with your own card or with an API key: [RUN_IT.md](RUN_IT.md) (added on 24 December, before any play of this run; nothing above changed).
 
 It needs a vLLM server with the model and nothing else: no ALFWorld, no packages. One 12 GB card is enough for Qwen3-4B (FP8). With another model, the first study and this one get their most useful check.
 
