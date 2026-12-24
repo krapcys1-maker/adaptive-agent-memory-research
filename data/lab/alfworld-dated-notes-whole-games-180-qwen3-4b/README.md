@@ -29,7 +29,7 @@ through it mostly finds the object, only later.
 | only the current notes | 60.6% | 96.7% | 95.0% | 2 | 63.7% |
 
 "The current place" is the one named by the latest note. "First place visited" is the first "go to" that arrived, sometimes after other actions such as looking around. In 115 of the 180 games
-another object of the same kind lies somewhere else too. Taking either counts as "took"; in the games with two objects, taking the first one does.
+an object of the wanted kind lies in another place too (in 3 of them it is one mug that the game lists in two places). Taking either counts as "took"; in the games with two objects, taking the first one does.
 
 | Planned comparison | Points, 97.5% interval | By the plan |
 |---|---:|---|

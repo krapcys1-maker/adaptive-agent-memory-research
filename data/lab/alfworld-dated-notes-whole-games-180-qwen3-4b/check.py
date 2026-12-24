@@ -40,11 +40,16 @@ def goal_reached(task, where, r):
     step = {"pick_clean_then_place_in_recep": "clean", "pick_heat_then_place_in_recep": "heat", "pick_cool_then_place_in_recep": "cool"}.get(kind)
     name = lambda x: x.rsplit(" ", 1)[0]
     at = {o: set(p) for o, p in where.items() if name(o) == thing.lower()}
-    state = {o: set() for o in at}
+    state, held = {o: set() for o in at}, None
     for i, (action, reply) in enumerate(zip(r["actions"], r["replies"]), 1):
         m = re.fullmatch(r"(take|move|heat|cool|clean) (.+? \d+) (?:from|to|with) (.+)", action or "")
-        done = {"take": "You pick up the ", "move": "You move the ", "heat": "You heat the ", "cool": "You cool the ", "clean": "You clean the "}
-        if m and m[2] in at and reply.startswith(done[m[1]] + m[2]):
+        done = {"take": "You pick up the {} from the {}.", "move": "You move the {} to the {}."}
+        said = re.match(r"You (pick up|move|heat|cool|clean) the ", reply)
+        if said:
+            need(m and reply == done.get(m[1], f"You {m[1]} the {{}} using the {{}}.").format(m[2], m[3]), f"reply to '{action}' in {task}")
+            need(held is None if m[1] == "take" else held == m[2], f"object in hand at '{action}' in {task}")
+            held = m[2] if m[1] == "take" else None if m[1] == "move" else held
+        if said and m[2] in at:
             if m[1] == "take":
                 at[m[2]].discard(m[3])
             elif m[1] == "move":
@@ -95,6 +100,7 @@ def check_records(games, notes, records, agent):
             if "You arrive at" in reply:
                 need(reply.startswith(f"You arrive at {(action or '')[6:]}."), f"reply in {where}")
         need(goal_reached(task, g["where"], r) == (k if r["won"] else None), f"win or loss of {where}")
+    need(sorted(r.get("order", 0) for r in records) == list(range(1, len(records) + 1)), "order of the plays")
     need(seen == {(t, v, p) for t in notes for v in VERSIONS for p in (1, 2)}, "plays missing")
 
 

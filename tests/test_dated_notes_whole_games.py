@@ -41,6 +41,18 @@ def loss_with_the_object_put_down(rows):
     r["won"] = True
 
 
+def swap_last_replies(rows):
+    wins = [r for r in rows if r["won"] and r["actions"][-1].startswith("move book 1 to ")]
+    a, b = wins[0], next(r for r in wins if r["actions"][-1] != wins[0]["actions"][-1])
+    a["replies"][-1], b["replies"][-1] = b["replies"][-1], a["replies"][-1]
+
+
+def put_down_without_taking(rows):
+    r = next(r for r in rows if r["won"] and sum(a.startswith("take ") and "You pick up" in o for a, o in zip(r["actions"], r["replies"])) == 1)
+    i = next(i for i, o in enumerate(r["replies"]) if "You pick up" in o)
+    r["replies"][i] = "Nothing happens."
+
+
 def swap_version(rows):
     a, b = rows[2], rows[1]
     a["version"], b["version"] = b["version"], a["version"]
@@ -52,6 +64,10 @@ def swap_version(rows):
     (swap_version, "first prompt differs"),
     (heated_mug_only_looked_at, "win or loss of"),
     (loss_with_the_object_put_down, "win or loss of"),
+    (swap_last_replies, "reply to"),
+    (put_down_without_taking, "object in hand"),
+    (lambda rows: rows[0].update(order=rows[1]["order"]), "order of"),
+    (lambda rows: rows[0].pop("order"), "order of"),
     (lambda rows: rows.append(rows[0]), "number of rows"),
     (lambda rows: rows[0]["replies"].pop(), "length of"),
     (lambda rows: next(r for r in rows if (r["actions"][0] or "").startswith("go to ")).update(replies=["You arrive at nowhere 1."] * 20, actions=["go to shelf 1"] * 20, won=False), "reply in"),

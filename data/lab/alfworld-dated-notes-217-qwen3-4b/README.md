@@ -13,8 +13,8 @@ newest first count as the same by our rule; whether oldest first is better than 
 [1.7, 11.1] more than all notes with dates from oldest to newest. That is below the 10 points that our plan asked for, so by the
 plan it stays open.
 
-"The current place" is the one named by the latest note. The object lies there. In 115 of the 180 games another object of the same kind lies
-somewhere else too; going there counts as "elsewhere". Counting every place that holds one changes the numbers for 4 moves by at most 0.6 points,
+"The current place" is the one named by the latest note. The object lies there. In 115 of the 180 games an object of the same kind lies
+somewhere else too (in 3 of them it is one mug that the game lists in two places); going there counts as "elsewhere". Counting every place that holds one changes the numbers for 4 moves by at most 0.6 points,
 except without notes (10.6% instead of 5.0%).
 
 <picture>
