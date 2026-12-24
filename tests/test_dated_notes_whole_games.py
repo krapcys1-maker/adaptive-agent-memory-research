@@ -1,4 +1,5 @@
 """The whole-games package of the dated notes: chart and README follow the data, and check.py notices wrong data."""
+import hashlib
 import importlib.util
 import json
 import re
@@ -114,3 +115,8 @@ def test_readme_follows_the_data(data):
     assert sum(r["won"] and not check.placed(r) for r in records) == 26
     assert [sum(len(r["actions"]) for r in records), sum(r["invalid_answers"] for r in records), sum(r["truncated_answers"] for r in records),
             sum(a == "None" for r in records for a in r["actions"])] == [20144, 1921, 1006, 1160]
+
+
+def test_replay_belongs_to_these_records():
+    digest = hashlib.sha256((PACKAGE / "records.jsonl").read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+    assert digest in (PACKAGE / "replay.txt").read_text(encoding="utf-8")
