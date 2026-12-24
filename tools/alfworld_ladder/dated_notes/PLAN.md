@@ -66,6 +66,8 @@ So: 1 a difference, 2 a difference in favour of dates, 3 and 4 the same.
 
 ## Run it yourself
 
+Step by step, with your own card or with an API key: [RUN_IT.md](RUN_IT.md) (added on 24 December, before any play of this run; nothing above changed).
+
 It needs a vLLM server with the model and nothing else: no ALFWorld, no packages. One 12 GB card is enough for Qwen3-4B (FP8). With another model, the first study and this one get their most useful check.
 
 ```sh
