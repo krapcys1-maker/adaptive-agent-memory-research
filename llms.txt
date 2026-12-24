@@ -29,6 +29,8 @@ Key facts, with their limits:
 - [valid_unseen, 134 games in four rooms, Qwen3-4B](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/alfworld-unseen-134-qwen3-4b/README.md)
 - [First five steps with the examples, 300 games, Qwen3-4B](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/alfworld-first-steps-300-qwen3-4b/README.md)
 - [Goal wording: does it cause failures, and does memory help more there? 137 games, Qwen3-4B and Qwen3.5-9B](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/alfworld-goal-wording-137/README.md)
+- [Dated notes: is a date enough when notes go out of date? First move only, 217 games, Qwen3-4B](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/alfworld-dated-notes-217-qwen3-4b/README.md)
+- [Dated notes, whole games: do dates on notes win more games? 180 games, Qwen3-4B](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/alfworld-dated-notes-whole-games-180-qwen3-4b/README.md)
 - [Place or procedure: why does a walkthrough help? 134 valid_unseen games, gpt-6-luna](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/alfworld-place-or-procedure-134-luna/README.md)
 - [ScienceWorld walkthroughs, Claude Haiku 5.5](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/scienceworld-walkthrough-haiku-v1/README.md)
 - [ALFWorld V5B, Qwen3-4B](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/autolab-alfworld-ladder-r4-v5b/README.md)

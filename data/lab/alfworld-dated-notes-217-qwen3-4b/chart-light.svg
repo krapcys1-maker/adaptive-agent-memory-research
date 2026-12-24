@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="368" viewBox="0 0 800 368" role="img" aria-labelledby="title desc">
+<title id="title">Does the agent go to where the object is now?</title>
+<desc id="desc">Share of 180 ALFWorld games in which the first place visited is the current place, after four moves of the object. no notes: 5.0%. no dates, mixed: 15.6%. no dates, oldest first: 26.7%. no dates, newest first: 33.9%. dates, mixed: 86.7%. dates, oldest first: 90.6%. dates, newest first: 89.4%. only the current notes: 96.7%.</desc>
+<rect x=".5" y=".5" width="799" height="367" rx="12" fill="#ffffff" stroke="#d1d9e0"/>
+<g font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<text x="28" y="38" font-size="20" font-weight="700" fill="#1f2328">Does the agent go to where the object is now?</text>
+<text x="28" y="60" font-size="14" fill="#59636e">First place visited is the current one; the object was moved four times; 180 games, Qwen3-4B</text>
+<path d="M220 86V334" stroke="#e6e9ed"/><text x="220" y="352" font-size="13" text-anchor="middle" fill="#59636e">0%</text><path d="M345 86V334" stroke="#e6e9ed"/><text x="345" y="352" font-size="13" text-anchor="middle" fill="#59636e">25%</text><path d="M470 86V334" stroke="#e6e9ed"/><text x="470" y="352" font-size="13" text-anchor="middle" fill="#59636e">50%</text><path d="M595 86V334" stroke="#e6e9ed"/><text x="595" y="352" font-size="13" text-anchor="middle" fill="#59636e">75%</text><path d="M720 86V334" stroke="#e6e9ed"/><text x="720" y="352" font-size="13" text-anchor="middle" fill="#59636e">100%</text>
+<text x="208" y="111" font-size="14" text-anchor="end" fill="#1f2328">no notes</text>
+<path d="M220 96h21.0a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-21.0z" fill="#0969da"/>
+<text x="253.0" y="111" font-size="14" fill="#1f2328">5%</text>
+<text x="208" y="141" font-size="14" text-anchor="end" fill="#1f2328">no dates, mixed</text>
+<path d="M220 126h73.8a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-73.8z" fill="#0969da"/>
+<text x="305.8" y="141" font-size="14" fill="#1f2328">16%</text>
+<text x="208" y="171" font-size="14" text-anchor="end" fill="#1f2328">no dates, oldest first</text>
+<path d="M220 156h129.3a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-129.3z" fill="#0969da"/>
+<text x="361.3" y="171" font-size="14" fill="#1f2328">27%</text>
+<text x="208" y="201" font-size="14" text-anchor="end" fill="#1f2328">no dates, newest first</text>
+<path d="M220 186h165.4a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-165.4z" fill="#0969da"/>
+<text x="397.4" y="201" font-size="14" fill="#1f2328">34%</text>
+<text x="208" y="231" font-size="14" text-anchor="end" fill="#1f2328">dates, mixed</text>
+<path d="M220 216h429.3a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-429.3z" fill="#0969da"/>
+<text x="661.3" y="231" font-size="14" fill="#1f2328">87%</text>
+<text x="208" y="261" font-size="14" text-anchor="end" fill="#1f2328">dates, oldest first</text>
+<path d="M220 246h448.8a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-448.8z" fill="#0969da"/>
+<text x="680.8" y="261" font-size="14" fill="#1f2328">91%</text>
+<text x="208" y="291" font-size="14" text-anchor="end" fill="#1f2328">dates, newest first</text>
+<path d="M220 276h443.2a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-443.2z" fill="#0969da"/>
+<text x="675.2" y="291" font-size="14" fill="#1f2328">89%</text>
+<text x="208" y="321" font-size="14" text-anchor="end" fill="#1f2328">only the current notes</text>
+<path d="M220 306h479.3a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-479.3z" fill="#0969da"/>
+<text x="711.3" y="321" font-size="14" fill="#1f2328">97%</text>
+</g>
+</svg>

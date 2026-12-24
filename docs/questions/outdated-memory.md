@@ -38,11 +38,23 @@ We named the item that decides whether the note still works and told the agent t
 With a valid note all three models completed more tasks than with the reminder alone. The cost appears when notes go out
 of date, so test valid and stale notes separately: an average hides the loss.
 
+## Does a date on the note help?
+
+A separate study in ALFWorld, with one small model (Qwen3-4B) and notes about where an object is. The agent saw five notes about each
+object in mixed order: four invented old places and the place where the object really was.
+
+- **First place visited:** with dates it was the current one in 86.7% of 180 games, without dates in 15.6%.
+- **Whole games:** 59.7% won with dates, 53.1% without: +6.7 points (2.2 to 11.4). A list of only current notes gave about the same as
+  the dated list (+0.8 points, −3.3 to +4.6). Without any notes the agent won 34.2%.
+
+So here even an undated list was far better than no notes. It always contained the right place; we did not test a list with old places only. The plans of these two runs were not public before them.
+[First move](../../data/lab/alfworld-dated-notes-217-qwen3-4b/README.md) · [Whole games](../../data/lab/alfworld-dated-notes-whole-games-180-qwen3-4b/README.md)
+
 ## How far this goes
 
-- It is one synthetic crafting task family with three models, one run per task and condition.
-- In the test two thirds of the notes were stale. That share was fixed by design and says nothing about real use.
-- The study is a preprint and has not been peer reviewed. Totals are public, single runs are not.
+- The numbers in the first two sections are from one synthetic crafting task family with three models, one run per task and condition.
+- In that test two thirds of the notes were stale. That share was fixed by design and says nothing about real use.
+- That study is a preprint and has not been peer reviewed. Totals are public, single runs are not.
 
 **Sources:** [results and data in this project](../../data/lab/stale-notes-v1/README.md) ·
 [preprint, doi:10.5281/zenodo.25143782](https://doi.org/10.5281/zenodo.25143782) ·

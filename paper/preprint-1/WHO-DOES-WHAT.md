@@ -77,6 +77,7 @@ appendix with those paragraphs. `06_controls_failures` stays whole, with updates
 | First five steps with the walkthroughs (Qwen3-4B) | Maintainer | result merged (#502); §5 text added on 2026-12-21 (C40), no human reviewer yet | #502 |
 | Place or procedure (gpt-6-luna, `valid_unseen`) | Maintainer | result merged (#507); §5 RQ3 text added on 2026-12-22 (C39), no human reviewer yet | #504, #507 |
 | The wording of the goal (both Qwen models) | Maintainer | result merged (#533); §5 text added on 2026-12-24 (C42), no human reviewer yet | #516, #533 |
+| Notes that go out of date (Qwen3-4B, first place visited and whole games) | Maintainer | results merged; Appendix C text added on 2026-12-24 (C43), no human reviewer yet | #536, #545 |
 | Confirmation on the 285 games with Llama-3.1-8B-Instruct | @Hoyant-Su (run), maintainer (§5 text) | result merged (#506); §5 text added on 2026-12-22 (C41); the contributor checked the text and confirmed the §9 entry on 2026-12-22 | #463, #494, #506 |
 | Answer format in the Qwen runs | @kangtegong | counts and replay merged (#483); the repair pilot (#496) is in §6; the run that tests the mechanism follows after the text freeze (#466) | #466, #483, #496 |
 

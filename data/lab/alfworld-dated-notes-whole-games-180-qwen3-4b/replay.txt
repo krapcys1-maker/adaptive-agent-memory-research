@@ -1,0 +1,11 @@
+Replay of all plays in the game, without the model, 24 December 2026.
+
+For every play a fresh start of its ALFWorld game (json_2.1.1, train, limit 20 actions) was given the recorded actions one by one.
+A play agrees if every reply of the game equals the recorded one (spaces aside), and the game reports a win after the last action
+of a play recorded as won, and never otherwise.
+
+plays: 1440
+agree: 1440
+differ: 0
+
+records.jsonl, SHA-256: 5b001d496f3e0019b900e68d95174831f1b9ee9b4e35d07d169bd60a2ca464e0

@@ -7,7 +7,7 @@
 #
 # Rule of the format: when several [[annotations]] match a file, only the last one
 # applies. The tables therefore run from general to specific.
-# Validate with:  pip install reuse && reuse lint
+# Validate with:  pip install "reuse[charset-normalizer]" && reuse lint   (CI runs it too)
 
 version = 1
 
