@@ -1108,7 +1108,7 @@ def main():
     extra.update(place_procedure.run(sys.modules[__name__]))
     import goal_wording  # Section 5, which content: the two wordings of the goal on both Qwen models (#516, #533)
     extra.update(goal_wording.build(sys.modules[__name__]))
-    import dated_notes  # Appendix C: notes that go out of date, Qwen3-4B (#536 and the whole games)
+    import dated_notes  # Appendix C: notes that go out of date, Qwen3-4B (#536, #545)
     extra.update(dated_notes.build(sys.modules[__name__]))
     import confirm_llama  # Section 5: the 285 games with Llama-3.1-8B-Instruct, by @Hoyant-Su (#463, #494, #506)
     extra.update(confirm_llama.run(sys.modules[__name__]))
