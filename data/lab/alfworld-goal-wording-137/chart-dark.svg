@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="504" viewBox="0 0 800 504" role="img" aria-labelledby="title desc">
+<title id="title">The same games, two ways to state the goal</title>
+<desc id="desc">Share of 137 ALFWorld games won within 50 steps, three plays per game. Qwen3-4B, no memory: named action 60.6%, adjective 11.9%. Qwen3-4B, filler of the same length: named action 55.2%, adjective 7.3%. Qwen3-4B, short rule card: named action 60.6%, adjective 57.7%. Qwen3-4B, two similar examples: named action 64.7%, adjective 51.6%. Qwen3.5-9B, no memory: named action 47.0%, adjective 20.7%. Qwen3.5-9B, filler of the same length: named action 45.7%, adjective 16.3%. Qwen3.5-9B, short rule card: named action 62.8%, adjective 63.7%. Qwen3.5-9B, two similar examples: named action 74.9%, adjective 75.7%.</desc>
+<rect x=".5" y=".5" width="799" height="503" rx="12" fill="#0d1117" stroke="#3d444d"/>
+<g font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<text x="28" y="38" font-size="20" font-weight="700" fill="#f0f6fc">The same games, two ways to state the goal</text>
+<text x="28" y="60" font-size="14" fill="#9198a1">Share of plays won within 50 steps; 137 games that need cleaning, heating or cooling, three plays each</text>
+<circle cx="35" cy="88" r="7" fill="#58a6ff"/><text x="50" y="93" font-size="14" fill="#f0f6fc">“clean some mug and put it in cabinet”</text>
+<circle cx="345" cy="88" r="6" fill="#0d1117" stroke="#9198a1" stroke-width="2.5"/><text x="360" y="93" font-size="14" fill="#f0f6fc">“put a clean mug in cabinet”</text>
+<path d="M250.0 118V466" stroke="#262c36"/><text x="250.0" y="486" font-size="13" text-anchor="middle" fill="#9198a1">0%</text><path d="M405.0 118V466" stroke="#262c36"/><text x="405.0" y="486" font-size="13" text-anchor="middle" fill="#9198a1">25%</text><path d="M560.0 118V466" stroke="#262c36"/><text x="560.0" y="486" font-size="13" text-anchor="middle" fill="#9198a1">50%</text><path d="M715.0 118V466" stroke="#262c36"/><text x="715.0" y="486" font-size="13" text-anchor="middle" fill="#9198a1">75%</text>
+<text x="28" y="142" font-size="15" font-weight="700" fill="#f0f6fc">Qwen3-4B</text>
+<text x="44" y="179" font-size="14" fill="#f0f6fc">no memory</text>
+<path d="M323.9 174H625.6" stroke="#58a6ff" stroke-opacity=".35" stroke-width="4"/>
+<circle cx="625.6" cy="174" r="7" fill="#58a6ff" stroke="#0d1117" stroke-width="2"/>
+<circle cx="323.9" cy="174" r="6" fill="#0d1117" stroke="#9198a1" stroke-width="2.5"/>
+<text x="310.9" y="179" font-size="13" text-anchor="end" fill="#9198a1">12%</text>
+<text x="638.6" y="179" font-size="13" fill="#f0f6fc">61%</text>
+<text x="44" y="211" font-size="14" fill="#f0f6fc">filler of the same length</text>
+<path d="M295.3 206H592.4" stroke="#58a6ff" stroke-opacity=".35" stroke-width="4"/>
+<circle cx="592.4" cy="206" r="7" fill="#58a6ff" stroke="#0d1117" stroke-width="2"/>
+<circle cx="295.3" cy="206" r="6" fill="#0d1117" stroke="#9198a1" stroke-width="2.5"/>
+<text x="282.3" y="211" font-size="13" text-anchor="end" fill="#9198a1">7%</text>
+<text x="605.4" y="211" font-size="13" fill="#f0f6fc">55%</text>
+<text x="44" y="243" font-size="14" fill="#f0f6fc">short rule card</text>
+<path d="M607.5 238H625.6" stroke="#58a6ff" stroke-opacity=".35" stroke-width="4"/>
+<circle cx="625.6" cy="238" r="7" fill="#58a6ff" stroke="#0d1117" stroke-width="2"/>
+<circle cx="607.5" cy="238" r="6" fill="#0d1117" stroke="#9198a1" stroke-width="2.5"/>
+<text x="594.5" y="243" font-size="13" text-anchor="end" fill="#9198a1">58%</text>
+<text x="638.6" y="243" font-size="13" fill="#f0f6fc">61%</text>
+<text x="44" y="275" font-size="14" fill="#f0f6fc">two similar examples</text>
+<path d="M569.8 270H651.3" stroke="#58a6ff" stroke-opacity=".35" stroke-width="4"/>
+<circle cx="651.3" cy="270" r="7" fill="#58a6ff" stroke="#0d1117" stroke-width="2"/>
+<circle cx="569.8" cy="270" r="6" fill="#0d1117" stroke="#9198a1" stroke-width="2.5"/>
+<text x="556.8" y="275" font-size="13" text-anchor="end" fill="#9198a1">52%</text>
+<text x="664.3" y="275" font-size="13" fill="#f0f6fc">65%</text>
+<text x="28" y="316" font-size="15" font-weight="700" fill="#f0f6fc">Qwen3.5-9B</text>
+<text x="44" y="353" font-size="14" fill="#f0f6fc">no memory</text>
+<path d="M378.2 348H541.1" stroke="#58a6ff" stroke-opacity=".35" stroke-width="4"/>
+<circle cx="541.1" cy="348" r="7" fill="#58a6ff" stroke="#0d1117" stroke-width="2"/>
+<circle cx="378.2" cy="348" r="6" fill="#0d1117" stroke="#9198a1" stroke-width="2.5"/>
+<text x="365.2" y="353" font-size="13" text-anchor="end" fill="#9198a1">21%</text>
+<text x="554.1" y="353" font-size="13" fill="#f0f6fc">47%</text>
+<text x="44" y="385" font-size="14" fill="#f0f6fc">filler of the same length</text>
+<path d="M351.1 380H533.6" stroke="#58a6ff" stroke-opacity=".35" stroke-width="4"/>
+<circle cx="533.6" cy="380" r="7" fill="#58a6ff" stroke="#0d1117" stroke-width="2"/>
+<circle cx="351.1" cy="380" r="6" fill="#0d1117" stroke="#9198a1" stroke-width="2.5"/>
+<text x="338.1" y="385" font-size="13" text-anchor="end" fill="#9198a1">16%</text>
+<text x="546.6" y="385" font-size="13" fill="#f0f6fc">46%</text>
+<text x="44" y="417" font-size="14" fill="#f0f6fc">short rule card</text>
+<path d="M639.2 412H645.2" stroke="#58a6ff" stroke-opacity=".35" stroke-width="4"/>
+<circle cx="639.2" cy="412" r="7" fill="#58a6ff" stroke="#0d1117" stroke-width="2"/>
+<circle cx="645.2" cy="412" r="6" fill="#0d1117" stroke="#9198a1" stroke-width="2.5"/>
+<text x="626.2" y="417" font-size="13" text-anchor="end" fill="#f0f6fc">63%</text>
+<text x="658.2" y="417" font-size="13" fill="#9198a1">64%</text>
+<text x="44" y="449" font-size="14" fill="#f0f6fc">two similar examples</text>
+<path d="M714.6 444H719.1" stroke="#58a6ff" stroke-opacity=".35" stroke-width="4"/>
+<circle cx="714.6" cy="444" r="7" fill="#58a6ff" stroke="#0d1117" stroke-width="2"/>
+<circle cx="719.1" cy="444" r="6" fill="#0d1117" stroke="#9198a1" stroke-width="2.5"/>
+<text x="701.6" y="449" font-size="13" text-anchor="end" fill="#f0f6fc">75%</text>
+<text x="732.1" y="449" font-size="13" fill="#9198a1">76%</text>
+</g>
+</svg>
