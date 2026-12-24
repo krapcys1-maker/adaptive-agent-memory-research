@@ -1,0 +1,6 @@
+train/look_at_obj_in_light-Book-None-DeskLamp-320/trial_T20190909_152354_870891
+train/look_at_obj_in_light-CreditCard-None-DeskLamp-324/trial_T20190910_025955_546151
+train/pick_and_place_simple-Box-None-ArmChair-212/trial_T20190908_032830_891800
+train/pick_and_place_simple-Newspaper-None-GarbageCan-214/trial_T20190907_181223_726699
+train/pick_and_place_simple-Pan-None-CounterTop-8/trial_T20190908_105534_786184
+train/pick_and_place_simple-Potato-None-Microwave-30/trial_T20190907_015902_274312
