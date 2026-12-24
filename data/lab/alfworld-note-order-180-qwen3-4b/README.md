@@ -8,7 +8,7 @@ But nothing in that prompt said how the list was ordered. Is a date needed, or i
 
 **Short answer.** A date is not the only thing that works. With the notes listed from oldest to newest, one sentence that says so raised the share of plays that went to the current place first from 24.7% to 81.4%:
 **+56.7 points [49.4, 63.9]**. The same list with dates did better still, 90.3%, and marking the latest note in a mixed list gave 89.2%.
-**But the direction matters.** Listed from newest to oldest, with a sentence that says so, the model went to the current place in only 51.1%. In 32% of these plays it went to the place of the last note in the list, which is the oldest.
+**But the direction matters.** Listed from newest to oldest, with a sentence that says so, the model went to the current place in only 51.1%. In 32% of these plays it went to the place of the last of the five notes about the object, which is the oldest.
 (Without the sentence a list from newest to oldest gave 33.9% in the first study.)
 
 <picture>
@@ -38,13 +38,13 @@ But nothing in that prompt said how the list was ordered. Is a date needed, or i
 | 3. latest note marked − dates, both mixed | +5.8 [−0.6, 12.6] | open |
 | 4. dates without the warning − with it, both mixed | +3.1 [−2.0, 8.4] | the same |
 
-Unit: a game, mean of its two plays. The intervals come from drawing whole families of games (same type, object, goal place and room). By the plan a **difference** needs an interval that excludes 0 and at least 10 points,
-**the same** an interval that lies wholly within 10 points of 0; anything else is **open**. Comparison 2 is open although its interval excludes 0: dates did better, but by less than 10 points.
+Unit: a game, mean of its two plays. The intervals come from drawing whole families of games (same type, object, goal place and room). By the plan a **difference** needs an interval that excludes 0 and an estimate of at least 10 points in either direction,
+**the same** an interval that lies wholly within 10 points of 0; anything else is **open**. Comparison 2 is open: we estimate that dates did 8.9 points better, and the interval holds values both below and above 10.
 
 Described only, 95% intervals: dates against no dates in mixed order +68.1 [61.6, 74.1] (in the first study +71.1 on the same games); newest first against oldest first, both with the sentence, −30.3 [−36.6, −24.0];
 latest note marked against not marked, both mixed, +73.9 [67.9, 79.6].
 
-## Why newest first went wrong
+## What happened with newest first
 
 This part was not planned. We looked at it after the result.
 
@@ -53,9 +53,10 @@ This part was not planned. We looked at it after the result.
 | oldest first, and it says so | 11 | 2 | 8 | 27 | 293 | 19 |
 | newest first, and it says so | 115 | 25 | 17 | 9 | 184 | 10 |
 
-In the 115 plays that went to the oldest place, that note was the last in the list. In 94 of them the model's answer repeats the words "newest to oldest". In the eight of these answers that we read, the model then called the last note the most recent one, for example:
+In the 115 plays that went to the oldest place, that note was the last of the five about the object. In 94 of them the model's last answer repeats the words "newest to oldest". We read 8 of the 115: in each the model called the last note the most recent one. For example:
 "The notes list the locations of books over time, from newest to oldest. [...] the most recent valid location is drawer 10. The next most recent is drawer 8, then drawer 5, then sidetable 1, then bed 1." That is the list read backwards.
-So it did not overlook the sentence; it acted as if the end of a list were always the latest part. We did not test this explanation.
+An independent reviewer read 19 and found this too, but also other errors: some answers copied the list in the reverse order, one named the latest place correctly and then chose a shelf as the likelier spot.
+So many answers repeat the stated order and still take the oldest place for the latest. Why the model does this we do not know.
 
 ## What we expected
 
@@ -82,13 +83,13 @@ The direction agrees with ours. What is measured and how the notes are worded di
 
 ## How it was done
 
-- **Games and notes.** The 180 games and the notes after four moves are those of the first study; the old places are invented by us ([how](../alfworld-dated-notes-217-qwen3-4b/README.md#how-it-was-done)). The versions without a new sentence have the same first prompts as there.
+- **Games and notes.** The 180 games and the notes after four moves are those of the first study; the old places are invented by us ([how](../alfworld-dated-notes-217-qwen3-4b/README.md#how-it-was-done)). The four versions that were already in the first study have the same first prompts as there.
   They were played again, twice, with other random seeds.
 - **What is added.** "The notes about each thing are listed from oldest to newest." (or "from newest to oldest"), or "(latest note)" at the end of the latest note of each of the three objects. The version without the warning lacks
   "Things in this room are moved from time to time, so a note can be out of date."
-- **End of a play.** The first valid "go to". Every play had one within four answers. Of 3,571 answers 231 held no action that the game allowed and 202 were cut at the length limit.
-- **The run.** All 2,880 plays in one go, no server error, nobody counted results by version before the end. A technical test on 3 games with the same seeds ran before; it is not part of the result.
-- **Checked twice.** The program that made the run and `check.py`, written apart from it, give the same shares and intervals.
+- **End of a play.** The first valid "go to"; looking around or checking the inventory before it does not end the play. Every play had one within four answers. In 641 plays it was not in the first answer. We read the last complete `<action>` of an answer. Of 3,571 answers 231 gave no valid action this way and 202 were cut at the length limit.
+- **The run.** All 2,880 plays in one go with one set of settings, and the program reported no failed play ([`run.json`](run.json)); a request that succeeded when repeated is not recorded. Nobody counted results by version before the end. A technical test on 3 games with the same seeds ran before; it is not part of the result.
+- **Checked.** `check.py` is written apart from the program that made the run and gives the same shares, counts and differences; both use the same way of drawing families for the intervals. An independent model reviewed this package and recomputed the shares, the table above and all intervals with its own code.
 
 ## What this does not show
 
@@ -109,6 +110,7 @@ It rebuilds the first prompt of all 2,880 plays from the notes and compares its 
 | File | Content |
 |---|---|
 | `plays.jsonl.gz` | one line per play, sorted by game: `order` (the order in which the plays ended), version, repeat, place visited, result, and the full answers of the model with their random seeds |
-| `numbers.txt` | all numbers of this page |
+| `numbers.txt` | the numbers of the results |
+| `run.json` | settings, start and end of the run |
 
 The notes and the starts of the games are in the folder of the first study.

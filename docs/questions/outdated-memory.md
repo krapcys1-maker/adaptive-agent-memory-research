@@ -59,7 +59,7 @@ So here even an undated list was far better than no notes. It always contained t
 | no dates, mixed, the latest one marked | 89.2% |
 | dates, oldest first | 90.3% |
 
-So for this model: list notes from oldest to newest and say so, or mark the latest one. With the newest note first it often took the last line for the latest, although the prompt gave the order.
+So for this model: list notes from oldest to newest and say so, or mark the latest one. With the newest note first it often went to the place of the last note about the object, the oldest one, although the prompt gave the order.
 
 [First move](../../data/lab/alfworld-dated-notes-217-qwen3-4b/README.md) · [Whole games](../../data/lab/alfworld-dated-notes-whole-games-180-qwen3-4b/README.md) · [Order of the notes](../../data/lab/alfworld-note-order-180-qwen3-4b/README.md)
 

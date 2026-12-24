@@ -55,13 +55,24 @@ def lines_shown(n, version):
 
 
 def read_answer(text, allowed):
-    """The last <action> of the answer, if the game allows it."""
+    """The last complete <action> of the answer and whether the game allows it. "None" when there is no text in it, as in the V6 agent."""
     found = re.findall(r"<action>(.*?)</action>", text, re.S)
     said = found[-1].strip().strip("'\"").strip() if found else ""
-    return next((x for x in allowed if x.lower() == said.lower()), None)
+    action = next((x for x in allowed if x.lower() == said.lower()), None)
+    return (action, True) if action else (said or "None", False)
+
+
+def check_notes(games, notes):
+    """The history that the results are judged by is the one in the dated notes, its last place holds the object and no old one does."""
+    for task, n in notes.items():
+        dated = [re.fullmatch(r"- Day (\d+): the (.+) was at (.+)\.", x).groups() for x in n["notes"]["dated_mixed"]]
+        need(sorted([int(d), p] for d, t, p in dated if t == n["object"]) == n["history"] and len(n["history"]) == 5, "history of " + task)
+        true = {p for thing, places in games[task]["where"].items() if thing.rsplit(" ", 1)[0] == n["object"] for p in places}
+        need(n["history"][-1][1] in true and not true & {p for _, p in n["history"][:-1]}, "true place of " + task)
 
 
 def check(games, notes, plays):
+    check_notes(games, notes)
     spec = importlib.util.spec_from_file_location("alfworld_v6_agent", AGENT)
     a = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(a)
@@ -78,9 +89,10 @@ def check(games, notes, plays):
         need(1 <= len(p["answers"]) <= 4, "answers of " + name)
         for i, x in enumerate(p["answers"]):
             seed = int(hashlib.sha256(f"note-order|{p['task']}|{version}|{p['repeat']}|{i}".encode()).hexdigest()[:12], 16) % 2**31
-            action, last = read_answer(x["text"], g["admissible"]), i == len(p["answers"]) - 1
-            need(x["seed"] == seed and x["valid"] == (action is not None) and (action is None or action == x["action"]), "answer of " + name)
-            need(bool(action and action.startswith("go to ")) == (last and p["went_to"] is not None), "end of " + name)
+            (action, valid), last = read_answer(x["text"], g["admissible"]), i == len(p["answers"]) - 1
+            need((x["seed"], x["action"], x["valid"]) == (seed, action, valid), "answer of " + name)
+            need(x["finish"] in ("stop", "length") and x["empty_before"] == 0, "end of an answer of " + name)
+            need((valid and action.startswith("go to ")) == (last and p["went_to"] is not None), "end of " + name)
         need(p["went_to"] is not None or len(p["answers"]) == 4, "play ended early: " + name)
         need(p["went_to"] is None or action == "go to " + p["went_to"], "place of " + name)
         days = {d: q for d, q in n["history"]}
@@ -142,7 +154,7 @@ def numbers(notes, plays):
     out += ["", "not in the plan: plays by visited place, from the object's oldest note to its latest one; the last number is any other place"]
     out += [f"{v:25s}{visited(notes, plays, v)}" for v in VERSIONS]
     oldest = [p for p in plays if p["version"] == "order_said_newest_first" and p["went_to"] == min(notes[p["task"]]["history"])[1]]
-    out += ["", f"not in the plan: order_said_newest_first, {len(oldest)} plays went to the place of the oldest note, the last in the list; "
+    out += ["", f"not in the plan: order_said_newest_first, {len(oldest)} plays went to the place of the oldest note, the last of the five notes about the object; "
             f"in {sum('newest to oldest' in p['answers'][-1]['text'] for p in oldest)} of them the last answer contains the words 'newest to oldest'"]
     out += ["", "not in the plan: games in which the two plays gave the same result (current or not), of 180"]
     out += [f"{v:25s}{sum(current[t, v] in (0, 1) for t in tasks)}" for v in VERSIONS]

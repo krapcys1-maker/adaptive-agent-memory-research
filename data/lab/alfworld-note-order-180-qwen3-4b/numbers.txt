@@ -31,7 +31,7 @@ dated_mixed              [1, 1, 9, 32, 300, 17]
 dated_oldest_first       [2, 0, 4, 11, 325, 18]
 dated_mixed_no_warning   [1, 0, 6, 26, 311, 16]
 
-not in the plan: order_said_newest_first, 115 plays went to the place of the oldest note, the last in the list; in 94 of them the last answer contains the words 'newest to oldest'
+not in the plan: order_said_newest_first, 115 plays went to the place of the oldest note, the last of the five notes about the object; in 94 of them the last answer contains the words 'newest to oldest'
 
 not in the plan: games in which the two plays gave the same result (current or not), of 180
 undated_mixed            157
