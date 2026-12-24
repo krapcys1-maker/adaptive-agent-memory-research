@@ -1,19 +1,20 @@
 without the lamp games: 180 games
-  moves 0 none                  current   5.0 old  35.0 other  60.0
-  moves 1 undated_mixed         current  50.6 old  45.0 other   4.4
-  moves 1 undated_oldest_first  current  19.4 old  77.8 other   2.8
-  moves 1 undated_newest_first  current  65.6 old  31.7 other   2.8
-  moves 1 dated_mixed           current  90.0 old   8.3 other   1.7
-  moves 1 dated_oldest_first    current  89.4 old   7.8 other   2.8
-  moves 1 dated_newest_first    current  93.9 old   2.8 other   3.3
-  moves 1 current_only          current  96.1 old   0.0 other   3.9
-  moves 4 undated_mixed         current  15.6 old  81.7 other   2.8
-  moves 4 undated_oldest_first  current  26.7 old  70.0 other   3.3
-  moves 4 undated_newest_first  current  33.9 old  60.0 other   6.1
-  moves 4 dated_mixed           current  86.7 old   8.3 other   5.0
-  moves 4 dated_oldest_first    current  90.6 old   4.4 other   5.0
-  moves 4 dated_newest_first    current  89.4 old   7.2 other   3.3
-  moves 4 current_only          current  96.7 old   0.0 other   3.3
+  moves 1 none                  current   8.3 old   7.2 other  84.4 | any true place  10.6
+  moves 1 undated_mixed         current  50.6 old  45.0 other   4.4 | any true place  51.1
+  moves 1 undated_oldest_first  current  19.4 old  77.8 other   2.8 | any true place  20.0
+  moves 1 undated_newest_first  current  65.6 old  31.7 other   2.8 | any true place  66.1
+  moves 1 dated_mixed           current  90.0 old   8.3 other   1.7 | any true place  90.0
+  moves 1 dated_oldest_first    current  89.4 old   7.8 other   2.8 | any true place  89.4
+  moves 1 dated_newest_first    current  93.9 old   2.8 other   3.3 | any true place  94.4
+  moves 1 current_only          current  96.1 old   0.0 other   3.9 | any true place  96.1
+  moves 4 none                  current   5.0 old  35.0 other  60.0 | any true place  10.6
+  moves 4 undated_mixed         current  15.6 old  81.7 other   2.8 | any true place  15.6
+  moves 4 undated_oldest_first  current  26.7 old  70.0 other   3.3 | any true place  26.7
+  moves 4 undated_newest_first  current  33.9 old  60.0 other   6.1 | any true place  33.9
+  moves 4 dated_mixed           current  86.7 old   8.3 other   5.0 | any true place  87.2
+  moves 4 dated_oldest_first    current  90.6 old   4.4 other   5.0 | any true place  91.1
+  moves 4 dated_newest_first    current  89.4 old   7.2 other   3.3 | any true place  89.4
+  moves 4 current_only          current  96.7 old   0.0 other   3.3 | any true place  96.7
   moves 4 1. dated - undated, both mixed                     +71.1 [+62.2, +79.3]
   moves 4 2. oldest first - mixed, both dated                 +3.9 [-3.2, +10.8]
   moves 4 3. oldest first - newest first, both dated          +1.1 [-5.1, +7.4]
@@ -23,21 +24,22 @@ without the lamp games: 180 games
   moves 1 3. oldest first - newest first, both dated          -4.4 [-10.2, +1.1]
   moves 1 4. current only - all notes, dated, oldest first    +6.7 [+1.7, +12.3]
 lamp games: 37 games
-  moves 0 none                  current  29.7 old  21.6 other  48.6
-  moves 1 undated_mixed         current  51.4 old  29.7 other  18.9
-  moves 1 undated_oldest_first  current  37.8 old  40.5 other  21.6
-  moves 1 undated_newest_first  current  64.9 old  13.5 other  21.6
-  moves 1 dated_mixed           current  73.0 old   5.4 other  21.6
-  moves 1 dated_oldest_first    current  73.0 old   2.7 other  24.3
-  moves 1 dated_newest_first    current  67.6 old   5.4 other  27.0
-  moves 1 current_only          current  73.0 old   0.0 other  27.0
-  moves 4 undated_mixed         current  43.2 old  29.7 other  27.0
-  moves 4 undated_oldest_first  current  32.4 old  37.8 other  29.7
-  moves 4 undated_newest_first  current  21.6 old  54.1 other  24.3
-  moves 4 dated_mixed           current  64.9 old   8.1 other  27.0
-  moves 4 dated_oldest_first    current  64.9 old   5.4 other  29.7
-  moves 4 dated_newest_first    current  67.6 old   2.7 other  29.7
-  moves 4 current_only          current  78.4 old   0.0 other  21.6
+  moves 1 none                  current  29.7 old   5.4 other  64.9 | any true place  48.6
+  moves 1 undated_mixed         current  51.4 old  29.7 other  18.9 | any true place  59.5
+  moves 1 undated_oldest_first  current  37.8 old  40.5 other  21.6 | any true place  48.6
+  moves 1 undated_newest_first  current  64.9 old  13.5 other  21.6 | any true place  75.7
+  moves 1 dated_mixed           current  73.0 old   5.4 other  21.6 | any true place  81.1
+  moves 1 dated_oldest_first    current  73.0 old   2.7 other  24.3 | any true place  86.5
+  moves 1 dated_newest_first    current  67.6 old   5.4 other  27.0 | any true place  75.7
+  moves 1 current_only          current  73.0 old   0.0 other  27.0 | any true place  86.5
+  moves 4 none                  current  29.7 old  21.6 other  48.6 | any true place  48.6
+  moves 4 undated_mixed         current  43.2 old  29.7 other  27.0 | any true place  56.8
+  moves 4 undated_oldest_first  current  32.4 old  37.8 other  29.7 | any true place  48.6
+  moves 4 undated_newest_first  current  21.6 old  54.1 other  24.3 | any true place  32.4
+  moves 4 dated_mixed           current  64.9 old   8.1 other  27.0 | any true place  78.4
+  moves 4 dated_oldest_first    current  64.9 old   5.4 other  29.7 | any true place  78.4
+  moves 4 dated_newest_first    current  67.6 old   2.7 other  29.7 | any true place  83.8
+  moves 4 current_only          current  78.4 old   0.0 other  21.6 | any true place  91.9
   moves 4 1. dated - undated, both mixed                     +21.6 [+5.7, +40.0]
   moves 4 2. oldest first - mixed, both dated                 +0.0 [-14.3, +13.5]
   moves 4 3. oldest first - newest first, both dated          -2.7 [-15.8, +8.6]

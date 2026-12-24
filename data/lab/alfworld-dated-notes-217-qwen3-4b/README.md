@@ -6,11 +6,15 @@ place** is measured, not whether the game is won. A run of whole games with four
 An agent has notes about where the object it needs has been. The object was moved, so some notes are old. Where does the
 agent go first?
 
-**Short answer.** With five notes about each object and no dates, the model went to the current place in 15.6% of the games.
-With a date on the same notes it did in 86.7%, a difference of **+71.1 points [62.2, 79.3]**. With dates, no difference
-between the three orders of the notes is shown. Removing the old notes gave 96.7%, 6.1 points [1.7, 11.1] more than all
-notes with dates from oldest to newest. That is below the 10 points that our plan asked for, so by the plan it stays open
-whether removing them is worth more than a date.
+**Short answer.** Shown five notes about each object in mixed order and without dates, the model went to the current place in 15.6% of
+the games. With a date on the same notes it did in 86.7%, a difference of **+71.1 points [62.2, 79.3]**. With dates, oldest first and
+newest first count as the same by our rule; whether oldest first is better than mixed stays open. Showing only current notes gave 96.7%, 6.1 points
+[1.7, 11.1] more than all notes with dates from oldest to newest. That is below the 10 points that our plan asked for, so by the
+plan it stays open.
+
+"The current place" is the one named by the latest note. The object lies there. In 115 of the 180 games another object of the same kind lies
+somewhere else too; going there counts as "elsewhere". Counting every place that holds one changes the numbers for 4 moves by at most 0.6 points,
+except without notes (10.6% instead of 5.0%).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="chart-dark.svg">
@@ -24,7 +28,7 @@ object, 4 means five.
 
 | Version of the notes | 1 move: current place | 4 moves: current place | 4 moves: an old place | 4 moves: elsewhere |
 |---|---:|---:|---:|---:|
-| no notes | 5.0% | 5.0% | 35.0% | 60.0% |
+| no notes | 8.3% | 5.0% | 35.0% | 60.0% |
 | no dates, mixed | 50.6% | 15.6% | 81.7% | 2.8% |
 | no dates, oldest first | 19.4% | 26.7% | 70.0% | 3.3% |
 | no dates, newest first | 65.6% | 33.9% | 60.0% | 6.1% |
@@ -33,7 +37,8 @@ object, 4 means five.
 | dates, newest first | 93.9% | 89.4% | 7.2% | 3.3% |
 | only the current notes | 96.1% | 96.7% | – | 3.3% |
 
-"No notes" was played once per game; its old places are those of the version with 4 moves.
+"No notes" was played once per game. That one play is judged against the notes for 1 move and for 4 moves; where several objects of the kind
+exist, the two can name a different current place.
 
 ## The planned comparisons, 4 moves
 
@@ -62,14 +67,16 @@ old notes 13.5 [2.5, 29.4] over dated notes from oldest to newest. All numbers a
 ## How it was done
 
 - **Games.** From 348 `train` games that no earlier study of ours had played we kept the 217 in which believable notes could be
-  made. None is among the 179 games of the
+  made. Six of them were first used in a technical test of this program, with the same prompts; they are listed in [`technical_test.txt`](technical_test.txt). None of the 217 is among the 179 games of the
   [failure-note plan](../../../tools/alfworld_ladder/rule_v2/FAILURE_NOTE_PLAN.md).
 - **Notes.** The current place is where the object really is at the start. The old places are invented by us: they exist in the room,
   do not hold the object, and are of a kind in which this object lies in other games. No place in a note about the object is the goal place or a
   device that the task needs. Two other objects of the room get as many notes.
 - **Same facts.** The six versions with old notes show the same notes and differ only in the order within each object and in the date.
-  "Only the current notes" shows one note per object and fills the remaining lines with current notes about other objects, as far as the room
-  has them; at 4 moves only 89 of the 217 games have enough, so there this version is often shorter.
+  "Only the current notes" shows one note per object and fills the remaining lines with current notes about other objects of the room. Lamps are left out, and so are
+  objects that lie only at the goal place or in a device the task needs. At 4 moves 89 of the 217 games have enough of them for the full 15 lines; in the others this version is shorter.
+- **What differs besides the point.** We compare whole prompts. A date makes a note longer. "Only the current notes" also mentions the object once instead of five times,
+  often in another line, among more other objects. So the numbers say what each way of showing the notes gives, not why.
 - **Prompt.** All versions with notes say: "Things in this room are moved from time to time, so a note can be out of date. Today is day 30."
   Notes read "Day 20: the mug was at cabinet 7." The rest is the prompt of our
   [V6 agent](../../../tools/alfworld_ladder/v6/src/agent.py), temperature 0.7.
@@ -82,7 +89,8 @@ old notes 13.5 [2.5, 29.4] over dated notes from oldest to newest. All numbers a
 
 ## What this does not show
 
-One small model, one game, one play per game and version, notes written by us, and dates in their simplest form. A first
+One small model, one game, one play per game and version, notes written by us, and dates in their simplest form. All versions with notes
+say that notes can be out of date and which day it is; without that sentence a date may do less. A first
 move to the right place is not a won game. At most five notes about an object were shown; a real memory can hold many more.
 
 ## Check it
@@ -91,11 +99,11 @@ move to the right place is not a won game. At most five notes about an object we
 python data/lab/alfworld-dated-notes-217-qwen3-4b/check.py
 ```
 
-It rebuilds the first prompt of all 3,255 plays and compares its SHA-256, checks that every old place is really empty of the object, derives every
+It rebuilds the first prompt of all 3,255 plays and compares its SHA-256, checks that the notes shown are the history of the object and that no old place holds it, derives every
 result from the place visited, and recomputes [`numbers.txt`](numbers.txt). The full answers of the model are not in this folder.
 
 | File | Content |
 |---|---|
-| `per_play.csv` | one row per play: game, moves, version, place visited, result |
-| `notes.jsonl` | the notes of every version, with the true history of the object |
+| `per_play.csv` | one row per play: game, moves, version, place visited, result; `true_place` is 1 if any object of the kind lies there. The rows without notes have moves 0 and are judged against the notes for 4 moves |
+| `notes.jsonl` | the notes of every version, with the places of the object over time |
 | `games.jsonl` | start of every game: what the agent sees, the allowed actions and where everything lies |

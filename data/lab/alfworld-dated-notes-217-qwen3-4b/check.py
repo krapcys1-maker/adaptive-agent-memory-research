@@ -42,7 +42,7 @@ def load():
 
 
 def check_notes(games, notes):
-    """The last place in time is the true one, no old place holds the object, and all versions show the same facts."""
+    """The last place in time is the true one, no old place holds the object, and every version shows exactly this history."""
     kind = lambda name: name.rsplit(" ", 1)[0]
     for (task, moves), n in notes.items():
         where = {}
@@ -52,10 +52,16 @@ def check_notes(games, notes):
         need(days == sorted(set(days)) and days[-1] < 30 and len(days) == moves + 1, f"days in {task}")
         need([p for _, p in n["history"]] == n["old"] + [n["current"]], f"history in {task}")
         need(n["current"] in where[n["object"]] and not set(n["old"]) & where[n["object"]], f"places in {task}")
+        need(set(n["all_true_places"]) == where[n["object"]], f"true places in {task}")
         strip = lambda x: "- The " + x.split(": the ", 1)[1] if x.startswith("- Day") else x
+        about = lambda v: [x for x in n["notes"][v] if strip(x).startswith(f"- The {n['object']} was at ")]
+        dated = [f"- Day {d}: the {n['object']} was at {p}." for d, p in n["history"]]
+        need(about("dated_oldest_first") == dated and about("dated_newest_first") == dated[::-1], f"dated notes of the object in {task}")
+        need(sorted(about("dated_mixed")) == sorted(dated) and about("current_only") == dated[-1:], f"notes of the object in {task}")
+        for v in ("mixed", "oldest_first", "newest_first"):
+            need([strip(x) for x in n["notes"]["dated_" + v]] == n["notes"]["undated_" + v], f"order in {task}")
         same = sorted(n["notes"]["undated_mixed"])
         need(all(sorted(map(strip, n["notes"][v])) == same for v in VERSIONS[:6]), f"different facts in {task}")
-        need([strip(x) for x in n["notes"]["dated_mixed"]] == n["notes"]["undated_mixed"], f"order in {task}")
         for x in n["notes"]["current_only"]:
             thing, place = strip(x)[len("- The "):-1].split(" was at ")
             need(place in where[thing], f"current_only has an old note in {task}")
@@ -75,7 +81,7 @@ def check_plays(games, notes, plays, a):
         need(hashlib.sha256(prompt.encode()).hexdigest() == r["first_prompt_sha256"], f"prompt of {task} {moves} {version}")
         need("go to " + r["went_to"] in g["admissible"], f"no such place: {r['went_to']}")
         result = "current" if r["went_to"] == n["current"] else "old" if r["went_to"] in n["old"] else "other"
-        need(r["result"] == result and int(r["other_true_place"]) == (r["went_to"] in n["all_true_places"]), f"result of {task} {moves} {version}")
+        need(r["result"] == result and int(r["true_place"]) == (r["went_to"] in n["all_true_places"]), f"result of {task} {moves} {version}")
         need(1 <= int(r["answers"]) <= 4 and int(r["invalid_answers"]) < int(r["answers"]) and int(r["truncated_answers"]) <= int(r["answers"]), "answers")
     need(seen == {(t, m, v) for t in games for m in (1, 4) for v in VERSIONS} | {(t, 0, "none") for t in games}, "plays missing")
 
@@ -94,14 +100,22 @@ def interval(diff, level=0.9875, draws=10000):
     return means[int(q * draws)], means[int((1 - q) * draws)]
 
 
-def numbers(plays, lamp):
+def numbers(notes, plays, lamp):
     rows = [r for r in plays if ("look_at_obj" in r["task"]) == lamp]
     tasks = sorted({r["task"] for r in rows})
     result = {(r["task"], int(r["moves"]), r["version"]): r["result"] for r in rows}
+    true = {(r["task"], int(r["moves"]), r["version"]): r["true_place"] == "1" for r in rows}
+    for r in rows:                                       # the one play without notes, judged against each of the two histories
+        if r["version"] == "none":
+            for m in (1, 4):
+                n = notes[r["task"], m]
+                result[r["task"], m, "none"] = "current" if r["went_to"] == n["current"] else "old" if r["went_to"] in n["old"] else "other"
+                true[r["task"], m, "none"] = r["true_place"] == "1"
     shares = {}
-    for moves, version in [(0, "none")] + [(m, v) for m in (1, 4) for v in VERSIONS]:
+    for moves, version in [(m, v) for m in (1, 4) for v in ("none",) + VERSIONS]:
         c = Counter(result[t, moves, version] for t in tasks)
         shares[moves, version] = {k: 100 * c[k] / len(tasks) for k in ("current", "old", "other")}
+        shares[moves, version]["any true"] = 100 * sum(true[t, moves, version] for t in tasks) / len(tasks)
     pairs = {}
     for moves in (4, 1):
         for name, x, y in PAIRS:
@@ -111,12 +125,12 @@ def numbers(plays, lamp):
     return len(tasks), shares, pairs
 
 
-def lines(plays):
+def lines(notes, plays):
     out = []
     for lamp, title in ((False, "without the lamp games"), (True, "lamp games")):
-        n, shares, pairs = numbers(plays, lamp)
+        n, shares, pairs = numbers(notes, plays, lamp)
         out.append(f"{title}: {n} games")
-        out += [f"  moves {m} {v:21s} current {s['current']:5.1f} old {s['old']:5.1f} other {s['other']:5.1f}" for (m, v), s in shares.items()]
+        out += [f"  moves {m} {v:21s} current {s['current']:5.1f} old {s['old']:5.1f} other {s['other']:5.1f} | any true place {s['any true']:5.1f}" for (m, v), s in shares.items()]
         out += [f"  moves {m} {name:50s} {d:+5.1f} [{low:+.1f}, {high:+.1f}]" for (m, name), (d, low, high) in pairs.items()]
     return out
 
@@ -126,7 +140,7 @@ def main():
     need((len(games), len(notes), len(plays)) == (217, 434, 3255), "number of rows")
     check_notes(games, notes)
     check_plays(games, notes, plays, agent())
-    out = lines(plays)
+    out = lines(notes, plays)
     need("\n".join(out) + "\n" == (HERE / "numbers.txt").read_text(encoding="utf-8"), "numbers.txt does not follow from the data")
     print("\n".join(out) + "\nOK: 3255 prompts and results rebuilt, numbers.txt follows from them")
 

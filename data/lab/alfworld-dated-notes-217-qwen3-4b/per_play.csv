@@ -1,4 +1,4 @@
-task,moves,version,went_to,result,other_true_place,answers,invalid_answers,truncated_answers,first_prompt_sha256
+task,moves,version,went_to,result,true_place,answers,invalid_answers,truncated_answers,first_prompt_sha256
 train/look_at_obj_in_light-AlarmClock-None-DeskLamp-324/trial_T20190909_140235_795214,0,none,dresser 1,other,1,1,0,0,ca50f26fc860fe632078eb5b9776732c01556234db246daf792c5ba0c483179b
 train/look_at_obj_in_light-AlarmClock-None-DeskLamp-324/trial_T20190909_140235_795214,1,undated_mixed,dresser 1,current,1,1,0,0,c2110d9b3bac962902d93ae277df39920980f6eed0b8f4e300de39dbb39028cc
 train/look_at_obj_in_light-AlarmClock-None-DeskLamp-324/trial_T20190909_140235_795214,1,undated_oldest_first,shelf 1,old,0,1,0,0,9d2e96f14ba6259a7b22904dde8662b014b5427c5eab4368a3641a7bb733099f
