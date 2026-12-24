@@ -8,6 +8,7 @@ import concurrent.futures as cf
 import hashlib
 import importlib.util
 import json
+import os
 import random
 import re
 import sys
@@ -81,15 +82,33 @@ def prompt(a, g, history, now, end):
                              current_step=len(history) + 1, current_observation=now, admissible_actions=allowed) + end
 
 
-def play(a, g, n, version, repeat):
-    """Ends with the first valid "go to". Every other valid first action, and an invalid one, gets the recorded answer of the game."""
+def settings(a):
+    """What must not change within one file of plays."""
+    return {**{k: a.CFG[k] for k in ("model", "temperature", "max_tokens", "min_tokens", "format_reminder")}, "seeds": "note-order"}
+
+
+def ask(a, p, seed):
+    """a.chat gives back an empty text both when the model said nothing four times and when the server failed after an empty answer.
+    Only the first is an answer of the model."""
+    text, _, empty, finish = a.chat(p, seed)
+    if finish not in ("stop", "length") and not (not text.strip() and empty >= 4):
+        raise a.ServerError(f"no usable answer: {empty} empty, finish {finish}")
+    return text, empty, finish
+
+
+def play(a, g, n, version, repeat, stopped=lambda: False):
+    """Ends with the first valid "go to". Every other valid first action, and an invalid one, gets the recorded answer of the game.
+    None when the run was stopped in between; the play then starts anew the next time."""
     end, history, now, answers, place, first = ending(a, n, version), [], g["observation"].split("\n\n", 1)[-1], [], None, None
     for step in range(ANSWERS):
+        if stopped():
+            return None
         p = prompt(a, g, history, now, end)
         first = first or hashlib.sha256(p.encode()).hexdigest()
-        text, _, _, finish = a.chat(p, number("note-order", g["task"], version, repeat, step) % 2**31)
+        seed = number("note-order", g["task"], version, repeat, step) % 2**31
+        text, empty, finish = ask(a, p, seed)
         action, valid = a.parse_action(text, g["admissible"])
-        answers.append({"text": text, "action": action, "valid": valid, "finish": finish})
+        answers.append({"text": text, "action": action, "valid": valid, "finish": finish, "seed": seed, "empty_before": empty})
         history.append((now, action))
         if valid and action.startswith("go to "):
             place = action[6:]
@@ -98,7 +117,7 @@ def play(a, g, n, version, repeat):
             raise RuntimeError(f"unexpected first action: {action}")
         now = g[action] if valid and action in ("look", "inventory") else g["invalid"]
     result = "none" if place is None else "current" if place == n["current"] else "old" if place in n["old"] else "other"
-    return {"task": g["task"], "version": version, "repeat": repeat, "went_to": place, "result": result, "first_prompt_sha256": first, "answers": answers}
+    return {"task": g["task"], "version": version, "repeat": repeat, "went_to": place, "result": result, "first_prompt_sha256": first, "settings": settings(a), "answers": answers}
 
 
 def jobs():
@@ -115,31 +134,69 @@ def read(out):
     keys = [(r["task"], r["version"], r["repeat"]) for r in rows]
     if len(set(keys)) != len(keys):
         raise SystemExit("a play is there twice")
+    if len({json.dumps(r["settings"], sort_keys=True) for r in rows}) > 1:
+        raise SystemExit("plays with different models or settings in one file")
     return rows, set(keys)
+
+
+def only_one(out):
+    """Keeps a second run away from the same file. The system lets go of the lock when the program ends, however it ends."""
+    f = out.with_name(out.name + ".lock").open("a+")
+    try:
+        if os.name == "nt":
+            import msvcrt
+            f.seek(0)
+            msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        raise SystemExit("another run writes to this file") from None
+    return f
+
+
+def mend_end(out):
+    """A run that was killed while writing leaves half a line. It goes to OUT.jsonl.half and the play is made again."""
+    raw = out.read_bytes() if out.exists() else b""
+    whole, half = raw[: raw.rfind(b"\n") + 1], raw[raw.rfind(b"\n") + 1:]
+    if half:
+        with out.with_name(out.name + ".half").open("ab") as f:
+            f.write(half + b"\n")
+        with out.open("r+b") as f:
+            f.truncate(len(whole))
 
 
 def run(out, games):
     a = module("alfworld_v6_agent", ROOT / "tools/alfworld_ladder/v6/src/agent.py")
-    _, done = read(out)
+    guard = only_one(out)
+    mend_end(out)
+    rows, done = read(out)
+    if rows and rows[0]["settings"] != settings(a):
+        raise SystemExit(f"this file was started with {rows[0]['settings']}, now {settings(a)}")
     todo = [j for j in list(jobs())[: games * len(VERSIONS)] if (j[0]["task"], j[2], j[3]) not in done]
     print(f"done {len(done)}, to play {len(todo)}", flush=True)
     lock, stop, failed = threading.Lock(), threading.Event(), []
+    stopped = lambda: stop.is_set() or (out.parent / "STOP").exists()
 
     def one(job):
-        if stop.is_set() or (out.parent / "STOP").exists():
-            return stop.set()
+        if stopped():
+            return
         try:
-            row = play(a, *job)
+            row = play(a, *job, stopped)
         except a.ServerError as e:
             failed.append(repr(e))
-            return stop.set() if len(failed) >= 5 else None
-        with lock, out.open("a", encoding="utf-8", newline="\n") as f:
-            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+            if len(failed) >= 5:
+                stop.set()
+            return
+        if row:
+            with lock, out.open("a", encoding="utf-8", newline="\n") as f:
+                f.write(json.dumps(row, ensure_ascii=False) + "\n")
 
     with cf.ThreadPoolExecutor(AT_ONCE) as pool:
         for x in cf.as_completed([pool.submit(one, j) for j in todo]):
             x.result()
     left = len(todo) + len(done) - len(read(out)[1])
+    guard.close()
     print(f"end, left {left}, server errors {len(failed)}", flush=True)
     return 5 if failed else 4 if left else 0
 
@@ -167,13 +224,17 @@ def report(out):
     if done != {(g["task"], v, r) for g, _, v, r in jobs()}:
         raise SystemExit("not every play of the plan is there (or there are others): no report")
     tasks = sorted({r["task"] for r in rows})
-    share = Counter()
+    share, old = Counter(), Counter()
     for r in rows:
         share[r["task"], r["version"]] += (r["result"] == "current") / len(REPEATS)
-    lines = [f"{len(rows)} plays, {len(tasks)} games"]
+        old[r["task"], r["version"]] += (r["result"] == "old") / len(REPEATS)
+    lines = [f"{len(rows)} plays, {len(tasks)} games, {rows[0]['settings']}", "share of plays by first place visited; 95% interval for old; answers of the model"]
     for v in VERSIONS:
         c = Counter(r["result"] for r in rows if r["version"] == v)
-        lines.append(f"{v:25s}" + " ".join(f"{k} {100 * c[k] / len(tasks) / len(REPEATS):5.1f}" for k in ("current", "old", "other", "none")))
+        said = [x for r in rows if r["version"] == v for x in r["answers"]]
+        low, high = interval({t: old[t, v] for t in tasks}, 0.95)
+        lines.append(f"{v:25s}" + " ".join(f"{k} {100 * c[k] / len(tasks) / len(REPEATS):5.1f}" for k in ("current", "old", "other", "none"))
+                     + f" | old [{100 * low:.1f}, {100 * high:.1f}] | {len(said)} answers, {sum(not x['valid'] for x in said)} invalid, {sum(x['finish'] == 'length' for x in said)} cut")
     for title, pairs, level in (("planned, 98.75% intervals", PLANNED, 0.9875), ("described only, 95% intervals", DESCRIBED, 0.95)):
         lines.append(title)
         for name, x, y in pairs:
@@ -181,8 +242,6 @@ def report(out):
             d = sum(diff.values()) / len(diff)
             low, high = interval(diff, level)
             lines.append(f"  {name:48s} {100 * d:+5.1f} [{100 * low:+.1f}, {100 * high:+.1f}]" + (f"  {verdict(d, low, high)}" if pairs is PLANNED else ""))
-    answers = [x for r in rows for x in r["answers"]]
-    lines.append(f"answers {len(answers)}, invalid {sum(not x['valid'] for x in answers)}, cut {sum(x['finish'] == 'length' for x in answers)}")
     return lines
 
 

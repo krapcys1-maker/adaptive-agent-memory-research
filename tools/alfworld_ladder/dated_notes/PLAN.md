@@ -5,8 +5,8 @@
 ## Why
 
 In [the first study](../../../data/lab/alfworld-dated-notes-217-qwen3-4b/README.md) the agent had five notes about where an object has been, four of them old. In mixed order it went to
-the current place first in 15.6% of the games without dates and in 86.7% with dates. Without dates, even a list ordered by time did not help (26.7%
-oldest first), but nothing in that prompt said how the list was ordered. So we do not know whether a date is needed, or only some way to
+the current place first in 15.6% of the games without dates and in 86.7% with dates. Without dates, a list ordered by time stayed
+low too (26.7% oldest first, 33.9% newest first), but nothing in that prompt said how the list was ordered. So we do not know whether a date is needed, or only some way to
 tell which note is the latest. A memory system could do that more cheaply: keep the list in order and say so, or mark one note.
 
 We searched on 24 December and found work on out-of-date memories (for example STALE, arXiv 2605.06527, and Obsolete Facts in Agent Memory, arXiv 2610.36308), but no test of these ways to show the same
@@ -27,7 +27,7 @@ The same 180 games (without the lamp games), the same notes, four moves, so five
 | `dated_oldest_first` | dates, oldest first | as in the first study |
 | `dated_mixed_no_warning` | dates, mixed | without "Things in this room are moved from time to time, so a note can be out of date." |
 
-Every game is played twice in every version: 180 × 8 × 2 = 2,880 plays. The versions known from the first study are played again with new random seeds; its plays are not
+Every game is played twice in every version: 180 × 8 × 2 = 2,880 plays. The versions known from the first study are played again with another way of drawing the random seeds (they are saved with every answer); its plays are not
 reused. A play ends with the first valid "go to", or after four answers. Model: Qwen3-4B-Instruct-2507 (FP8), temperature 0.7, prompt of the V6 agent.
 
 ## Measure and planned comparisons
@@ -38,13 +38,13 @@ The share of plays in which the first place visited is the one named by the late
 1. `order_said_oldest_first` − `undated_oldest_first`: does it help to say how the list is ordered?
 2. `order_said_oldest_first` − `dated_oldest_first`: is that as good as dates?
 3. `latest_marked_mixed` − `dated_mixed`: is a mark on one note as good as dates?
-4. `dated_mixed_no_warning` − `dated_mixed`: do dates need the sentence that notes can be out of date?
+4. `dated_mixed_no_warning` − `dated_mixed`: what does taking away the sentence that notes can be out of date do when there are dates? (Not whether that sentence matters more with dates than without.)
 
 **Difference:** the interval excludes 0 and the difference is at least 10 points. **The same:** the whole interval lies within 10 points of 0. Otherwise **open**.
 These are the rules of the first study.
 
 Described only, with 95% intervals: dates − no dates in mixed order (a repeat of the first result on the same games), newest first − oldest first when the order is said,
-marked − not marked in mixed order; how often the agent goes to an old place; invalid and cut answers.
+marked − not marked in mixed order; how often the agent goes to an old place. Invalid and cut answers are counted per version, without intervals.
 
 ## What we expect
 
@@ -60,7 +60,7 @@ So: 1 a difference, 2 a difference in favour of dates, 3 and 4 the same.
 ## Rules of the run
 
 - Nobody counts results by version before all 2,880 plays are there; `report` refuses to print anything earlier. If the run cannot be finished, we say so and publish what there is as described only.
-- A play that fails because of the server is played again. No play is left out of the result.
+- A play that fails because of the server is played again. One file holds plays of one model with one set of settings; the program refuses to mix them. No play is left out of the result.
 - A technical test on 3 games goes into another file and is not part of the result; its plays use the same seeds, and we look only at whether the program does what this plan says.
 - The result is published whatever it is.
 
