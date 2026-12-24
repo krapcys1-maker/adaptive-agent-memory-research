@@ -56,7 +56,8 @@ place and room). The plan calls it a **difference** if the interval excludes 0 a
 
 Without dates the model mostly took the first or the last of the five notes about the object: in 119, 127 and 124 of the
 180 games for mixed, oldest first and newest first. Nothing in that prompt says in which direction the list runs, so the
-order alone could not tell it which note is current. We did not test a list without dates that states its order.
+order alone could not tell it which note is current. We tested a list that states its order [the next day](../alfworld-note-order-180-qwen3-4b/README.md):
+oldest first with the sentence 81.4%, newest first with it 51.1%.
 
 ## The lamp games, counted apart
 

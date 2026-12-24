@@ -1,6 +1,6 @@
 # Plan: what must a note say so that the agent knows which one is current?
 
-**Status:** plan and program, written on 24 December 2026, before any play of this run.
+**Status:** plan and program, written on 24 December 2026, before any play of this run. Played with Qwen3-4B later that day: [result](../../../data/lab/alfworld-note-order-180-qwen3-4b/README.md). Nothing below was changed after the run.
 
 ## Why
 
