@@ -75,7 +75,7 @@ We removed parts of the memory and played the same games; the plan was public be
 | only the current notes | 7.4% |
 
 So here: delete the outdated place, or keep it with its date, but do not throw the lesson away with it. Almost the whole gain comes from the cooling games (77.8% against 14.3%). In the cleaning games the lesson did not work and the agent
-lost nearly every game with every version. Every lesson fitted the game at hand; what it costs to keep many old events of no use now, we did not test.
+lost nearly every game with every version. In the cooling games alone it is open whether the whole history does as well as the lesson. The lesson is also an instruction that names the device ("in the fridge first"); we did not test the instruction without the event. Every lesson fitted the game at hand; what it costs to keep many old events of no use now, we did not test.
 
 [Old lesson](../../data/lab/alfworld-old-lesson-121-qwen3-4b/README.md)
 
