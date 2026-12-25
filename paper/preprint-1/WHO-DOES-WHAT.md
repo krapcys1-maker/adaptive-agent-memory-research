@@ -78,6 +78,8 @@ appendix with those paragraphs. `06_controls_failures` stays whole, with updates
 | Place or procedure (gpt-6-luna, `valid_unseen`) | Maintainer | result merged (#507); §5 RQ3 text added on 2026-12-22 (C39), no human reviewer yet | #504, #507 |
 | The wording of the goal (both Qwen models) | Maintainer | result merged (#533); §5 text added on 2026-12-24 (C42), no human reviewer yet | #516, #533 |
 | Notes that go out of date (Qwen3-4B: first place visited, whole games, order of the notes, deleting old notes) | Maintainer | results merged; Appendix C text added on 2026-12-24 (C43), no human reviewer yet | #536, #545, #547, #549 |
+| The wording of a short note (failure notes, both Qwen models; words of a lesson, Qwen3-4B) | Maintainer | results in #556 and #557; §5 and Appendix M text added on 2026-12-25 (C44, C45), no human reviewer yet | #531, #550, #556, #557 |
+| Older runs on tool-use tasks, among them the placebo run K1 | Maintainer | named in Appendix H and in the limits since 2026-12-25, no human reviewer yet | `data/lab/aamr-k1/` |
 | Confirmation on the 285 games with Llama-3.1-8B-Instruct | @Hoyant-Su (run), maintainer (§5 text) | result merged (#506); §5 text added on 2026-12-22 (C41); the contributor checked the text and confirmed the §9 entry on 2026-12-22 | #463, #494, #506 |
 | Answer format in the Qwen runs | @kangtegong | counts and replay merged (#483); the repair pilot (#496) is in §6; the run that tests the mechanism follows after the text freeze (#466) | #466, #483, #496 |
 

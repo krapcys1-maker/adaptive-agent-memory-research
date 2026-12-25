@@ -157,6 +157,15 @@ These runs are public but are not used as evidence for the research questions:
   See \repo{data/lab/alfworld-memory-gate-cpu-v1} and \repo{data/lab/alfworld-memory-gate-b07-v1}.
   \item \textbf{EXP-PILOT-0} (\repo{data/lab/experience-pilot-v0}): an earlier pilot with a 14B local model on a
   tool-use benchmark in which the agent's own experience gained 4 of 30 tasks and did not meet its registered threshold.
+  \item \textbf{K1} (\repo{data/lab/aamr-k1}): a placebo-controlled run on the same kind of tool-use tasks (BFCL multi-turn, 148 tasks, three samples, the same 14B model).
+  The memory held raw records of the agent's own solved tasks. The agent solved \ev{Kone/memory}\% of the tasks with it, \ev{Kone/placebo}\% with neutral prose of the same length and \ev{Kone/none}\% without
+  a block. The difference between memory and placebo was \ev{Kone/diff} (\ev{Kone/ci}), which the run's rule calls not decided: the interval contains zero and also its threshold of 0.10.
+  So a gain from content is not shown there, and it is not excluded. Random solved tasks of the same domain did as well as the retrieved ones (\ev{Kone/random}\%; difference \ev{Kone/ms/diff}, \ev{Kone/ms/ci}), but those two blocks differed in length.
+  \item \textbf{EXP-XFER-1, NIGHT-1 and NIGHT-2} (\repo{data/lab/experience-xfer-v1}, \repo{data/lab/aamr-night1}, \repo{data/lab/aamr-night2}): development runs on the same benchmark with lessons
+  and notes from the agent's own errors. In EXP-XFER-1 three lessons shown in advance removed most of the errors they were about, but the agent solved as many tasks as without them (9 of 30). In NIGHT-1 lessons
+  from some tasks were tried on others: 19 tasks solved against 17, a transfer that is not confirmed. In NIGHT-2 a combined memory solved 35 of 88 tasks against 28; the run's rule rejected it because it also lost 13 tasks, and the package
+  itself calls that rejection weak evidence.
+  \item \textbf{EnterpriseOps} (\repo{data/lab/enterpriseops-memory-v1}): two small runs with Claude Haiku 5.5 on notes about workflows. The first stopped because the notes covered too few tasks; the second is inconclusive by its package.
   \item \textbf{K0P} (\repo{data/lab/autolab-alfworld-ladder-r4-k0p}): the instrument test of a prose placebo listed in
   Table~\ref{tab:programs}.
 \end{itemize}
@@ -312,6 +321,7 @@ its permanent address on GitHub.
   \item[\rec{507}] Pull request by maintainer: Result of the place-or-procedure run, with the skeleton arm (merged).
   \item[\rec{510}] Pull request by maintainer: \rec{502}, \rec{506} and \rec{507} in the text, and the contributor's confirmation of the roles added on 22 December.
   \item[\rec{516}] Pull request by maintainer: Plan of the goal-wording run on 137 games of the first confirmation, both Qwen models, fixed before its first episode (merged); its result is \rec{533}.
+  \item[\rec{531}] Pull request by maintainer: Plan of the failure-note run, one mistake as a fact, a ban or advice, both Qwen models, fixed before its first episode (merged); its result is \rec{557}.
   \item[\rec{533}] Pull request by maintainer: Result of the goal-wording run, 6{,}576 episodes (merged).
   \item[\rec{536}] Pull request by maintainer: Result of the first dated-notes run, first place visited, Qwen3-4B (merged).
   \item[\rec{537}] Pull request by maintainer: Plan of the third dated-notes run, fixed before its first play (merged); its result is \rec{547}.
@@ -319,4 +329,7 @@ its permanent address on GitHub.
   \item[\rec{545}] Pull request by maintainer: Result of the second dated-notes run, whole games, \ev{Dated/plays} plays, Qwen3-4B (merged).
   \item[\rec{547}] Pull request by maintainer: Result of the third dated-notes run, dates, a stated order or a mark on the latest note, \ev{Dated/orderplays} plays, Qwen3-4B (merged).
   \item[\rec{549}] Pull request by maintainer: Result of the fourth dated-notes run, deleting old notes with or without the lesson in them, \ev{Dated/old/plays} plays, Qwen3-4B (merged).
+  \item[\rec{550}] Pull request by maintainer: Plan of the lesson-wording run, fixed before its first play (merged); its result is \rec{556}.
+  \item[\rec{556}] Pull request by maintainer: Result of the lesson-wording run, \ev{Lesson/plays} plays, Qwen3-4B (merged).
+  \item[\rec{557}] Pull request by maintainer: Result of the failure-note run, \ev{Fail/plays} episodes, both Qwen models (merged).
 \end{description}

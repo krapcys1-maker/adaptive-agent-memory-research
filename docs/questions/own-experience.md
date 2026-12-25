@@ -34,12 +34,28 @@ For Qwen3.5-9B there is one answer so far, from [a run by @kangtegong](../../dat
 ([#399](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/399)). Its own runs beat the placebo by 14.7 points (+8.5 to +20.9, descriptive). They scored
 11.3 points lower than expert walkthroughs (−19.3 to −3.3). An audit confirmed the numbers; nearly all of the gap is in heating and cooling tasks.
 
+## And from its failures?
+
+A lost game can teach too, if somebody writes down what went wrong. We took four real mistakes (an object put down without being cleaned or cooled first) and wrote each as a fact, a ban and advice of equal length.
+Then two small models played 179 new ALFWorld games in which the same kind of step is needed, with another object and another place. The plan was public before the run.
+
+| Games won within 50 steps | Filler | Fact | Ban | Advice |
+| --- | ---: | ---: | ---: | ---: |
+| Qwen3-4B | 1.3% | 7.3% | 12.8% | 16.8% |
+| Qwen3.5-9B | 16.9% | 50.3% | 57.2% | 58.1% |
+
+Even the plain fact helps, and advice helps more than the fact. For Qwen3.5-9B that second result rests on a third repeat that we could finish only after raising the limit of money during the run, when the results of Qwen3-4B were known; with two repeats it would be open.
+The filler has one entry less in the prompt than the notes, so a small part of the gain may come from that.
+We wrote the notes ourselves, so this does not show that an agent understands its own mistake. In the cleaning games no form helped Qwen3-4B much; in another study, with other games and 20 steps, [other words did](outdated-memory.md#a-kept-lesson-can-still-be-ignored).
+
+[Fact, ban or advice](../../data/lab/alfworld-failure-note-179/README.md)
+
 ## How far this goes
 
 - Both Haiku studies use the same 300 games, with fresh runs of every condition. They repeat the measurement, not the
   sample of games.
-- The bank holds only runs that succeeded. The agent needs some successes before it has anything to reuse.
-- Games were scored at step 20. Part of a gain at an early cut-off can be finishing sooner.
+- The bank of the Haiku studies holds only runs that succeeded. The agent needs some successes before it has anything to reuse.
+- In the Haiku studies games were scored at step 20. Part of a gain at an early cut-off can be finishing sooner.
 - The runs were shown trimmed: on average 13 of 30 steps, idle ones removed first. Two full runs are another prompt.
 - The tasks are simulated household chores in text. Nothing here measures chat memory or coding agents.
 

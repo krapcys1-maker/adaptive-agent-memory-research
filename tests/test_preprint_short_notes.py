@@ -1,0 +1,48 @@
+"""paper/preprint-1/scripts/short_notes.py: the numbers on the wording of a short note and on K1."""
+import pathlib
+import sys
+import types
+
+import pytest
+
+SCRIPTS = pathlib.Path(__file__).resolve().parents[1] / "paper" / "preprint-1" / "scripts"
+sys.path.insert(0, str(SCRIPTS))
+import short_notes as sn  # noqa: E402
+
+
+def _be(checks):
+    return types.SimpleNamespace(check=lambda name, ok, detail="": checks.append((name, ok)),
+                                 f3=lambda x: f"{x:+.3f}", ci3=lambda c: f"[{c[0]:+.3f}, {c[1]:+.3f}]")
+
+
+def test_all_checks_pass_on_the_packages():
+    checks = []
+    out = sn.run(_be(checks))
+    assert len(checks) == 13 and all(ok for _, ok in checks), [n for n, ok in checks if not ok]
+    assert (out["Fail/n"], out["Fail/plays"], out["Lesson/n"], out["Lesson/plays"], out["Kone/plays"]) == ("179", "5{,}370", "50", "750", "444")
+    assert [out[f"FailNine/won50/{a}"] for a in sn.ARMS.values()] == ["16.9", "50.3", "57.2", "58.1", "70.4"]
+    assert (out["FailNine/af/diff"], out["FailNine/af/ci"]) == ("+0.078", "[+0.013, +0.143]")
+    assert (out["FailNine/two/af/diff"], out["FailNine/two/af/ci"]) == ("+0.059", "[-0.012, +0.129]")
+    assert [out[f"Lesson/won/{w}"] for w in sn.WORDINGS.values()] == ["2.0", "6.7", "12.0", "50.0", "0.0"]
+    assert [out[f"Kone/{a}"] for a in ("none", "placebo", "random", "memory")] == ["32.9", "32.0", "34.9", "34.7"]
+
+
+# A changed report file of the failure-note package is caught by tests/test_failure_note_package.py.
+@pytest.mark.parametrize("part,folder,name,old,new", [
+    (sn.failure_note, sn.FAIL, "README.md", "| 50.3% | 57.2% | 58.1% | 70.4% |", "| 51.3% | 57.2% | 58.1% | 70.4% |"), (sn.failure_note, sn.FAIL, "README.md", "\u22125.9 [\u221212.9, 1.2]", "\u22126.9 [\u221212.9, 1.2]"),
+    (sn.lesson_wording, sn.LESSON, "README.md", "| 50.0% | 62.7%", "| 51.0% | 62.7%"),
+    (sn.lesson_wording, sn.LESSON, "README.md", "**+48.0** [34.8", "**+49.0** [34.8"), (sn.k1, sn.K1, "README.md", "P 32.0%", "P 33.0%"), (sn.k1, sn.K1, "README.md", "[-6.0; 11.4]", "[-5.0; 11.4]")])
+def test_a_changed_number_is_caught(monkeypatch, part, folder, name, old, new):
+    original = pathlib.Path.read_text
+
+    def broken(self, *a, **k):
+        text = original(self, *a, **k)
+        if self.name == name and self.parent.name == folder.split("/")[-1]:
+            assert old in text
+            return text.replace(old, new)
+        return text
+
+    monkeypatch.setattr(pathlib.Path, "read_text", broken)
+    checks = []
+    part(_be(checks))
+    assert sum(not ok for _, ok in checks) >= 1

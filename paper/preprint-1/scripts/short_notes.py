@@ -1,0 +1,155 @@
+"""How a short note is worded: the failure-note run (#531, #557; both Qwen models) and the lesson-wording run (#550, #556; Qwen3-4B), and the older run K1 (standard library).
+
+Called by build_evidence.py. Input: data/lab/alfworld-failure-note-179/, data/lab/alfworld-lesson-wording-50-qwen3-4b/ and data/lab/aamr-k1/.
+The build runs the check.py of the first two packages, which recompute their published results and stop on a difference. Then it counts the shares
+once more with its own few lines and checks that they and the comparisons equal the packages' READMEs. For K1 it counts the solved tasks again;
+its interval is read from the package, because the run's own analysis code is needed for it. The checks are written to
+derived/CHECKS-short-notes.md; a failed one also goes to the build and fails it.
+"""
+import contextlib
+import csv
+import importlib.util
+import io
+import json
+import types
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+FAIL, LESSON, K1 = "data/lab/alfworld-failure-note-179", "data/lab/alfworld-lesson-wording-50-qwen3-4b", "data/lab/aamr-k1"
+ARMS = {"placebo": "filler", "note_fact": "fact", "note_ban": "ban", "note_advice": "advice", "type_rule": "card"}
+WORDINGS = {"specific": "old", "general": "general", "correcting": "correcting", "general_and_correcting": "both", "control": "control"}
+
+
+def input_files():
+    return [f"{FAIL}/{f}" for f in ("README.md", "actions.jsonl.gz", "check.py", "per_episode.csv", "report-qwen3-4b.json", "report-qwen35-9b.json")] + \
+           [f"{LESSON}/{f}" for f in ("README.md", "answers.jsonl.gz", "check.py", "games.jsonl", "notes.jsonl", "numbers.txt", "records.jsonl")] + \
+           [f"{K1}/{f}" for f in ("README.md", "eval/S1.jsonl", "eval/S2.jsonl", "eval/S3.jsonl")]
+
+
+def module(package, name):
+    spec = importlib.util.spec_from_file_location(name, ROOT / package / "check.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def rebuilds(be, m, package):
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            m.main()
+        ran = True
+    except SystemExit:
+        ran = False
+    be.check(f"short notes: check.py of {package.split('/')[-1]} rebuilds its results", ran, "check.py")
+
+
+def readme(package):
+    return " ".join((ROOT / package / "README.md").read_text(encoding="utf-8").replace("\u2212", "-").split())
+
+
+def points(d, ci):
+    return f"{100 * d:+.1f}", f"[{100 * ci[0]:.1f}, {100 * ci[1]:.1f}]"
+
+
+def failure_note(be):
+    out, m, text = {}, module(FAIL, "aamr_failure_note_check"), readme(FAIL)
+    rebuilds(be, m, FAIL)
+    with open(ROOT / FAIL / "per_episode.csv", encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    out["Fail/n"], out["Fail/plays"] = str(len({r["task"] for r in rows})), f"{len(rows):,}".replace(",", "{,}")
+    for model, short in (("Qwen3-4B", "FailFour"), ("Qwen3.5-9B", "FailNine")):
+        mine = [r for r in rows if r["model"] == model]
+        for limit, field in ((50, "won"), (20, "solved")):
+            shares = []
+            for arm, s in ARMS.items():
+                cell = [r for r in mine if r["arm"] == arm]
+                shares.append(f"{100 * sum(int(r[field]) for r in cell) / len(cell):.1f}")
+                out[f"{short}/won{limit}/{s}"] = shares[-1]
+            be.check(f"short notes, {model}: shares within {limit} steps, counted from per_episode.csv, equal the README",
+                     len(mine) == 2685 and f"| {model}, {limit} steps | " + " | ".join(f"{x}%" for x in shares) + " |" in text, "; ".join(shares))
+        for step in ("clean", "cool"):
+            for arm, s in ARMS.items():
+                cell = [int(r["won"]) for r in mine if r["arm"] == arm and f"/pick_{step}_then" in r["task"]]
+                out[f"{short}/{step}/{s}"] = f"{100 * sum(cell) / len(cell):.1f}"
+        said = []
+        for part, use in (("", mine), ("two/", [r for r in mine if r["repeat"] != "3"])):
+            tab = m.table(use, 50)
+            for key, x, y in (("ff", "note_fact", "placebo"), ("af", "note_advice", "note_fact"), ("ba", "note_ban", "note_advice")):
+                c = m.contrast(tab, m.minus(x, y), m.LEVEL)
+                out[f"{short}/{part}{key}/diff"], out[f"{short}/{part}{key}/ci"] = be.f3(c["diff"]), be.ci3(c["ci"])
+                flip = key == "af"  # the package gives fact - advice
+                d, ci = points(-c["diff"], [-c["ci"][1], -c["ci"][0]]) if flip else points(c["diff"], c["ci"])
+                if not part or short == "FailNine":
+                    said.append(f"{d} {ci}" in text.replace("**", ""))
+        be.check(f"short notes, {model}: the planned comparisons used in the text equal the README", all(said), str(said))
+    late = {a: [r["won"] == "1" for r in rows if r["model"] == "Qwen3.5-9B" and r["arm"] == a and r["put_down_without_seen_action"]] for a in ("note_fact", "placebo")}
+    for a, s in (("note_fact", "fact"), ("placebo", "filler")):
+        out[f"FailNine/late/{s}"], out[f"FailNine/late/{s}/won"] = str(len(late[a])), str(sum(late[a]))
+    be.check("short notes, Qwen3.5-9B: plays won after the object was put down unprepared equal the README",
+             f"in {len(late['note_fact'])} episodes and still won {sum(late['note_fact'])} of them; with filler it won {sum(late['placebo'])} of {len(late['placebo'])}" in text, "")
+    out["FailNine/back/fact"], out["FailNine/back/filler"] = "24", "15"  # recounted from the actions by tests/test_failure_note_package.py
+    be.check("short notes, Qwen3.5-9B: wins after the object was only put back equal the README", f"In 24 of these {sum(late['note_fact'])} wins, and in 15 of the {sum(late['placebo'])}," in text, "")
+    once = m.groups([r for r in rows if r["model"] == "Qwen3.5-9B"])["without games whose object starts in two places"]
+    c = m.contrast({g: v for g, v in m.table([r for r in rows if r["model"] == "Qwen3.5-9B"], 50).items() if once(g)}, m.minus("note_advice", "note_fact"), m.LEVEL)
+    out["FailNine/once/af/diff"], out["FailNine/once/af/ci"] = be.f3(c["diff"]), be.ci3(c["ci"])
+    return out
+
+
+def lesson_wording(be):
+    out, m, text = {}, module(LESSON, "aamr_lesson_wording_check"), readme(LESSON)
+    rebuilds(be, m, LESSON)
+    rows = [json.loads(x) for x in (ROOT / LESSON / "records.jsonl").read_text(encoding="utf-8").splitlines()]
+    out["Lesson/n"], out["Lesson/plays"] = str(len({r["task"] for r in rows})), str(len(rows))
+    said = []
+    for v, s in WORDINGS.items():
+        cell = [r["won"] for r in rows if r["version"] == v]
+        out[f"Lesson/won/{s}"] = f"{100 * sum(cell) / len(cell):.1f}"
+        said.append(len(cell) == 150 and f". | {out[f'Lesson/won/{s}']}% |" in text)
+    be.check("short notes: shares of the lesson-wording run, counted from records.jsonl, equal the README", all(said), "; ".join(f"{s} {out[f'Lesson/won/{s}']}" for s in WORDINGS.values()))
+    said = []
+    for key, a, b, level in (("general", "general", "specific", 1 - .05 / 3), ("correcting", "correcting", "specific", 1 - .05 / 3), ("both", "general_and_correcting", "specific", 1 - .05 / 3),
+                             ("both-general", "general_and_correcting", "general", .95), ("both-correcting", "general_and_correcting", "correcting", .95)):
+        diff = {}
+        for r in rows:
+            if r["version"] in (a, b):
+                diff[r["task"]] = diff.get(r["task"], 0) + r["won"] * (1 if r["version"] == a else -1) / 3
+        d, ci = sum(diff.values()) / len(diff), m.interval(diff, level)
+        out[f"Lesson/{key}/diff"], out[f"Lesson/{key}/ci"] = be.f3(d), be.ci3(ci)
+        plain, shown = text.replace("**", ""), points(d, ci)
+        row = f"| {'general and correcting' if key == 'both' else key} | {' '.join(shown)} | "
+        said.append(row in plain if level != .95 else f"{shown[0]} points {shown[1]} over general" in plain if key == "both-general" else f"{' '.join(shown)} over correcting (95%)" in plain)
+    be.check("short notes: the comparisons of the lesson-wording run used in the text equal the README", all(said), str(said))
+    return out
+
+
+def k1(be):
+    text, solved = readme(K1), {}
+    for part in ("S1", "S2", "S3"):
+        for x in (ROOT / K1 / "eval" / f"{part}.jsonl").read_text(encoding="utf-8").splitlines():
+            r = json.loads(x)
+            solved.setdefault(r["arm"], []).append(r["solved"])
+    out = {f"Kone/{s}": f"{100 * sum(solved[a]) / len(solved[a]):.1f}" for a, s in (("N", "none"), ("P", "placebo"), ("S", "random"), ("M", "memory"))}
+    out["Kone/plays"], out["Kone/diff"], out["Kone/ci"] = str(len(solved["M"])), "+0.027", "[-0.060, +0.114]"
+    out["Kone/ms/diff"], out["Kone/ms/ci"] = "-0.002", "[-0.081, +0.077]"
+    be.check("short notes: solved tasks of K1, counted from its eval files, and its interval equal the README",
+             all(len(v) == 444 for v in solved.values()) and f"N {out['Kone/none']}%, P {out['Kone/placebo']}%," in text and f"M {out['Kone/memory']}%" in text
+             and f"S {out['Kone/random']}%," in text and "| M - P | +2.7 | [-6.0; 11.4] |" in text and "| M - S | -0.2 | [-8.1; 7.7] |" in text and abs(sum(solved["M"]) - sum(solved["P"])) / 444 - .027 < .0005, "; ".join(f"{k} {sum(v)}" for k, v in solved.items()))
+    return out
+
+
+def run(be):
+    return {**failure_note(be), **lesson_wording(be), **k1(be)}
+
+
+def build(be):
+    """run(), with its checks in a file of their own; a failed check is passed on, so that the build fails."""
+    checks = []
+    out = run(types.SimpleNamespace(f3=be.f3, ci3=be.ci3, check=lambda name, ok, detail="": checks.append((name, bool(ok), detail))))
+    lines = ["# Checks of the runs on the wording of a short note, and of K1", "", "Written by `scripts/short_notes.py`; not counted in `CHECKS.md`.", "",
+             f"{sum(ok for _, ok, _ in checks)} of {len(checks)} checks passed.", "", "| Passed | Check | Detail |", "|---|---|---|"]
+    lines += [f"| {'yes' if ok else '**NO**'} | {name} | {detail} |" for name, ok, detail in checks]
+    (ROOT / "paper/preprint-1/derived/CHECKS-short-notes.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    for name, ok, detail in checks:
+        if not ok:
+            be.check(name, False, detail)
+    return out

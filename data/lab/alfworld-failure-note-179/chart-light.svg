@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="568" viewBox="0 0 800 568" role="img" aria-labelledby="title desc">
+<title id="title">One mistake, written down in three ways</title>
+<desc id="desc">Share of plays won within 50 steps. Qwen3-4B, Filler, no note: 1.3%. Qwen3-4B, Fact: 7.3%. Qwen3-4B, Ban: 12.8%. Qwen3-4B, Advice: 16.8%. Qwen3-4B, Card with all steps of the task: 57.2%. Qwen3.5-9B, Filler, no note: 16.9%. Qwen3.5-9B, Fact: 50.3%. Qwen3.5-9B, Ban: 57.2%. Qwen3.5-9B, Advice: 58.1%. Qwen3.5-9B, Card with all steps of the task: 70.4%.</desc>
+<rect x=".5" y=".5" width="799" height="567" rx="12" fill="#ffffff" stroke="#d1d9e0"/>
+<g font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<text x="28" y="38" font-size="20" font-weight="700" fill="#1f2328">One mistake, written down in three ways</text>
+<text x="28" y="60" font-size="14" fill="#59636e">Share of plays won within 50 steps; 179 new ALFWorld games that need cleaning or cooling, three plays each</text>
+<path d="M420 88V532" stroke="#e6e9ed"/><text x="420" y="550" font-size="13" text-anchor="middle" fill="#59636e">0%</text><path d="M515 88V532" stroke="#e6e9ed"/><text x="515" y="550" font-size="13" text-anchor="middle" fill="#59636e">25%</text><path d="M610 88V532" stroke="#e6e9ed"/><text x="610" y="550" font-size="13" text-anchor="middle" fill="#59636e">50%</text><path d="M705 88V532" stroke="#e6e9ed"/><text x="705" y="550" font-size="13" text-anchor="middle" fill="#59636e">75%</text>
+<text x="28" y="100" font-size="15" font-weight="700" fill="#1f2328">Qwen3-4B</text>
+<text x="44" y="136" font-size="14" fill="#1f2328">Filler, no note</text>
+<path d="M420 121h1.0a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-1.0z" fill="#8c959f"/>
+<text x="433.0" y="136" font-size="14" fill="#1f2328">1%</text>
+<text x="44" y="166" font-size="14" fill="#1f2328">Fact</text>
+<text x="44" y="182" font-size="12" fill="#59636e">“the fork was put in the sidetable without being cleaned ...”</text>
+<path d="M420 159h23.6a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-23.6z" fill="#0969da"/>
+<text x="455.6" y="174" font-size="14" fill="#1f2328">7%</text>
+<text x="44" y="204" font-size="14" fill="#1f2328">Ban</text>
+<text x="44" y="220" font-size="12" fill="#59636e">“never put the fork in the sidetable without cleaning it ...”</text>
+<path d="M420 197h44.8a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-44.8z" fill="#0969da"/>
+<text x="476.8" y="212" font-size="14" fill="#1f2328">13%</text>
+<text x="44" y="242" font-size="14" fill="#1f2328">Advice</text>
+<text x="44" y="258" font-size="12" fill="#59636e">“always clean the fork in the sinkbasin first, before ...”</text>
+<path d="M420 235h59.7a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-59.7z" fill="#0969da"/>
+<text x="491.7" y="250" font-size="14" fill="#1f2328">17%</text>
+<text x="44" y="288" font-size="14" fill="#1f2328">Card with all steps of the task</text>
+<path d="M420 273h213.2a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-213.2z" fill="#8c959f"/>
+<text x="645.2" y="288" font-size="14" fill="#1f2328">57%</text>
+<text x="28" y="328" font-size="15" font-weight="700" fill="#1f2328">Qwen3.5-9B</text>
+<text x="44" y="364" font-size="14" fill="#1f2328">Filler, no note</text>
+<path d="M420 349h60.4a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-60.4z" fill="#8c959f"/>
+<text x="492.4" y="364" font-size="14" fill="#1f2328">17%</text>
+<text x="44" y="394" font-size="14" fill="#1f2328">Fact</text>
+<text x="44" y="410" font-size="12" fill="#59636e">“the fork was put in the sidetable without being cleaned ...”</text>
+<path d="M420 387h187.1a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-187.1z" fill="#0969da"/>
+<text x="619.1" y="402" font-size="14" fill="#1f2328">50%</text>
+<text x="44" y="432" font-size="14" fill="#1f2328">Ban</text>
+<text x="44" y="448" font-size="12" fill="#59636e">“never put the fork in the sidetable without cleaning it ...”</text>
+<path d="M420 425h213.2a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-213.2z" fill="#0969da"/>
+<text x="645.2" y="440" font-size="14" fill="#1f2328">57%</text>
+<text x="44" y="470" font-size="14" fill="#1f2328">Advice</text>
+<text x="44" y="486" font-size="12" fill="#59636e">“always clean the fork in the sinkbasin first, before ...”</text>
+<path d="M420 463h216.8a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-216.8z" fill="#0969da"/>
+<text x="648.8" y="478" font-size="14" fill="#1f2328">58%</text>
+<text x="44" y="516" font-size="14" fill="#1f2328">Card with all steps of the task</text>
+<path d="M420 501h263.5a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-263.5z" fill="#8c959f"/>
+<text x="695.5" y="516" font-size="14" fill="#1f2328">70%</text>
+</g>
+</svg>
