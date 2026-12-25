@@ -81,11 +81,21 @@ def swap_versions(rows):
     a["version"], b["version"] = b["version"], a["version"]
 
 
+def one_more_invalid_answer(rows):
+    rows[7]["invalid_answers"] += 1
+
+
+def other_place_visited(rows):
+    r = next(r for r in rows if r["replies"][0].startswith("You arrive at "))
+    r["actions"][0] = "go to toaster 9"
+
+
 def play_twice(rows):
     rows[3] = rows[2]
 
 
-@pytest.mark.parametrize("edit, message", [(cooling_that_did_not_happen, "win or loss"), (loss_as_a_win, "win or loss"), (swap_versions, "prompt of"), (play_twice, "twice")])
+@pytest.mark.parametrize("edit, message", [(cooling_that_did_not_happen, "win or loss"), (loss_as_a_win, "win or loss"), (swap_versions, "prompt of"), (play_twice, "twice"),
+                                           (one_more_invalid_answer, "invalid answers"), (other_place_visited, "places visited")])
 def test_check_notices_wrong_records(data, edit, message):
     games, notes, records, answers = data
     records = copy.deepcopy(records)
@@ -151,6 +161,16 @@ def test_readme_follows_the_numbers(numbers):
     assert f"{t['lesson_only']['latest']:.1f}% (W) and {t['deleted']['latest']:.1f}% (S)" in text
 
 
+def test_short_answer_and_registry(numbers):
+    text = " ".join((PACKAGE / "README.md").read_text(encoding="utf-8").split())
+    t, (hs, ws, wh) = numbers["table"], numbers["planned"].values()
+    assert f"kept {t['lesson_only']['won']:.1f}%: **{signed(ws[0])} points [{limits(ws[1])}]**" in text
+    assert f"{t['whole_history']['won']:.1f}%, a difference of {100 * wh[0]:.1f} points [{limits(wh[1])}]" in text
+    row = next(x for x in (ROOT / "data/lab/experiment-registry.csv").read_text(encoding="utf-8").splitlines() if x.startswith("ALFWORLD-OLD-LESSON-121-QWEN3-4B,"))
+    for name, (d, p) in (("whole history - deleted", hs), ("lesson only - deleted", ws), ("lesson only - whole history", wh)):
+        assert f"{name} {100 * d:+.1f} [{100 * p[0]:.1f},{100 * p[1]:.1f}]" in row
+
+
 def test_counts_in_the_readme(data):
     _, notes, records, answers = data
     text = " ".join((PACKAGE / "README.md").read_text(encoding="utf-8").split())
@@ -188,9 +208,9 @@ def test_chart_and_replay(numbers):
 def test_other_pages(numbers):
     t, p = numbers["table"], numbers["planned"]["W - S, lesson only - deleted"]
     front = (ROOT / "README.md").read_text(encoding="utf-8")
-    assert f"won {t['deleted']['won']:.1f}% of the plays, with only the outdated place in it deleted {t['lesson_only']['won']:.1f}% ({signed(p[0])} points, {100 * p[1][0]:.1f} to {100 * p[1][1]:.1f};" in front
+    assert f"won {t['deleted']['won']:.1f}% of the plays; with the lesson kept and only the old places deleted {t['lesson_only']['won']:.1f}% ({signed(p[0])} points, {100 * p[1][0]:.1f} to {100 * p[1][1]:.1f};" in front
     page = (ROOT / "docs/questions/outdated-memory.md").read_text(encoding="utf-8")
-    for name, v in (("the whole history, with dates", "whole_history"), ("the lesson, without its old place", "lesson_only"), ("nothing of the old event", "deleted")):
+    for name, v in (("the whole history, with dates", "whole_history"), ("the current notes and the lesson, without any old place", "lesson_only"), ("only the current notes", "deleted")):
         assert f"| {name} | {t[v]['won']:.1f}% |" in page
     cool = numbers["steps"]["cool"][1]
     assert f"({cool['lesson_only']['won']:.1f}% against {cool['deleted']['won']:.1f}%)" in page

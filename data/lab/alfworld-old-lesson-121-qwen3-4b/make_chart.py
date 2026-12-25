@@ -11,14 +11,14 @@ spec.loader.exec_module(check)
 THEMES = {"light": {"bg": "#ffffff", "edge": "#d1d9e0", "ink": "#1f2328", "mut": "#59636e", "grid": "#e6e9ed", "acc": "#0969da"},
           "dark": {"bg": "#0d1117", "edge": "#3d444d", "ink": "#f0f6fc", "mut": "#9198a1", "grid": "#262c36", "acc": "#58a6ff"}}
 FONT = "system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif"
-LABELS = {"whole_history": "whole history kept", "lesson_only": "only the old place deleted", "deleted": "whole event deleted",
-          "neutral_history": "history, event without lesson", "neutral_only": "event without lesson"}
+LABELS = {"whole_history": "whole history kept", "lesson_only": "old places deleted, lesson kept", "deleted": "old places and event deleted",
+          "neutral_history": "control: history, no lesson", "neutral_only": "control: event, no lesson"}
 PANELS = (("cool", "Cooling games: the lesson works"), ("clean", "Cleaning games: the lesson does not work"))
 TITLE = "Delete the old memory, and the lesson in it is gone too"
 
 
 def chart(theme, steps):
-    t, body, desc, x0, scale, y = THEMES[theme], [], [], 250, 4.7, 82
+    t, body, desc, x0, scale, y = THEMES[theme], [], [], 262, 4.6, 82
     for step, head in PANELS:
         games, table, _ = steps[step]
         body.append(f'<text x="28" y="{y + 14}" font-size="15" font-weight="600" fill="{t["ink"]}">{head} ({games} games)</text>')

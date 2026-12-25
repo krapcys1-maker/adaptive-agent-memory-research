@@ -71,10 +71,10 @@ We removed parts of the memory and played the same games; the plan was public be
 | What the memory keeps | Games won |
 | --- | ---: |
 | the whole history, with dates | 39.7% |
-| the lesson, without its old place | 41.3% |
-| nothing of the old event | 7.4% |
+| the current notes and the lesson, without any old place | 41.3% |
+| only the current notes | 7.4% |
 
-So here: delete the outdated place, or keep it with its date, but do not throw the lesson away with it. The whole gain comes from the cooling games (77.8% against 14.3%). In the cleaning games the lesson did not work and the agent
+So here: delete the outdated place, or keep it with its date, but do not throw the lesson away with it. Almost the whole gain comes from the cooling games (77.8% against 14.3%). In the cleaning games the lesson did not work and the agent
 lost nearly every game with every version. Every lesson fitted the game at hand; what it costs to keep many old events of no use now, we did not test.
 
 [Old lesson](../../data/lab/alfworld-old-lesson-121-qwen3-4b/README.md)

@@ -5,8 +5,8 @@ The [plan](../../../tools/alfworld_ladder/dated_notes/OLD_LESSON_PLAN.md) was pu
 
 An old note can hold two things: where an object was (no longer true) and what went wrong that day (still useful). We took such notes out of the agent's memory in three ways and played the same 121 games.
 
-**Short answer.** Yes, here it does. With the old event deleted the model won 7.4% of the plays; with only its outdated place deleted 41.3%: **+33.9 points [25.6, 42.6]**. Keeping the whole dated history
-gave about the same as keeping only the lesson: 39.7%, a difference of 1.7 points [−4.1, 7.4]. **All of the gain comes from the cooling games. In the cleaning games the lesson did not work**, so there was nothing to lose.
+**Short answer.** Yes, here it does. With all old places and the event deleted the model won 7.4% of the plays; with the old places deleted and the lesson of the event kept 41.3%: **+33.9 points [25.6, 42.6]**. Keeping the whole dated history
+gave about the same as keeping only the lesson: 39.7%, a difference of 1.7 points [−4.1, 7.4]. **Almost all of the gain comes from the cooling games. In the cleaning games the lesson did not work**, so there was nothing to lose.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="chart-dark.svg">
@@ -39,7 +39,7 @@ Inside the whole history the lesson beat its control by +33.9 [26.4, 41.7]. The 
 
 ## Cooling and cleaning
 
-Described, no verdict of their own. We announced this split before the first game, because in an earlier study the same kind of advice had helped this model mostly with cooling.
+Described, no verdict of their own. We announced this split before the first game, because in the failure-note study the same kind of advice had helped this model mostly with cooling. The numbers of that study are not public yet; they come out when its second model is done.
 
 | Version | Cooling, 63 games: won | did the step after taking the object | Cleaning, 58 games: won | did the step after taking the object |
 |---|---:|---:|---:|---:|
@@ -71,10 +71,10 @@ in all versions. The lesson is always about another object and another destinati
 
 ## How it was done
 
-- **Which lesson.** The plan fixed the choice between two wordings of the lesson (the plain fact, or advice) by a rule on the [failure-note study](../../../tools/alfworld_ladder/rule_v2/FAILURE_NOTE_PLAN.md) with the same model. By that rule we used the advice. The plan's own example shows the plain fact.
-- **Games.** 121 games of the `train` split, taken from the 179 of the failure-note study: 63 to cool, 58 to clean. They have been played in several earlier studies, so this is a **trial, not a confirmation**. Where the game says "cool some apple and put it in fridge" (68 games) we show "put a cool apple in fridge".
+- **Which lesson.** The plan fixed the choice between two wordings of the lesson (the plain fact, or advice) by a rule on the [failure-note study](../../../tools/alfworld_ladder/rule_v2/FAILURE_NOTE_PLAN.md) with the same model. By that rule we used the advice. The numbers behind this choice come out with that study. The plan's own example shows the plain fact.
+- **Games.** 121 games of the `train` split, taken from the 179 of the failure-note study: 63 to cool, 58 to clean. They have been played in several earlier studies, so this is a **trial, not a confirmation**. Where the game says "cool some apple and put it in fridge" or "clean some ..." (68 games) we show "put a cool apple in fridge" or "put a clean ...".
 - **The run.** 1,210 plays, 24 December 19:55 to 25 December 06:33, no play failed with an error. Of 21,521 answers 2,148 held no action that the game allowed at that moment (from 1,141 our parser could extract none) and 515 were cut at the length limit.
-- **One thing went wrong before it.** The trial of 3 games ran without errors, but the program that checks the trial stopped, because it loaded a file of the same name from another folder. We ran the same check with the right file; it passed, and the main run started one minute later. None of the files fixed for the study was changed.
+- **One thing went wrong before it.** The trial of 3 games, with other seeds, ran without errors, but the program that checks the trial stopped, because it loaded a file of the same name from another folder. We ran the same check with the right file; it passed, and the main run started one minute later. None of the files fixed for the study was changed.
 - **Wins checked in the game.** We replayed the actions of all 1,210 plays in the game without the model. Every reply and every win or loss came out the same ([`replay.txt`](replay.txt)).
 - **Wins without putting the object down.** In 14 wins the last action is the cooling itself. In those rooms the game lists the same mug or pan in two places at the start, one of them the goal. When the agent takes it from the other place, the game still counts it as being at the goal.
   With these counted as lost, the three comparisons are +31.4 [22.7, 40.5], +31.0 [22.3, 40.1] and −0.4 [−5.8, 5.0].

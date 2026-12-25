@@ -96,6 +96,8 @@ def check_records(games, notes, records, answers, agent):
         k = len(r["actions"])
         need(len(r["replies"]) == k <= LIMIT and (r["won"] or k == LIMIT), f"length of {where}")
         need(0 <= r["invalid_answers"] <= k and 0 <= r["truncated_answers"] <= k, f"answers of {where}")
+        need(r["invalid_answers"] == sum(o == "Nothing happens." for o in r["replies"]), f"invalid answers of {where}")
+        need(all((m := re.match(r"You arrive at ([a-z]+ \d+)\.", o)) is None or a == f"go to {m[1]}" for a, o in zip(r["actions"], r["replies"])), f"places visited in {where}")
         need(goal_reached(task, g["where"], r) == (k if r["won"] else None), f"win or loss of {where}")
         put = next((i for i, (a, o) in enumerate(zip(r["actions"], r["replies"]), 1) if is_put(task, a) and o.startswith("You move the ")), None)
         if put:
