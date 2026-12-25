@@ -466,8 +466,8 @@ sentences also differ in word order and length, so the run does not say which pa
 models of one family and one environment. An AI model that did not write the analysis audited the package [C42].
 
 \paragraph{Notes that go out of date.} \textbf{With dates on its notes Qwen3-4B went to the right place first far more often, and won
-a little more.} The runs in this paragraph (\rec{536}, \rec{545}, \rec{547}, \rec{549}) do not use walkthroughs. The agent got short notes about where objects of the room had been: four old places, which we
-invented, and the place where the object really was. In \ev{Dated/n} \texttt{train} games with five such notes in mixed order, the first place visited was the one of the
+a little more.} The runs in this paragraph (\rec{536}, \rec{545}, \rec{547}, \rec{549}) do not use walkthroughs. The agent got short notes about where objects of the room had been: old places, which we
+invented (four per object in the first three runs, three in the fourth), and the place where the object really was. In \ev{Dated/n} \texttt{train} games with five such notes in mixed order (games of looking at an object under a lamp are left out and counted apart, which we decided after a test on a few games and before reading any result of the run), the first place visited was the one of the
 latest note in \ev{Dated/first/undated}\% of the games without dates and in \ev{Dated/first/dated}\% with dates
 (\ev{Dated/first/diff}, \ev{Dated/first/ci}; 98.75\%). We then played the same games to the end, at most 20 steps and twice per version (\ev{Dated/plays} plays). The model won
 \ev{Dated/won/undated}\% without dates and \ev{Dated/won/dated}\% with dates (\ev{Dated/won/diff}, \ev{Dated/won/ci}; 97.5\%). A list with only current
@@ -478,10 +478,10 @@ place in \ev{Dated/order/plain}\% of the plays, and in \ev{Dated/order/said}\% w
 \ev{Dated/order/dated}\%. Listed from newest to oldest, with such a sentence, only \ev{Dated/order/newest}\% (described).
 A fourth run asked what is lost when old notes are deleted, because an old note can also hold a lesson (\ev{Dated/old/n} other \texttt{train} games in which an object has to be cooled or cleaned, whole games, \ev{Dated/old/plays}
 plays). One old note on the wanted object told of a lost game and gave the advice to cool or clean first. With the old places and this event deleted the model won \ev{Dated/old/deleted}\%; with the old places deleted and the
-event kept, \ev{Dated/old/lesson}\% (\ev{Dated/old/ls/diff}, \ev{Dated/old/ls/ci}; 98.3\%); with the whole dated history, \ev{Dated/old/history}\%, about the same as the event alone by the limit of the plan (\ev{Dated/old/lh/diff},
+event kept, \ev{Dated/old/lesson}\% (\ev{Dated/old/ls/diff}, \ev{Dated/old/ls/ci}; 98.3\%); with the whole dated history, \ev{Dated/old/history}\%; the event alone was about the same by the limit of the plan (event minus history \ev{Dated/old/lh/diff},
 \ev{Dated/old/lh/ci}; 98.3\%). The event with its advice also won more than an event of the same day without it (\ev{Dated/old/lc/diff}, \ev{Dated/old/lc/ci}; 95\%). Almost all of the gain comes from cooling (\ev{Dated/old/cool/lesson}\% against
-\ev{Dated/old/cool/deleted}\%, described). In cleaning the model won \ev{Dated/old/clean/lesson}\% with the event alone and \ev{Dated/old/clean/history}\% with the whole history, so there the advice did not help.
-\emph{Limits.} One small model, one environment, notes written by us; the advice always fitted the game. The plans of the first two runs were not public before them, those of the third and the fourth were (\rec{537}, \rec{543}).
+\ev{Dated/old/cool/deleted}\%, described). In cleaning the model won \ev{Dated/old/clean/lesson}\% with the event alone and \ev{Dated/old/clean/history}\% with the whole history, so there the advice did not help; in the cooling games alone the comparison of the event with the whole history is open.
+\emph{Limits.} One small model, one environment, notes written by us; the advice always fitted the game. The advice names the step and the device, so the run does not say whether the memory of a lost game helped or the instruction alone. The plans of the first two runs were not public before them, those of the third and the fourth were (\rec{537}, \rec{543}).
 The first three use the same games, and those of the fourth had been played in earlier studies, so none is a confirmation. We did not test a memory with many old events. An AI model that did not write the analysis audited
 the first three packages; another one read the fourth but could not run its code [C43].
 
