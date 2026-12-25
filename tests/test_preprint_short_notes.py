@@ -18,13 +18,13 @@ def _be(checks):
 def test_all_checks_pass_on_the_packages():
     checks = []
     out = sn.run(_be(checks))
-    assert len(checks) == 12 and all(ok for _, ok in checks), [n for n, ok in checks if not ok]
+    assert len(checks) == 13 and all(ok for _, ok in checks), [n for n, ok in checks if not ok]
     assert (out["Fail/n"], out["Fail/plays"], out["Lesson/n"], out["Lesson/plays"], out["Kone/plays"]) == ("179", "5{,}370", "50", "750", "444")
     assert [out[f"FailNine/won50/{a}"] for a in sn.ARMS.values()] == ["16.9", "50.3", "57.2", "58.1", "70.4"]
     assert (out["FailNine/af/diff"], out["FailNine/af/ci"]) == ("+0.078", "[+0.013, +0.143]")
     assert (out["FailNine/two/af/diff"], out["FailNine/two/af/ci"]) == ("+0.059", "[-0.012, +0.129]")
     assert [out[f"Lesson/won/{w}"] for w in sn.WORDINGS.values()] == ["2.0", "6.7", "12.0", "50.0", "0.0"]
-    assert (out["Kone/none"], out["Kone/placebo"], out["Kone/memory"]) == ("32.9", "32.0", "34.7")
+    assert [out[f"Kone/{a}"] for a in ("none", "placebo", "random", "memory")] == ["32.9", "32.0", "34.9", "34.7"]
 
 
 # A changed report file of the failure-note package is caught by tests/test_failure_note_package.py.

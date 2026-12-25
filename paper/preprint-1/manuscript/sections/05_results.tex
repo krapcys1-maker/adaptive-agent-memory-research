@@ -148,11 +148,11 @@ without memory is not shown, and the two sentences differ in more than the actio
 run \rec{557} both Qwen models played \ev{Fail/n} other cleaning and cooling games. The note told of a step that was skipped in
 another game, and we wrote it in three ways: as a fact (``the fork was put in the sidetable without being cleaned in the sinkbasin
 first''), as a ban, or as advice (``always clean the fork in the sinkbasin first, before putting it in the sidetable''). The claims were public before the first game.
-Within 50 steps even the plain fact beat filler, by \ev{FailFour/ff/diff} (\ev{FailFour/ff/ci}, 98.3\%) on Qwen3-4B and
+Within 50 steps even the plain fact beat the placebo, by \ev{FailFour/ff/diff} (\ev{FailFour/ff/ci}, 98.3\%) on Qwen3-4B and
 \ev{FailNine/ff/diff} (\ev{FailNine/ff/ci}) on Qwen3.5-9B. The advice beat the fact, by \ev{FailFour/af/diff} (\ev{FailFour/af/ci}) and
-\ev{FailNine/af/diff} (\ev{FailNine/af/ci}). For Qwen3.5-9B this second result needs the third repeat, which we could finish only
+\ev{FailNine/af/diff} (\ev{FailNine/af/ci}); the ban was slightly behind the advice on Qwen3-4B and about the same on Qwen3.5-9B. For Qwen3.5-9B the lead of the advice over the fact needs the third repeat, which we could finish only
 after raising the spending limit during the run, a deviation from the plan; with two repeats it is open. In the cleaning games the advice hardly
-helped Qwen3-4B (\ev{FailFour/clean/advice}\% won). A second run \rec{556} changed only the words, on \ev{Lesson/n} other cleaning games. Within 20 steps
+helped Qwen3-4B (\ev{FailFour/clean/advice}\% won within 50 steps). A second run \rec{556}, with \ev{Lesson/n} other cleaning games, put the note into a list of dated notes and compared five wordings. Within 20 steps
 Qwen3-4B won \ev{Lesson/won/old}\% with the advice above and \ev{Lesson/won/both}\% with a lesson that speaks of any object and says what was wrong
 (``the object only counts as clean after you clean it in the sinkbasin, even if it looks clean''), a gain of \ev{Lesson/both/diff}
 (\ev{Lesson/both/ci}, 98.3\%). We wrote all these notes, and each fitted its game, so the runs do not show that an agent can learn from its own mistakes

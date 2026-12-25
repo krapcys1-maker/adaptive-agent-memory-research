@@ -2,7 +2,7 @@
 
 Written by `scripts/short_notes.py`; not counted in `CHECKS.md`.
 
-12 of 12 checks passed.
+13 of 13 checks passed.
 
 | Passed | Check | Detail |
 |---|---|---|
@@ -14,6 +14,7 @@ Written by `scripts/short_notes.py`; not counted in `CHECKS.md`.
 | yes | short notes, Qwen3.5-9B: shares within 20 steps, counted from per_episode.csv, equal the README | 5.2; 20.1; 22.7; 26.3; 41.5 |
 | yes | short notes, Qwen3.5-9B: the planned comparisons used in the text equal the README | [True, True, True, True, True, True] |
 | yes | short notes, Qwen3.5-9B: plays won after the object was put down unprepared equal the README |  |
+| yes | short notes, Qwen3.5-9B: wins after the object was only put back equal the README |  |
 | yes | short notes: check.py of alfworld-lesson-wording-50-qwen3-4b rebuilds its results | check.py |
 | yes | short notes: shares of the lesson-wording run, counted from records.jsonl, equal the README | old 2.0; general 6.7; correcting 12.0; both 50.0; control 0.0 |
 | yes | short notes: the comparisons of the lesson-wording run used in the text equal the README | [True, True, True, True, True] |

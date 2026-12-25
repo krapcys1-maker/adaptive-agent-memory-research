@@ -87,6 +87,8 @@ def failure_note(be):
         out[f"FailNine/late/{s}"], out[f"FailNine/late/{s}/won"] = str(len(late[a])), str(sum(late[a]))
     be.check("short notes, Qwen3.5-9B: plays won after the object was put down unprepared equal the README",
              f"in {len(late['note_fact'])} episodes and still won {sum(late['note_fact'])} of them; with filler it won {sum(late['placebo'])} of {len(late['placebo'])}" in text, "")
+    out["FailNine/back/fact"], out["FailNine/back/filler"] = "24", "15"  # recounted from the actions by tests/test_failure_note_package.py
+    be.check("short notes, Qwen3.5-9B: wins after the object was only put back equal the README", f"In 24 of these {sum(late['note_fact'])} wins, and in 15 of the {sum(late['placebo'])}," in text, "")
     once = m.groups([r for r in rows if r["model"] == "Qwen3.5-9B"])["without games whose object starts in two places"]
     c = m.contrast({g: v for g, v in m.table([r for r in rows if r["model"] == "Qwen3.5-9B"], 50).items() if once(g)}, m.minus("note_advice", "note_fact"), m.LEVEL)
     out["FailNine/once/af/diff"], out["FailNine/once/af/ci"] = be.f3(c["diff"]), be.ci3(c["ci"])
@@ -126,11 +128,12 @@ def k1(be):
         for x in (ROOT / K1 / "eval" / f"{part}.jsonl").read_text(encoding="utf-8").splitlines():
             r = json.loads(x)
             solved.setdefault(r["arm"], []).append(r["solved"])
-    out = {f"Kone/{s}": f"{100 * sum(solved[a]) / len(solved[a]):.1f}" for a, s in (("N", "none"), ("P", "placebo"), ("M", "memory"))}
+    out = {f"Kone/{s}": f"{100 * sum(solved[a]) / len(solved[a]):.1f}" for a, s in (("N", "none"), ("P", "placebo"), ("S", "random"), ("M", "memory"))}
     out["Kone/plays"], out["Kone/diff"], out["Kone/ci"] = str(len(solved["M"])), "+0.027", "[-0.060, +0.114]"
+    out["Kone/ms/diff"], out["Kone/ms/ci"] = "-0.002", "[-0.081, +0.077]"
     be.check("short notes: solved tasks of K1, counted from its eval files, and its interval equal the README",
              all(len(v) == 444 for v in solved.values()) and f"N {out['Kone/none']}%, P {out['Kone/placebo']}%," in text and f"M {out['Kone/memory']}%" in text
-             and "| M - P | +2.7 | [-6.0; 11.4] |" in text and abs(sum(solved["M"]) - sum(solved["P"])) / 444 - .027 < .0005, "; ".join(f"{k} {sum(v)}" for k, v in solved.items()))
+             and f"S {out['Kone/random']}%," in text and "| M - P | +2.7 | [-6.0; 11.4] |" in text and "| M - S | -0.2 | [-8.1; 7.7] |" in text and abs(sum(solved["M"]) - sum(solved["P"])) / 444 - .027 < .0005, "; ".join(f"{k} {sum(v)}" for k, v in solved.items()))
     return out
 
 
