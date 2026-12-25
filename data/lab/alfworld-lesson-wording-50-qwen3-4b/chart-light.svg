@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="348" viewBox="0 0 800 348" role="img" aria-labelledby="title desc">
+<title id="title">The same lesson in other words: 2% or 50% of games won</title>
+<desc id="desc">Share of plays won. Specific: 2.0%. General: 6.7%. Correcting: 12.0%. Both: 50.0%. Control: 0.0%.</desc>
+<rect x=".5" y=".5" width="799" height="347" rx="12" fill="#ffffff" stroke="#d1d9e0"/>
+<g font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<text x="28" y="38" font-size="20" font-weight="700" fill="#1f2328">The same lesson in other words: 2% or 50% of games won</text>
+<text x="28" y="60" font-size="14" fill="#59636e">50 cleaning games, three plays each within 20 steps; Qwen3-4B, ALFWorld</text>
+<path d="M392 86V314" stroke="#e6e9ed"/><text x="392" y="331" font-size="13" text-anchor="middle" fill="#59636e">0%</text>
+<path d="M477 86V314" stroke="#e6e9ed"/><text x="477" y="331" font-size="13" text-anchor="middle" fill="#59636e">25%</text>
+<path d="M562 86V314" stroke="#e6e9ed"/><text x="562" y="331" font-size="13" text-anchor="middle" fill="#59636e">50%</text>
+<path d="M647 86V314" stroke="#e6e9ed"/><text x="647" y="331" font-size="13" text-anchor="middle" fill="#59636e">75%</text>
+<path d="M732 86V314" stroke="#e6e9ed"/><text x="732" y="331" font-size="13" text-anchor="middle" fill="#59636e">100%</text>
+<text x="28" y="103" font-size="15" font-weight="600" fill="#1f2328">Specific</text><text x="28" y="121" font-size="13" fill="#59636e">“always clean the fork in the sinkbasin first, ...”</text>
+<path d="M392 96h2.8a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-2.8z" fill="#0969da"/>
+<text x="406.8" y="112" font-size="15" fill="#1f2328">2%</text>
+<text x="28" y="149" font-size="15" font-weight="600" fill="#1f2328">General</text><text x="28" y="167" font-size="13" fill="#59636e">“always clean the object in the sinkbasin first, ...”</text>
+<path d="M392 142h18.7a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-18.7z" fill="#0969da"/>
+<text x="422.7" y="158" font-size="15" fill="#1f2328">7%</text>
+<text x="28" y="195" font-size="15" font-weight="600" fill="#1f2328">Correcting</text><text x="28" y="213" font-size="13" fill="#59636e">“the fork only counts as clean after you clean it ...”</text>
+<path d="M392 188h36.8a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-36.8z" fill="#0969da"/>
+<text x="440.8" y="204" font-size="15" fill="#1f2328">12%</text>
+<text x="28" y="241" font-size="15" font-weight="600" fill="#1f2328">Both</text><text x="28" y="259" font-size="13" fill="#59636e">“the object only counts as clean after you clean it ...”</text>
+<path d="M392 234h166.0a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-166.0z" fill="#0969da"/>
+<text x="570.0" y="250" font-size="15" fill="#1f2328">50%</text>
+<text x="28" y="287" font-size="15" font-weight="600" fill="#1f2328">Control</text><text x="28" y="305" font-size="13" fill="#59636e">“the fork was not found ...”</text>
+<text x="400.0" y="296" font-size="15" fill="#1f2328">0%</text>
+</g>
+</svg>
