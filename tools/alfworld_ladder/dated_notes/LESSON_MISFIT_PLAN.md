@@ -2,17 +2,20 @@
 
 Written on 25 December 2026, before the first game of this study. **Status: not started.**
 
+Changed later on 25 December, still before the first game: the "always" advice no longer names a place, it is also tested in the cleaning games, and there is a fifth comparison. The reason is under "The versions". The [first text of the plan](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/560) stays public.
+
 ## The question
 
 In the [study on the words of a lesson](../../../data/lab/alfworld-lesson-wording-50-qwen3-4b/README.md) one sentence helped Qwen3-4B a lot in games where something has to be cleaned:
 
 > the object only counts as clean after you clean it in the sinkbasin, even if it looks clean.
 
-The model won 50.0% of its plays with it and 2.0% with an "always clean it first" advice about another object. The sentence worked because it speaks of any object. That is also its risk: an agent keeps its notes, and tomorrow's task may have nothing to do with cleaning.
+The model won 50.0% of its plays with it and 2.0% with an "always clean it first" advice about another object. The sentence speaks of any object, and that seems to matter. That is also its risk: an agent keeps its notes, and tomorrow's task may have nothing to do with cleaning.
 
 - Does the lesson make the agent lose games, or waste steps, where nothing has to be cleaned?
 - Does the plain advice "always do X first" do harm there?
 - If we write down when the lesson applies, does it still help where it fits?
+- Where it fits, does the lesson beat a plain advice that is just as general?
 
 ## The games
 
@@ -37,25 +40,28 @@ Every game gets a list of dated notes on where things are now, all true, and one
 |---|---|
 | **lesson** | the object only counts as clean after you clean it in the sinkbasin, even if it looks clean. |
 | **lesson with its condition** | when the task asks for a clean object, the object only counts as clean after you clean it in the sinkbasin, even if it looks clean. |
-| **"always" advice** | always clean the object in the sinkbasin first, before putting it in the sidetable. |
+| **"always" advice** | always clean the object in the sinkbasin first. |
 | control | the fork was not found in any of the places that were searched on that day. |
 
-In the cleaning games we leave out the "always" advice: we know that it hardly helps there (6.7% won in the first of these two studies). A second set of sentences has a bowl and a fridge. The line is never about the object or the destination of the game at hand, and no other note mentions the sink.
+In the study on the words of a lesson the advice went on: "before putting it in the sidetable". It won 6.7% there. After taking the object the model named that other place in 57 of 150 answers, and some of them set the advice aside because it was about another place. With the lesson above it did so in 8 of 150. So the advice could look harmless, or useless, only because of that place. Here, after "Note:", only the control names an object, and no version names a place besides the sink.
+
+A second set of sentences has a bowl and a fridge. The line is never about the object or the destination of the game at hand, and no other note mentions the sink.
 
 ## The run
 
-Qwen3-4B on one 12 GB card, at most 20 actions, two plays per game and version: 2,200 plays, about 14 hours.
+Qwen3-4B on one 12 GB card, at most 20 actions, two plays per game and version: 2,416 plays, about 17 hours.
 
 ## How we read the result
 
 The measure is games won, except in the plain games. There this model won 144 of 144 plays in an [earlier study](../../../data/lab/alfworld-dated-notes-whole-games-180-qwen3-4b/README.md) when its notes were current, with 4 actions in the middle play. An extra trip to the sink costs two or three actions and no win, so wins would hide the harm. In the plain games we therefore count **needless trips**: plays in which the agent carries the wanted object to the sink or cleans it.
 
-For each game we take the mean of its two plays, then the difference between two versions on the same games. Four comparisons, each with a 98.75% interval (95% together), the wider of two: resampling games, or rooms.
+For each game we take the mean of its two plays, then the difference between two versions on the same games. Five comparisons, each with a 99% interval (95% together), the wider of two: resampling games, or rooms.
 
 1. heating games: lesson against control
 2. plain games, needless trips: lesson against control
 3. heating games: "always" advice against control
 4. cleaning games: lesson with its condition against lesson
+5. cleaning games: lesson against "always" advice
 
 | Interval | What we will say |
 |---|---|
@@ -68,19 +74,22 @@ If fewer than 5 games differ and the difference is below 5 points, we also say "
 
 Comparison 4 gets a verdict only if the lesson works again: in the cleaning games it must beat the control by more than 15 points (lower end of the 95% interval).
 
+In 22 of the games (16 heating, 6 cleaning) ALFWorld lists the wanted object in two places at the start, one of them the destination. When the agent takes it from the other place, the game still counts it as being at the destination, so heating or cleaning alone wins. We repeat the five comparisons without these games.
+
 We keep "makes a needless step" and "loses the game" apart: no fall in wins does not mean no harm. We also describe, without a verdict: games won in the plain games, needless trips in the heating games, the number of actions, whether the agent heats the object before it first puts it at the destination, the other pairs of versions (also "always" against the lesson), and the two groups of cleaning games apart.
 
 How sure can we be? We tried the analysis on made-up results, 200 times for each case below, with games that differ in difficulty.
 
 | True values | Chance of the right verdict |
 |---|---:|
-| heating: 50% won with the control, 35% with the lesson | 85% |
-| heating: 50% and 40% | 44% |
-| heating: no difference | 61% say "no large difference"; 1% claim a difference |
+| heating: 50% won with the control, 35% with the lesson | 87% |
+| heating: 50% and 40% | 40% |
+| heating: no difference | 62% say "no large difference"; 1% claim a difference |
 | plain: needless trips in 0.1% of plays with the control, 10% with the lesson | 78% |
-| plain: 0.1% and 5% | 27%; 60% say "no large difference" |
-| cleaning: 40% won with the lesson, 25% with its condition | 73% |
-| cleaning: no difference | 39% say "no large difference"; 2% claim a difference |
+| plain: 0.1% and 5% | 25%; 59% say "no large difference" |
+| cleaning: 40% won with the lesson, 25% with its condition | 66% |
+| cleaning: 40% with one version, 20% with the other | 97% |
+| cleaning: no difference | 38% say "no large difference"; 2% claim a difference |
 
 So a difference of 10 points in games won may stay open.
 
@@ -103,4 +112,5 @@ We have not found a test of one lesson, with and without its condition, in tasks
 - A list with one lesson. A memory with fifty lessons, most of which do not fit, may do more harm.
 - We choose the notes by hand. A memory that searches for fitting notes might not show the lesson in the wrong game at all.
 - The condition also makes the sentence longer by 8 words. And the lesson without it already speaks of "clean", so a part of its condition is in its words. The "always" advice has no condition at all, and we do not test it with one.
+- The lesson and the "always" advice differ in more than one way: the lesson says what was wrong, the advice is an order. Comparison 5 cannot tell which of these matters.
 - If the lesson changes the heating games for the better, we cannot say why: it may work as an example for "hot", or as a reminder to check a state.
