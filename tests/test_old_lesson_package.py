@@ -4,6 +4,7 @@ import hashlib
 import importlib.util
 import itertools
 import re
+import sys
 from pathlib import Path
 
 import pytest
@@ -20,7 +21,18 @@ def load(name):
 
 
 check = load("check")
-AGENT = check.whole_games.first_move.agent()
+
+
+def agent_without_bytecode():
+    """This runs while pytest collects the tests, and the tests of the v6 folder allow no __pycache__ there."""
+    before, sys.dont_write_bytecode = sys.dont_write_bytecode, True
+    try:
+        return check.whole_games.first_move.agent()
+    finally:
+        sys.dont_write_bytecode = before
+
+
+AGENT = agent_without_bytecode()
 
 
 @pytest.fixture(scope="module")
