@@ -232,12 +232,15 @@ without memory they save (net) 10.5% and 52.8% under the named action, 45.0% and
 alone an effect of the wording without memory is not shown.
 `tests/test_alfworld_ladder_wording.py` (CPU only) uses invented games.
 
-## How should an agent write down a mistake: as a fact, a ban or advice? (planned)
+## How should an agent write down a mistake: as a fact, a ban or advice?
 
 The same real mistake (an object put down without cleaning or cooling it) is shown in three forms of equal length, next to
 filler and to the card of steps, on 179 games that no study of ours has used. `src/failure_note_agent.py` plays them. The
 claims, the sentences we may write and the rule for stopping are fixed before the first game:
-[`FAILURE_NOTE_PLAN.md`](FAILURE_NOTE_PLAN.md). No game has been played yet.
+[`FAILURE_NOTE_PLAN.md`](FAILURE_NOTE_PLAN.md). Played from 24 to 25 December 2026.
+[Result](../../../data/lab/alfworld-failure-note-179/README.md): on both models the plain fact wins more games than filler and fewer than the
+advice; the ban and the advice are close. For Qwen3.5-9B the lead of the advice needs the third repeat, which was finished
+after the limit of money had been raised during the run.
 `tests/test_alfworld_ladder_failure_note.py` (CPU only) uses invented games.
 
 ## Is part of the gain a format effect? (#466)
