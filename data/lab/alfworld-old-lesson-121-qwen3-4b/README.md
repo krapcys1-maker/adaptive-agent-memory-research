@@ -6,7 +6,7 @@ The [plan](../../../tools/alfworld_ladder/dated_notes/OLD_LESSON_PLAN.md) was pu
 An old note can hold two things: where an object was (no longer true) and what went wrong that day (still useful). We took such notes out of the agent's memory in three ways and played the same 121 games.
 
 **Short answer.** Yes, here it does. With all old places and the event deleted the model won 7.4% of the plays; with the old places deleted and the lesson of the event kept 41.3%: **+33.9 points [25.6, 42.6]**. Keeping the whole dated history
-gave about the same as keeping only the lesson: 39.7%, a difference of 1.7 points [−4.1, 7.4]. **Almost all of the gain comes from the cooling games. In the cleaning games the lesson did not work**, so there was nothing to lose.
+gave about the same as keeping only the lesson, over all 121 games: 39.7%, a difference of 1.7 points [−4.1, 7.4]. **Almost all of the gain comes from the cooling games. In the cleaning games the lesson did not work**, so there was nothing to lose.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="chart-dark.svg">
@@ -53,6 +53,9 @@ In cooling the lesson beat deletion by +63.5 points [54.0, 72.2] (95%). In clean
 in its hand to be clean already ("Since the apple was taken from the fridge and no prior indication of contamination exists ..."). It then put it down although a note told it to clean first. We read only a few answers and did not count this;
 [`first_put_answers.jsonl.gz`](first_put_answers.jsonl.gz) has the answer before the first put at the goal of every play.
 
+**"About the same" holds only for all 121 games together.** In the cleaning games almost no version wins anything, and that pulls the difference between lesson only and whole history towards 0. In the 63 cooling games alone it is +1.6 points,
+with an interval of about −9 to +13 (98.3%): open. (Added on 25 December after an audit by an AI model of another family; counted again from `records.jsonl`.)
+
 So the average of about 34 points is a mix of a very large effect in half of the games and none in the other half. It is not a number to expect elsewhere.
 
 ## The old places
@@ -83,6 +86,9 @@ in all versions. The lesson is always about another object and another destinati
 
 One small model, one game, two kinds of step, four lessons that always fit the game at hand. A real memory holds many old events, most of them of no use now; we did not test what keeping all of them costs. The agent is shown the notes and does not have to find them.
 The versions differ in length, because deleting makes a memory shorter; the controls of about the same length speak against length as the reason for the gain. We did not test a lesson moved into a note of its own next to the full history.
+
+The lesson also names the step and the device ("cool the pot in the fridge first"). These words are in both versions with the lesson and in none of the other three. So the run shows that the note with its advice helps. It does not show
+whether the memory of a lost game helped, or whether the same instruction without any event would have done as much.
 
 ## Check it
 
