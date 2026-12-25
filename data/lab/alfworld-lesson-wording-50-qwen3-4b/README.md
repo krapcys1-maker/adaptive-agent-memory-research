@@ -72,7 +72,9 @@ The lesson is never about the object or the destination of the game at hand. The
 
 - One small model, one game, one kind of step, two sets of sentences that we wrote and that are true. Other words, models or steps may behave differently.
 - The correcting sentences differ from the others in more than the correction: they have no "always" and no "before putting it".
-- Every lesson fitted the game at hand. A lesson in general words may do harm where nothing has to be cleaned. We did not test that; it is the next thing to test before anyone writes all lessons in general words.
+- The general lesson still names the place of another game ("before putting it in the sidetable"); the combined one does not. After taking the object the model named that place in 57 of 150 answers with the general lesson and in 8 of 150 with the combined one. Of 12 such answers that we read, 5 set the lesson aside because it was about another place or object. So a part of the +43.3 points may come from leaving that place out, not from the correction.
+  The [next plan](../../../tools/alfworld_ladder/dated_notes/LESSON_MISFIT_PLAN.md) tests "always clean the object in the sinkbasin first" without the place.
+- Every lesson fitted the game at hand. A lesson in general words may do harm where nothing has to be cleaned. We did not test that here; it is the next thing to test before anyone writes all lessons in general words.
 - We knew the failure before we wrote the correcting sentence. An agent that writes its own lessons would have to notice its wrong belief first.
 
 ## Check it
