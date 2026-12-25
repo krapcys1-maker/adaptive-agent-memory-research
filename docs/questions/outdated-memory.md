@@ -79,6 +79,22 @@ lost nearly every game with every version. In the cooling games alone it is open
 
 [Old lesson](../../data/lab/alfworld-old-lesson-121-qwen3-4b/README.md)
 
+## A kept lesson can still be ignored
+
+In the cleaning games above the lesson did not work. In 50 other cleaning games we changed only its words (same model, plan public before the run):
+
+| The lesson | Games won |
+| --- | ---: |
+| always clean the fork in the sinkbasin first, before putting it in the sidetable | 2.0% |
+| always clean the object in the sinkbasin first, before putting it in the sidetable | 6.7% |
+| the fork only counts as clean after you clean it in the sinkbasin, even if it looks clean | 12.0% |
+| the object only counts as clean after you clean it in the sinkbasin, even if it looks clean | 50.0% |
+
+So here the large gain came only when the sentence did both: it contradicted the wrong belief that made the agent skip the step, and it spoke of any object, not only the one from the old game. Half of the plays were still lost.
+This is one small model, one kind of step and two sets of sentences written by us. We did not test what such a general lesson does in games where nothing has to be cleaned.
+
+[Lesson wording](../../data/lab/alfworld-lesson-wording-50-qwen3-4b/README.md)
+
 ## How far this goes
 
 - The numbers in the first two sections are from one synthetic crafting task family with three models, one run per task and condition.

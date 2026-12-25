@@ -1,0 +1,26 @@
+specific               won  2.0 (3 of 150; by repeat 0, 1, 2; 3 of 50 games at least once) | took the object 100.0, went to a sink with it  3.3, cleaned it  2.7, put it at the goal uncleaned 94.7
+general                won  6.7 (10 of 150; by repeat 4, 4, 2; 6 of 50 games at least once) | took the object 100.0, went to a sink with it  8.7, cleaned it  8.7, put it at the goal uncleaned 92.7
+correcting             won 12.0 (18 of 150; by repeat 9, 4, 5; 11 of 50 games at least once) | took the object 100.0, went to a sink with it 16.0, cleaned it 15.3, put it at the goal uncleaned 88.7
+general_and_correcting won 50.0 (75 of 150; by repeat 27, 22, 26; 38 of 50 games at least once) | took the object 100.0, went to a sink with it 62.7, cleaned it 60.7, put it at the goal uncleaned 53.3
+control                won  0.0 (0 of 150; by repeat 0, 0, 0; 0 of 50 games at least once) | took the object 100.0, went to a sink with it  1.3, cleaned it  1.3, put it at the goal uncleaned 95.3
+planned, 98.3% intervals
+  general - specific                    +4.7 [-1.1, +11.6], 8 games differ: does not help
+  correcting - specific                +10.0 [+2.1, +20.0], 12 games differ: helps
+  general_and_correcting - specific    +48.0 [+34.8, +59.7], 37 games differ: helps
+described, 95% intervals
+  both - general                       +43.3 [+31.7, +54.4], 37 games differ
+  both - correcting                    +38.0 [+26.7, +47.7], 31 games differ
+  specific - control                    +2.0 [no interval], 3 games differ
+  both - control                       +50.0 [+38.3, +60.4], 38 games differ
+planned, only wins that end with putting the object down
+  general - specific                    +3.3 [-2.0, +9.3], 7 games differ
+  correcting - specific                 +8.7 [+1.3, +18.5], 11 games differ
+  general_and_correcting - specific    +45.3 [+31.7, +56.8], 35 games differ
+cleaned before it was ever put at the goal, 95% intervals
+  general - specific                    +4.0 [-0.6, +9.0], 8 games differ
+  correcting - specific                 +8.0 [+2.3, +14.7], 11 games differ
+  general_and_correcting - specific    +44.0 [+32.0, +54.3], 35 games differ
+lesson: clean-1, 33 games, won: specific 2.0, general 6.1, correcting 11.1, general_and_correcting 50.5, control 0.0
+lesson: clean-2, 17 games, won: specific 2.0, general 7.8, correcting 13.7, general_and_correcting 49.0, control 0.0
+goal in the game: as an action, 25 games, won: specific 2.7, general 6.7, correcting 9.3, general_and_correcting 36.0, control 0.0
+goal in the game: as an adjective, 25 games, won: specific 1.3, general 6.7, correcting 14.7, general_and_correcting 64.0, control 0.0
