@@ -1,7 +1,8 @@
-"""Three runs on notes that go out of date, with Qwen3-4B, for Appendix C: the first place visited, whole games, and the order of the notes (standard library).
+"""Four runs on notes that go out of date, with Qwen3-4B, for Appendix C: the first place visited, whole games, the order of the notes, and deleting old notes (standard library).
 
-Called by build_evidence.py. Input: data/lab/alfworld-dated-notes-217-qwen3-4b/, data/lab/alfworld-dated-notes-whole-games-180-qwen3-4b/ and data/lab/alfworld-note-order-180-qwen3-4b/.
-Each package's own check.py rebuilds its prompts, results and numbers.txt and stops on a difference; the build runs all three, then
+Called by build_evidence.py. Input: data/lab/alfworld-dated-notes-217-qwen3-4b/, data/lab/alfworld-dated-notes-whole-games-180-qwen3-4b/, data/lab/alfworld-note-order-180-qwen3-4b/
+and data/lab/alfworld-old-lesson-121-qwen3-4b/.
+Each package's own check.py rebuilds its prompts, results and numbers.txt and stops on a difference; the build runs all four, then
 counts the shares used in the text once more with its own few lines and checks that they and the planned comparisons equal
 the packages' READMEs. The checks are written to derived/CHECKS-dated-notes.md, apart from those of the other runs; a failed
 one also goes to the build and fails it.
@@ -17,14 +18,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 FIRST, WHOLE = "data/lab/alfworld-dated-notes-217-qwen3-4b", "data/lab/alfworld-dated-notes-whole-games-180-qwen3-4b"
-ORDER = "data/lab/alfworld-note-order-180-qwen3-4b"
+ORDER, OLD = "data/lab/alfworld-note-order-180-qwen3-4b", "data/lab/alfworld-old-lesson-121-qwen3-4b"
 VERSIONS = {"none": "none", "undated_mixed": "undated", "dated_mixed": "dated", "current_only": "current"}
 
 
 def input_files():
     return [f"{FIRST}/{f}" for f in ("README.md", "check.py", "games.jsonl", "notes.jsonl", "numbers.txt", "per_play.csv")] + \
            [f"{WHOLE}/{f}" for f in ("README.md", "check.py", "numbers.txt", "records.jsonl")] + \
-           [f"{ORDER}/{f}" for f in ("README.md", "check.py", "numbers.txt", "plays.jsonl.gz")]
+           [f"{ORDER}/{f}" for f in ("README.md", "check.py", "numbers.txt", "plays.jsonl.gz")] + \
+           [f"{OLD}/{f}" for f in ("README.md", "check.py", "first_put_answers.jsonl.gz", "games.jsonl", "notes.jsonl", "numbers.txt", "records.jsonl")]
 
 
 def module(package, name):
@@ -102,6 +104,45 @@ def run(be):
              f"**{100 * d:+.1f}** [{100 * low:.1f}, {100 * high:.1f}] | difference |" in readme and order.verdict(d, low, high) == "difference", f"{100 * d:+.1f} [{100 * low:.1f}, {100 * high:.1f}]")
     a, b = planned[whole.PLANNED[0][0]], planned[whole.PLANNED[1][0]]
     be.check("dated notes: readings of the plan (a difference; about the same)", a[1] > 0 and -10 <= b[1] < 0 < b[2] <= 10, "")
+    out.update(old_lesson(be))
+    return out
+
+
+def old_lesson(be):
+    """The fourth run: is a lesson lost when the old notes are deleted?"""
+    out, old = {}, module(OLD, "aamr_old_lesson_check")
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            old.main()
+        ran = True
+    except SystemExit:
+        ran = False
+    be.check(f"dated notes: check.py of {OLD.split('/')[-1]} rebuilds its results", ran, "check.py")
+    readme = " ".join((ROOT / OLD / "README.md").read_text(encoding="utf-8").replace("\u2212", "-").split())
+    rows = [json.loads(x) for x in (ROOT / OLD / "records.jsonl").read_text(encoding="utf-8").splitlines()]
+    out["Dated/old/n"], out["Dated/old/plays"] = str(len({r["task"] for r in rows})), f"{len(rows):,}".replace(",", "{,}")
+    won, said = {}, []
+    for v, s, row in (("whole_history", "history", "| **H**, whole history |"), ("deleted", "deleted", "| **S**, deleted |"), ("lesson_only", "lesson", "| **W**, lesson only |")):
+        cell = [r for r in rows if r["version"] == v]
+        won[v] = 100 * sum(r["won"] for r in cell) / len(cell)
+        out[f"Dated/old/{s}"] = f"{won[v]:.1f}"
+        said.append(f"| {won[v]:.1f}% |" in readme.split(row)[1][:120])
+        for step, short in (("pick_cool", "cool"), ("pick_clean", "clean")):
+            part = [r["won"] for r in cell if r["task"].startswith(f"train/{step}_then")]
+            out[f"Dated/old/{short}/{s}"] = f"{100 * sum(part) / len(part):.1f}"
+    be.check("dated notes: shares of the fourth run, counted from records.jsonl, equal the README", len(rows) == 1210 and all(said), "; ".join(f"{k} {v:.1f}" for k, v in won.items()))
+    said = []
+    for key, a, b, level, tail in (("ls", "lesson_only", "deleted", 1 - .05 / 3, "better"), ("hs", "whole_history", "deleted", 1 - .05 / 3, "better"),
+                                   ("lh", "lesson_only", "whole_history", 1 - .05 / 3, "about the same"), ("lc", "lesson_only", "neutral_only", .95, None)):
+        diff = {}
+        for r in rows:
+            if r["version"] in (a, b):
+                diff[r["task"]] = diff.get(r["task"], 0) + r["won"] * (.5 if r["version"] == a else -.5)
+        d, (low, high) = sum(diff.values()) / len(diff), old.interval(diff, level)
+        out[f"Dated/old/{key}/diff"], out[f"Dated/old/{key}/ci"] = be.f3(d), be.ci3([low, high])
+        text = f"[{100 * low:.1f}, {100 * high:.1f}]"
+        said.append(f"{100 * d:+.1f}{'**' if tail == 'better' else ''} {text} | {tail} |" in readme if tail else f"{100 * d:+.1f} points {text} (95%)" in readme)
+    be.check("dated notes: the comparisons of the fourth run used in the text equal the README", all(said), str(said))
     return out
 
 
@@ -109,7 +150,7 @@ def build(be):
     """run(), with its checks in a file of their own; a failed check is passed on, so that the build fails."""
     checks = []
     out = run(types.SimpleNamespace(f3=be.f3, ci3=be.ci3, check=lambda name, ok, detail="": checks.append((name, bool(ok), detail))))
-    lines = ["# Checks of the three runs on dated notes", "", "Written by `scripts/dated_notes.py`; not counted in `CHECKS.md`.", "",
+    lines = ["# Checks of the four runs on dated notes", "", "Written by `scripts/dated_notes.py`; not counted in `CHECKS.md`.", "",
              f"{sum(ok for _, ok, _ in checks)} of {len(checks)} checks passed.", "", "| Passed | Check | Detail |", "|---|---|---|"]
     lines += [f"| {'yes' if ok else '**NO**'} | {name} | {detail} |" for name, ok, detail in checks]
     (ROOT / "paper/preprint-1/derived/CHECKS-dated-notes.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")

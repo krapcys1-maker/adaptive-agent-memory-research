@@ -63,6 +63,22 @@ So for this model: list notes from oldest to newest and say so, or mark the late
 
 [First move](../../data/lab/alfworld-dated-notes-217-qwen3-4b/README.md) · [Whole games](../../data/lab/alfworld-dated-notes-whole-games-180-qwen3-4b/README.md) · [Order of the notes](../../data/lab/alfworld-note-order-180-qwen3-4b/README.md)
 
+## Delete the old note, or only what is outdated in it?
+
+An old note can also hold a lesson that is still true. In 121 ALFWorld games one old note told Qwen3-4B where the object had been and, from another game that day, what to do first (cool the pot before putting it down).
+We removed parts of the memory and played the same games; the plan was public before the run.
+
+| What the memory keeps | Games won |
+| --- | ---: |
+| the whole history, with dates | 39.7% |
+| the current notes and the lesson, without any old place | 41.3% |
+| only the current notes | 7.4% |
+
+So here: delete the outdated place, or keep it with its date, but do not throw the lesson away with it. Almost the whole gain comes from the cooling games (77.8% against 14.3%). In the cleaning games the lesson did not work and the agent
+lost nearly every game with every version. Every lesson fitted the game at hand; what it costs to keep many old events of no use now, we did not test.
+
+[Old lesson](../../data/lab/alfworld-old-lesson-121-qwen3-4b/README.md)
+
 ## How far this goes
 
 - The numbers in the first two sections are from one synthetic crafting task family with three models, one run per task and condition.
