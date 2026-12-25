@@ -6,7 +6,7 @@ The [plan](../../../tools/alfworld_ladder/dated_notes/OLD_LESSON_PLAN.md) was pu
 An old note can hold two things: where an object was (no longer true) and what went wrong that day (still useful). We took such notes out of the agent's memory in three ways and played the same 121 games.
 
 **Short answer.** Yes, here it does. With all old places and the event deleted the model won 7.4% of the plays; with the old places deleted and the lesson of the event kept 41.3%: **+33.9 points [25.6, 42.6]**. Keeping the whole dated history
-gave about the same as keeping only the lesson: 39.7%, a difference of 1.7 points [−4.1, 7.4]. **Almost all of the gain comes from the cooling games. In the cleaning games the lesson did not work**, so there was nothing to lose.
+gave about the same as keeping only the lesson, over all 121 games: 39.7%, a difference of 1.7 points [−4.1, 7.4]. **Almost all of the gain comes from the cooling games. In the cleaning games the lesson did not work**, so there was nothing to lose.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="chart-dark.svg">
@@ -39,7 +39,7 @@ Inside the whole history the lesson beat its control by +33.9 [26.4, 41.7]. The 
 
 ## Cooling and cleaning
 
-Described, no verdict of their own. We announced this split before the first game, because in the failure-note study the same kind of advice had helped this model mostly with cooling. The numbers of that study are not public yet; they come out when its second model is done.
+Described, no verdict of their own. We announced this split before the first game, because in the failure-note study the same kind of advice had helped this model mostly with cooling. [That study](../alfworld-failure-note-179/README.md) is public now: with the advice Qwen3-4B won 31.4% of the cooling games and 2.9% of the cleaning games within 50 steps.
 
 | Version | Cooling, 63 games: won | did the step after taking the object | Cleaning, 58 games: won | did the step after taking the object |
 |---|---:|---:|---:|---:|
@@ -52,6 +52,9 @@ Described, no verdict of their own. We announced this split before the first gam
 In cooling the lesson beat deletion by +63.5 points [54.0, 72.2] (95%). In cleaning the model won 2 of all 580 plays. The goal reads "put a clean apple in diningtable", and in the answers we read the model took the object
 in its hand to be clean already ("Since the apple was taken from the fridge and no prior indication of contamination exists ..."). It then put it down although a note told it to clean first. We read only a few answers and did not count this;
 [`first_put_answers.jsonl.gz`](first_put_answers.jsonl.gz) has the answer before the first put at the goal of every play.
+
+**"About the same" holds only for all 121 games together.** In the cleaning games almost no version wins anything, and that pulls the difference between lesson only and whole history towards 0. In the 63 cooling games alone it is +1.6 points,
+with an interval of about −9 to +13 (98.3%): open. (Added on 25 December after an audit by an AI model of another family; counted again from `records.jsonl`.)
 
 So the average of about 34 points is a mix of a very large effect in half of the games and none in the other half. It is not a number to expect elsewhere.
 
@@ -71,7 +74,7 @@ in all versions. The lesson is always about another object and another destinati
 
 ## How it was done
 
-- **Which lesson.** The plan fixed the choice between two wordings of the lesson (the plain fact, or advice) by a rule on the [failure-note study](../../../tools/alfworld_ladder/rule_v2/FAILURE_NOTE_PLAN.md) with the same model. By that rule we used the advice. The numbers behind this choice come out with that study. The plan's own example shows the plain fact.
+- **Which lesson.** The plan fixed the choice between two wordings of the lesson (the plain fact, or advice) by a rule on the [failure-note study](../../../tools/alfworld_ladder/rule_v2/FAILURE_NOTE_PLAN.md) with the same model. By that rule we used the advice. The numbers behind this choice are in [its result](../alfworld-failure-note-179/README.md). The plan's own example shows the plain fact.
 - **Games.** 121 games of the `train` split, taken from the 179 of the failure-note study: 63 to cool, 58 to clean. They have been played in several earlier studies, so this is a **trial, not a confirmation**. Where the game says "cool some apple and put it in fridge" or "clean some ..." (68 games) we show "put a cool apple in fridge" or "put a clean ...".
 - **The run.** 1,210 plays, 24 December 19:55 to 25 December 06:33, no play failed with an error. Of 21,521 answers 2,148 held no action that the game allowed at that moment (from 1,141 our parser could extract none) and 515 were cut at the length limit.
 - **One thing went wrong before it.** The trial of 3 games, with other seeds, ran without errors, but the program that checks the trial stopped, because it loaded a file of the same name from another folder. We ran the same check with the right file; it passed, and the main run started one minute later. None of the files fixed for the study was changed.
@@ -83,6 +86,9 @@ in all versions. The lesson is always about another object and another destinati
 
 One small model, one game, two kinds of step, four lessons that always fit the game at hand. A real memory holds many old events, most of them of no use now; we did not test what keeping all of them costs. The agent is shown the notes and does not have to find them.
 The versions differ in length, because deleting makes a memory shorter; the controls of about the same length speak against length as the reason for the gain. We did not test a lesson moved into a note of its own next to the full history.
+
+The lesson also names the step and the device ("cool the pot in the fridge first"). These words are in both versions with the lesson and in none of the other three. So the run shows that the note with its advice helps. It does not show
+whether the memory of a lost game helped, or whether the same instruction without any event would have done as much.
 
 ## Check it
 
