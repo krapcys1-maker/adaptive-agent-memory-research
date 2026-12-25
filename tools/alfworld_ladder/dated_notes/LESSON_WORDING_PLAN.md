@@ -8,7 +8,7 @@ In the [study on old memories](OLD_LESSON_PLAN.md), played last night, one note 
 The same kind of lesson about cooling helped a lot. The lesson about cleaning did almost nothing: with it the model won 2 of 232 plays.
 
 We looked at why. In 218 of these 232 plays the model put the object down without cleaning it. Of 12 answers from that moment, drawn at random, all 12 took the object to be clean already ("stored in a drawer, so clean").
-A search by words, which leaves out the copied task ("put a clean fork"), finds such a sentence in 217 of the 218. Earlier in the same play the model often also set the note aside because it is about another object.
+A search by words, which leaves out the copied task ("put a clean fork"), finds such a sentence in nearly all of the 218; of 10 of its hits that we read, 9 were right. Earlier in the same play the model often also set the note aside because it is about another object.
 
 So two things may stand in the way: the lesson names **another object**, or it does not contradict the **wrong belief** that a thing is clean when it looks clean. We change one, the other, or both.
 
