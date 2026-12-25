@@ -74,7 +74,7 @@ In 24 of these 121 wins, and in 15 of the 58, the agent had only put the object 
 | Qwen3.5-9B, cleaning | 92 | 27.9% | 58.3% | 63.8% | 64.1% |
 | Qwen3.5-9B, cooling | 87 | 5.4% | 41.8% | 50.2% | 51.7% |
 
-**In the cleaning games no form of the note helped Qwen3-4B much**: its whole gain is in cooling. We asked why in a [later study](../alfworld-lesson-wording-50-qwen3-4b/README.md) with other games, 20 steps and the note inside a list of dated notes. The answers read there suggest two reasons: the model took the object to be clean already, or read the note as a rule about a fork.
+**In the cleaning games no form of the note helped Qwen3-4B much**: nearly all of its gain is in cooling. We asked why in a [later study](../alfworld-lesson-wording-50-qwen3-4b/README.md) with other games, 20 steps and the note inside a list of dated notes. The answers read there suggest two reasons: the model took the object to be clean already, or read the note as a rule about a fork.
 A lesson that speaks of any object and corrects that belief won 50% there, against 2% for the advice used here.
 On Qwen3.5-9B claim 1 holds for both kinds alone; that the fact trails the advice is shown for cooling (−10.0 [−19.3, −0.6]) and not for cleaning (−5.8 [−12.4, 0.8], both 95%).
 
