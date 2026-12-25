@@ -1,0 +1,20 @@
+# Checks of the runs on the wording of a short note, and of K1
+
+Written by `scripts/short_notes.py`; not counted in `CHECKS.md`.
+
+12 of 12 checks passed.
+
+| Passed | Check | Detail |
+|---|---|---|
+| yes | short notes: check.py of alfworld-failure-note-179 rebuilds its results | check.py |
+| yes | short notes, Qwen3-4B: shares within 50 steps, counted from per_episode.csv, equal the README | 1.3; 7.3; 12.8; 16.8; 57.2 |
+| yes | short notes, Qwen3-4B: shares within 20 steps, counted from per_episode.csv, equal the README | 0.0; 1.7; 1.7; 3.5; 21.6 |
+| yes | short notes, Qwen3-4B: the planned comparisons used in the text equal the README | [True, True, True] |
+| yes | short notes, Qwen3.5-9B: shares within 50 steps, counted from per_episode.csv, equal the README | 16.9; 50.3; 57.2; 58.1; 70.4 |
+| yes | short notes, Qwen3.5-9B: shares within 20 steps, counted from per_episode.csv, equal the README | 5.2; 20.1; 22.7; 26.3; 41.5 |
+| yes | short notes, Qwen3.5-9B: the planned comparisons used in the text equal the README | [True, True, True, True, True, True] |
+| yes | short notes, Qwen3.5-9B: plays won after the object was put down unprepared equal the README |  |
+| yes | short notes: check.py of alfworld-lesson-wording-50-qwen3-4b rebuilds its results | check.py |
+| yes | short notes: shares of the lesson-wording run, counted from records.jsonl, equal the README | old 2.0; general 6.7; correcting 12.0; both 50.0; control 0.0 |
+| yes | short notes: the comparisons of the lesson-wording run used in the text equal the README | [True, True, True, True, True] |
+| yes | short notes: solved tasks of K1, counted from its eval files, and its interval equal the README | M 154; S 155; N 146; P 142; X 136 |

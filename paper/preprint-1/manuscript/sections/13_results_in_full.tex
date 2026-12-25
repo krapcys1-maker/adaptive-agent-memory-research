@@ -485,6 +485,31 @@ event kept, \ev{Dated/old/lesson}\% (\ev{Dated/old/ls/diff}, \ev{Dated/old/ls/ci
 The first three use the same games, and those of the fourth had been played in earlier studies, so none is a confirmation. We did not test a memory with many old events. An AI model that did not write the analysis audited
 the first three packages; another one read the fourth but could not run its code [C43].
 
+\paragraph{One mistake as a fact, a ban or advice.} \textbf{A note that only says what went wrong already helped, and advice helped more.}
+The failure-note run (plan \rec{531}, result \rec{557}) used \ev{Fail/n} \texttt{train} games of cleaning and cooling that no study of ours had used, five conditions, three repeats and
+both Qwen models (\ev{Fail/plays} episodes). Every goal was shown as ``put a clean mug in cabinet'', also where ALFWorld names the action. We took four real mistakes from earlier games, an object put down
+without being cleaned or cooled, and wrote each as a fact, a ban and advice of equal length. The note was always about another object and another place than the game.
+The other two conditions were filler of the same total length and the procedure card, which names all steps and so says more than a note.
+Within 50 steps Qwen3-4B won \ev{FailFour/won50/filler}\% with filler, \ev{FailFour/won50/fact}\% with the fact, \ev{FailFour/won50/ban}\% with the ban, \ev{FailFour/won50/advice}\% with the advice and
+\ev{FailFour/won50/card}\% with the card; Qwen3.5-9B won \ev{FailNine/won50/filler}\%, \ev{FailNine/won50/fact}\%, \ev{FailNine/won50/ban}\%, \ev{FailNine/won50/advice}\% and \ev{FailNine/won50/card}\%.
+Three claims were planned (98.3\%, the wider of games independent and grouped by room). Fact over filler: \ev{FailFour/ff/diff} (\ev{FailFour/ff/ci}) and \ev{FailNine/ff/diff} (\ev{FailNine/ff/ci}).
+Advice over fact: \ev{FailFour/af/diff} (\ev{FailFour/af/ci}) and \ev{FailNine/af/diff} (\ev{FailNine/af/ci}). Ban minus advice: \ev{FailFour/ba/diff} (\ev{FailFour/ba/ci}; the upper end is just below zero) for Qwen3-4B, where by the plan
+the ban wins fewer games by a small amount, and \ev{FailNine/ba/diff} (\ev{FailNine/ba/ci}) for Qwen3.5-9B, where the two are about the same.
+\emph{By kind of game (described).} Almost all of Qwen3-4B's gain is in cooling: with the advice it won \ev{FailFour/cool/advice}\% of the cooling plays and \ev{FailFour/clean/advice}\% of the cleaning plays, with filler \ev{FailFour/cool/filler}\% and \ev{FailFour/clean/filler}\%.
+Qwen3.5-9B gained in both. It often won after making the same mistake: with the fact it put the object down unprepared in \ev{FailNine/late/fact} plays and still won \ev{FailNine/late/fact/won} of them, with filler \ev{FailNine/late/filler/won} of \ev{FailNine/late/filler}.
+\emph{A deviation from the plan.} The plan fixed the spending limit before the first episode. We raised it once, by about 5\%, during the third repeat of Qwen3.5-9B. Nobody had looked at the wins of that model, but those of Qwen3-4B were known.
+Under the old limit the first two repeats would most likely have counted. With them the lead of the advice over the fact on Qwen3.5-9B is open (\ev{FailNine/two/af/diff}, \ev{FailNine/two/af/ci}); the other two claims on that model read the same. It is also open without the 18 games whose object starts in two places (\ev{FailNine/once/af/diff}, \ev{FailNine/once/af/ci}).
+\emph{Limits.} Two small models, one environment, four mistakes, notes written by us that always fitted the game. The filler has one entry less in the prompt than the notes. The notes name the step and the device, and the advice does so in the form of the game's command,
+so the run cannot say whether advice wins because it is an instruction or because it repeats that word [C44].
+
+\paragraph{The words of a lesson.} \textbf{A lesson that corrected a wrong belief and spoke of any object won far more games than the plain advice.}
+In the fourth dated-notes run and in the failure-note run the advice did almost nothing for Qwen3-4B in cleaning games. The answers we read suggest that the model took the object in its hand to be clean already. The lesson-wording run (plan \rec{550}, result \rec{556}) changed only the words of that lesson, which stood in a list of true dated notes
+(\ev{Lesson/n} \texttt{train} cleaning games, at most 20 steps, three plays per version, \ev{Lesson/plays} plays). The model won \ev{Lesson/won/old}\% with the old advice about a fork, \ev{Lesson/won/general}\% when the advice spoke of ``the object'' (\ev{Lesson/general/diff}, \ev{Lesson/general/ci}; 98.3\%),
+\ev{Lesson/won/correcting}\% when it said that the fork only counts as clean after cleaning (\ev{Lesson/correcting/diff}, \ev{Lesson/correcting/ci}) and \ev{Lesson/won/both}\% with both changes (\ev{Lesson/both/diff}, \ev{Lesson/both/ci}). With both it also won more than with either change alone
+(\ev{Lesson/both-general/diff}, \ev{Lesson/both-general/ci}, and \ev{Lesson/both-correcting/diff}, \ev{Lesson/both-correcting/ci}; 95\%). With a note without a lesson it won \ev{Lesson/won/control}\%. The gain of the correction alone lies exactly at the limit of the plan, so one win fewer would have made it open.
+\emph{Limits.} One small model, one environment, one kind of step, sentences written by us that always fitted the game. The correcting sentences also drop the words ``always'' and ``before putting it''. A lesson about any object may do harm where nothing has to be cleaned; we did not test that.
+An AI model that did not write the analysis read this package and the failure-note package and recomputed their main numbers [C45].
+
 \paragraph{Where the gain sits: the other runs.} The analysis of V5B and V6 by task type is in Section~\ref{sec:which}.
 \textbf{The Haiku runs disagree on this split.} The transform-minus-other difference was
 \ev{HardA/main/trminusot/diff} (\ev{HardA/main/trminusot/ci}) in Haiku~A, \ev{RepB/main/trminusot/diff}

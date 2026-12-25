@@ -143,7 +143,20 @@ phrased. With the action named, the walkthroughs still led the placebo on both m
 \ev{WordFour/named-rt-placebo/diff} (\ev{WordFour/named-rt-placebo/ci}) and \ev{WordNine/named-rt-placebo/diff}
 (\ev{WordNine/named-rt-placebo/ci}; 95\%, described); a lead over no memory is then shown for Qwen3.5-9B only. For heating alone an effect of the wording
 without memory is not shown, and the two sentences differ in more than the action (Appendix~\ref{app:results}) [C42].
-Four runs on short notes about places that go out of date are in the same appendix [C43].
+
+\textbf{The wording of a short note.} An agent can also keep one line about a mistake instead of a whole game. In the failure-note
+run \rec{557} both Qwen models played \ev{Fail/n} other cleaning and cooling games. The note told of a step that was skipped in
+another game, and we wrote it in three ways: as a fact (``the fork was put in the sidetable without being cleaned in the sinkbasin
+first''), as a ban, or as advice (``always clean the fork in the sinkbasin first, before putting it in the sidetable''). The claims were public before the first game.
+Within 50 steps even the plain fact beat filler, by \ev{FailFour/ff/diff} (\ev{FailFour/ff/ci}, 98.3\%) on Qwen3-4B and
+\ev{FailNine/ff/diff} (\ev{FailNine/ff/ci}) on Qwen3.5-9B. The advice beat the fact, by \ev{FailFour/af/diff} (\ev{FailFour/af/ci}) and
+\ev{FailNine/af/diff} (\ev{FailNine/af/ci}). For Qwen3.5-9B this second result needs the third repeat, which we could finish only
+after raising the spending limit during the run, a deviation from the plan; with two repeats it is open. In the cleaning games the advice hardly
+helped Qwen3-4B (\ev{FailFour/clean/advice}\% won). A second run \rec{556} changed only the words, on \ev{Lesson/n} other cleaning games. Within 20 steps
+Qwen3-4B won \ev{Lesson/won/old}\% with the advice above and \ev{Lesson/won/both}\% with a lesson that speaks of any object and says what was wrong
+(``the object only counts as clean after you clean it in the sinkbasin, even if it looks clean''), a gain of \ev{Lesson/both/diff}
+(\ev{Lesson/both/ci}, 98.3\%). We wrote all these notes, and each fitted its game, so the runs do not show that an agent can learn from its own mistakes
+(Appendix~\ref{app:results}) [C44, C45]. Four runs on short notes about places that go out of date are in the same appendix [C43].
 
 \subsection{A written rule, own experience, and the place of the object}
 \label{sec:pending}
