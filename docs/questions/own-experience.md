@@ -44,8 +44,9 @@ Then two small models played 179 new ALFWorld games in which the same kind of st
 | Qwen3-4B | 1.3% | 7.3% | 12.8% | 16.8% |
 | Qwen3.5-9B | 16.9% | 50.3% | 57.2% | 58.1% |
 
-Even the plain fact helps, and advice helps more than the fact. For Qwen3.5-9B that second result rests on a third repeat that we could finish only after raising the limit of money during the run; with two repeats it would be open.
-We wrote the notes ourselves, so this does not show that an agent understands its own mistake. In the cleaning games no form helped Qwen3-4B much; there [other words did](outdated-memory.md#a-kept-lesson-can-still-be-ignored).
+Even the plain fact helps, and advice helps more than the fact. For Qwen3.5-9B that second result rests on a third repeat that we could finish only after raising the limit of money during the run, when the results of Qwen3-4B were known; with two repeats it would be open.
+The filler has one entry less in the prompt than the notes, so a small part of the gain may come from that.
+We wrote the notes ourselves, so this does not show that an agent understands its own mistake. In the cleaning games no form helped Qwen3-4B much; in another study, with other games and 20 steps, [other words did](outdated-memory.md#a-kept-lesson-can-still-be-ignored).
 
 [Fact, ban or advice](../../data/lab/alfworld-failure-note-179/README.md)
 
@@ -54,7 +55,7 @@ We wrote the notes ourselves, so this does not show that an agent understands it
 - Both Haiku studies use the same 300 games, with fresh runs of every condition. They repeat the measurement, not the
   sample of games.
 - The bank of the Haiku studies holds only runs that succeeded. The agent needs some successes before it has anything to reuse.
-- Games were scored at step 20. Part of a gain at an early cut-off can be finishing sooner.
+- In the Haiku studies games were scored at step 20. Part of a gain at an early cut-off can be finishing sooner.
 - The runs were shown trimmed: on average 13 of 30 steps, idle ones removed first. Two full runs are another prompt.
 - The tasks are simulated household chores in text. Nothing here measures chat memory or coding agents.
 

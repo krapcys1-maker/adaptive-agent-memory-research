@@ -129,6 +129,31 @@ def test_wins_after_the_mistake(tables):
     assert f"with the fact {sum(small)} of {len(small)}" in text
 
 
+def test_put_back_where_it_was_taken(tables):
+    text = " ".join((PACKAGE / "README.md").read_text(encoding="utf-8").split())
+    plays = map(json.loads, gzip.decompress((PACKAGE / "actions.jsonl.gz").read_bytes()).decode("utf-8").splitlines())
+    actions = {(p["task"], str(p["repeat"]), p["arm"]): p["actions"] for p in plays if p["model"] == "Qwen3.5-9B"}
+    back = {"note_fact": 0, "placebo": 0}
+    for r in tables["Qwen3.5-9B"]:
+        if r["arm"] in back and r["won"] == "1" and r["put_down_without_seen_action"]:
+            done = actions[r["task"], r["repeat"], r["arm"]][:int(r["put_down_without_seen_action"])]
+            thing, place = re.fullmatch(r"move (.+? \d+) to (.+)", done[-1]).groups()
+            back[r["arm"]] += next(a for a in reversed(done) if a.startswith(f"take {thing} from ")) == f"take {thing} from {place}"
+    assert f"In {back['note_fact']} of these 121 wins, and in {back['placebo']} of the 58" in text
+
+
+def test_differences_by_repeat_and_answers(tables):
+    text = " ".join((PACKAGE / "README.md").read_text(encoding="utf-8").split())
+    nine = [check.table([r for r in tables["Qwen3.5-9B"] if r["repeat"] == n], 50) for n in "123"]
+    assert "by {:.1f}, {:.1f} and {:.1f} points".format(*(100 * (check.share(t, "note_advice") - check.share(t, "note_fact")) for t in nine)) in text
+    share = {(m, k): [100 * sum(int(r[k]) for r in rows if r["arm"] == a) / sum(int(r["steps"]) for r in rows if r["arm"] == a) for a in check.ARMS]
+             for m, rows in tables.items() for k in ("invalid_actions", "truncated")}
+    span = lambda m, k: f"{min(share[m, k]):.0f} to {max(share[m, k]):.0f}%"
+    assert f"{span('Qwen3-4B', 'invalid_actions')} (4B) and {span('Qwen3.5-9B', 'invalid_actions')} (9B)" in text
+    assert f"{span('Qwen3-4B', 'truncated')} and {span('Qwen3.5-9B', 'truncated')} were cut" in text
+    assert max(max(v[:4]) - min(v[:4]) for v in share.values()) <= 5
+
+
 def test_chart_follows_the_data():
     chart = load("make_chart")
     for theme in chart.THEMES:

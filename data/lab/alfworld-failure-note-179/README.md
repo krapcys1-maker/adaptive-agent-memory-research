@@ -1,6 +1,6 @@
 # One mistake, written into memory as a fact, a ban or advice
 
-Played from 24 to 25 December 2026 on two rented RTX 3090 cards. Models: Qwen3-4B (FP8) and Qwen3.5-9B (BF16, thinking off), each judged alone. Game: ALFWorld.
+Played from 24 to 25 December 2026 on two rented RTX 3090 cards. Models: Qwen3-4B (weights in 8 bits, FP8) and Qwen3.5-9B (16 bits, BF16; without its thinking mode), each judged alone. Game: ALFWorld.
 The [plan](../../../tools/alfworld_ladder/rule_v2/FAILURE_NOTE_PLAN.md) was public before the first game: 179 games that need an object cleaned or cooled and that no study of ours had used, five conditions, three repeats, 2,685 episodes per model.
 
 An agent loses a game because it skipped a step. What should its memory say about that? We wrote the same real mistake in three ways of equal length:
@@ -11,10 +11,10 @@ An agent loses a game because it skipped a step. What should its memory say abou
 | **Ban** | never put the fork in the sidetable without cleaning it in the sinkbasin first. |
 | **Advice** | always clean the fork in the sinkbasin first, before putting it in the sidetable. |
 
-The note is always about another object and another place than the game at hand.
+The note is always about another object and another place than the game at hand. We compare with **filler**: neutral text without a lesson, so that every prompt has about the same length.
 
 **Short answer.** On both models a note that only says what happened wins more games than filler of the same length: +6.0 points [3.0, 9.0] for Qwen3-4B and **+33.3 [26.5, 40.2]** for Qwen3.5-9B. The same mistake written as advice wins more than the plain fact: 9.5 points [5.3, 13.7] and 7.8 [1.3, 14.3] more.
-A ban does about as well as advice on Qwen3.5-9B and slightly worse on Qwen3-4B. So for these models: keep the record of the mistake, and turn it into an instruction before it is shown.
+A ban does about as well as advice on Qwen3.5-9B and slightly worse on Qwen3-4B. So for these models and these texts: keep the record of the mistake, and turn it into an instruction before it is shown.
 For Qwen3.5-9B the lead of the advice is the weakest of these results: it needs the third repeat, which we could finish only because we [raised the limit of money](#one-change-of-the-rules-during-the-run) during the run.
 
 <picture>
@@ -49,7 +49,7 @@ The plan fixed the sentences we may write for this outcome:
 >
 > **Qwen3.5-9B.** Writing down the mistake as a plain fact wins more games than filler. The plain fact wins fewer games than the advice. The ban and the advice win about the same number of games (less than 10 points apart).
 
-**Claim 3 on Qwen3-4B is at the edge**: the interval ends 0.01 points below zero, and leaving out any one of 15 of the 40 rooms would make it contain zero. Read it as "no large difference", not as a finding that bans are worse.
+**Claim 3 on Qwen3-4B is at the edge**: the interval ends 0.01 points below zero, and leaving out any one of 15 of the 40 rooms would make it contain zero. With the first two repeats alone the rule would say "about the same" (−3.1 [−8.2, 2.1]). We looked at this after the run; the verdict of the plan stays.
 
 ## What the agent does differently
 
@@ -62,8 +62,8 @@ Share of all episodes, from the replay:
 | **Qwen3.5-9B**: cleaned or cooled the object | 18.2% | 53.8% | 59.8% | 60.7% |
 | put it at the goal without that | 70.6% | 45.6% | 35.0% | 33.1% |
 
-An episode can be in both rows: the agent makes the mistake, sees that the game goes on, and repairs it. Qwen3.5-9B often does. With the fact it put the object down unprepared in 245 episodes and still won 121 of them; with filler it won 58 of 379.
-So for this model a part of what the notes add is a repair after the same mistake, not only a mistake avoided. Qwen3-4B rarely repairs: with the fact 7 of 332. This paragraph is a description made after the run.
+An episode can be in both rows: the agent puts the object down unprepared, and later takes it again, prepares it and wins. Qwen3.5-9B often does. With the fact it put the object down unprepared in 245 episodes and still won 121 of them; with filler it won 58 of 379.
+In 24 of these 121 wins, and in 15 of the 58, the agent had only put the object back where it had just taken it. So for this model a part of what the notes add comes after the same mistake, not from avoiding it. Qwen3-4B rarely recovers: with the fact 7 of 332. This paragraph is a description made after the run.
 
 **Cleaning and cooling** (50 steps):
 
@@ -74,7 +74,7 @@ So for this model a part of what the notes add is a repair after the same mistak
 | Qwen3.5-9B, cleaning | 92 | 27.9% | 58.3% | 63.8% | 64.1% |
 | Qwen3.5-9B, cooling | 87 | 5.4% | 41.8% | 50.2% | 51.7% |
 
-**In the cleaning games no form of the note helped Qwen3-4B much**: its whole gain is in cooling. We asked why in a [later study](../alfworld-lesson-wording-50-qwen3-4b/README.md) with other games and 20 steps: the model took the object to be clean already, and read the note as a rule about a fork.
+**In the cleaning games no form of the note helped Qwen3-4B much**: its whole gain is in cooling. We asked why in a [later study](../alfworld-lesson-wording-50-qwen3-4b/README.md) with other games, 20 steps and the note inside a list of dated notes. The answers read there suggest two reasons: the model took the object to be clean already, or read the note as a rule about a fork.
 A lesson that speaks of any object and corrects that belief won 50% there, against 2% for the advice used here.
 On Qwen3.5-9B claim 1 holds for both kinds alone; that the fact trails the advice is shown for cooling (−10.0 [−19.3, −0.6]) and not for cleaning (−5.8 [−12.4, 0.8], both 95%).
 
@@ -85,11 +85,12 @@ On Qwen3.5-9B claim 1 holds for both kinds alone; that the fact trails the advic
 - **Games whose object starts in two places** (18). Without them all verdicts stay the same on Qwen3-4B. On Qwen3.5-9B claim 2 becomes open: −7.0 [−14.1, 0.1] (98.3%).
 - **Wins that may not be real.** 17 (4B) and 42 (9B) episodes were won without the prepared object being put down (a known quirk of the game). Counted as losses, the claims are +5.8, −9.3 and −3.9 (4B) and +32.8, −7.6 and −1.1 (9B), with the same verdicts. Added after the run.
 - **Same results on replay.** All 5,370 episodes were replayed without the model and gave the same result with the same prompts. No episode failed, was given up or was played twice.
+- **Form of the answers.** Per step, 17 to 22% (4B) and 17 to 19% (9B) of the answers held no action that the game allowed, and 1 to 2% and 12 to 14% were cut at the length limit. Between filler and the three notes the shares differ by at most 5 points.
 
 ## One change of the rules during the run
 
-The plan says that the limit of money is set before the first episode, and that the full repeats count when it is reached. While Qwen3.5-9B was playing its third repeat (53 of its 179 games were done) we raised that limit once, so that the repeat could be finished.
-Nobody had looked at the wins of Qwen3.5-9B; the results of Qwen3-4B were known. With the old limit the third repeat would most likely not have been finished, and the first two would have counted. Then the claims for Qwen3.5-9B would read:
+**This is a deviation from the plan.** The plan says that the limit of money is set before the first episode, and that the full repeats count when it is reached. On 25 December 2026 at 06:38 UTC, while Qwen3.5-9B was playing its third repeat (53 of its 179 games were done), we raised that limit once, by about 5%, so that the repeat could be finished.
+By our own account nobody had looked at the wins of Qwen3.5-9B; the results of Qwen3-4B were known. The files here cannot prove that. With the old limit the third repeat would most likely not have been finished, and the first two would have counted. Then the claims for Qwen3.5-9B would read:
 
 | Claim, Qwen3.5-9B | Two repeats | Three repeats |
 |---|---|---|
@@ -97,11 +98,12 @@ Nobody had looked at the wins of Qwen3.5-9B; the results of Qwen3-4B were known.
 | 2. fact − advice | −5.9 [−12.9, 1.2]: **open** | −7.8 [−14.3, −1.3]: first wins fewer |
 | 3. ban − advice | +1.7 [−5.3, 8.7]: about the same | −0.9 [−6.1, 4.2]: about the same |
 
-So claims 1 and 3 do not depend on the change, and claim 2 does. The run of Qwen3-4B was finished before it and is not touched.
+By repeat, the fact trails the advice by 2.2, 9.5 and 11.7 points. So claims 1 and 3 do not depend on the change, and claim 2 does. The run of Qwen3-4B was finished before it and is not touched.
 
 ## What this does not show
 
 - One game, two small models, two kinds of skipped step, four mistakes. The notes were written by us and are correct. The run says nothing about whether an agent understands its own mistake.
+- The filler alone has two entries in the prompt, every note or card is a third one. So claim 1 also contains the effect of a third entry.
 - The notes contain the word "clean" or "cool" and name the device; the filler does not. A part of their gain may be a reminder of a word from the goal.
 - The advice names the step as the game's command does ("clean the fork"), the ban says "cleaning", the fact "cleaned". The run cannot tell whether advice wins because it is an instruction or because it repeats that word.
 - Every note fitted the game at hand. What such notes do where nothing has to be cleaned or cooled is not tested.
