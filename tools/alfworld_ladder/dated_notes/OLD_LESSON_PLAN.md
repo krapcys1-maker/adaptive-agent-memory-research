@@ -1,7 +1,7 @@
 # Plan: does deleting old memories also delete what was learned from them?
 
 Written on 24 December 2026, before the first game of this study and before the result that decides whether it starts (see [When we start](#when-we-start)).
-**Status: not started.** The condition is met, for the advice (see [When we start](#when-we-start)); the first game is planned for the evening of 24 December 2026.
+**Status: played with Qwen3-4B in the night of 24 to 25 December 2026:** [result](../../../data/lab/alfworld-old-lesson-121-qwen3-4b/README.md). The condition was met, for the advice (see [When we start](#when-we-start)). Below this line nothing was changed after the first game.
 The section [Added before the first game](#added-before-the-first-game) changes how we read a tie.
 
 ## The question

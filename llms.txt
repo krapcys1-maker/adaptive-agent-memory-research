@@ -32,6 +32,7 @@ Key facts, with their limits:
 - [Dated notes: is a date enough when notes go out of date? First move only, 217 games, Qwen3-4B](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/alfworld-dated-notes-217-qwen3-4b/README.md)
 - [Dated notes, whole games: do dates on notes win more games? 180 games, Qwen3-4B](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/alfworld-dated-notes-whole-games-180-qwen3-4b/README.md)
 - [Order of the notes: dates, a stated order or a mark on the latest note? First move only, 180 games, Qwen3-4B](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/alfworld-note-order-180-qwen3-4b/README.md)
+- [Old lesson: does deleting an old memory also delete what was learned from it? 121 games, Qwen3-4B](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/alfworld-old-lesson-121-qwen3-4b/README.md)
 - [Place or procedure: why does a walkthrough help? 134 valid_unseen games, gpt-6-luna](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/alfworld-place-or-procedure-134-luna/README.md)
 - [ScienceWorld walkthroughs, Claude Haiku 5.5](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/scienceworld-walkthrough-haiku-v1/README.md)
 - [ALFWorld V5B, Qwen3-4B](https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/data/lab/autolab-alfworld-ladder-r4-v5b/README.md)
