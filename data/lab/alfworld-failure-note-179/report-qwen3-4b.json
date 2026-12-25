@@ -1,0 +1,904 @@
+{
+ "model": "Qwen/Qwen3-4B-Instruct-2507-FP8",
+ "gpu": "NVIDIA GeForce RTX 3090, 24576 MiB, 595.71.05\nNVIDIA GeForce RTX 3090, 24576 MiB, 595.71.05",
+ "stopped": null,
+ "changed_files": null,
+ "jobs": {
+  "given_up_after_3_errors": 0,
+  "never_finished": 0,
+  "errors_by_cell": {},
+  "given_up_by_cell": {},
+  "starts_without_an_end": 0
+ },
+ "games": 179,
+ "planned_games": 179,
+ "repeats_counted": [
+  1,
+  2,
+  3
+ ],
+ "episodes": 2685,
+ "complete_games_by_repeat": {
+  "1": 179,
+  "2": 179,
+  "3": 179
+ },
+ "share_of_wins": {
+  "20 steps": {
+   "placebo": 0.0,
+   "note_fact": 0.0168,
+   "note_ban": 0.0168,
+   "note_advice": 0.0354,
+   "type_rule": 0.216
+  },
+  "50 steps": {
+   "placebo": 0.013,
+   "note_fact": 0.0726,
+   "note_ban": 0.1285,
+   "note_advice": 0.1676,
+   "type_rule": 0.5717
+  }
+ },
+ "claims": [
+  {
+   "claim": "1. the plain fact against filler",
+   "first": "note_fact",
+   "second": "placebo",
+   "n": 179,
+   "rooms": 40,
+   "diff": 0.0596,
+   "ci": [
+    0.0296,
+    0.0896
+   ],
+   "sign": 1,
+   "better": 24,
+   "worse": 0,
+   "within": true,
+   "verdict": "first wins more",
+   "se_games": 0.0124,
+   "se_rooms": 0.0098,
+   "largest_room_share": 0.0726,
+   "without_one_room": {
+    "smallest": 0.0556,
+    "largest": 0.062,
+    "signs": [
+     1
+    ]
+   },
+   "games_left_out": 0,
+   "mean_whatever_the_games_left_out_gave": [
+    0.0596,
+    0.0596
+   ]
+  },
+  {
+   "claim": "2. the plain fact against the advice",
+   "first": "note_fact",
+   "second": "note_advice",
+   "n": 179,
+   "rooms": 40,
+   "diff": -0.095,
+   "ci": [
+    -0.1369,
+    -0.053
+   ],
+   "sign": -1,
+   "better": 7,
+   "worse": 43,
+   "within": false,
+   "verdict": "first wins fewer",
+   "se_games": 0.0174,
+   "se_rooms": 0.0139,
+   "largest_room_share": 0.0726,
+   "without_one_room": {
+    "smallest": -0.0988,
+    "largest": -0.0886,
+    "signs": [
+     -1
+    ]
+   },
+   "games_left_out": 0,
+   "mean_whatever_the_games_left_out_gave": [
+    -0.095,
+    -0.095
+   ]
+  },
+  {
+   "claim": "3. the ban against the advice",
+   "first": "note_ban",
+   "second": "note_advice",
+   "n": 179,
+   "rooms": 40,
+   "diff": -0.0391,
+   "ci": [
+    -0.0781,
+    -0.0001
+   ],
+   "sign": -1,
+   "better": 18,
+   "worse": 33,
+   "within": true,
+   "verdict": "first wins fewer",
+   "se_games": 0.0161,
+   "se_rooms": 0.0135,
+   "largest_room_share": 0.0726,
+   "without_one_room": {
+    "smallest": -0.0441,
+    "largest": -0.0308,
+    "signs": [
+     -1,
+     0
+    ]
+   },
+   "games_left_out": 0,
+   "mean_whatever_the_games_left_out_gave": [
+    -0.0391,
+    -0.0391
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "check": "1. the plain fact against filler; cleaning",
+   "n": 92,
+   "rooms": 39,
+   "diff": 0.0036,
+   "ci": [
+    -0.0037,
+    0.0109
+   ],
+   "sign": 0,
+   "better": 1,
+   "worse": 0
+  },
+  {
+   "check": "1. the plain fact against filler; cooling",
+   "n": 87,
+   "rooms": 24,
+   "diff": 0.1188,
+   "ci": [
+    0.0716,
+    0.166
+   ],
+   "sign": 1,
+   "better": 23,
+   "worse": 0
+  },
+  {
+   "check": "1. the plain fact against filler; note clean-1 (fork)",
+   "n": 51,
+   "rooms": 27,
+   "diff": 0.0065,
+   "ci": [
+    -0.0067,
+    0.0197
+   ],
+   "sign": 0,
+   "better": 1,
+   "worse": 0
+  },
+  {
+   "check": "1. the plain fact against filler; note clean-2 (bowl)",
+   "n": 41,
+   "rooms": 26,
+   "diff": 0.0,
+   "ci": null,
+   "sign": 0,
+   "better": 0,
+   "worse": 0,
+   "no_interval": "every game has the same value"
+  },
+  {
+   "check": "1. the plain fact against filler; note cool-1 (mug)",
+   "n": 52,
+   "rooms": 20,
+   "diff": 0.109,
+   "ci": [
+    0.0547,
+    0.1632
+   ],
+   "sign": 1,
+   "better": 14,
+   "worse": 0
+  },
+  {
+   "check": "1. the plain fact against filler; note cool-2 (pot)",
+   "n": 35,
+   "rooms": 18,
+   "diff": 0.1333,
+   "ci": [
+    0.0446,
+    0.222
+   ],
+   "sign": 1,
+   "better": 9,
+   "worse": 0
+  },
+  {
+   "check": "1. the plain fact against filler; goal line unchanged",
+   "n": 83,
+   "rooms": 34,
+   "diff": 0.0522,
+   "ci": [
+    0.0154,
+    0.089
+   ],
+   "sign": 1,
+   "better": 9,
+   "worse": 0
+  },
+  {
+   "check": "1. the plain fact against filler; goal line rewritten to this form",
+   "n": 96,
+   "rooms": 33,
+   "diff": 0.066,
+   "ci": [
+    0.0326,
+    0.0994
+   ],
+   "sign": 1,
+   "better": 15,
+   "worse": 0
+  },
+  {
+   "check": "1. the plain fact against filler; without games whose object starts in two places",
+   "n": 161,
+   "rooms": 40,
+   "diff": 0.0538,
+   "ci": [
+    0.0293,
+    0.0784
+   ],
+   "sign": 1,
+   "better": 20,
+   "worse": 0
+  },
+  {
+   "check": "2. the plain fact against the advice; cleaning",
+   "n": 92,
+   "rooms": 39,
+   "diff": -0.0254,
+   "ci": [
+    -0.0466,
+    -0.0041
+   ],
+   "sign": -1,
+   "better": 1,
+   "worse": 8
+  },
+  {
+   "check": "2. the plain fact against the advice; cooling",
+   "n": 87,
+   "rooms": 24,
+   "diff": -0.1686,
+   "ci": [
+    -0.2326,
+    -0.1046
+   ],
+   "sign": -1,
+   "better": 6,
+   "worse": 35
+  },
+  {
+   "check": "2. the plain fact against the advice; note clean-1 (fork)",
+   "n": 51,
+   "rooms": 27,
+   "diff": -0.0261,
+   "ci": [
+    -0.0583,
+    0.006
+   ],
+   "sign": 0,
+   "better": 1,
+   "worse": 5
+  },
+  {
+   "check": "2. the plain fact against the advice; note clean-2 (bowl)",
+   "n": 41,
+   "rooms": 26,
+   "diff": -0.0244,
+   "ci": [
+    -0.0539,
+    0.0052
+   ],
+   "sign": 0,
+   "better": 0,
+   "worse": 3
+  },
+  {
+   "check": "2. the plain fact against the advice; note cool-1 (mug)",
+   "n": 52,
+   "rooms": 20,
+   "diff": -0.25,
+   "ci": [
+    -0.3435,
+    -0.1565
+   ],
+   "sign": -1,
+   "better": 3,
+   "worse": 27
+  },
+  {
+   "check": "2. the plain fact against the advice; note cool-2 (pot)",
+   "n": 35,
+   "rooms": 18,
+   "diff": -0.0476,
+   "ci": [
+    -0.1159,
+    0.0206
+   ],
+   "sign": 0,
+   "better": 3,
+   "worse": 8
+  },
+  {
+   "check": "2. the plain fact against the advice; goal line unchanged",
+   "n": 83,
+   "rooms": 34,
+   "diff": -0.1004,
+   "ci": [
+    -0.1634,
+    -0.0374
+   ],
+   "sign": -1,
+   "better": 3,
+   "worse": 20
+  },
+  {
+   "check": "2. the plain fact against the advice; goal line rewritten to this form",
+   "n": 96,
+   "rooms": 33,
+   "diff": -0.0903,
+   "ci": [
+    -0.1357,
+    -0.0449
+   ],
+   "sign": -1,
+   "better": 4,
+   "worse": 23
+  },
+  {
+   "check": "2. the plain fact against the advice; without games whose object starts in two places",
+   "n": 161,
+   "rooms": 40,
+   "diff": -0.0911,
+   "ci": [
+    -0.1278,
+    -0.0544
+   ],
+   "sign": -1,
+   "better": 7,
+   "worse": 37
+  },
+  {
+   "check": "3. the ban against the advice; cleaning",
+   "n": 92,
+   "rooms": 39,
+   "diff": -0.0181,
+   "ci": [
+    -0.0371,
+    0.0009
+   ],
+   "sign": 0,
+   "better": 1,
+   "worse": 6
+  },
+  {
+   "check": "3. the ban against the advice; cooling",
+   "n": 87,
+   "rooms": 24,
+   "diff": -0.0613,
+   "ci": [
+    -0.124,
+    0.0014
+   ],
+   "sign": 0,
+   "better": 17,
+   "worse": 27
+  },
+  {
+   "check": "3. the ban against the advice; note clean-1 (fork)",
+   "n": 51,
+   "rooms": 27,
+   "diff": -0.0196,
+   "ci": [
+    -0.0497,
+    0.0105
+   ],
+   "sign": 0,
+   "better": 1,
+   "worse": 4
+  },
+  {
+   "check": "3. the ban against the advice; note clean-2 (bowl)",
+   "n": 41,
+   "rooms": 26,
+   "diff": -0.0163,
+   "ci": [
+    -0.0404,
+    0.0079
+   ],
+   "sign": 0,
+   "better": 0,
+   "worse": 2
+  },
+  {
+   "check": "3. the ban against the advice; note cool-1 (mug)",
+   "n": 52,
+   "rooms": 20,
+   "diff": -0.109,
+   "ci": [
+    -0.1946,
+    -0.0233
+   ],
+   "sign": -1,
+   "better": 8,
+   "worse": 18
+  },
+  {
+   "check": "3. the ban against the advice; note cool-2 (pot)",
+   "n": 35,
+   "rooms": 18,
+   "diff": 0.0095,
+   "ci": [
+    -0.0804,
+    0.0995
+   ],
+   "sign": 0,
+   "better": 9,
+   "worse": 9
+  },
+  {
+   "check": "3. the ban against the advice; goal line unchanged",
+   "n": 83,
+   "rooms": 34,
+   "diff": -0.0402,
+   "ci": [
+    -0.0977,
+    0.0174
+   ],
+   "sign": 0,
+   "better": 8,
+   "worse": 15
+  },
+  {
+   "check": "3. the ban against the advice; goal line rewritten to this form",
+   "n": 96,
+   "rooms": 33,
+   "diff": -0.0382,
+   "ci": [
+    -0.0796,
+    0.0032
+   ],
+   "sign": 0,
+   "better": 10,
+   "worse": 18
+  },
+  {
+   "check": "3. the ban against the advice; without games whose object starts in two places",
+   "n": 161,
+   "rooms": 40,
+   "diff": -0.0455,
+   "ci": [
+    -0.0781,
+    -0.013
+   ],
+   "sign": -1,
+   "better": 14,
+   "worse": 29
+  }
+ ],
+ "what_we_write": "Writing down the mistake as a plain fact wins more games than filler. The plain fact wins fewer games than the advice. The ban wins fewer games than the advice. The difference between the ban and the advice is small (less than 10 points).",
+ "described": [
+  {
+   "first": "note_fact",
+   "second": "placebo",
+   "steps": 20,
+   "n": 179,
+   "rooms": 40,
+   "diff": 0.0168,
+   "ci": [
+    0.0015,
+    0.032
+   ],
+   "sign": 1,
+   "better": 6,
+   "worse": 0
+  },
+  {
+   "first": "note_ban",
+   "second": "placebo",
+   "steps": 20,
+   "n": 179,
+   "rooms": 40,
+   "diff": 0.0168,
+   "ci": [
+    0.0033,
+    0.0303
+   ],
+   "sign": 1,
+   "better": 7,
+   "worse": 0
+  },
+  {
+   "first": "note_advice",
+   "second": "placebo",
+   "steps": 20,
+   "n": 179,
+   "rooms": 40,
+   "diff": 0.0354,
+   "ci": [
+    0.017,
+    0.0538
+   ],
+   "sign": 1,
+   "better": 16,
+   "worse": 0
+  },
+  {
+   "first": "type_rule",
+   "second": "placebo",
+   "steps": 20,
+   "n": 179,
+   "rooms": 40,
+   "diff": 0.216,
+   "ci": [
+    0.1538,
+    0.2782
+   ],
+   "sign": 1,
+   "better": 56,
+   "worse": 0
+  },
+  {
+   "first": "note_fact",
+   "second": "note_advice",
+   "steps": 20,
+   "n": 179,
+   "rooms": 40,
+   "diff": -0.0186,
+   "ci": [
+    -0.0363,
+    -0.001
+   ],
+   "sign": -1,
+   "better": 2,
+   "worse": 12
+  },
+  {
+   "first": "note_ban",
+   "second": "note_advice",
+   "steps": 20,
+   "n": 179,
+   "rooms": 40,
+   "diff": -0.0186,
+   "ci": [
+    -0.0379,
+    0.0007
+   ],
+   "sign": 0,
+   "better": 5,
+   "worse": 14
+  },
+  {
+   "first": "note_ban",
+   "second": "note_fact",
+   "steps": 20,
+   "n": 179,
+   "rooms": 40,
+   "diff": 0.0,
+   "ci": [
+    -0.0165,
+    0.0165
+   ],
+   "sign": 0,
+   "better": 5,
+   "worse": 6
+  },
+  {
+   "first": "note_fact",
+   "second": "type_rule",
+   "steps": 20,
+   "n": 179,
+   "rooms": 40,
+   "diff": -0.1993,
+   "ci": [
+    -0.26,
+    -0.1385
+   ],
+   "sign": -1,
+   "better": 1,
+   "worse": 53
+  },
+  {
+   "first": "note_ban",
+   "second": "type_rule",
+   "steps": 20,
+   "n": 179,
+   "rooms": 40,
+   "diff": -0.1993,
+   "ci": [
+    -0.2605,
+    -0.1381
+   ],
+   "sign": -1,
+   "better": 2,
+   "worse": 55
+  },
+  {
+   "first": "note_advice",
+   "second": "type_rule",
+   "steps": 20,
+   "n": 179,
+   "rooms": 40,
+   "diff": -0.1806,
+   "ci": [
+    -0.2385,
+    -0.1227
+   ],
+   "sign": -1,
+   "better": 5,
+   "worse": 52
+  },
+  {
+   "first": "note_fact",
+   "second": "placebo",
+   "steps": 50,
+   "n": 179,
+   "rooms": 40,
+   "diff": 0.0596,
+   "ci": [
+    0.0351,
+    0.0841
+   ],
+   "sign": 1,
+   "better": 24,
+   "worse": 0
+  },
+  {
+   "first": "note_ban",
+   "second": "placebo",
+   "steps": 50,
+   "n": 179,
+   "rooms": 40,
+   "diff": 0.1155,
+   "ci": [
+    0.0804,
+    0.1505
+   ],
+   "sign": 1,
+   "better": 41,
+   "worse": 0
+  },
+  {
+   "first": "note_advice",
+   "second": "placebo",
+   "steps": 50,
+   "n": 179,
+   "rooms": 40,
+   "diff": 0.1546,
+   "ci": [
+    0.1141,
+    0.195
+   ],
+   "sign": 1,
+   "better": 53,
+   "worse": 0
+  },
+  {
+   "first": "type_rule",
+   "second": "placebo",
+   "steps": 50,
+   "n": 179,
+   "rooms": 40,
+   "diff": 0.5587,
+   "ci": [
+    0.4693,
+    0.648
+   ],
+   "sign": 1,
+   "better": 129,
+   "worse": 0
+  },
+  {
+   "first": "note_fact",
+   "second": "note_advice",
+   "steps": 50,
+   "n": 179,
+   "rooms": 40,
+   "diff": -0.095,
+   "ci": [
+    -0.1292,
+    -0.0607
+   ],
+   "sign": -1,
+   "better": 7,
+   "worse": 43
+  },
+  {
+   "first": "note_ban",
+   "second": "note_advice",
+   "steps": 50,
+   "n": 179,
+   "rooms": 40,
+   "diff": -0.0391,
+   "ci": [
+    -0.0709,
+    -0.0073
+   ],
+   "sign": -1,
+   "better": 18,
+   "worse": 33
+  },
+  {
+   "first": "note_ban",
+   "second": "note_fact",
+   "steps": 50,
+   "n": 179,
+   "rooms": 40,
+   "diff": 0.0559,
+   "ci": [
+    0.0266,
+    0.0851
+   ],
+   "sign": 1,
+   "better": 34,
+   "worse": 10
+  },
+  {
+   "first": "note_fact",
+   "second": "type_rule",
+   "steps": 50,
+   "n": 179,
+   "rooms": 40,
+   "diff": -0.4991,
+   "ci": [
+    -0.5816,
+    -0.4165
+   ],
+   "sign": -1,
+   "better": 4,
+   "worse": 124
+  },
+  {
+   "first": "note_ban",
+   "second": "type_rule",
+   "steps": 50,
+   "n": 179,
+   "rooms": 40,
+   "diff": -0.4432,
+   "ci": [
+    -0.527,
+    -0.3594
+   ],
+   "sign": -1,
+   "better": 11,
+   "worse": 120
+  },
+  {
+   "first": "note_advice",
+   "second": "type_rule",
+   "steps": 50,
+   "n": 179,
+   "rooms": 40,
+   "diff": -0.4041,
+   "ci": [
+    -0.4904,
+    -0.3178
+   ],
+   "sign": -1,
+   "better": 11,
+   "worse": 115
+  }
+ ],
+ "share_of_all_episodes_that_reached": {
+  "took_object": {
+   "placebo": 0.8063,
+   "note_fact": 0.7207,
+   "note_ban": 0.7244,
+   "note_advice": 0.7114,
+   "type_rule": 0.6797
+  },
+  "action_offered": {
+   "placebo": 0.0186,
+   "note_fact": 0.1229,
+   "note_ban": 0.1881,
+   "note_advice": 0.2439,
+   "type_rule": 0.6369
+  },
+  "action_tried": {
+   "placebo": 0.0223,
+   "note_fact": 0.1248,
+   "note_ban": 0.1918,
+   "note_advice": 0.2458,
+   "type_rule": 0.6369
+  },
+  "action_done": {
+   "placebo": 0.0186,
+   "note_fact": 0.121,
+   "note_ban": 0.1862,
+   "note_advice": 0.2439,
+   "type_rule": 0.6331
+  },
+  "put_down_without_seen_action": {
+   "placebo": 0.7337,
+   "note_fact": 0.6182,
+   "note_ban": 0.5642,
+   "note_advice": 0.5009,
+   "type_rule": 0.0428
+  },
+  "put_down_after_seen_action": {
+   "placebo": 0.013,
+   "note_fact": 0.0708,
+   "note_ban": 0.1248,
+   "note_advice": 0.1657,
+   "type_rule": 0.5493
+  }
+ },
+ "share_of_all_episodes_lost_after_a_skipped_transform": {
+  "20 steps": {
+   "placebo": 0.311,
+   "note_fact": 0.257,
+   "note_ban": 0.2495,
+   "note_advice": 0.2439,
+   "type_rule": 0.0093
+  },
+  "50 steps": {
+   "placebo": 0.7654,
+   "note_fact": 0.6406,
+   "note_ban": 0.5717,
+   "note_advice": 0.5047,
+   "type_rule": 0.0354
+  }
+ },
+ "process": {
+  "adjective, note_advice": {
+   "untagged_not_truncated_per_step": 0.1217,
+   "truncated_per_step": 0.0195,
+   "multi_action_answers_per_step": 0.0019,
+   "invalid_actions_per_step": 0.2155,
+   "steps_per_episode": 46.9,
+   "tokens_per_episode": 130707
+  },
+  "adjective, note_ban": {
+   "untagged_not_truncated_per_step": 0.1203,
+   "truncated_per_step": 0.0181,
+   "multi_action_answers_per_step": 0.0012,
+   "invalid_actions_per_step": 0.2053,
+   "steps_per_episode": 47.9,
+   "tokens_per_episode": 134022
+  },
+  "adjective, note_fact": {
+   "untagged_not_truncated_per_step": 0.1242,
+   "truncated_per_step": 0.0142,
+   "multi_action_answers_per_step": 0.0015,
+   "invalid_actions_per_step": 0.2014,
+   "steps_per_episode": 48.7,
+   "tokens_per_episode": 135861
+  },
+  "adjective, placebo": {
+   "untagged_not_truncated_per_step": 0.0989,
+   "truncated_per_step": 0.0158,
+   "multi_action_answers_per_step": 0.0011,
+   "invalid_actions_per_step": 0.1694,
+   "steps_per_episode": 49.8,
+   "tokens_per_episode": 140717
+  },
+  "adjective, type_rule": {
+   "untagged_not_truncated_per_step": 0.1346,
+   "truncated_per_step": 0.0175,
+   "multi_action_answers_per_step": 0.0004,
+   "invalid_actions_per_step": 0.2063,
+   "steps_per_episode": 36.6,
+   "tokens_per_episode": 93180
+  }
+ },
+ "length_against_the_walkthroughs": {
+  "placebo": 0.007,
+  "note_fact": 0.0061,
+  "note_ban": 0.0061,
+  "note_advice": 0.0066,
+  "type_rule": 0.0072
+ }
+}

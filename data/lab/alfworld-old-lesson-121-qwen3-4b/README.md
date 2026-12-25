@@ -39,7 +39,7 @@ Inside the whole history the lesson beat its control by +33.9 [26.4, 41.7]. The 
 
 ## Cooling and cleaning
 
-Described, no verdict of their own. We announced this split before the first game, because in the failure-note study the same kind of advice had helped this model mostly with cooling. The numbers of that study are not public yet; they come out when its second model is done.
+Described, no verdict of their own. We announced this split before the first game, because in the failure-note study the same kind of advice had helped this model mostly with cooling. [That study](../alfworld-failure-note-179/README.md) is public now: with the advice Qwen3-4B won 31.4% of the cooling games and 2.9% of the cleaning games within 50 steps.
 
 | Version | Cooling, 63 games: won | did the step after taking the object | Cleaning, 58 games: won | did the step after taking the object |
 |---|---:|---:|---:|---:|
@@ -74,7 +74,7 @@ in all versions. The lesson is always about another object and another destinati
 
 ## How it was done
 
-- **Which lesson.** The plan fixed the choice between two wordings of the lesson (the plain fact, or advice) by a rule on the [failure-note study](../../../tools/alfworld_ladder/rule_v2/FAILURE_NOTE_PLAN.md) with the same model. By that rule we used the advice. The numbers behind this choice come out with that study. The plan's own example shows the plain fact.
+- **Which lesson.** The plan fixed the choice between two wordings of the lesson (the plain fact, or advice) by a rule on the [failure-note study](../../../tools/alfworld_ladder/rule_v2/FAILURE_NOTE_PLAN.md) with the same model. By that rule we used the advice. The numbers behind this choice are in [its result](../alfworld-failure-note-179/README.md). The plan's own example shows the plain fact.
 - **Games.** 121 games of the `train` split, taken from the 179 of the failure-note study: 63 to cool, 58 to clean. They have been played in several earlier studies, so this is a **trial, not a confirmation**. Where the game says "cool some apple and put it in fridge" or "clean some ..." (68 games) we show "put a cool apple in fridge" or "put a clean ...".
 - **The run.** 1,210 plays, 24 December 19:55 to 25 December 06:33, no play failed with an error. Of 21,521 answers 2,148 held no action that the game allowed at that moment (from 1,141 our parser could extract none) and 515 were cut at the length limit.
 - **One thing went wrong before it.** The trial of 3 games, with other seeds, ran without errors, but the program that checks the trial stopped, because it loaded a file of the same name from another folder. We ran the same check with the right file; it passed, and the main run started one minute later. None of the files fixed for the study was changed.
