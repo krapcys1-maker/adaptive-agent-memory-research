@@ -1,8 +1,8 @@
-# Checks of the three runs on dated notes
+# Checks of the four runs on dated notes
 
 Written by `scripts/dated_notes.py`; not counted in `CHECKS.md`.
 
-9 of 9 checks passed.
+12 of 12 checks passed.
 
 | Passed | Check | Detail |
 |---|---|---|
@@ -15,3 +15,6 @@ Written by `scripts/dated_notes.py`; not counted in `CHECKS.md`.
 | yes | dated notes: shares of the third run, counted from plays.jsonl.gz, equal the README | undated_oldest_first 24.7; order_said_oldest_first 81.4; dated_oldest_first 90.3; order_said_newest_first 51.1 |
 | yes | dated notes: the planned comparison of the third run equals the README and is a difference by the plan | +56.7 [49.4, 63.9] |
 | yes | dated notes: readings of the plan (a difference; about the same) |  |
+| yes | dated notes: check.py of alfworld-old-lesson-121-qwen3-4b rebuilds its results | check.py |
+| yes | dated notes: shares of the fourth run, counted from records.jsonl, equal the README | whole_history 39.7; deleted 7.4; lesson_only 41.3 |
+| yes | dated notes: the comparisons of the fourth run used in the text equal the README | [True, True, True, True] |
