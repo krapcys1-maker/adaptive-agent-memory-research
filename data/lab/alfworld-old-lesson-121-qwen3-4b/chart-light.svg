@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="488" viewBox="0 0 800 488" role="img" aria-labelledby="title desc">
+<title id="title">Delete the old memory, and the lesson in it is gone too</title>
+<desc id="desc">Share of plays won. cool, whole history kept: 76.2%. cool, old places deleted, lesson kept: 77.8%. cool, old places and event deleted: 14.3%. cool, control: history, no lesson: 11.1%. cool, control: event, no lesson: 7.9%. clean, whole history kept: 0.0%. clean, old places deleted, lesson kept: 1.7%. clean, old places and event deleted: 0.0%. clean, control: history, no lesson: 0.0%. clean, control: event, no lesson: 0.0%.</desc>
+<rect x=".5" y=".5" width="799" height="487" rx="12" fill="#ffffff" stroke="#d1d9e0"/>
+<g font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<text x="28" y="38" font-size="20" font-weight="700" fill="#1f2328">Delete the old memory, and the lesson in it is gone too</text>
+<text x="28" y="60" font-size="14" fill="#59636e">Games won within 20 steps; two plays per game and version, Qwen3-4B, ALFWorld</text>
+<text x="28" y="96" font-size="15" font-weight="600" fill="#1f2328">Cooling games: the lesson works (63 games)</text>
+<path d="M262 104V248" stroke="#e6e9ed"/><text x="262" y="265" font-size="13" text-anchor="middle" fill="#59636e">0%</text>
+<path d="M377 104V248" stroke="#e6e9ed"/><text x="377" y="265" font-size="13" text-anchor="middle" fill="#59636e">25%</text>
+<path d="M492 104V248" stroke="#e6e9ed"/><text x="492" y="265" font-size="13" text-anchor="middle" fill="#59636e">50%</text>
+<path d="M607 104V248" stroke="#e6e9ed"/><text x="607" y="265" font-size="13" text-anchor="middle" fill="#59636e">75%</text>
+<path d="M722 104V248" stroke="#e6e9ed"/><text x="722" y="265" font-size="13" text-anchor="middle" fill="#59636e">100%</text>
+<text x="250" y="125" font-size="14" text-anchor="end" fill="#1f2328">whole history kept</text>
+<path d="M262 110h346.5a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-346.5z" fill="#0969da"/>
+<text x="620.5" y="125" font-size="14" fill="#1f2328">76%</text>
+<text x="250" y="153" font-size="14" text-anchor="end" fill="#1f2328">old places deleted, lesson kept</text>
+<path d="M262 138h353.8a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-353.8z" fill="#0969da"/>
+<text x="627.8" y="153" font-size="14" fill="#1f2328">78%</text>
+<text x="250" y="181" font-size="14" text-anchor="end" fill="#1f2328">old places and event deleted</text>
+<path d="M262 166h61.7a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-61.7z" fill="#0969da"/>
+<text x="335.7" y="181" font-size="14" fill="#1f2328">14%</text>
+<text x="250" y="209" font-size="14" text-anchor="end" fill="#1f2328">control: history, no lesson</text>
+<path d="M262 194h47.1a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-47.1z" fill="#0969da"/>
+<text x="321.1" y="209" font-size="14" fill="#1f2328">11%</text>
+<text x="250" y="237" font-size="14" text-anchor="end" fill="#1f2328">control: event, no lesson</text>
+<path d="M262 222h32.5a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-32.5z" fill="#0969da"/>
+<text x="306.5" y="237" font-size="14" fill="#1f2328">8%</text>
+<text x="28" y="298" font-size="15" font-weight="600" fill="#1f2328">Cleaning games: the lesson does not work (58 games)</text>
+<path d="M262 306V450" stroke="#e6e9ed"/><text x="262" y="467" font-size="13" text-anchor="middle" fill="#59636e">0%</text>
+<path d="M377 306V450" stroke="#e6e9ed"/><text x="377" y="467" font-size="13" text-anchor="middle" fill="#59636e">25%</text>
+<path d="M492 306V450" stroke="#e6e9ed"/><text x="492" y="467" font-size="13" text-anchor="middle" fill="#59636e">50%</text>
+<path d="M607 306V450" stroke="#e6e9ed"/><text x="607" y="467" font-size="13" text-anchor="middle" fill="#59636e">75%</text>
+<path d="M722 306V450" stroke="#e6e9ed"/><text x="722" y="467" font-size="13" text-anchor="middle" fill="#59636e">100%</text>
+<text x="250" y="327" font-size="14" text-anchor="end" fill="#1f2328">whole history kept</text>
+<text x="270.0" y="327" font-size="14" fill="#1f2328">0%</text>
+<text x="250" y="355" font-size="14" text-anchor="end" fill="#1f2328">old places deleted, lesson kept</text>
+<path d="M262 340h3.9a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-3.9z" fill="#0969da"/>
+<text x="277.9" y="355" font-size="14" fill="#1f2328">2%</text>
+<text x="250" y="383" font-size="14" text-anchor="end" fill="#1f2328">old places and event deleted</text>
+<text x="270.0" y="383" font-size="14" fill="#1f2328">0%</text>
+<text x="250" y="411" font-size="14" text-anchor="end" fill="#1f2328">control: history, no lesson</text>
+<text x="270.0" y="411" font-size="14" fill="#1f2328">0%</text>
+<text x="250" y="439" font-size="14" text-anchor="end" fill="#1f2328">control: event, no lesson</text>
+<text x="270.0" y="439" font-size="14" fill="#1f2328">0%</text>
+</g>
+</svg>
