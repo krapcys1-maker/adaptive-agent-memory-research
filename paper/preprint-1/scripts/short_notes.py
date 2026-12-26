@@ -153,6 +153,9 @@ def lesson_story(be):
     rows = [json.loads(x) for x in (ROOT / STORY / "records.jsonl").read_text(encoding="utf-8").splitlines()]
     notes = {n["task"]: n for n in map(json.loads, (ROOT / STORY / "notes.jsonl").read_text(encoding="utf-8").splitlines())}
     out["Story/n"], out["Story/new"], out["Story/plays"] = str(len(notes)), str(sum(n["new_game"] for n in notes.values())), f"{len(rows):,}".replace(",", "{,}")
+    with open(ROOT / FAIL / "per_episode.csv", encoding="utf-8", newline="") as h:  # games that the failure-note run played too
+        out["Story/shared"] = str(len(set(notes) & {r["task"] for r in csv.DictReader(h)}))
+    be.check("short notes: games of the lesson-story run are either shared with the failure-note run or new", int(out["Story/shared"]) + int(out["Story/new"]) == len(notes), out["Story/shared"])
     said = []
     for v, s in PARTS.items():
         cell = [r["won"] for r in rows if r["version"] == v]
@@ -168,7 +171,7 @@ def lesson_story(be):
     ones = lambda v: sum(r["won"] for r in rows if r["version"] == v and notes[r["task"]]["lesson"] == "cool-2") / sum(r["version"] == v and notes[r["task"]]["lesson"] == "cool-2" for r in rows)
     for key, a, b, level, start in (("advice", "advice_only", "whole_note", .9875, "advice only - whole note | "), ("noplace", "without_fridge", "whole_note", .9875, "without the fridge - whole note | "),
                                     ("place", "name_only", "control", .9875, "name only - control | "), ("won", "from_a_win", "whole_note", .9875, "from a won game - whole note | "),
-                                    ("advice-control", "advice_only", "control", .95, "advice only beats the control by "), ("once/place", "name_only", "control", .9875, "Without the 9 games they are "),
+                                    ("advice-control", "advice_only", "control", .95, "advice only beats the control by "), ("whole-control", "whole_note", "control", .95, "more than 15 points. It does: by "), ("once/place", "name_only", "control", .9875, "Without the 9 games they are "),
                                     ("pot/noplace", "without_fridge", "whole_note", .95, None), ("pot/advice", "advice_only", "whole_note", .95, None)):
         diff = {}
         for r in rows:
@@ -178,7 +181,7 @@ def lesson_story(be):
         ci = [0.0 if abs(x) < 1e-9 else x for x in m.interval({t: x / 3 for t, x in diff.items()}, level)]  # an end at exactly zero must not read as below zero
         out[f"Story/{key}/diff"], out[f"Story/{key}/ci"] = be.f3(d), be.ci3(ci)
         shown = " ".join(points(d, ci))
-        if key == "advice-control":
+        if key in ("advice-control", "whole-control"):
             shown = shown.lstrip("+").replace(" [", " points [")
         elif key.startswith("pot/"):  # the row must hold the two cells in this order
             pot = [*pot, shown] if key == "pot/advice" else [shown]
