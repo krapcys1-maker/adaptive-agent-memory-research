@@ -47,7 +47,7 @@ The measure is games won: for each game the mean of its four plays, then a diffe
 
 If fewer than 5 of the 90 games differ at all, there is no interval and we also say "no large difference".
 
-**If the parts only work together.** The task line could help only next to the sentence about another game, and on its own even mislead. Then the first two comparisons would each tell half a story. So we first compute (whole note − with the task) − (with the game − labelled advice), with a 95% interval made in the same way. If it does not contain 0, comparisons 1 and 2 get no verdict, and we report the four simple differences instead.
+**If the parts only work together.** The task line could help only next to the sentence about another game, and on its own even mislead. Then the first two comparisons would each tell half a story. So we first compute (whole note − with the task) − (with the game − labelled advice), with a 95% interval made in the same way. If it does not contain 0, comparisons 1 and 2 get no verdict. The same holds if this difference is the same in every game and not 0, when no interval can be computed. We show the four simple differences in every case: an interval that contains 0 does not prove that the parts work independently.
 
 We also report, with 95% intervals, whether the old results come back: whole note against bare advice, and each of them against the control. If the first interval contains 0, we will say that the gap was not confirmed before anything about its parts; the three comparisons keep their verdicts, because they do not depend on it.
 
@@ -56,20 +56,33 @@ A simulation, with a spread between games close to the one in the last study, gi
 | True difference | Task line, or sentence about another game | The word "Note:" |
 |---|---|---|
 | 0 | "no large difference" in 87 to 94% | "no large difference" in 29 to 44%, else open |
+| 5 points | found in 30 to 36% | found in 14 to 18% |
 | 7 points | found in 68 to 73% | found in 34 to 36% |
 | 10 points | found in 96 to 97% | found in 69 to 72% |
 | 14 points | found in more than 99% | found in 94 to 97% |
 
-So the first two comparisons are strong, and the third can only find a large effect.
+So the first two comparisons can find a part that gives 7 points or more, and the third only a large effect.
+
+The three differences always add up to the whole note minus the bare advice. **So this study looks for one part that does most of the work.** If the 14 points are shared, it may settle little. In the same kind of simulation:
+
+| How 14 points are shared | Result |
+|---|---|
+| 7 for the task line, 7 for the sentence about another game | both found in 45 to 53% |
+| 4.7 for each of the three | the task line found in 31 to 34%, the sentence in 32 to 34%, "Note:" in 13%; the whole note better but no part found in 33 to 36% |
+
+For the same reason, "no large difference" for several parts does not mean that all of them can be left out together.
+
+What we will advise after the result: keep a part that clearly helps; if parts help only together, keep them together; if the whole note is better and no part is found, keep the whole note and leave the cause open.
 
 Without a verdict we also describe:
 
-- each version against the others;
-- whether the object was cooled before it was first put at its destination;
+- all 15 pairs of versions;
+- whether the object was cooled when it was first put at its destination, and how often it was never put there;
+- the three comparisons, and the whole note against the bare advice, without the 9 games that list the wanted object in two places at the start, one of them the goal. There a play can be won by the cooling alone. We also give them with every win that ends with the cooling counted as lost;
 - how often the agent took the object named in the lesson. "Task:" on its own could be read as the task of the game at hand;
 - each of the three differences without each of the 24 rooms in turn, and with each of the two lessons alone.
 
-All answers of the model are kept. Only a complete run gets a verdict. Before it, a separate program compares the notes with the rooms, and a trial of 3 games, not counted, must pass a fixed check: the right notes sent in every version, no empty answers, wins only after cooling, and fewer than 35% of answers cut off or not usable as a command.
+All answers of the model are kept. Only a complete run gets a verdict: every play is there, with its right notes, no empty answer, 20 actions if it was lost, and a cooled object if it was won. Before it, a separate program compares the notes with the rooms, and a trial of 3 games, not counted, must pass a fixed check: the right notes sent in every version, no empty answers, wins only after cooling, and in each version fewer than 35% of answers cut off or not usable as a command, both kinds counted together.
 
 ## Earlier work
 
