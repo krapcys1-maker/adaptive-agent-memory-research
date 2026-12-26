@@ -95,6 +95,24 @@ This is one small model, one kind of step and two sets of sentences written by u
 
 [Lesson wording](../../data/lab/alfworld-lesson-wording-50-qwen3-4b/README.md)
 
+## Keep only the advice, or the whole note?
+
+In the cooling games the lesson worked. In 90 of them (63 from the study above, 27 new) we took its parts away one at a time (same model, plan public before the run):
+
+| The line about the other game | Games won |
+| --- | ---: |
+| lost game, its task, and "always cool the mug in the fridge first, before putting it in the sidetable" | 75.6% |
+| the same, but the game was won | 76.7% |
+| the same as the first, without "in the fridge" | 61.1% |
+| only "always cool the mug in the fridge first, before putting it in the sidetable" | 61.5% |
+| lost game and its task, no advice, "there was also a fridge in that room" | 7.4% |
+| lost game and its task, no advice | 13.3% |
+
+So here: if you shorten old notes, keep what to do **and** where. The advice alone kept most of the gain, but the whole note was 14.1 points better (5.2 to 23.1). Which part of the story did that, the news of the loss or the example of a similar task, is not separated;
+since a won game did about as well, we think it is the example. In one of the two notes we used, the loss was smaller (9.6 points) and its interval reaches 0.
+
+[Lesson and its story](../../data/lab/alfworld-lesson-story-90-qwen3-4b/README.md)
+
 ## How far this goes
 
 - The numbers in the first two sections are from one synthetic crafting task family with three models, one run per task and condition.

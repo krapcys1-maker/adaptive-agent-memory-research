@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="394" viewBox="0 0 800 394" role="img" aria-labelledby="title desc">
+<title id="title">What in a lesson helps? Mostly the advice itself</title>
+<desc id="desc">Share of plays won. From a won game: 76.7%. Whole note: 75.6%. Advice only: 61.5%. Without the fridge: 61.1%. Control: 13.3%. Name of the fridge only: 7.4%.</desc>
+<rect x=".5" y=".5" width="799" height="393" rx="12" fill="#ffffff" stroke="#d1d9e0"/>
+<g font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<text x="28" y="38" font-size="20" font-weight="700" fill="#1f2328">What in a lesson helps? Mostly the advice itself</text>
+<text x="28" y="60" font-size="14" fill="#59636e">90 cooling games, three plays each within 20 steps; Qwen3-4B, ALFWorld</text>
+<path d="M448 86V360" stroke="#e6e9ed"/><text x="448" y="377" font-size="13" text-anchor="middle" fill="#59636e">0%</text>
+<path d="M519 86V360" stroke="#e6e9ed"/><text x="519" y="377" font-size="13" text-anchor="middle" fill="#59636e">25%</text>
+<path d="M590 86V360" stroke="#e6e9ed"/><text x="590" y="377" font-size="13" text-anchor="middle" fill="#59636e">50%</text>
+<path d="M662 86V360" stroke="#e6e9ed"/><text x="662" y="377" font-size="13" text-anchor="middle" fill="#59636e">75%</text>
+<path d="M733 86V360" stroke="#e6e9ed"/><text x="733" y="377" font-size="13" text-anchor="middle" fill="#59636e">100%</text>
+<text x="28" y="103" font-size="15" font-weight="600" fill="#1f2328">From a won game</text><text x="28" y="121" font-size="13" fill="#59636e">“... and solved it. ... always cool the mug in the fridge first”</text>
+<path d="M448 96h214.5a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-214.5z" fill="#0969da"/>
+<text x="674.5" y="112" font-size="15" fill="#1f2328">77%</text>
+<text x="28" y="149" font-size="15" font-weight="600" fill="#1f2328">Whole note</text><text x="28" y="167" font-size="13" fill="#59636e">“... and did not solve it. ... always cool the mug in the fridge first”</text>
+<path d="M448 142h211.3a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-211.3z" fill="#0969da"/>
+<text x="671.3" y="158" font-size="15" fill="#1f2328">76%</text>
+<text x="28" y="195" font-size="15" font-weight="600" fill="#1f2328">Advice only</text><text x="28" y="213" font-size="13" fill="#59636e">“always cool the mug in the fridge first”</text>
+<path d="M448 188h171.2a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-171.2z" fill="#0969da"/>
+<text x="631.2" y="204" font-size="15" fill="#1f2328">61%</text>
+<text x="28" y="241" font-size="15" font-weight="600" fill="#1f2328">Without the fridge</text><text x="28" y="259" font-size="13" fill="#59636e">“... and did not solve it. ... always cool the mug first”</text>
+<path d="M448 234h170.2a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-170.2z" fill="#0969da"/>
+<text x="630.2" y="250" font-size="15" fill="#1f2328">61%</text>
+<text x="28" y="287" font-size="15" font-weight="600" fill="#1f2328">Control</text><text x="28" y="305" font-size="13" fill="#59636e">“... and did not solve it. ... the mug was not found”</text>
+<path d="M448 280h34.0a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-34.0z" fill="#0969da"/>
+<text x="494.0" y="296" font-size="15" fill="#1f2328">13%</text>
+<text x="28" y="333" font-size="15" font-weight="600" fill="#1f2328">Name of the fridge only</text><text x="28" y="351" font-size="13" fill="#59636e">“... There was also a fridge in that room.”</text>
+<path d="M448 326h17.1a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-17.1z" fill="#0969da"/>
+<text x="477.1" y="342" font-size="15" fill="#1f2328">7%</text>
+</g>
+</svg>
