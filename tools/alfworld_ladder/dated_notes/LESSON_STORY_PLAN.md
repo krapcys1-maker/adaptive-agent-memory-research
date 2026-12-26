@@ -1,6 +1,6 @@
 # Plan: does a lesson need its story?
 
-Written on 25 December 2026, before the first game of this study. **Status: not started.**
+Written on 25 December 2026, before the first game of this study. **Status: played with Qwen3-4B on 25 and 26 December 2026:** [result](../../../data/lab/alfworld-lesson-story-90-qwen3-4b/README.md). Below this line nothing was changed after the first game.
 
 ## The question
 

@@ -95,6 +95,24 @@ This is one small model, one kind of step and two sets of sentences written by u
 
 [Lesson wording](../../data/lab/alfworld-lesson-wording-50-qwen3-4b/README.md)
 
+## Keep only the advice, or the whole note?
+
+In the cooling games the lesson worked. In 90 of them (63 from the study above, 27 new) we took its parts away one at a time (same model, three plays per game, plan public before the run):
+
+| The line about the other game | Plays won |
+| --- | ---: |
+| lost game, its task, and "always cool the mug in the fridge first, before putting it in the sidetable" | 75.6% |
+| the same words, but "solved it" instead of "did not solve it" | 76.7% |
+| the same as the first, without "in the fridge" | 61.1% |
+| only "always cool the mug in the fridge first, before putting it in the sidetable" | 61.5% |
+| lost game and its task, no advice, "there was also a fridge in that room" | 7.4% |
+| lost game and its task, no advice | 13.3% |
+
+So here: if you shorten old notes, keep what to do **and** where. The advice alone kept most of the gain, but the whole note was 14.1 points better (5.2 to 23.1), and dropping "in the fridge" cost 14.4 points (5.3 to 26.1). Which part of the story helps, we do not know; "solved" or "did not solve" made no large difference (+1.1 points, −5.2 to 7.8).
+We used two notes. With the one about a pot both drops were smaller (8.8 and 9.6 points) and their intervals reach 0. This is one small model and one kind of step, and we wrote the advice so that it fits every game.
+
+[Lesson and its story](../../data/lab/alfworld-lesson-story-90-qwen3-4b/README.md)
+
 ## How far this goes
 
 - The numbers in the first two sections are from one synthetic crafting task family with three models, one run per task and condition.

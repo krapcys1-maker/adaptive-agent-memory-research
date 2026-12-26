@@ -1,0 +1,66 @@
+whole_note      won 75.6 (204 of 270; by repeat 67, 70, 67) | took the object  99.6, went to the fridge with it 83.7, cooled it 83.3, cooled it before an uncooled one was put at the goal 67.0, put it there uncooled 32.6
+from_a_win      won 76.7 (207 of 270; by repeat 66, 67, 74) | took the object 100.0, went to the fridge with it 84.8, cooled it 84.1, cooled it before an uncooled one was put at the goal 68.1, put it there uncooled 31.5
+without_fridge  won 61.1 (165 of 270; by repeat 57, 56, 52) | took the object 100.0, went to the fridge with it 67.8, cooled it 67.0, cooled it before an uncooled one was put at the goal 53.7, put it there uncooled 46.3
+advice_only     won 61.5 (166 of 270; by repeat 61, 53, 52) | took the object 100.0, went to the fridge with it 71.5, cooled it 69.3, cooled it before an uncooled one was put at the goal 55.6, put it there uncooled 44.4
+name_only       won  7.4 (20 of 270; by repeat 7, 7, 6) | took the object 100.0, went to the fridge with it 13.3, cooled it 12.6, cooled it before an uncooled one was put at the goal  8.1, put it there uncooled 91.5
+control         won 13.3 (36 of 270; by repeat 14, 13, 9) | took the object  99.6, went to the fridge with it 17.0, cooled it 17.0, cooled it before an uncooled one was put at the goal 11.9, put it there uncooled 87.8
+condition of the plan, 95% interval: whole note - control +62.2 [+55.2, +69.3], 78 games differ: met
+planned, 98.75% intervals
+  name only - control             -5.9 [-12.6, +0.4], 26 games differ: no large difference
+  without fridge - whole note    -14.4 [-26.1, -5.3], 45 games differ: fewer
+  advice only - whole note       -14.1 [-23.1, -5.2], 46 games differ: fewer
+  from a win - whole note         +1.1 [-5.2, +7.8], 32 games differ: no large difference
+described, 95% intervals
+  name only - whole note         -68.1 [-74.8, -61.1], 81 games differ
+  without fridge - control       +47.8 [+39.6, +55.9], 65 games differ
+  advice only - control          +48.1 [+40.7, +55.6], 70 games differ
+  from a win - control           +63.3 [+56.4, +71.7], 78 games differ
+  from a win - advice only       +15.2 [+8.1, +23.0], 50 games differ
+cooled before an uncooled one was put at the goal, 95% intervals
+  name only - control             -3.7 [-8.9, +1.1], 20 games differ
+  without fridge - whole note    -13.3 [-21.5, -6.5], 45 games differ
+  advice only - whole note       -11.5 [-18.1, -4.8], 43 games differ
+  from a win - whole note         +1.1 [-4.1, +6.3], 35 games differ
+planned, only wins that end with putting the object down, 98.75% intervals
+  name only - control             -6.3 [-12.6, -0.4], 24 games differ
+  without fridge - whole note    -13.7 [-24.0, -5.6], 44 games differ
+  advice only - whole note       -13.0 [-21.9, -4.4], 47 games differ
+  from a win - whole note         +1.5 [-5.2, +8.5], 32 games differ
+games with one starting place, 81 games, won: whole_note 78.2, from_a_win 78.2, without_fridge 62.1, advice_only 63.4, name_only 7.0, control 14.0
+  name only - control             -7.0 [-14.4, -0.4], 24 games differ
+  without fridge - whole note    -16.0 [-28.6, -6.4], 40 games differ
+  advice only - whole note       -14.8 [-25.1, -5.3], 44 games differ
+  from a win - whole note         +0.0 [-6.5, +6.5], 28 games differ
+note: cool-1, 52 games, won: whole_note 85.9, from_a_win 87.2, without_fridge 67.3, advice_only 68.6, name_only 9.6, control 12.8
+  name only - control             -3.2 [-8.8, +3.9], 17 games differ
+  without fridge - whole note    -18.6 [-28.2, -9.0], 29 games differ
+  advice only - whole note       -17.3 [-26.8, -8.0], 29 games differ
+  from a win - whole note         +1.3 [-3.8, +7.1], 17 games differ
+note: cool-2, 38 games, won: whole_note 61.4, from_a_win 62.3, without_fridge 52.6, advice_only 51.8, name_only 4.4, control 14.0
+  name only - control             -9.6 [-19.3, -0.9], 9 games differ
+  without fridge - whole note     -8.8 [-20.2, +0.0], 16 games differ
+  advice only - whole note        -9.6 [-21.1, +0.8], 17 games differ
+  from a win - whole note         +0.9 [-8.0, +10.8], 15 games differ
+goal in the game: as an action, 54 games, won: whole_note 76.5, from_a_win 76.5, without_fridge 59.9, advice_only 64.2, name_only 6.8, control 13.6
+  name only - control             -6.8 [-14.8, +1.4], 17 games differ
+  without fridge - whole note    -16.7 [-25.9, -7.4], 28 games differ
+  advice only - whole note       -12.3 [-20.3, -4.0], 29 games differ
+  from a win - whole note         +0.0 [-5.6, +6.2], 16 games differ
+goal in the game: as an adjective, 36 games, won: whole_note 74.1, from_a_win 76.9, without_fridge 63.0, advice_only 57.4, name_only 8.3, control 13.0
+  name only - control             -4.6 [-12.4, +2.0], 9 games differ
+  without fridge - whole note    -11.1 [-25.5, +1.6], 17 games differ
+  advice only - whole note       -16.7 [-28.7, -5.6], 17 games differ
+  from a win - whole note         +2.8 [-6.5, +12.0], 16 games differ
+games: new, 27 games, won: whole_note 77.8, from_a_win 80.2, without_fridge 55.6, advice_only 63.0, name_only 4.9, control 11.1
+  name only - control             -6.2 [-12.5, +1.1], 7 games differ
+  without fridge - whole note    -22.2 [-37.2, -8.8], 17 games differ
+  advice only - whole note       -14.8 [-25.9, -3.7], 12 games differ
+  from a win - whole note         +2.5 [-8.0, +15.0], 11 games differ
+games: of the study on old memories, 63 games, won: whole_note 74.6, from_a_win 75.1, without_fridge 63.5, advice_only 60.8, name_only 8.5, control 14.3
+  name only - control             -5.8 [-13.2, +1.1], 19 games differ
+  without fridge - whole note    -11.1 [-19.6, -3.2], 28 games differ
+  advice only - whole note       -13.8 [-22.2, -5.3], 34 games differ
+  from a win - whole note         +0.5 [-4.8, +5.8], 21 games differ
+each room left out in turn (24), smallest and largest difference: name only - control -7.3 to -4.6; without fridge - whole note -16.7 to -12.4; advice only - whole note -16.3 to -12.6; from a win - whole note +0.0 to +2.4
+each kind of object left out in turn (13), smallest and largest difference: name only - control -7.4 to -5.2; without fridge - whole note -18.1 to -11.6; advice only - whole note -15.8 to -11.2; from a win - whole note +0.4 to +2.1
+the answer right after taking the object has the words "always cool": whole_note 119 of 269, from_a_win 145 of 270, without_fridge 79 of 270, advice_only 169 of 270, name_only 0 of 270, control 0 of 269
