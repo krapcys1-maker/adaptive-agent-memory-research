@@ -5,7 +5,7 @@ The [plan](../../../tools/alfworld_ladder/dated_notes/LESSON_STORY_PLAN.md) was 
 
 In our [study on old memories](../alfworld-old-lesson-121-qwen3-4b/README.md) one note about a lost game helped a lot in games where something has to be cooled. It names the fridge, it says what to do, and it tells of a lost game. Here we took these parts away one at a time.
 
-**Short answer.** The advice does most of the work. The bare sentence "always cool the mug in the fridge first, before putting it in the sidetable" won 61.5% of the plays, against 13.3% with a note that gives no advice. The whole note won 75.6%: the story around the advice was worth **14.1 points** [5.2, 23.1].
+**Short answer.** The advice does most of the work. The bare sentence "always cool the mug in the fridge first, before putting it in the sidetable" won 61.5% of the plays, against 13.3% with a note that gives no advice. The whole note won 75.6%: everything around the advice (that there was another game, its task and the word "Note:") was together worth **14.1 points** [5.2, 23.1]. Which part did it, we do not know yet.
 Taking the fridge out of the advice cost about the same, **14.4 points** [5.3, 26.1]. To name the fridge without saying what it is for did not help. And with the same advice it made no large difference whether the note said that the other game was lost or solved (+1.1 points for solved, −5.2 to 7.8).
 
 <picture>
@@ -69,7 +69,9 @@ The plan announced the split into old and new games; the other rows we added aft
 | each of the 24 rooms left out in turn | −7.3 to −4.6 | −16.7 to −12.4 | −16.3 to −12.6 | +0.0 to +2.4 |
 | each of the 13 kinds of object left out in turn | −7.4 to −5.2 | −18.1 to −11.6 | −15.8 to −11.2 | +0.4 to +2.1 |
 
-The two drops rest mostly on the note about the mug. With the note about the pot alone they are about half as large, and their 95% intervals reach 0. No single room and no kind of object carries the result.
+The two drops rest mostly on the note about the mug. With the note about the pot alone they are about half as large, and their 95% intervals reach 0. No single room and no kind of object carries these two drops.
+
+**"Name only" against the control is less settled than its verdict sounds** (added 26 December 2026). "No large difference" holds for all 90 games. Without room 16 (3 games) the difference is −7.3 [−14.2, −1.1], and without room 27 (5 games) −6.7 [−13.7, −0.4]; by the plan's rule both would read "fewer games won".
 
 ## What the agent does with the note
 
@@ -96,6 +98,7 @@ We read ten lost plays, drawn at random: five with the note without the fridge a
 - We did not compare memories of won and of lost games. The games behind the two lessons were lost; the words "and solved it" were made up for this test, and the lesson stayed the same. A memory that is built from won games may hold other lessons.
 - "Name only" speaks of a fridge in another room and does not link it to cooling. It shows that such a mention was not enough, not that a place name is useless: inside the advice it was worth 14 points.
 - In [cleaning games](../alfworld-lesson-wording-50-qwen3-4b/README.md) advice of the same form did almost nothing. Do not carry the 61.5% over to other steps.
+- The lesson always stood right next to the note on where the wanted object is: just before it in 48 games, just after it in 42. All six versions of a game have it in the same place, so the comparisons are fair. Whether a lesson helps as much when it stands far from the note that is needed, we did not test.
 
 ## Check it
 
