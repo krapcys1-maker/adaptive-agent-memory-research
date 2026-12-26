@@ -93,5 +93,6 @@ The papers we know of are listed in the [plan of the last study](LESSON_STORY_PL
 - One small model, one game, one kind of step, and two lessons that we wrote.
 - The task line also makes the note longer and repeats the words "cool" and the name of the object. If it helps, we cannot say whether the agent uses it as an example of a task or whether the repeated words are enough.
 - The sentence about another game says two things: there was another game, and it was lost. In the last study "solved it" in place of "did not solve it" changed little (+1.1 points, 98.75% interval −5.2 to +7.8), so we do not test that again.
+- As in the last study, the lesson always stands right next to the note on where the wanted object is: just before it in 48 games, just after it in 42, in the same place in all versions of a game. We do not learn whether a part of the story helps as much when the lesson stands far from that note.
 - Lines that begin "Day 9: Note:" or "Day 9: Task:" are less natural than the others.
 - We test the word "Note:" only right before the bare advice, not as the mark that separates the advice from the story.
