@@ -1110,7 +1110,7 @@ def main():
     extra.update(goal_wording.build(sys.modules[__name__]))
     import dated_notes  # Appendix C: notes that go out of date, Qwen3-4B (#536, #545, #547, #549)
     extra.update(dated_notes.build(sys.modules[__name__]))
-    import short_notes  # Section 5 and Appendix M: the wording of a short note (#531, #550, #556, #557); Appendix H: K1
+    import short_notes  # Section 5 and Appendix M: the wording of a short note (#531, #550, #555, #556, #557, #564); Appendix H: K1
     extra.update(short_notes.build(sys.modules[__name__]))
     import confirm_llama  # Section 5: the 285 games with Llama-3.1-8B-Instruct, by @Hoyant-Su (#463, #494, #506)
     extra.update(confirm_llama.run(sys.modules[__name__]))

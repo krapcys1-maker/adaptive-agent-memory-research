@@ -2,7 +2,7 @@
 
 Written by `scripts/short_notes.py`; not counted in `CHECKS.md`.
 
-13 of 13 checks passed.
+19 of 19 checks passed.
 
 | Passed | Check | Detail |
 |---|---|---|
@@ -15,7 +15,13 @@ Written by `scripts/short_notes.py`; not counted in `CHECKS.md`.
 | yes | short notes, Qwen3.5-9B: the planned comparisons used in the text equal the README | [True, True, True, True, True, True] |
 | yes | short notes, Qwen3.5-9B: plays won after the object was put down unprepared equal the README |  |
 | yes | short notes, Qwen3.5-9B: wins after the object was only put back equal the README |  |
+| yes | short notes: fact against advice without the mug note equals the README on both models | [True, True] |
+| yes | short notes, Qwen3-4B: ban against advice without the mug note equals the README | ('-1.0', '[-4.4, 2.3]') |
 | yes | short notes: check.py of alfworld-lesson-wording-50-qwen3-4b rebuilds its results | check.py |
 | yes | short notes: shares of the lesson-wording run, counted from records.jsonl, equal the README | old 2.0; general 6.7; correcting 12.0; both 50.0; control 0.0 |
 | yes | short notes: the comparisons of the lesson-wording run used in the text equal the README | [True, True, True, True, True] |
+| yes | short notes: the answers that name the place of the other game, counted from answers.jsonl.gz, equal the README | 57 and 8 of 150 |
+| yes | short notes: check.py of alfworld-lesson-story-90-qwen3-4b rebuilds its results | check.py |
+| yes | short notes: shares of the lesson-story run, counted from records.jsonl, equal the README | 75.6; 76.7; 61.1; 61.5; 7.4; 13.3 |
+| yes | short notes: the comparisons of the lesson-story run used in the text equal the README | [True, True, True, True, True, True, True, True] |
 | yes | short notes: solved tasks of K1, counted from its eval files, and its interval equal the README | M 154; S 155; N 146; P 142; X 136 |

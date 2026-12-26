@@ -14,7 +14,7 @@ An agent loses a game because it skipped a step. What should its memory say abou
 The note is always about another object and another place than the game at hand. We compare with **filler**: neutral text without a lesson, so that every prompt has about the same length.
 
 **Short answer.** On both models a note that only says what happened wins more games than filler of the same length: +6.0 points [3.0, 9.0] for Qwen3-4B and **+33.3 [26.5, 40.2]** for Qwen3.5-9B. The same mistake written as advice wins more than the plain fact: 9.5 points [5.3, 13.7] and 7.8 [1.3, 14.3] more.
-A ban does about as well as advice on Qwen3.5-9B and slightly worse on Qwen3-4B. So for these models and these texts: keep the record of the mistake, and turn it into an instruction before it is shown.
+A ban does about as well as advice on Qwen3.5-9B and slightly worse on Qwen3-4B. So for these models and these texts an instruction did better than the bare record of the mistake. How much better depends on the note: most of it on Qwen3-4B comes from one of the four notes, the one about a mug ([checks](#checks)).
 For Qwen3.5-9B the lead of the advice is the weakest of these results: it needs the third repeat, which we could finish only because we [raised the limit of money](#one-change-of-the-rules-during-the-run) during the run.
 
 <picture>
@@ -81,6 +81,8 @@ On Qwen3.5-9B claim 1 holds for both kinds alone; that the fact trails the advic
 ## Checks
 
 - **Each of the four notes.** On Qwen3.5-9B the fact beats filler with every note alone (+24.8 to +44.2). On Qwen3-4B it does so with the two cooling notes only. That the fact trails the advice comes on Qwen3-4B mostly from the mug note (−25.0 [−34.3, −15.7]; pot −4.8 [−11.6, 2.1]).
+  Without the mug note (127 games, 98.3%) fact − advice is −3.1 [−6.3, −0.0] on Qwen3-4B, just below zero, and −6.0 [−13.0, 0.9] on Qwen3.5-9B, open; there the advice is ahead of the fact with each of the four notes.
+  Ban − advice on Qwen3-4B is −10.9 with the mug note and −1.0 [−4.4, 2.3] without it: its verdict rests on that note. Added after the run.
 - **Our change of the goal line.** All goals read "put a clean mug in cabinet"; in 96 games ALFWorld had written "clean some mug and put it in cabinet" and we rewrote it. Claim 1 holds in both groups on both models.
 - **Games whose object starts in two places** (18). Without them all verdicts stay the same on Qwen3-4B. On Qwen3.5-9B claim 2 becomes open: −7.0 [−14.1, 0.1] (98.3%).
 - **Wins that may not be real.** 17 (4B) and 42 (9B) episodes were won without the prepared object being put down (a known quirk of the game). Counted as losses, the claims are +5.8, −9.3 and −3.9 (4B) and +32.8, −7.6 and −1.1 (9B), with the same verdicts. Added after the run.
