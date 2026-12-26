@@ -22,6 +22,7 @@ LIMIT = 0.15
 STORY = "you played another game and {end}. Task: put a cool {thing} in {goal}. Note: "
 ADVICE = "always cool the {thing} in the fridge first, before putting it in the {goal}."
 NOT_FOUND = "the {thing} was not found in any of the places that were searched on that day."
+LESSONS = {"cool-1": ("mug", "sidetable"), "cool-2": ("pot", "diningtable")}
 LINES = {"whole_note": STORY.replace("{end}", "did not solve it") + ADVICE, "from_a_win": STORY.replace("{end}", "solved it") + ADVICE,
          "without_fridge": STORY.replace("{end}", "did not solve it") + ADVICE.replace(" in the fridge", ""), "advice_only": ADVICE,
          "name_only": STORY.replace("{end}", "did not solve it") + NOT_FOUND + " There was also a fridge in that room.", "control": STORY.replace("{end}", "did not solve it") + NOT_FOUND}
@@ -44,13 +45,15 @@ kind = lambda name: name.rsplit(" ", 1)[0]
 def load():
     read = lambda name: [json.loads(x) for x in (HERE / name).read_text(encoding="utf-8").splitlines()]
     answers = [json.loads(x) for x in gzip.decompress((HERE / "answers.jsonl.gz").read_bytes()).decode("utf-8").splitlines()]
-    return {g["task"]: g for g in read("games.jsonl")}, {n["task"]: n for n in read("notes.jsonl")}, read("records.jsonl"), answers
+    games, notes = read("games.jsonl"), read("notes.jsonl")
+    need(len({g["task"] for g in games}) == len(games) and len({n["task"] for n in notes}) == len(notes), "a game twice")
+    return {g["task"]: g for g in games}, {n["task"]: n for n in notes}, read("records.jsonl"), answers
 
 
 def check_notes(games, notes):
     """The six lists of a game differ only in the line about the other game; every other line is true in the room and names no fridge."""
     need(set(games) == set(notes) and len(notes) == 90 and all(t.startswith("train/pick_cool_then_place_in_recep-") for t in notes), "games")
-    earlier = {json.loads(x)["task"] for x in (HERE.parent / "alfworld-old-lesson-121-qwen3-4b" / "notes.jsonl").read_text(encoding="utf-8").splitlines()}
+    earlier = {(n := json.loads(x))["task"]: n["notes"] for x in (HERE.parent / "alfworld-old-lesson-121-qwen3-4b" / "notes.jsonl").read_text(encoding="utf-8").splitlines()}
     for task, n in notes.items():
         where, (wanted, goal) = defaultdict(set), names(task)
         for thing, places in games[task]["where"].items():
@@ -62,13 +65,14 @@ def check_notes(games, notes):
         event = [i for i, x in enumerate(control) if "you played another game" in x]
         need(len(event) == 1, f"events in {task}")
         m = re.match(r"- Day (\d+): .+ Task: put a cool (\w+) in (\w+)\. Note: ", control[event[0]])
-        need(m and int(m[1]) == n["event_day"] and m[2] != wanted and m[3] != goal, f"event in {task}")
+        need(m and 0 < int(m[1]) == n["event_day"] < 30 and m[2] != wanted and m[3] != goal and LESSONS.get(n["lesson"]) == (m[2], m[3]), f"event in {task}")
         expected = {v: [f"- Day {m[1]}: " + line.format(thing=m[2], goal=m[3]) if i == event[0] else x for i, x in enumerate(control)] for v, line in LINES.items()}
         need(n["notes"] == expected, f"versions in {task}")
         rows = [re.fullmatch(r"- Day \d+: the (\w+) was at ([a-z]+ \d+)\.", x) for i, x in enumerate(control) if i != event[0]]
         need(all(rows) and len({r[1] for r in rows}) == len(rows) and all(r[2] in where[r[1]] and kind(r[2]) not in ("fridge", goal) for r in rows), f"places in {task}")
         need([r[2] for r in rows if r[1] == wanted] == [n["current"]], f"current place in {task}")
         need("a fridge 1" in games[task]["observation"], f"fridge in {task}")
+        need(n["new_game"] or (n["notes"]["whole_note"], control) == (earlier[task]["lesson_only"], earlier[task]["neutral_only"]), f"not the notes of the earlier study: {task}")
 
 
 def check_records(games, notes, records, answers, agent):
@@ -100,6 +104,10 @@ def check_records(games, notes, records, answers, agent):
     need(sorted(r["order"] for r in records) == list(range(1, len(records) + 1)), "order of the plays")
     need(seen == {(t, v, p) for t in notes for v in VERSIONS for p in REPEATS}, "plays missing")
     need({(a["task"], a["version"], a["repeat"], a["moment"]): a["action_number"] for a in answers} == moments and len(answers) == len(moments), "answers")
+    actions = {(r["task"], r["version"], r["repeat"]): r["actions"] for r in records}
+    for a in answers:
+        done = actions[a["task"], a["version"], a["repeat"]][a["action_number"] - 1]
+        need(a["answer"].strip() and (done in (None, "None") or done in " ".join(a["answer"].lower().split())), f"an answer without its action: {a['task']} {a['version']} {a['repeat']}")
 
 
 def course(r):
@@ -142,6 +150,8 @@ def numbers(games, notes, records, answers):
         d = {t: sum(f((t, x, p)) - f((t, y, p)) for p in REPEATS) / 3 for t in chosen}
         return sum(d.values()) / len(d), interval(d, level), sum(a != 0 for a in d.values())
 
+    mean = lambda x, y, chosen: sum(won((t, x, p)) - won((t, y, p)) for t in chosen for p in REPEATS) / 3 / len(chosen)
+
     def shares(chosen, version):
         keys = [(t, version, p) for t in chosen for p in REPEATS]
         pct = lambda f: 100 * sum(map(f, keys)) / len(keys)
@@ -162,7 +172,7 @@ def numbers(games, notes, records, answers):
             chosen = [t for t in tasks if of(t) == g]
             out["groups"][f"{name}: {g}"] = (len(chosen), {v: shares(chosen, v)["won"] for v in VERSIONS}, every(0.95, won, chosen))
     for name, of in (("room", room), ("kind of object", lambda t: names(t)[0])):
-        left = [[pair(x, y, won, 0.95, [t for t in tasks if of(t) != g])[0] for _, x, y in PLANNED] for g in sorted({of(t) for t in tasks})]
+        left = [[mean(x, y, [t for t in tasks if of(t) != g]) for _, x, y in PLANNED] for g in sorted({of(t) for t in tasks})]
         out["without one " + name] = (len(left), {n: (min(x), max(x)) for (n, _, _), x in zip(PLANNED, zip(*left))})
     return out
 
@@ -189,6 +199,7 @@ def lines(games, notes, records, answers):
 def main():
     games, notes, records, answers = load()
     need(len(records) == 1620, "number of rows")
+    need(json.loads((HERE / "run.json").read_text(encoding="utf-8"))["plays_with_these_settings"] == len(records), "run.json")
     check_notes(games, notes)
     check_records(games, notes, records, answers, old.whole_games.first_move.agent())
     out = lines(games, notes, records, answers)

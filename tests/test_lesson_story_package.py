@@ -76,7 +76,15 @@ def lesson_about_the_wanted_object(n):
     n["notes"] = {k: [x.replace(f" {other} ", f" {n['object']} ") if "another game" in x or "always" in x else x for x in v] for k, v in n["notes"].items()}
 
 
-@pytest.mark.parametrize("edit, message", [(drop_a_note, "versions in"), (wrong_place, "places in"), (two_versions_the_same, "versions in"), (fridge_in_another_note, "places in"),
+def other_lesson_name(n):
+    n["lesson"] = {"cool-1": "cool-2", "cool-2": "cool-1"}[n["lesson"]]
+
+
+def another_day(n):
+    n["event_day"] += 1
+
+
+@pytest.mark.parametrize("edit, message", [(other_lesson_name, "event in"), (another_day, "event in"), (drop_a_note, "versions in"), (wrong_place, "places in"), (two_versions_the_same, "versions in"), (fridge_in_another_note, "places in"),
                                            (lesson_about_the_wanted_object, "event in")])
 def test_check_notices_wrong_notes(data, edit, message):
     games, notes = data[0], copy.deepcopy(data[1])
@@ -124,6 +132,26 @@ def test_check_notices_a_missing_answer(data):
         check.check_records(*data[:3], data[3][1:], AGENT)
 
 
+def test_check_notices_answers_of_another_play(data):
+    answers = copy.deepcopy(data[3])
+    actions = {(r["task"], r["version"], r["repeat"]): r["actions"] for r in data[2]}
+    does = lambda a: actions[a["task"], a["version"], a["repeat"]][a["action_number"] - 1]
+    a = answers[0]
+    b = next(x for x in answers if does(x) not in (None, "None") and does(x) not in " ".join(a["answer"].lower().split()))
+    a["answer"], b["answer"] = b["answer"], a["answer"]
+    with pytest.raises(SystemExit, match="without its action"):
+        check.check_records(*data[:3], answers, AGENT)
+
+
+def test_check_notices_notes_unlike_the_earlier_study(data):
+    notes = copy.deepcopy(data[1])
+    n = next(n for n in notes.values() if not n["new_game"])
+    i = next(i for i, x in enumerate(n["notes"]["control"]) if "another game" not in x)
+    n["notes"] = {v: [re.sub(r"Day \d+", "Day 2", x) if j == i else x for j, x in enumerate(lines)] for v, lines in n["notes"].items()}
+    with pytest.raises(SystemExit, match="not the notes of the earlier study"):
+        check.check_notes(data[0], notes)
+
+
 def test_readings():
     cases = {(0.2, (0.01, 0.3), 12): "more", (-0.05, (-0.09, -0.01), 12): "fewer", (0.05, (-0.01, 0.12), 8): "no large difference", (0.05, (-0.01, 0.15), 8): "open",
              (-0.05, (-0.15, 0.02), 8): "open", (0.02, None, 3): "no large difference", (0.06, None, 4): "open", (0.02, None, 90): "open"}
@@ -149,7 +177,9 @@ def test_readme_follows_the_numbers(numbers, readme, data):
     d, p, _ = numbers["planned"]["without fridge - whole note"]
     assert f"**{-100 * d:.1f} points** [{turned(p)}]" in readme
     d, p, _ = numbers["condition"]
-    assert f"beats the control by {100 * d:.1f} points [{limits(p)}] (95%)" in readme and p[0] > check.LIMIT
+    assert f"It does: by {100 * d:.1f} points [{limits(p)}] (95%)" in readme and p[0] > check.LIMIT
+    d, p, _ = numbers["planned"]["from a win - whole note"]
+    assert f"({signed(d)} points for solved, {limits(p).replace(', ', ' to ')})" in readme
     a, b, c = (numbers["described"][k] for k in ("advice only - control", "without fridge - control", "from a win - control"))
     assert f"by {100 * a[0]:.1f} points [{limits(a[1])}], the note without the fridge by {100 * b[0]:.1f} [{limits(b[1])}], the note from a won game by {100 * c[0]:.1f} [{limits(c[1])}]" in readme
     listed = lambda x: "{}, {}, {} and {}".format(*(f"{signed(d)} [{limits(p)}]" for d, p, _ in x.values()))
@@ -178,7 +208,7 @@ def test_counts_in_the_readme(data, numbers, readme):
     assert f"(from {sum(a in (None, 'None') for r in records for a in r['actions']):,} our parser could extract none) and {sum(r['truncated_answers'] for r in records)} were cut" in readme
     odd = [r for r in records if r["won"] and not check.placed(r)]
     two = {t for t in notes if check.two_places(t, games[t])}
-    assert f"In {len(odd)} wins the last action is the cooling itself. All are in {len(two)} games" in readme and {r["task"] for r in odd} <= two
+    assert f"In {len(odd)} wins the last action is the cooling itself. All are in {len(two)} games" in readme and {r["task"] for r in odd} <= two and all(r["actions"][-1].startswith("cool ") for r in odd)
     count = lambda m: sum(a["moment"] == m for a in answers)
     assert f"({count('after_pickup'):,} plays)" in readme and f"({count('first_put'):,} plays)" in readme
     assert f"({sum(' some ' in n['goal_in_game'] for n in notes.values())} games) we show" in readme
@@ -203,7 +233,7 @@ def test_chart_and_replay(numbers):
     for theme in chart.THEMES:
         assert (PACKAGE / f"chart-{theme}.svg").read_bytes() == chart.chart(theme, numbers["table"]).encode("utf-8")
     replay = (PACKAGE / "replay.txt").read_text(encoding="utf-8")
-    assert "agree: 1620" in replay and hashlib.sha256((PACKAGE / "records.jsonl").read_bytes()).hexdigest() in replay
+    assert "\nagree: 1620\ndiffer: 0\n" in replay and hashlib.sha256((PACKAGE / "records.jsonl").read_bytes()).hexdigest() in replay
 
 
 def test_other_pages(numbers):
@@ -211,10 +241,17 @@ def test_other_pages(numbers):
     won = lambda v: f"{t[v]['won']:.1f}%"
     front = (ROOT / "README.md").read_text(encoding="utf-8")
     assert f"won {won('whole_note')} of the plays with a note about a lost game" in front and f"{won('advice_only')} with that advice alone ({-100 * d:.1f} points fewer, {turned(p).replace(', ', ' to ')}) and {won('control')} with" in front
+    e, q, _ = numbers["planned"]["from a win - whole note"]
+    same = f"{signed(e)}, {limits(q).replace(', ', ' to ')})"
+    assert same in front
     page = (ROOT / "docs/questions/outdated-memory.md").read_text(encoding="utf-8").split("## Keep only the advice, or the whole note?")[1]
     rows = [x.rsplit("| ", 1)[1].rstrip(" |") for x in page.split("## ")[0].splitlines() if x.startswith("| ") and x.endswith("% |")]
     assert rows == [won(v) for v in ("whole_note", "from_a_win", "without_fridge", "advice_only", "name_only", "control")]
-    assert f"the whole note was {-100 * d:.1f} points better ({turned(p).replace(', ', ' to ')})" in page and f"({-100 * numbers['groups']['note: cool-2'][2]['advice only - whole note'][0]:.1f} points)" in page
+    assert f"the whole note was {-100 * d:.1f} points better ({turned(p).replace(', ', ' to ')})" in page
+    d, p, _ = numbers["planned"]["without fridge - whole note"]
+    assert f'dropping "in the fridge" cost {-100 * d:.1f} points ({turned(p).replace(", ", " to ")})' in page and same.replace(",", " points,", 1) in page
+    pot = numbers["groups"]["note: cool-2"][2]
+    assert "({:.1f} and {:.1f} points)".format(*(-100 * pot[k][0] for k in ("without fridge - whole note", "advice only - whole note"))) in page
     row = next(x for x in (ROOT / "data/lab/experiment-registry.csv").read_text(encoding="utf-8").splitlines() if x.startswith("ALFWORLD-LESSON-STORY-90-QWEN3-4B,"))
     for name, (d, p, _) in numbers["planned"].items():
         assert f"{name} {100 * d:+.1f} [{100 * p[0]:.1f},{100 * p[1]:.1f}]" in row
