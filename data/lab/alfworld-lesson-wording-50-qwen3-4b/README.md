@@ -90,7 +90,7 @@ that a play is won exactly when the goal is reached, and recomputes [`numbers.tx
 |---|---|
 | `games.jsonl` | the start of each game: first observation, allowed actions, where every object is |
 | `notes.jsonl` | the five versions of the notes, the goal in the game and the goal shown |
-| `records.jsonl` | one line per play: version, repeat, `order` (in which the plays ended), result, all actions and the replies of the game. The action `None` means that our parser found no action in the answer |
+| `records.jsonl` | one line per play: version, repeat, `order` (in which the plays ended), result, all actions and the replies of the game. The action `None` means that our parser found no action in the answer. `tokens_read_and_written` counts the prompts and the answers of the whole play together; until 26 December 2026 it was wrongly called `output_tokens` |
 | `answers.jsonl.gz` | two full answers of the model per play: the one right after it took the object (all 750 plays), and the one at the first put of a wanted object at the goal (727 plays) |
 | `run.json`, `replay.txt` | settings and times; the replay of all plays |
 
