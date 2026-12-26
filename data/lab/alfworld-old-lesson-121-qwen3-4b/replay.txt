@@ -8,4 +8,7 @@ plays: 1210
 agree: 1210
 differ: 0
 
-records.jsonl, SHA-256: c4590e06de16fe301e5ca17fe86b7bd213a9747e8170362c88707d52f58a8c36
+records.jsonl, SHA-256: 0d234452191acf0726d1ce4b621f45e2547fcf4b908d6fe84d88ffde9f4db9d9
+
+On 26 December 2026 the field output_tokens in records.jsonl was renamed to tokens_read_and_written. Nothing else in the file changed.
+SHA-256 before that: c4590e06de16fe301e5ca17fe86b7bd213a9747e8170362c88707d52f58a8c36
