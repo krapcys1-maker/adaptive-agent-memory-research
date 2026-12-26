@@ -150,13 +150,15 @@ another game, and we wrote it in three ways: as a fact (``the fork was put in th
 first''), as a ban, or as advice (``always clean the fork in the sinkbasin first, before putting it in the sidetable''). The claims were public before the first game.
 Within 50 steps even the plain fact beat the placebo, by \ev{FailFour/ff/diff} (\ev{FailFour/ff/ci}, 98.3\%) on Qwen3-4B and
 \ev{FailNine/ff/diff} (\ev{FailNine/ff/ci}) on Qwen3.5-9B. The advice beat the fact, by \ev{FailFour/af/diff} (\ev{FailFour/af/ci}) and
-\ev{FailNine/af/diff} (\ev{FailNine/af/ci}); the ban was slightly behind the advice on Qwen3-4B and about the same on Qwen3.5-9B. For Qwen3.5-9B the lead of the advice over the fact needs the third repeat, which we could finish only
+\ev{FailNine/af/diff} (\ev{FailNine/af/ci}); the ban was slightly behind the advice on Qwen3-4B, which rests on one of the four notes, and about the same on Qwen3.5-9B. For Qwen3.5-9B the lead of the advice over the fact needs the third repeat, which we could finish only
 after raising the spending limit during the run, a deviation from the plan; with two repeats it is open. In the cleaning games the advice hardly
 helped Qwen3-4B (\ev{FailFour/clean/advice}\% won within 50 steps). A second run \rec{556}, with \ev{Lesson/n} other cleaning games, put the note into a list of dated notes and compared five wordings. Within 20 steps
 Qwen3-4B won \ev{Lesson/won/old}\% with the advice above and \ev{Lesson/won/both}\% with a lesson that speaks of any object and says what was wrong
 (``the object only counts as clean after you clean it in the sinkbasin, even if it looks clean''), a gain of \ev{Lesson/both/diff}
-(\ev{Lesson/both/ci}, 98.3\%). We wrote all these notes, and each fitted its game, so the runs do not show that an agent can learn from its own mistakes
-(Appendix~\ref{app:results}) [C44, C45]. Four runs on short notes about places that go out of date are in the same appendix [C43].
+(\ev{Lesson/both/ci}, 98.3\%). A third run \rec{564}, with \ev{Story/n} cooling games, took the note about a lost game apart. Within 20 steps Qwen3-4B won
+\ev{Story/won/whole}\% with the whole note, \ev{Story/won/advice}\% with its advice alone and \ev{Story/won/control}\% with the note without advice. The advice did most of the work, and the story around it
+added to it (advice alone minus whole note \ev{Story/advice/diff}, \ev{Story/advice/ci}, 98.75\%). We wrote all these notes, and each fitted its game, so the runs do not show that an agent can learn from its own mistakes
+(Appendix~\ref{app:results}) [C44, C45, C46]. Four runs on short notes about places that go out of date are in the same appendix [C43].
 
 \subsection{A written rule, own experience, and the place of the object}
 \label{sec:pending}

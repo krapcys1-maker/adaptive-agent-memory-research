@@ -34,7 +34,7 @@ def test_all_checks_pass_on_the_packages():
     (sn.failure_note, sn.FAIL, "README.md", "| 50.3% | 57.2% | 58.1% | 70.4% |", "| 51.3% | 57.2% | 58.1% | 70.4% |"), (sn.failure_note, sn.FAIL, "README.md", "\u22125.9 [\u221212.9, 1.2]", "\u22126.9 [\u221212.9, 1.2]"),
     (sn.lesson_wording, sn.LESSON, "README.md", "| 50.0% | 62.7%", "| 51.0% | 62.7%"),
     (sn.lesson_wording, sn.LESSON, "README.md", "**+48.0** [34.8", "**+49.0** [34.8"), (sn.lesson_story, sn.STORY, "README.md", "| 61.5% | 71.5%", "| 62.5% | 71.5%"), (sn.lesson_story, sn.STORY, "README.md", "**\u221214.1** [", "**\u221215.1** ["),
-    (sn.lesson_story, sn.STORY, "README.md", "\u22129.6 [\u221221.1", "\u22128.6 [\u221221.1"), (sn.failure_note, sn.FAIL, "README.md", "\u22121.1 [", "\u22122.1 ["), (sn.k1, sn.K1, "README.md", "P 32.0%", "P 33.0%"), (sn.k1, sn.K1, "README.md", "[-6.0; 11.4]", "[-5.0; 11.4]")])
+    (sn.lesson_story, sn.STORY, "README.md", "\u22129.6 [\u221221.1", "\u22128.6 [\u221221.1"), (sn.failure_note, sn.FAIL, "README.md", "\u22121.0 [", "\u22121.1 ["), (sn.k1, sn.K1, "README.md", "P 32.0%", "P 33.0%"), (sn.k1, sn.K1, "README.md", "[-6.0; 11.4]", "[-5.0; 11.4]")])
 def test_a_changed_number_is_caught(monkeypatch, part, folder, name, old, new):
     original = pathlib.Path.read_text
 

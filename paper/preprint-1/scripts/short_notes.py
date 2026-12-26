@@ -155,7 +155,7 @@ def lesson_story(be):
                 diff[r["task"]] = diff.get(r["task"], 0) + r["won"] * (1 if r["version"] == a else -1) / 3
         d, ci = sum(diff.values()) / len(diff), m.interval(diff, level)
         out[f"Story/{key}/diff"], out[f"Story/{key}/ci"] = be.f3(d), be.ci3(ci)
-        shown = " ".join(points(d, ci))
+        shown = " ".join(points(d, ci)).replace("-0.0]", "0.0]")
         said.append(start + shown in plain if start else shown.lstrip("+").replace(" [", " points [") in plain if key == "advice-control" else shown in plain)
     be.check("short notes: the comparisons of the lesson-story run used in the text equal the README", all(said), str(said))
     return out
