@@ -81,7 +81,7 @@ On Qwen3.5-9B claim 1 holds for both kinds alone; that the fact trails the advic
 ## Checks
 
 - **Each of the four notes.** On Qwen3.5-9B the fact beats filler with every note alone (+24.8 to +44.2). On Qwen3-4B it does so with the two cooling notes only. That the fact trails the advice comes on Qwen3-4B mostly from the mug note (−25.0 [−34.3, −15.7]; pot −4.8 [−11.6, 2.1]).
-  Without the mug note (127 games, 98.3%) fact − advice is −3.2 [−6.3, −0.0] on Qwen3-4B, just below zero, and −6.0 [−13.0, 0.9] on Qwen3.5-9B, open; there the advice is ahead of the fact with each of the four notes.
+  Without the mug note (127 games, 98.3%) fact − advice is −3.1 [−6.3, −0.0] on Qwen3-4B, just below zero, and −6.0 [−13.0, 0.9] on Qwen3.5-9B, open; there the advice is ahead of the fact with each of the four notes.
   Ban − advice on Qwen3-4B is −10.9 with the mug note and −1.0 [−4.4, 2.3] without it: its verdict rests on that note. Added after the run.
 - **Our change of the goal line.** All goals read "put a clean mug in cabinet"; in 96 games ALFWorld had written "clean some mug and put it in cabinet" and we rewrote it. Claim 1 holds in both groups on both models.
 - **Games whose object starts in two places** (18). Without them all verdicts stay the same on Qwen3-4B. On Qwen3.5-9B claim 2 becomes open: −7.0 [−14.1, 0.1] (98.3%).
