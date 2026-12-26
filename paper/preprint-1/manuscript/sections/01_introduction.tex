@@ -25,7 +25,7 @@ procedure for the task type (a \emph{procedure card}). Figure~\ref{fig:design} s
 \paragraph{Findings.} That retrieved trajectories help an agent is known. What we add is a controlled estimate of what
 they give.
 \begin{enumerate}
-  \item \textbf{The gain is content, not added text.} In two tests with claims fixed in public before the first game, the
+  \item \textbf{The walkthroughs give more than added text.} In two tests with claims fixed in public before the first game, the
   walkthroughs beat the placebo on every model tested: three models on \ev{ConfFour/n} new games, and two on
   \ev{UnsFour/n} games in rooms that the memory bank does not contain. The placebo showed no gain over no memory
   (Sections~\ref{sec:confirm} and~\ref{sec:unseen}) [C30, C37, C41].
@@ -40,8 +40,8 @@ they give.
   no memory stays above zero in the whole game. A stronger model, gpt-6-luna, wins \ev{PP/none50/share}\% of its plays in the end
   without memory, so there the walkthroughs mostly make the wins come sooner (Section~\ref{sec:speed}) [C30, C39].
   \item \textbf{A short note about a mistake can help, and its words matter.} Notes on a lost game beat filler on both
-  Qwen models, and a note that ends in advice beat one that states the mistake; for Qwen3.5-9B the second result needs a repeat that a raised spending limit made
-  possible. In two further tests, on Qwen3-4B only, general words together with the correction of a wrong belief did much better than advice about
+  Qwen models, and a note that ends in advice beat one that states the mistake; much of that second lead comes from one of four notes, and for
+  Qwen3.5-9B it needs a repeat that a raised spending limit made possible. In two further tests, on Qwen3-4B only, general words together with the correction of a wrong belief did much better than advice about
   one object, and advice alone did worse than the whole note. We wrote these notes, and each fitted its game (Section~\ref{sec:notes}) [C44, C45, C46].
   \item \textbf{The placebo is an active control.} It changed the format of Qwen3-4B's answers and lowered the wins of
   Claude Haiku 5.5 in one run of four and of Llama-3.1-8B within 20 steps. Both baselines must therefore be reported

@@ -26,6 +26,7 @@ def test_all_checks_pass_on_the_packages():
     assert [out[f"Lesson/won/{w}"] for w in sn.WORDINGS.values()] == ["2.0", "6.7", "12.0", "50.0", "0.0"]
     assert [out[f"Story/won/{s}"] for s in sn.PARTS.values()] == ["75.6", "76.7", "61.1", "61.5", "7.4", "13.3"]
     assert (out["Story/advice/diff"], out["Story/advice/ci"], out["Story/n"], out["Story/new"], out["Story/plays"]) == ("-0.141", "[-0.231, -0.052]", "90", "27", "1{,}620")
+    assert (out["Story/whole-control/diff"], out["Story/whole-control/ci"]) == ("+0.622", "[+0.552, +0.693]")
     assert out["Story/shared"] == "63"  # Table 4 must not call the tests independent
     assert (out["Story/pot/noplace/ci"], out["Story/once/place/ci"]) == ("[-0.202, +0.000]", "[-0.144, -0.004]")  # an end at zero is not below zero
     assert (out["Lesson/named/general"], out["Lesson/named/both"]) == ("57", "8") and (out["FailFour/nomug/af/ci"], out["FailNine/nomug/af/ci"]) == ("[+0.000, +0.063]", "[-0.009, +0.130]")

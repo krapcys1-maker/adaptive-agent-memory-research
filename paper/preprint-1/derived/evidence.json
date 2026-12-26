@@ -14011,6 +14011,8 @@
   "Story/won/ci": "[-0.052, +0.078]",
   "Story/advice-control/diff": "+0.481",
   "Story/advice-control/ci": "[+0.407, +0.556]",
+  "Story/whole-control/diff": "+0.622",
+  "Story/whole-control/ci": "[+0.552, +0.693]",
   "Story/once/place/diff": "-0.070",
   "Story/once/place/ci": "[-0.144, -0.004]",
   "Story/pot/noplace/diff": "-0.088",

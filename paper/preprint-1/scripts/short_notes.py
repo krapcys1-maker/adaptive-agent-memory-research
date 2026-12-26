@@ -171,7 +171,7 @@ def lesson_story(be):
     ones = lambda v: sum(r["won"] for r in rows if r["version"] == v and notes[r["task"]]["lesson"] == "cool-2") / sum(r["version"] == v and notes[r["task"]]["lesson"] == "cool-2" for r in rows)
     for key, a, b, level, start in (("advice", "advice_only", "whole_note", .9875, "advice only - whole note | "), ("noplace", "without_fridge", "whole_note", .9875, "without the fridge - whole note | "),
                                     ("place", "name_only", "control", .9875, "name only - control | "), ("won", "from_a_win", "whole_note", .9875, "from a won game - whole note | "),
-                                    ("advice-control", "advice_only", "control", .95, "advice only beats the control by "), ("once/place", "name_only", "control", .9875, "Without the 9 games they are "),
+                                    ("advice-control", "advice_only", "control", .95, "advice only beats the control by "), ("whole-control", "whole_note", "control", .95, "more than 15 points. It does: by "), ("once/place", "name_only", "control", .9875, "Without the 9 games they are "),
                                     ("pot/noplace", "without_fridge", "whole_note", .95, None), ("pot/advice", "advice_only", "whole_note", .95, None)):
         diff = {}
         for r in rows:
@@ -181,7 +181,7 @@ def lesson_story(be):
         ci = [0.0 if abs(x) < 1e-9 else x for x in m.interval({t: x / 3 for t, x in diff.items()}, level)]  # an end at exactly zero must not read as below zero
         out[f"Story/{key}/diff"], out[f"Story/{key}/ci"] = be.f3(d), be.ci3(ci)
         shown = " ".join(points(d, ci))
-        if key == "advice-control":
+        if key in ("advice-control", "whole-control"):
             shown = shown.lstrip("+").replace(" [", " points [")
         elif key.startswith("pot/"):  # the row must hold the two cells in this order
             pot = [*pot, shown] if key == "pot/advice" else [shown]

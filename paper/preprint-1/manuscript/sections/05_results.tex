@@ -23,7 +23,7 @@ and~\ref{tab:unseen} and, for Llama, in Appendix~\ref{app:confirm}.}
 \input{generated/tab_shares.tex}
 \end{table}
 
-\subsection{The gain is content: \ev{ConfFour/n} new games, three models}
+\subsection{Walkthroughs beat filler of the same length: \ev{ConfFour/n} new games, three models}
 \label{sec:confirm}
 \textbf{The walkthroughs beat the placebo on all three models.} Within 20 steps the lead was
 \ev{ConfFour/t2/diff} for Qwen3-4B, \ev{ConfNine/t2/diff} for Qwen3.5-9B and \ev{ConfLlama/t2/diff} for Llama-3.1-8B.
@@ -184,11 +184,12 @@ The cards tested whether a short rule could replace two walkthroughs. We now ask
 mistake, which words make it useful? Three tests with claims public before the first game compared versions of such a note (Table~\ref{tab:notes}).
 They do not test whether a note could replace the walkthroughs. A note names an earlier game and its task and ends in one sentence, for example ``always clean the fork
 first''. We wrote all the notes. They speak of another object than the game at hand, but the step they name is the one that the game needs.
+In all three tests the goal leaves the action open, as in ``put a clean mug in cabinet''. The first test put the note next to filler; the other two put it among true notes on where things are.
 
 \begin{table}[htbp]
 \centering\small
 \caption{Three tests of short notes, selected versions: percentage of plays won, three plays per game. Compare rows within one test only, because
-step limits and the text around the note differ. The tests are not independent samples: the third reuses \ev{Story/shared} cooling games of the first and adds
+step limits and the text around the note differ. The wording is shortened here; the notes also named the appliance and most of them the destination of the other game (Appendix~\ref{app:results}). The tests are not independent samples: the third reuses \ev{Story/shared} cooling games of the first and adds
 \ev{Story/new}. Sources: \rec{557}, \rec{556}, \rec{564}.}
 \label{tab:notes}
 \begin{tabular}{@{}lrr@{}}
@@ -196,7 +197,7 @@ step limits and the text around the note differ. The tests are not independent s
 What the note says & Qwen3-4B & Qwen3.5-9B \\
 \midrule
 \multicolumn{3}{@{}l}{\emph{Fact or advice: \ev{Fail/n} cleaning and cooling games, 50 steps}} \\
-\quad filler of the same length & \ev{FailFour/won50/filler} & \ev{FailNine/won50/filler} \\
+\quad length-matched filler & \ev{FailFour/won50/filler} & \ev{FailNine/won50/filler} \\
 \quad fact: the fork was put away without being cleaned first & \ev{FailFour/won50/fact} & \ev{FailNine/won50/fact} \\
 \quad ban: never put the fork away without cleaning it first & \ev{FailFour/won50/ban} & \ev{FailNine/won50/ban} \\
 \quad advice: always clean the fork first & \ev{FailFour/won50/advice} & \ev{FailNine/won50/advice} \\
@@ -205,8 +206,8 @@ What the note says & Qwen3-4B & Qwen3.5-9B \\
 \multicolumn{3}{@{}l}{\emph{Words of the lesson: \ev{Lesson/n} cleaning games, 20 steps}} \\
 \quad the advice above, about one object & \ev{Lesson/won/old} & -- \\
 \quad about any object & \ev{Lesson/won/general} & -- \\
-\quad about one object, corrects a wrong belief & \ev{Lesson/won/correcting} & -- \\
-\quad about any object, corrects a wrong belief & \ev{Lesson/won/both} & -- \\
+\quad about one object, says when it counts as clean & \ev{Lesson/won/correcting} & -- \\
+\quad about any object, says when it counts as clean & \ev{Lesson/won/both} & -- \\
 \midrule
 \multicolumn{3}{@{}l}{\emph{The lesson and its story: \ev{Story/n} cooling games, 20 steps}} \\
 \quad note on a lost game, no advice & \ev{Story/won/control} & -- \\
@@ -219,7 +220,8 @@ What the note says & Qwen3-4B & Qwen3.5-9B \\
 
 \textbf{A note that states the mistake helped, and one that gives advice helped more.} Within 50 steps the note with the fact beat the filler by \ev{FailFour/ff/diff}
 (\ev{FailFour/ff/ci}, 98.3\%) on Qwen3-4B and \ev{FailNine/ff/diff} (\ev{FailNine/ff/ci}) on Qwen3.5-9B. The advice beat the fact by
-\ev{FailFour/af/diff} (\ev{FailFour/af/ci}) and \ev{FailNine/af/diff} (\ev{FailNine/af/ci}). The ban was slightly behind the advice on
+\ev{FailFour/af/diff} (\ev{FailFour/af/ci}) and \ev{FailNine/af/diff} (\ev{FailNine/af/ci}). Much of this lead comes from the note about a mug. Without it, by checks made after the run, the lead is \ev{FailFour/nomug/af/diff} (\ev{FailFour/nomug/af/ci}) and \ev{FailNine/nomug/af/diff}
+(\ev{FailNine/nomug/af/ci}). The notes also add a third entry to the prompt that the filler does not have. The ban was slightly behind the advice on
 Qwen3-4B, which rests on one of the four notes, and about the same on Qwen3.5-9B. For Qwen3.5-9B the lead of the advice over the fact needs the
 third repeat, which we could finish only after raising the spending limit during the run, a deviation from the plan; with two repeats it is
 open. In the cleaning games the advice hardly helped Qwen3-4B (\ev{FailFour/clean/advice}\% won) [C44].
@@ -230,9 +232,10 @@ looks clean'') won \ev{Lesson/both/diff} more (\ev{Lesson/both/ci}, 98.3\%) than
 of the plan (\ev{Lesson/general/diff}, \ev{Lesson/general/ci}). The combined version also drops the name of a place from the other game, so part of its lead may come
 from that [C45].
 
-\textbf{The advice did most of the work, and the text around it added to it.} The third test took such a note apart. With the advice alone, without
+\textbf{The advice did most of the work, and the text around it added to it.} The third test took such a note apart. With a neutral sentence in place of the advice
+the model won \ev{Story/won/control}\% of the plays, against \ev{Story/won/whole}\% with the whole note (\ev{Story/whole-control/diff}, \ev{Story/whole-control/ci}, 95\%). With the advice alone, without
 the sentence about the lost game, its task and the word ``Note:'', the share of plays won fell from \ev{Story/won/whole}\% to \ev{Story/won/advice}\% (\ev{Story/advice/diff},
-\ev{Story/advice/ci}, 98.75\%). That is still far above the same note without advice (\ev{Story/advice-control/diff}, \ev{Story/advice-control/ci}, 95\%, described).
+\ev{Story/advice/ci}, 98.75\%). So the advice alone kept much of the gain, although it is also shorter.
 Which of the three removed parts matters, the test cannot say. Whether the note said that the other game was lost or solved made no large difference (\ev{Story/won/diff}, \ev{Story/won/ci}) [C46].
 
 So for these models a true and fitting lesson can help, and its wording matters. The tests do not show that an agent can write such lessons
