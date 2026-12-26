@@ -148,7 +148,8 @@ def numbers(games, notes, records, answers):
 
     def pair(x, y, f, level, chosen=tasks):
         d = {t: sum(f((t, x, p)) - f((t, y, p)) for p in REPEATS) / 3 for t in chosen}
-        return sum(d.values()) / len(d), interval(d, level), sum(a != 0 for a in d.values())
+        p = interval(d, level)  # thirds do not add up exactly: an end at zero must not come out just below or above it
+        return sum(d.values()) / len(d), p and tuple(0.0 if abs(x) < 1e-9 else x for x in p), sum(a != 0 for a in d.values())
 
     mean = lambda x, y, chosen: sum(won((t, x, p)) - won((t, y, p)) for t in chosen for p in REPEATS) / 3 / len(chosen)
 
