@@ -1,9 +1,9 @@
 \section{Introduction}
 \label{sec:intro}
 
-Suppose an agent in a text game has to put a cooled apple in the microwave. Before it starts, we show it how two similar
-tasks were solved: where the object was found, that it went into the fridge first, how each command was written. The agent
-now wins more often. Did it use what the two records say, or would any text of that length have done the same?
+Suppose an agent in a text game has to put a cooled apple in a microwave. It finds the apple, but what should it do next? We
+show it how two similar tasks were solved: where the apple was, and that the command \texttt{cool apple 1 with fridge 1} came before the
+microwave. If the agent now wins more often, how much of that comes from what the two records say, and how much would any text of that length have done?
 
 Many systems give agents such records of earlier episodes: full trajectories, distilled
 insights, workflows or rules
@@ -39,10 +39,10 @@ they give.
   \item \textbf{Part of the gain is speed.} The lead shrinks when the agent has more steps. For the two Qwen models the lead over
   no memory stays above zero in the whole game. A stronger model, gpt-6-luna, wins \ev{PP/none50/share}\% of its plays in the end
   without memory, so there the walkthroughs mostly make the wins come sooner (Section~\ref{sec:speed}) [C30, C39].
-  \item \textbf{One written sentence can help, and its words matter.} A sentence about a mistake in another game helped both
-  Qwen models, and more as advice than as a plain fact. In two further tests, on Qwen3-4B only, a lesson that spoke of any object and
-  corrected a wrong belief did much better than advice about one object, and advice without its story did worse than the whole note.
-  We wrote these notes, and each fitted its game (Section~\ref{sec:notes}) [C44, C45, C46].
+  \item \textbf{A short note about a mistake can help, and its words matter.} Notes on a lost game beat filler on both
+  Qwen models, and a note that ends in advice beat one that states the mistake; for Qwen3.5-9B the second result needs a repeat that a raised spending limit made
+  possible. In two further tests, on Qwen3-4B only, general words together with the correction of a wrong belief did much better than advice about
+  one object, and advice alone did worse than the whole note. We wrote these notes, and each fitted its game (Section~\ref{sec:notes}) [C44, C45, C46].
   \item \textbf{The placebo is an active control.} It changed the format of Qwen3-4B's answers and lowered the wins of
   Claude Haiku 5.5 in one run of four and of Llama-3.1-8B within 20 steps. Both baselines must therefore be reported
   together, with counts of malformed answers (Section~\ref{sec:placebo}) [C5, C6, C17, C41].

@@ -18,7 +18,7 @@ def _be(checks):
 def test_all_checks_pass_on_the_packages():
     checks = []
     out = sn.run(_be(checks))
-    assert len(checks) == 19 and all(ok for _, ok in checks), [n for n, ok in checks if not ok]
+    assert len(checks) == 20 and all(ok for _, ok in checks), [n for n, ok in checks if not ok]
     assert (out["Fail/n"], out["Fail/plays"], out["Lesson/n"], out["Lesson/plays"], out["Kone/plays"]) == ("179", "5{,}370", "50", "750", "444")
     assert [out[f"FailNine/won50/{a}"] for a in sn.ARMS.values()] == ["16.9", "50.3", "57.2", "58.1", "70.4"]
     assert (out["FailNine/af/diff"], out["FailNine/af/ci"]) == ("+0.078", "[+0.013, +0.143]")
@@ -26,6 +26,7 @@ def test_all_checks_pass_on_the_packages():
     assert [out[f"Lesson/won/{w}"] for w in sn.WORDINGS.values()] == ["2.0", "6.7", "12.0", "50.0", "0.0"]
     assert [out[f"Story/won/{s}"] for s in sn.PARTS.values()] == ["75.6", "76.7", "61.1", "61.5", "7.4", "13.3"]
     assert (out["Story/advice/diff"], out["Story/advice/ci"], out["Story/n"], out["Story/new"], out["Story/plays"]) == ("-0.141", "[-0.231, -0.052]", "90", "27", "1{,}620")
+    assert out["Story/shared"] == "63"  # Table 4 must not call the tests independent
     assert (out["Story/pot/noplace/ci"], out["Story/once/place/ci"]) == ("[-0.202, +0.000]", "[-0.144, -0.004]")  # an end at zero is not below zero
     assert (out["Lesson/named/general"], out["Lesson/named/both"]) == ("57", "8") and (out["FailFour/nomug/af/ci"], out["FailNine/nomug/af/ci"]) == ("[+0.000, +0.063]", "[-0.009, +0.130]")
     assert [out[f"Kone/{a}"] for a in ("none", "placebo", "random", "memory")] == ["32.9", "32.0", "34.9", "34.7"]

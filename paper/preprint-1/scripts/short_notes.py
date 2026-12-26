@@ -153,6 +153,9 @@ def lesson_story(be):
     rows = [json.loads(x) for x in (ROOT / STORY / "records.jsonl").read_text(encoding="utf-8").splitlines()]
     notes = {n["task"]: n for n in map(json.loads, (ROOT / STORY / "notes.jsonl").read_text(encoding="utf-8").splitlines())}
     out["Story/n"], out["Story/new"], out["Story/plays"] = str(len(notes)), str(sum(n["new_game"] for n in notes.values())), f"{len(rows):,}".replace(",", "{,}")
+    with open(ROOT / FAIL / "per_episode.csv", encoding="utf-8", newline="") as h:  # games that the failure-note run played too
+        out["Story/shared"] = str(len(set(notes) & {r["task"] for r in csv.DictReader(h)}))
+    be.check("short notes: games of the lesson-story run are either shared with the failure-note run or new", int(out["Story/shared"]) + int(out["Story/new"]) == len(notes), out["Story/shared"])
     said = []
     for v, s in PARTS.items():
         cell = [r["won"] for r in rows if r["version"] == v]

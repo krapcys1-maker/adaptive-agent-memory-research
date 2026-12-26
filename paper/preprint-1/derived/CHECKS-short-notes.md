@@ -2,7 +2,7 @@
 
 Written by `scripts/short_notes.py`; not counted in `CHECKS.md`.
 
-19 of 19 checks passed.
+20 of 20 checks passed.
 
 | Passed | Check | Detail |
 |---|---|---|
@@ -22,6 +22,7 @@ Written by `scripts/short_notes.py`; not counted in `CHECKS.md`.
 | yes | short notes: the comparisons of the lesson-wording run used in the text equal the README | [True, True, True, True, True] |
 | yes | short notes: the answers that name the place of the other game, counted from answers.jsonl.gz, equal the README | 57 and 8 of 150 |
 | yes | short notes: check.py of alfworld-lesson-story-90-qwen3-4b rebuilds its results | check.py |
+| yes | short notes: games of the lesson-story run are either shared with the failure-note run or new | 63 |
 | yes | short notes: shares of the lesson-story run, counted from records.jsonl, equal the README | 75.6; 76.7; 61.1; 61.5; 7.4; 13.3 |
 | yes | short notes: the comparisons of the lesson-story run used in the text equal the README | [True, True, True, True, True, True, True, True] |
 | yes | short notes: solved tasks of K1, counted from its eval files, and its interval equal the README | M 154; S 155; N 146; P 142; X 136 |
