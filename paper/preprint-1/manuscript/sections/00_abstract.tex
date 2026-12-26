@@ -1,19 +1,16 @@
 % arXiv takes at most 1920 characters of abstract; tests/test_preprint_confirm_games.py counts them with the macros filled in.
 \begin{abstract}
-Agents shown earlier trajectories as ``experience memory'' are often compared only with an agent without it. That mixes
-what the memory says with the mere presence of more text. We ask how much of the gain from two retrieved expert
-walkthroughs is content, and which content. We compare them with a placebo (content-free filler of the same length), no
-memory, random walkthroughs of the same task type and a short procedure card. Our main evidence is two tests in ALFWorld
-whose claims were public before the first game. First, the gain is content. On \ev{ConfFour/n} new games the walkthroughs
-raised the share of games won within 20 steps over the placebo by \ev{ConfFour/t2/diff} (Qwen3-4B), \ev{ConfNine/t2/diff}
-(Qwen3.5-9B) and \ev{ConfLlama/t2/diff} (Llama-3.1-8B), and on \ev{UnsFour/n} games in four rooms outside the memory bank
-by \ev{UnsFour/c2/diff} and \ev{UnsNine/c2/diff} for the two Qwen models. The placebo showed no gain over no memory.
-Second, what helps depends on the model. On the \ev{ConfFour/n} games, random walkthroughs of the right task type gave
-Qwen3.5-9B most of its gain and the other two models little or none. Within 20 steps in the new rooms, a lead over the
-procedure card was confirmed for Qwen3.5-9B only. In single TextCraft tasks, one sentence about commands with two invented
-examples, written from errors in earlier runs on \ev{Syntax/earlier} of the \ev{Syntax/items} tasks, did as well for Qwen3-4B
-as two retrieved solved games. Third, part of the gain is speed: with 50 steps instead of 20, the lead over no memory fell
-from \ev{ConfFour/t1/diff} to \ev{ConfFour/t4/diff} (Qwen3-4B) and from \ev{ConfNine/t1/diff} to \ev{ConfNine/t4/diff}
-(Qwen3.5-9B). Any added block, also the placebo, changed the format of Qwen3-4B's answers, which confounds that model's
-comparisons with no memory. Data and a script that rebuilds the numbers are public.
+Language-model agents are often shown records of solved tasks as ``experience memory''. When this helps, is it because of
+what the records say, or only because the prompt is longer? And which part of the content matters? We compare two retrieved
+expert walkthroughs with a placebo (content-free text of the same length), no memory, random walkthroughs and a short
+procedure card. Our main evidence is two tests in the household game ALFWorld whose claims were public before the first
+game. First, the gain is content. On \ev{ConfFour/n} new games the walkthroughs raised the share of games won within 20
+steps over the placebo by \ev{ConfFour/t2/diff} (Qwen3-4B), \ev{ConfNine/t2/diff} (Qwen3.5-9B) and \ev{ConfLlama/t2/diff}
+(Llama-3.1-8B). On \ev{UnsFour/n} games in four new rooms they did so for both Qwen models. The placebo showed no gain over
+no memory. Second, which content helps depends on the model: random walkthroughs of the right task type gave Qwen3.5-9B
+most of its gain and the other two little or none. Third, part of the gain is speed: with 50 steps instead of 20 the lead
+over no memory shrank on all three models. In separate tests one written sentence about a mistake also helped both Qwen
+models, and more as advice than as a plain fact; we wrote these notes, the agent did not. Any added block changed the format of Qwen3-4B's
+answers, which confounds its comparisons with no memory. Studies of agent memory should report a length-matched
+placebo next to no memory, at more than one step limit. Data and a script that rebuilds the numbers are public.
 \end{abstract}

@@ -25,9 +25,12 @@ sentence and two invented examples did as well as retrieved games. One possible 
 ALFWorld goal does not say where the object is; no single program tests this. The two results may
 also differ less than they seem: the TextCraft test allows 50 steps, and within 50 steps the walkthroughs' lead over the card in ALFWorld is not
 established for Qwen3-4B either. Procedures written by a language model did very well elsewhere
-\citep{zhu2026uce}, so our result is about these cards, not about rules in general. What a short written lesson gave also depended on its words
-(Section~\ref{sec:which}). Appendix~\ref{app:discussion} compares
+\citep{zhu2026uce}, so our result is about these cards, not about rules in general. Appendix~\ref{app:discussion} compares
 these points with other studies.
+
+\paragraph{What to write into a memory.} The tests of short notes suggest three habits for these models: state what to do and not only what went
+wrong, say it for any object and not for one, and keep the line that tells where the lesson comes from (Section~\ref{sec:notes}). The last two
+rest on one small model. All these lessons were true, written by us, and fitted the game.
 
 \paragraph{The released package.} The released package met the registered equivalence criterion on the W2 pool. That pool
 had no heating, cooling or lamp-inspection games and few cleaning games, the types with the largest earlier gains; the laboratory
@@ -59,6 +62,7 @@ These are the main limits. Appendix~\ref{app:limits} has the full list with the 
 with the agent's own solved tasks as memory (K1), decided nothing (Appendix~\ref{app:inventory}).
   \item \textbf{The gain depends on how the goal is phrased.} In the cleaning, heating and cooling games it was larger where the goal did not
   name the action (Section~\ref{sec:which}). We tested two wordings, on two models.
+  \item \textbf{The short notes were ours.} We wrote every note, each fitted its game, and two of the three tests used Qwen3-4B only.
   \item \textbf{The placebo is not inert} (Section~\ref{sec:placebo}). It changes the format of Qwen3-4B's answers, and for Haiku it is
   longer than the walkthroughs (about \ev{HardA/placebolength/pct}\% in ALFWorld). How the format change lowers the number of wins is inferred from counts, not tested by a condition.
   \item \textbf{A defect in the bank.} \ev{Conf/baddemos/n} of its \ev{Conf/baddemos/bank} walkthroughs end without the final move. Without the
@@ -80,7 +84,7 @@ with the agent's own solved tasks as memory (K1), decided nothing (Appendix~\ref
 Two expert walkthroughs with a similar goal helped language-model agents in ALFWorld because of what they say, including how
 commands are written, and not because they make the prompt longer. This held on games that no study of ours had played, among them games in four rooms outside the memory bank, with the claims fixed in advance. What in them helps depends on the model: within 20 steps, for one,
 random examples of the right task type gave most of the gain; for Qwen3-4B and Llama a similar goal mattered more. Part of the gain is speed, so it should be reported at
-more than one step limit. And a placebo is itself a treatment: it can change how a model answers. We therefore recommend that studies of agent
+more than one step limit. A single written sentence can help too, and its words matter. And a placebo is itself a treatment: it can change how a model answers. We therefore recommend that studies of agent
 memory report no memory and a length-matched placebo side by side, count malformed answers in both, and add a short written rule as a rival to
 the memory. The open questions are which part of a walkthrough carries the gain, and whether the result holds in more rooms, in other environments and
 with memories that agents build for themselves.

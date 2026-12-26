@@ -23,7 +23,7 @@ and~\ref{tab:unseen} and, for Llama, in Appendix~\ref{app:confirm}.}
 \input{generated/tab_shares.tex}
 \end{table}
 
-\subsection{First confirmation: \ev{ConfFour/n} new games, three models}
+\subsection{The gain is content: \ev{ConfFour/n} new games, three models}
 \label{sec:confirm}
 \textbf{The walkthroughs beat the placebo on all three models.} Within 20 steps the lead was
 \ev{ConfFour/t2/diff} for Qwen3-4B, \ev{ConfNine/t2/diff} for Qwen3.5-9B and \ev{ConfLlama/t2/diff} for Llama-3.1-8B.
@@ -64,7 +64,7 @@ with walkthroughs (\ev{ConfFour/tokensperplay/rt} against \ev{ConfFour/tokensper
 memory, and published costs point both ways. Appendix~\ref{app:confirm} has these comparisons, the results by task type and the
 format counts.
 
-\subsection{Second confirmation: \ev{UnsFour/n} games in new rooms, two models}
+\subsection{It holds in four new rooms: \ev{UnsFour/n} games, two models}
 \label{sec:unseen}
 \textbf{In four rooms that the memory bank does not contain, the lead over the placebo and over no memory held on both Qwen
 models.} Within 20 steps the walkthroughs beat the placebo by \ev{UnsFour/c2/diff} (Qwen3-4B) and \ev{UnsNine/c2/diff}
@@ -105,7 +105,7 @@ new rooms, and they also beat no memory, so the gain is more than added text. Fo
 confounded by answer format, and for Llama part of the lead over filler is what the filler cost.
 \end{takeaway}
 
-\subsection{Which content helps}
+\subsection{Which content helps: type, goal, place and procedure}
 \label{sec:which}
 \textbf{Task type and goal.} In the development run, walkthroughs of other task types were equivalent to the placebo for
 Qwen3-4B (\ev{VfiveB/mismatched_type-placebo/diff}, \ev{VfiveB/mismatched_type-placebo/ci}), and similar ones beat
@@ -144,23 +144,7 @@ phrased. With the action named, the walkthroughs still led the placebo on both m
 (\ev{WordNine/named-rt-placebo/ci}; 95\%, described); a lead over no memory is then shown for Qwen3.5-9B only. For heating alone an effect of the wording
 without memory is not shown, and the two sentences differ in more than the action (Appendix~\ref{app:results}) [C42].
 
-\textbf{The wording of a short note.} An agent can also keep one line about a mistake instead of a whole game. In the failure-note
-run \rec{557} both Qwen models played \ev{Fail/n} other cleaning and cooling games. The note told of a step that was skipped in
-another game, and we wrote it in three ways: as a fact (``the fork was put in the sidetable without being cleaned in the sinkbasin
-first''), as a ban, or as advice (``always clean the fork in the sinkbasin first, before putting it in the sidetable''). The claims were public before the first game.
-Within 50 steps even the plain fact beat the placebo, by \ev{FailFour/ff/diff} (\ev{FailFour/ff/ci}, 98.3\%) on Qwen3-4B and
-\ev{FailNine/ff/diff} (\ev{FailNine/ff/ci}) on Qwen3.5-9B. The advice beat the fact, by \ev{FailFour/af/diff} (\ev{FailFour/af/ci}) and
-\ev{FailNine/af/diff} (\ev{FailNine/af/ci}); the ban was slightly behind the advice on Qwen3-4B, which rests on one of the four notes, and about the same on Qwen3.5-9B. For Qwen3.5-9B the lead of the advice over the fact needs the third repeat, which we could finish only
-after raising the spending limit during the run, a deviation from the plan; with two repeats it is open. In the cleaning games the advice hardly
-helped Qwen3-4B (\ev{FailFour/clean/advice}\% won within 50 steps). A second run \rec{556}, with \ev{Lesson/n} other cleaning games, put the note into a list of dated notes and compared five wordings. Within 20 steps
-Qwen3-4B won \ev{Lesson/won/old}\% with the advice above and \ev{Lesson/won/both}\% with a lesson that speaks of any object and says what was wrong
-(``the object only counts as clean after you clean it in the sinkbasin, even if it looks clean''), a gain of \ev{Lesson/both/diff}
-(\ev{Lesson/both/ci}, 98.3\%). A third run \rec{564}, with \ev{Story/n} cooling games, took a note about a lost game apart: a line saying that another game was lost and what its task was, followed by the advice. Within 20 steps Qwen3-4B won
-\ev{Story/won/whole}\% with the whole note, \ev{Story/won/advice}\% with its advice alone and \ev{Story/won/control}\% with the note without advice. The advice did most of the work, and the line before it
-added to it (advice alone minus whole note \ev{Story/advice/diff}, \ev{Story/advice/ci}, 98.75\%). We wrote all these notes, and each fitted its game, so the runs do not show that an agent can learn from its own mistakes
-(Appendix~\ref{app:results}) [C44, C45, C46]. Four runs on short notes about places that go out of date are in the same appendix [C43].
-
-\subsection{A written rule, own experience, and the place of the object}
+\subsection{Can a written rule or own experience replace the walkthroughs?}
 \label{sec:pending}
 \textbf{For Haiku the procedure card did not replace the walkthroughs.} The card test (RULE-V2) played the 300 games again. The
 walkthroughs beat the padded card by \ev{RuleD/rr/retrieved_task-type_rule/diff}
@@ -194,7 +178,62 @@ did not replace the walkthroughs within 20 steps on any of the three models test
 answer format); with one sentence about usual places it was enough for Qwen3-4B within 50 steps, by the limit of that plan.
 \end{takeaway}
 
-\subsection{More games won, or the same games sooner}
+\subsection{What a short note should say}
+\label{sec:notes}
+A memory need not be a whole game. An agent can keep one line about a mistake, and then the question about content becomes a question about
+words. Three tests with claims public before the first game compared such lines (Table~\ref{tab:notes}). We wrote all the notes. They speak of
+another object and another place than the game at hand, but the step they name is the one that the game needs.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Three tests of one written note: share of games won, in percent. The rows of one test share its games, and the tests used
+different games, step limits and surrounding text, so numbers from different tests must not be compared.}
+\label{tab:notes}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+What the note says & Qwen3-4B & Qwen3.5-9B \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Fact or advice: \ev{Fail/n} cleaning and cooling games, 50 steps} \rec{557}} \\
+\quad filler of the same length & \ev{FailFour/won50/filler} & \ev{FailNine/won50/filler} \\
+\quad fact: the fork was put away without being cleaned first & \ev{FailFour/won50/fact} & \ev{FailNine/won50/fact} \\
+\quad ban: never put the fork away without cleaning it first & \ev{FailFour/won50/ban} & \ev{FailNine/won50/ban} \\
+\quad advice: always clean the fork first & \ev{FailFour/won50/advice} & \ev{FailNine/won50/advice} \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Words of the lesson: \ev{Lesson/n} cleaning games, 20 steps} \rec{556}} \\
+\quad the advice above, about one object & \ev{Lesson/won/old} & -- \\
+\quad about any object & \ev{Lesson/won/general} & -- \\
+\quad about one object, corrects a wrong belief & \ev{Lesson/won/correcting} & -- \\
+\quad about any object, corrects a wrong belief & \ev{Lesson/won/both} & -- \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{The lesson and its story: \ev{Story/n} cooling games, 20 steps} \rec{564}} \\
+\quad note on a lost game, no advice & \ev{Story/won/control} & -- \\
+\quad the advice alone & \ev{Story/won/advice} & -- \\
+\quad note on a lost game, with the advice & \ev{Story/won/whole} & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{A plain fact about a mistake helped, and advice helped more.} Within 50 steps the fact beat the filler by \ev{FailFour/ff/diff}
+(\ev{FailFour/ff/ci}, 98.3\%) on Qwen3-4B and \ev{FailNine/ff/diff} (\ev{FailNine/ff/ci}) on Qwen3.5-9B. The advice beat the fact by
+\ev{FailFour/af/diff} (\ev{FailFour/af/ci}) and \ev{FailNine/af/diff} (\ev{FailNine/af/ci}). The ban was slightly behind the advice on
+Qwen3-4B, which rests on one of the four notes, and about the same on Qwen3.5-9B. For Qwen3.5-9B the lead of the advice over the fact needs the
+third repeat, which we could finish only after raising the spending limit during the run, a deviation from the plan; with two repeats it is
+open. In the cleaning games the advice hardly helped Qwen3-4B (\ev{FailFour/clean/advice}\% won) [C44].
+
+\textbf{The words of a lesson changed how much it helped Qwen3-4B.} The second test used cleaning games only and put the note into a list of dated notes. A
+lesson that speaks of any object and says what was wrong (``the object only counts as clean after you clean it in the sinkbasin, even if it
+looks clean'') won \ev{Lesson/both/diff} more (\ev{Lesson/both/ci}, 98.3\%) than the advice about one object [C45].
+
+\textbf{The advice did most of the work, and the story around it added to it.} The third test took a note about a lost game apart: a line
+saying that another game was lost and what its task was, followed by the advice. The advice alone won \ev{Story/advice/diff}
+(\ev{Story/advice/ci}, 98.75\%) against the whole note, but \ev{Story/advice-control/diff} (\ev{Story/advice-control/ci}, 95\%, described)
+against the same note without advice [C46].
+
+These tests show that a true and fitting lesson can help and that its wording matters. They do not show that an agent can write such lessons
+from its own mistakes, or what a lesson does where it does not fit. Appendix~\ref{app:results} has the tests in full, with four runs on
+short notes about places that go out of date [C43].
+
+\subsection{Part of the gain is speed}
 \label{sec:speed}
 \textbf{Part of the gain is speed.} On the \ev{ConfFour/n} games the lead over no memory fell from \ev{ConfFour/t1/diff} within
 20 steps to \ev{ConfFour/t4/diff} within 50 for Qwen3-4B, from \ev{ConfNine/t1/diff} to \ev{ConfNine/t4/diff} for
