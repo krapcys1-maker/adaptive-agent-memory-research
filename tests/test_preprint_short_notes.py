@@ -18,12 +18,14 @@ def _be(checks):
 def test_all_checks_pass_on_the_packages():
     checks = []
     out = sn.run(_be(checks))
-    assert len(checks) == 13 and all(ok for _, ok in checks), [n for n, ok in checks if not ok]
+    assert len(checks) == 18 and all(ok for _, ok in checks), [n for n, ok in checks if not ok]
     assert (out["Fail/n"], out["Fail/plays"], out["Lesson/n"], out["Lesson/plays"], out["Kone/plays"]) == ("179", "5{,}370", "50", "750", "444")
     assert [out[f"FailNine/won50/{a}"] for a in sn.ARMS.values()] == ["16.9", "50.3", "57.2", "58.1", "70.4"]
     assert (out["FailNine/af/diff"], out["FailNine/af/ci"]) == ("+0.078", "[+0.013, +0.143]")
     assert (out["FailNine/two/af/diff"], out["FailNine/two/af/ci"]) == ("+0.059", "[-0.012, +0.129]")
     assert [out[f"Lesson/won/{w}"] for w in sn.WORDINGS.values()] == ["2.0", "6.7", "12.0", "50.0", "0.0"]
+    assert [out[f"Story/won/{s}"] for s in sn.PARTS.values()] == ["75.6", "76.7", "61.1", "61.5", "7.4", "13.3"]
+    assert (out["Story/advice/diff"], out["Story/advice/ci"], out["Story/n"], out["Story/plays"]) == ("-0.141", "[-0.231, -0.052]", "90", "1{,}620")
     assert [out[f"Kone/{a}"] for a in ("none", "placebo", "random", "memory")] == ["32.9", "32.0", "34.9", "34.7"]
 
 
@@ -31,7 +33,8 @@ def test_all_checks_pass_on_the_packages():
 @pytest.mark.parametrize("part,folder,name,old,new", [
     (sn.failure_note, sn.FAIL, "README.md", "| 50.3% | 57.2% | 58.1% | 70.4% |", "| 51.3% | 57.2% | 58.1% | 70.4% |"), (sn.failure_note, sn.FAIL, "README.md", "\u22125.9 [\u221212.9, 1.2]", "\u22126.9 [\u221212.9, 1.2]"),
     (sn.lesson_wording, sn.LESSON, "README.md", "| 50.0% | 62.7%", "| 51.0% | 62.7%"),
-    (sn.lesson_wording, sn.LESSON, "README.md", "**+48.0** [34.8", "**+49.0** [34.8"), (sn.k1, sn.K1, "README.md", "P 32.0%", "P 33.0%"), (sn.k1, sn.K1, "README.md", "[-6.0; 11.4]", "[-5.0; 11.4]")])
+    (sn.lesson_wording, sn.LESSON, "README.md", "**+48.0** [34.8", "**+49.0** [34.8"), (sn.lesson_story, sn.STORY, "README.md", "| 61.5% | 71.5%", "| 62.5% | 71.5%"), (sn.lesson_story, sn.STORY, "README.md", "**\u221214.1** [", "**\u221215.1** ["),
+    (sn.lesson_story, sn.STORY, "README.md", "\u22129.6 [\u221221.1", "\u22128.6 [\u221221.1"), (sn.failure_note, sn.FAIL, "README.md", "\u22121.1 [", "\u22122.1 ["), (sn.k1, sn.K1, "README.md", "P 32.0%", "P 33.0%"), (sn.k1, sn.K1, "README.md", "[-6.0; 11.4]", "[-5.0; 11.4]")])
 def test_a_changed_number_is_caught(monkeypatch, part, folder, name, old, new):
     original = pathlib.Path.read_text
 
