@@ -1,0 +1,41 @@
+% #403, #357, #409 and #404, short version for the main text, by @kangtegong. The full text is 05b_place_tests.tex, in
+% Appendix~\ref{app:placetests}.
+\textbf{Two more seeds held the lead over the padded card and its link to a right place.} With seeds 1 and 2 and two tests
+public before the run \rec{403}, the walkthroughs led the padded card by \ev{RuleSeeds/t1/diff} (\ev{RuleSeeds/t1/ci}) on
+Qwen3.5-9B and \ev{RuleSeedsFour/t1/diff} (\ev{RuleSeedsFour/t1/ci}) on Qwen3-4B, and the lead was larger where a shown
+walkthrough points to a right kind of place, by \ev{RuleSeeds/t2/diff} and \ev{RuleSeedsFour/t2/diff}. On Qwen3-4B the
+first test is format-confounded [C28, C31].
+
+\textbf{In the same walkthroughs, the place helped Qwen3-4B clearly and Qwen3.5-9B little, but a wrong place hurt
+Qwen3.5-9B.} The place test \rec{357} showed the same two walkthroughs on the same \ev{RuleNine/n} games with the place
+where each found its object hidden (\arm{loc\_masked}) or replaced by another receptacle of the room (\arm{loc\_stale}).
+Showing the place added \ev{StaleFour/rt-masked/diff} (\ev{StaleFour/rt-masked/ci}) on Qwen3-4B and at most a small amount
+on Qwen3.5-9B (\ev{StaleNine/rt-masked/diff}, \ev{StaleNine/rt-masked/ci}). A wrong place instead of a hidden one cost
+Qwen3.5-9B \ev{StaleNine/stale-masked/diff} (\ev{StaleNine/stale-masked/ci}) and Qwen3-4B no more than hiding it
+(\ev{StaleFour/stale-masked/diff}). Both models followed it: the first \texttt{go to} led to the wrong place in
+\ev{StaleNine/stale/firstR} and \ev{StaleFour/stale/firstR} games, against \ev{StaleNine/masked/firstR} and
+\ev{StaleFour/masked/firstR} with the place hidden. Within 20 steps walkthroughs with a wrong place still beat filler and
+no memory on both models (Table~\ref{tab:stale}) [C26].
+
+\textbf{Which walkthroughs are shown mattered for Qwen3-4B but hardly for Qwen3.5-9B.} In \rec{409} similar goals beat
+random walkthroughs of the same task type by \ev{RelFour/rt-same/diff} (\ev{RelFour/rt-same/ci}) with Qwen3-4B and by
+\ev{RelNine/rt-same/diff} (\ev{RelNine/rt-same/ci}) with Qwen3.5-9B, where the plan's rule calls a choice by goal not worth
+it and leaves the place explanation open. On both, the task type mattered: random walkthroughs of the same type beat those
+of other types by \ev{RelFour/same-other/diff} and \ev{RelNine/same-other/diff} (Table~\ref{tab:relevance}) [C27].
+
+\textbf{One sentence about usual places helped the card on both Qwen models.} The arm \arm{rule\_places} \rec{404} adds to
+the card one sentence that names up to three kinds of receptacle where objects of the goal's type were usually found. It
+added \ev{ShortFour/t1/diff} (\ev{ShortFour/t1/ci}) to the card on Qwen3-4B, where it was enough by its plan within 50 steps
+(no padding and no placebo, \rec{430}), and \ev{PlacesNine/t1/diff} (\ev{PlacesNine/t1/ci}) on Qwen3.5-9B, where whether it
+can replace the walkthroughs is open. On both models the gain lies in the games where the sentence names a kind of place
+that holds the object [C29]. Figure~\ref{fig:place} shows the main comparisons, and Appendix~\ref{app:placetests} gives
+these tests in full, with their limits.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/fig_place.pdf}
+\caption{The main comparisons of the place test (\rec{357}), the relevance test (\rec{409}) and the sentence about usual
+places (\rec{404}), within 20 steps. These tests were run on the two Qwen models only. Each interval is that of its plan:
+adjusted for three comparisons, except the sentence on Qwen3-4B (97.5\%), whose run had no padding and no placebo.}
+\label{fig:place}
+\end{figure}

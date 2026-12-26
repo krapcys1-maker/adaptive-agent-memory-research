@@ -1,0 +1,191 @@
+% #403, #357, #448, #409 and #404, written by @kangtegong (#445, #458) with additions by the maintainer; unchanged. The full text, in the appendix; the main text has 05b_place_tests_short.tex.
+\textbf{Two more seeds on Qwen3.5-9B confirmed the lead over the padded card and its link to a right place.} A co-author
+played \arm{none}, \arm{placebo}, \arm{type\_rule} and \arm{retrieved\_task} on the same \ev{RuleSeeds/n} games again
+with seeds 1 and 2 (\rec{403}, \repo{data/contrib/rulev2-qwen35-9b-kangtegong-seeds-1-2/}). Two tests were public in
+\rec{403} before the run. They use only the new seeds, average them within each game, and have intervals clustered by
+floor plan and adjusted for two tests; seed 0 (\rec{399}) is shown next to them. The walkthroughs won
+\ev{RuleSeeds/s1/won/retrievedtask} and \ev{RuleSeeds/s2/won/retrievedtask} games, the padded card
+\ev{RuleSeeds/s1/won/typerule} and \ev{RuleSeeds/s2/won/typerule} (\ev{RuleSeeds/s0/won/retrievedtask} and
+\ev{RuleSeeds/s0/won/typerule} with seed 0), a lead of \ev{RuleSeeds/t1/diff} (\ev{RuleSeeds/t1/ci}); within 50 steps
+it was \ev{RuleSeeds/T50/diff} (\ev{RuleSeeds/T50/ci}, descriptive). The seed also breaks ties in retrieval, so the
+place labels were made again for each seed: a shown walkthrough points to a right kind of place in
+\ev{RuleSeeds/right/s1} games in seed 1 and \ev{RuleSeeds/right/s2} in seed 2, not always the same ones. The second test asked whether the
+lead is larger in these games, and it was, by \ev{RuleSeeds/t2/diff} (\ev{RuleSeeds/t2/ci}). The plan did not say how to
+count the \ev{RuleSeeds/disc/n} games whose label differs between the seeds; the co-author counted a game in one seed
+with that seed's label, a choice made after the run. Read literally, with one row per game and the share of seeds with
+a right place, the plan gives \ev{RuleSeeds/t2/literal/diff} (\ev{RuleSeeds/t2/literal/ci}). For Qwen3.5-9B this turns
+the split above into a planned result, but its groups are still not randomised [C28].
+
+\textbf{The same two tests held on Qwen3-4B.} The maintainer played the same four arms with seeds 1 and 2 on this model
+under the plan of \rec{403} (\repo{data/contrib/rulev2-qwen3-4b-krapcys1-maker-seeds-1-2/}, \rec{476}). The walkthroughs won
+\ev{RuleSeedsFour/s1/won/retrievedtask} and \ev{RuleSeedsFour/s2/won/retrievedtask} games and the padded card
+\ev{RuleSeedsFour/s1/won/typerule} and \ev{RuleSeedsFour/s2/won/typerule} (\ev{RuleSeedsFour/s0/won/retrievedtask} and
+\ev{RuleSeedsFour/s0/won/typerule} with seed 0), a lead of \ev{RuleSeedsFour/t1/diff} (\ev{RuleSeedsFour/t1/ci}). The lead
+was larger in the games with a right place by \ev{RuleSeedsFour/t2/diff} (\ev{RuleSeedsFour/t2/ci}; read literally,
+\ev{RuleSeedsFour/t2/literal/diff}, \ev{RuleSeedsFour/t2/literal/ci}); in the others it was
+\ev{RuleSeedsFour/right/no/diff}. Within 50 steps the lead over the card is not established
+(\ev{RuleSeedsFour/T50/diff}, \ev{RuleSeedsFour/T50/ci}, descriptive), as with seed 0. Two limits stay. The card again drew
+more untagged answers per step (\ev{RuleSeedsFour/untagged/typerule}) than the walkthroughs
+(\ev{RuleSeedsFour/untagged/retrievedtask}), more than the tolerance of 0.03, so the first test is format-confounded on this
+model, unlike on Qwen3.5-9B. And the larger lead with Qwen3.5-9B does not show a difference between the models
+(\ev{models/seeds/diff}, \ev{models/seeds/ci}; paired by game, 95\%, chosen after the results) [C31].
+
+\textbf{The direct test: in the same walkthroughs, the place where the object was found helped Qwen3-4B clearly and
+Qwen3.5-9B little, but a wrong place hurt Qwen3.5-9B. Within 20 steps a walkthrough with a wrong place still did
+better than filler and than no memory on both models.} A co-author ran five arms on the same \ev{RuleNine/n} games
+with both Qwen models (\rec{357}, arms built in \rec{390}, \repo{data/contrib/stale357-kangtegong-2026-12/}).
+Besides \arm{none}, \arm{placebo} and
+\arm{retrieved\_task}, two arms show the same two walkthroughs with one change: in \arm{loc\_masked} the receptacle
+where each walkthrough found its object is replaced by the symbol P, with one sentence before the walkthroughs that
+explains the symbol, and in \arm{loc\_stale} by another receptacle of the same room. Design, arms and the three comparisons were public in \rec{357} before the run (Table~\ref{tab:stale}).
+With Qwen3-4B, \arm{retrieved\_task} $-$ \arm{loc\_masked} was \ev{StaleFour/rt-masked/diff}
+(\ev{StaleFour/rt-masked/ci}, adjusted for three comparisons), and a wrong place cost no more than a hidden one:
+\arm{loc\_stale} $-$ \arm{loc\_masked} was \ev{StaleFour/stale-masked/diff} (\ev{StaleFour/stale-masked/ci}).
+With Qwen3.5-9B it was the other way round. \arm{retrieved\_task} $-$ \arm{loc\_masked} was
+\ev{StaleNine/rt-masked/diff} (\ev{StaleNine/rt-masked/ci}). The upper limit is just below the margin of 0.12, so
+the planned reading is \emph{equivalent}; without the \ev{StaleNine/lenmatch/dropped} games in which a memory block
+differs in length from the walkthroughs by more than 3\%, the interval is \ev{StaleNine/lenmatch/rt-masked/ci}, just
+above it. We read this as at most a small effect. \arm{loc\_stale} $-$ \arm{loc\_masked} was
+\ev{StaleNine/stale-masked/diff} (\ev{StaleNine/stale-masked/ci}). So the cost of a wrong place differed between
+the models: \arm{loc\_stale} $-$ \arm{loc\_masked} on Qwen3-4B minus the same on Qwen3.5-9B was
+\ev{models/stale/stale-masked/diff} (\ev{models/stale/stale-masked/ci}; paired by game, 95\%, chosen after the
+results). Within 20 steps
+\arm{loc\_stale} won more games than \arm{placebo} on both models (\ev{StaleNine/stale-placebo/diff} with
+Qwen3.5-9B and \ev{StaleFour/stale-placebo/diff} with Qwen3-4B) and more than \arm{none}
+(\ev{StaleNine/stale-none/diff} and \ev{StaleFour/stale-none/diff}; this comparison was chosen after the results),
+all with intervals above zero at the planned adjustment.
+Within 50 steps this stays clear only for Qwen3.5-9B (\ev{StaleNine/T50/stale-placebo/diff} and
+\ev{StaleNine/T50/stale-none/diff}). For Qwen3-4B, \arm{loc\_stale} $-$ \arm{placebo} was then
+\ev{StaleFour/T50/stale-placebo/diff} (\ev{StaleFour/T50/stale-placebo/ci}) and \arm{loc\_stale} $-$
+\arm{none} \ev{StaleFour/T50/stale-none/diff} (\ev{StaleFour/T50/stale-none/ci}), with the same adjustment. In
+\ev{StaleNine/rholds/n} games the kind of receptacle put in as the wrong place does hold an object of the target type
+at the start, so there it is not wrong. Without them, \arm{loc\_stale} $-$ \arm{loc\_masked} was
+\ev{StaleNine/norholds/stale-masked/diff} (\ev{StaleNine/norholds/stale-masked/ci}) with Qwen3.5-9B and
+\ev{StaleFour/norholds/stale-masked/diff} (\ev{StaleFour/norholds/stale-masked/ci}) with Qwen3-4B, and
+\arm{loc\_stale} $-$ \arm{placebo} \ev{StaleNine/norholds/stale-placebo/diff} and
+\ev{StaleFour/norholds/stale-placebo/diff} (95\%, not adjusted, described). A
+wrong place makes the walkthroughs less useful than they could be; it does not make them worse than filler or than no
+memory [C26].
+
+\textbf{The place mattered where it is right, and both models followed a wrong place.} The plan of \rec{357} also asked
+for every comparison split by whether a shown place is right, as in the split above. With the labels corrected in
+\rec{426}, which use no episode, \arm{retrieved\_task} $-$ \arm{loc\_masked} was \ev{StaleNine/rt-masked/yes/diff}
+with Qwen3.5-9B and \ev{StaleFour/rt-masked/yes/diff} with Qwen3-4B in the \ev{split/place/yes/n} games with a
+right place, and \ev{StaleNine/rt-masked/no/diff} and \ev{StaleFour/rt-masked/no/diff} in the other
+\ev{split/place/no/n} (unadjusted, Table~\ref{tab:stale}). Within one group both arms play the same games, so a game
+that is easier in other ways helps both of them; there the difference between the two arms comes from the place. This
+does not explain the difference between the groups, because the groups are not randomised. With
+the wrong place, the first \texttt{go to} led to the changed receptacle in \ev{StaleNine/stale/firstR} games with
+Qwen3.5-9B and in \ev{StaleFour/stale/firstR} with Qwen3-4B, against \ev{StaleNine/masked/firstR} and
+\ev{StaleFour/masked/firstR} with the place hidden, so the difference between the models is not that the smaller
+one ignores the wrong place. Qwen3.5-9B also often went back to it, or asked to take the object from it, after the game had shown that the
+object was not there (\ev{StaleNine/stale/back} games, against \ev{StaleFour/stale/back} with Qwen3-4B; descriptive, from a
+replay of all episodes). Each arm was played once per game, so these runs cannot show how much the results vary between
+samples [C26]. That agents act on a retrieved memory even when it is wrong has been reported before: they follow entries
+closely when the new task looks similar \citep{xiong2025experiencefollowing}, and in web tasks they adopted a conflicting memory
+at similar rates across models, which cost the stronger ones more \citep{chen2026compliance}. Where agents failed with a memory on tasks that they had always solved
+without it, a language-model judge traced 52\% of the failures to an entry that the agent had followed; in 20\% the entry itself was wrong \citep{lee2026wikitrace}. A small test on Qwen3.5-9B, proposed after the results of \rec{403}, points the same way (\rec{448},
+\repo{data/contrib/masked54-qwen35-9b-kangtegong/}): in the \ev{Masked/n} games where a shown walkthrough points to a
+right kind of place in only one of the two new seeds, the first \texttt{go to} reached a right kind of place in \ev{Masked/first/retrievedtask/yes} games in
+that seed and in \ev{Masked/first/retrievedtask/no} in the other, and with the place hidden in the same walkthroughs in
+\ev{Masked/first/locmasked/yes} and \ev{Masked/first/locmasked/no}. By the rule fixed before this run, a gap of five
+games or fewer, the named place steers the first move [C26].
+
+\textbf{Which walkthroughs are shown mattered for Qwen3-4B but hardly for Qwen3.5-9B; on both, walkthroughs of the same
+task type did much better than those of other types.} \rec{409} compares four arms on the same games, each with two
+items in the prompt: filler (\arm{placebo}), random solved games of other task types (\arm{random\_other\_type}) or of
+the same type (\arm{random\_same\_type}), and the expert walkthroughs with the most similar goal
+(\arm{retrieved\_task}). The random arms come from \rec{332} and \rec{373}, and the plan was fixed before either run.
+The laboratory ran Qwen3-4B (\repo{data/lab/alfworld-relevance-v1/}) and a co-author Qwen3.5-9B (\rec{434},
+\repo{data/contrib/relevance-qwen35-9b-kangtegong/}); Table~\ref{tab:relevance} shows both. Similar goals beat random
+walkthroughs of the same type by \ev{RelFour/rt-same/diff} (\ev{RelFour/rt-same/ci}, adjusted for three
+comparisons) with Qwen3-4B, but only by \ev{RelNine/rt-same/diff} (\ev{RelNine/rt-same/ci}) with Qwen3.5-9B,
+where by the decision table of the plan a better choice by goal is not worth it. The task type mattered on both models:
+\arm{random\_same\_type} $-$ \arm{random\_other\_type} was \ev{RelFour/same-other/diff} and
+\ev{RelNine/same-other/diff}, while walkthroughs of other types were not clearly better than filler
+(\ev{RelFour/other-placebo/diff} and \ev{RelNine/other-placebo/diff}). The lead of similar goals over the same
+type was larger on Qwen3-4B by \ev{models/rel/rt-same/diff} (\ev{models/rel/rt-same/ci}, paired by game). This
+compares two separate runs, and the two models differ in family and precision as well as in size. Neither run has an arm
+without any text, so filler is the only floor within \rec{409} [C27].
+
+\textbf{On Qwen3.5-9B the plan's rule leaves the place explanation open; described, the lead of similar goals is larger
+where a walkthrough names a right place, and walkthroughs of the right type show the procedure.} The plan's rule for the
+explanation needs comparison~1 (similar goals $-$ random walkthroughs of the same type) and the difference in trying
+the right object by step~5 both above zero. On Qwen3.5-9B comparison~1 was not (\ev{RelNine/rt-same/ci}), so the rule
+gives \emph{open}, as the package says. The plan of \rec{409} also split the games by whether a similar walkthrough names a right kind of place, the same
+\ev{split/place/yes/n} and \ev{split/place/no/n} games as above. With Qwen3.5-9B, \arm{retrieved\_task} $-$
+\arm{random\_same\_type} was \ev{RelNine/rt-same/yes/diff} (\ev{RelNine/rt-same/yes/ci}) in the first group
+and \ev{RelNine/rt-same/no/diff} (\ev{RelNine/rt-same/no/ci}) in the second. The difference between the groups
+was \ev{RelNine/rt-same/gap/diff} (\ev{RelNine/rt-same/gap/ci}), against \ev{RelFour/rt-same/gap/diff}
+(\ev{RelFour/rt-same/gap/ci}) with Qwen3-4B. These groups may differ in more than the place. In the same games
+\rec{357} changes only the place (and \arm{loc\_masked} adds the sentence that explains P), and the same split of its \arm{retrieved\_task} $-$ \arm{loc\_masked} gives a
+difference of \ev{StaleNine/rt-masked/gap/diff} (\ev{StaleNine/rt-masked/gap/ci}) for Qwen3.5-9B, about half
+of the one in \rec{409}; this comparison was chosen after the results. In the \ev{RelNine/hc/n} heating and cooling
+games, walkthroughs of other types led Qwen3.5-9B to pick up the object as often as those of the same type
+(\ev{RelNine/hc/pick/other} and \ev{RelNine/hc/pick/same} games, confirmed by a replay), but the agent then
+heated or cooled an object of the target type in \ev{RelNine/hc/did/other} against \ev{RelNine/hc/did/same}
+games and won \ev{RelNine/hc/won/other} against \ev{RelNine/hc/won/same}. In the \ev{RelNine/hc/both/n}
+of these games where both random arms picked up the object, walkthroughs of other types won
+\ev{RelNine/hc/both/won/other} and those of the same type \ev{RelNine/hc/both/won/same}. There the example shows
+the procedure; finding the object is not the difference. These counts were also chosen after the results, and each
+arm was
+played once per game with one draw of random walkthroughs [C27].
+
+\begin{table}[t]
+\centering\small
+\caption{The place test of \rec{357} on both Qwen models: games won within 20 steps, one sample per game and arm. The
+three planned comparisons are paired by game, clustered by floor plan and adjusted for three comparisons; the rows split
+by a right place are descriptive 95\% intervals, not adjusted.}
+\label{tab:stale}
+\begin{adjustbox}{max width=\textwidth}\input{generated/tab_stale.tex}\end{adjustbox}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\caption{Which walkthroughs are shown (\rec{409}): games won within 20 steps by Qwen3-4B (laboratory run) and Qwen3.5-9B
+(co-author run), one sample per game and arm. The three planned comparisons have 98.3\% intervals (three comparisons);
+the rows split by a right place are descriptive 95\% intervals.}
+\label{tab:relevance}
+\begin{adjustbox}{max width=\textwidth}\input{generated/tab_relevance.tex}\end{adjustbox}
+\end{table}
+
+\textbf{Adding one sentence about usual places to the card helped both Qwen models; on Qwen3-4B it was enough by its
+plan's 8-point limit (no padding, no placebo), and on Qwen3.5-9B whether it can replace the walkthroughs is open.} \rec{404} proposed the arm \arm{rule\_places}: the card of RULE-V2 and one sentence that
+names up to three kinds of receptacle where objects of the goal's type were usually found in the expert bank. The
+laboratory ran it on Qwen3-4B on the same \ev{ShortFour/n} games, with a plan public in \rec{430} before the run
+(\repo{data/lab/alfworld-short-v1/}). In that run no memory is padded and there is no placebo. Within 20 steps the rule
+with the sentence won \ev{ShortFour/won/ruleplaces} games, the bare card \ev{ShortFour/won/rule}, the walkthroughs
+\ev{ShortFour/won/retrievedtask} and no memory \ev{ShortFour/won/none}. Both planned tests have 97.5\% intervals.
+The sentence added \ev{ShortFour/t1/diff} (\ev{ShortFour/t1/ci}) to the card. Within 50 steps the rule with the
+sentence was at \ev{ShortFour/t2/diff} (\ev{ShortFour/t2/ci}) against the walkthroughs, inside the laboratory's limit of a loss of at most 8 percentage points,
+so it is enough by the plan, not better. A co-author ran the two new arms on Qwen3.5-9B with seeds 1 and 2, every memory
+padded to the length of the walkthroughs, next to the arms of \rec{403}
+(\repo{data/contrib/places404-qwen35-9b-kangtegong/}). Of \ev{PlacesNine/plays} plays, the rule with the sentence won
+\ev{PlacesNine/won/ruleplaces}, the padded card \ev{PlacesNine/won/typerule}, the walkthroughs
+\ev{PlacesNine/won/retrievedtask}, the sentence alone \ev{PlacesNine/won/placesonly} and the placebo
+\ev{PlacesNine/won/placebo}. In the three tests of the plan, adjusted for three comparisons, the sentence added
+\ev{PlacesNine/t1/diff} (\ev{PlacesNine/t1/ci}) to the card, and the card added \ev{PlacesNine/t3/diff}
+(\ev{PlacesNine/t3/ci}) to the sentence. The second test asked whether the rule with the sentence closes more than half
+of the gap from the card to the walkthroughs. It was \ev{PlacesNine/t2/diff} (\ev{PlacesNine/t2/ci}) past the halfway
+point, so this stays open. Seed 0, run later and only described (\rec{457}), came out further: the rule with the sentence
+won \ev{PlacesZero/won/ruleplaces} of \ev{ShortFour/n} games and the walkthroughs of \rec{399}
+\ev{PlacesZero/won/retrievedtask}, \ev{PlacesZero/t2/diff} (\ev{PlacesZero/t2/ci}, the same level) past the halfway point [C29].
+
+On both models the gain lies in the \ev{ShortFour/list/yes/n} games where the list names a kind of place that holds the
+object at the start. There the sentence added \ev{PlacesNine/list/yes/diff} (\ev{PlacesNine/list/yes/ci}) on
+Qwen3.5-9B, and \ev{PlacesNine/list/no/diff} (\ev{PlacesNine/list/no/ci}) in the other \ev{ShortFour/list/no/n}
+(descriptive, 95\%). On Qwen3-4B the rule with the sentence won \ev{ShortFour/list/yes/ruleplaces} games against
+\ev{ShortFour/list/yes/rule} for the card in the first group, and \ev{ShortFour/list/no/ruleplaces} against
+\ev{ShortFour/list/no/rule} in the second. Heating stayed behind on Qwen3.5-9B: the rule with the sentence won
+\ev{PlacesNine/heat/ruleplaces} of \ev{PlacesNine/heat/plays} plays there and the walkthroughs
+\ev{PlacesNine/heat/retrievedtask}. The two new arms ran in a second batch. The padded card, played again in it on
+\ev{PlacesNine/drift/games} games, differed from the first batch by \ev{PlacesNine/drift/diff}
+(\ev{PlacesNine/drift/ci}): no clear drift, but the interval cannot exclude one as large as the gain. The two runs
+differ in padding, in the end point of the second test and in the model, so only the direction can be compared [C29].
+
+A study by another group, with another memory and model, points the same way. Its memory, built from 500 \texttt{train} games, gives
+the agent notes written by the model and up to three kinds of place to search first, ranked by counts of where such objects were seen. Removing only this ranking lowered the success of Qwen3-14B on the 134
+\texttt{valid\_unseen} games from 50.5 to 33.8\%, against 11.4\% without memory \citep{schwalb2026controlled}. So part of the gain remained
+there without the ranking, though the notes may still have named places. Here, too, the card without the sentence won more games than no memory on both
+Qwen models (\ev{ShortFour/won/rule} against \ev{ShortFour/won/none} of \ev{ShortFour/n} games, and \ev{PlacesNine/won/typerule} against
+\ev{PlacesNine/won/none} of \ev{PlacesNine/plays} plays; descriptive), but not with Claude Haiku 5.5 in RULE-V2.

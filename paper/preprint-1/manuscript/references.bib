@@ -1,0 +1,1131 @@
+% references.bib -- VERIFIED items only (2026-12-09). Each entry was checked against the landing page recorded in `auditnote` (ignored by plainnat).
+% Venue fields come from the arXiv Comments/Journal-ref line, the publisher/proceedings page, or OpenAlex locations,
+% as stated in each note. Where a venue could not be confirmed, the entry is an arXiv preprint and the note says so.
+
+% ---------------------------------------------------------------- environments and base agents
+@inproceedings{shridhar2021alfworld,
+  author    = {Shridhar, Mohit and Yuan, Xingdi and C{\^o}t{\'e}, Marc-Alexandre and Bisk, Yonatan and Trischler, Adam and Hausknecht, Matthew},
+  title     = {{ALFWorld}: Aligning Text and Embodied Environments for Interactive Learning},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2021},
+  eprint    = {2010.03768},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2010.03768},
+  auditnote = {verified 2026-12-09 via arXiv abs page (Comments: ICLR 2021)}
+}
+
+@inproceedings{cote2018textworld,
+  author    = {C{\^o}t{\'e}, Marc-Alexandre and K{\'a}d{\'a}r, {\'A}kos and Yuan, Xingdi and Kybartas, Ben and Barnes, Tavian and Fine, Emery and Moore, James and Tao, Ruo Yu and Hausknecht, Matthew and El Asri, Layla and Adada, Mahmoud and Tay, Wendy and Trischler, Adam},
+  title     = {{TextWorld}: A Learning Environment for Text-based Games},
+  booktitle = {Computer Games Workshop at IJCAI 2018},
+  year      = {2018},
+  eprint    = {1806.11532},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/1806.11532},
+  auditnote = {verified 2026-12-09 via arXiv abs page (Comments: Computer Games Workshop at IJCAI 2018, Stockholm)}
+}
+
+@inproceedings{yao2023react,
+  author    = {Yao, Shunyu and Zhao, Jeffrey and Yu, Dian and Du, Nan and Shafran, Izhak and Narasimhan, Karthik and Cao, Yuan},
+  title     = {{ReAct}: Synergizing Reasoning and Acting in Language Models},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2023},
+  eprint    = {2210.03629},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2210.03629},
+  auditnote = {verified 2026-12-09 via arXiv abs page (v3 = ICLR camera ready); ALFWorld prompt protocol (3 annotated trajectories per task type, prompts from permutations of 2) read on ar5iv HTML}
+}
+
+@inproceedings{prasad2024adapt,
+  author    = {Prasad, Archiki and Koller, Alexander and Hartmann, Mareike and Clark, Peter and Sabharwal, Ashish and Bansal, Mohit and Khot, Tushar},
+  title     = {{ADaPT}: As-Needed Decomposition and Planning with Language Models},
+  booktitle = {Findings of the Association for Computational Linguistics: NAACL 2024},
+  year      = {2024},
+  eprint    = {2311.05772},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2311.05772},
+  auditnote = {verified 2026-12-09 via arXiv abs page (Comments: NAACL 2024 Findings camera-ready); introduces TextCraft}
+}
+
+@misc{shinn2023reflexion,
+  author    = {Shinn, Noah and Cassano, Federico and Berman, Edward and Gopinath, Ashwin and Narasimhan, Karthik and Yao, Shunyu},
+  title     = {Reflexion: Language Agents with Verbal Reinforcement Learning},
+  year      = {2023},
+  eprint    = {2303.11366},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2303.11366},
+  auditnote = {verified 2026-12-09 via arXiv abs page (v4); the abs page shows no venue, so the commonly cited NeurIPS 2023 venue was NOT verified here}
+}
+
+% ---------------------------------------------------------------- experience / trajectory memory
+@inproceedings{zhao2024expel,
+  author    = {Zhao, Andrew and Huang, Daniel and Xu, Quentin and Lin, Matthieu and Liu, Yong-Jin and Huang, Gao},
+  title     = {{ExpeL}: {LLM} Agents Are Experiential Learners},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence (AAAI-24)},
+  year      = {2024},
+  eprint    = {2308.10144},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2308.10144},
+  auditnote = {verified 2026-12-09 via arXiv abs page (Comments: accepted by AAAI-24); Table 3 retrieval ablation read on ar5iv HTML}
+}
+
+@article{wang2024voyager,
+  author    = {Wang, Guanzhi and Xie, Yuqi and Jiang, Yunfan and Mandlekar, Ajay and Xiao, Chaowei and Zhu, Yuke and Fan, Linxi and Anandkumar, Anima},
+  title     = {Voyager: An Open-Ended Embodied Agent with Large Language Models},
+  journal   = {Transactions on Machine Learning Research},
+  year      = {2024},
+  eprint    = {2305.16291},
+  archivePrefix = {arXiv},
+  url       = {https://openreview.net/forum?id=ehfRiF0R3a},
+  auditnote = {verified 2026-12-09 via arXiv abs page (authors, dates) and OpenAlex locations (TMLR 2024, openreview id ehfRiF0R3a)}
+}
+
+@inproceedings{wang2025awm,
+  author    = {Wang, Zora Zhiruo and Mao, Jiayuan and Fried, Daniel and Neubig, Graham},
+  title     = {Agent Workflow Memory},
+  booktitle = {Proceedings of the 42nd International Conference on Machine Learning (ICML), PMLR 267},
+  year      = {2025},
+  eprint    = {2409.07429},
+  archivePrefix = {arXiv},
+  url       = {https://proceedings.mlr.press/v267/wang25bx.html},
+  auditnote = {verified 2026-12-09 via arXiv abs page (authors, v1 2024-09-11) and OpenAlex locations (ICML, PMLR v267 wang25bx)}
+}
+
+@inproceedings{zheng2024synapse,
+  author    = {Zheng, Longtao and Wang, Rundong and Wang, Xinrun and An, Bo},
+  title     = {Synapse: Trajectory-as-Exemplar Prompting with Memory for Computer Control},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2024},
+  eprint    = {2306.07863},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2306.07863},
+  auditnote = {verified 2026-12-09 via arXiv abs page (Comments: ICLR 2024)}
+}
+
+@misc{kagaya2024rap,
+  author    = {Kagaya, Tomoyuki and Yuan, Thong Jing and Lou, Yuxuan and Karlekar, Jayashree and Pranata, Sugiri and Kinose, Akira and Oguri, Koki and Wick, Felix and You, Yang},
+  title     = {{RAP}: Retrieval-Augmented Planning with Contextual Memory for Multimodal {LLM} Agents},
+  year      = {2024},
+  eprint    = {2402.03610},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2402.03610},
+  auditnote = {verified 2026-12-09 via arXiv abs page and OpenAlex (arXiv only; no venue shown)}
+}
+
+@inproceedings{zhou2024trad,
+  author    = {Zhou, Ruiwen and Yang, Yingxuan and Wen, Muning and Wen, Ying and Wang, Wenhao and Xi, Chunling and Xu, Guoqiang and Yu, Yong and Zhang, Weinan},
+  title     = {{TRAD}: Enhancing {LLM} Agents with Step-Wise Thought Retrieval and Aligned Decision},
+  booktitle = {Proceedings of the 47th International ACM SIGIR Conference on Research and Development in Information Retrieval},
+  year      = {2024},
+  doi       = {10.1145/3626772.3657788},
+  eprint    = {2403.06221},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2403.06221},
+  auditnote = {verified 2026-12-09 via arXiv abs page and OpenAlex locations (SIGIR, DOI 10.1145/3626772.3657788); Table 1 read on arXiv HTML}
+}
+
+@inproceedings{chen2024automanual,
+  author    = {Chen, Minghao and Li, Yihang and Yang, Yanting and Yu, Shiyu and Lin, Binbin and He, Xiaofei},
+  title     = {{AutoManual}: Constructing Instruction Manuals by {LLM} Agents via Interactive Environmental Learning},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2024},
+  eprint    = {2405.16247},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2405.16247},
+  auditnote = {verified 2026-12-09 via arXiv abs page (Comments: accepted at NeurIPS 2024)}
+}
+
+@misc{majumder2023clin,
+  author    = {Majumder, Bodhisattwa Prasad and Dalvi Mishra, Bhavana and Jansen, Peter and Tafjord, Oyvind and Tandon, Niket and Zhang, Li and Callison-Burch, Chris and Clark, Peter},
+  title     = {{CLIN}: A Continually Learning Language Agent for Rapid Task Adaptation and Generalization},
+  year      = {2023},
+  eprint    = {2310.10134},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2310.10134},
+  auditnote = {verified 2026-12-09 via arXiv abs page and OpenAlex (arXiv only; no venue shown)}
+}
+
+@inproceedings{sarch2024ical,
+  author    = {Sarch, Gabriel and Jang, Lawrence and Tarr, Michael J. and Cohen, William W. and Marino, Kenneth and Fragkiadaki, Katerina},
+  title     = {{VLM} Agents Generate Their Own Memories: Distilling Experience into Embodied Programs of Thought},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2024},
+  doi       = {10.52202/079017-2418},
+  eprint    = {2406.14596},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2406.14596},
+  auditnote = {verified 2026-12-09 via arXiv abs page (ICAL) and OpenAlex locations (NeurIPS 2024, DOI 10.52202/079017-2418)}
+}
+
+@inproceedings{sarukkai2025selfgen,
+  author    = {Sarukkai, Vishnu and Xie, Zhiqiang and Fatahalian, Kayvon},
+  title     = {Self-Generated In-Context Examples Improve {LLM} Agents for Sequential Decision-Making Tasks},
+  booktitle = {Advances in Neural Information Processing Systems 38 (NeurIPS 2025)},
+  year      = {2025},
+  eprint    = {2505.00234},
+  archivePrefix = {arXiv},
+  url       = {https://proceedings.neurips.cc/paper_files/paper/2025/hash/5d1f02132ef51602adf07000ca5b6138-Abstract-Conference.html},
+  auditnote = {verified 2026-12-09 via arXiv abs page and NeurIPS 2025 proceedings abstract page}
+}
+
+@inproceedings{ouyang2026reasoningbank,
+  author    = {Ouyang, Siru and Yan, Jun and Hsu, I-Hung and Chen, Yanfei and Jiang, Ke and Wang, Zifeng and Han, Rujun and Le, Long T. and Daruki, Samira and Tang, Xiangru and Tirumalashetty, Vishy and Lee, George and Rofouei, Mahsan and Lin, Hangfei and Han, Jiawei and Lee, Chen-Yu and Pfister, Tomas},
+  title     = {{ReasoningBank}: Scaling Agent Self-Evolving with Reasoning Memory},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2026},
+  eprint    = {2509.25140},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2509.25140},
+  auditnote = {verified 2026-12-09 via arXiv abs page (Comments: accepted to ICLR 2026)}
+}
+
+@inproceedings{fang2026memp,
+  author    = {Fang, Runnan and Liang, Yuan and Wang, Xiaobin and Wu, Jialong and Qiao, Shuofei and Xie, Pengjun and Huang, Fei and Chen, Huajun and Zhang, Ningyu},
+  title     = {Memp: Exploring Agent Procedural Memory},
+  booktitle = {Findings of the Association for Computational Linguistics: ACL 2026},
+  year      = {2026},
+  eprint    = {2508.06433},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2508.06433},
+  auditnote = {verified 2026-12-09 via arXiv abs page (Comments: ACL 2026 Findings)}
+}
+
+@inproceedings{suzgun2026dynamic,
+  author    = {Suzgun, Mirac and Yuksekgonul, Mert and Bianchi, Federico and Jurafsky, Dan and Zou, James},
+  title     = {Dynamic Cheatsheet: Test-Time Learning with Adaptive Memory},
+  booktitle = {Proceedings of the Conference of the European Chapter of the Association for Computational Linguistics (EACL)},
+  year      = {2026},
+  doi       = {10.18653/v1/2026.eacl-long.333},
+  eprint    = {2504.07952},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2504.07952},
+  auditnote = {verified 2026-12-09 via arXiv abs page (2025 preprint) and OpenAlex locations (EACL 2026, DOI 10.18653/v1/2026.eacl-long.333)}
+}
+
+@article{zhang2025memorysurvey,
+  author    = {Zhang, Zeyu and Bo, Xiaohe and Ma, Chen and Li, Rui and Chen, Xu and Dai, Quanyu and Zhu, Jieming and Dong, Zhenhua and Wen, Ji-Rong},
+  title     = {A Survey on the Memory Mechanism of Large Language Model-based Agents},
+  journal   = {ACM Transactions on Information Systems},
+  volume    = {43},
+  number    = {6},
+  pages     = {1--47},
+  year      = {2025},
+  doi       = {10.1145/3748302},
+  eprint    = {2404.13501},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2404.13501},
+  auditnote = {verified 2026-12-09 via arXiv abs page (2024 preprint) and OpenAlex (ACM TOIS 43(6), DOI 10.1145/3748302)}
+}
+
+@misc{hu2025memoryage,
+  author    = {Hu, Yuyang and Liu, Shichun and Yue, Yanwei and Zhang, Guibin and Liu, Boyang and Zhu, Fangyi and Lin, Jiahang and Guo, Honglin and others},
+  title     = {Memory in the Age of {AI} Agents},
+  year      = {2025},
+  eprint    = {2512.13564},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2512.13564},
+  auditnote = {verified 2026-12-09 via arXiv abs page (47 authors; v2 2026-01-13; no venue shown)}
+}
+
+% ---------------------------------------------------------------- 2024-2026 work from the local corpus and the searches
+@inproceedings{ferraz2026exprag,
+  author    = {Palmeira Ferraz, Thomas and Deffayet, Romain and Nikoulina, Vassilina and D{\'e}jean, Herv{\'e} and Clinchant, St{\'e}phane},
+  title     = {Retrieval-Augmented {LLM} Agents: Learning to Learn from Experience},
+  booktitle = {Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  year      = {2026},
+  eprint    = {2603.18272},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2603.18272},
+  auditnote = {verified 2026-12-09 via arXiv abs page (Comments: EMNLP 2026 Main) and arXiv HTML v2 (controls)}
+}
+
+@inproceedings{adamem2026,
+  author    = {Zhang, Yunxiang and Li, Yiheng and Payani, Ali and Wang, Lu},
+  title     = {{AdaMEM}: Test-Time Adaptive Memory for Language Agents},
+  booktitle = {International Conference on Machine Learning (ICML)},
+  year      = {2026},
+  eprint    = {2606.05684},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2606.05684},
+  auditnote = {verified 2026-12-09 via arXiv abs page (Comments: ICML 2026) and GitHub yunx-z/AdaMEM README (ICML 2026, Apache-2.0; modes no-memory, synapse, reasoningbank, adamem-high/low/max)}
+}
+
+@misc{li2026mate,
+  author    = {Li, Quanquan and Zhang, Hongbo and Chi, Yihe and Song, Liuyang and Li, Jingyu and Huang, Yuxiang and Zhang, Hongzhen and Cao, Guitao},
+  title     = {When Successful Memories Mislead Embodied Agents: Memory Adaption For Task-Conditioned Execution},
+  year      = {2026},
+  eprint    = {2609.35808},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2609.35808},
+  auditnote = {verified 2026-12-09 via arXiv abs page}
+}
+
+@misc{wang2026antipersistence,
+  author    = {Wang, Ruhan and Panaganti, Kishan and Zhou, Dongruo},
+  title     = {More Memory, Worse Agents: Error Reproduction and Anti-Persistence in {LLM} Agents},
+  year      = {2026},
+  eprint    = {2610.27406},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2610.27406},
+  auditnote = {verified 2026-12-09 via arXiv abs page}
+}
+
+@misc{hu2026experiencereuse,
+  author    = {Hu, Qisheng and Long, Quanyu and Wang, Wenya},
+  title     = {When Continual Learning Moves to Memory: A Study of Experience Reuse in {LLM} Agents},
+  year      = {2026},
+  eprint    = {2604.27003},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2604.27003},
+  auditnote = {verified 2026-12-09 via arXiv abs page (Comments: work in progress)}
+}
+
+@inproceedings{xing2026agentsreaddemos,
+  author    = {Xing, Honjar and Lin, Jefferson and Lieberman, Henry},
+  title     = {How Should Agents Read Demonstrations? Hierarchical Structure Beats Flat Action Logs},
+  booktitle = {5th Deep Learning for Code (DL4C) Workshop at ICML 2026},
+  year      = {2026},
+  eprint    = {2606.20978},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2606.20978},
+  auditnote = {verified 2026-12-09 via arXiv abs page (Comments: DL4C Workshop, ICML 2026)}
+}
+
+@misc{zhang2026faulty,
+  author    = {Zhang, Dylan and Lin, Yanshan and Wu, Zhengkun and Sun, Yihang and Li, Bingxuan and Li, Dianqi and Peng, Hao},
+  title     = {Useful Memories Become Faulty When Continuously Updated by {LLMs}},
+  year      = {2026},
+  eprint    = {2605.12978},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2605.12978},
+  auditnote = {verified 2026-12-09 via arXiv abs page}
+}
+
+@misc{xiong2025experiencefollowing,
+  author    = {Xiong, Zidi and Lin, Yuping and Xie, Wenya and He, Pengfei and Liu, Zirui and Tang, Jiliang and Lakkaraju, Himabindu and Xiang, Zhen},
+  title     = {How Memory Management Impacts {LLM} Agents: An Empirical Study of Experience-Following Behavior},
+  year      = {2025},
+  eprint    = {2505.16067},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2505.16067},
+  auditnote = {verified 2026-12-09 via arXiv abs page (no venue shown; a web search snippet described an ACL 2026 version, not verified)}
+}
+
+@inproceedings{jia2026drivingmemory,
+  author    = {Jia, Yingxin and Li, Xuanyi},
+  title     = {When Does Experience Memory Help Closed-Loop {LLM} Driving Agents? A Controlled Evaluation with Resampled Warmup Pools, Token-Matched Fillers, and Audited Baselines},
+  booktitle = {Asian Conference on Machine Learning (ACML)},
+  year      = {2026},
+  eprint    = {2610.27714},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2610.27714},
+  auditnote = {verified 2026-12-09 via arXiv abs page (Comments: ACML 2026) and arXiv HTML (filler design, statistics, related-work claim)}
+}
+
+@misc{wang2026memdelta,
+  author    = {Wang, Kuan},
+  title     = {{MemDelta}: Controlled Baselines and Hidden Confounds in Agent Memory Evaluation},
+  year      = {2026},
+  eprint    = {2606.29914},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2606.29914},
+  auditnote = {verified 2026-12-09 via arXiv abs page}
+}
+
+@inproceedings{hajimiri2026worth,
+  author    = {Hajimiri, Sina and Aminbeidokhti, Masih and Dolz, Jose and Ben Ayed, Ismail and Laradji, Issam H. and Gella, Spandana and Gontier, Nicolas},
+  title     = {Are Online Skill and Memory Modules Always Worth Their Tokens? A Budget-Constrained Study of Web Agents},
+  booktitle = {Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  year      = {2026},
+  eprint    = {2606.15017},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2606.15017},
+  auditnote = {verified 2026-12-09 via arXiv abs page (Comments: accepted to EMNLP 2026)}
+}
+
+@misc{fan2026statemem,
+  author    = {Fan, Xinyi and Liu, Miri and Yang, Ruozhen and Ouyang, Siru and Han, Jiawei},
+  title     = {Can Agent Memory Systems Track Evolving State?},
+  year      = {2026},
+  eprint    = {2608.19652},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2608.19652},
+  auditnote = {verified 2026-12-09 via arXiv abs page}
+}
+
+@misc{kohar2025procedural,
+  author    = {Kohar, Ishant and Krishnan, Aswanth},
+  title     = {A Benchmark for Procedural Memory Retrieval in Language Agents},
+  year      = {2025},
+  eprint    = {2511.21730},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2511.21730},
+  auditnote = {verified 2026-12-09 via arXiv abs page}
+}
+
+@misc{gupta2025leveraging,
+  author    = {Gupta, Shivanshu and Singh, Sameer and Sabharwal, Ashish and Khot, Tushar and Bogin, Ben},
+  title     = {Leveraging In-Context Learning for Language Model Agents},
+  year      = {2025},
+  eprint    = {2506.13109},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2506.13109},
+  auditnote = {verified 2026-12-09 via arXiv abs page}
+}
+
+% ---------------------------------------------------------------- in-context demonstrations and context controls
+@inproceedings{min2022rethinking,
+  author    = {Min, Sewon and Lyu, Xinxi and Holtzman, Ari and Artetxe, Mikel and Lewis, Mike and Hajishirzi, Hannaneh and Zettlemoyer, Luke},
+  title     = {Rethinking the Role of Demonstrations: What Makes In-Context Learning Work?},
+  booktitle = {Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  year      = {2022},
+  eprint    = {2202.12837},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2202.12837},
+  auditnote = {verified 2026-12-09 via arXiv abs page (Comments: EMNLP 2022 long)}
+}
+
+@inproceedings{zhao2021calibrate,
+  author    = {Zhao, Tony Z. and Wallace, Eric and Feng, Shi and Klein, Dan and Singh, Sameer},
+  title     = {Calibrate Before Use: Improving Few-Shot Performance of Language Models},
+  booktitle = {Proceedings of the 38th International Conference on Machine Learning (ICML)},
+  year      = {2021},
+  eprint    = {2102.09690},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2102.09690},
+  auditnote = {verified 2026-12-09 via arXiv abs page (Comments: ICML 2021)}
+}
+
+@inproceedings{liu2022makes,
+  author    = {Liu, Jiachang and Shen, Dinghan and Zhang, Yizhe and Dolan, Bill and Carin, Lawrence and Chen, Weizhu},
+  title     = {What Makes Good In-Context Examples for {GPT}-3?},
+  booktitle = {Proceedings of Deep Learning Inside Out (DeeLIO 2022): The 3rd Workshop on Knowledge Extraction and Integration for Deep Learning Architectures},
+  year      = {2022},
+  doi       = {10.18653/v1/2022.deelio-1.10},
+  eprint    = {2101.06804},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2101.06804},
+  auditnote = {verified 2026-12-09 via arXiv abs page (2021 preprint) and OpenAlex (DeeLIO 2022, DOI 10.18653/v1/2022.deelio-1.10)}
+}
+
+@inproceedings{rubin2022learning,
+  author    = {Rubin, Ohad and Herzig, Jonathan and Berant, Jonathan},
+  title     = {Learning To Retrieve Prompts for In-Context Learning},
+  booktitle = {Proceedings of the 2022 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT)},
+  year      = {2022},
+  eprint    = {2112.08633},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2112.08633},
+  auditnote = {verified 2026-12-09 via arXiv abs page (Comments: NAACL-HLT 2022)}
+}
+
+@inproceedings{shi2023distracted,
+  author    = {Shi, Freda and Chen, Xinyun and Misra, Kanishka and Scales, Nathan and Dohan, David and Chi, Ed and Sch{\"a}rli, Nathanael and Zhou, Denny},
+  title     = {Large Language Models Can Be Easily Distracted by Irrelevant Context},
+  booktitle = {Proceedings of the 40th International Conference on Machine Learning (ICML)},
+  year      = {2023},
+  eprint    = {2302.00093},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2302.00093},
+  auditnote = {verified 2026-12-09 via arXiv abs page (Comments: published in ICML 2023)}
+}
+
+@article{liu2024lost,
+  author    = {Liu, Nelson F. and Lin, Kevin and Hewitt, John and Paranjape, Ashwin and Bevilacqua, Michele and Petroni, Fabio and Liang, Percy},
+  title     = {Lost in the Middle: How Language Models Use Long Contexts},
+  journal   = {Transactions of the Association for Computational Linguistics},
+  volume    = {12},
+  pages     = {157--173},
+  year      = {2024},
+  doi       = {10.1162/tacl_a_00638},
+  eprint    = {2307.03172},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2307.03172},
+  auditnote = {verified 2026-12-09 via arXiv abs page and OpenAlex (TACL 12:157-173, DOI 10.1162/tacl_a_00638)}
+}
+
+@inproceedings{cuconasu2024power,
+  author    = {Cuconasu, Florin and Trappolini, Giovanni and Siciliano, Federico and Filice, Simone and Campagnano, Cesare and Maarek, Yoelle and Tonellotto, Nicola and Silvestri, Fabrizio},
+  title     = {The Power of Noise: Redefining Retrieval for {RAG} Systems},
+  booktitle = {Proceedings of the 47th International ACM SIGIR Conference on Research and Development in Information Retrieval},
+  year      = {2024},
+  doi       = {10.1145/3626772.3657834},
+  eprint    = {2401.14887},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2401.14887},
+  auditnote = {verified 2026-12-09 via arXiv abs page (related DOI 10.1145/3626772.3657834 listed there); venue and year verified 2026-12-13 via the Crossref record of the DOI}
+}
+
+@inproceedings{goyal2024pause,
+  author    = {Goyal, Sachin and Ji, Ziwei and Rawat, Ankit Singh and Menon, Aditya Krishna and Kumar, Sanjiv and Nagarajan, Vaishnavh},
+  title     = {Think before you speak: Training Language Models With Pause Tokens},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2024},
+  eprint    = {2310.02226},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2310.02226},
+  auditnote = {verified 2026-12-09 via arXiv abs page (Comments: published at ICLR 2024)}
+}
+
+@misc{pfau2024dot,
+  author    = {Pfau, Jacob and Merrill, William and Bowman, Samuel R.},
+  title     = {Let's Think Dot by Dot: Hidden Computation in Transformer Language Models},
+  year      = {2024},
+  eprint    = {2404.15758},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2404.15758},
+  auditnote = {verified 2026-12-09 via arXiv abs page and OpenAlex (arXiv only; a conference venue was not verified)}
+}
+
+@inproceedings{levy2024same,
+  author    = {Levy, Mosh and Jacoby, Alon and Goldberg, Yoav},
+  title     = {Same Task, More Tokens: the Impact of Input Length on the Reasoning Performance of Large Language Models},
+  booktitle = {Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (ACL)},
+  year      = {2024},
+  eprint    = {2402.14848},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2402.14848},
+  auditnote = {verified 2026-12-09 via arXiv abs page (Comments: accepted to ACL 2024)}
+}
+
+@inproceedings{du2025context,
+  author    = {Du, Yufeng and Tian, Minyang and Ronanki, Srikanth and Rongali, Subendhu and Bodapati, Sravan and Galstyan, Aram and Wells, Azton and Schwartz, Roy and Huerta, Eliu A. and Peng, Hao},
+  title     = {Context Length Alone Hurts {LLM} Performance Despite Perfect Retrieval},
+  booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2025},
+  year      = {2025},
+  eprint    = {2510.05381},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2510.05381},
+  auditnote = {verified 2026-12-09 via arXiv abs page (Comments: Findings of EMNLP 2025)}
+}
+
+% ---------------------------------------------------------------- evaluation statistics
+@misc{miller2024errorbars,
+  author    = {Miller, Evan},
+  title     = {Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations},
+  year      = {2024},
+  eprint    = {2411.00640},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2411.00640},
+  auditnote = {verified 2026-12-09 via arXiv abs page (single author; no venue shown); clustered standard errors read in the arXiv HTML (Appendix A) 2026-12-13}
+}
+
+@inproceedings{bowyer2025clt,
+  author    = {Bowyer, Sam and Aitchison, Laurence and Ivanova, Desi R.},
+  title     = {Position: Don't Use the {CLT} in {LLM} Evals With Fewer Than a Few Hundred Datapoints},
+  booktitle = {Proceedings of the 42nd International Conference on Machine Learning (ICML), Position Paper Track},
+  year      = {2025},
+  eprint    = {2503.01747},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2503.01747},
+  auditnote = {verified 2026-12-09 via arXiv abs page (Comments: ICML 2025 Spotlight Position Paper)}
+}
+
+@inproceedings{dodge2019show,
+  author    = {Dodge, Jesse and Gururangan, Suchin and Card, Dallas and Schwartz, Roy and Smith, Noah A.},
+  title     = {Show Your Work: Improved Reporting of Experimental Results},
+  booktitle = {Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)},
+  year      = {2019},
+  doi       = {10.18653/v1/D19-1224},
+  eprint    = {1909.03004},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/1909.03004},
+  auditnote = {verified 2026-12-09 via arXiv abs page and OpenAlex (EMNLP 2019, DOI 10.18653/v1/D19-1224)}
+}
+
+@inproceedings{henderson2018deep,
+  author    = {Henderson, Peter and Islam, Riashat and Bachman, Philip and Pineau, Joelle and Precup, Doina and Meger, David},
+  title     = {Deep Reinforcement Learning that Matters},
+  booktitle = {Proceedings of the Thirty-Second AAAI Conference on Artificial Intelligence (AAAI)},
+  year      = {2018},
+  eprint    = {1709.06560},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/1709.06560},
+  auditnote = {verified 2026-12-09 via arXiv abs page (Comments: accepted to AAAI 2018)}
+}
+
+@inproceedings{agarwal2021precipice,
+  author    = {Agarwal, Rishabh and Schwarzer, Max and Castro, Pablo Samuel and Courville, Aaron and Bellemare, Marc G.},
+  title     = {Deep Reinforcement Learning at the Edge of the Statistical Precipice},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2021},
+  eprint    = {2108.13264},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2108.13264},
+  auditnote = {verified 2026-12-09 via arXiv abs page (Comments: Outstanding Paper Award at NeurIPS 2021)}
+}
+
+% ---------------------------------------------------------------- authorship and credit
+@article{srivastava2022bigbench,
+  author    = {Srivastava, Aarohi and Rastogi, Abhinav and Rao, Abhishek and Shoeb, Abu Awal Md and Abid, Abubakar and others},
+  title     = {Beyond the Imitation Game: Quantifying and extrapolating the capabilities of language models},
+  journal   = {Transactions on Machine Learning Research},
+  year      = {2022},
+  eprint    = {2206.04615},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2206.04615},
+  auditnote = {verified 2026-12-09 via arXiv abs page (450 authors; Journal-ref as rendered: TMLR, May 2022; v3 2023-06-12). The TMLR publication date itself (often cited as 2023) was not separately verified; check before final submission}
+}
+
+@article{brand2015beyond,
+  author    = {Brand, Amy and Allen, Liz and Altman, Micah and Hlava, Marjorie and Scott, Jo},
+  title     = {Beyond authorship: attribution, contribution, collaboration, and credit},
+  journal   = {Learned Publishing},
+  volume    = {28},
+  number    = {2},
+  pages     = {151--155},
+  year      = {2015},
+  doi       = {10.1087/20150211},
+  url       = {https://doi.org/10.1087/20150211},
+  auditnote = {verified 2026-12-09 via OpenAlex work record for the DOI}
+}
+
+@techreport{niso2022credit,
+  author      = {{National Information Standards Organization}},
+  title       = {{ANSI/NISO Z39.104-2022}, {CRediT}, Contributor Roles Taxonomy},
+  institution = {NISO},
+  year        = {2022},
+  doi         = {10.3789/ansi.niso.z39.104-2022},
+  url         = {https://www.niso.org/publications/z39104-2022-credit},
+  auditnote = {verified 2026-12-09 via NISO publication page (ANSI approval 2022-01-14; published 2022-02-08; 14 roles)}
+}
+
+% ---------------------------------------------------------------- added at the coordinator's request (AdaMEM code; ids cited in docs/research-map/DIRECTIONS.md and CONNECTIONS.md)
+@misc{adamem2026code,
+  author    = {Zhang, Yunxiang and Li, Yiheng and Payani, Ali and Wang, Lu},
+  title     = {{AdaMEM}: Test-Time Adaptive Memory for Language Agents (code repository)},
+  year      = {2026},
+  howpublished = {GitHub repository yunx-z/AdaMEM, Apache-2.0 licence},
+  url       = {https://github.com/yunx-z/AdaMEM},
+  auditnote = {verified 2026-12-09 via GitHub README: licence Apache-2.0; ALFWorld and WebShop via verl-agent; mode `synapse' = episode-level trajectory retrieval (Synapse baseline). The study pins commit 4ea93e239f8dbec2fa6013a28bc8555419037e12 in its own tooling notes}
+}
+
+@misc{xu2026memcryst,
+  author    = {Xu, Tianyi and Wang, Huazheng},
+  title     = {Lifelong Context Adaptation through Bidirectional Memory-Skill Learning},
+  year      = {2026},
+  eprint    = {2610.32295},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2610.32295},
+  auditnote = {verified 2026-12-09 via arXiv abs page; length-matched random-record control reported in the body (per HTML full text)}
+}
+
+@misc{yu2026skillrsi,
+  author    = {Yu, Jiayang and Zhong, Jialun and Zou, Lei},
+  title     = {Rethinking Agent Skill Orchestration: Do we Need to Compile Skills Before Each Execution?},
+  year      = {2026},
+  eprint    = {2612.07398},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2612.07398},
+  auditnote = {verified 2026-12-09 via arXiv abs page; placebo control and per-type procedure ablation in the body (per HTML full text)}
+}
+
+@misc{chen2026selfsimulation,
+  author    = {Chen, Mu and Chen, Zhimei},
+  title     = {Self-Simulation as Knowledge Restatement in {LLM} Agents},
+  year      = {2026},
+  eprint    = {2611.38541},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2611.38541},
+  auditnote = {verified 2026-12-09 via arXiv abs page}
+}
+
+@misc{wang2025dice,
+  author    = {Wang, Ruoyu and Wu, Junda and Xia, Yu and Yu, Tong and Rossi, Ryan A. and McAuley, Julian and Yao, Lina},
+  title     = {{DICE}: Dynamic In-Context Example Selection in {LLM} Agents via Efficient Knowledge Transfer},
+  year      = {2025},
+  eprint    = {2507.23554},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2507.23554},
+  auditnote = {verified 2026-12-09 via arXiv abs page}
+}
+
+@misc{verma2024brittle,
+  author    = {Verma, Mudit and Bhambri, Siddhant and Kambhampati, Subbarao},
+  title     = {On the Brittle Foundations of {ReAct} Prompting for Agentic Large Language Models},
+  year      = {2024},
+  eprint    = {2405.13966},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2405.13966},
+  auditnote = {verified 2026-12-09 via arXiv abs page}
+}
+
+@misc{wen2026dualmemory,
+  author    = {Wen, Bin and Zhang, Ruoxuan and Chen, Yang and Xie, Hongxia and Guo, Lan-Zhe},
+  title     = {Aligning Progress and Feasibility: A Neuro-Symbolic Dual Memory Framework for Long-Horizon {LLM} Agents},
+  year      = {2026},
+  eprint    = {2604.02734},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2604.02734},
+  auditnote = {verified 2026-12-09 via arXiv abs page}
+}
+
+@misc{he2026memorytax,
+  author    = {He, Xuan and Zhoubian, Sining and Yang, Ruozhen and Wen, Yuhao and Wang, Zhineng and Hu, Yuyang and Yang, Ke and Zhang, Yuyu and Nie, Ping and Han, Jiawei and Zhai, ChengXiang},
+  title     = {Memory Tax: Dissecting the Net Value of Agent Memory},
+  year      = {2026},
+  eprint    = {2610.34073},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2610.34073},
+  auditnote = {verified 2026-12-09 via arXiv abs page}
+}
+
+@misc{teodorowski2026stale,
+  author = {Teodorowski, Krzysztof},
+  title = {Tested, Empty, Built Anyway: Stale Notes and Verification Instructions in {LLM} Agents},
+  year = {2026},
+  howpublished = {Zenodo preprint, 13 December},
+  doi = {10.5281/zenodo.25143782},
+  url = {https://doi.org/10.5281/zenodo.25143782}
+}
+
+@misc{wang2026metadecomp,
+  author = {Wang, Ziyi and He, Yixiao and Wu, Yichen and Lu, Ruite and Wang, Jiayu and Wei, Ying},
+  title = {{MetaDecomp}: Adaptive Task Decomposition via Meta-Learned Procedural Memory},
+  year = {2026},
+  howpublished = {arXiv:2611.33822},
+  eprint = {2611.33822},
+  url = {https://arxiv.org/abs/2611.33822}
+}
+
+@misc{kim2026bmem,
+  author = {Kim, Minsung and Yang, Nakyeong and Lee, Kang-il and Yoon, Seunghyun and Kim, Minbeom and Jung, Kyomin},
+  title = {{B-MEM}: Belief-Grounded Procedural Knowledge Use for {LLM} Agents},
+  year = {2026},
+  howpublished = {arXiv:2612.16400},
+  eprint = {2612.16400},
+  url = {https://arxiv.org/abs/2612.16400}
+}
+
+@misc{zhou2026spem,
+  author = {Zhou, Ran and Kong, Zehui and Lin, Fanyu and Liu, Jiaheng and Zhang, Zhen and Ren, Yixiang},
+  title = {{SPEM}: Structure-Aware Procedural Memory for Efficient Skill Use in {LLM} Agents},
+  year = {2026},
+  howpublished = {arXiv:2610.26995},
+  eprint = {2610.26995},
+  url = {https://arxiv.org/abs/2610.26995}
+}
+
+% ---------------------------------------------------------------- added 2026-12-19 (registers/literature_review.md)
+@misc{liang2026upliftmem,
+  author    = {Liang, Mengkun and Qiang, Haoran and Liu, Guannan and Wu, Junjie},
+  title     = {{UpliftMem}: Learning Set-Level Uplift for Agent Memory Retrieval},
+  year      = {2026},
+  eprint    = {2609.36805},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2609.36805},
+  auditnote = {metadata checked 2026-12-19 via the arXiv API (v2); ALFWorld numbers from Table 1 (full text read in part: method and tables)}
+}
+
+@misc{yuan2026rpms,
+  author    = {Yuan, Zhenhang and Yuan, Shenghai and Xie, Lihua},
+  title     = {{RPMS}: Enhancing {LLM}-Based Embodied Planning through Rule-Augmented Memory Synergy},
+  year      = {2026},
+  eprint    = {2603.17831},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2603.17831},
+  auditnote = {metadata checked 2026-12-19 via the arXiv API (v1); full text read}
+}
+
+@misc{yang2026signalnoise,
+  author    = {Yang, Ziyue and Ding, Fan},
+  title     = {Signal or Noise? {A} Benchmark Study of Agent Skills in Web Development},
+  year      = {2026},
+  eprint    = {2608.23067},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2608.23067},
+  auditnote = {metadata checked 2026-12-19 via the arXiv API (v1); full text read in part: method and tables (Table 3)}
+}
+
+@inproceedings{wang2022scienceworld,
+  author    = {Wang, Ruoyao and Jansen, Peter and C{\^o}t{\'e}, Marc-Alexandre and Ammanabrolu, Prithviraj},
+  title     = {{ScienceWorld}: Is your Agent Smarter than a 5th Grader?},
+  booktitle = {Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  year      = {2022},
+  eprint    = {2203.07540},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2203.07540},
+  auditnote = {metadata checked 2026-12-19 via the arXiv API (Comments: Accepted to EMNLP 2022)}
+}
+
+% ---------------------------------------------------------------- added 2026-12-19 (citation review, registers/literature_review.md)
+
+@inproceedings{kwon2023vllm,
+  author    = {Kwon, Woosuk and Li, Zhuohan and Zhuang, Siyuan and Sheng, Ying and Zheng, Lianmin and Yu, Cody Hao and Gonzalez, Joseph E. and Zhang, Hao and Stoica, Ion},
+  title     = {Efficient Memory Management for Large Language Model Serving with {PagedAttention}},
+  booktitle = {ACM SIGOPS Symposium on Operating Systems Principles (SOSP)},
+  pages     = {611--626},
+  year      = {2023},
+  doi       = {10.1145/3600006.3613165},
+  url       = {https://doi.org/10.1145/3600006.3613165},
+  auditnote = {metadata checked 2026-12-19 in OpenAlex; abstract read (introduces vLLM)}
+}
+
+@misc{yang2025qwen3,
+  author    = {Yang, An and Li, Anfeng and Yang, Baosong and Zhang, Beichen and Hui, Binyuan and Zheng, Bo and Yu, Bowen and Gao, Chang and Huang, Chengen and Lv, Chenxu and others},
+  title     = {{Qwen3} Technical Report},
+  year      = {2025},
+  eprint    = {2505.09388},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2505.09388},
+  auditnote = {metadata checked 2026-12-19 on the arXiv abs page; abstract read}
+}
+
+@misc{lu2024aiscientist,
+  author    = {Lu, Chris and Lu, Cong and Lange, Robert Tjarko and Foerster, Jakob and Clune, Jeff and Ha, David},
+  title     = {The {AI} Scientist: Towards Fully Automated Open-Ended Scientific Discovery},
+  year      = {2024},
+  eprint    = {2408.06292},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2408.06292},
+  auditnote = {metadata checked 2026-12-19 on the arXiv abs page; abstract read}
+}
+
+@inproceedings{schmidgall2025agentlaboratory,
+  author    = {Schmidgall, Samuel and Su, Yusheng and Wang, Ze and Sun, Ximeng and Wu, Jialian and Yu, Xiaodong and Liu, Jiang and Moor, Michael and Liu, Zicheng and Barsoum, Emad},
+  title     = {Agent Laboratory: Using {LLM} Agents as Research Assistants},
+  booktitle = {Findings of the Association for Computational Linguistics: EMNLP},
+  pages     = {5977--6043},
+  doi       = {10.18653/v1/2025.findings-emnlp.320},
+  year      = {2025},
+  eprint    = {2501.04227},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2501.04227},
+  auditnote = {metadata checked 2026-12-19 on the arXiv abs page and in OpenAlex; abstract read}
+}
+
+@inproceedings{zhao2026faithful,
+  author    = {Zhao, Weixiang and Wang, Yingshuo and Zhang, Yichen and Deng, Yang and Zhao, Yanyan and Che, Wanxiang and Qin, Bing and Liu, Ting},
+  title     = {Large Language Model Agents Are Not Always Faithful Self-Evolvers},
+  booktitle = {International Conference on Machine Learning (ICML)},
+  year      = {2026},
+  eprint    = {2601.22436},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2601.22436},
+  auditnote = {metadata checked 2026-12-19 on the arXiv abs page (Comments: ICML 2026); full text read in part: interventions and Appendix D.5 (ALFWorld numbers)}
+}
+
+@misc{chen2026compliance,
+  author    = {Chen, Yixiong and Bai, Xinyi and Yuille, Alan},
+  title     = {The Compliance Trap: Diagnosing How {AI} Agents Consume Conflicting Memory},
+  year      = {2026},
+  eprint    = {2607.10608},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2607.10608},
+  auditnote = {metadata checked 2026-12-19 on the arXiv abs page; full text read in part: introduction and Tables 1 to 3}
+}
+
+@misc{sarukkai2025distillation,
+  author    = {Sarukkai, Vishnu and Gupta, Asanshay and Hong, James and Gharbi, Micha{\"e}l and Fatahalian, Kayvon},
+  title     = {Inference-Time Distillation: Cost-Efficient Agents Without Fine-Tuning or Manual Prompt Engineering},
+  year      = {2025},
+  eprint    = {2512.02543},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2512.02543},
+  auditnote = {metadata checked 2026-12-19 on the arXiv abs page; tokens, steps and accuracy from Table 4 of the full text (Student ZS and Student IC)}
+}
+
+@inproceedings{wang2026evomembench,
+  author    = {Wang, Yuyao and Zhang, Zhongjian and Chi, Mo and Yu, Kaichi and Li, Yuhan and Peng, Miao and Tong, Bing and Zhang, Chen and Zhou, Yan and Li, Jia},
+  title     = {{EvoMemBench}: Benchmarking Agent Memory from a Self-Evolving Perspective},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2026},
+  eprint    = {2605.18421},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2605.18421},
+  auditnote = {metadata checked 2026-12-19 on the arXiv abs page (Comments: Accepted by NeurIPS 2026); tokens from Table 10 and success from Table 6 of the full text (DeepSeek-V3.2 against 13 memory methods)}
+}
+
+@inproceedings{zhu2026uce,
+  author    = {Zhu, Zixuan and Hu, Yitong and Dai, Yong and Fang, Junfeng and Jiang, Chunyang and Hu, Senkang and Zhao, Yuzhi},
+  title     = {Unified Context Evolution for {LLM} Agents},
+  booktitle = {Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  year      = {2026},
+  eprint    = {2606.02304},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2606.02304},
+  auditnote = {metadata checked 2026-12-19 on the arXiv abs page (Comments: EMNLP 2026 camera-ready); ALFWorld numbers from Section 4 and Tables 2 and 3, prompts from Appendices E and G of the full text (Workflow, peak cycle)}
+}
+
+@inproceedings{narashiman2026workflows,
+  author    = {Narashiman, Swathi Shree and Jindal, Ishan and Chandran, Mahesh},
+  title     = {From Trajectories to Workflows: Online Procedural Memory Abstraction for Language Agents},
+  booktitle = {Workshop for Research on Agent Language Models (REALM)},
+  pages     = {1144--1159},
+  year      = {2026},
+  doi       = {10.18653/2026.realm-1.78},
+  url       = {https://doi.org/10.18653/2026.realm-1.78},
+  auditnote = {metadata checked 2026-12-19 in OpenAlex; full text read in part: Table 1 and Section 3.2}
+}
+
+@misc{lei2026skillevolbench,
+  author    = {Lei, Yingtie and Wan, Zhongwei and Zhang, Jiankun and Alam, Samiul and Zhong, Zixuan and Huang, Peizhou and Wang, Xin and Zhang, Jingxuan and Zhou, Donghao and Hsieh, Yunta and Dou, Zhihao and Shen, Hui and Xu, Yan and Dimitriadis, Dimitrios and Zhang, Tuo and Zhang, Mi},
+  title     = {{SkillEvolBench}: Benchmarking the Evolution from Episodic Experience to Procedural Skills},
+  year      = {2026},
+  eprint    = {2605.24117},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2605.24117},
+  auditnote = {metadata checked 2026-12-19 on the arXiv abs page; abstract and introduction read (raw trajectories against distilled skills)}
+}
+
+@misc{dong2026memarbiter,
+  author    = {Dong, Jiajun and Hu, Yutao and Fan, Fengrui and Dou, Shihan and Wu, Yueming and Zou, Deqing},
+  title     = {{MemArbiter}: Decision-Time Memory Arbitration for Long-Horizon {LLM} Agents},
+  year      = {2026},
+  eprint    = {2608.02113},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2608.02113},
+  auditnote = {metadata checked 2026-12-19 on the arXiv abs page; numbers from Table 3 of the full text (GPT-5.4, 15 and 50 steps)}
+}
+
+@misc{atil2024nondeterminism,
+  author    = {Atil, Berk and Aykent, Sarp and Chittams, Alexa and Fu, Lisheng and Passonneau, Rebecca J. and Radcliffe, Evan and Rajagopal, Guru Rajan and Sloan, Adam and Tudrej, Tomasz and Ture, Ferhan and Wu, Zhe and Xu, Lixinyu and Baldwin, Breck},
+  title     = {Non-Determinism of ``Deterministic'' {LLM} Settings},
+  year      = {2024},
+  eprint    = {2408.04667},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2408.04667},
+  auditnote = {metadata checked 2026-12-19 on the arXiv abs page; abstract read}
+}
+
+@misc{zhu2025abc,
+  author    = {Zhu, Yuxuan and Jin, Tengjun and Pruksachatkun, Yada and Zhang, Andy and Liu, Shu and Cui, Sasha and Kapoor, Sayash and Longpre, Shayne and Meng, Kevin and Weiss, Rebecca and others},
+  title     = {Establishing Best Practices for Building Rigorous Agentic Benchmarks},
+  year      = {2025},
+  eprint    = {2507.02825},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2507.02825},
+  auditnote = {metadata checked 2026-12-19 on the arXiv abs page; abstract read}
+}
+
+@inproceedings{sclar2024quantifying,
+  author    = {Sclar, Melanie and Choi, Yejin and Tsvetkov, Yulia and Suhr, Alane},
+  title     = {Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design or: How {I} Learned to Start Worrying About Prompt Formatting},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2024},
+  eprint    = {2310.11324},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2310.11324},
+  auditnote = {metadata checked 2026-12-19 on the arXiv abs page (Comments: ICLR 2024); abstract read}
+}
+
+@article{newcombe1998improved,
+  author    = {Newcombe, Robert G.},
+  title     = {Improved Confidence Intervals for the Difference Between Binomial Proportions Based on Paired Data},
+  journal   = {Statistics in Medicine},
+  volume    = {17},
+  number    = {22},
+  pages     = {2635--2650},
+  year      = {1998},
+  doi       = {10.1002/(SICI)1097-0258(19981130)17:22<2635::AID-SIM954>3.0.CO;2-C},
+  url       = {https://doi.org/10.1002/(SICI)1097-0258(19981130)17:22<2635::AID-SIM954>3.0.CO;2-C},
+  auditnote = {metadata checked 2026-12-19 in OpenAlex; abstract read there (method 10)}
+}
+
+@article{mcnemar1947note,
+  author    = {McNemar, Quinn},
+  title     = {Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages},
+  journal   = {Psychometrika},
+  volume    = {12},
+  number    = {2},
+  pages     = {153--157},
+  year      = {1947},
+  doi       = {10.1007/BF02295996},
+  url       = {https://doi.org/10.1007/BF02295996},
+  auditnote = {metadata checked 2026-12-19 in OpenAlex}
+}
+
+@article{efron1979bootstrap,
+  author    = {Efron, Bradley},
+  title     = {Bootstrap Methods: Another Look at the Jackknife},
+  journal   = {The Annals of Statistics},
+  volume    = {7},
+  number    = {1},
+  pages     = {1--26},
+  year      = {1979},
+  doi       = {10.1214/aos/1176344552},
+  url       = {https://doi.org/10.1214/aos/1176344552},
+  auditnote = {metadata checked 2026-12-19 in OpenAlex}
+}
+
+@article{owen2012bootstrapping,
+  author    = {Owen, Art B. and Eckles, Dean},
+  title     = {Bootstrapping Data Arrays of Arbitrary Order},
+  journal   = {The Annals of Applied Statistics},
+  volume    = {6},
+  number    = {3},
+  pages     = {895--927},
+  year      = {2012},
+  doi       = {10.1214/12-AOAS547},
+  url       = {https://doi.org/10.1214/12-AOAS547},
+  auditnote = {metadata checked 2026-12-19 in OpenAlex; abstract read there (product of independently sampled factor weights)}
+}
+
+@article{dunn1961multiple,
+  author    = {Dunn, Olive Jean},
+  title     = {Multiple Comparisons Among Means},
+  journal   = {Journal of the American Statistical Association},
+  volume    = {56},
+  number    = {293},
+  pages     = {52--64},
+  year      = {1961},
+  doi       = {10.1080/01621459.1961.10482090},
+  url       = {https://doi.org/10.1080/01621459.1961.10482090},
+  auditnote = {metadata checked 2026-12-19 in OpenAlex; abstract read there}
+}
+
+@article{holm1979simple,
+  author    = {Holm, Sture},
+  title     = {A Simple Sequentially Rejective Multiple Test Procedure},
+  journal   = {Scandinavian Journal of Statistics},
+  volume    = {6},
+  pages     = {65--70},
+  year      = {1979},
+  auditnote = {metadata checked 2026-12-19 in OpenAlex (W2121044470, no DOI there); abstract read there}
+}
+
+@article{obrien1979multiple,
+  author    = {O'Brien, Peter C. and Fleming, Thomas R.},
+  title     = {A Multiple Testing Procedure for Clinical Trials},
+  journal   = {Biometrics},
+  volume    = {35},
+  number    = {3},
+  pages     = {549--556},
+  year      = {1979},
+  doi       = {10.2307/2530245},
+  url       = {https://doi.org/10.2307/2530245},
+  auditnote = {metadata checked 2026-12-19 in OpenAlex; abstract read there}
+}
+
+@article{cochran1954combination,
+  author    = {Cochran, William G.},
+  title     = {The Combination of Estimates from Different Experiments},
+  journal   = {Biometrics},
+  volume    = {10},
+  number    = {1},
+  pages     = {101},
+  year      = {1954},
+  doi       = {10.2307/3001666},
+  url       = {https://doi.org/10.2307/3001666},
+  auditnote = {metadata checked 2026-12-19 in OpenAlex; abstract read there}
+}
+
+@article{bassler2010stopping,
+  author    = {Bassler, Dirk and Briel, Matthias and Montori, Victor M. and others},
+  title     = {Stopping Randomized Trials Early for Benefit and Estimation of Treatment Effects: Systematic Review and Meta-Regression Analysis},
+  journal   = {JAMA},
+  volume    = {303},
+  number    = {12},
+  pages     = {1180--1187},
+  year      = {2010},
+  doi       = {10.1001/jama.2010.310},
+  url       = {https://doi.org/10.1001/jama.2010.310},
+  auditnote = {metadata checked 2026-12-19 in OpenAlex; abstract read there}
+}
+
+@article{lakens2017equivalence,
+  author    = {Lakens, Dani{\"e}l},
+  title     = {Equivalence Tests: A Practical Primer for t Tests, Correlations, and Meta-Analyses},
+  journal   = {Social Psychological and Personality Science},
+  volume    = {8},
+  number    = {4},
+  pages     = {355--362},
+  year      = {2017},
+  doi       = {10.1177/1948550617697177},
+  url       = {https://doi.org/10.1177/1948550617697177},
+  auditnote = {metadata checked 2026-12-19 in OpenAlex; abstract read there}
+}
+
+@inproceedings{vanmiltenburg2021preregistering,
+  author    = {van Miltenburg, Emiel and van der Lee, Chris and Krahmer, Emiel},
+  title     = {Preregistering {NLP} Research},
+  booktitle = {Conference of the North American Chapter of the Association for Computational Linguistics (NAACL-HLT)},
+  pages     = {613--623},
+  year      = {2021},
+  doi       = {10.18653/v1/2021.naacl-main.51},
+  url       = {https://doi.org/10.18653/v1/2021.naacl-main.51},
+  auditnote = {metadata checked 2026-12-19 in OpenAlex; abstract read there}
+}
+
+@inproceedings{allard2026erl,
+  author    = {Allard, Marc-Antoine and Teinturier, Arnaud and Xing, Victor and Viaud, Gautier},
+  title     = {Experiential Reflective Learning for Self-Improving {LLM} Agents},
+  booktitle = {ICLR 2026 {MemAgents} Workshop},
+  year      = {2026},
+  eprint    = {2603.24639},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2603.24639},
+  auditnote = {metadata checked 2026-12-19 on the arXiv abs page (Comments: ICLR 2026 MemAgents Workshop); results section read}
+}
+
+@misc{schwalb2026controlled,
+  author    = {Schwalb, Raphael and Gunaratne, Duleesha and Cooper, Lucas and Yovinus, Jeremia and Tian, Leimin and Kuli{\'c}, Dana and Perera, Madhawa and Matthews, Brandon and Katuwandeniya, Kavindie},
+  title     = {A Controlled Evaluation of Memory Architectures for Embodied Long-Horizon Planning},
+  year      = {2026},
+  eprint    = {2612.21549},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2612.21549},
+  auditnote = {metadata checked 2026-12-20 on the arXiv abs page and in OpenAlex; numbers from Table I and Section VII-A of the full text}
+}
+
+@misc{lu2026experiencereader,
+  author    = {Lu, Heng and Liu, Gang and Wu, Hengtao and Hu, Yuxuan and Ye, Guoli and Ren, Bo and Chen, Xie and Xue, Jian and Wang, Huaming and Li, Jinyu},
+  title     = {{ExperienceReaderBench}: Diagnosing Whether Language Models Can Apply Supplied Experience},
+  year      = {2026},
+  eprint    = {2612.16090},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2612.16090},
+  auditnote = {metadata checked 2026-12-20 on the arXiv abs page and in OpenAlex; numbers from the abstract and the results of the full text}
+}
+
+@inproceedings{huang2026skills,
+  author    = {Huang, Wei-Jung},
+  title     = {Do {LLM}-Generated Skills Make Better {AI} Data Scientists? A Component Ablation Across Data-Science Workflows},
+  booktitle = {KDD 2026 Workshop on {AI} Data Scientist},
+  year      = {2026},
+  eprint    = {2607.07504},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2607.07504},
+  auditnote = {metadata checked 2026-12-20 on the arXiv abs page and in OpenAlex; numbers from Section 4.3 of the full text}
+}
+
+@misc{iscan2026scaffold,
+  author    = {{\.I}{\c{s}}can, Mehmet},
+  title     = {Scaffold, Not Vocabulary? A Controlled, Two-Tier, Pre-Registered Study of a {Popperian} Code-Generation Skill},
+  year      = {2026},
+  eprint    = {2606.06454},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2606.06454},
+  auditnote = {metadata checked 2026-12-20 on the arXiv abs page and in OpenAlex; result from the abstract of the full text}
+}
+
+@misc{dwivedi2026ideagap,
+  author    = {Dwivedi, Satyam and Kumari, Nishi and Mishra, Diwakar and Pandey, Avinash and Purushottam, Anurag and Rajput, Pawan and Tripathi, Piyush and Verma, Rakhi},
+  title     = {The Idea Gap: Why Open {LLM} Agents Fail New Environments},
+  year      = {2026},
+  eprint    = {2612.08999},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2612.08999},
+  auditnote = {metadata checked 2026-12-20 on the arXiv abs page and in OpenAlex; placebo result on 146 levels from the full text}
+}
+
+@inproceedings{vaccaro2026preregistration,
+  author    = {Vaccaro, Michelle},
+  title     = {Preregistration for Experiments with {AI} Agents},
+  booktitle = {International Conference on Machine Learning (ICML)},
+  year      = {2026},
+  eprint    = {2606.11217},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2606.11217},
+  auditnote = {metadata checked 2026-12-20 on the arXiv abs page and in OpenAlex; Comments on arXiv: accepted at ICML 2026, position paper; abstract and introduction read}
+}
+
+@misc{lee2026wikitrace,
+  author    = {Lee, Yukyeong and Choi, Yumin and Baek, Jinheon and Hwang, Sung Ju},
+  title     = {Don't Just Trust Your Memory: Evidence-Linked Memory Reduces Memory-Induced Degradation in {LLM} Agents},
+  year      = {2026},
+  eprint    = {2611.14320},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2611.14320},
+  auditnote = {metadata checked 2026-12-20 on the arXiv abs page and in OpenAlex; share of failures from Section 3.2 of the full text}
+}

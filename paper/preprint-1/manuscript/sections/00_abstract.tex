@@ -1,0 +1,16 @@
+% arXiv takes at most 1920 characters of abstract; tests/test_preprint_confirm_games.py counts them with the macros filled in.
+\begin{abstract}
+Language-model agents are often shown records of solved tasks as ``experience memory''. When this helps, is it because of
+what the records say, or only because the prompt is longer? And which part of the content matters? We compare two retrieved
+expert walkthroughs with a placebo (content-free text of the same length), no memory, random walkthroughs and a short
+procedure card. Our main evidence is two tests in the household game ALFWorld whose claims were public before the first
+game. The walkthroughs gave more than added text: on \ev{ConfFour/n} new games the walkthroughs raised the share of games won within 20
+steps over the placebo by \ev{ConfFour/t2/diff} (Qwen3-4B), \ev{ConfNine/t2/diff} (Qwen3.5-9B) and \ev{ConfLlama/t2/diff}
+(Llama-3.1-8B). On \ev{UnsFour/n} games in four new rooms they did so for both Qwen models. What helps may be knowledge of the task or examples of how to write commands; the tests do not separate the two.
+In descriptive comparisons on the \ev{ConfFour/n} games, the placebo showed no gain over no memory and cost Llama a little; random walkthroughs of the right task type gave
+Qwen3.5-9B most of its gain, and the other two a small part or none; and the lead over no memory was smaller with 50 steps than with 20 on all three models. In separate tests, notes that we wrote about
+earlier mistakes beat filler on both Qwen models, and advice beat a plain account of the mistake; for Qwen3.5-9B the second result depends on
+a spending limit that we raised during the run. Any added block changed the format of Qwen3-4B's
+answers, which confounds its comparisons with no memory. Studies of agent memory should report a length-matched
+placebo next to no memory, at more than one step limit. Data and a script that rebuilds the numbers are public.
+\end{abstract}

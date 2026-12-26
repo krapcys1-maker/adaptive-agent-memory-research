@@ -1,0 +1,68 @@
+\section{Introduction}
+\label{sec:intro}
+
+Suppose an agent in a text game has to put a cooled apple in a microwave. It finds the apple, but what should it do next? We
+show it how two similar tasks were solved: where the apple was, and that the command \texttt{cool apple 1 with fridge 1} came before the
+microwave. If the agent now wins more often, how much of that comes from what the two records say, and how much would any text of that length have done?
+
+Many systems give agents such records of earlier episodes: full trajectories, distilled
+insights, workflows or rules
+\citep{zhao2024expel,zheng2024synapse,wang2025awm,kagaya2024rap,shinn2023reflexion,sarukkai2025selfgen}.
+Such ``experience memory'' is often evaluated by comparing the agent with and without the memory block. That
+comparison changes two things at once: what the prompt says, and how long it is. A longer prompt can help or hurt for
+reasons unrelated to its content \citep{shi2023distracted,liu2024lost,cuconasu2024power,pfau2024dot}. Work on in-context
+learning has long separated the two with content-free or randomised demonstrations
+\citep{zhao2021calibrate,min2022rethinking}; in agent-memory evaluations the controls that our search found are recent
+\citep{jia2026drivingmemory,xu2026memcryst,yu2026skillrsi} (Section~\ref{sec:related}) [C14].
+
+This report asks one question: \emph{when an agent is shown two expert walkthroughs retrieved by goal similarity,
+how much of the benefit comes from their content rather than from the presence of a block of text, and which part of
+the content matters?} We compare the walkthroughs with a \emph{placebo}, content-free filler of the same length in the same
+place in the prompt, and with no memory. Further conditions change the content: random walkthroughs of the
+same task type, walkthroughs of another type, the same walkthroughs with their places hidden or changed, or a short written
+procedure for the task type (a \emph{procedure card}). Figure~\ref{fig:design} shows the design and Figure~\ref{fig:main} the main result.
+
+\paragraph{Findings.} That retrieved trajectories help an agent is known. What we add is a controlled estimate of what
+they give.
+\begin{enumerate}
+  \item \textbf{The walkthroughs give more than added text.} In two tests with claims fixed in public before the first game, the
+  walkthroughs beat the placebo on every model tested: three models on \ev{ConfFour/n} new games, and two on
+  \ev{UnsFour/n} games in rooms that the memory bank does not contain. The placebo showed no gain over no memory
+  (Sections~\ref{sec:confirm} and~\ref{sec:unseen}) [C30, C37, C41].
+  \item \textbf{Which content helps depends on the model.} Within 20 steps, two random walkthroughs of the right task type gave Qwen3.5-9B most of
+  its gain. For Qwen3-4B and Llama-3.1-8B most of the gain came only with a similar goal (Sections~\ref{sec:confirm}
+  and~\ref{sec:which}) [C30, C41]. A procedure card did not replace the walkthroughs for Claude Haiku 5.5 in a registered
+  test [C16]; in new rooms the lead over the card was confirmed within 20 steps for Qwen3.5-9B only, and within the whole
+  game for neither model [C37]. For Qwen3-4B on single
+  TextCraft targets,
+  two retrieved solved games beat filler but not one sentence about commands with two invented examples [C34].
+  \item \textbf{Part of the gain is speed.} The lead shrinks when the agent has more steps. For the two Qwen models the lead over
+  no memory stays above zero in the whole game. A stronger model, gpt-6-luna, wins \ev{PP/none50/share}\% of its plays in the end
+  without memory, so there the walkthroughs mostly make the wins come sooner (Section~\ref{sec:speed}) [C30, C39].
+  \item \textbf{A short note about a mistake can help, and its words matter.} Notes on a lost game beat filler on both
+  Qwen models, and a note that ends in advice beat one that states the mistake; much of that second lead comes from one of four notes, and for
+  Qwen3.5-9B it needs a repeat that a raised spending limit made possible. In two further tests, on Qwen3-4B only, general words together with the correction of a wrong belief did much better than advice about
+  one object, and advice alone did worse than the whole note. We wrote these notes, and each fitted its game (Section~\ref{sec:notes}) [C44, C45, C46].
+  \item \textbf{The placebo is an active control.} It changed the format of Qwen3-4B's answers and lowered the wins of
+  Claude Haiku 5.5 in one run of four and of Llama-3.1-8B within 20 steps. Both baselines must therefore be reported
+  together, with counts of malformed answers (Section~\ref{sec:placebo}) [C5, C6, C17, C41].
+  \item \textbf{A public evidence trail, including what failed.} Per-game outcomes, plans, errata, re-runs by outside
+  contributors, and a build script that regenerates every table, figure and number of this paper from the public
+  records [C12].
+\end{enumerate}
+
+\paragraph{How the work was done.}
+Most programs were designed, run and analysed by the open laboratory pipeline of the Adaptive Agent Memory Research
+(AAMR) project: language-model roles propose and criticise designs, code computes every number from raw records, and
+each protocol is frozen inside the laboratory before measurement. The runs that the maintainer and contributors made
+themselves, on their own or rented cards or through an API, did not go through it: the Qwen repeats and tests, SYNTAX-V1,
+the confirmations on \ev{ConfFour/n} games (both Qwen models and Llama-3.1-8B-Instruct) and on the \texttt{valid\_unseen}
+games, the first-steps run \rec{502} and the place-or-procedure run \rec{507}. Their plans were public before the
+run, except the plan of the first Qwen3-4B repeat, a private note, and one comparison of the first Qwen3.5-9B
+repeat (Appendices~\ref{app:methods} and~\ref{app:rule}). The goal-wording run \rec{533}, with a public plan, belongs to them too, and so do the four dated-notes runs: the plans of \rec{536} and \rec{545} were not public, those of \rec{547} and \rec{549} were. The failure-note run \rec{557}, the lesson-wording run \rec{556} and the lesson-story run \rec{564}, all with public plans, belong to them as well. Research pipelines run by
+language models are not new \citep{lu2024aiscientist,schmidgall2025agentlaboratory}; here the pipeline is the instrument, not
+the subject. The series includes invalid programs, an uninformative acceptance test and corrections, all reported here.
+
+The main text gives the design, the main results and their limits. Every further analysis, with all its numbers, is in the
+appendix: the design in full (Appendix~\ref{app:methods}), the results in full (Appendix~\ref{app:results}), and the limits
+(Appendix~\ref{app:limits}).

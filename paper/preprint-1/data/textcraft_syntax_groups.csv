@@ -1,0 +1,509 @@
+target,group
+acacia boat,1
+acacia button,1
+acacia door,1
+acacia fence,2
+acacia fence gate,2
+acacia planks,1
+acacia pressure plate,1
+acacia sign,2
+acacia slab,1
+acacia stairs,1
+acacia trapdoor,1
+acacia wood,1
+activator rail,3
+andesite,4
+andesite stairs,4
+andesite wall,4
+anvil,5
+armor stand,6
+barrel,1
+beacon,7
+beehive,8
+beetroot soup,9
+birch boat,10
+birch button,10
+birch door,10
+birch fence,11
+birch planks,10
+birch pressure plate,10
+birch sign,11
+birch slab,10
+birch stairs,10
+birch trapdoor,10
+birch wood,10
+black banner,12
+black bed,13
+black carpet,14
+black dye,15
+black stained glass,16
+black stained glass pane,16
+black terracotta,17
+black wool,14
+blackstone slab,18
+blackstone stairs,18
+blackstone wall,18
+blast furnace,19
+blaze powder,20
+blue banner,21
+blue bed,22
+blue carpet,23
+blue concrete powder,24
+blue dye,25
+blue ice,26
+blue stained glass,27
+blue stained glass pane,27
+blue terracotta,28
+blue wool,23
+bone meal,29
+book,30
+bookshelf,31
+bow,32
+bowl,1
+bread,33
+brewing stand,34
+brick slab,35
+brick stairs,35
+brick wall,35
+bricks,35
+brown banner,36
+brown bed,37
+brown carpet,38
+brown concrete powder,39
+brown dye,40
+brown stained glass,41
+brown terracotta,42
+brown wool,38
+bucket,5
+cake,43
+campfire,44
+carrot on a stick,45
+cauldron,5
+chain,5
+chest,1
+chest minecart,46
+chiseled nether bricks,47
+chiseled polished blackstone,18
+chiseled stone bricks,48
+clay,49
+clock,50
+coal block,51
+coarse dirt,52
+cobblestone slab,53
+cobblestone stairs,53
+cobblestone wall,53
+comparator,54
+compass,55
+composter,1
+conduit,56
+cookie,57
+crafting table,1
+crimson door,58
+crimson fence,59
+crimson fence gate,59
+crimson hyphae,58
+crimson pressure plate,58
+crimson sign,59
+crimson slab,58
+crimson trapdoor,58
+crossbow,60
+cut red sandstone,61
+cut red sandstone slab,61
+cut sandstone,62
+cut sandstone slab,62
+cyan banner,63
+cyan bed,64
+cyan carpet,65
+cyan concrete powder,66
+cyan dye,67
+cyan stained glass,68
+cyan stained glass pane,68
+cyan terracotta,69
+cyan wool,65
+dark oak boat,70
+dark oak button,70
+dark oak door,70
+dark oak fence,71
+dark oak fence gate,71
+dark oak planks,70
+dark oak pressure plate,70
+dark oak sign,71
+dark oak slab,70
+dark oak stairs,70
+dark oak trapdoor,70
+dark oak wood,70
+dark prismarine,72
+dark prismarine slab,72
+dark prismarine stairs,72
+daylight detector,73
+detector rail,74
+diamond axe,75
+diamond block,76
+diamond boots,76
+diamond chestplate,76
+diamond helmet,76
+diamond hoe,75
+diamond leggings,76
+diamond pickaxe,75
+diamond shovel,75
+diamond sword,75
+diorite,4
+diorite slab,4
+diorite stairs,4
+diorite wall,4
+dispenser,77
+dried kelp block,78
+dropper,79
+emerald block,80
+enchanting table,81
+end crystal,82
+end rod,83
+end stone brick slab,84
+end stone brick stairs,84
+end stone brick wall,84
+end stone bricks,84
+ender chest,85
+ender eye,86
+fermented spider eye,87
+fire charge,88
+fishing rod,32
+fletching table,89
+flint and steel,90
+flower banner pattern,91
+flower pot,35
+furnace,18
+furnace minecart,92
+glass bottle,93
+glass pane,93
+glistering melon slice,94
+gold block,95
+gold nugget,95
+golden apple,96
+golden axe,97
+golden boots,95
+golden chestplate,95
+golden helmet,95
+golden hoe,97
+golden leggings,95
+golden pickaxe,97
+golden shovel,97
+golden sword,97
+granite,4
+granite slab,4
+granite stairs,4
+gray banner,98
+gray carpet,99
+gray concrete powder,100
+gray stained glass,101
+gray stained glass pane,101
+gray terracotta,102
+gray wool,99
+green banner,103
+green bed,104
+green carpet,105
+green concrete powder,106
+green stained glass,107
+green stained glass pane,107
+green terracotta,108
+green wool,105
+grindstone,109
+hay block,33
+heavy weighted pressure plate,5
+honey block,110
+honeycomb block,111
+hopper,46
+hopper minecart,46
+iron axe,112
+iron bars,5
+iron block,5
+iron boots,5
+iron chestplate,5
+iron door,5
+iron hoe,112
+iron leggings,5
+iron nugget,5
+iron shovel,112
+iron sword,112
+iron trapdoor,5
+item frame,113
+jack o lantern,114
+jukebox,115
+jungle boat,116
+jungle button,116
+jungle door,116
+jungle fence,117
+jungle fence gate,117
+jungle planks,116
+jungle sign,117
+jungle slab,116
+jungle stairs,116
+jungle trapdoor,116
+jungle wood,116
+ladder,118
+lantern,119
+lapis block,25
+lead,120
+leather,121
+leather boots,121
+leather helmet,121
+leather horse armor,121
+leather leggings,121
+lectern,31
+lever,122
+light blue banner,123
+light blue bed,124
+light blue carpet,125
+light blue concrete powder,126
+light blue dye,127
+light blue stained glass,128
+light blue stained glass pane,128
+light blue terracotta,129
+light blue wool,125
+light gray banner,130
+light gray bed,131
+light gray carpet,132
+light gray concrete powder,133
+light gray dye,134
+light gray stained glass,135
+light gray stained glass pane,135
+light gray terracotta,136
+light gray wool,132
+light weighted pressure plate,95
+lime banner,137
+lime bed,138
+lime carpet,139
+lime concrete powder,140
+lime dye,141
+lime stained glass,142
+lime stained glass pane,142
+lime terracotta,143
+lime wool,139
+lodestone,144
+loom,145
+magenta bed,146
+magenta carpet,147
+magenta dye,148
+magenta stained glass,149
+magenta terracotta,150
+magenta wool,147
+magma block,151
+magma cream,151
+map,152
+melon,153
+melon seeds,153
+minecart,5
+mojang banner pattern,154
+mossy cobblestone,155
+mossy cobblestone wall,155
+mossy stone brick slab,156
+mossy stone brick stairs,156
+mossy stone brick wall,156
+mossy stone bricks,156
+mushroom stew,157
+nether brick stairs,47
+nether brick wall,47
+nether bricks,47
+nether wart block,158
+netherite block,159
+netherite ingot,159
+note block,160
+oak boat,161
+oak button,161
+oak door,161
+oak fence,162
+oak fence gate,162
+oak planks,161
+oak pressure plate,161
+oak sign,162
+oak slab,161
+oak stairs,161
+oak trapdoor,161
+oak wood,161
+observer,163
+orange banner,164
+orange bed,165
+orange carpet,166
+orange concrete powder,167
+orange dye,168
+orange stained glass,169
+orange stained glass pane,169
+orange terracotta,170
+packed ice,26
+painting,12
+paper,171
+pink banner,172
+pink bed,173
+pink carpet,174
+pink dye,175
+pink stained glass,176
+pink stained glass pane,176
+pink terracotta,177
+pink wool,174
+piston,178
+polished andesite,4
+polished andesite slab,4
+polished andesite stairs,4
+polished basalt,179
+polished blackstone,18
+polished blackstone brick slab,18
+polished blackstone brick stairs,18
+polished blackstone brick wall,18
+polished blackstone bricks,18
+polished blackstone pressure plate,18
+polished blackstone slab,18
+polished blackstone stairs,18
+polished blackstone wall,18
+polished diorite,4
+polished diorite slab,4
+polished diorite stairs,4
+polished granite,4
+polished granite slab,4
+polished granite stairs,4
+powered rail,180
+prismarine,181
+prismarine brick slab,181
+prismarine brick stairs,181
+prismarine slab,181
+prismarine stairs,181
+prismarine wall,181
+pumpkin pie,182
+pumpkin seeds,183
+purple banner,184
+purple bed,185
+purple carpet,186
+purple concrete powder,187
+purple dye,188
+purple stained glass,189
+purple stained glass pane,189
+purple terracotta,190
+purple wool,186
+purpur block,191
+purpur pillar,191
+purpur slab,191
+purpur stairs,191
+quartz block,192
+quartz bricks,192
+quartz pillar,192
+quartz slab,193
+rabbit stew,194
+rail,112
+red banner,195
+red bed,196
+red carpet,197
+red concrete powder,198
+red nether brick stairs,199
+red nether brick wall,199
+red nether bricks,199
+red sandstone,61
+red sandstone slab,200
+red sandstone stairs,200
+red sandstone wall,61
+red stained glass,201
+red stained glass pane,201
+red terracotta,202
+red wool,197
+redstone lamp,203
+redstone torch,204
+repeater,205
+respawn anchor,206
+sandstone,62
+sandstone slab,207
+sandstone stairs,207
+sandstone wall,62
+scaffolding,32
+sea lantern,208
+shears,5
+shield,46
+shulker box,209
+skull banner pattern,210
+slime block,211
+smithing table,46
+smoker,212
+smooth quartz slab,213
+smooth quartz stairs,213
+smooth red sandstone slab,214
+smooth red sandstone stairs,214
+smooth sandstone slab,215
+smooth sandstone stairs,215
+smooth stone slab,216
+snow,217
+snow block,217
+soul campfire,218
+soul torch,219
+spectral arrow,220
+spruce boat,221
+spruce button,221
+spruce door,221
+spruce fence,222
+spruce fence gate,222
+spruce planks,221
+spruce pressure plate,221
+spruce sign,222
+spruce slab,221
+spruce stairs,221
+spruce trapdoor,221
+spruce wood,221
+stick,118
+sticky piston,223
+stone axe,224
+stone brick slab,48
+stone brick stairs,48
+stone brick wall,48
+stone bricks,48
+stone button,48
+stone pickaxe,224
+stone shovel,224
+stone slab,48
+stone stairs,48
+stonecutter,225
+stripped acacia wood,226
+stripped birch wood,227
+stripped crimson hyphae,228
+stripped dark oak wood,229
+stripped jungle wood,230
+stripped oak wood,231
+stripped spruce wood,232
+stripped warped hyphae,233
+sugar,171
+target,234
+tnt,235
+tnt minecart,236
+torch,237
+trapped chest,238
+turtle helmet,239
+warped button,233
+warped door,233
+warped fence,240
+warped fence gate,240
+warped fungus on a stick,241
+warped hyphae,242
+warped planks,233
+warped pressure plate,233
+warped sign,240
+warped slab,233
+warped stairs,233
+warped trapdoor,233
+white banner,32
+white bed,145
+white carpet,243
+white concrete powder,244
+white dye,245
+white stained glass,246
+white stained glass pane,246
+white terracotta,247
+white wool,243
+wooden axe,2
+wooden hoe,2
+wooden pickaxe,2
+wooden shovel,2
+wooden sword,2
+writable book,248
+yellow banner,249
+yellow bed,250
+yellow carpet,251
+yellow concrete powder,252
+yellow dye,253
+yellow stained glass,254
+yellow stained glass pane,254
+yellow terracotta,255
+yellow wool,251

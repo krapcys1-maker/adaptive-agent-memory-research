@@ -1,0 +1,28 @@
+\section{Related work}
+\label{sec:related}
+% The full overview is in 15_related_in_full.tex. Entries were verified on 2026-12-09 and 2026-12-19; see registers/literature_review.md.
+
+\paragraph{Experience memory for agents.} Showing an agent solved episodes is established practice in ALFWorld
+\citep{shridhar2021alfworld} since ReAct \citep{yao2023react}. Later systems retrieve whole trajectories
+\citep{zheng2024synapse,zhao2024expel}, retrieve experience per state or step \citep{kagaya2024rap,zhou2024trad,adamem2026},
+or store reflections, skills and lessons \citep{shinn2023reflexion,wang2024voyager,ouyang2026reasoningbank}. Our harness,
+prompts and memory wrapper come from the public AdaMEM code \citep{adamem2026code}. The benefit depends on how similar the
+shown example is to the task \citep{verma2024brittle}, but a random trajectory can already carry much of it
+\citep{gupta2025leveraging}, and in new rooms retrieval does not always help \citep{liang2026upliftmem}.
+
+\paragraph{Rules or examples.} Many systems turn trajectories into workflows, scripts or rules
+\citep{wang2025awm,fang2026memp,chen2024automanual}. The evidence on which form is better is mixed: raw trajectories were
+as good or better in some studies \citep{zhang2026faulty,wang2026antipersistence}, written procedures in others
+\citep{zhu2026uce,yuan2026rpms,allard2026erl}. Trajectories seem most useful within a task family and abstractions across
+families \citep{hu2026experiencereuse}. We test one kind of written rule, derived mechanically from the walkthroughs, so
+our result is about these cards and not about rules in general.
+
+\paragraph{Controls for added text.} In in-context learning, content-free inputs \citep{zhao2021calibrate} and random labels
+\citep{min2022rethinking} separate format from content. For agent memory, \citet{jia2026drivingmemory} compared retrieved
+memories with irrelevant filler of the same token count in simulated driving, and the filler sometimes did better.
+In ALFWorld, MemCryst used length-matched random records \citep{xu2026memcryst} and SkillRSI a placebo of the
+same length and structure as its skills \citep{yu2026skillrsi}. Length-matched controls for agent memory thus predate this
+work, and so do random examples of the same task type. We combine them: filler matched per game in the same wrapper, random
+walkthroughs of the same type, walkthroughs of other types, format counts for every condition, three model families on the
+same games, and claims fixed in advance on games not used before. Appendix~\ref{app:related} discusses these and further
+studies, with their numbers.

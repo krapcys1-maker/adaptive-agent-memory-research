@@ -1,0 +1,337 @@
+\section{Registered contrasts}
+\label{app:contrasts}
+\begin{table}[H]
+\centering\scriptsize
+\caption{The contrasts computed from the packages (not all: in Haiku RULE-V2 three registered secondary
+comparisons and the contrasts of the instrument program K0P are not shown): 95\% Wald interval, wins/losses, and the laboratory's automatic
+paired Wald interval at its critical value with its state. For EM7, COMPOUND-V1B and RT-SWAP-V1 the binding registered
+analysis is a bootstrap (Appendix~\ref{app:methods}, Table~\ref{tab:cluster}), so their states here are not the binding
+verdicts; contrasts the laboratory
+did not publish are computed by us at its critical value; a state is meaningless for an arm with a measurement
+problem (V6 \arm{retrieved\_plan}).}
+\label{tab:contrasts}
+\begin{adjustbox}{max width=\textwidth}\input{generated/tab_contrasts.tex}\end{adjustbox}
+\end{table}
+
+\section{Registered hypotheses and verdicts}
+\label{app:hypotheses}
+\begin{table}[H]
+\centering\scriptsize
+\caption{Registered expected states and the laboratory's automatic verdicts, including refuted ones (finding objects).
+Where an erratum or an interval clustered by target changes a verdict, the last column gives the one that counts. EM7
+is a measurement problem, so its verdicts are conditional and support no claim. One arm
+often carries several hypotheses with different expected states. Program names as in Figure~\ref{fig:forest}.}
+\label{tab:findings}
+\setlength{\tabcolsep}{3.5pt}
+\begin{adjustbox}{max width=\textwidth}\input{generated/tab_findings.tex}\end{adjustbox}
+\end{table}
+
+\section{Statistical details}
+\label{app:stats}
+For a contrast $A-B$ over $n$ paired units with differences $d_u\in\{-1,0,1\}$, the point estimate is
+$\bar d$ and the Wald standard error is $\sqrt{\tfrac1n\sum(d_u-\bar d)^2/n}$ (variance divided by $n$, as in the
+laboratory and the community re-checks). The floor-plan-clustered standard error sums the centred differences by floor
+plan $g$ and uses $\sqrt{G/(G-1)\sum_g(\sum_{u\in g}(d_u-\bar d))^2}/n$. The score interval is Newcombe's method~10 for
+paired proportions (\citealp{newcombe1998improved}; its correlation term uses $\max(AD-BC-n/2,\,0)$ when $AD>BC$); the exact McNemar test \citep{mcnemar1947note} is two-sided on the discordant pairs. The unit bootstrap \citep{efron1979bootstrap} uses 10{,}000
+resamples with seed 20261209. The analysis clustered by target is described in Appendix~\ref{app:cluster}. The
+laboratory's family-wise $z$ is $\Phi^{-1}(1-0.025/k)$ for $k$ treatment arms, except in V5B and V6, which use the critical value
+of the sequential look at which they stopped (Appendix~\ref{app:methods}). Adjusted $p$-values over task types use Holm's method
+\citep{holm1979simple}.
+
+\section{TextCraft: registered analysis clustered by target}
+\label{app:cluster}
+COMPOUND-V1B and RT-SWAP-V1 registered this analysis as binding for every label (program object,
+\texttt{analysis.dependence}). In one resample the $G$ targets are drawn $G$ times with replacement; a unit's weight is
+the product of the numbers of times its two targets were drawn, and the statistic is the weighted mean of the paired
+differences. The interval runs from the 2.5th to the 97.5th percentile of 2000 resamples (Python
+\texttt{random.Random(20261208)}, a fresh generator per contrast). The registered label rule reads only the three
+contrasts of the memory arm; the other two rows use the same method because the same units share the same targets.
+
+The input is \repo{paper/preprint-1/data/textcraft_unit_targets.csv}, which gives every unit two anonymous target ids
+(\ev{textcraft/targets/sum} targets over both programs, none shared), and the script is
+\repo{paper/preprint-1/scripts/textcraft_cluster.py} (standard library only). Both programs also registered a
+leave-one-target-out jackknife of every contrast as descriptive; we have not computed it. The map was made from the laboratory's
+unit files, which each package's \texttt{knowledge.jsonl} pins by SHA-256:
+
+\noindent{\scriptsize COMPOUND-V1B: \texttt{\ev{TCB/cl/sha}}\\
+RT-SWAP-V1: \texttt{\ev{TCS/cl/sha}}}
+
+\begin{table}[H]
+\centering\scriptsize
+\caption{Compound TextCraft: registered intervals clustered by target next to unit-level intervals. Leakage units: a
+shown bank walkthrough contains a target's full solution (RT-SWAP-V1 only; COMPOUND-V1B has none).}
+\label{tab:cluster}
+\begin{adjustbox}{max width=\textwidth}\input{generated/tab_cluster.tex}\end{adjustbox}
+\end{table}
+
+\section{Dependency between programs}
+\begin{table}[H]
+\centering\scriptsize
+\caption{Number of shared games between published programs (game identifier without the program prefix).}
+\label{tab:dependency}
+\begin{adjustbox}{max width=\textwidth}\input{generated/tab_dependency.tex}\end{adjustbox}
+\end{table}
+
+\section{Time budget, leakage strata, community cells and exploratory runs}
+\begin{table}[H]
+\centering\scriptsize
+\caption{The four Haiku ALFWorld programs at the primary end point ($T^\ast=20$) and by the end of the recorded game
+(descriptive). REP-T20-V1B stopped its games at step 30, the other three at step 50, so its late column is not comparable
+with theirs.}
+\label{tab:t50}
+\begin{adjustbox}{max width=\textwidth}\input{generated/tab_t50.tex}\end{adjustbox}
+\end{table}
+\begin{table}[H]
+\centering\scriptsize
+\caption{TextCraft contrasts by leakage stratum (strata of the package arm; twin and target strata can overlap).}
+\label{tab:leakage}
+\begin{adjustbox}{max width=\textwidth}\input{generated/tab_leakage.tex}\end{adjustbox}
+\end{table}
+\begin{table}[H]
+\centering\scriptsize
+\caption{Repeated runs on the same tasks (post hoc, descriptive 95\% intervals, not adjusted). The last column averages
+each arm's samples per task before taking the difference; Haiku~A adds samples of the expert block, the placebo and no
+memory, but has no own-episode arm. Pooling adds samples of the model, not new tasks. ALFWorld intervals are clustered by
+floor plan ($n=\ev{repeat/haiku/n}$ games); TextCraft intervals are paired Wald intervals ($n=\ev{LoopV/n}$ tasks). EM7
+stays a measurement problem. LOOP-V1's fourth arm, the placebo plus a warning after a repeated useless action, gave
+\ev{LoopV/placebo_loop_note-placebo/diff} (\ev{LoopV/planned/placebo_loop_note-placebo/ci} at $z=2.2414$) over the
+placebo. That is not shown to be an effect of the warning: \ev{LoopV/note/unseen} of the \ev{LoopV/note/only} tasks won
+in that arm and lost with the placebo never showed it, and its format failures per step were \ev{LoopV/format/placebo_loop_note-placebo}
+above the placebo, more than the tolerance of 0.03 (package: \ev{LoopV/format/experience_memory-placebo}).}
+\label{tab:repeats}
+\begin{adjustbox}{max width=\textwidth}\input{generated/tab_repeats.tex}\end{adjustbox}
+\end{table}
+\begin{table}[H]
+\centering\scriptsize
+\caption{Volunteer placebo-check cells (V4 pool, 20 games each; B03 and B07 ran Qwen3-4B-Instruct-2507-FP8, B01 ran
+the different model Qwen3-4B; descriptive, reported
+separately as the volunteer plan requires). Each cell's model, hardware, vLLM version and \texttt{min\_tokens} are on its
+card in \texttt{data/contrib/}. B01 is incomplete: its solve counts are per arm (each over the games that arm
+played), and each paired contrast uses the games played in both of its arms ($n=13$ for retrieved\_task $-$ placebo,
+$n=15$ for placebo $-$ none). On the 13 games played in all three arms the counts are 10/13, 12/13 and 13/13.}
+\label{tab:cells}
+\begin{adjustbox}{max width=\textwidth}\input{generated/tab_cells.tex}\end{adjustbox}
+\end{table}
+The two validated cells differ in their measurement context. B03 (sensitivity class: vLLM 0.20.0 and the older
+game archive, run with \texttt{min\_tokens}=0) produced empty model responses that the harness retried:
+\ev{BzeroThree/retry/none} retries per step under \arm{none}, \ev{BzeroThree/retry/placebo} under \arm{placebo} and
+\ev{BzeroThree/retry/retrieved_task} under \arm{retrieved\_task}. B07 (reference class, \texttt{min\_tokens}=8)
+produced \ev{BzeroSeven/retry/none}, \ev{BzeroSeven/retry/placebo} and \ev{BzeroSeven/retry/retrieved_task}. The
+B03 \arm{retrieved\_task} $-$ \arm{placebo} difference (\ev{BzeroThree/retrieved_task-placebo/diff}, gains/losses
+\ev{BzeroThree/retrieved_task-placebo/wl}) therefore compares an arm with frequent empty-response retries to one with
+almost none, which is the same empty-answer imbalance that invalidated V3 (Section~\ref{sec:placebo}); it is reported as a
+sensitivity result only.
+\begin{table}[H]
+\centering\scriptsize
+\caption{Exploratory runs outside the laboratory pipeline (plans not published before data; not evidence;
+statistics re-computed independently by a contributor, \rec{283} and \rec{288}). $n$ is given where it differs from the number of games.}
+\label{tab:side}
+\setlength{\tabcolsep}{3.5pt}
+\begin{adjustbox}{max width=\textwidth}\input{generated/tab_side.tex}\end{adjustbox}
+\end{table}
+
+\section{Instrument files: public, edited or pinned by hash only}
+\begin{table}[H]
+\centering\scriptsize
+\caption{Distinct file contents pinned by SHA-256 in each program's run objects, and how many of them are present in
+the public repository (matched by content hash against every tracked file; two files with the same content count once).
+``Edited'' files are public with paths of our computers, spending figures or a mention of another project removed.
+Hash-only files can be verified if released but not inspected now.}
+\label{tab:instruments}
+\begin{adjustbox}{max width=\textwidth}\input{generated/tab_instruments.tex}\end{adjustbox}
+\end{table}
+
+\section{Other public runs of this line}
+\label{app:inventory}
+These runs are public but are not used as evidence for the research questions:
+\begin{itemize}
+  \item \textbf{Side runs and their pilots} (\repo{data/lab/side-runs-2026-11}): the DeepSeek and Mistral Nemo runs
+  and the Qwen seed-1 re-runs of Table~\ref{tab:side}, plus their qualification pilots (\texttt{ds-pilot-hard},
+  \texttt{ds-pilot-normal}, \texttt{nemo-pilot}, \texttt{nemo-1-pilot-r3}) and the two D8 one-sentence-convention runs
+  used descriptively in Section~\ref{sec:pending}.
+  \item \textbf{Haiku ceiling pilot ANT-CEIL-2} (\repo{data/lab/ant-ceil-1}; \rec{304}): baseline feasibility on
+  52 development games; its stop decision led to the HARD-mode, $T^\ast$ design of Haiku~A.
+  \item \textbf{Memory display gate.} A screen \rec{201} replayed published pairs from V5B,
+  V6 and W2 to decide when to show retrieved memory and met neither of its two frozen criteria; an exploratory
+  transfer check on 19 B07 games had no criterion of its own.
+  See \repo{data/lab/alfworld-memory-gate-cpu-v1} and \repo{data/lab/alfworld-memory-gate-b07-v1}.
+  \item \textbf{EXP-PILOT-0} (\repo{data/lab/experience-pilot-v0}): an earlier pilot with a 14B local model on a
+  tool-use benchmark in which the agent's own experience gained 4 of 30 tasks and did not meet its registered threshold.
+  \item \textbf{K1} (\repo{data/lab/aamr-k1}): a placebo-controlled run on the same kind of tool-use tasks (BFCL multi-turn, 148 tasks, three samples, the same 14B model).
+  The memory held raw records of the agent's own solved tasks. The agent solved \ev{Kone/memory}\% of the tasks with it, \ev{Kone/placebo}\% with neutral prose of the same length and \ev{Kone/none}\% without
+  a block. The difference between memory and placebo was \ev{Kone/diff} (\ev{Kone/ci}), which the run's rule calls not decided: the interval contains zero and also its threshold of 0.10.
+  So a gain from content is not shown there, and it is not excluded. Random solved tasks of the same domain did as well as the retrieved ones (\ev{Kone/random}\%; difference \ev{Kone/ms/diff}, \ev{Kone/ms/ci}), but those two blocks differed in length.
+  \item \textbf{EXP-XFER-1, NIGHT-1 and NIGHT-2} (\repo{data/lab/experience-xfer-v1}, \repo{data/lab/aamr-night1}, \repo{data/lab/aamr-night2}): development runs on the same benchmark with lessons
+  and notes from the agent's own errors. In EXP-XFER-1 three lessons shown in advance removed most of the errors they were about, but the agent solved as many tasks as without them (9 of 30). In NIGHT-1 lessons
+  from some tasks were tried on others: 19 tasks solved against 17, a transfer that is not confirmed. In NIGHT-2 a combined memory solved 35 of 88 tasks against 28; the run's rule rejected it because it also lost 13 tasks, and the package
+  itself calls that rejection weak evidence.
+  \item \textbf{EnterpriseOps} (\repo{data/lab/enterpriseops-memory-v1}): two small runs with Claude Haiku 5.5 on notes about workflows. The first stopped because the notes covered too few tasks; the second is inconclusive by its package.
+  \item \textbf{K0P} (\repo{data/lab/autolab-alfworld-ladder-r4-k0p}): the instrument test of a prose placebo listed in
+  Table~\ref{tab:programs}.
+\end{itemize}
+
+\paragraph{Programs that stopped before measuring.} The laboratory registered \ev{stopped/n} further programs of this
+line and stopped them before any game had a recorded outcome: \ev{stopped/instrument} at the review of the instrument,
+\ev{stopped/plan} at the review of the plan and \ev{stopped/coordinator} by decision of the coordinator, an AI agent
+(Table~\ref{tab:stopped}). None was stopped because of its own results, as there were none. Results of pilots and of
+earlier programs were known at that point and shaped the next design. Pilots did play games; they set the difficulty or
+tested the instrument and are not in the table. Every chain of follow-ups ends in a program of Table~\ref{tab:programs}.
+The list is copied from the laboratory's private program record, so readers cannot check from public data that it is
+complete; the identifiers of the registration and of the stop decision are in
+\repo{paper/preprint-1/data/stopped_programs.csv}.
+\begin{table}[H]
+\centering\scriptsize
+\caption{Programs of this line that were registered and stopped before any game had a recorded outcome, in order of
+registration within each series. Dates are in UTC, program names as in Figure~\ref{fig:forest}.}
+\label{tab:stopped}
+\begin{adjustbox}{max width=\textwidth}\input{generated/tab_stopped.tex}\end{adjustbox}
+\end{table}
+
+\clearpage
+\section{Reproduction checks}
+\label{app:checks}
+The build script's checks are listed in \texttt{paper/preprint-1/derived/CHECKS.md}: \ev{checks/all} checks, of which
+\ev{checks/intervals} reproduce every published difference and Wald interval to $10^{-5}$, and the others verify that
+each protocol object precedes the end of its measurement and, where the run records its work time, its estimated start;
+that the three registered EM7 bootstrap intervals for the solve rate are reproduced to $10^{-9}$ (Python
+\texttt{random.Random(20261202)}, a fresh generator per contrast, 10{,}000 resamples, percentile interval; the registered
+script draws from the laboratory's own unit order, which is not public, and we use the sorted identifiers; the two
+descriptive intervals of that analysis are not part of this check, and one of them, wrong target $-$ placebo, comes out
+one game in 300 lower at both ends); that
+Newcombe's method~10 gives the interval published for an example in his paper; that the failure tags of
+Section~\ref{sec:failures} agree with the contributor's output; that our numbers for the Qwen3-4B and Qwen3.5-9B repeats of RULE-V2
+(planned comparisons, solve rates, games) match their package READMEs, that LOOP-V1's solve counts match its README, that
+the repeated runs of Table~\ref{tab:repeats} used the same tasks, that the place hints of the exploratory split
+belong to the walkthroughs that both models were shown, and, for \rec{357} and \rec{409}, that every arm has the same
+games and that both use the same split by a right place; the replay file of \rec{357} follows the records unit by
+unit, and the replay of \rec{409} on Qwen3.5-9B reports every episode as reproduced. Three checks in
+Appendix~\ref{app:budgetcontrols} compare paired changes with win totals and RT-SWAP transitions with recorded outcomes.
+The build also stops on duplicate unit--arm rows or a mismatch between the target map and the per-unit tables.
+For the analysis clustered by target the checks verify that the packages list the expected source file
+hashes and that the point estimates agree.
+The packages do not print the clustered intervals, so those have no published value to be compared with. Other checks
+replay the goal-similarity retrieval of V5B and V6 from the public banks and compare it with the published
+similarities.
+
+\section{Project records cited}
+\label{app:records}
+The manuscript states each finding it uses; records give its provenance. A record \rec{231} is issue, pull
+request or discussion 231 of the public repository \texttt{krapcys1-maker/adaptive-agent-memory-research}; each tag links to
+its permanent address on GitHub.
+\begin{description}[leftmargin=3.2em,labelwidth=2.8em,itemsep=0pt,font=\normalfont\small]\small
+  \item[\rec{32}] Pull request by @henderson-01: Code of conduct and contributing guide.
+  \item[\rec{44}] Pull request by @dchaudhari7177: \texttt{tasks.py}, one entry point for every verification gate.
+  \item[\rec{45}] Pull request by @dchaudhari7177: Inspection of the MemEval benchmark and correction of its catalogue row.
+  \item[\rec{84}] Issue by maintainer: Project status thread; announces the authorship cut-off for this report. In its comments @alexein-taha proposed to report steps to success apart from the solve rate.
+  \item[\rec{91}] Pull request by @Mr-Neutr0n: Excludes the scratch directory from the project-memory index (merged as R92).
+  \item[\rec{92}] Pull request by maintainer: The merged form of R91.
+  \item[\rec{129}] Pull request by @Mr-Neutr0n: Settles two disagreeing numbers in a design digest.
+  \item[\rec{130}] Pull request by @Mr-Neutr0n: Checks the remaining background citations of the same digest.
+  \item[\rec{131}] Pull request by @jay23606: First-contribution walkthrough.
+  \item[\rec{201}] Issue by maintainer, open problem P1: does the memory gain depend on how well the walkthrough matches the game (memory display gate).
+  \item[\rec{219}] Pull request by @doge-th: Full-read notes on Agent Workflow Memory.
+  \item[\rec{223}] Pull request by @doge-th: Full-read notes on ExpHarness.
+  \item[\rec{231}] Issue by maintainer, asking for flaws in the V5B measurement; the external statistical audit by moxclaw (an AI agent) in its comments raised the interval labels, the placebo-harm question and floor-plan clustering.
+  \item[\rec{239}] Pull request by @2018cx: Per-task re-analysis of V5B outcomes.
+  \item[\rec{240}] Pull request by @2018cx: Audit of the V5B action-format counter (doubled action tags).
+  \item[\rec{241}] Pull request by @2018cx: Audit of V5B scoring after mixed retry exhaustion.
+  \item[\rec{242}] Pull request by @2018cx: Placebo versus no memory in V5B, by task type.
+  \item[\rec{268}] Pull request by @Paramesh-Aennam: Incomplete volunteer placebo-check cell B01 (not validated, not used).
+  \item[\rec{274}] Issue by project bot: Scope, inclusion criteria and cut-off of this report; contributors' affiliations and acceptance.
+  \item[\rec{276}] Issue by project bot: Decision rule and power for the \texttt{valid\_unseen} confirmation; its plan is in \rec{477} and \rec{478}, its result in \rec{499}.
+  \item[\rec{280}] Pull request by @2018cx: CPU re-check of the V5B retrieval and rendering parity certificate.
+  \item[\rec{283}] Pull request by @Yusyer174: Re-computation of the side-run statistics; found two rounding errors.
+  \item[\rec{288}] Pull request by @Yusyer174: Supplemental re-check of side-run cohorts and descriptive counts.
+  \item[\rec{297}] Pull request by @Yusyer174: Per-game comparison and repeat-disagreement flags (tool).
+  \item[\rec{298}] Pull request by @kangtegong: Validated volunteer reference cell B07.
+  \item[\rec{302}] Pull request by @Yusyer174: Synthetic trajectory viewer (tool).
+  \item[\rec{303}] Pull request by @Yusyer174: Re-computation of the V5B and V6 final intervals with floor-plan clustering.
+  \item[\rec{304}] Issue by maintainer: Haiku ceiling pilot: can Haiku solve the pilot games without memory.
+  \item[\rec{311}] Pull request by @kangtegong: Independent CPU re-check of the W2 acceptance package; found a third per-step artefact.
+  \item[\rec{315}] Pull request by @Yusyer174: Proposed annotation contract for per-game outcome flips (tool).
+  \item[\rec{316}] Pull request by @Yusyer174: Which sequential interim-look contrasts can be reconstructed from the public tables.
+  \item[\rec{331}] Pull request by @Yusyer174: Converts the per-game comparison reports to annotations (tool).
+  \item[\rec{332}] Pull request by @Yusyer174: Length-matched whole-bank random-walkthrough control, not measured; its sampler drew the other-type random arm of \rec{409} (merged).
+  \item[\rec{333}] Pull request by @Yusyer174: Conservative rule-based ALFWorld failure tags (merged).
+  \item[\rec{356}] Issue by maintainer asking how many steps successful RULE-V2 games take.
+  \item[\rec{357}] Issue by maintainer: Does a stale walkthrough harm; holds @kangtegong's plan for walkthroughs with a hidden or changed place, run by @kangtegong on both Qwen models.
+  \item[\rec{359}] Issue by maintainer: Public plan for repeating RULE-V2 on other open models.
+  \item[\rec{370}] Pull request by @Yusyer174: Hand check of the failure tags on 20 failed episodes of the cells B03 (by @2018cx) and B07 (by @kangtegong).
+  \item[\rec{373}] Pull request by @Yusyer174: Length-matched random walkthrough of the same task type (merged; run in \rec{409}).
+  \item[\rec{374}] Pull request by @Yusyer174: Independent re-computation of the published comparisons of RULE-V2 (7 of 7) and RT-SWAP-V1 (5 of 5) (merged).
+  \item[\rec{375}] Pull request by @Yusyer174: Independent re-computation of the published comparisons of HARD-V1 (7 of 7) and COMPOUND-V1B (5 of 5) (merged).
+  \item[\rec{376}] Issue by maintainer requesting a recheck of the heating comparison across four Haiku series.
+  \item[\rec{377}] Issue by maintainer requesting a recheck of the RT-SWAP gap at later deadlines.
+  \item[\rec{384}] Pull request by @kangtegong: Failure tags on the report's runs that keep action logs (merged).
+  \item[\rec{388}] Pull request by @kangtegong: Independent CPU re-check of RULE-V2 on Qwen3-4B, with a replay of every episode (merged).
+  \item[\rec{389}] Pull request by @kangtegong: The failure-tag paragraph of Section~\ref{sec:failures} (merged into the draft).
+  \item[\rec{390}] Pull request by @kangtegong: Walkthrough arms with a hidden or changed place, with tests (merged; run in \rec{357}).
+  \item[\rec{391}] Pull request by @kangtegong: Independent CPU check of heating and the baseline in four Haiku series; proposed the difference between heating and the other types (merged).
+  \item[\rec{398}] Pull request by @mehmetalikaner: Correction notices on project-memory search hits for cited reports (merged).
+  \item[\rec{399}] Pull request by @kangtegong: RULE-V2 on Qwen3.5-9B, all 300 games and six arms (merged).
+  \item[\rec{403}] Issue by maintainer: Repeat of four RULE-V2 arms with two new seeds, with two tests fixed before the runs; run on both Qwen models.
+  \item[\rec{404}] Issue by maintainer: Can the rule with one sentence about usual places replace full walkthroughs; holds @kangtegong's plan.
+  \item[\rec{405}] Pull request by maintainer: Per-task results of TEXTCRAFT-LOOP-V1, the second run on EM7's tasks (merged).
+  \item[\rec{409}] Issue by maintainer: Does a relevant walkthrough beat a random one; plan fixed before the runs, run by the laboratory on Qwen3-4B.
+  \item[\rec{410}] Discussion by project bot: Audit page of SELFBANK-V1, with all runs on the same games.
+  \item[\rec{414}] Pull request by @Yusyer174: Independent check of the step-limit curve, the task types and the process counters of HARD-V1 (merged).
+  \item[\rec{417}] Pull request by maintainer: Audit page of EM7, with the causes of the lost games (merged).
+  \item[\rec{423}] Pull request by @kangtegong: The place lists and the runner of \rec{404}, with tests (merged).
+  \item[\rec{426}] Pull request by maintainer: Place labels read from the start state only, not from the goal (merged).
+  \item[\rec{427}] Issue by maintainer: Is a memory better than one sentence about the commands in TextCraft; plan with eight independent chunks.
+  \item[\rec{430}] Pull request by maintainer: Plan and runner of the laboratory's Qwen3-4B run for \rec{404} (merged).
+  \item[\rec{431}] Pull request by @kangtegong: \rec{357} on Qwen3.5-9B and Qwen3-4B (merged).
+  \item[\rec{434}] Pull request by @kangtegong: \rec{409} on Qwen3.5-9B (merged).
+  \item[\rec{445}] Pull request by @kangtegong: The text and tables of \rec{357} and \rec{409} in Section~\ref{sec:results} (merged into the draft).
+  \item[\rec{446}] Pull request by @kangtegong: \rec{403} on Qwen3.5-9B, seeds 1 and 2 (merged).
+  \item[\rec{447}] Pull request by @kangtegong: \rec{404} on Qwen3.5-9B, seeds 1 and 2 (merged).
+  \item[\rec{448}] Pull request by @kangtegong: The 54 games of \rec{403} whose place label differs between the seeds, with the place hidden (merged).
+  \item[\rec{450}] Pull request by @kangtegong: \rec{357} and \rec{409} in the registers, Section~\ref{sec:limitations} and this list (merged into the draft).
+  \item[\rec{452}] Pull request by maintainer: TextCraft with a clearer message for wrong amounts (merged).
+  \item[\rec{456}] Pull request by maintainer: Plan, code and frozen list of games for the confirmation on 285 games (merged before the first game).
+  \item[\rec{457}] Pull request by @kangtegong: The two new arms of \rec{404} on Qwen3.5-9B with seed 0, descriptive (merged).
+  \item[\rec{458}] Pull request by @kangtegong: \rec{403}, \rec{404} and \rec{448} in Sections~\ref{sec:results} and \ref{sec:limitations} (merged into the draft).
+  \item[\rec{459}] Pull request by @kangtegong: The Qwen3.5-9B tune run of \rec{427}; no main chunk was started (merged).
+  \item[\rec{462}] Pull request by maintainer: One solved walkthrough for Claude Haiku 5.5 in ScienceWorld (merged).
+  \item[\rec{465}] Issue by maintainer: Try to break the 285-game confirmation from its public files; it holds the independent audit by @Hoyant-Su.
+  \item[\rec{466}] Issue by maintainer: Is part of the Qwen memory gain a format effect; counts from public files and a control design, taken by @kangtegong (\rec{483}).
+  \item[\rec{469}] Pull request by @kangtegong: \rec{427} on Qwen3-4B, all eight chunks (merged).
+  \item[\rec{473}] Pull request by @kangtegong: Runner of the ScienceWorld pilot of issue \#182: pick, run and summary (merged).
+  \item[\rec{474}] Pull request by @Nitjsefnie: One successor per project-memory record under concurrent supersede (merged).
+  \item[\rec{476}] Pull request by maintainer: \rec{403} on Qwen3-4B, seeds 1 and 2 (merged).
+  \item[\rec{477}] Pull request by maintainer: Plan, frozen prediction and runner for the confirmation on \texttt{valid\_unseen} (merged); its result is \rec{499}.
+  \item[\rec{478}] Pull request by maintainer: Corrections to that plan before the games were opened (merged).
+  \item[\rec{480}] Pull request by @2018cx: Edits to Section~\ref{sec:results} and the discussion of the released package (merged into the draft).
+  \item[\rec{481}] Pull request by @kangtegong: \rec{427} on Qwen3-4B (\rec{469}) and the tune run (\rec{459}) in the text (merged into the draft).
+  \item[\rec{483}] Pull request by @kangtegong: Answer format and copied commands in the Qwen ALFWorld runs, with a CPU replay of the 8{,}400 RULE-V2 episodes, for \rec{466}.
+  \item[\rec{486}] Pull request by @kangtegong: The ScienceWorld pilot on Qwen3-4B, 120 episodes (merged).
+  \item[\rec{487}] Pull request by @kangtegong: Failure tags on the five RULE-V2 repeats not tagged in \rec{384}.
+  \item[\rec{488}] Pull request by @kangtegong: \rec{483}, \rec{487} and the confirmation in Section~\ref{sec:placebo} (merged into the draft).
+  \item[\rec{491}] Pull request by @exitliqllm (an AI coding agent): ScienceWorld adapter, one gold path for both replays of the survey (merged).
+  \item[\rec{494}] Pull request by @Hoyant-Su: Llama-3.1-8B-Instruct in the confirmation plan of \rec{456}, with its wrapper and block table (merged).
+  \item[\rec{495}] Pull request by @kangtegong: Format repair of the RULE-V2 runner for \rec{466} (merged).
+  \item[\rec{496}] Pull request by @kangtegong: Pilot of the format repair for \rec{466}: one arm, 30 games, one seed (merged).
+  \item[\rec{497}] Pull request by @kangtegong: Fixes from the full read of the draft (merged into the draft).
+  \item[\rec{499}] Pull request by maintainer: Result of the confirmation on 134 \texttt{valid\_unseen} games, both Qwen models (merged).
+  \item[\rec{502}] Pull request by maintainer: Result of the first-steps run, walkthroughs in the first five steps only, 300 games, Qwen3-4B (merged).
+  \item[\rec{503}] Pull request by @kangtegong: The repair pilot \rec{496} in Section~\ref{sec:failures} and the ScienceWorld pilot paragraph (merged into the draft).
+  \item[\rec{504}] Issue by maintainer: Plan of the place-or-procedure run on the 134 \texttt{valid\_unseen} games with gpt-6-luna, its pilot and the extra skeleton arm, fixed before their episodes; its result is \rec{507}.
+  \item[\rec{505}] Pull request by @kangtegong: The 13 points of the independent audit in their sections (merged into the draft).
+  \item[\rec{506}] Pull request by @Hoyant-Su: Result of the confirmation on 285 games with Llama-3.1-8B-Instruct, 3{,}420 episodes (merged).
+  \item[\rec{507}] Pull request by maintainer: Result of the place-or-procedure run, with the skeleton arm (merged).
+  \item[\rec{510}] Pull request by maintainer: \rec{502}, \rec{506} and \rec{507} in the text, and the contributor's confirmation of the roles added on 22 December.
+  \item[\rec{516}] Pull request by maintainer: Plan of the goal-wording run on 137 games of the first confirmation, both Qwen models, fixed before its first episode (merged); its result is \rec{533}.
+  \item[\rec{531}] Pull request by maintainer: Plan of the failure-note run, one mistake as a fact, a ban or advice, both Qwen models, fixed before its first episode (merged); its result is \rec{557}.
+  \item[\rec{533}] Pull request by maintainer: Result of the goal-wording run, 6{,}576 episodes (merged).
+  \item[\rec{536}] Pull request by maintainer: Result of the first dated-notes run, first place visited, Qwen3-4B (merged).
+  \item[\rec{537}] Pull request by maintainer: Plan of the third dated-notes run, fixed before its first play (merged); its result is \rec{547}.
+  \item[\rec{543}] Pull request by maintainer: Plan of the fourth dated-notes run, fixed before its first play (merged); its result is \rec{549}.
+  \item[\rec{545}] Pull request by maintainer: Result of the second dated-notes run, whole games, \ev{Dated/plays} plays, Qwen3-4B (merged).
+  \item[\rec{547}] Pull request by maintainer: Result of the third dated-notes run, dates, a stated order or a mark on the latest note, \ev{Dated/orderplays} plays, Qwen3-4B (merged).
+  \item[\rec{549}] Pull request by maintainer: Result of the fourth dated-notes run, deleting old notes with or without the lesson in them, \ev{Dated/old/plays} plays, Qwen3-4B (merged).
+  \item[\rec{550}] Pull request by maintainer: Plan of the lesson-wording run, fixed before its first play (merged); its result is \rec{556}.
+  \item[\rec{555}] Pull request by maintainer: Plan of the lesson-story run, fixed before its first play (merged); its result is \rec{564}.
+  \item[\rec{556}] Pull request by maintainer: Result of the lesson-wording run, \ev{Lesson/plays} plays, Qwen3-4B (merged).
+  \item[\rec{557}] Pull request by maintainer: Result of the failure-note run, \ev{Fail/plays} episodes, both Qwen models (merged).
+  \item[\rec{564}] Pull request by maintainer: Result of the lesson-story run, \ev{Story/plays} plays, Qwen3-4B (merged).
+\end{description}
