@@ -8,9 +8,11 @@ derived/CHECKS-short-notes.md; a failed one also goes to the build and fails it.
 """
 import contextlib
 import csv
+import gzip
 import importlib.util
 import io
 import json
+import re
 import types
 from pathlib import Path
 
@@ -98,6 +100,12 @@ def failure_note(be):
     rest = m.table([r for r in rows if r["model"] == "Qwen3-4B" and r["note"] != "cool-1"], 50)
     c = m.contrast(rest, m.minus("note_ban", "note_advice"), m.LEVEL)
     out["FailFour/nomug/ba/diff"], out["FailFour/nomug/ba/ci"] = be.f3(c["diff"]), be.ci3(c["ci"])
+    said = []
+    for model, short, end in (("Qwen3-4B", "FailFour", "on Qwen3-4B, just below zero"), ("Qwen3.5-9B", "FailNine", "on Qwen3.5-9B, open")):
+        f = m.contrast(m.table([r for r in rows if r["model"] == model and r["note"] != "cool-1"], 50), m.minus("note_fact", "note_advice"), m.LEVEL)
+        out[f"{short}/nomug/af/diff"], out[f"{short}/nomug/af/ci"] = be.f3(-f["diff"]), be.ci3([-f["ci"][1], -f["ci"][0]])
+        said.append(f"{100 * f['diff']:.1f} [{100 * f['ci'][0]:.1f}, {100 * f['ci'][1]:.1f}] {end}" in text)
+    be.check("short notes: fact against advice without the mug note equals the README on both models", all(said), str(said))
     be.check("short notes, Qwen3-4B: ban against advice without the mug note equals the README", f"and {' '.join(points(c['diff'], c['ci']))} without it" in text and len(rest) == 127, str(points(c["diff"], c["ci"])))
     return out
 
@@ -126,8 +134,16 @@ def lesson_wording(be):
         row = f"| {'general and correcting' if key == 'both' else key} | {' '.join(shown)} | "
         said.append(row in plain if level != .95 else f"{shown[0]} points {shown[1]} over general" in plain if key == "both-general" else f"{' '.join(shown)} over correcting (95%)" in plain)
     be.check("short notes: the comparisons of the lesson-wording run used in the text equal the README", all(said), str(said))
-    out["Lesson/named/general"], out["Lesson/named/both"] = "57", "8"  # recounted by hand from answers.jsonl.gz for the README
-    be.check("short notes: the answers that name the place of the other game equal the README", "in 57 of 150 answers with the general lesson and in 8 of 150 with the combined one" in text, "57 and 8 of 150")
+    place = {}
+    for x in (ROOT / LESSON / "notes.jsonl").read_text(encoding="utf-8").splitlines():
+        n = json.loads(x)
+        place[n["task"]] = re.search(r"another game .*? Task: put a clean \w+ in (\w+)\.", " ".join(n["notes"]["specific"]))[1]
+    with gzip.open(ROOT / LESSON / "answers.jsonl.gz", "rt", encoding="utf-8") as f:
+        after = [a for a in map(json.loads, f) if a["moment"] == "after_pickup"]
+    named = {v: [place[a["task"]] in a["answer"].lower() for a in after if a["version"] == v] for v in ("general", "general_and_correcting")}
+    out["Lesson/named/general"], out["Lesson/named/both"] = (str(sum(x)) for x in named.values())
+    be.check("short notes: the answers that name the place of the other game, counted from answers.jsonl.gz, equal the README", all(len(x) == 150 for x in named.values()) and
+             f"in {out['Lesson/named/general']} of 150 answers with the general lesson and in {out['Lesson/named/both']} of 150 with the combined one" in text, f"{out['Lesson/named/general']} and {out['Lesson/named/both']} of 150")
     return out
 
 
@@ -143,20 +159,31 @@ def lesson_story(be):
         out[f"Story/won/{s}"] = f"{100 * sum(cell) / len(cell):.1f}"
         said.append(len(cell) == 270)
     order = [out[f"Story/won/{s}"] for s in PARTS.values()]
-    said.append([x.split(" | ")[1].rstrip("%") for x in (ROOT / STORY / "README.md").read_text(encoding="utf-8").split("| Version | Plays won |")[1].splitlines()[2:8]] == order)
+    names = ("whole note", "from a won game", "without the fridge", "advice only", "name only", "control")
+    table = (ROOT / STORY / "README.md").read_text(encoding="utf-8").split("| Version | Plays won |")[1].splitlines()[2:8]
+    said.append([x.replace("**", "").strip("| ").split(" | ")[:2] for x in table] == [[n, f"{x}%"] for n, x in zip(names, order)])
+    said.append(f"{out['Story/n']} games, three plays each" in text and f"the {out['Story/new']} new games" in text and f"Then {len(rows):,} plays" in text)
     be.check("short notes: shares of the lesson-story run, counted from records.jsonl, equal the README", all(said), "; ".join(order))
-    said, plain = [], text.replace("**", "")
+    said, plain, once = [], text.replace("**", ""), {g["task"] for g in map(json.loads, (ROOT / STORY / "games.jsonl").read_text(encoding="utf-8").splitlines()) if not m.two_places(g["task"], g)}
+    ones = lambda v: sum(r["won"] for r in rows if r["version"] == v and notes[r["task"]]["lesson"] == "cool-2") / sum(r["version"] == v and notes[r["task"]]["lesson"] == "cool-2" for r in rows)
     for key, a, b, level, start in (("advice", "advice_only", "whole_note", .9875, "advice only - whole note | "), ("noplace", "without_fridge", "whole_note", .9875, "without the fridge - whole note | "),
                                     ("place", "name_only", "control", .9875, "name only - control | "), ("won", "from_a_win", "whole_note", .9875, "from a won game - whole note | "),
-                                    ("advice-control", "advice_only", "control", .95, None), ("pot/advice", "advice_only", "whole_note", .95, None), ("pot/noplace", "without_fridge", "whole_note", .95, None)):
+                                    ("advice-control", "advice_only", "control", .95, "advice only beats the control by "), ("once/place", "name_only", "control", .9875, "Without the 9 games they are "),
+                                    ("pot/noplace", "without_fridge", "whole_note", .95, None), ("pot/advice", "advice_only", "whole_note", .95, None)):
         diff = {}
         for r in rows:
-            if r["version"] in (a, b) and (not key.startswith("pot/") or notes[r["task"]]["lesson"] == "cool-2"):
-                diff[r["task"]] = diff.get(r["task"], 0) + r["won"] * (1 if r["version"] == a else -1) / 3
-        d, ci = sum(diff.values()) / len(diff), m.interval(diff, level)
+            if r["version"] in (a, b) and (not key.startswith("pot/") or notes[r["task"]]["lesson"] == "cool-2") and (key != "once/place" or r["task"] in once):
+                diff[r["task"]] = diff.get(r["task"], 0) + r["won"] * (1 if r["version"] == a else -1)
+        d = sum(diff.values()) / 3 / len(diff)
+        ci = [0.0 if abs(x) < 1e-9 else x for x in m.interval({t: x / 3 for t, x in diff.items()}, level)]  # an end at exactly zero must not read as below zero
         out[f"Story/{key}/diff"], out[f"Story/{key}/ci"] = be.f3(d), be.ci3(ci)
-        shown = " ".join(points(d, ci)).replace("-0.0]", "0.0]")
-        said.append(start + shown in plain if start else shown.lstrip("+").replace(" [", " points [") in plain if key == "advice-control" else shown in plain)
+        shown = " ".join(points(d, ci))
+        if key == "advice-control":
+            shown = shown.lstrip("+").replace(" [", " points [")
+        elif key.startswith("pot/"):  # the row must hold the two cells in this order
+            pot = [*pot, shown] if key == "pot/advice" else [shown]
+            start, shown = "| only the note about a pot (38) | ", f"{100 * (ones('name_only') - ones('control')):.1f} | " + " | ".join(pot)
+        said.append(start + shown in plain)
     be.check("short notes: the comparisons of the lesson-story run used in the text equal the README", all(said), str(said))
     return out
 
