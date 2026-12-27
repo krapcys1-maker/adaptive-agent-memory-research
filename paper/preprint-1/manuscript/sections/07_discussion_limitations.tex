@@ -40,8 +40,15 @@ representative pool remains open. The confirmation used the retrieval rule of \a
 
 \paragraph{For evaluators of agent memory.} A no-memory baseline alone can mislead \citep{jia2026drivingmemory,he2026memorytax};
 our results give a concrete reason: a length-matched filler can change the \emph{format} of a small model's answers,
-so that contrasts against no memory fail the format checks that contrasts against the placebo pass. We recommend
-reporting both baselines with process counters for each; a real-but-irrelevant walkthrough control in addition to a
+so that contrasts against no memory fail the format checks that contrasts against the placebo pass. From these runs, and not as
+a validated standard, we suggest a minimum for a test of retrieved experience:
+\begin{enumerate}
+  \item no memory \emph{and} a filler of the same length in the same place, with its construction and the tokenizer of the match stated;
+  \item the share of tasks solved at more than one step limit;
+  \item the number of malformed and cut-off answers in every condition;
+  \item claims and analysis fixed before the first task, and intervals that respect repeated plays of one task.
+\end{enumerate}
+Depending on the question, these add more: a real-but-irrelevant walkthrough control in addition to a
 content-free one (irrelevant-trajectory controls exist \citep{zhao2024expel,verma2024brittle,ferraz2026exprag,xu2026memcryst,zhao2026faithful}, and the
 two kinds of control disagreed for Haiku); a short written instruction as a rival to the memory, as in SYNTAX-V1;
 per-type results with a pre-specified type grouping; and the cost of playing apart from
@@ -81,10 +88,11 @@ with the agent's own solved tasks as memory (K1), decided nothing (Appendix~\ref
 
 \section{Conclusion}
 \label{sec:conclusion}
-Two expert walkthroughs with a similar goal helped language-model agents in ALFWorld because of what they say, including how
-commands are written, and not because they make the prompt longer. This held on games that no study of ours had played, among them games in four rooms outside the memory bank, with the claims fixed in advance. What in them helps depends on the model: within 20 steps, for one,
+On the ALFWorld games and models that we tested, two expert walkthroughs with a similar goal helped more than filler of the same length, so added length does not explain
+their lead. The lead can come from knowledge of the task or from examples of how commands are written. Filler is not neutral either: for Llama the lead over filler was
+\ev{ConfLlama/t2/diff} and over no memory \ev{ConfLlama/t1/diff}. The result held on games that no study of ours had played, among them games in four rooms outside the memory bank, with the claims fixed in advance. What in the walkthroughs helps depends on the model: within 20 steps, for one,
 random examples of the right task type gave most of the gain; for Qwen3-4B and Llama a similar goal mattered more. Part of the gain is speed, so it should be reported at
-more than one step limit. Short notes that we wrote about relevant mistakes helped too, and their wording mattered; whether agents can write such lessons from their own experience is open. And a placebo is itself a treatment: it can change how a model answers. We therefore recommend that studies of agent
+more than one step limit. Short notes that we wrote about relevant mistakes helped too, and their wording mattered; whether agents can write such lessons from their own experience is open. We therefore recommend that studies of agent
 memory report no memory and a length-matched placebo side by side, count malformed answers in both, and add a short written rule as a rival to
 the memory. The open questions are which part of a walkthrough carries the gain, and whether the result holds in more rooms, in other environments and
 with memories that agents build for themselves.

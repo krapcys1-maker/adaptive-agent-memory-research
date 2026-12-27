@@ -254,6 +254,51 @@ outcome. Table~\ref{tab:stopped} lists them all, with the reason and the program
 \begin{adjustbox}{max width=\textwidth}\input{generated/tab_programs.tex}\end{adjustbox}
 \end{table}
 
+\subsection{Which runs went through the laboratory's pipeline}
+\label{app:whoran}
+Table~\ref{tab:names} lists the runs. The two confirmations did not go through the laboratory's pipeline: the maintainer ran the Qwen models and a contributor ran Llama, from plans that were public before
+the first game. The same holds for the goal-wording run \rec{533}, the failure-note run \rec{557}, the lesson-wording run \rec{556}, the lesson-story run \rec{564} and the lesson-misfit run \rec{570}, all with public plans, and for the four dated-notes
+runs: the plans of \rec{536} and \rec{545} were not public before the run, those of \rec{547} and \rec{549} were. Section~\ref{sec:intro} names the earlier runs of this group.
+
+\begin{table}[t]
+\centering\small
+\caption{The runs and their names in this text. ``Record'' is the name or number in the public repository and in the appendix.}
+\label{tab:names}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Name in this text & Record & Model & Games & Role \\
+\midrule
+first confirmation & \rec{456}, \rec{506} & Qwen3-4B, Qwen3.5-9B, Llama-3.1-8B & \ev{ConfFour/n} & main evidence \\
+second confirmation & \rec{477}, \rec{478}, \rec{499} & Qwen3-4B, Qwen3.5-9B & \ev{UnsFour/n}, new rooms & main evidence \\
+\midrule
+development run & V5B & Qwen3-4B & \ev{VfiveB/n} & supporting; stopped early \\
+300-game run & V6 & Qwen3-4B & \ev{VsixQ/n} & supporting \\
+Haiku run & HARD-V1 (Haiku~A) & Claude Haiku 5.5 & the same \ev{HardA/n} & supporting \\
+card test & RULE-V2 & Claude Haiku 5.5; repeated on both Qwen & the same \ev{RuleD/n} & card, own experience \\
+own-experience test & SELFBANK-V1 & Claude Haiku 5.5 & the same \ev{SelfC/n} & own experience \\
+place test & \rec{357} & Qwen3-4B, Qwen3.5-9B & the same \ev{StaleFour/n} & which content \\
+relevance test & \rec{409} & Qwen3-4B, Qwen3.5-9B & the same \ev{ShortFour/n} & which content \\
+place-or-procedure run & \rec{504}, \rec{507} & gpt-6-luna & the same \ev{PP/n}, new rooms & which content \\
+first-steps run & \rec{502} & Qwen3-4B & the same \ev{First/n} & speed \\
+goal-wording run & \rec{516}, \rec{533} & Qwen3-4B, Qwen3.5-9B & \ev{Word/n} of the \ev{ConfFour/n} & which content \\
+dated-notes runs & \rec{536}, \rec{545}, \rec{547}, \rec{549} & Qwen3-4B & \ev{Dated/n} and \ev{Dated/old/n}, notes without walkthroughs & notes out of date (appendix) \\
+failure-note run & \rec{531}, \rec{557} & Qwen3-4B, Qwen3.5-9B & \ev{Fail/n}, other games & wording of a note \\
+lesson-wording run & \rec{550}, \rec{556} & Qwen3-4B & \ev{Lesson/n}, other games & wording of a note \\
+lesson-story run & \rec{555}, \rec{564} & Qwen3-4B & \ev{Story/n}, other games & parts of a note \\
+lesson-misfit run & \rec{561}, \rec{570} & Qwen3-4B & \ev{Misfit/n}, partly reused & a note that does not fit \\
+type-or-object run & REP-T20-V1B & Claude Haiku 5.5 & \ev{RepB/n}, other games & which content (appendix) \\
+package test & W2 & Qwen3-4B & \ev{WtwoQ/n} & released package \\
+\midrule
+two compound TextCraft runs & COMPOUND-V1B, RT-SWAP-V1 & Claude Haiku 5.5 & \ev{TCB/n} and \ev{TCS/n} & supporting \\
+second TextCraft run & LOOP-V1, \rec{452} & Qwen3-4B & \ev{LoopV/n} & supporting \\
+hint test & SYNTAX-V1 \rec{427} & Qwen3-4B & \ev{Syntax/items} & rule or example \\
+invalid programs & V3, V4, EM7 & Qwen3-4B & -- & no evidence \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
 \subsection{Shared data and independence}
 Programs are not independent samples. Haiku~A was run on exactly the 300 games of V6 (Table~\ref{tab:dependency}),
 \ev{DShardOne/games} of which were also recorded in the exploratory DS-HARD-1 run; of the later Haiku programs,

@@ -7,11 +7,11 @@ confirmations, and Figure~\ref{fig:main} the planned comparisons.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_main.pdf}
-\caption{The main result: the lead of two walkthroughs with a similar goal in the two confirmations. Points right of zero favour
-the first of the two conditions. The intervals above the grey line are those of the plans (98.75\% on the left, 99\% on the
-right); below it, 95\%. A claim is confirmed when its interval lies above zero, on the
-right also only when no single room carries the lead. Exact values are in Tables~\ref{tab:confirm}
-and~\ref{tab:unseen} and, for Llama, in Appendix~\ref{app:confirm}.}
+\caption{Two walkthroughs with a similar goal led the placebo and no memory on every model in both confirmations. In the new rooms the
+leads over random walkthroughs and over the card were each confirmed on one model only. Points right of zero favour the first of the two conditions. The
+intervals above the grey line are those of the plans (98.75\% on the left, 99\% on the right); below it, described 95\% intervals. A claim is confirmed when
+its interval lies above zero, on the right also only when no single room carries the lead. Exact values are in
+Tables~\ref{tab:confirm} and~\ref{tab:unseen} and, for Llama, in Appendix~\ref{app:confirm}.}
 \label{fig:main}
 \end{figure}
 
@@ -32,20 +32,36 @@ of the same type within 20 steps, and no memory within 50 steps [C30, C41]. The 
 contributor, @Hoyant-Su, ran Llama on their own GPUs after the Qwen results were known, with the same games, claims and
 analysis \rec{506}; the random pairs were drawn again in \ev{ConfLlama/redrawn} games, to fit this model's tokenizer.
 
-\textbf{For the Qwen models the placebo changed little; for Llama it cost wins.} Placebo $-$ no memory within 20 steps was
-\ev{ConfFour/placebo-none/20/diff} (95\% interval \ev{ConfFour/placebo-none/20/ci}) for Qwen3-4B,
-\ev{ConfNine/placebo-none/20/diff} (\ev{ConfNine/placebo-none/20/ci}) for Qwen3.5-9B and
-\ev{ConfLlama/placebo-none/20/diff} (\ev{ConfLlama/placebo-none/20/ci}) for Llama. So part of Llama's lead over the placebo is
-what the placebo cost.
+\begin{table}[t]
+\centering\small
+\caption{Comparisons of the first confirmation that were not among the planned claims: difference in the share of games won, with 95\% intervals. An
+interval that contains zero means that a difference is not shown, not that there is none.}
+\label{tab:secondary}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & Qwen3-4B & Qwen3.5-9B & Llama-3.1-8B \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{within 20 steps}} \\
+placebo $-$ no memory & \ev{ConfFour/placebo-none/20/diff} \ev{ConfFour/placebo-none/20/ci} & \ev{ConfNine/placebo-none/20/diff} \ev{ConfNine/placebo-none/20/ci} & \ev{ConfLlama/placebo-none/20/diff} \ev{ConfLlama/placebo-none/20/ci} \\
+random, same type $-$ no memory & \ev{ConfFour/same-none/20/diff} \ev{ConfFour/same-none/20/ci} & \ev{ConfNine/same-none/20/diff} \ev{ConfNine/same-none/20/ci} & \ev{ConfLlama/same-none/20/diff} \ev{ConfLlama/same-none/20/ci} \\
+random, same type $-$ placebo & \ev{ConfFour/same-placebo/20/diff} \ev{ConfFour/same-placebo/20/ci} & \ev{ConfNine/same-placebo/20/diff} \ev{ConfNine/same-placebo/20/ci} & \ev{ConfLlama/same-placebo/20/diff} \ev{ConfLlama/same-placebo/20/ci} \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{within 50 steps}} \\
+similar $-$ placebo & \ev{ConfFour/rt-placebo/50/diff} \ev{ConfFour/rt-placebo/50/ci} & \ev{ConfNine/rt-placebo/50/diff} \ev{ConfNine/rt-placebo/50/ci} & \ev{ConfLlama/rt-placebo/50/diff} \ev{ConfLlama/rt-placebo/50/ci} \\
+similar $-$ random, same type & \ev{ConfFour/rt-same/50/diff} \ev{ConfFour/rt-same/50/ci} & \ev{ConfNine/rt-same/50/diff} \ev{ConfNine/rt-same/50/ci} & \ev{ConfLlama/rt-same/50/diff} \ev{ConfLlama/rt-same/50/ci} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\textbf{For the Qwen models the placebo changed little; for Llama it cost wins} (Table~\ref{tab:secondary}). So part of Llama's lead over the
+placebo is what the placebo cost: its lead over no memory is \ev{ConfLlama/t1/diff}.
 
 \textbf{The models differ in what they need.} Random walkthroughs of the right type already gave Qwen3.5-9B
-\ev{ConfNine/same-none/20/diff} (\ev{ConfNine/same-none/20/ci}) over no memory, most of its gain of
-\ev{ConfNine/t1/diff}. They gave Qwen3-4B \ev{ConfFour/same-none/20/diff} (\ev{ConfFour/same-none/20/ci}) of
-\ev{ConfFour/t1/diff}, which is not established (over the placebo \ev{ConfFour/same-placebo/20/diff}, \ev{ConfFour/same-placebo/20/ci}), and Llama nothing (\ev{ConfLlama/same-none/20/diff},
-\ev{ConfLlama/same-none/20/ci}). These are 95\% intervals of comparisons that were not among the planned claims. Compared directly, after the results,
-the similar goal was worth more for Qwen3-4B than for Qwen3.5-9B by \ev{models/conf/rt-same/20/diff} (\ev{models/conf/rt-same/20/ci}); in the new rooms of the
-second test such a difference is not shown. Within 50 steps the similar goal is not shown to matter for Qwen3.5-9B (\ev{ConfNine/rt-same/50/diff},
-\ev{ConfNine/rt-same/50/ci}).
+\ev{ConfNine/same-none/20/diff} over no memory, most of its gain of \ev{ConfNine/t1/diff}. For Qwen3-4B a gain from them over no memory is not
+established, though they beat the placebo; for Llama neither is shown. Compared directly, after the results, the similar goal was worth more for Qwen3-4B than for Qwen3.5-9B by
+\ev{models/conf/rt-same/20/diff} (\ev{models/conf/rt-same/20/ci}); in the new rooms of the second test such a difference is not shown.
 
 \textbf{Two weak points.} First, in \ev{Conf/pairs/rt/samepair} of the games a shown walkthrough had the same object and target
 as the game. In the other \ev{Conf/pairs/rt/othergoal} the lead over the placebo stays above zero on all three models, but
@@ -141,7 +157,7 @@ added more over the placebo, by \ev{WordFour/more-placebo/diff} (\ev{WordFour/mo
 \ev{WordNine/more-placebo/diff} (\ev{WordNine/more-placebo/ci}). So on these games part of the gain depends on how the goal is
 phrased. With the action named, the walkthroughs still led the placebo on both models, by
 \ev{WordFour/named-rt-placebo/diff} (\ev{WordFour/named-rt-placebo/ci}) and \ev{WordNine/named-rt-placebo/diff}
-(\ev{WordNine/named-rt-placebo/ci}; 95\%, described); a lead over no memory is then shown for Qwen3.5-9B only. For heating alone an effect of the wording
+(\ev{WordNine/named-rt-placebo/ci}; 95\%, described); a lead over no memory within 50 steps is then shown for Qwen3.5-9B only. Within 20 steps Qwen3-4B has one too (\ev{WordFour/named-rt-none/20/diff}, \ev{WordFour/named-rt-none/20/ci}). For heating alone an effect of the wording
 without memory is not shown, and the two sentences differ in more than the action (Appendix~\ref{app:results}) [C42].
 
 \subsection{Can a written rule or own experience replace the walkthroughs?}
@@ -254,7 +270,7 @@ we do not claim that the lesson with its condition is free of cost [C47].
 
 So for these models a true and fitting lesson can help, and its wording matters. The tests do not show that an agent can write such lessons
 from its own mistakes, or what happens with many lessons at once. Appendix~\ref{app:results} has them in full, with four runs on
-short notes about places that go out of date [C43]. We now return to the walkthroughs and ask whether their lead lasts when the agent has more time.
+short notes about places that go out of date [C43].
 
 \subsection{Part of the gain is speed}
 \label{sec:speed}
