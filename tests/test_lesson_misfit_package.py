@@ -284,6 +284,19 @@ def test_plays_we_read(data, readme):
     assert sum(" mug " in x[4] for x in listed if x[0] == "heating") == 5 and "eight lost heating plays, five of them about a mug" in readme
 
 
+def test_games_with_a_plate(data, numbers, readme):
+    games, plays, won, taken = numbers["plates"]
+    assert (won, taken) == (0, 0) and f"In {games} of the 147 heating games the object is a plate" in readme and f"{plays} plays, none won" in readme
+    ours = sum(" some " in n["goal_in_game"] for n in data[1].values() if n["kind"] == "heating" and n["object"] == "plate")
+    assert f"In {ours} of these games the words came from us" in readme and f"| {147 - games} heating games |" in readme
+    part = readme.split("## A flaw")[1].split("## The four")[0]
+    assert all(f"| {name} | {numbers['no_plates'][v]:.1f}% |" in part for v, name in (("with_condition", "lesson with its condition"), ("lesson", "lesson"), ("always_advice", '"always" advice'), ("control", "control")))
+    for key, words in (("lesson - control, 99%", "Comparison 1 is then"), ("always_advice - control, 99%", "comparison 3"), ("with_condition - control, 95%", "The condition against the control is")):
+        d, p, *_ = numbers["no_plates_pairs"][key]
+        assert f"{words} {signed(d)}" in part and f"[{limits(p)}]" in part, key
+    assert all(check.verdict(a[0], a[1], a[2] + a[3]) == "no large difference" for k, a in numbers["no_plates_pairs"].items() if k.endswith("99%"))
+
+
 def test_answers_kept_twice(data, readme):
     assert f"in {check.same_answer_twice(data[3])} plays both are the same answer" in readme
     hits = [a["answer"] for a in data[3] if a["moment"] == "after_pickup" and a["version"] == "lesson" and data[1][a["task"]]["kind"] == "heating" and check.speaks_of_it(a["answer"])]

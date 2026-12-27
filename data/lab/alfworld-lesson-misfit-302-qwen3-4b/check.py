@@ -229,6 +229,12 @@ def numbers(games, notes, records, answers):
             left = [mean(x, y, measure(name), [t for t in tasks[k] if of(t) != g]) for g in sorted({of(t) for t in tasks[k]})]
             out["without one"][name, label] = (len(left), min(left), max(left))
     fridge = [t for t in tasks["heating"] if names(t)[1] == "fridge"]
+    plates = {t for t in tasks["heating"] if notes[t]["object"] == "plate"}  # "put a hot plate in ...": the model looks for a hotplate
+    P = [k for k in by if k[0] in plates]
+    out["plates"] = (len(plates), len(P), sum(map(won, P)), sum(any(x.startswith("You pick up the plate ") for x in by[k]["replies"]) for k in P))
+    left = [t for t in tasks["heating"] if t not in plates]
+    out["no_plates"] = {v: 100 * sum(won((t, v, k)) for t in left for k in (1, 2)) / 2 / len(left) for v in VERSIONS}
+    out["no_plates_pairs"] = {f"{a} - {b}, {round(100 * level)}%": pair(a, b, won, level, left) for a, b, level in (("lesson", "control", 0.99), ("always_advice", "control", 0.99), ("with_condition", "control", 0.95), ("with_condition", "lesson", 0.95))}
     cooled = [k for k in by if k[0] in fridge and how[k]["cooled_after"]]
     out["cooled"] = (len(cooled), sum(map(won, cooled)), sum(how[k]["put"] for k in cooled))
     out["fridge"] = (len(fridge), {v: shares(fridge, v) for v in VERSIONS}, {v: shares([t for t in tasks["heating"] if t not in fridge], v)["won"] for v in VERSIONS})
@@ -260,6 +266,8 @@ def lines(games, notes, records, answers):
     out += ["plain, number of actions, 95% intervals"] + [f"  {k:42s} {100 * a[0]:+.2f} [{100 * a[1][0]:+.2f}, {100 * a[1][1]:+.2f}]" for k, a in n["actions"].items()]
     out += ["parts of the games, 95% intervals"] + [f"  {name:42s} {part}, {size} games: {show(a)}" for (name, part), (size, a) in n["groups"].items()]
     out += ["left out in turn, smallest and largest difference"] + [f"  {name:42s} each {part} ({size}): {100 * a:+.1f} to {100 * b:+.1f}" for (name, part), (size, a, b) in n["without one"].items()]
+    out += ["heating, {} games about a plate (\"put a hot plate in ...\"): {} plays, {} won, the plate was taken in {}".format(*n["plates"]),
+            "heating without them, won: " + ", ".join(f"{v} {x:.1f}" for v, x in n["no_plates"].items())] + block(n["no_plates_pairs"])
     size, table, rest = n["fridge"]
     out += [f"heating with the fridge as the goal, {size} games: " + "; ".join(f"{v} won {a['n']} of {a['plays']}, cooled it after heating in {round(a['cooled_after'] * a['plays'] / 100)}" for v, a in table.items()),
             "of these {} plays {} were won; in {} the object was put into the fridge at some point".format(*n["cooled"]), "heating without them, won: " + ", ".join(f"{v} {x:.1f}" for v, x in rest.items())]

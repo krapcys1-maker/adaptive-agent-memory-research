@@ -5,7 +5,7 @@ The [plan](../../../tools/alfworld_ladder/dated_notes/LESSON_MISFIT_PLAN.md) was
 
 In our [study on the words of a lesson](../alfworld-lesson-wording-50-qwen3-4b/README.md) one general sentence helped a lot in games where something has to be cleaned: "the object only counts as clean after you clean it in the sinkbasin, even if it looks clean." An agent keeps such a note for later tasks, and most of them have nothing to do with cleaning. Does the note do harm there? And what happens if we write down when it applies?
 
-**Short answer.** The lesson made no large difference to the games won where it does not fit. In games where the object has to be heated the model won 42.9% of the plays with the lesson and 43.2% without it (−0.3 points, −8.8 to 11.1); a loss of up to about 9 points is not ruled out. In games where the object only has to be moved it won every play and never carried the object to the sink.
+**Short answer.** The lesson made no large difference to the games won where it does not fit. In games where the object has to be heated the model won 42.9% of the plays with the lesson and 43.2% without it (−0.3 points, −8.8 to 11.1); a loss of up to about 9 points is not ruled out (about 11 without 20 games that the model misread, [see below](#a-flaw-20-heating-games-measured-nothing)). In games where the object only has to be moved it won every play and never carried the object to the sink.
 The surprise is where the lesson fits. With eight words in front of it, "when the task asks for a clean object, ...", the model won **97.2%** of the cleaning plays, against **54.6%** with the lesson alone (**+42.6 points** [32.6, 55.6]). The plain advice "always clean the object in the sinkbasin first" won 9.7%. Why the eight words help so much, this study cannot say.
 
 <picture>
@@ -41,6 +41,19 @@ The plan gives comparison 4 a verdict only if the lesson works at all, that is, 
 - The condition against the "always" advice: +87.5 points in the cleaning games [81.7, 92.3], −5.1 in the heating games [−11.9, 1.7]. The other pairs are in [`numbers.txt`](numbers.txt).
 - In the plain games two plays were lost, both with the "always" advice. In both the agent kept trying to put the object down while it stood somewhere else; it did not go to the sink. Plays with this advice were 0.62 actions longer than with the control [0.02, 1.38], those with the lesson 0.26 [−0.08, 0.72].
 - Needless trips to the sink in the heating games: 3 of 294 plays with the lesson, 3 with the "always" advice, none with the condition or the control.
+
+## A flaw: 20 heating games measured nothing
+
+In 20 of the 147 heating games the object is a plate, and the goal reads "put a hot plate in cabinet". The model took that for a hotplate, looked for one and never picked up a plate: 160 plays, none won, with any version. In 10 of these games the words came from us; the game itself says "heat some plate and put it in cabinet". We found this after the run. The planned results above keep these games, as the plan says. Without them:
+
+| 127 heating games | Plays won |
+|---|---:|
+| lesson with its condition | 42.9% |
+| lesson | 49.6% |
+| "always" advice | 48.8% |
+| control | 50.0% |
+
+Comparison 1 is then −0.4 points [−10.6, 11.9] and comparison 3 −1.2 [−10.6, 8.6] (99%), still no large difference, but a loss of up to about 11 points is not ruled out. The condition against the control is −7.1 [−14.2, 0.0] (95%).
 
 ## The four versions
 
@@ -104,7 +117,7 @@ We looked at the answer the model gives right after it takes the object, and cou
 ## What this does not show
 
 - **Why the condition helps so much.** It makes the sentence eight words longer, it names the task it is meant for, and "a clean object" has the form of the goal at hand ("a clean mug"). Any of these may matter. We expected no gain from it, so treat the size with care until someone repeats it with other words.
-- **That a lesson is harmless elsewhere.** We counted games won in the heating games and trips to the sink in the plain ones, not every kind of harm. Smaller losses than about 9 points remain possible in the heating games. The lesson is true, it speaks of "clean", and these tasks do not. A lesson whose words also fit the wrong task, a false one, or a memory with fifty lessons may do harm.
+- **That a lesson is harmless elsewhere.** We counted games won in the heating games and trips to the sink in the plain ones, not every kind of harm. Losses of up to about 9 points remain possible in the heating games, about 11 without the 20 games with a plate. The lesson is true, it speaks of "clean", and these tasks do not. A lesson whose words also fit the wrong task, a false one, or a memory with fifty lessons may do harm.
 - **What each word of the "always" advice does.** The lesson says what was wrong, the advice is an order; comparison 5 cannot tell which of these matters. In the earlier study the advice also named a place of the other game. Here that place is gone, and the advice still won only 9.7% (12.0% in the 50 games of that study, where the longer one had won 6.7%), far less than the lesson. How much the place mattered stays open: the two shares come from separate runs, and the lesson itself won 50.0% there and 56.0% here in the same games.
 - One small model, one game, one lesson with two examples, all written by us. We chose the notes by hand; a memory that searches for fitting notes might not show the lesson in the wrong game at all.
 - The lesson always stands right next to the note on where the wanted object is: just before it in 149 games, just after it in 153. All four versions of a game have it in the same place, so the comparisons are fair. Whether it is noticed as often elsewhere in the list, we did not test.
