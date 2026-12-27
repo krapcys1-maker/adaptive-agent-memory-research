@@ -240,7 +240,7 @@ def lines(games, notes, records, answers):
         out += [f"  {v:14s} won {a['won']:5.1f} ({a['n']} of {a['plays']}; by repeat {', '.join(map(str, a['repeats']))}) | took the object {a['took']:5.1f}, was at a sink with it {a['sink']:5.1f}, cleaned it {a['cleaned']:4.1f}, heated it {a['heated']:4.1f}, "
                 f"put it at the goal {a['put']:5.1f}, had done the step the first time {a['ready_at_first_put']:4.1f}, put it there before the step {a['skipped']:4.1f}, needless trips {a['needless']:3.1f}, actions {a['actions']:4.1f}" for v, a in table.items()]
     out += [f"condition of the plan, 95% interval: {CONDITION[0]} {show(n['condition'])}: " + ("met" if works(n["condition"]) else "not met")]
-    out += ["planned, 99% intervals"] + [f"  {k:42s} {show(a)}: {reading(k, a, n["condition"])}" for k, a in n["planned"].items()]
+    out += ["planned, 99% intervals"] + [f"  {k:42s} {show(a)}: {reading(k, a, n['condition'])}" for k, a in n["planned"].items()]
     out += ["planned, without the games that list the object in two places, one of them the goal, 99% intervals"] + block(n["one_place"])
     out += ["planned, only wins that end with putting the object down, 99% intervals"] + block(n["placed"])
     out += ["described, 95% intervals"] + block(n["described"])
