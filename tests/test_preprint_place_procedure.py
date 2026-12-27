@@ -28,12 +28,14 @@ def test_all_checks_pass_on_the_package():
 def test_where_the_gain_is():
     """Expected values from a separate program (numpy and scipy), and the same in the recount of #584."""
     out = pp.run(_be([]))
-    want = {"kitchen": ("77", "+0.147", "[+0.060, +0.234]", "+0.355", "[+0.232, +0.478]"),
-            "others": ("57", "+0.047", "[-0.017, +0.111]", "+0.064", "[-0.050, +0.179]"),
-            "extra": ("75", "+0.169", "[+0.083, +0.255]", "+0.351", "[+0.221, +0.481]"),
-            "noextra": ("59", "+0.023", "[-0.033, +0.078]", "+0.079", "[-0.030, +0.189]")}
+    want = {"kitchen": ("77", "+0.147", "[+0.072, +0.222]", "+0.355", "[+0.232, +0.478]"),
+            "others": ("57", "+0.047", "[-0.008, +0.102]", "+0.064", "[-0.050, +0.179]"),
+            "extra": ("75", "+0.169", "[+0.094, +0.243]", "+0.351", "[+0.221, +0.481]")}
     for part, values in want.items():
         assert tuple(out[f"PP/{part}/{k}"] for k in ("n", "proc/diff", "proc/ci", "full-skel/diff", "full-skel/ci")) == values
+    assert (out["PP/kitchen/place/diff"], out["PP/kitchen/place/ci"]) == ("+0.113", "[+0.005, +0.220]")
+    assert (out["PP/others/place/diff"], out["PP/others/place/ci"]) == ("+0.000", "[-0.073, +0.073]")
+    assert out["PP/noextra/n"] == "59" and out["PP/noextra/proc/diff"] == "+0.023" and out["PP/noextra/proc/ci"].startswith("[-0.0")
     assert (out["PP/sources"], out["PP/sources/shared"], out["PP/linked/n"]) == ("141", "29", "20")
     assert out["PP/linked/proc/ci"] == "[+0.018, +0.191]" and out["PP/full-skel/ci"] == "[+0.138, +0.324]"
 

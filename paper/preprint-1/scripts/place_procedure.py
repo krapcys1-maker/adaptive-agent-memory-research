@@ -64,9 +64,10 @@ def mean_diff(won, a, b):
     return sum(won[a].get(g, 0) - won[b].get(g, 0) for g in games) / (3 * len(games)), len(games)
 
 
-def where_part(be, out, check, skel):
-    """Where the gain is (outside the plan, raised in the recount of #584): the kitchen against the other rooms, tasks with
-    an extra step against the others, and groups of games that share a walkthrough. Interval method of the package."""
+def where_part(be, out, check, skel, planned):
+    """Where the gain is, 95% intervals with the method of the package. The plan announced the kitchen against the other
+    rooms for `place` and `proc` (no verdict). Outside the plan, raised in the recount of #584: the same split against the
+    empty layout, tasks with an extra step against the others, and groups of games that share a walkthrough."""
     recs = [json.loads(x) for name in ("records.jsonl", "skeleton.records.jsonl")
             for x in (ROOT / PKG / name).read_text(encoding="utf-8").splitlines() if x.strip()]
     pg = check.per_game(recs)
@@ -74,24 +75,28 @@ def where_part(be, out, check, skel):
     extra = {g: any(w in check.family(g).split("-", 1)[0] for w in ("clean", "cool", "heat")) for g in pg}
     parts = {"kitchen": [g for g in pg if room[g] == "10"], "others": [g for g in pg if room[g] != "10"],
              "extra": [g for g in pg if extra[g]], "noextra": [g for g in pg if not extra[g]]}
-    pairs = {"proc": ("full", "places_only", 0.975), "full-skel": ("full", "skeleton", 0.95)}
+    pairs = {"proc": ("full", "places_only", 0.95), "place": ("full", "masked", 0.95), "full-skel": ("full", "skeleton", 0.95)}
     got = {}
     for part, games in parts.items():
         out[f"PP/{part}/n"] = str(len(games))
         for name, (a, b, level) in pairs.items():
             c = got[part, name] = check.contrast({g: pg[g] for g in games}, a, b, level)
-            out[f"PP/{part}/{name}/diff"], out[f"PP/{part}/{name}/ci"] = be.f3(c["mean"]), be.ci3([c["low"], c["high"]])
+            out[f"PP/{part}/{name}/diff"], out[f"PP/{part}/{name}/ci"] = be.f3(round(c["mean"], 9) + 0.0), be.ci3([c["low"], c["high"]])      # + 0.0: no "-0.000"
     # result.json keeps four decimals; rounding its +0.3245 again would give +0.325 for +0.32449
     whole = check.contrast(pg, *pairs["full-skel"])
     saved = skel["primary"]["contrasts"][SKEL["full-skel"]]
     out["PP/full-skel/ci"] = be.ci3([whole["low"], whole["high"]])
     be.check("place-or-procedure-v1: walkthroughs - empty layout, interval from the records equals result.json",
              all(abs(whole[k] - saved[k]) < 6e-5 for k in ("mean", "low", "high")), f"{whole['low']:+.5f} {whole['high']:+.5f}")
+    be.check("place-or-procedure-v1: the planned split by room, from the records, equals result.json",
+             all(abs(got[p, k][end] - planned[q][k.upper()][end]) < 6e-5 and len(parts[p]) == planned[q]["n"]
+                 for p, q in (("kitchen", "kitchen"), ("others", "other rooms")) for k in ("proc", "place") for end in ("mean", "low", "high")),
+             "PROC and PLACE, two parts")
     be.check("place-or-procedure-v1: all heating and cooling games are in the kitchen",
              all(room[g] == "10" for g in pg if "heat" in check.family(g) or "cool" in check.family(g)), "room 10")
     be.check("place-or-procedure-v1: walkthroughs - places alone, and - empty layout, are above 0 in the kitchen and in tasks "
              "with an extra step, and not shown elsewhere",
-             all((got[p, k]["low"] > 0) == (p in ("kitchen", "extra")) and got[p, k]["high"] > 0 for p in parts for k in pairs),
+             all((got[p, k]["low"] > 0) == (p in ("kitchen", "extra")) and got[p, k]["high"] > 0 for p in parts for k in ("proc", "full-skel")),
              "; ".join(f"{p} {k} {v['low']:+.3f}" for (p, k), v in got.items()))
     group = {g: g for g in pg}
 
@@ -112,7 +117,7 @@ def where_part(be, out, check, skel):
     plain = check.family
     try:
         check.family = top                       # the package's interval, with these groups in place of the families
-        c = check.contrast(pg, *pairs["proc"])
+        c = check.contrast(pg, "full", "places_only", 0.975)
     finally:
         check.family = plain
     out["PP/sources"] = str(len(sources))
@@ -172,7 +177,7 @@ def run(be, split=None):
     for name, key in SKEL.items():
         c = skel["primary"]["contrasts"][key]
         out[f"PP/{name}/diff"], out[f"PP/{name}/ci"] = be.f3(c["mean"]), be.ci3([c["low"], c["high"]])
-    where_part(split or be, out, module, skel)
+    where_part(split or be, out, module, skel, sec)
     stale = sec["stale_minus_masked"]
     out["PP/stale-masked/diff"], out["PP/stale-masked/ci"] = be.f3(stale["mean"]), be.ci3([stale["low"], stale["high"]])
     w50 = sec["within_50"]
