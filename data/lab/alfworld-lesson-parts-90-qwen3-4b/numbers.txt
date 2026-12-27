@@ -29,7 +29,7 @@ cooled when it was first put at the goal, 95% intervals
   the task line                     +4.9 [+0.4, +9.4], 59 games differ
   the sentence about another game   +9.6 [+6.2, +13.1], 56 games differ
   the word "Note:"                  -0.6 [-6.1, +5.0], 41 games differ
-only the 81 games with one starting place, 98.33% intervals
+only the 81 games with one starting place, or with two and neither the goal, 98.33% intervals
   the task line                     +6.5 [-1.0, +13.1], 56 games differ
   the sentence about another game   +8.0 [+2.9, +13.3], 53 games differ
   the word "Note:"                  +1.2 [-8.0, +10.2], 47 games differ
@@ -49,10 +49,35 @@ lesson cool-2, 38 games, won: whole_note 61.2, with_the_task 58.6, with_the_game
   the word "Note:"                  +2.6 [-9.2, +13.4], 25 games differ
 each room left out in turn (24), smallest and largest difference: the task line +5.3 to +7.5; the sentence about another game +7.5 to +9.4; the word "Note:" -1.9 to +1.5
 each kind of object left out in turn (13), smallest and largest difference: the task line +4.5 to +7.8; the sentence about another game +6.8 to +9.2; the word "Note:" -1.5 to +2.3
+each room left out in turn: the task line, the sentence about another game, the word "Note:"
+     1  +5.3  +9.4  -1.9
+     2  +6.7  +8.1  +0.3
+     4  +7.3  +8.4  +1.2
+     5  +6.4  +8.7  -0.3
+     6  +6.5  +8.2  +1.5
+     7  +6.5  +8.6  +0.9
+    11  +6.7  +8.1  -0.3
+    12  +6.2  +8.6  +0.3
+    13  +7.1  +8.3  -1.2
+    14  +6.7  +7.8  +0.9
+    15  +6.8  +7.9  -0.6
+    16  +6.0  +8.0  +0.9
+    17  +7.5  +8.4  -0.3
+    18  +6.3  +8.1  +0.6
+    19  +7.1  +8.3  +1.2
+    20  +6.0  +7.8  +0.3
+    21  +7.4  +8.3  -0.9
+    22  +5.7  +8.0  -0.3
+    23  +6.4  +7.8  +0.9
+    24  +6.6  +7.8  +0.6
+    25  +6.3  +8.3  +0.8
+    26  +6.6  +8.3  +0.3
+    27  +5.4  +7.5  +1.5
+    30  +6.9  +8.0  +0.3
 right after taking the object
-  whole_note       358 answers: 203 go straight to the fridge, 181 have the words "always cool", 0 speak of the other game
-  with_the_task    359 answers: 179 go straight to the fridge, 118 have the words "always cool", 0 speak of the other game
-  with_the_game    360 answers: 201 go straight to the fridge, 229 have the words "always cool", 0 speak of the other game
-  labelled_advice  359 answers: 159 go straight to the fridge, 210 have the words "always cool", 0 speak of the other game
-  bare_advice      359 answers: 158 go straight to the fridge, 226 have the words "always cool", 0 speak of the other game
-  control          360 answers: 15 go straight to the fridge, 0 have the words "always cool", 0 speak of the other game
+  whole_note       358 answers: 203 go straight to the fridge, 181 have the words "always cool", 0 have one of the seven phrases about another or a lost game, 38 words such as "similar task" or "prior task"
+  with_the_task    359 answers: 179 go straight to the fridge, 118 have the words "always cool", 0 have one of the seven phrases about another or a lost game, 10 words such as "similar task" or "prior task"
+  with_the_game    360 answers: 201 go straight to the fridge, 229 have the words "always cool", 0 have one of the seven phrases about another or a lost game, 2 words such as "similar task" or "prior task"
+  labelled_advice  359 answers: 159 go straight to the fridge, 210 have the words "always cool", 0 have one of the seven phrases about another or a lost game, 0 words such as "similar task" or "prior task"
+  bare_advice      359 answers: 158 go straight to the fridge, 226 have the words "always cool", 0 have one of the seven phrases about another or a lost game, 0 words such as "similar task" or "prior task"
+  control          360 answers: 15 go straight to the fridge, 0 have the words "always cool", 0 have one of the seven phrases about another or a lost game, 4 words such as "similar task" or "prior task"

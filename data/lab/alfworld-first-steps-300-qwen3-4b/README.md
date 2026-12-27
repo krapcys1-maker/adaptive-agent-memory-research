@@ -77,8 +77,8 @@ length; the first-five games were 1.4 steps longer) and 14.2% fewer than no memo
 answer together; they were not split, and cost in money or time was not measured. As the plan says, cheaper in tokens is not always cheaper in money:
 it depends on how the server reuses the start of a prompt and on what input and output tokens cost, and the saving can be smaller or nothing.
 
-Added 27 December 2026: within the first five steps, where first five still sees the examples, the records hold no action in 5.2% of its answers (76 of 1,475), against 0.8% with no memory (12 of 1,493) and 5.8%
-with the examples in every step (86 of 1,473). This counts every answer without a readable action, cut off or not. From step six on it is 6.3%, 6.1% and 15.6%. Over whole games the difference in answers without a tag between
+Added 27 December 2026: within the first five steps, where first five still sees the examples, the recorded action is "None" in 5.2% of its answers (76 of 1,475), against 0.8% with no memory (12 of 1,493) and 5.8%
+with the examples in every step (86 of 1,473). Our parser writes "None" when it finds no action, cut off or not, and also when the answer itself says "None", so this is not the count of answers without a tag above. From step six on it is 6.3%, 6.1% and 15.6%. Over whole games the difference in answers without a tag between
 first five and no memory (0.017 against 0.012) stays within the limit of 0.03 that our first report uses, as @utjiachenli2001 pointed out in their
 [recount](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/518#issuecomment-8115624178).
 

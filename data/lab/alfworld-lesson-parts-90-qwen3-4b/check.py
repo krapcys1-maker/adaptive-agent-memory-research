@@ -21,6 +21,7 @@ PLANNED = {"the task line": {"whole_note": 0.5, "with_the_task": 0.5, "with_the_
 TOGETHER = {"whole_note": 1, "with_the_task": -1, "with_the_game": -1, "labelled_advice": 1}
 AGAIN = ("whole_note", "bare_advice")
 STORY_WORDS = ("another game", "other game", "different game", "previous game", "did not solve", "didn't solve", "not solved")
+OLD_TASK = re.compile(r"\b(previous|prior|earlier|past|last|similar|another|other|different) (\w+ )?(task|game|attempt)s?\b")
 PAIRS = [(x, y) for i, x in enumerate(VERSIONS) for y in VERSIONS[i + 1:]]
 
 
@@ -123,9 +124,9 @@ def numbers(games, notes, records, answers):
     left = {k: {g: {n: mean(w, [t for t in tasks if of(t) != g]) for n, w in PLANNED.items()} for g in sorted({of(t) for t in tasks})} for k, of in (("room", room), ("kind of object", lambda t: names(t)[0]))}
     return {"table": {v: shares(v) for v in VERSIONS}, "together": difference(TOGETHER, won, 0.95), "planned": planned(LEVEL), "pairs": {(x, y): difference(minus(x, y), won, 0.95) for x, y in PAIRS},
             "cooled_put": planned(0.95, lambda k: first[k] == "cooled"), "one_place": (len(one_place), planned(LEVEL, won, one_place), difference(minus(*AGAIN), won, 0.95, one_place)),
-            "placed": (planned(LEVEL, placed), difference(minus(*AGAIN), placed, 0.95)), "after": {v: (len(x), sum(map(straight, x)), sum(says(a, ["always cool"]) for a in x), sum(says(a, STORY_WORDS) for a in x)) for v, x in after.items()},
+            "placed": (planned(LEVEL, placed), difference(minus(*AGAIN), placed, 0.95)), "after": {v: (len(x), sum(map(straight, x)), sum(says(a, ["always cool"]) for a in x), sum(says(a, STORY_WORDS) for a in x), sum(bool(OLD_TASK.search(a["answer"].lower())) for a in x)) for v, x in after.items()},
             "lesson": {g: (len(chosen := [t for t in tasks if notes[t]["lesson"] == g]), {v: shares(v, chosen)["won"] for v in VERSIONS}, planned(0.95, won, chosen)) for g in story.LESSONS},
-            "left_out": {k: (len(x), {n: (min(y[n] for y in x.values()), max(y[n] for y in x.values())) for n in PLANNED}) for k, x in left.items()}}
+            "by_room": left["room"], "left_out": {k: (len(x), {n: (min(y[n] for y in x.values()), max(y[n] for y in x.values())) for n in PLANNED}) for k, x in left.items()}}
 
 
 def lines(games, notes, records, answers):
@@ -139,19 +140,23 @@ def lines(games, notes, records, answers):
     out += ["planned, 98.33% intervals"] + [f"  {k:32s} {show(a)}: " + ("no verdict" if both and i < 2 else verdict(*a)) for i, (k, a) in enumerate(n["planned"].items())]
     out += ["all pairs, 95% intervals"] + block({f"{x} - {y}": a for (x, y), a in n["pairs"].items()})
     out += ["cooled when it was first put at the goal, 95% intervals"] + block(n["cooled_put"])
-    for title, (planned, again) in ((f"only the {n['one_place'][0]} games with one starting place", n["one_place"][1:]), ("only wins that end with putting the object down", n["placed"])):
+    for title, (planned, again) in ((f"only the {n['one_place'][0]} games with one starting place, or with two and neither the goal", n["one_place"][1:]), ("only wins that end with putting the object down", n["placed"])):
         out += [title + ", 98.33% intervals"] + block(planned) + [f"  {AGAIN[0]} - {AGAIN[1]}, 95%: {show(again)}"]
     for lesson, (size, won, planned) in n["lesson"].items():
         out += [f"lesson {lesson}, {size} games, won: " + ", ".join(f"{v} {x:.1f}" for v, x in won.items()) + "; 95% intervals"] + block(planned)
     for k, (size, ranges) in n["left_out"].items():
         out.append(f"each {k} left out in turn ({size}), smallest and largest difference: " + "; ".join(f"{q} {100 * a:+.1f} to {100 * b:+.1f}" for q, (a, b) in ranges.items()))
-    return out + ["right after taking the object"] + [f"  {v:16s} {k} answers: {fridge} go straight to the fridge, {always} have the words \"always cool\", {game} speak of the other game" for v, (k, fridge, always, game) in n["after"].items()]
+    out += ["each room left out in turn: the task line, the sentence about another game, the word \"Note:\""] + [f"  {g:>4s} " + " ".join(f"{100 * x[q]:+5.1f}" for q in PLANNED) for g, x in sorted(n["by_room"].items(), key=lambda a: int(a[0]))]
+    return out + ["right after taking the object"] + [f"  {v:16s} {k} answers: {fridge} go straight to the fridge, {always} have the words \"always cool\", {game} have one of the seven phrases about another or a lost game, {task} words such as \"similar task\" or \"prior task\"" for v, (k, fridge, always, game, task) in n["after"].items()]
 
 
 def main():
     games, notes, records, answers = load()
     need(len(records) == 2160, "number of rows")
-    need(json.loads((HERE / "run.json").read_text(encoding="utf-8"))["plays_with_these_settings"] == len(records), "run.json")
+    run = json.loads((HERE / "run.json").read_text(encoding="utf-8"))
+    need(run["plays_with_these_settings"] == len(records), "run.json")
+    trial = run["trial"]  # counted from the full log, which is not in this folder
+    need(run["empty_answers"] == trial["empty_answers"] == 0 and trial["plays"] == 18 and all(trial["cut_or_not_usable"][v] < 0.35 * trial["answers"][v] for v in VERSIONS), "the trial or an empty answer")
     check_notes(games, notes)
     check_records(games, notes, records, answers, old.whole_games.first_move.agent())
     out = lines(games, notes, records, answers)

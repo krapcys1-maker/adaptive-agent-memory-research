@@ -2,8 +2,10 @@
 import copy
 import hashlib
 import importlib.util
+import json
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -168,37 +170,51 @@ def test_readme_follows_the_numbers(numbers, readme):
 
 def test_the_parts_of_the_games(numbers, readme):
     row = lambda label, x: f"| {label} | " + " | ".join(cell(a) for a in x.values()) + " |" in readme
-    assert row("all 90", numbers["planned"]) and row("without the 9 games that list the object in two places", numbers["one_place"][1]) and numbers["one_place"][0] == 81
+    assert row("all 90", numbers["planned"]) and row("without the 9 games that list the object in two places, one of them the goal", numbers["one_place"][1]) and numbers["one_place"][0] == 81
     assert row("wins that end with the cooling counted as lost", numbers["placed"][0])
     assert all(row(f"only the note about a {thing} ({numbers['lesson'][k][0]}), 95%", numbers["lesson"][k][2]) for k, thing in (("cool-1", "mug"), ("cool-2", "pot")))
     for part, words in (("room", "rooms"), ("kind of object", "kinds of object")):
         size, ranges = numbers["left_out"][part]
-        assert f"| each of the {size} {words} left out in turn | " + " | ".join(f"{signed(a)} to {signed(b)}" for a, b in ranges.values()) + " |" in readme
+        assert f"| each of the {size} {words} left out in turn{' (one by one in `numbers.txt`)' if part == 'room' else ''} | " + " | ".join(f"{signed(a)} to {signed(b)}" for a, b in ranges.values()) + " |" in readme
 
 
 def test_counts_in_the_readme(data, numbers, readme):
     games, notes, records, answers = data
     assert f"Of {sum(len(r['actions']) for r in records):,} answers {sum(r['invalid_answers'] for r in records):,} held no action" in readme
-    assert f"(from {sum(a in (None, 'None') for r in records for a in r['actions']):,} our parser could extract none) and {sum(r['truncated_answers'] for r in records)} were cut" in readme
+    assert f"(for {sum(a in (None, 'None') for r in records for a in r['actions']):,} of these our parser wrote " in readme and f"{sum(r['truncated_answers'] for r in records)} were cut" in readme
     odd, two = [r for r in records if r["won"] and not check.old.placed(r)], {t for t in notes if check.two_places(t, games[t])}
     assert f"In {len(odd)} wins the last action is the cooling itself. All are in {len({r['task'] for r in odd})} of the {len(two)} games" in readme and {r["task"] for r in odd} <= two and all(r["actions"][-1].startswith("cool ") for r in odd)
     count = lambda m: sum(a["moment"] == m for a in answers)
     assert f"({count('after_pickup'):,} plays)" in readme and f"({count('first_put'):,} plays)" in readme
-    assert f"({sum(' some ' in n['goal_in_game'] for n in notes.values())} games) we show" in readme
+    assert f"In {sum(' some ' in n['goal_in_game'] for n in notes.values())} of them the goal names the action, for example" in readme
     at = lambda n, words: next(i for i, x in enumerate(n["notes"]["control"]) if words in x)
     before = sum(at(n, "another game") < at(n, f"the {n['object']} was") for n in notes.values())
     assert f"just before it in {before} games, just after it in {len(notes) - before}" in readme and all(abs(at(n, "another game") - at(n, f"the {n['object']} was")) == 1 for n in notes.values())
     a = numbers["after"]
     of = lambda v: f"{a[v][1]} of {a[v][0]}"
     assert f"in {of('whole_note')} plays with the whole note and {of('with_the_game')} with the game, against {of('labelled_advice')} with the labelled advice and {of('bare_advice')} with the bare advice. With the task it is {of('with_the_task')}" in readme
-    assert f"none of its {a['whole_note'][0] + a['with_the_game'][0]} answers" in readme and a["whole_note"][3] == a["with_the_game"][3] == 0 and "seven phrases" in readme and len(check.STORY_WORDS) == 7
+    assert f"searched the {a['whole_note'][0] + a['with_the_game'][0]} answers" in readme and a["whole_note"][3] == a["with_the_game"][3] == 0 and "None has one of seven phrases" in readme and len(check.STORY_WORDS) == 7
+    said = lambda v: f"{a[v][4]} of {a[v][0]}"
+    assert f"finds {said('whole_note')} answers with the whole note, {said('with_the_task')} with the task and {said('with_the_game')} with the game" in readme
+    lesson = {v: [r for r in records if r["version"] == v and any(re.match(rf"You pick up the {check.story.LESSONS[notes[r['task']]['lesson']][0]} ", o) for o in r["replies"])] for v in check.VERSIONS}
+    took = [r for x in lesson.values() for r in x]
+    assert len(took) == 7 and len({r["task"] for r in took}) == 1 and "Cup-None-DiningTable-4" in took[0]["task"] and sum(not r["won"] for r in took) == 6 and "lost six of the seven" in readme
+    assert all(any(re.match(r"You cool the mug ", o) for o in r["replies"]) for r in took) and [len(lesson[v]) for v in ("whole_note", "with_the_task", "bare_advice")] == [3, 2, 2]
 
 
-def test_quotes_are_in_the_data(data, readme):
-    text = [" ".join(a["answer"].split()) for a in data[3]]
+def test_quotes_are_in_the_plays_we_read(data, readme):
+    ten = [json.loads(x) for x in (PACKAGE / "read-by-hand.jsonl").read_text(encoding="utf-8").splitlines()]
+    key = lambda r: (r["task"], r["version"], r["repeat"])
+    lost = {key(r) for r in data[2] if not r["won"]}
+    assert len({key(x) for x in ten}) == 10 and all(key(x) in lost for x in ten) and all(sum(x["version"] == v for x in ten) == 2 for v in check.VERSIONS[:5])
+    assert Counter(x["reading"] for x in ten) == {"cool as a description": 5, "puts it down first": 2, "washes it instead": 1, "takes another object": 1, "does not think of cooling": 1}
+    text = {key(a): " ".join(a["answer"].split()) for a in data[3] if a["moment"] == "after_pickup"}
+    five = [text[key(x)] for x in ten if x["reading"] == "cool as a description"]
     first, second = "since the pan was recently on the countertop", "it is reasonable to assume it is not hot"
-    assert f'"{first} ... {second}"' in readme and any(first in x.lower() and second in x for x in text)
-    assert '"That refers to a pot, not a mug."' in readme and any("That refers to a pot, not a mug." in x for x in text)
+    assert f'"{first} ... {second}"' in readme and any(first in x.lower() and second in x for x in five)
+    assert '"That refers to a pot, not a mug."' in readme and any("That refers to a pot, not a mug." in x for x in five)
+    quote = 'in a similar previous task (Day 4), it was noted: "always cool the pot in the fridge first'
+    assert quote in readme and any(quote in x for k, x in text.items() if k[1] == "whole_note")
 
 
 def test_chart_and_replay(numbers):
