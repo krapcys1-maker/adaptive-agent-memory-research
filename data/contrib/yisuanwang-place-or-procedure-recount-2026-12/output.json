@@ -1,0 +1,1001 @@
+{
+  "study": "data/lab/alfworld-place-or-procedure-134-luna",
+  "input_digests": {
+    "records_jsonl_sha256": "2004b2324360400735e3487b92036c42bfd97f9206b074fd1269b2b360fe7e76",
+    "skeleton_records_jsonl_sha256": "4bc2be8d97cbd02e0f92f23b1ca1bb978f76d4a686b642fd1dd627462c77f578",
+    "errors_jsonl_rows": 1
+  },
+  "integrity": {
+    "n_games": 134,
+    "n_families": 47,
+    "n_rooms": 4,
+    "distinct_source_walkthroughs": 141,
+    "shared_source_walkthroughs_across_families": 29,
+    "prompt_sha256_step0_mismatches": 0,
+    "carried_main_records": 510,
+    "replays": {
+      "main": {
+        "total": 2412,
+        "hash_match": 2412,
+        "same_true": 2412,
+        "all_checks_true": 2412
+      },
+      "skeleton": {
+        "total": 402,
+        "hash_match": 402,
+        "same_true": 402,
+        "all_checks_true": 402
+      }
+    }
+  },
+  "arm_totals": {
+    "none": {
+      "plays": 402,
+      "won_20": 244,
+      "share_20": 0.606965,
+      "won_50": 375,
+      "share_50": 0.932836,
+      "mean_steps": 19.1219,
+      "untagged_per_step": 0.0,
+      "truncated_per_step": 0.0,
+      "invalid_actions_per_step": 0.004813,
+      "odd_wins_20": 0
+    },
+    "placebo": {
+      "plays": 402,
+      "won_20": 251,
+      "share_20": 0.624378,
+      "won_50": 374,
+      "share_50": 0.930348,
+      "mean_steps": 18.5423,
+      "untagged_per_step": 0.000134,
+      "truncated_per_step": 0.0,
+      "invalid_actions_per_step": 0.005098,
+      "odd_wins_20": 0
+    },
+    "full": {
+      "plays": 402,
+      "won_20": 351,
+      "share_20": 0.873134,
+      "won_50": 392,
+      "share_50": 0.975124,
+      "mean_steps": 11.1567,
+      "untagged_per_step": 0.000892,
+      "truncated_per_step": 0.0,
+      "invalid_actions_per_step": 0.005351,
+      "odd_wins_20": 6
+    },
+    "masked": {
+      "plays": 402,
+      "won_20": 325,
+      "share_20": 0.808458,
+      "won_50": 390,
+      "share_50": 0.970149,
+      "mean_steps": 13.2289,
+      "untagged_per_step": 0.000752,
+      "truncated_per_step": 0.0,
+      "invalid_actions_per_step": 0.006205,
+      "odd_wins_20": 0
+    },
+    "stale": {
+      "plays": 402,
+      "won_20": 286,
+      "share_20": 0.711443,
+      "won_50": 390,
+      "share_50": 0.970149,
+      "mean_steps": 16.597,
+      "untagged_per_step": 0.000749,
+      "truncated_per_step": 0.0,
+      "invalid_actions_per_step": 0.007494,
+      "odd_wins_20": 0
+    },
+    "places_only": {
+      "plays": 402,
+      "won_20": 309,
+      "share_20": 0.768657,
+      "won_50": 380,
+      "share_50": 0.945274,
+      "mean_steps": 15.3035,
+      "untagged_per_step": 0.000488,
+      "truncated_per_step": 0.0,
+      "invalid_actions_per_step": 0.003088,
+      "odd_wins_20": 8
+    },
+    "skeleton": {
+      "plays": 402,
+      "won_20": 258,
+      "share_20": 0.641791,
+      "won_50": 378,
+      "share_50": 0.940299,
+      "mean_steps": 17.9303,
+      "untagged_per_step": 0.000277,
+      "truncated_per_step": 0.0,
+      "invalid_actions_per_step": 0.005549,
+      "odd_wins_20": 0
+    }
+  },
+  "contrasts_20": {
+    "gate_full_minus_none": {
+      "n_games": 134,
+      "n_clusters": 47,
+      "level": 0.95,
+      "mean": 0.266169,
+      "low": 0.173865,
+      "high": 0.358474,
+      "hw_game": 0.067997,
+      "hw_cluster": 0.092305,
+      "wider": "cluster"
+    },
+    "gate_full_minus_placebo": {
+      "n_games": 134,
+      "n_clusters": 47,
+      "level": 0.95,
+      "mean": 0.248756,
+      "low": 0.152077,
+      "high": 0.345436,
+      "hw_game": 0.068322,
+      "hw_cluster": 0.096679,
+      "wider": "cluster"
+    },
+    "PROC_full_minus_places_only": {
+      "n_games": 134,
+      "n_clusters": 47,
+      "level": 0.975,
+      "mean": 0.104478,
+      "low": 0.047068,
+      "high": 0.161887,
+      "hw_game": 0.046965,
+      "hw_cluster": 0.05741,
+      "wider": "cluster"
+    },
+    "PLACE_full_minus_masked": {
+      "n_games": 134,
+      "n_clusters": 47,
+      "level": 0.975,
+      "mean": 0.064677,
+      "low": -0.014445,
+      "high": 0.143798,
+      "hw_game": 0.062768,
+      "hw_cluster": 0.079122,
+      "wider": "cluster"
+    },
+    "DOM_masked_minus_places_only": {
+      "n_games": 134,
+      "n_clusters": 47,
+      "level": 0.975,
+      "mean": 0.039801,
+      "low": -0.061036,
+      "high": 0.140638,
+      "hw_game": 0.078045,
+      "hw_cluster": 0.100837,
+      "wider": "cluster"
+    },
+    "masked_minus_placebo_975": {
+      "n_games": 134,
+      "n_clusters": 47,
+      "level": 0.975,
+      "mean": 0.18408,
+      "low": 0.08734,
+      "high": 0.280819,
+      "hw_game": 0.068663,
+      "hw_cluster": 0.09674,
+      "wider": "cluster"
+    },
+    "places_only_minus_placebo_975": {
+      "n_games": 134,
+      "n_clusters": 47,
+      "level": 0.975,
+      "mean": 0.144279,
+      "low": 0.044882,
+      "high": 0.243675,
+      "hw_game": 0.074431,
+      "hw_cluster": 0.099397,
+      "wider": "cluster"
+    },
+    "stale_minus_masked_95": {
+      "n_games": 134,
+      "n_clusters": 47,
+      "level": 0.95,
+      "mean": -0.097015,
+      "low": -0.171789,
+      "high": -0.022241,
+      "hw_game": 0.055799,
+      "hw_cluster": 0.074774,
+      "wider": "cluster"
+    },
+    "stale_minus_full_95": {
+      "n_games": 134,
+      "n_clusters": 47,
+      "level": 0.95,
+      "mean": -0.161692,
+      "low": -0.238027,
+      "high": -0.085356,
+      "hw_game": 0.059567,
+      "hw_cluster": 0.076335,
+      "wider": "cluster"
+    },
+    "skeleton_minus_none_95": {
+      "n_games": 134,
+      "n_clusters": 47,
+      "level": 0.95,
+      "mean": 0.034826,
+      "low": -0.012683,
+      "high": 0.082334,
+      "hw_game": 0.044322,
+      "hw_cluster": 0.047509,
+      "wider": "cluster"
+    },
+    "skeleton_minus_placebo_95": {
+      "n_games": 134,
+      "n_clusters": 47,
+      "level": 0.95,
+      "mean": 0.017413,
+      "low": -0.02307,
+      "high": 0.057896,
+      "hw_game": 0.040315,
+      "hw_cluster": 0.040483,
+      "wider": "cluster"
+    },
+    "full_minus_skeleton_95": {
+      "n_games": 134,
+      "n_clusters": 47,
+      "level": 0.95,
+      "mean": 0.231343,
+      "low": 0.138197,
+      "high": 0.32449,
+      "hw_game": 0.065976,
+      "hw_cluster": 0.093146,
+      "wider": "cluster"
+    },
+    "interaction_95": {
+      "n_games": 134,
+      "n_clusters": 47,
+      "level": 0.95,
+      "mean": -0.079602,
+      "low": -0.148224,
+      "high": -0.01098,
+      "hw_game": 0.056388,
+      "hw_cluster": 0.068622,
+      "wider": "cluster"
+    }
+  },
+  "contrasts_50": {
+    "full_minus_none_95": {
+      "n_games": 134,
+      "n_clusters": 47,
+      "level": 0.95,
+      "mean": 0.042289,
+      "low": 0.008964,
+      "high": 0.075613,
+      "hw_game": 0.028304,
+      "hw_cluster": 0.033325,
+      "wider": "cluster"
+    },
+    "full_minus_placebo_95": {
+      "n_games": 134,
+      "n_clusters": 47,
+      "level": 0.95,
+      "mean": 0.044776,
+      "low": 0.005613,
+      "high": 0.08394,
+      "hw_game": 0.032604,
+      "hw_cluster": 0.039163,
+      "wider": "cluster"
+    },
+    "PROC_full_minus_places_only_975": {
+      "n_games": 134,
+      "n_clusters": 47,
+      "level": 0.975,
+      "mean": 0.029851,
+      "low": -0.006885,
+      "high": 0.066587,
+      "hw_game": 0.028261,
+      "hw_cluster": 0.036736,
+      "wider": "cluster"
+    },
+    "PLACE_full_minus_masked_975": {
+      "n_games": 134,
+      "n_clusters": 47,
+      "level": 0.975,
+      "mean": 0.004975,
+      "low": -0.016777,
+      "high": 0.026727,
+      "hw_game": 0.017874,
+      "hw_cluster": 0.021752,
+      "wider": "cluster"
+    },
+    "DOM_masked_minus_places_only_975": {
+      "n_games": 134,
+      "n_clusters": 47,
+      "level": 0.975,
+      "mean": 0.024876,
+      "low": -0.012176,
+      "high": 0.061927,
+      "hw_game": 0.028446,
+      "hw_cluster": 0.037052,
+      "wider": "cluster"
+    },
+    "full_minus_skeleton_95": {
+      "n_games": 134,
+      "n_clusters": 47,
+      "level": 0.95,
+      "mean": 0.034826,
+      "low": 0.001739,
+      "high": 0.067913,
+      "hw_game": 0.028171,
+      "hw_cluster": 0.033087,
+      "wider": "cluster"
+    },
+    "skeleton_minus_none_95": {
+      "n_games": 134,
+      "n_clusters": 47,
+      "level": 0.95,
+      "mean": 0.007463,
+      "low": -0.018692,
+      "high": 0.033617,
+      "hw_game": 0.020323,
+      "hw_cluster": 0.026154,
+      "wider": "cluster"
+    }
+  },
+  "subgroup_checks_20": {
+    "kitchen_room_10": {
+      "n_games": 77,
+      "full_minus_none_95": {
+        "n_games": 77,
+        "n_clusters": 26,
+        "level": 0.95,
+        "mean": 0.376623,
+        "low": 0.249055,
+        "high": 0.504191,
+        "hw_game": 0.096913,
+        "hw_cluster": 0.127568,
+        "wider": "cluster"
+      },
+      "full_minus_placebo_95": {
+        "n_games": 77,
+        "n_clusters": 26,
+        "level": 0.95,
+        "mean": 0.363636,
+        "low": 0.232625,
+        "high": 0.494648,
+        "hw_game": 0.095212,
+        "hw_cluster": 0.131011,
+        "wider": "cluster"
+      },
+      "PROC_975": {
+        "n_games": 77,
+        "n_clusters": 26,
+        "level": 0.975,
+        "mean": 0.147186,
+        "low": 0.06016,
+        "high": 0.234213,
+        "hw_game": 0.066831,
+        "hw_cluster": 0.087026,
+        "wider": "cluster"
+      },
+      "PLACE_975": {
+        "n_games": 77,
+        "n_clusters": 26,
+        "level": 0.975,
+        "mean": 0.112554,
+        "low": -0.011756,
+        "high": 0.236864,
+        "hw_game": 0.091982,
+        "hw_cluster": 0.12431,
+        "wider": "cluster"
+      },
+      "DOM_975": {
+        "n_games": 77,
+        "n_clusters": 26,
+        "level": 0.975,
+        "mean": 0.034632,
+        "low": -0.127059,
+        "high": 0.196323,
+        "hw_game": 0.117545,
+        "hw_cluster": 0.161691,
+        "wider": "cluster"
+      },
+      "full_minus_skeleton_95": {
+        "n_games": 77,
+        "n_clusters": 26,
+        "level": 0.95,
+        "mean": 0.354978,
+        "low": 0.232223,
+        "high": 0.477734,
+        "hw_game": 0.092121,
+        "hw_cluster": 0.122755,
+        "wider": "cluster"
+      },
+      "stale_minus_masked_95": {
+        "n_games": 77,
+        "n_clusters": 26,
+        "level": 0.95,
+        "mean": -0.099567,
+        "low": -0.208981,
+        "high": 0.009847,
+        "hw_game": 0.081472,
+        "hw_cluster": 0.109414,
+        "wider": "cluster"
+      }
+    },
+    "non_kitchen_3_rooms": {
+      "n_games": 57,
+      "full_minus_none_95": {
+        "n_games": 57,
+        "n_clusters": 21,
+        "level": 0.95,
+        "mean": 0.116959,
+        "low": 0.006615,
+        "high": 0.227303,
+        "hw_game": 0.079269,
+        "hw_cluster": 0.110344,
+        "wider": "cluster"
+      },
+      "full_minus_placebo_95": {
+        "n_games": 57,
+        "n_clusters": 21,
+        "level": 0.95,
+        "mean": 0.093567,
+        "low": -0.028896,
+        "high": 0.21603,
+        "hw_game": 0.083161,
+        "hw_cluster": 0.122463,
+        "wider": "cluster"
+      },
+      "PROC_975": {
+        "n_games": 57,
+        "n_clusters": 21,
+        "level": 0.975,
+        "mean": 0.046784,
+        "low": -0.01743,
+        "high": 0.110997,
+        "hw_game": 0.062091,
+        "hw_cluster": 0.064214,
+        "wider": "cluster"
+      },
+      "PLACE_975": {
+        "n_games": 57,
+        "n_clusters": 21,
+        "level": 0.975,
+        "mean": -0.0,
+        "low": -0.084667,
+        "high": 0.084667,
+        "hw_game": 0.079238,
+        "hw_cluster": 0.084667,
+        "wider": "cluster"
+      },
+      "DOM_975": {
+        "n_games": 57,
+        "n_clusters": 21,
+        "level": 0.975,
+        "mean": 0.046784,
+        "low": -0.068976,
+        "high": 0.162543,
+        "hw_game": 0.096929,
+        "hw_cluster": 0.115759,
+        "wider": "cluster"
+      },
+      "full_minus_skeleton_95": {
+        "n_games": 57,
+        "n_clusters": 21,
+        "level": 0.95,
+        "mean": 0.064327,
+        "low": -0.050101,
+        "high": 0.178756,
+        "hw_game": 0.075565,
+        "hw_cluster": 0.114429,
+        "wider": "cluster"
+      },
+      "stale_minus_masked_95": {
+        "n_games": 57,
+        "n_clusters": 21,
+        "level": 0.95,
+        "mean": -0.093567,
+        "low": -0.200675,
+        "high": 0.01354,
+        "hw_game": 0.074289,
+        "hw_cluster": 0.107108,
+        "wider": "cluster"
+      }
+    },
+    "without_heat": {
+      "n_games": 111,
+      "full_minus_none_95": {
+        "n_games": 111,
+        "n_clusters": 39,
+        "level": 0.95,
+        "mean": 0.222222,
+        "low": 0.129727,
+        "high": 0.314717,
+        "hw_game": 0.069888,
+        "hw_cluster": 0.092495,
+        "wider": "cluster"
+      },
+      "full_minus_placebo_95": {
+        "n_games": 111,
+        "n_clusters": 39,
+        "level": 0.95,
+        "mean": 0.222222,
+        "low": 0.118637,
+        "high": 0.325808,
+        "hw_game": 0.072892,
+        "hw_cluster": 0.103586,
+        "wider": "cluster"
+      },
+      "PROC_975": {
+        "n_games": 111,
+        "n_clusters": 39,
+        "level": 0.975,
+        "mean": 0.072072,
+        "low": 0.017217,
+        "high": 0.126927,
+        "hw_game": 0.04589,
+        "hw_cluster": 0.054855,
+        "wider": "cluster"
+      },
+      "PLACE_975": {
+        "n_games": 111,
+        "n_clusters": 39,
+        "level": 0.975,
+        "mean": 0.054054,
+        "low": -0.037139,
+        "high": 0.145247,
+        "hw_game": 0.070273,
+        "hw_cluster": 0.091193,
+        "wider": "cluster"
+      },
+      "DOM_975": {
+        "n_games": 111,
+        "n_clusters": 39,
+        "level": 0.975,
+        "mean": 0.018018,
+        "low": -0.100663,
+        "high": 0.136699,
+        "hw_game": 0.084982,
+        "hw_cluster": 0.118681,
+        "wider": "cluster"
+      },
+      "full_minus_skeleton_95": {
+        "n_games": 111,
+        "n_clusters": 39,
+        "level": 0.95,
+        "mean": 0.198198,
+        "low": 0.102096,
+        "high": 0.2943,
+        "hw_game": 0.068881,
+        "hw_cluster": 0.096102,
+        "wider": "cluster"
+      },
+      "stale_minus_masked_95": {
+        "n_games": 111,
+        "n_clusters": 39,
+        "level": 0.95,
+        "mean": -0.096096,
+        "low": -0.184324,
+        "high": -0.007869,
+        "hw_game": 0.064602,
+        "hw_cluster": 0.088228,
+        "wider": "cluster"
+      }
+    },
+    "non_transform_only": {
+      "n_games": 59,
+      "full_minus_none_95": {
+        "n_games": 59,
+        "n_clusters": 21,
+        "level": 0.95,
+        "mean": 0.112994,
+        "low": 0.007467,
+        "high": 0.218522,
+        "hw_game": 0.074987,
+        "hw_cluster": 0.105527,
+        "wider": "cluster"
+      },
+      "full_minus_placebo_95": {
+        "n_games": 59,
+        "n_clusters": 21,
+        "level": 0.95,
+        "mean": 0.101695,
+        "low": -0.015883,
+        "high": 0.219273,
+        "hw_game": 0.081063,
+        "hw_cluster": 0.117578,
+        "wider": "cluster"
+      },
+      "PROC_975": {
+        "n_games": 59,
+        "n_clusters": 21,
+        "level": 0.975,
+        "mean": 0.022599,
+        "low": -0.03261,
+        "high": 0.077808,
+        "hw_game": 0.055209,
+        "hw_cluster": 0.054861,
+        "wider": "game"
+      },
+      "PLACE_975": {
+        "n_games": 59,
+        "n_clusters": 21,
+        "level": 0.975,
+        "mean": 0.016949,
+        "low": -0.052524,
+        "high": 0.086422,
+        "hw_game": 0.06536,
+        "hw_cluster": 0.069473,
+        "wider": "cluster"
+      },
+      "DOM_975": {
+        "n_games": 59,
+        "n_clusters": 21,
+        "level": 0.975,
+        "mean": 0.00565,
+        "low": -0.084153,
+        "high": 0.095452,
+        "hw_game": 0.079739,
+        "hw_cluster": 0.089803,
+        "wider": "cluster"
+      },
+      "full_minus_skeleton_95": {
+        "n_games": 59,
+        "n_clusters": 21,
+        "level": 0.95,
+        "mean": 0.079096,
+        "low": -0.030372,
+        "high": 0.188564,
+        "hw_game": 0.072748,
+        "hw_cluster": 0.109468,
+        "wider": "cluster"
+      },
+      "stale_minus_masked_95": {
+        "n_games": 59,
+        "n_clusters": 21,
+        "level": 0.95,
+        "mean": -0.073446,
+        "low": -0.157977,
+        "high": 0.011084,
+        "hw_game": 0.066642,
+        "hw_cluster": 0.08453,
+        "wider": "cluster"
+      }
+    }
+  },
+  "clustering_checks_20": {
+    "PROC_975": {
+      "family_47": {
+        "n_games": 134,
+        "n_clusters": 47,
+        "level": 0.975,
+        "mean": 0.104478,
+        "low": 0.047068,
+        "high": 0.161887,
+        "hw_game": 0.046965,
+        "hw_cluster": 0.05741,
+        "wider": "cluster"
+      },
+      "source_component_20": {
+        "n_games": 134,
+        "n_clusters": 20,
+        "level": 0.975,
+        "mean": 0.104478,
+        "low": 0.018415,
+        "high": 0.19054,
+        "hw_game": 0.046965,
+        "hw_cluster": 0.086063,
+        "wider": "cluster"
+      },
+      "room_4": {
+        "n_games": 134,
+        "n_clusters": 4,
+        "level": 0.975,
+        "mean": 0.104478,
+        "low": -0.040938,
+        "high": 0.249893,
+        "hw_game": 0.046965,
+        "hw_cluster": 0.145415,
+        "wider": "cluster"
+      }
+    },
+    "PLACE_975": {
+      "family_47": {
+        "n_games": 134,
+        "n_clusters": 47,
+        "level": 0.975,
+        "mean": 0.064677,
+        "low": -0.014445,
+        "high": 0.143798,
+        "hw_game": 0.062768,
+        "hw_cluster": 0.079122,
+        "wider": "cluster"
+      },
+      "source_component_20": {
+        "n_games": 134,
+        "n_clusters": 20,
+        "level": 0.975,
+        "mean": 0.064677,
+        "low": -0.051022,
+        "high": 0.180375,
+        "hw_game": 0.062768,
+        "hw_cluster": 0.115698,
+        "wider": "cluster"
+      },
+      "room_4": {
+        "n_games": 134,
+        "n_clusters": 4,
+        "level": 0.975,
+        "mean": 0.064677,
+        "low": -0.090069,
+        "high": 0.219422,
+        "hw_game": 0.062768,
+        "hw_cluster": 0.154745,
+        "wider": "cluster"
+      }
+    },
+    "DOM_975": {
+      "family_47": {
+        "n_games": 134,
+        "n_clusters": 47,
+        "level": 0.975,
+        "mean": 0.039801,
+        "low": -0.061036,
+        "high": 0.140638,
+        "hw_game": 0.078045,
+        "hw_cluster": 0.100837,
+        "wider": "cluster"
+      },
+      "source_component_20": {
+        "n_games": 134,
+        "n_clusters": 20,
+        "level": 0.975,
+        "mean": 0.039801,
+        "low": -0.090539,
+        "high": 0.170141,
+        "hw_game": 0.078045,
+        "hw_cluster": 0.13034,
+        "wider": "cluster"
+      },
+      "room_4": {
+        "n_games": 134,
+        "n_clusters": 4,
+        "level": 0.975,
+        "mean": 0.039801,
+        "low": -0.038244,
+        "high": 0.117846,
+        "hw_game": 0.078045,
+        "hw_cluster": 0.066234,
+        "wider": "game"
+      }
+    },
+    "full_minus_none_95": {
+      "family_47": {
+        "n_games": 134,
+        "n_clusters": 47,
+        "level": 0.95,
+        "mean": 0.266169,
+        "low": 0.173865,
+        "high": 0.358474,
+        "hw_game": 0.067997,
+        "hw_cluster": 0.092305,
+        "wider": "cluster"
+      },
+      "source_component_20": {
+        "n_games": 134,
+        "n_clusters": 20,
+        "level": 0.95,
+        "mean": 0.266169,
+        "low": 0.11313,
+        "high": 0.419208,
+        "hw_game": 0.067997,
+        "hw_cluster": 0.153039,
+        "wider": "cluster"
+      },
+      "room_4": {
+        "n_games": 134,
+        "n_clusters": 4,
+        "level": 0.95,
+        "mean": 0.266169,
+        "low": -0.012112,
+        "high": 0.544451,
+        "hw_game": 0.067997,
+        "hw_cluster": 0.278282,
+        "wider": "cluster"
+      }
+    },
+    "full_minus_placebo_95": {
+      "family_47": {
+        "n_games": 134,
+        "n_clusters": 47,
+        "level": 0.95,
+        "mean": 0.248756,
+        "low": 0.152077,
+        "high": 0.345436,
+        "hw_game": 0.068322,
+        "hw_cluster": 0.096679,
+        "wider": "cluster"
+      },
+      "source_component_20": {
+        "n_games": 134,
+        "n_clusters": 20,
+        "level": 0.95,
+        "mean": 0.248756,
+        "low": 0.089759,
+        "high": 0.407753,
+        "hw_game": 0.068322,
+        "hw_cluster": 0.158997,
+        "wider": "cluster"
+      },
+      "room_4": {
+        "n_games": 134,
+        "n_clusters": 4,
+        "level": 0.95,
+        "mean": 0.248756,
+        "low": -0.031455,
+        "high": 0.528967,
+        "hw_game": 0.068322,
+        "hw_cluster": 0.280211,
+        "wider": "cluster"
+      }
+    },
+    "full_minus_skeleton_95": {
+      "family_47": {
+        "n_games": 134,
+        "n_clusters": 47,
+        "level": 0.95,
+        "mean": 0.231343,
+        "low": 0.138197,
+        "high": 0.32449,
+        "hw_game": 0.065976,
+        "hw_cluster": 0.093146,
+        "wider": "cluster"
+      },
+      "source_component_20": {
+        "n_games": 134,
+        "n_clusters": 20,
+        "level": 0.95,
+        "mean": 0.231343,
+        "low": 0.086741,
+        "high": 0.375945,
+        "hw_game": 0.065976,
+        "hw_cluster": 0.144602,
+        "wider": "cluster"
+      },
+      "room_4": {
+        "n_games": 134,
+        "n_clusters": 4,
+        "level": 0.95,
+        "mean": 0.231343,
+        "low": -0.07094,
+        "high": 0.533627,
+        "hw_game": 0.065976,
+        "hw_cluster": 0.302284,
+        "wider": "cluster"
+      }
+    },
+    "stale_minus_masked_95": {
+      "family_47": {
+        "n_games": 134,
+        "n_clusters": 47,
+        "level": 0.95,
+        "mean": -0.097015,
+        "low": -0.171789,
+        "high": -0.022241,
+        "hw_game": 0.055799,
+        "hw_cluster": 0.074774,
+        "wider": "cluster"
+      },
+      "source_component_20": {
+        "n_games": 134,
+        "n_clusters": 20,
+        "level": 0.95,
+        "mean": -0.097015,
+        "low": -0.161943,
+        "high": -0.032087,
+        "hw_game": 0.055799,
+        "hw_cluster": 0.064928,
+        "wider": "cluster"
+      },
+      "room_4": {
+        "n_games": 134,
+        "n_clusters": 4,
+        "level": 0.95,
+        "mean": -0.097015,
+        "low": -0.152814,
+        "high": -0.041216,
+        "hw_game": 0.055799,
+        "hw_cluster": 0.034999,
+        "wider": "game"
+      }
+    }
+  },
+  "uncarried_pp2_pp3_20": {
+    "full_minus_none_95": {
+      "n_games": 134,
+      "n_clusters": 47,
+      "level": 0.95,
+      "mean": 0.268657,
+      "low": 0.17878,
+      "high": 0.358534,
+      "hw_game": 0.071562,
+      "hw_cluster": 0.089877,
+      "wider": "cluster"
+    },
+    "PROC_975": {
+      "n_games": 134,
+      "n_clusters": 47,
+      "level": 0.975,
+      "mean": 0.115672,
+      "low": 0.049599,
+      "high": 0.181744,
+      "hw_game": 0.053586,
+      "hw_cluster": 0.066073,
+      "wider": "cluster"
+    },
+    "PLACE_975": {
+      "n_games": 134,
+      "n_clusters": 47,
+      "level": 0.975,
+      "mean": 0.074627,
+      "low": -0.002943,
+      "high": 0.152196,
+      "hw_game": 0.064113,
+      "hw_cluster": 0.077569,
+      "wider": "cluster"
+    },
+    "DOM_975": {
+      "n_games": 134,
+      "n_clusters": 47,
+      "level": 0.975,
+      "mean": 0.041045,
+      "low": -0.06636,
+      "high": 0.148449,
+      "hw_game": 0.084097,
+      "hw_cluster": 0.107405,
+      "wider": "cluster"
+    }
+  },
+  "odd_win_sensitivity_20": {
+    "odd_win_games": [
+      "valid_unseen/pick_clean_then_place_in_recep-Pan-None-CounterTop-10/trial_T20190908_032543_712058",
+      "valid_unseen/pick_cool_then_place_in_recep-Mug-None-CoffeeMachine-10/trial_T20190907_183853_958104",
+      "valid_unseen/pick_cool_then_place_in_recep-Pan-None-CounterTop-10/trial_T20190908_114622_738670"
+    ],
+    "odd_wins_counted_as_lost_PROC_975": {
+      "n_games": 134,
+      "n_clusters": 47,
+      "level": 0.975,
+      "mean": 0.109453,
+      "low": 0.050811,
+      "high": 0.168095,
+      "hw_game": 0.047882,
+      "hw_cluster": 0.058642,
+      "wider": "cluster"
+    },
+    "odd_wins_counted_as_lost_PLACE_975": {
+      "n_games": 134,
+      "n_clusters": 47,
+      "level": 0.975,
+      "mean": 0.049751,
+      "low": -0.013748,
+      "high": 0.11325,
+      "hw_game": 0.063291,
+      "hw_cluster": 0.063499,
+      "wider": "cluster"
+    },
+    "excluding_odd_games_PROC_975": {
+      "n_games": 131,
+      "n_clusters": 47,
+      "level": 0.975,
+      "mean": 0.10687,
+      "low": 0.048403,
+      "high": 0.165338,
+      "hw_game": 0.047952,
+      "hw_cluster": 0.058467,
+      "wider": "cluster"
+    }
+  },
+  "proc_family_signflip_p": 5e-05,
+  "package_check": {
+    "returncode": 0,
+    "last_line": "all numbers match"
+  }
+}
