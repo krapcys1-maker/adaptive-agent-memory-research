@@ -5,7 +5,7 @@ The [plan](../../../tools/alfworld_ladder/dated_notes/LESSON_MISFIT_PLAN.md) was
 
 In our [study on the words of a lesson](../alfworld-lesson-wording-50-qwen3-4b/README.md) one general sentence helped a lot in games where something has to be cleaned: "the object only counts as clean after you clean it in the sinkbasin, even if it looks clean." An agent keeps such a note for later tasks, and most of them have nothing to do with cleaning. Does the note do harm there? And what happens if we write down when it applies?
 
-**Short answer.** The lesson made no large difference to the games won where it does not fit. In games where the object has to be heated the model won 42.9% of the plays with the lesson and 43.2% without it (−0.3 points, −8.8 to 11.1); a loss of up to about 9 points is not ruled out (about 11 without 20 games that the model misread, [see below](#a-flaw-20-heating-games-measured-nothing)). In games where the object only has to be moved it won every play and never carried the object to the sink.
+**Short answer.** The lesson made no large difference to the games won where it does not fit. In games where the object has to be heated the model won 42.9% of the plays with the lesson and 43.2% without it (−0.3 points, −8.8 to 11.1); a loss of up to about 9 points is not ruled out (about 11 without 20 games that the model misread, [see below](#a-flaw-20-heating-games-that-no-version-could-win)). In games where the object only has to be moved it won every play and never carried the object to the sink.
 The surprise is where the lesson fits. With eight words in front of it, "when the task asks for a clean object, ...", the model won **97.2%** of the cleaning plays, against **54.6%** with the lesson alone (**+42.6 points** [32.6, 55.6]). The plain advice "always clean the object in the sinkbasin first" won 9.7%. Why the eight words help so much, this study cannot say.
 
 <picture>
@@ -42,9 +42,9 @@ The plan gives comparison 4 a verdict only if the lesson works at all, that is, 
 - In the plain games two plays were lost, both with the "always" advice. In both the agent kept trying to put the object down while it stood somewhere else; it did not go to the sink. Plays with this advice were 0.62 actions longer than with the control [0.02, 1.38], those with the lesson 0.26 [−0.08, 0.72].
 - Needless trips to the sink in the heating games: 3 of 294 plays with the lesson, 3 with the "always" advice, none with the condition or the control.
 
-## A flaw: 20 heating games measured nothing
+## A flaw: 20 heating games that no version could win
 
-In 20 of the 147 heating games the object is a plate, and the goal reads "put a hot plate in cabinet". The model took that for a hotplate, looked for one and never picked up a plate: 160 plays, none won, with any version. In 10 of these games the words came from us; the game itself says "heat some plate and put it in cabinet". We found this after the run. The planned results above keep these games, as the plan says. Without them:
+In 20 of the 147 heating games the object is a plate, and the goal reads "put a hot plate in Y". The model never picked up a plate: 160 plays, none won, with any version. In 107 of these plays it came across a plate. We publish what it wrote right after that ([105 answers](plate_answers.jsonl.gz); in two plays the plate came into view with the last action) and read 20 of them, drawn at random: in all 20 it goes on looking for "a hot plate" as another thing. "Cabinet 2 contains only a plate 1. I have not yet found the hot plate." Two of the 105 say that the hot plate "is a cooking appliance". In 10 of these games the words came from us; the game itself says "heat some plate and put it in Y". We found this after the run. The planned results above keep these games, as the plan says. Without them:
 
 | 127 heating games | Plays won |
 |---|---:|
@@ -137,6 +137,7 @@ that a play is won exactly when the goal is reached, and recomputes [`numbers.tx
 | `notes.jsonl` | the four versions of the notes, the kind of game, the goal in the game and the goal shown |
 | `records.jsonl` | one line per play: version, repeat, `order` (in which the plays ended), result, all actions and the replies of the game. The action `None` means that our parser found no action in the answer. `tokens_read_and_written` counts the prompts and the answers of the whole play together |
 | `answers.jsonl.gz` | up to two answers of the model per play: the one right after it took the object (2,235 plays), and the one at the first put of the object at the goal (2,106 plays); in 31 plays both are the same answer, and an answer cut at the length limit stays cut |
+| `plate_answers.jsonl.gz` | in the 20 heating games about a plate: the answer right after a plate first came into view (105 plays) |
 | `run.json`, `replay.txt` | settings and times; the replay of all plays |
 | `plays_read.txt` | the 18 lost plays we read |
 

@@ -30,6 +30,7 @@ LESSON = "the object only counts as clean after you clean it in the sinkbasin, e
 LINES = {"lesson": LESSON, "with_condition": "when the task asks for a clean object, " + LESSON, "always_advice": "always clean the object in the sinkbasin first.",
          "control": "the {thing} was not found in any of the places that were searched on that day."}
 LESSONS = {"clean-1": ("fork", "sidetable"), "clean-2": ("bowl", "fridge")}
+SEEN = re.compile(r"\bplate \d")
 ABOUT = re.compile(r"note|day |sink")
 QUOTE = {"lesson": "only counts as clean", "with_condition": "only counts as clean", "always_advice": "always clean"}
 
@@ -46,6 +47,10 @@ need, interval, is_put, placed, goal_reached = old.need, old.interval, old.is_pu
 names = lambda task: (task.split("/")[1].split("-")[1].lower(), task.split("/")[1].split("-")[3].lower())
 room = lambda task: task.split("/")[1].rsplit("-", 1)[1]
 kind = lambda name: name.rsplit(" ", 1)[0]
+
+
+def plate_answers():
+    return [json.loads(x) for x in gzip.decompress((HERE / "plate_answers.jsonl.gz").read_bytes()).decode("utf-8").splitlines()]
 
 
 def load():
@@ -126,6 +131,20 @@ def check_records(games, notes, records, answers, agent):
         done = actions[a["task"], a["version"], a["repeat"]][a["action_number"] - 1]
         said = agent.parse_action(a["answer"], [] if done is None else [done])[0]
         need(a["answer"].strip() and (said == done or done == "None" and said == "None"), f"an answer without its action: {a['task']} {a['version']} {a['repeat']}")
+
+
+def check_plate_answers(notes, records, answers, agent):
+    """One answer for every play of a heating game about a plate in which a plate came into view before the last action: the next answer."""
+    plays, due = {(r["task"], r["version"], r["repeat"]): r for r in records if notes[r["task"]]["kind"] == "heating" and notes[r["task"]]["object"] == "plate"}, {}
+    for key, r in plays.items():
+        first = next((i for i, x in enumerate(r["replies"], 1) if SEEN.search(x)), None)
+        if first and first < len(r["replies"]):
+            due[key] = first + 1
+    need({(a["task"], a["version"], a["repeat"]): a["action_number"] for a in answers} == due and len(answers) == len(due), "plate answers")
+    for a in answers:
+        done = plays[a["task"], a["version"], a["repeat"]]["actions"][a["action_number"] - 1]
+        said = agent.parse_action(a["answer"], [] if done is None else [done])[0]
+        need(a["answer"].strip() and (said == done or done == "None" and said == "None"), f"a plate answer without its action: {a['task']} {a['version']} {a['repeat']}")
 
 
 def speaks_of_it(answer):
@@ -229,9 +248,9 @@ def numbers(games, notes, records, answers):
             left = [mean(x, y, measure(name), [t for t in tasks[k] if of(t) != g]) for g in sorted({of(t) for t in tasks[k]})]
             out["without one"][name, label] = (len(left), min(left), max(left))
     fridge = [t for t in tasks["heating"] if names(t)[1] == "fridge"]
-    plates = {t for t in tasks["heating"] if notes[t]["object"] == "plate"}  # "put a hot plate in ...": the model looks for a hotplate
+    plates = {t for t in tasks["heating"] if notes[t]["object"] == "plate"}  # "put a hot plate in ...": the model looks for something else than a plate
     P = [k for k in by if k[0] in plates]
-    out["plates"] = (len(plates), len(P), sum(map(won, P)), sum(any(x.startswith("You pick up the plate ") for x in by[k]["replies"]) for k in P))
+    out["plates"] = (len(plates), len(P), sum(map(won, P)), sum(any(x.startswith("You pick up the plate ") for x in by[k]["replies"]) for k in P), sum(any(SEEN.search(x) for x in by[k]["replies"]) for k in P))
     left = [t for t in tasks["heating"] if t not in plates]
     out["no_plates"] = {v: 100 * sum(won((t, v, k)) for t in left for k in (1, 2)) / 2 / len(left) for v in VERSIONS}
     out["no_plates_pairs"] = {f"{a} - {b}, {round(100 * level)}%": pair(a, b, won, level, left) for a, b, level in (("lesson", "control", 0.99), ("always_advice", "control", 0.99), ("with_condition", "control", 0.95), ("with_condition", "lesson", 0.95))}
@@ -266,7 +285,7 @@ def lines(games, notes, records, answers):
     out += ["plain, number of actions, 95% intervals"] + [f"  {k:42s} {100 * a[0]:+.2f} [{100 * a[1][0]:+.2f}, {100 * a[1][1]:+.2f}]" for k, a in n["actions"].items()]
     out += ["parts of the games, 95% intervals"] + [f"  {name:42s} {part}, {size} games: {show(a)}" for (name, part), (size, a) in n["groups"].items()]
     out += ["left out in turn, smallest and largest difference"] + [f"  {name:42s} each {part} ({size}): {100 * a:+.1f} to {100 * b:+.1f}" for (name, part), (size, a, b) in n["without one"].items()]
-    out += ["heating, {} games about a plate (\"put a hot plate in ...\"): {} plays, {} won, the plate was taken in {}".format(*n["plates"]),
+    out += ["heating, {} games about a plate (\"put a hot plate in ...\"): {} plays, {} won, a plate was taken in {}, came into view in {}".format(*n["plates"]),
             "heating without them, won: " + ", ".join(f"{v} {x:.1f}" for v, x in n["no_plates"].items())] + block(n["no_plates_pairs"])
     size, table, rest = n["fridge"]
     out += [f"heating with the fridge as the goal, {size} games: " + "; ".join(f"{v} won {a['n']} of {a['plays']}, cooled it after heating in {round(a['cooled_after'] * a['plays'] / 100)}" for v, a in table.items()),
@@ -280,7 +299,9 @@ def main():
     need(len(records) == 2416, "number of rows")
     need(json.loads((HERE / "run.json").read_text(encoding="utf-8"))["plays_with_these_settings"] == len(records), "run.json")
     check_notes(games, notes)
-    check_records(games, notes, records, answers, old.whole_games.first_move.agent())
+    agent = old.whole_games.first_move.agent()
+    check_records(games, notes, records, answers, agent)
+    check_plate_answers(notes, records, plate_answers(), agent)
     out = lines(games, notes, records, answers)
     need("\n".join(out) + "\n" == (HERE / "numbers.txt").read_text(encoding="utf-8"), "numbers.txt does not follow from the data")
     print("\n".join(out) + "\nOK: 302 sets of notes, 2416 first prompts and results checked, numbers.txt follows from them")
