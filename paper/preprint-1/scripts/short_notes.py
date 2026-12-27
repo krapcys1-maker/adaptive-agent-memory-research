@@ -217,7 +217,7 @@ def lesson_misfit(be):
     once = {g["task"] for g in map(json.loads, (ROOT / MISFIT / "games.jsonl").read_text(encoding="utf-8").splitlines()) if not m.two_places(g["task"], g)}
     for key, kind, a, b, level, start in (("heat/lesson", "heating", "lesson", "control", .99, "| 1. heating, won: lesson - control | "), ("heat/always", "heating", "always_advice", "control", .99, "| 3. heating, won: always advice - control | "),
                                           ("clean/condition", "cleaning", "with_condition", "lesson", .99, "| 4. cleaning, won: lesson with its condition - lesson | "), ("clean/always", "cleaning", "lesson", "always_advice", .99, "| 5. cleaning, won: lesson - always advice | "),
-                                          ("clean/lesson-control", "cleaning", "lesson", "control", .95, "more than 15 points in the cleaning games. It does: by "), ("heat/condition-control", "heating", "with_condition", "control", .95, None)):
+                                          ("clean/lesson-control", "cleaning", "lesson", "control", .95, "the lower end of the 95% interval is above 15 points. It does: by "), ("heat/condition-control", "heating", "with_condition", "control", .95, None)):
         diff = {}
         for r in rows:
             if r["version"] in (a, b) and notes[r["task"]]["kind"] == kind:
