@@ -1,0 +1,58 @@
+whole_note       won 75.8 (273 of 360; by repeat 72, 63, 72, 66) | took the object  99.4, went to the fridge with it 85.8, cooled it 85.0, first put at the goal: cooled 63.9, uncooled 31.4, never 4.7, took the object of the lesson 0.8
+with_the_task    won 69.2 (249 of 360; by repeat 66, 62, 63, 58) | took the object  99.7, went to the fridge with it 80.3, cooled it 79.4, first put at the goal: cooled 55.3, uncooled 38.9, never 5.8, took the object of the lesson 0.6
+with_the_game    won 70.8 (255 of 360; by repeat 67, 65, 63, 60) | took the object 100.0, went to the fridge with it 81.9, cooled it 81.1, first put at the goal: cooled 60.0, uncooled 36.4, never 3.6, took the object of the lesson 0.0
+labelled_advice  won 61.1 (220 of 360; by repeat 55, 58, 55, 52) | took the object  99.7, went to the fridge with it 71.7, cooled it 71.4, first put at the goal: cooled 49.4, uncooled 46.9, never 3.6, took the object of the lesson 0.0
+bare_advice      won 60.8 (219 of 360; by repeat 53, 59, 54, 53) | took the object 100.0, went to the fridge with it 70.0, cooled it 69.2, first put at the goal: cooled 50.0, uncooled 45.8, never 4.2, took the object of the lesson 0.6
+control          won 12.8 (46 of 360; by repeat 9, 14, 12, 11) | took the object 100.0, went to the fridge with it 19.2, cooled it 18.3, first put at the goal: cooled 10.3, uncooled 87.2, never 2.5, took the object of the lesson 0.0
+do the parts work only together, 95% interval:  -3.1 [-11.4, +4.8], 60 games differ: not found
+planned, 98.33% intervals
+  the task line                     +6.5 [+0.3, +12.9], 64 games differ: more
+  the sentence about another game   +8.2 [+3.3, +13.2], 60 games differ: more
+  the word "Note:"                  +0.3 [-8.9, +9.3], 55 games differ: no large difference
+all pairs, 95% intervals
+  whole_note - with_the_task        +6.7 [+1.2, +12.4], 43 games differ
+  whole_note - with_the_game        +5.0 [-1.6, +11.4], 36 games differ
+  whole_note - labelled_advice     +14.7 [+7.5, +21.9], 53 games differ
+  whole_note - bare_advice         +15.0 [+6.8, +22.7], 53 games differ
+  whole_note - control             +63.1 [+56.1, +70.0], 84 games differ
+  with_the_task - with_the_game     -1.7 [-7.7, +4.2], 48 games differ
+  with_the_task - labelled_advice   +8.1 [+1.1, +15.0], 53 games differ
+  with_the_task - bare_advice       +8.3 [+0.8, +16.3], 54 games differ
+  with_the_task - control          +56.4 [+49.7, +62.8], 81 games differ
+  with_the_game - labelled_advice   +9.7 [+3.6, +16.1], 51 games differ
+  with_the_game - bare_advice      +10.0 [+3.9, +16.1], 47 games differ
+  with_the_game - control          +58.1 [+50.8, +65.3], 79 games differ
+  labelled_advice - bare_advice     +0.3 [-7.2, +7.5], 55 games differ
+  labelled_advice - control        +48.3 [+41.7, +55.0], 75 games differ
+  bare_advice - control            +48.1 [+40.2, +56.2], 71 games differ
+cooled when it was first put at the goal, 95% intervals
+  the task line                     +4.9 [+0.4, +9.4], 59 games differ
+  the sentence about another game   +9.6 [+6.2, +13.1], 56 games differ
+  the word "Note:"                  -0.6 [-6.1, +5.0], 41 games differ
+only the 81 games with one starting place, 98.33% intervals
+  the task line                     +6.5 [-1.0, +13.1], 56 games differ
+  the sentence about another game   +8.0 [+2.9, +13.3], 53 games differ
+  the word "Note:"                  +1.2 [-8.0, +10.2], 47 games differ
+  whole_note - bare_advice, 95%: +15.7 [+7.3, +23.8], 49 games differ
+only wins that end with putting the object down, 98.33% intervals
+  the task line                     +5.7 [-0.6, +11.9], 63 games differ
+  the sentence about another game   +8.2 [+3.3, +13.1], 59 games differ
+  the word "Note:"                  +0.8 [-7.8, +8.7], 52 games differ
+  whole_note - bare_advice, 95%: +14.7 [+6.8, +22.2], 54 games differ
+lesson cool-1, 52 games, won: whole_note 86.5, with_the_task 76.9, with_the_game 78.4, labelled_advice 65.4, bare_advice 66.8, control 13.5; 95% intervals
+  the task line                     +9.9 [+2.5, +17.3], 35 games differ
+  the sentence about another game  +11.3 [+5.5, +17.1], 35 games differ
+  the word "Note:"                  -1.4 [-10.6, +8.2], 30 games differ
+lesson cool-2, 38 games, won: whole_note 61.2, with_the_task 58.6, with_the_game 60.5, labelled_advice 55.3, bare_advice 52.6, control 11.8; 95% intervals
+  the task line                     +2.0 [-5.9, +9.2], 29 games differ
+  the sentence about another game   +3.9 [-1.0, +9.2], 25 games differ
+  the word "Note:"                  +2.6 [-9.2, +13.4], 25 games differ
+each room left out in turn (24), smallest and largest difference: the task line +5.3 to +7.5; the sentence about another game +7.5 to +9.4; the word "Note:" -1.9 to +1.5
+each kind of object left out in turn (13), smallest and largest difference: the task line +4.5 to +7.8; the sentence about another game +6.8 to +9.2; the word "Note:" -1.5 to +2.3
+right after taking the object
+  whole_note       358 answers: 203 go straight to the fridge, 181 have the words "always cool", 0 speak of the other game
+  with_the_task    359 answers: 179 go straight to the fridge, 118 have the words "always cool", 0 speak of the other game
+  with_the_game    360 answers: 201 go straight to the fridge, 229 have the words "always cool", 0 speak of the other game
+  labelled_advice  359 answers: 159 go straight to the fridge, 210 have the words "always cool", 0 speak of the other game
+  bare_advice      359 answers: 158 go straight to the fridge, 226 have the words "always cool", 0 speak of the other game
+  control          360 answers: 15 go straight to the fridge, 0 have the words "always cool", 0 speak of the other game
