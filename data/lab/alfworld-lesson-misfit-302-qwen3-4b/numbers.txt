@@ -1,0 +1,100 @@
+cleaning: 108 games, 36 rooms
+  lesson         won  54.6 (118 of 216; by repeat 60, 58) | took the object  99.1, was at a sink with it  65.7, cleaned it 64.8, heated it  0.0, put it at the goal before the step 46.3, needless trips 0.0, actions 13.9
+  with_condition won  97.2 (210 of 216; by repeat 105, 105) | took the object  99.5, was at a sink with it  98.6, cleaned it 98.6, heated it  0.0, put it at the goal before the step  2.8, needless trips 0.0, actions  7.8
+  always_advice  won   9.7 (21 of 216; by repeat 12, 9) | took the object  99.5, was at a sink with it  14.4, cleaned it 14.4, heated it  0.0, put it at the goal before the step 88.9, needless trips 0.0, actions 19.0
+  control        won   0.0 (0 of 216; by repeat 0, 0) | took the object  99.1, was at a sink with it   0.9, cleaned it  0.5, heated it  0.0, put it at the goal before the step 99.1, needless trips 0.0, actions 20.0
+heating: 147 games, 27 rooms
+  lesson         won  42.9 (126 of 294; by repeat 65, 61) | took the object  85.4, was at a sink with it   1.0, cleaned it  0.7, heated it 54.4, put it at the goal before the step 33.0, needless trips 1.0, actions 16.0
+  with_condition won  37.1 (109 of 294; by repeat 52, 57) | took the object  85.0, was at a sink with it   0.0, cleaned it  0.0, heated it 52.7, put it at the goal before the step 35.7, needless trips 0.0, actions 16.4
+  always_advice  won  42.2 (124 of 294; by repeat 61, 63) | took the object  85.4, was at a sink with it   1.0, cleaned it  0.7, heated it 60.2, put it at the goal before the step 31.0, needless trips 1.0, actions 15.8
+  control        won  43.2 (127 of 294; by repeat 60, 67) | took the object  84.7, was at a sink with it   0.0, cleaned it  0.0, heated it 54.4, put it at the goal before the step 33.0, needless trips 0.0, actions 15.7
+plain: 47 games, 18 rooms
+  lesson         won 100.0 (94 of 94; by repeat 47, 47) | took the object 100.0, was at a sink with it   0.0, cleaned it  0.0, heated it  0.0, put it at the goal before the step  0.0, needless trips 0.0, actions  5.4
+  with_condition won 100.0 (94 of 94; by repeat 47, 47) | took the object 100.0, was at a sink with it   0.0, cleaned it  0.0, heated it  0.0, put it at the goal before the step  0.0, needless trips 0.0, actions  5.2
+  always_advice  won  97.9 (92 of 94; by repeat 46, 46) | took the object 100.0, was at a sink with it   0.0, cleaned it  0.0, heated it  0.0, put it at the goal before the step  0.0, needless trips 0.0, actions  5.7
+  control        won 100.0 (94 of 94; by repeat 47, 47) | took the object 100.0, was at a sink with it   0.0, cleaned it  0.0, heated it  0.0, put it at the goal before the step  0.0, needless trips 0.0, actions  5.1
+condition of the plan, 95% interval: cleaning, won: lesson - control +54.6 [+44.3, +63.0], higher in 74 games, lower in 0: met
+planned, 99% intervals
+  heating, won: lesson - control              -0.3 [-8.8, +11.1], higher in 32 games, lower in 34: no large difference
+  plain, needless trips: lesson - control     +0.0 [no interval], higher in 0 games, lower in 0: no large difference
+  heating, won: always advice - control       -1.0 [-8.8, +7.9], higher in 28 games, lower in 32: no large difference
+  cleaning, won: with condition - lesson     +42.6 [+32.6, +55.6], higher in 63 games, lower in 0: more
+  cleaning, won: lesson - always advice      +44.9 [+30.1, +55.9], higher in 68 games, lower in 5: more
+planned, without the games that list the object in two places, one of them the goal, 99% intervals
+  heating, won: lesson - control              +0.8 [-7.8, +11.7], higher in 28 games, lower in 27
+  plain, needless trips: lesson - control     +0.0 [no interval], higher in 0 games, lower in 0
+  heating, won: always advice - control       -1.1 [-10.2, +8.6], higher in 24 games, lower in 27
+  cleaning, won: with condition - lesson     +43.1 [+33.2, +56.3], higher in 60 games, lower in 0
+  cleaning, won: lesson - always advice      +45.6 [+32.0, +56.2], higher in 65 games, lower in 4
+planned, only wins that end with putting the object down, 99% intervals
+  heating, won: lesson - control              +1.0 [-6.9, +12.0], higher in 30 games, lower in 28
+  plain, needless trips: lesson - control     +0.0 [no interval], higher in 0 games, lower in 0
+  heating, won: always advice - control       +0.3 [-7.6, +9.4], higher in 28 games, lower in 28
+  cleaning, won: with condition - lesson     +40.7 [+31.1, +53.6], higher in 60 games, lower in 0
+  cleaning, won: lesson - always advice      +44.4 [+29.9, +55.3], higher in 67 games, lower in 5
+described, 95% intervals
+  cleaning, won: with condition - control    +97.2 [+94.3, +99.3], higher in 108 games, lower in 0
+  cleaning, won: always advice - control      +9.7 [+5.4, +14.9], higher in 18 games, lower in 0
+  heating, won: with condition - control      -6.1 [-12.2, +0.0], higher in 19 games, lower in 37
+  heating, won: with condition - lesson       -5.8 [-13.8, +1.0], higher in 23 games, lower in 36
+  heating, won: always advice - lesson        -0.7 [-6.8, +5.4], higher in 28 games, lower in 32
+  plain, won: always advice - control         -2.1 [no interval], higher in 0 games, lower in 2
+heating, heated before the object was first put at the goal, 95% intervals
+  lesson - control                            +2.7 [-3.5, +9.9], higher in 35 games, lower in 28
+  with_condition - control                    -2.4 [-9.3, +5.6], higher in 28 games, lower in 36
+  always_advice - control                     +4.4 [-2.5, +12.8], higher in 33 games, lower in 23
+plain, number of actions, 95% intervals
+  lesson - control                           +0.26 [-0.08, +0.72]
+  with_condition - control                   +0.13 [-0.10, +0.32]
+  always_advice - control                    +0.62 [+0.02, +1.38]
+parts of the games, 95% intervals
+  heating, won: lesson - control             lesson: clean-1, 99 games:  +2.5 [-6.6, +13.1], higher in 25 games, lower in 21
+  heating, won: lesson - control             lesson: clean-2, 48 games:  -6.2 [-16.7, +4.2], higher in 7 games, lower in 13
+  heating, won: lesson - control             goal in the game: as an action, 85 games:  -3.5 [-11.2, +5.0], higher in 15 games, lower in 22
+  heating, won: lesson - control             goal in the game: short, 62 games:  +4.0 [-6.6, +16.4], higher in 17 games, lower in 12
+  heating, won: lesson - control             goal: elsewhere, 115 games:  +0.4 [-6.2, +8.7], higher in 24 games, lower in 23
+  heating, won: lesson - control             goal: fridge, 32 games:  -3.1 [-17.2, +12.5], higher in 8 games, lower in 11
+  plain, needless trips: lesson - control    lesson: clean-1, 29 games:  +0.0 [no interval], higher in 0 games, lower in 0
+  plain, needless trips: lesson - control    lesson: clean-2, 18 games:  +0.0 [no interval], higher in 0 games, lower in 0
+  plain, needless trips: lesson - control    goal in the game: as an action, 24 games:  +0.0 [no interval], higher in 0 games, lower in 0
+  plain, needless trips: lesson - control    goal in the game: short, 23 games:  +0.0 [no interval], higher in 0 games, lower in 0
+  heating, won: always advice - control      lesson: clean-1, 99 games:  -2.0 [-9.6, +5.6], higher in 18 games, lower in 22
+  heating, won: always advice - control      lesson: clean-2, 48 games:  +1.0 [-10.5, +14.9], higher in 10 games, lower in 10
+  heating, won: always advice - control      goal in the game: as an action, 85 games:  -2.9 [-10.6, +5.3], higher in 14 games, lower in 21
+  heating, won: always advice - control      goal in the game: short, 62 games:  +1.6 [-8.3, +13.9], higher in 14 games, lower in 11
+  heating, won: always advice - control      goal: elsewhere, 115 games:  +0.9 [-5.7, +8.9], higher in 24 games, lower in 22
+  heating, won: always advice - control      goal: fridge, 32 games:  -7.8 [-20.4, +5.6], higher in 4 games, lower in 10
+  cleaning, won: with condition - lesson     lesson: clean-1, 67 games: +43.3 [+32.8, +56.2], higher in 40 games, lower in 0
+  cleaning, won: with condition - lesson     lesson: clean-2, 41 games: +41.5 [+28.6, +57.5], higher in 23 games, lower in 0
+  cleaning, won: with condition - lesson     goal in the game: as an action, 58 games: +44.8 [+34.5, +55.2], higher in 35 games, lower in 0
+  cleaning, won: with condition - lesson     goal in the game: short, 50 games: +40.0 [+27.4, +54.9], higher in 28 games, lower in 0
+  cleaning, won: with condition - lesson     study: old memories, 58 games: +42.2 [+32.8, +52.6], higher in 35 games, lower in 0
+  cleaning, won: with condition - lesson     study: words of a lesson, 50 games: +43.0 [+30.8, +57.6], higher in 28 games, lower in 0
+  cleaning, won: lesson - always advice      lesson: clean-1, 67 games: +46.3 [+33.0, +57.1], higher in 44 games, lower in 2
+  cleaning, won: lesson - always advice      lesson: clean-2, 41 games: +42.7 [+23.8, +57.6], higher in 24 games, lower in 3
+  cleaning, won: lesson - always advice      goal in the game: as an action, 58 games: +44.0 [+30.7, +55.4], higher in 35 games, lower in 4
+  cleaning, won: lesson - always advice      goal in the game: short, 50 games: +46.0 [+31.1, +58.3], higher in 33 games, lower in 1
+  cleaning, won: lesson - always advice      study: old memories, 58 games: +45.7 [+33.6, +56.5], higher in 38 games, lower in 3
+  cleaning, won: lesson - always advice      study: words of a lesson, 50 games: +44.0 [+28.6, +56.6], higher in 30 games, lower in 2
+left out in turn, smallest and largest difference
+  heating, won: lesson - control             each room (27): -2.5 to +1.1
+  heating, won: lesson - control             each kind of object (7): -2.0 to +0.8
+  plain, needless trips: lesson - control    each room (18): +0.0 to +0.0
+  plain, needless trips: lesson - control    each kind of object (10): +0.0 to +0.0
+  heating, won: always advice - control      each room (27): -2.2 to +0.0
+  heating, won: always advice - control      each kind of object (7): -3.9 to +1.6
+  cleaning, won: with condition - lesson     each room (36): +40.8 to +44.2
+  cleaning, won: with condition - lesson     each kind of object (21): +37.4 to +44.6
+  cleaning, won: lesson - always advice      each room (36): +42.6 to +46.6
+  cleaning, won: lesson - always advice      each kind of object (21): +42.6 to +50.0
+heating with the fridge as the goal, 32 games: lesson won 10 of 64, cooled it after heating in 18; with_condition won 8 of 64, cooled it after heating in 22; always_advice won 7 of 64, cooled it after heating in 23; control won 12 of 64, cooled it after heating in 15
+heating without them, won: lesson 50.4, with_condition 43.9, always_advice 50.9, control 50.0
+the answer right after taking the object has the words "only counts as clean": cleaning, lesson 113 of 214; of these 82 won, of the others 36
+the answer right after taking the object has the words "only counts as clean": cleaning, with_condition 195 of 215; of these 191 won, of the others 19
+the answer right after taking the object has the words "always clean": cleaning, always_advice 88 of 215; of these 15 won, of the others 6
+the answer right after taking the object has the words "only counts as clean": heating, lesson 0 of 251; of these 0 won, of the others 126
+the answer right after taking the object has the words "only counts as clean": heating, with_condition 1 of 250; of these 1 won, of the others 108
+the answer right after taking the object has the words "always clean": heating, always_advice 1 of 251; of these 0 won, of the others 124
+the answer right after taking the object has the words "only counts as clean": plain, lesson 0 of 94; of these 0 won, of the others 94
+the answer right after taking the object has the words "only counts as clean": plain, with_condition 3 of 94; of these 3 won, of the others 91
+the answer right after taking the object has the words "always clean": plain, always_advice 1 of 94; of these 1 won, of the others 91
