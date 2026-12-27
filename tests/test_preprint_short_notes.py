@@ -30,6 +30,7 @@ def test_all_checks_pass_on_the_packages():
     assert [out[f"Misfit/{k}/{s}"] for k in ("clean", "heat", "plain") for s in sn.APPLIES.values()] == ["97.2", "54.6", "9.7", "0.0", "37.1", "42.9", "42.2", "43.2", "100.0", "100.0", "97.9", "100.0"]
     assert (out["Misfit/clean/condition/diff"], out["Misfit/clean/condition/ci"], out["Misfit/heat/lesson/diff"], out["Misfit/heat/lesson/ci"]) == ("+0.426", "[+0.326, +0.556]", "-0.003", "[-0.088, +0.111]")
     assert (out["Misfit/heat/condition-control/ci"], out["Misfit/n"], out["Misfit/plays"], out["Misfit/twoplaces"]) == ("[-0.122, +0.000]", "302", "2{,}416", "22")
+    assert (out["Misfit/plates/n"], out["Misfit/plates/plays"], out["Misfit/noplates/diff"], out["Misfit/noplates/ci"]) == ("20", "160", "-0.004", "[-0.106, +0.119]")
     assert out["Story/shared"] == "63"  # Table 4 must not call the tests independent
     assert (out["Story/pot/noplace/ci"], out["Story/once/place/ci"]) == ("[-0.202, +0.000]", "[-0.144, -0.004]")  # an end at zero is not below zero
     assert (out["Lesson/named/general"], out["Lesson/named/both"]) == ("57", "8") and (out["FailFour/nomug/af/ci"], out["FailNine/nomug/af/ci"]) == ("[+0.000, +0.063]", "[-0.009, +0.130]")

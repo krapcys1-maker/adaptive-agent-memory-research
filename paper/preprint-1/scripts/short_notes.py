@@ -233,6 +233,17 @@ def lesson_misfit(be):
         said.append(start + shown in plain)
     out["Misfit/twoplaces"] = str(len(notes) - len(once))
     said.append(f"Without the {out['Misfit/twoplaces']} games" in text)
+    plates = {t for t, n in notes.items() if n["kind"] == "heating" and n["object"] == "plate"}
+    cell = [r for r in rows if r["task"] in plates]
+    out["Misfit/plates/n"], out["Misfit/plates/plays"] = str(len(plates)), str(len(cell))
+    said.append(not any(r["won"] or any(x.startswith("You pick up the plate ") for x in r["replies"]) for r in cell) and f"In {len(plates)} of the" in text and f"{len(cell)} plays, none won" in text)
+    diff = {}
+    for r in rows:
+        if notes[r["task"]]["kind"] == "heating" and r["task"] not in plates and r["version"] in ("lesson", "control"):
+            diff[r["task"]] = diff.get(r["task"], 0) + r["won"] * (.5 if r["version"] == "lesson" else -.5)
+    d, ci = sum(diff.values()) / len(diff), m.interval(diff, .99)
+    out["Misfit/noplates/diff"], out["Misfit/noplates/ci"] = be.f3(d), be.ci3(ci)
+    said.append(" points ".join(points(d, ci)) in plain)
     be.check("short notes: the comparisons of the lesson-misfit run used in the text equal the README", all(said), str(said))
     return out
 
