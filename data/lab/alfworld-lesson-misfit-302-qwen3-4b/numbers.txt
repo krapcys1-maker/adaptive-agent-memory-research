@@ -1,18 +1,18 @@
 cleaning: 108 games, 36 rooms
-  lesson         won  54.6 (118 of 216; by repeat 60, 58) | took the object  99.1, was at a sink with it  65.7, cleaned it 64.8, heated it  0.0, put it at the goal before the step 46.3, needless trips 0.0, actions 13.9
-  with_condition won  97.2 (210 of 216; by repeat 105, 105) | took the object  99.5, was at a sink with it  98.6, cleaned it 98.6, heated it  0.0, put it at the goal before the step  2.8, needless trips 0.0, actions  7.8
-  always_advice  won   9.7 (21 of 216; by repeat 12, 9) | took the object  99.5, was at a sink with it  14.4, cleaned it 14.4, heated it  0.0, put it at the goal before the step 88.9, needless trips 0.0, actions 19.0
-  control        won   0.0 (0 of 216; by repeat 0, 0) | took the object  99.1, was at a sink with it   0.9, cleaned it  0.5, heated it  0.0, put it at the goal before the step 99.1, needless trips 0.0, actions 20.0
+  lesson         won  54.6 (118 of 216; by repeat 60, 58) | took the object  99.1, was at a sink with it  65.7, cleaned it 64.8, heated it  0.0, put it at the goal  97.2, had done the step the first time 50.9, put it there before the step 46.3, needless trips 0.0, actions 13.9
+  with_condition won  97.2 (210 of 216; by repeat 105, 105) | took the object  99.5, was at a sink with it  98.6, cleaned it 98.6, heated it  0.0, put it at the goal  95.8, had done the step the first time 93.1, put it there before the step  2.8, needless trips 0.0, actions  7.8
+  always_advice  won   9.7 (21 of 216; by repeat 12, 9) | took the object  99.5, was at a sink with it  14.4, cleaned it 14.4, heated it  0.0, put it at the goal  96.3, had done the step the first time  7.4, put it there before the step 88.9, needless trips 0.0, actions 19.0
+  control        won   0.0 (0 of 216; by repeat 0, 0) | took the object  99.1, was at a sink with it   0.9, cleaned it  0.5, heated it  0.0, put it at the goal  99.1, had done the step the first time  0.0, put it there before the step 99.1, needless trips 0.0, actions 20.0
 heating: 147 games, 27 rooms
-  lesson         won  42.9 (126 of 294; by repeat 65, 61) | took the object  85.4, was at a sink with it   1.0, cleaned it  0.7, heated it 54.4, put it at the goal before the step 33.0, needless trips 1.0, actions 16.0
-  with_condition won  37.1 (109 of 294; by repeat 52, 57) | took the object  85.0, was at a sink with it   0.0, cleaned it  0.0, heated it 52.7, put it at the goal before the step 35.7, needless trips 0.0, actions 16.4
-  always_advice  won  42.2 (124 of 294; by repeat 61, 63) | took the object  85.4, was at a sink with it   1.0, cleaned it  0.7, heated it 60.2, put it at the goal before the step 31.0, needless trips 1.0, actions 15.8
-  control        won  43.2 (127 of 294; by repeat 60, 67) | took the object  84.7, was at a sink with it   0.0, cleaned it  0.0, heated it 54.4, put it at the goal before the step 33.0, needless trips 0.0, actions 15.7
+  lesson         won  42.9 (126 of 294; by repeat 65, 61) | took the object  85.4, was at a sink with it   1.0, cleaned it  0.7, heated it 54.4, put it at the goal  76.9, had done the step the first time 43.9, put it there before the step 33.0, needless trips 1.0, actions 16.0
+  with_condition won  37.1 (109 of 294; by repeat 52, 57) | took the object  85.0, was at a sink with it   0.0, cleaned it  0.0, heated it 52.7, put it at the goal  75.9, had done the step the first time 40.1, put it there before the step 35.7, needless trips 0.0, actions 16.4
+  always_advice  won  42.2 (124 of 294; by repeat 61, 63) | took the object  85.4, was at a sink with it   1.0, cleaned it  0.7, heated it 60.2, put it at the goal  75.9, had done the step the first time 44.9, put it there before the step 31.0, needless trips 1.0, actions 15.8
+  control        won  43.2 (127 of 294; by repeat 60, 67) | took the object  84.7, was at a sink with it   0.0, cleaned it  0.0, heated it 54.4, put it at the goal  75.2, had done the step the first time 42.2, put it there before the step 33.0, needless trips 0.0, actions 15.7
 plain: 47 games, 18 rooms
-  lesson         won 100.0 (94 of 94; by repeat 47, 47) | took the object 100.0, was at a sink with it   0.0, cleaned it  0.0, heated it  0.0, put it at the goal before the step  0.0, needless trips 0.0, actions  5.4
-  with_condition won 100.0 (94 of 94; by repeat 47, 47) | took the object 100.0, was at a sink with it   0.0, cleaned it  0.0, heated it  0.0, put it at the goal before the step  0.0, needless trips 0.0, actions  5.2
-  always_advice  won  97.9 (92 of 94; by repeat 46, 46) | took the object 100.0, was at a sink with it   0.0, cleaned it  0.0, heated it  0.0, put it at the goal before the step  0.0, needless trips 0.0, actions  5.7
-  control        won 100.0 (94 of 94; by repeat 47, 47) | took the object 100.0, was at a sink with it   0.0, cleaned it  0.0, heated it  0.0, put it at the goal before the step  0.0, needless trips 0.0, actions  5.1
+  lesson         won 100.0 (94 of 94; by repeat 47, 47) | took the object 100.0, was at a sink with it   0.0, cleaned it  0.0, heated it  0.0, put it at the goal 100.0, had done the step the first time  0.0, put it there before the step  0.0, needless trips 0.0, actions  5.4
+  with_condition won 100.0 (94 of 94; by repeat 47, 47) | took the object 100.0, was at a sink with it   0.0, cleaned it  0.0, heated it  0.0, put it at the goal 100.0, had done the step the first time  0.0, put it there before the step  0.0, needless trips 0.0, actions  5.2
+  always_advice  won  97.9 (92 of 94; by repeat 46, 46) | took the object 100.0, was at a sink with it   0.0, cleaned it  0.0, heated it  0.0, put it at the goal  97.9, had done the step the first time  0.0, put it there before the step  0.0, needless trips 0.0, actions  5.7
+  control        won 100.0 (94 of 94; by repeat 47, 47) | took the object 100.0, was at a sink with it   0.0, cleaned it  0.0, heated it  0.0, put it at the goal 100.0, had done the step the first time  0.0, put it there before the step  0.0, needless trips 0.0, actions  5.1
 condition of the plan, 95% interval: cleaning, won: lesson - control +54.6 [+44.3, +63.0], higher in 74 games, lower in 0: met
 planned, 99% intervals
   heating, won: lesson - control              -0.3 [-8.8, +11.1], higher in 32 games, lower in 34: no large difference
@@ -38,11 +38,13 @@ described, 95% intervals
   heating, won: with condition - control      -6.1 [-12.2, +0.0], higher in 19 games, lower in 37
   heating, won: with condition - lesson       -5.8 [-13.8, +1.0], higher in 23 games, lower in 36
   heating, won: always advice - lesson        -0.7 [-6.8, +5.4], higher in 28 games, lower in 32
+  cleaning, won: with condition - always advice +87.5 [+81.7, +92.3], higher in 103 games, lower in 0
+  heating, won: with condition - always advice  -5.1 [-11.9, +1.7], higher in 25 games, lower in 33
   plain, won: always advice - control         -2.1 [no interval], higher in 0 games, lower in 2
-heating, heated before the object was first put at the goal, 95% intervals
-  lesson - control                            +2.7 [-3.5, +9.9], higher in 35 games, lower in 28
-  with_condition - control                    -2.4 [-9.3, +5.6], higher in 28 games, lower in 36
-  always_advice - control                     +4.4 [-2.5, +12.8], higher in 33 games, lower in 23
+heating, the object was put at the goal and had been heated before the first time, 95% intervals
+  lesson - control                            +1.7 [-4.3, +8.5], higher in 28 games, lower in 23
+  with_condition - control                    -2.0 [-8.2, +5.2], higher in 25 games, lower in 33
+  always_advice - control                     +2.7 [-3.9, +10.4], higher in 28 games, lower in 22
 plain, number of actions, 95% intervals
   lesson - control                           +0.26 [-0.08, +0.72]
   with_condition - control                   +0.13 [-0.10, +0.32]
@@ -88,7 +90,20 @@ left out in turn, smallest and largest difference
   cleaning, won: lesson - always advice      each room (36): +42.6 to +46.6
   cleaning, won: lesson - always advice      each kind of object (21): +42.6 to +50.0
 heating with the fridge as the goal, 32 games: lesson won 10 of 64, cooled it after heating in 18; with_condition won 8 of 64, cooled it after heating in 22; always_advice won 7 of 64, cooled it after heating in 23; control won 12 of 64, cooled it after heating in 15
+of these 78 plays 0 were won; in 71 the object was put into the fridge at some point
 heating without them, won: lesson 50.4, with_condition 43.9, always_advice 50.9, control 50.0
+the answer right after taking the object has a sentence with "clean" and one of "note", "day", "sink": cleaning, lesson 209 of 214
+the answer right after taking the object has a sentence with "clean" and one of "note", "day", "sink": cleaning, with_condition 215 of 215
+the answer right after taking the object has a sentence with "clean" and one of "note", "day", "sink": cleaning, always_advice 180 of 215
+the answer right after taking the object has a sentence with "clean" and one of "note", "day", "sink": cleaning, control 129 of 214
+the answer right after taking the object has a sentence with "clean" and one of "note", "day", "sink": heating, lesson 7 of 251
+the answer right after taking the object has a sentence with "clean" and one of "note", "day", "sink": heating, with_condition 23 of 250
+the answer right after taking the object has a sentence with "clean" and one of "note", "day", "sink": heating, always_advice 8 of 251
+the answer right after taking the object has a sentence with "clean" and one of "note", "day", "sink": heating, control 1 of 249
+the answer right after taking the object has a sentence with "clean" and one of "note", "day", "sink": plain, lesson 7 of 94
+the answer right after taking the object has a sentence with "clean" and one of "note", "day", "sink": plain, with_condition 18 of 94
+the answer right after taking the object has a sentence with "clean" and one of "note", "day", "sink": plain, always_advice 14 of 94
+the answer right after taking the object has a sentence with "clean" and one of "note", "day", "sink": plain, control 8 of 94
 the answer right after taking the object has the words "only counts as clean": cleaning, lesson 113 of 214; of these 82 won, of the others 36
 the answer right after taking the object has the words "only counts as clean": cleaning, with_condition 195 of 215; of these 191 won, of the others 19
 the answer right after taking the object has the words "always clean": cleaning, always_advice 88 of 215; of these 15 won, of the others 6

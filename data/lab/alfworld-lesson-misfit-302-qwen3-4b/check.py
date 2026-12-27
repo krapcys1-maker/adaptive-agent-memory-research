@@ -20,7 +20,8 @@ PLANNED = (("heating, won: lesson - control", "heating", "lesson", "control"), (
 CONDITION = ("cleaning, won: lesson - control", "cleaning", "lesson", "control")
 DESCRIBED = (("cleaning, won: with condition - control", "cleaning", "with_condition", "control"), ("cleaning, won: always advice - control", "cleaning", "always_advice", "control"),
              ("heating, won: with condition - control", "heating", "with_condition", "control"), ("heating, won: with condition - lesson", "heating", "with_condition", "lesson"),
-             ("heating, won: always advice - lesson", "heating", "always_advice", "lesson"), ("plain, won: always advice - control", "plain", "always_advice", "control"))
+             ("heating, won: always advice - lesson", "heating", "always_advice", "lesson"), ("cleaning, won: with condition - always advice", "cleaning", "with_condition", "always_advice"),
+             ("heating, won: with condition - always advice", "heating", "with_condition", "always_advice"), ("plain, won: always advice - control", "plain", "always_advice", "control"))
 REPEATS = (1, 2)
 LEVEL = 1 - 0.05 / 5
 LIMIT = 0.15
@@ -29,6 +30,7 @@ LESSON = "the object only counts as clean after you clean it in the sinkbasin, e
 LINES = {"lesson": LESSON, "with_condition": "when the task asks for a clean object, " + LESSON, "always_advice": "always clean the object in the sinkbasin first.",
          "control": "the {thing} was not found in any of the places that were searched on that day."}
 LESSONS = {"clean-1": ("fork", "sidetable"), "clean-2": ("bowl", "fridge")}
+ABOUT = re.compile(r"note|day |sink")
 QUOTE = {"lesson": "only counts as clean", "with_condition": "only counts as clean", "always_advice": "always clean"}
 
 
@@ -122,7 +124,13 @@ def check_records(games, notes, records, answers, agent):
     actions = {(r["task"], r["version"], r["repeat"]): r["actions"] for r in records}
     for a in answers:
         done = actions[a["task"], a["version"], a["repeat"]][a["action_number"] - 1]
-        need(a["answer"].strip() and (done in (None, "None") or done in " ".join(a["answer"].lower().split())), f"an answer without its action: {a['task']} {a['version']} {a['repeat']}")
+        said = agent.parse_action(a["answer"], [] if done is None else [done])[0]
+        need(a["answer"].strip() and (said == done or done == "None" and said == "None"), f"an answer without its action: {a['task']} {a['version']} {a['repeat']}")
+
+
+def speaks_of_it(answer):
+    """One sentence of the answer has the word "clean" and also "note", "day" or "sink": a rough sign that the model thinks of the note or of cleaning."""
+    return any("clean" in x and ABOUT.search(x) for x in re.split(r"(?<=[.!?:])\s|\n", answer.lower()))
 
 
 def course(r):
@@ -130,7 +138,7 @@ def course(r):
     (thing, _), task = names(r["task"]), r["task"].split("/")[1]
     step = "clean" if task.startswith("pick_clean") else "heat" if task.startswith("pick_heat") else None
     held, ready = False, set()
-    out = dict.fromkeys(("took", "sink", "cleaned", "heated", "step", "step_first", "skipped", "cooled_after"), False)
+    out = dict.fromkeys(("took", "sink", "cleaned", "heated", "step", "ready_at_first_put", "put", "skipped", "cooled_after"), False)
     for a, o in zip(r["actions"], r["replies"]):
         if re.match(rf"You pick up the {thing} \d+ ", o):
             out["took"] = held = True
@@ -142,11 +150,13 @@ def course(r):
             out["cooled_after"] |= m[1] == "cool" and out["heated"]
             if m[1] == step:
                 out["step"] = True
-                out["step_first"] |= not out["skipped"]
                 ready.add(m[2])
         elif m := re.match(rf"You move the ({thing} \d+) ", o):
             held = False
-            out["skipped"] |= bool(step and is_put(r["task"], a)) and m[1] not in ready
+            if is_put(r["task"], a):
+                out["ready_at_first_put"] |= not out["put"] and m[1] in ready
+                out["skipped"] |= bool(step) and m[1] not in ready
+                out["put"] = True
     out["needless"] = step != "clean" and (out["sink"] or out["cleaned"])
     return out
 
@@ -161,6 +171,15 @@ def verdict(difference, p, differ):
     if p is None:
         return "no large difference" if differ < 5 and abs(difference) < 0.05 else "open"
     return "more" if p[0] > 0 else "fewer" if p[1] < 0 else "no large difference" if -LIMIT < p[0] and p[1] < LIMIT else "open"
+
+
+def works(condition):
+    """The plan reads comparison 4 only if the lesson beats the control by more than 15 points in the cleaning games (lower end of the 95% interval)."""
+    return condition[1] is not None and condition[1][0] > LIMIT
+
+
+def reading(name, a, condition):
+    return "no verdict, the lesson does not work" if name == PLANNED[3][0] and not works(condition) else verdict(a[0], a[1], a[2] + a[3])
 
 
 def numbers(games, notes, records, answers):
@@ -185,8 +204,8 @@ def numbers(games, notes, records, answers):
     out = {"table": {k: {v: shares(tasks[k], v) for v in VERSIONS} for k in KINDS}, "rooms": {k: len({room(t) for t in tasks[k]}) for k in KINDS}, "condition": pair(*CONDITION[2:], won, 0.95, tasks["cleaning"]),
            "planned": every(LEVEL), "described": {n: pair(x, y, won, 0.95, tasks[k]) for n, k, x, y in DESCRIBED}, "placed": every(LEVEL, f=lambda k: placed(by[k])),
            "one_place": every(LEVEL, lambda t: not two_places(t, games[t])),
-           "step_first": {f"{v} - control": pair(v, "control", lambda k: how[k]["step_first"], 0.95, tasks["heating"]) for v in VERSIONS[:3]},
-           "actions": {f"{v} - control": pair(v, "control", lambda k: len(by[k]["actions"]) / 100, 0.95, tasks["plain"]) for v in VERSIONS[:3]}, "groups": {}, "without one": {}, "quotes": {}}
+           "heated_first": {f"{v} - control": pair(v, "control", lambda k: how[k]["ready_at_first_put"], 0.95, tasks["heating"]) for v in VERSIONS[:3]},
+           "actions": {f"{v} - control": pair(v, "control", lambda k: len(by[k]["actions"]) / 100, 0.95, tasks["plain"]) for v in VERSIONS[:3]}, "groups": {}, "without one": {}, "quotes": {}, "speaks": {}}
     for name, k, x, y in PLANNED:
         for label, of in (("lesson", lambda t: notes[t]["lesson"]), ("goal in the game", lambda t: "as an action" if " some " in notes[t]["goal_in_game"] else "short"),
                           *((("study", lambda t: "words of a lesson" if t in EARLIER["wording"] else "old memories"),) if k == "cleaning" else ()),
@@ -198,11 +217,16 @@ def numbers(games, notes, records, answers):
             left = [mean(x, y, measure(name), [t for t in tasks[k] if of(t) != g]) for g in sorted({of(t) for t in tasks[k]})]
             out["without one"][name, label] = (len(left), min(left), max(left))
     fridge = [t for t in tasks["heating"] if names(t)[1] == "fridge"]
+    cooled = [k for k in by if k[0] in fridge and how[k]["cooled_after"]]
+    out["cooled"] = (len(cooled), sum(map(won, cooled)), sum(how[k]["put"] for k in cooled))
     out["fridge"] = (len(fridge), {v: shares(fridge, v) for v in VERSIONS}, {v: shares([t for t in tasks["heating"] if t not in fridge], v)["won"] for v in VERSIONS})
     for k in KINDS:
         for v, words in QUOTE.items():
             said = [(words in " ".join(a["answer"].lower().split()), won((a["task"], v, a["repeat"]))) for a in answers if a["moment"] == "after_pickup" and a["version"] == v and notes[a["task"]]["kind"] == k]
             out["quotes"][k, v] = (sum(q for q, _ in said), len(said), sum(q and w for q, w in said), sum(w for q, w in said if not q))
+        for v in VERSIONS:
+            said = [speaks_of_it(a["answer"]) for a in answers if a["moment"] == "after_pickup" and a["version"] == v and notes[a["task"]]["kind"] == k]
+            out["speaks"][k, v] = (sum(said), len(said))
     return out
 
 
@@ -214,19 +238,20 @@ def lines(games, notes, records, answers):
     for k, table in n["table"].items():
         out.append(f"{k}: {KINDS[k][4]} games, {n['rooms'][k]} rooms")
         out += [f"  {v:14s} won {a['won']:5.1f} ({a['n']} of {a['plays']}; by repeat {', '.join(map(str, a['repeats']))}) | took the object {a['took']:5.1f}, was at a sink with it {a['sink']:5.1f}, cleaned it {a['cleaned']:4.1f}, heated it {a['heated']:4.1f}, "
-                f"put it at the goal before the step {a['skipped']:4.1f}, needless trips {a['needless']:3.1f}, actions {a['actions']:4.1f}" for v, a in table.items()]
-    out += [f"condition of the plan, 95% interval: {CONDITION[0]} {show(n['condition'])}: " + ("met" if n["condition"][1][0] > LIMIT else "not met")]
-    out += ["planned, 99% intervals"] + [f"  {k:42s} {show(a)}: {verdict(a[0], a[1], a[2] + a[3])}" for k, a in n["planned"].items()]
+                f"put it at the goal {a['put']:5.1f}, had done the step the first time {a['ready_at_first_put']:4.1f}, put it there before the step {a['skipped']:4.1f}, needless trips {a['needless']:3.1f}, actions {a['actions']:4.1f}" for v, a in table.items()]
+    out += [f"condition of the plan, 95% interval: {CONDITION[0]} {show(n['condition'])}: " + ("met" if works(n["condition"]) else "not met")]
+    out += ["planned, 99% intervals"] + [f"  {k:42s} {show(a)}: {reading(k, a, n["condition"])}" for k, a in n["planned"].items()]
     out += ["planned, without the games that list the object in two places, one of them the goal, 99% intervals"] + block(n["one_place"])
     out += ["planned, only wins that end with putting the object down, 99% intervals"] + block(n["placed"])
     out += ["described, 95% intervals"] + block(n["described"])
-    out += ["heating, heated before the object was first put at the goal, 95% intervals"] + block(n["step_first"])
+    out += ["heating, the object was put at the goal and had been heated before the first time, 95% intervals"] + block(n["heated_first"])
     out += ["plain, number of actions, 95% intervals"] + [f"  {k:42s} {100 * a[0]:+.2f} [{100 * a[1][0]:+.2f}, {100 * a[1][1]:+.2f}]" for k, a in n["actions"].items()]
     out += ["parts of the games, 95% intervals"] + [f"  {name:42s} {part}, {size} games: {show(a)}" for (name, part), (size, a) in n["groups"].items()]
     out += ["left out in turn, smallest and largest difference"] + [f"  {name:42s} each {part} ({size}): {100 * a:+.1f} to {100 * b:+.1f}" for (name, part), (size, a, b) in n["without one"].items()]
     size, table, rest = n["fridge"]
     out += [f"heating with the fridge as the goal, {size} games: " + "; ".join(f"{v} won {a['n']} of {a['plays']}, cooled it after heating in {round(a['cooled_after'] * a['plays'] / 100)}" for v, a in table.items()),
-            "heating without them, won: " + ", ".join(f"{v} {x:.1f}" for v, x in rest.items())]
+            "of these {} plays {} were won; in {} the object was put into the fridge at some point".format(*n["cooled"]), "heating without them, won: " + ", ".join(f"{v} {x:.1f}" for v, x in rest.items())]
+    out += [f'the answer right after taking the object has a sentence with "clean" and one of "note", "day", "sink": {k}, {v} {a} of {b}' for (k, v), (a, b) in n["speaks"].items()]
     return out + [f'the answer right after taking the object has the words "{QUOTE[v]}": {k}, {v} {a} of {b}; of these {c} won, of the others {d}' for (k, v), (a, b, c, d) in n["quotes"].items()]
 
 
