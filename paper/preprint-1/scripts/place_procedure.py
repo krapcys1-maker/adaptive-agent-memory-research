@@ -11,6 +11,7 @@ import contextlib
 import importlib.util
 import io
 import json
+import types
 from collections import defaultdict
 from pathlib import Path
 
@@ -63,7 +64,80 @@ def mean_diff(won, a, b):
     return sum(won[a].get(g, 0) - won[b].get(g, 0) for g in games) / (3 * len(games)), len(games)
 
 
-def run(be):
+def where_part(be, out, check, skel):
+    """Where the gain is (outside the plan, raised in the recount of #584): the kitchen against the other rooms, tasks with
+    an extra step against the others, and groups of games that share a walkthrough. Interval method of the package."""
+    recs = [json.loads(x) for name in ("records.jsonl", "skeleton.records.jsonl")
+            for x in (ROOT / PKG / name).read_text(encoding="utf-8").splitlines() if x.strip()]
+    pg = check.per_game(recs)
+    room = {g: check.family(g).rsplit("-", 1)[1] for g in pg}
+    extra = {g: any(w in check.family(g).split("-", 1)[0] for w in ("clean", "cool", "heat")) for g in pg}
+    parts = {"kitchen": [g for g in pg if room[g] == "10"], "others": [g for g in pg if room[g] != "10"],
+             "extra": [g for g in pg if extra[g]], "noextra": [g for g in pg if not extra[g]]}
+    pairs = {"proc": ("full", "places_only", 0.975), "full-skel": ("full", "skeleton", 0.95)}
+    got = {}
+    for part, games in parts.items():
+        out[f"PP/{part}/n"] = str(len(games))
+        for name, (a, b, level) in pairs.items():
+            c = got[part, name] = check.contrast({g: pg[g] for g in games}, a, b, level)
+            out[f"PP/{part}/{name}/diff"], out[f"PP/{part}/{name}/ci"] = be.f3(c["mean"]), be.ci3([c["low"], c["high"]])
+    # result.json keeps four decimals; rounding its +0.3245 again would give +0.325 for +0.32449
+    whole = check.contrast(pg, *pairs["full-skel"])
+    saved = skel["primary"]["contrasts"][SKEL["full-skel"]]
+    out["PP/full-skel/ci"] = be.ci3([whole["low"], whole["high"]])
+    be.check("place-or-procedure-v1: walkthroughs - empty layout, interval from the records equals result.json",
+             all(abs(whole[k] - saved[k]) < 6e-5 for k in ("mean", "low", "high")), f"{whole['low']:+.5f} {whole['high']:+.5f}")
+    be.check("place-or-procedure-v1: all heating and cooling games are in the kitchen",
+             all(room[g] == "10" for g in pg if "heat" in check.family(g) or "cool" in check.family(g)), "room 10")
+    be.check("place-or-procedure-v1: walkthroughs - places alone, and - empty layout, are above 0 in the kitchen and in tasks "
+             "with an extra step, and not shown elsewhere",
+             all((got[p, k]["low"] > 0) == (p in ("kitchen", "extra")) and got[p, k]["high"] > 0 for p in parts for k in pairs),
+             "; ".join(f"{p} {k} {v['low']:+.3f}" for (p, k), v in got.items()))
+    group = {g: g for g in pg}
+
+    def top(g):
+        while group[g] != g:
+            g = group[g]
+        return g
+
+    first = {}
+    sources = defaultdict(set)
+    for r in recs:
+        if r["arm"] == "full":
+            g = r["unit"].split("~", 1)[1]
+            for s in r["memory_sources"]:
+                sources[s].add(check.family(g))
+            for key in [("family", check.family(g))] + [("source", s) for s in r["memory_sources"]]:
+                group[top(g)] = top(first.setdefault(key, g))
+    plain = check.family
+    try:
+        check.family = top                       # the package's interval, with these groups in place of the families
+        c = check.contrast(pg, *pairs["proc"])
+    finally:
+        check.family = plain
+    out["PP/sources"] = str(len(sources))
+    out["PP/sources/shared"] = str(sum(len(f) > 1 for f in sources.values()))
+    out["PP/linked/n"] = str(len({top(g) for g in pg}))
+    out["PP/linked/proc/ci"] = be.ci3([c["low"], c["high"]])
+    be.check("place-or-procedure-v1: walkthroughs - places alone stays above 0 when games that share a walkthrough are one group",
+             c["low"] > 0, f"{c['low']:+.4f} {c['high']:+.4f}")
+
+
+def build(be):
+    """run(), with the checks of where_part() in a file of their own; a failed check is passed on, so that the build fails."""
+    checks = []
+    out = run(be, types.SimpleNamespace(f3=be.f3, ci3=be.ci3, check=lambda name, ok, detail="": checks.append((name, bool(ok), detail))))
+    lines = ["# Checks of the split of the place-or-procedure run (#584)", "", "Written by `scripts/place_procedure.py`; not counted in `CHECKS.md`.", "",
+             f"{sum(ok for _, ok, _ in checks)} of {len(checks)} checks passed.", "", "| Passed | Check | Detail |", "|---|---|---|"]
+    lines += [f"| {'yes' if ok else '**NO**'} | {name} | {detail} |" for name, ok, detail in checks]
+    (ROOT / "paper/preprint-1/derived/CHECKS-place-split.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    for name, ok, detail in checks:
+        if not ok:
+            be.check(name, False, detail)
+    return out
+
+
+def run(be, split=None):
     out = {}
     spec = importlib.util.spec_from_file_location("aamr_place_procedure_check", ROOT / PKG / "check.py")
     module = importlib.util.module_from_spec(spec)
@@ -98,6 +172,7 @@ def run(be):
     for name, key in SKEL.items():
         c = skel["primary"]["contrasts"][key]
         out[f"PP/{name}/diff"], out[f"PP/{name}/ci"] = be.f3(c["mean"]), be.ci3([c["low"], c["high"]])
+    where_part(split or be, out, module, skel)
     stale = sec["stale_minus_masked"]
     out["PP/stale-masked/diff"], out["PP/stale-masked/ci"] = be.f3(stale["mean"]), be.ci3([stale["low"], stale["high"]])
     w50 = sec["within_50"]

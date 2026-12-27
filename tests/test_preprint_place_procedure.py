@@ -25,6 +25,19 @@ def test_all_checks_pass_on_the_package():
     assert out["PP/won20/full"] == "351" and out["PP/won20/skeleton"] == "258"
 
 
+def test_where_the_gain_is():
+    """Expected values from a separate program (numpy and scipy), and the same in the recount of #584."""
+    out = pp.run(_be([]))
+    want = {"kitchen": ("77", "+0.147", "[+0.060, +0.234]", "+0.355", "[+0.232, +0.478]"),
+            "others": ("57", "+0.047", "[-0.017, +0.111]", "+0.064", "[-0.050, +0.179]"),
+            "extra": ("75", "+0.169", "[+0.083, +0.255]", "+0.351", "[+0.221, +0.481]"),
+            "noextra": ("59", "+0.023", "[-0.033, +0.078]", "+0.079", "[-0.030, +0.189]")}
+    for part, values in want.items():
+        assert tuple(out[f"PP/{part}/{k}"] for k in ("n", "proc/diff", "proc/ci", "full-skel/diff", "full-skel/ci")) == values
+    assert (out["PP/sources"], out["PP/sources/shared"], out["PP/linked/n"]) == ("141", "29", "20")
+    assert out["PP/linked/proc/ci"] == "[+0.018, +0.191]" and out["PP/full-skel/ci"] == "[+0.138, +0.324]"
+
+
 @pytest.mark.parametrize("break_what", ["result", "readme"])
 def test_a_changed_number_is_caught(monkeypatch, break_what):
     original = pathlib.Path.read_text

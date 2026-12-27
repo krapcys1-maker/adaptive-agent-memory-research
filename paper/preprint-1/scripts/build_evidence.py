@@ -1105,7 +1105,7 @@ def main():
     import first_steps  # Section 5, time budget: examples in the first five steps only (#502)
     extra.update(first_steps.run(sys.modules[__name__]))
     import place_procedure  # Section 5, RQ3: place or procedure, gpt-6-luna on the valid_unseen games (#504, #507)
-    extra.update(place_procedure.run(sys.modules[__name__]))
+    extra.update(place_procedure.build(sys.modules[__name__]))
     import goal_wording  # Section 5, which content: the two wordings of the goal on both Qwen models (#516, #533)
     extra.update(goal_wording.build(sys.modules[__name__]))
     import dated_notes  # Appendix C: notes that go out of date, Qwen3-4B (#536, #545, #547, #549)

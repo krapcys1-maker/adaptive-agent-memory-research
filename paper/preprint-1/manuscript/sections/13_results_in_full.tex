@@ -405,13 +405,25 @@ placebo (\ev{PP/masked-placebo/diff}, \ev{PP/masked-placebo/ci}, without places;
 The version with hidden places replaces the name of the place only up to the step at which the object was taken. The description of the room, later mentions of
 the place and text such as ``The P is closed'' stay, so this half keeps part of the place.
 
+\emph{Where the gain is.} This split was not in the plan; an independent recount raised it (\rec{584}). The kitchen holds
+\ev{PP/kitchen/n} of the games and all heating and cooling. There the walkthroughs beat their places alone by
+\ev{PP/kitchen/proc/diff} (\ev{PP/kitchen/proc/ci}) and the empty layout by \ev{PP/kitchen/full-skel/diff}
+(\ev{PP/kitchen/full-skel/ci}). In the other \ev{PP/others/n} games neither is shown: \ev{PP/others/proc/diff}
+(\ev{PP/others/proc/ci}) and \ev{PP/others/full-skel/diff} (\ev{PP/others/full-skel/ci}). The split by task looks the same. In the
+\ev{PP/extra/n} games with cleaning, heating or cooling the walkthroughs beat their places alone by \ev{PP/extra/proc/diff}
+(\ev{PP/extra/proc/ci}), in the other \ev{PP/noextra/n} by \ev{PP/noextra/proc/diff} (\ev{PP/noextra/proc/ci}). Intervals against the
+places alone are 97.5\%, those against the empty layout 95\%. ``Not shown'' does not mean that there is no gain; the smaller
+parts leave wide intervals.
+
 Plays won within 20 steps, of \ev{PP/plays} per condition: \ev{PP/won20/none} with no memory, \ev{PP/won20/placebo}
 with the placebo, \ev{PP/won20/full} with the walkthroughs, \ev{PP/won20/masked} with places hidden,
 \ev{PP/won20/stale} with wrong places, \ev{PP/won20/placesonly} with places alone and \ev{PP/won20/skeleton} with the
 empty layout.
 
 \emph{Limits.} This is the second use of the \texttt{valid\_unseen} games. It has one model and four rooms, in which
-room and task type are tied. The same question was put to the two Qwen models on \texttt{train} games in \rec{357}
+room and task type are tied. The empty layout was played hours after the other conditions, with no play of \arm{none} or
+\arm{placebo} alongside. \ev{PP/sources/shared} of the \ev{PP/sources} walkthroughs were shown in more than one group of games. With the
+\ev{PP/linked/n} larger groups that this makes, the lead over the places alone stays above zero (\ev{PP/linked/proc/ci}, 97.5\%). The same question was put to the two Qwen models on \texttt{train} games in \rec{357}
 (Section~\ref{sec:pending}). An AI model that did not write the analysis audited the package [C39].
 
 \paragraph{The wording of the goal.} \textbf{Without memory both Qwen models won far fewer games when the goal did not name the
