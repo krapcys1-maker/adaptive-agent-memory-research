@@ -83,7 +83,8 @@ def clear_part(be, out):
     lead = gain["clear", P]
     out["Clear/tasks"], out["Clear/kept/n"] = str(len({t for t, _ in split})), str(len(kept))
     out["Clear/kept/lead"], out["Clear/lead"] = half(sum(lead[i] for i in kept)), half(sum(lead))
-    if f"{out['Clear/kept/lead']} of the {out['Clear/lead']} extra wins come from tasks in which neither agent" not in readme or f"In these {len(kept)} tasks" not in readme:
+    said = re.search(r"^([\d.]+) of the ([\d.]+) extra wins come from tasks in which neither agent.* In these (\d+) tasks", readme, re.M)
+    if not said or said.groups() != (out["Clear/kept/lead"], out["Clear/lead"], str(len(kept))):
         be.check("textcraft-clear-v1: the extra wins in tasks that were not played on equal the README", False, str(len(kept)))
     be.check("textcraft-clear-v1: differences equal the README and its intervals are repeated within 0.6 points",
              not bad, str(bad) if bad else f"{len(rows)} rows")
