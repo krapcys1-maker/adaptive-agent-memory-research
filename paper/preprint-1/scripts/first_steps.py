@@ -32,7 +32,7 @@ def pts(x):
 
 
 def answer_format(be, out, readme):
-    """Round 1: untagged answers per step over the whole game, and answers without a readable action by part of the game."""
+    """Round 1: untagged answers per step over the whole game, and answers with no recorded action by part of the game."""
     one = {}
     with (ROOT / PKG / "records.jsonl").open(encoding="utf-8") as f:
         for r in map(json.loads, f):
@@ -79,7 +79,7 @@ def answer_format(be, out, readme):
     if not (said in readme and diff["rt"][0] > 0.03 and diff["rt"][1][0] > 0 and diff["first5"][1][1] < 0.03):
         raise SystemExit(f"first-steps-v1: format over the whole game differs from the README or from the text: {said}")
     if not (diff["none15"][1][0] > 0 and diff["none650"][1][0] < 0 < diff["none650"][1][1]):
-        raise SystemExit("first-steps-v1: answers without a readable action by part of the game do not fit the text")
+        raise SystemExit("first-steps-v1: answers with no recorded action by part of the game do not fit the text")
 
 
 def run(be):
