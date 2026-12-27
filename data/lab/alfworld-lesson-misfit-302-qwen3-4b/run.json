@@ -1,0 +1,17 @@
+{
+  "settings": {
+    "format_reminder": true,
+    "max_tokens": 2048,
+    "min_tokens": 8,
+    "model": "Qwen/Qwen3-4B-Instruct-2507-FP8",
+    "temperature": 0.7
+  },
+  "plays_with_these_settings": 2416,
+  "plays_at_a_time": 16,
+  "start": "2026-12-26 02:16:49 +0200",
+  "end": "2026-12-26 22:05:36 +0200",
+  "exit_code": 0,
+  "stopped": [
+    "2026-12-26 06:41 to 07:17 +0200, after 578 plays"
+  ]
+}

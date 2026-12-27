@@ -1,6 +1,6 @@
 # Plan: does a lesson do harm where it does not fit?
 
-Written on 25 December 2026, before the first game of this study. **Status: not started.**
+Written on 25 December 2026, before the first game of this study. **Status: played with Qwen3-4B on 26 December 2026:** [result](../../../data/lab/alfworld-lesson-misfit-302-qwen3-4b/README.md). Below this line nothing was changed after the first game.
 
 Changed later on 25 December, still before the first game: the "always" advice no longer names a place, it is also tested in the cleaning games, and there is a fifth comparison. The reason is under "The versions". The [first text of the plan](https://github.com/krapcys1-maker/adaptive-agent-memory-research/pull/560) stays public.
 

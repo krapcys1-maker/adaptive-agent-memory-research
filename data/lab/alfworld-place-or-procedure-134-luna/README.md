@@ -109,6 +109,11 @@ walkthrough, not its places, show the game's command. In cool and clean this pat
 - Four rooms; in them, room and task type are tied (kitchen).
 - The interval is the wider of games independent and games grouped by family (goal and room). 29 of the 141 source
   walkthroughs appear in more than one family, which the grouping does not cover; intervals may be slightly too narrow.
+- **`masked` hides the name of a place, not everything about it** (added 26 December 2026). The text around the name stays, so the player can
+  still read "The P is closed" or "On the P, you see ...". That tells whether the object was found on an open surface or behind a door.
+  The first `go to` went to a kind of place that needs no opening in 78.9% of the `masked` plays, against 43.3% with `none`, 43.8% with
+  `placebo`, 88.8% with `places_only` and 91.3% with `full` (402 plays each, descriptive; closed kinds: cabinet, drawer, fridge,
+  laundry hamper, microwave, safe). So "the walkthrough without its places" still carries part of the place, and `full − masked` measures what the name adds, not the whole place.
 - The plan does not split the order of the steps from the rest of their content.
 - The skeleton was played after the main run, hours later, with no `none` or `placebo` played alongside; one skeleton
   shape was tested.
