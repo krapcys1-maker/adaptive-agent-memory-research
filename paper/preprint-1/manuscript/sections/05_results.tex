@@ -278,8 +278,10 @@ planned comparisons are in Figure~\ref{fig:main}.}
 
 \textbf{Walkthroughs shown only in the first five steps still helped Qwen3-4B.} They beat no memory within 50 steps by
 \ev{First/t2/diff} (\ev{First/t2/ci}, 97.5\%). Whether five steps are as good as every step is open: the difference was
-\ev{First/t1/diff} (\ev{First/t1/ci}), and the plan asked for an interval above \ev{First/limit}. This run had no placebo, so its comparison with no memory is
-format-confounded [C40].
+\ev{First/t1/diff} (\ev{First/t1/ci}), and the plan asked for an interval above \ev{First/limit}. This run had no placebo, so
+the lead over no memory does not separate what the walkthroughs say from the effect of a longer prompt. Over the whole game the format of the answers
+stayed within our limit (\ev{First/untagged/first5} answers without an action tag per step against \ev{First/untagged/none}). In the first five steps, where the
+walkthroughs were shown, the records show more answers without an action (\ev{First/none15/first5} against \ev{First/none15/none}) [C40].
 
 \begin{takeaway}{Does the gain last?}
 Part of the gain is speed. With more steps the lead over no memory shrank on all three open models but stayed above zero;

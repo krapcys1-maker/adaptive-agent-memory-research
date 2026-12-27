@@ -910,8 +910,15 @@ point, the gain over no memory fell from \ev{ConfFour/t1/diff} to \ev{ConfFour/t
 every step is open.} Does the agent need the walkthroughs during the whole game, or only at the start? A run with a
 plan fixed before its first episode (\rec{502}) played \ev{First/n} \texttt{train} games, the pool of RULE-V2, once
 each in three conditions: no memory, the two similar walkthroughs in every step, and the same two walkthroughs in
-steps 1 to 5 only. There is no placebo. For this model the comparisons with no memory therefore carry the format
-confound of Section~\ref{sec:placebofmt}.
+steps 1 to 5 only. There is no placebo, so the comparisons with no memory do not separate what the walkthroughs
+say from the effect of a longer prompt. The walkthroughs in every step also carry the format confound of Section~\ref{sec:placebofmt}: they raised the
+answers without an action tag, cut-off answers left out, from \ev{First/untagged/none} to \ev{First/untagged/rt} per step (\ev{First/untagged/rt-none/diff},
+\ev{First/untagged/rt-none/ci}). With walkthroughs in the first five steps only the rate over the whole game was \ev{First/untagged/first5}
+(\ev{First/untagged/first5-none/diff}, \ev{First/untagged/first5-none/ci}), within the limit of 0.03. That average hides the start of the game. The records
+do not count untagged answers step by step, but they do show for which steps no action was recorded: the tag was missing or empty, the answer was cut off, or it named no action. In steps 1 to 5 this was the case for
+\ev{First/none15/first5} of the answers with walkthroughs against \ev{First/none15/none} without memory (\ev{First/none15/diff}, \ev{First/none15/ci}), and
+from step 6 on we saw no clear difference (\ev{First/none650/first5} against \ev{First/none650/none}; \ev{First/none650/diff}, \ev{First/none650/ci}). These counts were made after the results; the intervals are 95\% and
+resample floor plans. A reader's recount of the public records raised the point (\rec{518}).
 
 The end point is a win within 50 steps. The two tests share a 5\% error (97.5\% intervals, the wider of two, with games
 independent and with games grouped by floor plan). First, walkthroughs in the first five steps beat no memory by

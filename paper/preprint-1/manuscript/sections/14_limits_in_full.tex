@@ -43,8 +43,8 @@ Section~\ref{sec:limitations} names the main limits. This is the full list.
   \item \textbf{Instrument changes.} The format rule changed after V4 failed; the Haiku end point was set by a pilot
   rule revised before measurement; the TextCraft instrument was calibrated for headroom. Each program therefore
   measured with a somewhat different instrument (Appendix~\ref{app:methods}).
-  \item \textbf{Placebo not neutral for Qwen} (Section~\ref{sec:placebo}). Contrasts against \arm{none} are
-  format-confounded for Qwen3-4B. The confirmation shows that this model wins more games with the walkthroughs than
+  \item \textbf{Placebo not neutral for Qwen} (Section~\ref{sec:placebo}). For Qwen3-4B, contrasts against \arm{none} are
+  format-confounded when the block is shown in every step. The confirmation shows that this model wins more games with the walkthroughs than
   without any memory, but not how much of that difference goes through the format of the answers: answers without a tag were
   \ev{ConfFour/format/untagged/rt-none/diff} per step more frequent with walkthroughs than without memory, beyond the
   tolerance of 0.03. Against the placebo they were balanced, but Qwen3-4B gave \ev{ConfFour/format/invalid/rt-placebo/diff} more answers per step that the
