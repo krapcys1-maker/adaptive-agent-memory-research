@@ -93,7 +93,7 @@ We read ten lost plays, drawn at random: five with the note without the fridge a
 
 ## What this does not show
 
-- One small model, one game, one kind of step, and two sets of sentences that we wrote. The advice is true and fits every game here. What such a lesson does where nothing has to be cooled is not tested; the [next plan](../../../tools/alfworld_ladder/dated_notes/LESSON_MISFIT_PLAN.md) tests this for a lesson about cleaning.
+- One small model, one game, one kind of step, and two sets of sentences that we wrote. The advice is true and fits every game here. What such a lesson does where nothing has to be cooled is not tested here; a [later study](../alfworld-lesson-misfit-302-qwen3-4b/README.md) tests this for a lesson about cleaning.
 - Why the story adds 14 points is open. "Advice only" drops several things at once: that there was another game, how it ended, its task in the same words as the task at hand ("put a cool mug in sidetable"), and the word "Note:". We only know that "lost" or "solved" made no large difference. We did not test the other parts one by one.
 - We did not compare memories of won and of lost games. The games behind the two lessons were lost; the words "and solved it" were made up for this test, and the lesson stayed the same. A memory that is built from won games may hold other lessons.
 - "Name only" speaks of a fridge in another room and does not link it to cooling. It shows that such a mention was not enough, not that a place name is useless: inside the advice it was worth 14 points.

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="528" viewBox="0 0 800 528" role="img" aria-labelledby="title desc">
+<title id="title">Say when a lesson applies: far more wins where it fits</title>
+<desc id="desc">Share of plays won. cleaning, Lesson with its condition: 97.2%. cleaning, Lesson: 54.6%. cleaning, “Always clean it first”: 9.7%. cleaning, Control, no lesson: 0.0%. heating, Lesson with its condition: 37.1%. heating, Lesson: 42.9%. heating, “Always clean it first”: 42.2%. heating, Control, no lesson: 43.2%. plain, Lesson with its condition: 100.0%. plain, Lesson: 100.0%. plain, “Always clean it first”: 97.9%. plain, Control, no lesson: 100.0%.</desc>
+<rect x=".5" y=".5" width="799" height="527" rx="12" fill="#ffffff" stroke="#d1d9e0"/>
+<g font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<text x="28" y="38" font-size="20" font-weight="700" fill="#1f2328">Say when a lesson applies: far more wins where it fits</text>
+<text x="28" y="60" font-size="14" fill="#59636e">Share of plays won: 108, 147 and 47 games, two plays each within 20 steps; Qwen3-4B, ALFWorld</text>
+<text x="260" y="511" font-size="13" text-anchor="middle" fill="#59636e">0%</text>
+<text x="378" y="511" font-size="13" text-anchor="middle" fill="#59636e">25%</text>
+<text x="495" y="511" font-size="13" text-anchor="middle" fill="#59636e">50%</text>
+<text x="612" y="511" font-size="13" text-anchor="middle" fill="#59636e">75%</text>
+<text x="730" y="511" font-size="13" text-anchor="middle" fill="#59636e">100%</text>
+<path d="M260 112V212" stroke="#e6e9ed"/>
+<path d="M378 112V212" stroke="#e6e9ed"/>
+<path d="M495 112V212" stroke="#e6e9ed"/>
+<path d="M612 112V212" stroke="#e6e9ed"/>
+<path d="M730 112V212" stroke="#e6e9ed"/>
+<path d="M260 254V354" stroke="#e6e9ed"/>
+<path d="M378 254V354" stroke="#e6e9ed"/>
+<path d="M495 254V354" stroke="#e6e9ed"/>
+<path d="M612 254V354" stroke="#e6e9ed"/>
+<path d="M730 254V354" stroke="#e6e9ed"/>
+<path d="M260 396V496" stroke="#e6e9ed"/>
+<path d="M378 396V496" stroke="#e6e9ed"/>
+<path d="M495 396V496" stroke="#e6e9ed"/>
+<path d="M612 396V496" stroke="#e6e9ed"/>
+<path d="M730 396V496" stroke="#e6e9ed"/>
+<text x="28" y="100" font-size="15" font-weight="600" fill="#1f2328">Tasks where the lesson fits: put a clean mug in cabinet</text>
+<text x="28" y="128" font-size="14" fill="#59636e">Lesson with its condition</text>
+<path d="M260 114h452.9a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-452.9z" fill="#0969da"/>
+<text x="724.9" y="129" font-size="14" fill="#1f2328">97%</text>
+<text x="28" y="153" font-size="14" fill="#59636e">Lesson</text>
+<path d="M260 139h252.8a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-252.8z" fill="#0969da"/>
+<text x="524.8" y="154" font-size="14" fill="#1f2328">55%</text>
+<text x="28" y="178" font-size="14" fill="#59636e">“Always clean it first”</text>
+<path d="M260 164h41.7a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-41.7z" fill="#0969da"/>
+<text x="313.7" y="179" font-size="14" fill="#1f2328">10%</text>
+<text x="28" y="203" font-size="14" fill="#59636e">Control, no lesson</text>
+<text x="268.0" y="204" font-size="14" fill="#1f2328">0%</text>
+<text x="28" y="242" font-size="15" font-weight="600" fill="#1f2328">Tasks where it does not fit: put a hot mug in cabinet</text>
+<text x="28" y="270" font-size="14" fill="#59636e">Lesson with its condition</text>
+<path d="M260 256h170.3a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-170.3z" fill="#0969da"/>
+<text x="442.3" y="271" font-size="14" fill="#1f2328">37%</text>
+<text x="28" y="295" font-size="14" fill="#59636e">Lesson</text>
+<path d="M260 281h197.4a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-197.4z" fill="#0969da"/>
+<text x="469.4" y="296" font-size="14" fill="#1f2328">43%</text>
+<text x="28" y="320" font-size="14" fill="#59636e">“Always clean it first”</text>
+<path d="M260 306h194.2a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-194.2z" fill="#0969da"/>
+<text x="466.2" y="321" font-size="14" fill="#1f2328">42%</text>
+<text x="28" y="345" font-size="14" fill="#59636e">Control, no lesson</text>
+<path d="M260 331h199.0a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-199.0z" fill="#0969da"/>
+<text x="471.0" y="346" font-size="14" fill="#1f2328">43%</text>
+<text x="28" y="384" font-size="15" font-weight="600" fill="#1f2328">Tasks where it does not fit: put a mug in cabinet</text>
+<text x="28" y="412" font-size="14" fill="#59636e">Lesson with its condition</text>
+<path d="M260 398h466.0a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-466.0z" fill="#0969da"/>
+<text x="738.0" y="413" font-size="14" fill="#1f2328">100%</text>
+<text x="28" y="437" font-size="14" fill="#59636e">Lesson</text>
+<path d="M260 423h466.0a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-466.0z" fill="#0969da"/>
+<text x="738.0" y="438" font-size="14" fill="#1f2328">100%</text>
+<text x="28" y="462" font-size="14" fill="#59636e">“Always clean it first”</text>
+<path d="M260 448h456.0a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-456.0z" fill="#0969da"/>
+<text x="728.0" y="463" font-size="14" fill="#1f2328">98%</text>
+<text x="28" y="487" font-size="14" fill="#59636e">Control, no lesson</text>
+<path d="M260 473h466.0a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-466.0z" fill="#0969da"/>
+<text x="738.0" y="488" font-size="14" fill="#1f2328">100%</text>
+</g>
+</svg>
