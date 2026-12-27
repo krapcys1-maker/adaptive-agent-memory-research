@@ -1,6 +1,6 @@
 # Plan: what in the condition of a lesson helps?
 
-Written on 27 December 2026, before the first game of this study. **Status: not started.**
+Written on 27 December 2026, before the first game of this study, and changed once on the same day, also before the first game: the opening of "longer only" was "the end of that other game showed this: ...", which tells the model that the lesson is about another game and might do harm. **Status: not started.**
 
 ## The question
 
@@ -42,7 +42,7 @@ In the cleaning games five versions. Each addition has eight words (and nine tok
 | **condition** | when the task asks for a clean object, … | yes | yes |
 | **general condition** | when the task at hand depends on it, … | yes | no |
 | **words of the task** | some tasks ask you for a clean object: … | no | yes |
-| **longer only** | the end of that other game showed this: … | no | no |
+| **longer only** | this is what was written down that day: … | no | no |
 
 In the heating games two versions: **condition**, and a control without a lesson ("the fork was not found in any of the places that were searched on that day."). The line is never about the object or the destination of the game at hand, and no other note mentions a sinkbasin. (In 3 games, 2 of them heating games, a note says where an object called "sink" was. We keep these lists as they were.)
 
@@ -99,6 +99,8 @@ Only a complete run gets a verdict, and only if every play has the right notes a
 
 - One small model, one game, one lesson with two examples, written by us and true in every game.
 - Each of the three things is tried in one wording only. "When the task at hand depends on it" is also vaguer than "when the task asks for a clean object", and "some tasks ask you for a clean object" also hints that this task may be one of them. So the three are not cleanly apart.
+- Two more things differ. The lesson begins with "the object". After the condition and after the words of the task, "a clean object" stands before it, so it is clearer which object is meant; after the other two openings it is not. And the two conditions end with a comma, the other two openings with a colon.
+- "More" in comparisons 3 and 4 is measured against one opening. If that opening does harm of its own, they look better than they are. So we read them together with comparison 2, and show both sentences against the lesson alone as well (95%, no verdict).
 - The lesson itself already says "clean", in every version.
 - The cleaning games are the ones in which we saw the effect. New plays of the same games show whether it repeats there, not whether it holds in other games.
 - In the heating games the lesson with its condition is compared with no lesson. If it costs wins, we do not know whether the condition or the lesson behind it does that. In the last study the lesson alone made no large difference there (−0.4 points, −10.6 to 11.9, without the plates), which leaves room for either.
