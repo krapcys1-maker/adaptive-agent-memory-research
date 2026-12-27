@@ -294,7 +294,9 @@ def lesson_parts(be):
                                              ("together", both, .95, notes, "with the game + labelled advice is "), ("again", {"whole_note": 1, "bare_advice": -1}, .95, notes, "The whole note beats the bare advice by "),
                                              ("once/task", task, level, once, "one of them the goal | "), ("placed/task", task, level, notes, "wins that end with the cooling counted as lost | "),
                                              ("mug/task", task, .95, "cool-1", "only the note about a mug (52), 95% | "), ("mug/game", game, .95, "cool-1", None),
-                                             ("pot/task", task, .95, "cool-2", "only the note about a pot (38), 95% | "), ("pot/game", game, .95, "cool-2", None)):
+                                             ("pot/task", task, .95, "cool-2", "only the note about a pot (38), 95% | "), ("pot/game", game, .95, "cool-2", None),
+                                             ("once/game", game, level, once, "one of them the goal | " + "+6.5 [-1.0, 13.1] | "), ("once/label", label, level, once, None),
+                                             *((f"pair/{LINES[a]}-{LINES[b]}", {a: 1, b: -1}, .95, notes, f"| {a} - {b} | ".replace("_", " ")) for a, b in (("whole_note", "with_the_game"), ("with_the_task", "labelled_advice"), ("whole_note", "with_the_task"), ("with_the_game", "labelled_advice"), ("with_the_task", "with_the_game")))):
         chosen = {t for t in notes if notes[t]["lesson"] == games} if isinstance(games, str) else set(games)
         diff = dict.fromkeys(sorted(chosen), 0)  # the draws of the bootstrap follow this order
         for r in rows:
@@ -309,6 +311,11 @@ def lesson_parts(be):
             start = row
         row = start + shown + " | "
         said.append(start + shown in plain)
+    cooled = [r["task"] for r in rows if r["won"] and str(r["actions"][-1]).startswith("cool ")]
+    out["Parts/reworded"], out["Parts/once/n"] = str(sum(n["goal_in_game"].startswith("cool ") for n in notes.values())), str(len(once))
+    out["Parts/cooled"], out["Parts/cooled/games"], out["Parts/twoplaces"] = str(len(cooled)), str(len(set(cooled))), str(len(notes) - len(once))
+    out["Parts/rooms"] = str(len({t.split("/")[1].rsplit("-", 1)[1] for t in notes}))
+    said += [f"In {out['Parts/reworded']} of them the goal names the action" in text, f"In {len(cooled)} wins the last action is the cooling itself. All are in {out['Parts/cooled/games']} of the {out['Parts/twoplaces']} games" in text, f"in {out['Parts/rooms']} rooms" in text]
     be.check("short notes: the comparisons of the lesson-parts run used in the text equal the README", all(said), str(said))
     return out
 

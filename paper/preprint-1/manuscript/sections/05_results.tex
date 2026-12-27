@@ -197,88 +197,52 @@ answer format); with one sentence about usual places it was enough for Qwen3-4B 
 \subsection{What a short note should say}
 \label{sec:notes}
 The cards tested whether a short rule could replace two walkthroughs. We now ask a narrower question: if a memory records just one earlier
-mistake, which words make it useful? Five tests with claims public before the first game compared versions of such a note (Table~\ref{tab:notes}).
-They do not test whether a note could replace the walkthroughs. A note names an earlier game and its task and ends in one sentence, for example ``always clean the fork
-first''. We wrote all the notes. They speak of another object than the game at hand, but the step they name is the one that the game needs, except in part of the fourth test, which also shows such a note where it does not fit.
-In all but the fourth test the goal leaves the action open, as in ``put a clean mug in cabinet''. The first test put the note next to filler; the others put it among true notes on where things are.
+mistake, which words make it useful? Such a note names an earlier game and its task and ends in one sentence, for example ``always clean the fork first''. Five tests, with claims public before the first game, compared versions of it (Table~\ref{tab:notes}).
+They do not test whether a note could replace the walkthroughs. We wrote all the notes. They speak of another object than the game at hand, but except in part of the fourth test the step they name is the one that the game needs. The first test put the note next to filler, the others among true notes on where things are. Where the object must be cleaned, heated or cooled, the goal that we showed does not name this step as an action, as in ``put a clean mug in cabinet''.
 
 \begin{table}[htbp]
 \centering\small
-\caption{Five tests of short notes, selected versions: percentage of plays won, three plays per game (two in the fourth test, four in the fifth). Compare rows within one test only, because
-step limits and the text around the note differ. The wording is shortened here; the notes also named the appliance and most of them the destination of the other game (Appendix~\ref{app:results}). The tests are not independent samples: the third reuses \ev{Story/shared} cooling games of the first and adds
-\ev{Story/new}, and the cleaning games of the fourth include all \ev{Lesson/n} of the second and \ev{Misfit/shared} of the first. The fifth plays the games of the third again. Sources: \rec{557}, \rec{556}, \rec{564}, \rec{570}, \rec{578}.}
+\caption{Which words make a short note useful: the main comparisons of five tests, as percentage of plays won and difference, with the interval of each plan (98.3\%; third test 98.75\%, fourth 99\%). Qwen3-4B, except the two marked rows.
+The first test allowed 50 steps, the others 20. The tests share games: \ev{Story/shared} of the \ev{Story/n} cooling games of the third are in the first, the fifth plays those \ev{Story/n} again, and the cleaning games of the fourth include all \ev{Lesson/n} of the second and \ev{Misfit/shared} of the first. All versions are in Appendix~\ref{app:results}. Sources: \rec{557}, \rec{556}, \rec{564}, \rec{570}, \rec{578}.}
 \label{tab:notes}
-\begin{tabular}{@{}lrr@{}}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{6.5cm}rl@{}}
 \toprule
-What the note says & Qwen3-4B & Qwen3.5-9B \\
+Test, games & Comparison & Plays won (\%) & Difference \\
 \midrule
-\multicolumn{3}{@{}l}{\emph{Fact or advice: \ev{Fail/n} cleaning and cooling games, 50 steps}} \\
-\quad length-matched filler & \ev{FailFour/won50/filler} & \ev{FailNine/won50/filler} \\
-\quad fact: the fork was put away without being cleaned first & \ev{FailFour/won50/fact} & \ev{FailNine/won50/fact} \\
-\quad ban: never put the fork away without cleaning it first & \ev{FailFour/won50/ban} & \ev{FailNine/won50/ban} \\
-\quad advice: always clean the fork first & \ev{FailFour/won50/advice} & \ev{FailNine/won50/advice} \\
-\quad procedure card, for reference & \ev{FailFour/won50/card} & \ev{FailNine/won50/card} \\
+1: \ev{Fail/n} cleaning, & states the mistake / filler & \ev{FailFour/won50/fact} / \ev{FailFour/won50/filler} & \ev{FailFour/ff/diff} \ev{FailFour/ff/ci} \\
+\quad cooling & \quad the same, Qwen3.5-9B & \ev{FailNine/won50/fact} / \ev{FailNine/won50/filler} & \ev{FailNine/ff/diff} \ev{FailNine/ff/ci} \\
+ & gives advice / states the mistake & \ev{FailFour/won50/advice} / \ev{FailFour/won50/fact} & \ev{FailFour/af/diff} \ev{FailFour/af/ci} \\
+ & \quad the same, Qwen3.5-9B & \ev{FailNine/won50/advice} / \ev{FailNine/won50/fact} & \ev{FailNine/af/diff} \ev{FailNine/af/ci} \\
 \midrule
-\multicolumn{3}{@{}l}{\emph{Words of the lesson: \ev{Lesson/n} cleaning games, 20 steps}} \\
-\quad the advice above, about one object & \ev{Lesson/won/old} & -- \\
-\quad about any object & \ev{Lesson/won/general} & -- \\
-\quad about one object, says when it counts as clean & \ev{Lesson/won/correcting} & -- \\
-\quad about any object, says when it counts as clean & \ev{Lesson/won/both} & -- \\
+2: \ev{Lesson/n} cleaning & any object / one object & \ev{Lesson/won/general} / \ev{Lesson/won/old} & \ev{Lesson/general/diff} \ev{Lesson/general/ci} \\
+ & any object, and when it counts as clean / one object & \ev{Lesson/won/both} / \ev{Lesson/won/old} & \ev{Lesson/both/diff} \ev{Lesson/both/ci} \\
 \midrule
-\multicolumn{3}{@{}l}{\emph{The lesson and its story: \ev{Story/n} cooling games, 20 steps}} \\
-\quad note on a lost game, no advice & \ev{Story/won/control} & -- \\
-\quad the advice alone & \ev{Story/won/advice} & -- \\
-\quad the whole note without the words ``in the fridge'' & \ev{Story/won/noplace} & -- \\
-\quad the whole note: a lost game, its task and the advice & \ev{Story/won/whole} & -- \\
+3: \ev{Story/n} cooling & the advice alone / the whole note & \ev{Story/won/advice} / \ev{Story/won/whole} & \ev{Story/advice/diff} \ev{Story/advice/ci} \\
 \midrule
-\multicolumn{3}{@{}l}{\emph{Where it fits / where it does not: \ev{Misfit/clean/n} cleaning / \ev{Misfit/heat/n} heating games, 20 steps}} \\
-\quad note on a lost game, no lesson & \ev{Misfit/clean/control} / \ev{Misfit/heat/control} & -- \\
-\quad always clean the object first & \ev{Misfit/clean/always} / \ev{Misfit/heat/always} & -- \\
-\quad about any object, says when it counts as clean & \ev{Misfit/clean/lesson} / \ev{Misfit/heat/lesson} & -- \\
-\quad the same after ``when the task asks for a clean object'' & \ev{Misfit/clean/condition} / \ev{Misfit/heat/condition} & -- \\
+4: \ev{Misfit/heat/n} heating & lesson about cleaning / no lesson & \ev{Misfit/heat/lesson} / \ev{Misfit/heat/control} & \ev{Misfit/heat/lesson/diff} \ev{Misfit/heat/lesson/ci} \\
+\quad \ev{Misfit/clean/n} cleaning & that lesson after ``when the task asks for a clean object'' / without these words & \ev{Misfit/clean/condition} / \ev{Misfit/clean/lesson} & \ev{Misfit/clean/condition/diff} \ev{Misfit/clean/condition/ci} \\
 \midrule
-\multicolumn{3}{@{}l}{\emph{The story put back in parts: the \ev{Parts/n} cooling games again, 20 steps}} \\
-\quad note on a lost game, no advice & \ev{Parts/won/control} & -- \\
-\quad the advice alone & \ev{Parts/won/bare} & -- \\
-\quad ``Note:'' and the advice & \ev{Parts/won/label} & -- \\
-\quad the task of the other game, ``Note:'' and the advice & \ev{Parts/won/task} & -- \\
-\quad ``you played another game and did not solve it'', ``Note:'' and the advice & \ev{Parts/won/game} & -- \\
-\quad the whole note: that sentence, the task, ``Note:'' and the advice & \ev{Parts/won/whole} & -- \\
+5: \ev{Parts/n} cooling & with / without ``you played another game and did not solve it'' & -- & \ev{Parts/game/diff} \ev{Parts/game/ci} \\
+ & with / without the line with the task of that game & -- & \ev{Parts/task/diff} \ev{Parts/task/ci} \\
+ & with / without the word ``Note:'' & \ev{Parts/won/label} / \ev{Parts/won/bare} & \ev{Parts/label/diff} \ev{Parts/label/ci} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{A note that states the mistake helped, and one that gives advice helped more.} Within 50 steps the note with the fact beat the filler by \ev{FailFour/ff/diff}
-(\ev{FailFour/ff/ci}, 98.3\%) on Qwen3-4B and \ev{FailNine/ff/diff} (\ev{FailNine/ff/ci}) on Qwen3.5-9B. The advice beat the fact by
-\ev{FailFour/af/diff} (\ev{FailFour/af/ci}) and \ev{FailNine/af/diff} (\ev{FailNine/af/ci}). Much of this lead comes from the note about a mug. Without it, by checks made after the run, the lead is \ev{FailFour/nomug/af/diff} (\ev{FailFour/nomug/af/ci}) and \ev{FailNine/nomug/af/diff}
-(\ev{FailNine/nomug/af/ci}). The notes also add a third entry to the prompt that the filler does not have. The ban was slightly behind the advice on
-Qwen3-4B, which rests on one of the four notes, and about the same on Qwen3.5-9B. For Qwen3.5-9B the lead of the advice over the fact needs the
-third repeat, which we could finish only after raising the spending limit during the run, a deviation from the plan; with two repeats it is
-open. In the cleaning games the advice hardly helped Qwen3-4B (\ev{FailFour/clean/advice}\% won) [C44].
+\textbf{A note that states the mistake helped, and one that gives advice helped more.} Much of the lead of the advice comes from the note about a mug. Without it, by checks made after the run, the lead is \ev{FailFour/nomug/af/diff} (\ev{FailFour/nomug/af/ci}) on Qwen3-4B and \ev{FailNine/nomug/af/diff}
+(\ev{FailNine/nomug/af/ci}) on Qwen3.5-9B. For Qwen3.5-9B it also needs the third repeat, which we could finish only after raising the spending limit during the run, a deviation from the plan; with two repeats it is open. The notes add a third entry to the prompt that the filler does not have. In the cleaning games the advice hardly helped Qwen3-4B (\ev{FailFour/clean/advice}\% won) [C44].
 
-\textbf{The words of a lesson changed how much it helped Qwen3-4B.} The second test used cleaning games only and put the note into a list of dated notes. A
-lesson that speaks of any object and says what was wrong (``the object only counts as clean after you clean it in the sinkbasin, even if it
-looks clean'') won \ev{Lesson/both/diff} more (\ev{Lesson/both/ci}, 98.3\%) than the advice about one object. General words alone did not help by the rule
-of the plan (\ev{Lesson/general/diff}, \ev{Lesson/general/ci}). The combined version also drops the name of a place from the other game, so part of its lead may come
-from that [C45].
+\textbf{The words of a lesson changed how much it helped Qwen3-4B.} In cleaning games general words alone did not help by the rule of the plan. A lesson that speaks of any object and also says what was wrong (``the object only counts as clean after you clean it in the sinkbasin, even if it
+looks clean'') helped far more. It also drops the name of a place from the other game, so part of its lead may come from that [C45].
 
-\textbf{The advice did most of the work, and the text around it added to it.} The third test took such a note apart. With a neutral sentence in place of the advice
-the model won \ev{Story/won/control}\% of the plays, against \ev{Story/won/whole}\% with the whole note (\ev{Story/whole-control/diff}, \ev{Story/whole-control/ci}, 95\%). With the advice alone, without
-the sentence about the lost game, its task and the word ``Note:'', the share of plays won fell from \ev{Story/won/whole}\% to \ev{Story/won/advice}\% (\ev{Story/advice/diff},
-\ev{Story/advice/ci}, 98.75\%). So the advice alone kept much of the gain, although it is also shorter.
-This test cannot say which of the three removed parts matters. Whether the note said that the other game was lost or solved made no large difference (\ev{Story/won/diff}, \ev{Story/won/ci}) [C46].
+\textbf{The advice did most of the work, and the text around it added to it.} Without any advice the model won \ev{Story/won/control}\% of the plays, with the advice alone \ev{Story/won/advice}\% and with the whole note \ev{Story/won/whole}\%. Whether the note said that the other game was lost or solved made no large difference (\ev{Story/won/diff}, \ev{Story/won/ci}) [C46].
+The fifth test put the parts of that text back. The sentence about another game added wins. For the task line the evidence is weaker: in two checks announced in the plan its interval contains zero. Which of the two helps more is not shown.
+Both gains come mostly from the games that got the note about a mug. Both parts also make the line longer, and we did not test filler of the same length, so we cannot say that their meaning is what helps [C48].
 
-\textbf{Of the text around the advice, the sentence about another game added wins, and the task line only just.} The fifth test put the three parts back one at a time, in the games of the third test with new answers of the model. The sentence ``you played another game and did not solve it''
-added \ev{Parts/game/diff} (\ev{Parts/game/ci}, 98.3\%) and the line with the task of that game \ev{Parts/task/diff} (\ev{Parts/task/ci}); the word ``Note:'' made no large difference (\ev{Parts/label/diff}, \ev{Parts/label/ci}). The result for the task line is weak: in
-two checks announced in the plan its interval contains zero. Both gains come mostly from one of the two notes, the one about a mug. Both parts also make the line longer, and we did not test filler of the same length, so we cannot say that their meaning is what helps [C48].
-
-\textbf{In heating games, where the cleaning lesson did not fit, it made no large difference to the games won; where it fits, saying when it applies added many wins.} The fourth test gave Qwen3-4B the lesson about cleaning in
-heating games. There it won \ev{Misfit/heat/lesson}\% of the plays with the lesson and \ev{Misfit/heat/control}\% without it (\ev{Misfit/heat/lesson/diff}, \ev{Misfit/heat/lesson/ci}, 99\%), so a loss of up to about nine points is not ruled out. In \ev{Misfit/plates/n} of these games (``put a hot plate in'') the model never took a plate
-and never won; without them the difference is \ev{Misfit/noplates/diff} (\ev{Misfit/noplates/ci}).
-In \ev{Misfit/plain/n} games where the object only has to be moved, it never carried the object to the sink. In the cleaning games the same lesson won \ev{Misfit/clean/lesson}\%, and
-\ev{Misfit/clean/condition}\% with the words ``when the task asks for a clean object'' in front of it (\ev{Misfit/clean/condition/diff}, \ev{Misfit/clean/condition/ci}, 99\%). Why these words help so much, the test cannot say: they
+\textbf{In heating games, where the cleaning lesson did not fit, it made no large difference to the games won; where it fits, saying when it applies added many wins.} In the heating games a loss of up to about nine points is not ruled out. In \ev{Misfit/plates/n} of them (``put a hot plate in'') the model never took a plate
+and never won; without them the difference is \ev{Misfit/noplates/diff} (\ev{Misfit/noplates/ci}). Why the words ``when the task asks for a clean object'' help so much where the lesson fits, the test cannot say: they
 also make the sentence longer and use the words of the task. In the heating games this version had the lowest share of wins (against the note without a lesson \ev{Misfit/heat/condition-control/diff}, \ev{Misfit/heat/condition-control/ci}, 95\%; no verdict was planned), so
-we do not claim that the lesson with its condition is free of cost [C47].
+we do not claim that it is free of cost [C47].
 
 So for these models a true and fitting lesson can help, and its wording matters. The tests do not show that an agent can write such lessons
 from its own mistakes, or what happens with many lessons at once. Appendix~\ref{app:results} has them in full, with four runs on
