@@ -11,9 +11,9 @@
 
 **The catch:** part of the gain is speed. With 50 steps instead of 20, the lead over no memory on the 285 games shrinks to 7 to 21 points. After 50 steps in the four new rooms, neither Qwen model showed a clear advantage over a short written rule (+5.7 and −4.5 points).
 
-**New in December: how should a memory be written?** One small model (Qwen3-4B) plays the same games twice or more; only its memory changes.
+**New in December: how should a memory be written?** In each row a small model (Qwen3-4B) plays the same games, and only its memory changes.
 
-| Change to the memory | Before | After |
+| Change to the memory | Without it | With it |
 | --- | --- | --- |
 | [Say when a lesson applies](data/lab/alfworld-lesson-misfit-302-qwen3-4b/README.md): "when the task asks for a clean object" in front of it (108 cleaning games) | 54.6% won | **97.2% won** |
 | [Delete old notes, but keep the lesson one of them holds](data/lab/alfworld-old-lesson-121-qwen3-4b/README.md) (121 games) | 7.4% won | **41.3% won** |
