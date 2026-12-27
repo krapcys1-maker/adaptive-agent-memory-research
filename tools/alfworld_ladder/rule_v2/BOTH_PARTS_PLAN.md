@@ -82,7 +82,8 @@ sentence are word for word those of #404.
 
 **Trial first.** 20 plays of five other games. With fewer than 2 wins in 50 steps the model has not passed, the program
 refuses the full run, and that is the report. This is a stopping rule that saves a day, not proof that the model cannot
-play: a model that wins 10% of its games fails it about 4 times in 10. The trial never enters the result.
+play: if the 20 plays were independent, a model that wins 10% of its games would fail about 4 times in 10, and they are
+four plays each of five games, so it is more. The trial never enters the result.
 
 ## The main test, fixed now
 
@@ -106,8 +107,9 @@ never added together. **A verdict needs all 1,644 plays,** and a replay that con
 These readings never change the verdict. All use 20 steps and 95% unless they say otherwise.
 
 1. **Do both together help at all?** Both − filler above 0, or "not shown".
-2. **Should an agent get both?** Only if both − rule *and* both − places are above 0. A surplus alone does not say so: with
-   20% (filler), 60% (rule), 5% (places) and 55% (both) the surplus is +10 points and the rule alone is still better.
+2. **Are both better than each part alone?** Shown only if both − rule *and* both − places are above 0. An agent should
+   get both only if (1) holds too. A surplus alone does not say so: with 20% (filler), 60% (rule), 5% (places) and 55%
+   (both) the surplus is +10 points and the rule alone is still better.
 3. **Was there room?** If the sum of the two gains is above 90% of the games, a surplus can hardly show. We say so.
 4. **The same surplus at 50 steps, and the difference between the two** (surplus at 20 − surplus at 50, with its
    interval). If it is shown at 20 and not at 50, we write exactly that. "Not shown at 50" does not mean "only faster".
@@ -128,23 +130,23 @@ Written before the first play. In a model that wins between 5% and 40% of the ga
 above 0 with probability 0.85, most likely +5 to +14 points, and smaller at 50 steps. In a model that wins more than 60%
 with filler: about 0 or below.
 
-**What counts for or against it:** only models in which both together are shown to help (1) and there was room (3). **What
-would prove us wrong:** two such models with the verdict "less" or "no large surplus". Then we drop the idea. The other
-models are listed all the same, with their verdict.
+**What counts for or against it:** only models that win 5% to 40% with filler, in which both together are shown to help (1)
+and there was room (3). **What would prove us wrong:** two such models with the verdict "less" or "no large surplus". Then
+we drop the idea. The guess about strong models is weaker and has no such rule. Every model is listed with its verdict.
 
 ## How sure can one run be?
 
-In the old data the standard error with three plays was 3.6 points at 20 steps. If it is the same here, the approximate
-chance that the interval of the surplus lies above 0:
+In the old data the standard error was 3.6 points at 20 steps, with three plays of 151 games. With 137 games that
+becomes about 3.8 points. The approximate chance that the interval of the surplus lies above 0:
 
 | True surplus | Chance |
 |---:|---:|
-| +5 | 0.26 |
-| +8 | 0.58 |
-| +10 | 0.77 |
-| +13.5 | 0.96 |
+| +5 | 0.24 |
+| +8 | 0.53 |
+| +10 | 0.72 |
+| +13.5 | 0.93 |
 
-If there is no surplus at all, 8 points are excluded in about 6 of 10 runs. A smaller surplus of about 5 points
+If there is no surplus at all, 8 points are excluded in about 5 of 10 runs. A smaller surplus of about 5 points
 would mostly be missed, so "open" is a likely and honest outcome. Another model can have a larger standard error.
 
 ## What this cannot show
@@ -199,9 +201,10 @@ python both_parts_analysis.py ~/records.jsonl --json ~/result.json
 ```
 
 - `run` refuses other games, settings, code or another server than in the trial. **It cannot see everything:** your
-  server does not report its precision or its reasoning switch. If you restart it, use the same command.
+  server does not report its precision, its reasoning switch or, for a model it downloaded itself, the commit. We rely
+  on what you write in `SETUP`. If you restart the server, use the same command.
 - A failed play is never counted as a loss. It goes to `records.jsonl.errors.jsonl` and is played again when you start
-  the same command again. **Exit code 6:** plays are left. **7:** the trial was not passed. **1:** refused, with the reason.
+  the same command again. If no play ends for two hours, the program stops by itself. **Exit code 6:** plays are left. **7:** the trial was not passed. **1:** refused, with the reason.
 - **Time,** scaled from earlier runs: about 30 to 38 hours for a 4B model on one RTX 3060; about 12 hours for a 9B model on
   two RTX 3090 with `--parallel 32` ([#404](../../../data/contrib/places404-qwen35-9b-kangtegong/README.md): 1,280 plays in
   9.6 hours). Your trial tells you more: its 20 plays are about 1/82 of the full run, but with less running in parallel.
@@ -213,5 +216,5 @@ python both_parts_analysis.py ~/records.jsonl --json ~/result.json
 - a trial that was not passed, or a run you stopped: the same files as far as they exist, no verdict, and one sentence
   about why it ended. **Every started run is reported.**
 
-Look through the error file first: messages can hold a folder name of your computer. Shorten those. We replay every play
+Look through the error file and your server command first: they can hold a folder name of your computer. Shorten those. We replay every play
 before we use a number.

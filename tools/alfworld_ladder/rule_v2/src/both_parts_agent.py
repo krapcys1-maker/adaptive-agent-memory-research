@@ -86,8 +86,11 @@ def jobs(trial: bool = False) -> list:
 
 def cmd_batch(a) -> int:
     js = jobs(a.trial)
+    text = "".join(json.dumps(j) + "\n" for j in js)
+    if os.path.exists(a.out) and open(a.out, encoding="utf-8").read() != text:
+        sys.exit(f"{a.out} exists and holds something else: choose another name")
     with open(a.out, "w", encoding="utf-8", newline="\n") as f:
-        f.writelines(json.dumps(j) + "\n" for j in js)
+        f.write(text)
     print(f"{len(js)} plays -> {a.out}")
     return 0
 
@@ -144,9 +147,14 @@ def make_card(data_root: str, setup: str) -> dict:
                          "set LADDER_MODEL")
     if (mine[0].get("max_model_len") or 0) < CONTEXT:
         raise ValueError(f"start the server with --max-model-len {CONTEXT} or more")
-    chat = ask("/tokenize", {"model": A.CFG["model"], "messages": [{"role": "user", "content": "Hello"}]})
-    return {"program": PROGRAM, "model": A.CFG["model"], "setup": setup, "weights": V.served_weights(),
-            "chat_format_sha256": hashlib.sha256(json.dumps(chat.get("tokens")).encode()).hexdigest(),
+    tokens = ask("/tokenize", {"model": A.CFG["model"], "messages": [{"role": "user", "content": "Hello"}]}).get("tokens")
+    weights = V.served_weights()
+    if not tokens or not weights or not weights.get("root"):
+        raise ValueError("the server does not say how it formats a chat or what it loaded: is it vLLM 0.33 or newer?")
+    if os.path.isabs(weights["root"]):
+        weights["root"] = os.path.basename(weights["root"].rstrip("/"))      # the card is published: no private folder
+    return {"program": PROGRAM, "model": A.CFG["model"], "setup": setup, "weights": weights,
+            "chat_format_sha256": hashlib.sha256(json.dumps(tokens).encode()).hexdigest(),
             "vllm": ask("/version")["version"], "max_model_len": mine[0]["max_model_len"],
             "settings": {**SETTINGS, **FIXED}, "code": code(), "game_files_sha256": GAME_FILES_SHA256}
 
@@ -155,9 +163,17 @@ def digest(rec: dict) -> str:
     return hashlib.sha256(json.dumps(rec, sort_keys=True).encode()).hexdigest()
 
 
+def own_records(path: str) -> list:
+    """The records of a file; each has to name the card that lies next to it, so runs cannot be mixed."""
+    recs, card = V.read_jsonl(path), digest(json.load(open(path + ".card.json", encoding="utf-8")))
+    if any(r["metrics"].get("card_sha256") != card for r in recs):
+        raise ValueError(f"{path} holds plays of another run than its card")
+    return recs
+
+
 def trial_wins(path: str) -> int:
     """Wins of a complete trial; a trial with a play missing or standing there twice is refused."""
-    recs = V.read_jsonl(path)
+    recs = own_records(path)
     if sorted(map(V.key, recs)) != sorted(map(V.key, jobs(trial=True))):
         raise ValueError(f"{path} is not a complete trial")
     return sum(r["metrics"]["won"] for r in recs)
@@ -186,10 +202,10 @@ def prepare(a) -> list:
         if trial_wins(a.trial) < TRIAL_WINS:
             raise ValueError(f"the trial has fewer than {TRIAL_WINS} wins: the plan stops here for this model")
     card["batch_sha256"] = R.sha256(a.batch)
-    for suffix in V.LOGS:
-        V.repair_tail(a.out + suffix)
     if os.path.exists(path):
         same_card(path, card, a.out)
+        for suffix in V.LOGS:                                   # only files that are known to be ours
+            V.repair_tail(a.out + suffix)
     elif any(os.path.exists(a.out + x) for x in V.LOGS):
         raise ValueError(f"{a.out} or its logs exist without their card: use a new file")
     else:
@@ -202,13 +218,20 @@ def prepare(a) -> list:
         with open(path + ".tmp", "w", encoding="utf-8", newline="\n") as f:
             f.write(json.dumps(card, indent=1) + "\n")
         os.replace(path + ".tmp", path)
-    have = [V.key(r) for r in V.read_jsonl(a.out)]
+    have = [V.key(r) for r in own_records(a.out)]
     if len(set(have)) != len(have) or not set(have) <= set(map(V.key, batch)):
         raise ValueError(f"{a.out} holds a play twice or a play of another list")
     return batch
 
 
 # --- run --------------------------------------------------------------------------------------------------------------
+def play(job: dict, card: str) -> dict:
+    rec = G.episode(job)
+    if "error" not in rec:
+        rec["metrics"]["card_sha256"] = card
+    return rec
+
+
 def cmd_run(a) -> int:
     import fcntl
     try:
@@ -222,6 +245,7 @@ def cmd_run(a) -> int:
     have = set(map(V.key, V.read_jsonl(a.out)))
     todo, reason = [j for j in batch if V.key(j) not in have], None
     print(f"{len(batch)} plays, {len(have)} recorded, running {len(todo)} with {a.parallel} in parallel", flush=True)
+    card = digest(json.load(open(a.out + ".card.json", encoding="utf-8")))
     if todo:
         # fork: the workers inherit the repairs; each worker is replaced after 20 plays
         with multiprocessing.get_context("fork").Pool(
@@ -229,7 +253,7 @@ def cmd_run(a) -> int:
                 initargs=(a.data_root, None, SETTINGS["prompt"], SETTINGS["t_star"], SETTINGS["max_steps"])) as pool:
             def submit(job, callback):
                 who = {k: job[k] for k in ("unit", "arm", "seed")}
-                pool.apply_async(G.episode, (job,), callback=callback,
+                pool.apply_async(play, (job, card), callback=callback,
                                  error_callback=lambda e: callback({**who, "error": f"worker: {e!r}"[:300]}))
             _, _, reason = V.run_jobs(submit, todo, a.out, a.parallel)
     recs = V.read_jsonl(a.out)
@@ -289,6 +313,8 @@ def play_again(job: tuple) -> tuple:
 
 def cmd_replay(a) -> int:
     """One line per record, in the same order, with the digest of the record it belongs to."""
+    if game_files(a.data_root) != GAME_FILES_SHA256:
+        sys.exit(f"the game files in {a.data_root} are not the ones of the plan")
     recs, bad = V.read_jsonl(a.records), 0
     with multiprocessing.Pool(a.workers, maxtasksperchild=20) as pool, \
             open(a.records + ".replay.jsonl", "w", encoding="utf-8", newline="\n") as f:

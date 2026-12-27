@@ -12,6 +12,7 @@ import argparse
 import collections
 import json
 import math
+import os
 import random
 import sys
 
@@ -27,6 +28,7 @@ CONTRASTS = {"surplus": SURPLUS,
              "both - places": {"rule_places": 1.0, "places_only": -1.0}}
 LIMITS = (20, 50)
 SMALL = 0.08                  # a surplus below this is too small to matter for a memory (our choice, as in SHORT_PLAN)
+PREDICTED = (0.05, 0.40)       # wins with filler for which the plan predicts a surplus
 ROOM = 0.90                   # above this sum a surplus has too little room to show
 DRAWS = 4000
 
@@ -46,8 +48,8 @@ def check(recs: list) -> None:
     for r in recs:
         m, who = r["metrics"], f"{r['unit']} {r['arm']}"
         got = {k: m[k] for k in plan}
-        if got != plan or not m.get("guarded_run"):
-            raise ValueError(f"no verdict: {who} was played with {got} or without the repairs of guarded_run.py")
+        if got != plan or m.get("guarded_run") != B.G.DIGEST:
+            raise ValueError(f"no verdict: {who} was played with {got} or without this guarded_run.py")
         if abs(m["block_length_diff"]) > B.MAX_LENGTH_DIFF:
             raise ValueError(f"no verdict: the text of {who} has another length than planned")
         won, steps = m["won_step"], m["steps"]
@@ -63,6 +65,8 @@ def check_origin(path: str, recs: list) -> None:
     if card["program"] != B.PROGRAM or card["model"] != recs[0]["metrics"]["model"] or \
             card["game_files_sha256"] != B.GAME_FILES_SHA256 or card["settings"] != {**B.SETTINGS, **B.FIXED}:
         raise ValueError("no verdict: the card belongs to another run")
+    if any(r["metrics"].get("card_sha256") != B.digest(card) for r in recs):
+        raise ValueError("no verdict: these plays were not all made under this card")
     done = B.V.read_jsonl(path + ".replay.jsonl")
     if [d["record_sha256"] for d in done] != [B.digest(r) for r in recs]:
         raise ValueError("no verdict: play these records again first (`replay`)")
@@ -118,7 +122,8 @@ def expected(p: dict) -> dict:
     if all(0 < x < 1 for x in (filler, rule, places)):
         logit = sum(s * math.log(x / (1 - x)) for s, x in ((1, rule), (1, places), (-1, filler)))
         out["odds"] = 1 / (1 + math.exp(-logit))
-        out["chances"] = rule * places / filler if rule * places <= filler else None
+    if filler and rule * places <= filler:
+        out["chances"] = rule * places / filler
     return out
 
 
@@ -167,8 +172,9 @@ def notes(c: dict, p: dict) -> dict:
     def above(name):
         return c[name]["ci"][0] > 0
     helps, room = above("both - filler"), expected(p)["sum"] <= ROOM
-    return {"both_help": helps, "room": room, "counts_for_the_prediction": helps and room,
-            "show_both": above("both - rule") and above("both - places")}
+    return {"both_help": helps, "room": room,
+            "counts_for_the_prediction": helps and room and PREDICTED[0] <= p["placebo"] <= PREDICTED[1],
+            "both_beat_each_single": above("both - rule") and above("both - places")}
 
 
 def groups(tasks: list) -> dict:
@@ -227,9 +233,8 @@ def text(o: dict) -> str:
         w = o[f"within {limit}"]
         e = w["expected_both"]
         out += [f"Won within {limit} steps: " + ", ".join(f"{names[a]} {100 * w['won'][a]:.1f}%" for a in ARMS)]
-        out += [f"  `both` expected from the sum {100 * e['sum']:.1f}%" + ("" if e["odds"] is None else
-                f", from the odds {100 * e['odds']:.1f}%, from the chances " +
-                ("above 100%" if e["chances"] is None else f"{100 * e['chances']:.1f}%"))]
+        out += [f"  `both` expected from the sum {100 * e['sum']:.1f}%" + "".join(
+            f", from the {k} " + ("no value" if e[k] is None else f"{100 * e[k]:.1f}%") for k in ("odds", "chances"))]
         out += [f"  {k}: {with_ci(c)}" for k, c in w["contrasts"].items()]
         out += [f"  both - expected from the odds: {'not computed' if w['above_odds']['diff'] is None else with_ci(w['above_odds'])}"]
         out += [f"    {k} ({g['surplus']['games']} games): " + ", ".join(f"{names[a]} {100 * g['won'][a]:.0f}%" for a in ARMS)
@@ -237,7 +242,7 @@ def text(o: dict) -> str:
     n = o["notes"]
     out += [f"VERDICT (surplus within 20 steps): {o['verdict']}. {o['sentence']}",
             "- Both together against filler: " + ("shown to help." if n["both_help"] else "not shown to help this model."),
-            "- Both together against each part alone: " + ("shown to be better than either." if n["show_both"] else
+            "- Both together against each part alone: " + ("shown to be better than either." if n["both_beat_each_single"] else
                                                            "not shown to be better than both the rule and the places."),
             "- Room for a surplus: " + ("yes." if n["room"] else "little (the sum is above 90% of the games)."),
             "- Counts for or against the prediction of the plan: " + ("yes." if n["counts_for_the_prediction"] else "no."),
@@ -253,6 +258,9 @@ def main(argv=None) -> int:
     ap.add_argument("--json", help="also write the numbers to this file")
     a = ap.parse_args(argv)
     try:
+        if a.json and any(os.path.exists(a.json) and os.path.exists(x) and os.path.samefile(a.json, x) for x in
+                          (a.records, a.records + ".card.json", a.records + ".replay.jsonl")):
+            raise ValueError("--json names one of the input files: choose another name")
         recs = B.V.read_jsonl(a.records)
         o = report(recs)
         check_origin(a.records, recs)

@@ -1,6 +1,7 @@
 """CPU tests of "rule, places, or both" (tools/alfworld_ladder/rule_v2/BOTH_PARTS_PLAN.md): no GPU, no model, no ALFWorld.
 The run is tested as a whole with an invented game and an invented model server."""
 import collections
+import hashlib
 import http.server
 import importlib
 import json
@@ -99,10 +100,13 @@ def test_the_arms_differ_only_in_the_rule_and_the_sentence(code, monkeypatch):
 
 
 # --- the verdict ------------------------------------------------------------------------------------------------------
+GUARDED = hashlib.sha256((RULE_V2.parent / "guarded_run.py").read_bytes()).hexdigest()[:12]
+
+
 def record(job: dict, won, **metrics) -> dict:
     m = {"won": won is not None, "won_step": won, "steps": won or 50, "model": "m", "block_length_diff": 0.0, "truncated": 0,
          "temperature": 0.7, "max_tokens": 2048, "min_tokens": 8, "history_length": 50, "prompt": "v6", "t_star": 20,
-         "max_steps": 50, "guarded_run": "x"}
+         "max_steps": 50, "guarded_run": GUARDED}
     return {"unit": job["unit"], "arm": job["arm"], "seed": 0, "solved": won is not None and won <= 20,
             "actions": ["look"] * (won or 50),
             "metrics": {**m, **metrics}}
@@ -113,18 +117,19 @@ def play(code, chance: dict, seed: int = 0) -> list:
     return [record(j, 10 if rng.random() < chance[j["arm"]] else None) for j in code.B.jobs()]
 
 
-@pytest.mark.parametrize("filler, rule, places, both, name, help_, room, show_both", [
+@pytest.mark.parametrize("filler, rule, places, both, name, help_, room, better", [
     (0.10, 0.35, 0.15, 0.75, "more", True, True, True),
     (0.10, 0.40, 0.40, 0.40, "less", True, True, False),
     (0.20, 0.40, 0.40, 0.20, "less", False, True, False),                  # two good hints that cancel out
     (0.20, 0.75, 0.75, 0.80, "less", True, False, False),                  # above 90%: said, but the verdict stays
+    (0.65, 0.75, 0.75, 0.76, "less", True, True, False),                   # a strong model does not count for the prediction
     (0.10, 0.70, 0.02, 0.75, "more", True, True, False),                   # a surplus, yet the rule alone does as well
 ])
-def test_invented_models_get_the_verdict_they_were_built_for(code, filler, rule, places, both, name, help_, room, show_both):
+def test_invented_models_get_the_verdict_they_were_built_for(code, filler, rule, places, both, name, help_, room, better):
     o = code.report(play(code, dict(zip(code.ARMS, (filler, rule, places, both)))))
     assert o["verdict"] == name
-    assert o["notes"] == {"both_help": help_, "room": room, "counts_for_the_prediction": help_ and room,
-                          "show_both": show_both}
+    assert o["notes"] == {"both_help": help_, "room": room, "counts_for_the_prediction": help_ and room and filler < 0.4,
+                          "both_beat_each_single": better}
     assert f"VERDICT (surplus within 20 steps): {name}." in code.text(o)
 
 
@@ -164,6 +169,7 @@ def test_two_independent_links_give_a_surplus_in_points_but_not_in_chances(code)
     assert math.isclose(e["sum"], 0.5) and math.isclose(e["chances"], 0.8) and 0.5 < e["odds"] < 0.8
     assert code.expected({"placebo": 0.0, "type_rule": 0.4, "places_only": 0.2})["odds"] is None
     assert code.expected({"placebo": 0.1, "type_rule": 0.5, "places_only": 0.3})["chances"] is None   # 150%
+    assert code.expected({"placebo": 0.1, "type_rule": 0.4, "places_only": 0.0})["chances"] == 0
 
 
 def test_the_interval_is_cr1_with_t(code):
@@ -206,7 +212,7 @@ def test_rooms_are_grouped(code):
     (lambda r: next(x for x in r if not x["solved"]).update(actions=["look"]), "contradicts itself"),
     (lambda r: next(x for x in r if x["solved"]).update(solved=False), "contradicts itself"),
     (lambda r: r[0].update(seed=1), "1 plays are missing"),
-    (lambda r: r[0]["metrics"].pop("guarded_run"), "without the repairs"),
+    (lambda r: r[0]["metrics"].pop("guarded_run"), "without this guarded_run"),
 ])
 def test_no_verdict_from_spoiled_records(code, spoil, message):
     recs = play(code, dict.fromkeys(code.ARMS, 0.5))
@@ -218,7 +224,9 @@ def test_no_verdict_from_spoiled_records(code, spoil, message):
 def test_no_verdict_without_the_card_and_the_replay_of_these_records(code, tmp_path):
     B, path = code.B, tmp_path / "r.jsonl"
     recs = play(code, dict.fromkeys(code.ARMS, 0.5))
-    card = {"program": B.PROGRAM, "model": "m", "game_files_sha256": B.GAME_FILES_SHA256, "settings": {**B.SETTINGS, **B.FIXED}}
+    card = {"setup": "A", "program": B.PROGRAM, "model": "m", "game_files_sha256": B.GAME_FILES_SHA256, "settings": {**B.SETTINGS, **B.FIXED}}
+    for r in recs:
+        r["metrics"]["card_sha256"] = B.digest(card)
 
     def files(card=card, replay=recs, same=True):
         path.write_text("".join(json.dumps(r) + "\n" for r in recs), encoding="utf-8")
@@ -228,7 +236,10 @@ def test_no_verdict_without_the_card_and_the_replay_of_these_records(code, tmp_p
         code.main([str(path), "--json", str(tmp_path / "o.json")])
     files()
     assert json.loads((tmp_path / "o.json").read_text(encoding="utf-8"))["plays"] == 1644
-    for bad, message in (({"card": {**card, "model": "another"}}, "belongs to another run"), ({"same": False}, "another result"),
+    with pytest.raises(SystemExit, match="choose another name"):
+        code.main([str(path), "--json", str(path)])
+    for bad, message in (({"card": {**card, "model": "another"}}, "belongs to another run"),
+                         ({"card": {**card, "setup": "B"}}, "not all made under this card"), ({"same": False}, "another result"),
                          ({"replay": recs[:-1]}, "play these records again"), ({"replay": recs[::-1]}, "play these records again")):
         with pytest.raises(SystemExit, match=message):
             files(**bad)
@@ -240,12 +251,12 @@ def test_no_verdict_without_the_card_and_the_replay_of_these_records(code, tmp_p
 def test_the_power_table_of_the_plan(code):
     def phi(x):
         return 0.5 * (1 + math.erf(x / math.sqrt(2)))
-    se, t = 3.6, code.t975(36)
+    se, t = 3.64 * math.sqrt(151 / 137), code.t975(36)                      # 151 old games, 137 here
     rows = re.findall(r"^\| \+([\d.]+) \| (0\.\d+) \|$", PLAN, re.M)
     assert [x for x, _ in rows] == ["5", "8", "10", "13.5"]
     for surplus, power in rows:
         assert abs(phi(float(surplus) / se - t) - float(power)) < 0.011, surplus
-    assert 0.55 < phi(8 / se - t) < 0.65                                   # "in about 6 of 10 runs"
+    assert 0.5 < phi(8 / se - t) < 0.55 and "in about 5 of 10 runs" in PLAN
 
 
 # --- the whole run, with an invented game and model -------------------------------------------------------------------
@@ -391,6 +402,10 @@ def test_trial_then_run_then_replay(lab):
     assert "another batch_sha256" in run(*go("main.jsonl", "t.jsonl", "--trial", "t.jsonl"), code=1)
     (d / "short.jsonl").write_text((d / "main.jsonl").read_text(encoding="utf-8").split("\n", 1)[1], encoding="utf-8")
     assert "is not a list" in run(*go("short.jsonl", "x.jsonl", "--trial", "t.jsonl"), code=1)
+    (d / "notes.txt").write_text("my notes", encoding="utf-8")            # a foreign file is refused and stays whole
+    assert "exist without their card" in run(*go("main.jsonl", "notes.txt", "--trial", "t.jsonl"), code=1)
+    assert "holds something else" in run("batch", "--out", "notes.txt", code=1)
+    assert (d / "notes.txt").read_text(encoding="utf-8") == "my notes"
     # replay: a win that never happened and a lost game that was cut short are both found
     assert "20 of 20 plays give the same result" in run("replay", "--records", "t.jsonl", "--data-root", "games")
     assert [x["record_sha256"] for x in lines(d / "t.jsonl.replay.jsonl")]
@@ -404,10 +419,14 @@ def test_trial_then_run_then_replay(lab):
 
 @linux
 def test_a_model_that_fails_the_trial_cannot_start_the_full_run(lab):
-    run, _, _ = lab
+    run, _, d = lab
+    assert "passed" in run(*go("trial.jsonl", "good.jsonl", setup="model A"))
     Model.wins = False
     assert "NOT PASSED" in run(*go("trial.jsonl", "t.jsonl"), code=7)
-    assert "fewer than 2 wins" in run(*go("main.jsonl", "m.jsonl", "--trial", "t.jsonl"), code=1)
+    main = go("main.jsonl", "m.jsonl", "--trial", "t.jsonl")
+    assert "fewer than 2 wins" in run(*main, code=1)
+    (d / "t.jsonl").write_bytes((d / "good.jsonl").read_bytes())            # the passed trial of another model
+    assert "another run than its card" in run(*main, code=1)
 
 
 @linux
@@ -426,7 +445,9 @@ def test_two_runs_cannot_write_one_file(lab):
     run, start, d = lab
     Model.slow = 0.05
     first = start(*go("trial.jsonl", "t.jsonl"))
-    while first.poll() is None and not (d / "t.jsonl").exists():
+    for _ in range(1200):
+        if first.poll() is not None or (d / "t.jsonl").exists():
+            break
         threading.Event().wait(0.1)
     assert "another process is writing" in run(*go("trial.jsonl", "t.jsonl"), code=1)
     out = first.communicate(timeout=240)[0]
