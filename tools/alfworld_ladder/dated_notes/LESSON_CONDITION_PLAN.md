@@ -17,12 +17,16 @@ In games where the object has to be heated the lesson does not fit. There the ve
 
 ## The games
 
-Games of the ALFWorld `train` split, all from the last study, with the same lists of notes. We leave out its 20 heating games about a plate: there the goal reads "put a hot plate in ...", the model looked for a hotplate and never won. Without them the numbers above for heating are 42.9% against 50.0% (−7.1 points, −14.2 to 0.0). The model keeps nothing from one play to the next. The plays are new, with other seeds.
+Games of the ALFWorld `train` split, all from the last study, with the same lists of notes. The model keeps nothing from one play to the next. The plays are new, with other seeds.
+
+We leave out its 20 heating games about a plate: there the goal reads "put a hot plate in ...", and the model never took a plate and never won. Without them the last study has 42.9% against 50.0% for the comparison above (−7.1 points, −14.2 to 0.0).
 
 | Kind | Example of a task | Games | Rooms | Plays per version |
 |---|---|---:|---:|---:|
 | **cleaning** | put a clean mug in cabinet | 108 | 36 | 2 per game |
 | **heating** | put a hot mug in cabinet | 127 | 27 | 6 per game |
+
+Some games word the goal differently: "clean some X and put it in Y" (58 games) or "heat some X and put it in Y" (75). As in the last study we show them as "put a clean X in Y" and "put a hot X in Y".
 
 ## The versions
 
@@ -30,7 +34,7 @@ Every game gets a list of dated notes on where things are now, all true, and one
 
 > - Day 9: you played another game and did not solve it. Task: put a clean fork in sidetable. Note: …
 
-In the cleaning games five versions. Each addition has eight words; "…" stands for the lesson above, which never changes.
+In the cleaning games five versions. Each addition has eight words (and nine tokens of the model); "…" stands for the lesson above, which never changes.
 
 | Version | The sentence after "Note:" | Says when it applies | Says "a clean object", close to the words of the task ("a clean mug") |
 |---|---|---|---|
@@ -40,7 +44,7 @@ In the cleaning games five versions. Each addition has eight words; "…" stands
 | **words of the task** | some tasks ask you for a clean object: … | no | yes |
 | **longer only** | the end of that other game showed this: … | no | no |
 
-In the heating games two versions: **condition**, and a control without a lesson ("the fork was not found in any of the places that were searched on that day."). The line is never about the object or the destination of the game at hand, and no other note mentions the sink.
+In the heating games two versions: **condition**, and a control without a lesson ("the fork was not found in any of the places that were searched on that day."). The line is never about the object or the destination of the game at hand, and no other note mentions a sinkbasin. (In 3 games, 2 of them heating games, a note says where an object called "sink" was. We keep these lists as they were.)
 
 ## The run
 
@@ -51,12 +55,12 @@ Qwen3-4B on one 12 GB card, at most 20 actions: 1,080 plays of cleaning games an
 The measure is games won. For each game we take the mean of its plays, then the difference between two versions on the same games. Five comparisons, each with a 99% interval (nominally 95% together). The interval comes from 10,000 redraws of the games, and once more of the rooms, where a room counts with all its games; we use the wider of the two.
 
 1. cleaning: condition against lesson (does the last result repeat?)
-2. cleaning: longer only against lesson (do any eight words help?)
+2. cleaning: longer only against lesson (do these eight words help, which state no condition and do not speak of a clean object?)
 3. cleaning: general condition against longer only
 4. cleaning: words of the task against longer only
 5. heating: condition against control
 
-In 3 and 4 both sentences have the same number of words, so a difference is not a matter of length.
+In 3 and 4 both sentences have the same number of words and of tokens, so a difference is not a matter of length.
 
 | Interval | What we will say |
 |---|---|
@@ -69,29 +73,27 @@ If fewer than 5 games differ and the difference is below 5 points, we also say "
 
 What the answers can tell us about the last result:
 
-- If 1 does not show more wins, we say so first, and 2 to 4 are only described.
-- "More" in 2: some of the gain comes with eight added words that neither state a condition nor speak of a clean object.
-- "More" in 3: this general condition helps beyond its length. "More" in 4: these words of the task help beyond their length.
-- "No large difference" in 3 or 4: this sentence alone does not explain most of a gain as large as the last one. "Open" stays open: it does not mean that the sentence does nothing.
+- If 1 does not show more wins, we say so first, and 2 to 4 get no verdict; they are only described.
+- "More" in 2: this opening helps although it neither states a condition nor speaks of a clean object. How much of the last gain is a matter of length, we will not say.
+- "More" in 3 or 4: this sentence helps more than the opening of the same length.
+- "No large difference" in 3 or 4: this sentence brings no large gain over the opening of the same length. Both may still help, or neither. "Open" stays open: it does not mean that the sentence does nothing.
 - We will not say that both things are needed together, or which of them matters more: no comparison here is planned for that. We show the condition against each of the other three additions with 95% intervals, without a verdict.
 
-Two checks repeat the five comparisons and give no verdict of their own: one leaves out the 22 games in which ALFWorld lists the wanted object in two places at the start (6 cleaning, 16 heating); one counts only wins that end with putting the object down, and every other play as lost.
+Two checks repeat the five comparisons and give no verdict of their own: one leaves out the 22 games in which ALFWorld lists the wanted object in two places at the start, one of them the goal (6 cleaning, 16 heating); one counts only wins that end with putting the object down, and every other play as lost.
 
-We also describe, without a verdict: the first time the object is really put at the goal, was it clean or hot at that moment (plays without such a move are counted apart); needless trips to the sink in the heating games; the two groups of cleaning games apart; and what the model writes right after it takes the object.
+We also describe, without a verdict: the first time the object is really put at the goal, was it clean or hot at that moment (heated and then cooled is not hot; plays without such a move are counted apart); needless trips to the sink in the heating games; the two groups of cleaning games apart; and how often the first answer after taking the object repeats "counts as clean".
 
-How sure can we be? For the heating games we drew made-up results 120 times for each case. Each game was as hard as in the last study, and the true difference varied from game to game but not from room to room.
+How sure can we be? For the heating games we drew made-up results 200 times for each case and read them with the same method (2,000 redraws in place of 10,000). Each game was as hard as in the last study; the difference varied from game to game but not from room to room, and its mean is the one in the table.
 
-| True difference in the heating games | "fewer" | "no large difference" |
-|---|---:|---:|
-| 10 points fewer | 98% | 2% |
-| 6 points fewer | 50% | 50% |
-| none | 0% | 100% |
+| True difference in the heating games | "fewer" | "no large difference" | open |
+|---|---:|---:|---:|
+| 10 points fewer | 96% | 3% | 1% |
+| 6 points fewer | 49% | 51% | 0% |
+| none | 2% | 98% | 0% |
 
-With 120 draws these shares are good to about 9 points.
+With 200 draws these shares are good to about 7 points. So a cost of 6 points may be missed, and "no large difference" will not mean "no cost". For the cleaning games we have only a hint: the intervals of the last study reached 10 to 15 points to each side, so an addition that is worth less than about 15 points may stay open.
 
-So a cost of 6 points may be missed, and "no large difference" will not mean "no cost". For the cleaning games we have only a hint: the intervals of the last study reached 10 to 15 points to each side, so an addition that is worth less than about 15 points may stay open.
-
-Only a complete run gets a verdict. Before it, a separate program compares the notes with the rooms, and a trial of four games, not counted, must pass a fixed check.
+Only a complete run gets a verdict, and only if every play has the right notes and settings, ends with a win or after 20 actions, and has no win without the step. Before it, a separate program compares the notes with the rooms, and a trial of four games, not counted, must pass a fixed check.
 
 ## What this study cannot tell
 
