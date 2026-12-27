@@ -1,6 +1,6 @@
 # Plan: which part of the story helps a lesson?
 
-Written on 26 December 2026, before the first game of this study. **Status: not started.** It starts when the [study of lessons that do not fit](LESSON_MISFIT_PLAN.md) has finished on the same card.
+Written on 26 December 2026, before the first game of this study. **Status: played with Qwen3-4B on 26 and 27 December 2026:** [result](../../../data/lab/alfworld-lesson-parts-90-qwen3-4b/README.md). Below this line the plan is as it was before the first game.
 
 ## The question
 

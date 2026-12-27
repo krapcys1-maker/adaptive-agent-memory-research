@@ -108,10 +108,28 @@ In the cooling games the lesson worked. In 90 of them (63 from the study above, 
 | lost game and its task, no advice, "there was also a fridge in that room" | 7.4% |
 | lost game and its task, no advice | 13.3% |
 
-So here: if you shorten old notes, keep what to do **and** where. The advice alone kept most of the gain, but the whole note was 14.1 points better (5.2 to 23.1), and dropping "in the fridge" cost 14.4 points (5.3 to 26.1). Which part of the story helps, we do not know; "solved" or "did not solve" made no large difference (+1.1 points, −5.2 to 7.8).
+So here: if you shorten old notes, keep what to do **and** where. The advice alone kept most of the gain, but the whole note was 14.1 points better (5.2 to 23.1), and dropping "in the fridge" cost 14.4 points (5.3 to 26.1). Which part of the story helps is the next question on this page; "solved" or "did not solve" made no large difference (+1.1 points, −5.2 to 7.8).
 We used two notes. With the one about a pot both drops were smaller (8.8 and 9.6 points) and their intervals reach 0. This is one small model and one kind of step, and we wrote the advice so that it fits every game.
 
 [Lesson and its story](../../data/lab/alfworld-lesson-story-90-qwen3-4b/README.md)
+
+## Which part of the story helps?
+
+The bare advice left out three things: the sentence about another game, the line with its task, and the word "Note:". In the same 90 games we put them back one at a time (new answers of the same model, four plays per game, plan public before the run):
+
+| The line about the other game | Plays won |
+| --- | ---: |
+| you played another game and did not solve it. Task: put a cool mug in sidetable. Note: always cool the mug in the fridge first, ... | 75.8% |
+| you played another game and did not solve it. Note: always cool the mug in the fridge first, ... | 70.8% |
+| Task: put a cool mug in sidetable. Note: always cool the mug in the fridge first, ... | 69.2% |
+| Note: always cool the mug in the fridge first, ... | 61.1% |
+| always cool the mug in the fridge first, ... | 60.8% |
+| lost game and its task, no advice | 12.8% |
+
+So here: when you store a lesson, store where it comes from. The sentence about another, lost game helped (8.2 points, 3.3 to 13.2), and so did the line with its task (6.5 points, 0.3 to 12.9), which is less certain: in two checks that we had announced its interval reaches 0. The word "Note:" alone made no large difference.
+Both parts also make the note longer, and we did not test filler of the same length. Most of the gain is in one of the two lessons. This is one small model and one kind of step.
+
+[Parts of a lesson](../../data/lab/alfworld-lesson-parts-90-qwen3-4b/README.md)
 
 ## Does a lesson do harm where it does not fit?
 

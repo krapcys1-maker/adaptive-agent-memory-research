@@ -1,0 +1,10 @@
+{"task": "train/pick_cool_then_place_in_recep-Mug-None-CoffeeMachine-7/trial_T20190908_071121_293695", "version": "whole_note", "repeat": 3, "reading": "puts it down first"}
+{"task": "train/pick_cool_then_place_in_recep-Mug-None-Shelf-1/trial_T20190908_073714_857737", "version": "whole_note", "repeat": 3, "reading": "does not think of cooling"}
+{"task": "train/pick_cool_then_place_in_recep-Bowl-None-Microwave-19/trial_T20190909_041115_655821", "version": "with_the_task", "repeat": 2, "reading": "cool as a description"}
+{"task": "train/pick_cool_then_place_in_recep-Pan-None-StoveBurner-15/trial_T20190907_071217_746222", "version": "with_the_task", "repeat": 3, "reading": "cool as a description"}
+{"task": "train/pick_cool_then_place_in_recep-Mug-None-CoffeeMachine-6/trial_T20190906_204029_896727", "version": "with_the_game", "repeat": 1, "reading": "cool as a description"}
+{"task": "train/pick_cool_then_place_in_recep-Pan-None-StoveBurner-18/trial_T20190906_181125_954603", "version": "with_the_game", "repeat": 2, "reading": "cool as a description"}
+{"task": "train/pick_cool_then_place_in_recep-Mug-None-CoffeeMachine-4/trial_T20190907_053101_214309", "version": "labelled_advice", "repeat": 2, "reading": "cool as a description"}
+{"task": "train/pick_cool_then_place_in_recep-Plate-None-Cabinet-22/trial_T20190908_084019_408981", "version": "labelled_advice", "repeat": 2, "reading": "washes it instead"}
+{"task": "train/pick_cool_then_place_in_recep-Cup-None-DiningTable-4/trial_T20190918_182252_255211", "version": "bare_advice", "repeat": 1, "reading": "takes another object"}
+{"task": "train/pick_cool_then_place_in_recep-Potato-None-Microwave-13/trial_T20190907_201157_460732", "version": "bare_advice", "repeat": 2, "reading": "puts it down first"}

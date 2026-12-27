@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="394" viewBox="0 0 800 394" role="img" aria-labelledby="title desc">
+<title id="title">A lesson helps more when the note says where it comes from</title>
+<desc id="desc">Share of plays won. Whole note: 75.8%. With the game: 70.8%. With the task: 69.2%. Labelled advice: 61.1%. Bare advice: 60.8%. Control: 12.8%.</desc>
+<rect x=".5" y=".5" width="799" height="393" rx="12" fill="#ffffff" stroke="#d1d9e0"/>
+<g font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<text x="28" y="38" font-size="20" font-weight="700" fill="#1f2328">A lesson helps more when the note says where it comes from</text>
+<text x="28" y="60" font-size="14" fill="#59636e">90 cooling games, four plays each within 20 steps; Qwen3-4B, ALFWorld</text>
+<path d="M500 86V360" stroke="#e6e9ed"/><text x="500" y="377" font-size="13" text-anchor="middle" fill="#59636e">0%</text>
+<path d="M559 86V360" stroke="#e6e9ed"/><text x="559" y="377" font-size="13" text-anchor="middle" fill="#59636e">25%</text>
+<path d="M618 86V360" stroke="#e6e9ed"/><text x="618" y="377" font-size="13" text-anchor="middle" fill="#59636e">50%</text>
+<path d="M676 86V360" stroke="#e6e9ed"/><text x="676" y="377" font-size="13" text-anchor="middle" fill="#59636e">75%</text>
+<path d="M735 86V360" stroke="#e6e9ed"/><text x="735" y="377" font-size="13" text-anchor="middle" fill="#59636e">100%</text>
+<text x="28" y="103" font-size="15" font-weight="600" fill="#1f2328">Whole note</text><text x="28" y="121" font-size="13" fill="#59636e">“... another game and did not solve it. Task: ... Note: always cool ...”</text>
+<path d="M500 96h174.2a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-174.2z" fill="#0969da"/>
+<text x="686.2" y="112" font-size="15" fill="#1f2328">76%</text>
+<text x="28" y="149" font-size="15" font-weight="600" fill="#1f2328">With the game</text><text x="28" y="167" font-size="13" fill="#59636e">“... another game and did not solve it. Note: always cool ...”</text>
+<path d="M500 142h162.5a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-162.5z" fill="#0969da"/>
+<text x="674.5" y="158" font-size="15" fill="#1f2328">71%</text>
+<text x="28" y="195" font-size="15" font-weight="600" fill="#1f2328">With the task</text><text x="28" y="213" font-size="13" fill="#59636e">“Task: put a cool mug in sidetable. Note: always cool ...”</text>
+<path d="M500 188h158.5a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-158.5z" fill="#0969da"/>
+<text x="670.5" y="204" font-size="15" fill="#1f2328">69%</text>
+<text x="28" y="241" font-size="15" font-weight="600" fill="#1f2328">Labelled advice</text><text x="28" y="259" font-size="13" fill="#59636e">“Note: always cool the mug in the fridge first, ...”</text>
+<path d="M500 234h139.6a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-139.6z" fill="#0969da"/>
+<text x="651.6" y="250" font-size="15" fill="#1f2328">61%</text>
+<text x="28" y="287" font-size="15" font-weight="600" fill="#1f2328">Bare advice</text><text x="28" y="305" font-size="13" fill="#59636e">“always cool the mug in the fridge first, ...”</text>
+<path d="M500 280h139.0a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-139.0z" fill="#0969da"/>
+<text x="651.0" y="296" font-size="15" fill="#1f2328">61%</text>
+<text x="28" y="333" font-size="15" font-weight="600" fill="#1f2328">Control</text><text x="28" y="351" font-size="13" fill="#59636e">“... another game and did not solve it. Task: ... no advice”</text>
+<path d="M500 326h26.0a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-26.0z" fill="#0969da"/>
+<text x="538.0" y="342" font-size="15" fill="#1f2328">13%</text>
+</g>
+</svg>
