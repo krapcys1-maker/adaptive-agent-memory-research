@@ -213,7 +213,7 @@ def lesson_misfit(be):
         if notes[r["task"]]["kind"] == "plain":  # carried the object to the sink, or cleaned it
             taken = next((i for i, x in enumerate(r["replies"]) if x.startswith("You pick up the ")), 99)
             sink += any(x.startswith(("You arrive at sinkbasin", "You clean the ")) for x in r["replies"][taken:])
-    said = [sink == 0 and "0.0 (no trip in any play)" in text]
+    said = [sink == 0 and "0.0 (no trip in any play, so no interval)" in text]
     once = {g["task"] for g in map(json.loads, (ROOT / MISFIT / "games.jsonl").read_text(encoding="utf-8").splitlines()) if not m.two_places(g["task"], g)}
     for key, kind, a, b, level, start in (("heat/lesson", "heating", "lesson", "control", .99, "| 1. heating, won: lesson - control | "), ("heat/always", "heating", "always_advice", "control", .99, "| 3. heating, won: always advice - control | "),
                                           ("clean/condition", "cleaning", "with_condition", "lesson", .99, "| 4. cleaning, won: lesson with its condition - lesson | "), ("clean/always", "cleaning", "lesson", "always_advice", .99, "| 5. cleaning, won: lesson - always advice | "),
