@@ -24,8 +24,8 @@ DOM is exactly PROC − PLACE, so **this run does not say which half of a walkth
 procedure" needed DOM above 0. With three repeats the half-width of the DOM interval is 10.1 points: a difference below
 about 14 points was out of reach. "Open" means "not settled at this precision", not "the two halves are equal".
 
-Each half alone helps: `masked − placebo` **+18.4 [8.7, 28.1]**, `places_only − placebo` **+14.4 [4.5, 24.4]**. Their
-shares of the gain add up to more than 1 (masked 0.74, places only 0.58): the two halves carry partly the same
+Each half alone helps: `masked − placebo` **+18.4 [8.7, 28.1]**, `places_only − placebo` **+14.4 [4.5, 24.4]** (both 97.5%).
+Their shares of the gain add up to more than 1 (masked 0.74, places only 0.58): the two halves carry partly the same
 information. Exploratory: the interaction (`full − masked`) − (`places_only − placebo`) is −8.0 [−14.8, −1.1] (95%).
 
 **Extra arm, the empty skeleton:** the `full` block with every word replaced by `...` marks (labels, brackets,
@@ -69,6 +69,19 @@ to the goal; they are not comparable one to one with the Qwen runs (#357, #404),
   clean (+30.1), cool (+41.3) and heat (+47.8), not in the other three types. PROC is largest in heat (+26.1 [9.8,
   42.3]); without the heat games PROC is still +7.2 [1.7, 12.7] (97.5%, 111 games). Room 10 (the kitchen) holds every
   heat and cool game, so room and task type cannot be told apart there.
+- **Most of the extra wins within 20 steps are in the kitchen** (added 27 December 2026). The plan announced the split between
+  the kitchen and the other three rooms for PLACE, PROC and DOM, with 95% intervals and no verdict. The numbers were in
+  `result.json`, but this page did not report them. @yisuanwang pointed to the split in an
+  [independent recount](../../contrib/yisuanwang-place-or-procedure-recount-2026-12/README.md). In the other three rooms
+  neither PROC nor PLACE is shown. "Not shown" does not mean "no effect": the smaller parts leave wide intervals, and we
+  did not test whether the parts differ. The last two columns and the split by task were not in the plan.
+
+  | Games, 95% intervals | Number | PROC | PLACE | `full − none` | `full − skeleton` |
+  |---|---:|---:|---:|---:|---:|
+  | kitchen | 77 | +14.7 [7.2, 22.2] | +11.3 [0.5, 22.0] | +37.7 [24.9, 50.4] | +35.5 [23.2, 47.8] |
+  | the other three rooms | 57 | +4.7 [−0.8, 10.2] | 0.0 [−7.3, 7.3] | +11.7 [0.7, 22.7] | +6.4 [−5.0, 17.9] |
+  | clean, cool and heat, all rooms | 75 | +16.9 [9.4, 24.3] | +10.2 [−1.3, 21.8] | +38.7 [25.9, 51.5] | +35.1 [22.1, 48.1] |
+  | the other task types, all rooms | 59 | +2.3 [−2.5, 7.1] | +1.7 [−4.3, 7.7] | +11.3 [0.7, 21.9] | +7.9 [−3.0, 18.9] |
 
 **One mechanism, in heat (descriptive).** Without the procedure the player puts the object into the microwave ("move X
 to microwave") before it ever uses the game's command "heat X with microwave": 49 of 69 episodes with no block, 37 with
@@ -108,7 +121,10 @@ walkthrough, not its places, show the game's command. In cool and clean this pat
 - One player of another family than the preprint's Qwen models; for it the 20-step result measures speed.
 - Four rooms; in them, room and task type are tied (kitchen).
 - The interval is the wider of games independent and games grouped by family (goal and room). 29 of the 141 source
-  walkthroughs appear in more than one family, which the grouping does not cover; intervals may be slightly too narrow.
+  walkthroughs appear in more than one family, which the grouping does not cover. If families that share a walkthrough
+  are put together, 20 groups remain (the same recount). The intervals get wider, and these three contrasts stay above 0:
+  `full − none` [11.3, 41.9], `full − placebo` [9.0, 40.8], PROC [1.8, 19.1] (97.5%; the other two 95%).
+- With only four rooms, intervals grouped by room (3 degrees of freedom) contain 0 for the same three contrasts.
 - **`masked` hides the name of a place, not everything about it** (added 26 December 2026). The text around the name stays, so the player can
   still read "The P is closed" or "On the P, you see ...". That tells whether the object was found on an open surface or behind a door.
   The first `go to` went to a kind of place that needs no opening in 78.9% of the `masked` plays, against 43.3% with `none`, 43.8% with

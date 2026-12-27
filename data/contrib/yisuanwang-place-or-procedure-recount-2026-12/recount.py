@@ -420,7 +420,7 @@ def run(root: Path, run_package_check: bool = True) -> dict:
         }
 
     return {
-        "study": str(STUDY_REL),
+        "study": STUDY_REL.as_posix(),
         "input_digests": {
             "records_jsonl_sha256": sha256_file(study / "records.jsonl"),
             "skeleton_records_jsonl_sha256": sha256_file(study / "skeleton.records.jsonl"),
