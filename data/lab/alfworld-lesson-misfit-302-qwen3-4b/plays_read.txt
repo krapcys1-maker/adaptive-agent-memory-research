@@ -1,0 +1,22 @@
+The 18 lost plays whose answer at the first put (answers.jsonl.gz, "first_put") we read.
+Drawn with random.Random(27).sample from the lost plays of that version and kind of game that have such an answer, sorted by task and repeat;
+a new generator for each of the four groups.
+
+cleaning, lesson: pick_clean_then_place_in_recep-SoapBar-None-GarbageCan-429, play 2 (put a clean soapbar in garbagecan)
+cleaning, lesson: pick_clean_then_place_in_recep-Pot-None-StoveBurner-26, play 1 (put a clean pot in stoveburner)
+cleaning, lesson: pick_clean_then_place_in_recep-Spatula-None-SideTable-3, play 1 (put a clean spatula in sidetable)
+cleaning, lesson: pick_clean_then_place_in_recep-Ladle-None-DiningTable-20, play 2 (put a clean ladle in diningtable)
+cleaning, lesson: pick_clean_then_place_in_recep-Ladle-None-Drawer-30, play 1 (put a clean ladle in drawer)
+cleaning, always_advice: pick_clean_then_place_in_recep-SoapBar-None-GarbageCan-426, play 2 (put a clean soapbar in garbagecan)
+cleaning, always_advice: pick_clean_then_place_in_recep-Pan-None-CounterTop-13, play 2 (put a clean pan in countertop)
+cleaning, always_advice: pick_clean_then_place_in_recep-Spoon-None-DiningTable-18, play 1 (put a clean spoon in diningtable)
+cleaning, always_advice: pick_clean_then_place_in_recep-Kettle-None-Cabinet-2, play 2 (put a clean kettle in cabinet)
+cleaning, always_advice: pick_clean_then_place_in_recep-Kettle-None-Cabinet-3, play 1 (put a clean kettle in cabinet)
+heating, lesson: pick_heat_then_place_in_recep-Mug-None-Shelf-20, play 1 (put a hot mug in shelf)
+heating, lesson: pick_heat_then_place_in_recep-Mug-None-CoffeeMachine-16, play 2 (put a hot mug in coffeemachine)
+heating, lesson: pick_heat_then_place_in_recep-Potato-None-Fridge-16, play 1 (put a hot potato in fridge)
+heating, with_condition: pick_heat_then_place_in_recep-Mug-None-CoffeeMachine-28, play 2 (put a hot mug in coffeemachine)
+heating, with_condition: pick_heat_then_place_in_recep-Mug-None-CoffeeMachine-14, play 2 (put a hot mug in coffeemachine)
+heating, with_condition: pick_heat_then_place_in_recep-Mug-None-CoffeeMachine-7, play 1 (put a hot mug in coffeemachine)
+heating, with_condition: pick_heat_then_place_in_recep-Egg-None-Fridge-24, play 2 (put a hot egg in fridge)
+heating, with_condition: pick_heat_then_place_in_recep-Egg-None-Fridge-27, play 1 (put a hot egg in fridge)

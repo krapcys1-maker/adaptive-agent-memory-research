@@ -91,7 +91,7 @@ In the cleaning games above the lesson did not work. In 50 other cleaning games 
 | the object only counts as clean after you clean it in the sinkbasin, even if it looks clean | 50.0% |
 
 So here the large gain came only when the sentence did both: it contradicted the wrong belief that made the agent skip the step, and it spoke of any object, not only the one from the old game. Half of the plays were still lost.
-This is one small model, one kind of step and two sets of sentences written by us. We did not test what such a general lesson does in games where nothing has to be cleaned.
+This is one small model, one kind of step and two sets of sentences written by us. What such a general lesson does where nothing has to be cleaned is the last test on this page.
 
 [Lesson wording](../../data/lab/alfworld-lesson-wording-50-qwen3-4b/README.md)
 
@@ -112,6 +112,22 @@ So here: if you shorten old notes, keep what to do **and** where. The advice alo
 We used two notes. With the one about a pot both drops were smaller (8.8 and 9.6 points) and their intervals reach 0. This is one small model and one kind of step, and we wrote the advice so that it fits every game.
 
 [Lesson and its story](../../data/lab/alfworld-lesson-story-90-qwen3-4b/README.md)
+
+## Does a lesson do harm where it does not fit?
+
+An agent keeps a lesson, and the next task may have nothing to do with it. We gave the lesson about cleaning in three kinds of games (same model, two plays per game, plan public before the run):
+
+| The note after a lost cleaning game | Something has to be cleaned (108 games) | Something has to be heated (147) | Only moved (47) |
+| --- | ---: | ---: | ---: |
+| when the task asks for a clean object, the object only counts as clean after you clean it in the sinkbasin, even if it looks clean | 97.2% | 37.1% | 100.0% |
+| the object only counts as clean after you clean it in the sinkbasin, even if it looks clean | 54.6% | 42.9% | 100.0% |
+| always clean the object in the sinkbasin first | 9.7% | 42.2% | 97.9% |
+| no lesson | 0.0% | 43.2% | 100.0% |
+
+So here the lesson made no large difference to the games won where it did not fit: −0.3 points in the heating games (−8.8 to 11.1), where a loss of up to about 9 points is not ruled out. (In 20 of these games the goal says "put a hot plate in ..."; the model never took a plate and never won; without them −0.4 points, −10.6 to 11.9.) Where the object only had to be moved, the agent never took it to the sink. To say when the lesson applies helped a lot where it fits, +42.6 points (32.6 to 55.6). Why, we do not know yet.
+In the heating games the version with the condition had the lowest share of wins (6.1 points below no lesson, 95% interval −12.2 to 0.0). We had planned no verdict on that, and it needs its own test. This is one small model and one lesson, written by us.
+
+[Lesson that does not fit](../../data/lab/alfworld-lesson-misfit-302-qwen3-4b/README.md)
 
 ## How far this goes
 
