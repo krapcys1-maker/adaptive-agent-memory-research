@@ -1,0 +1,37 @@
+{
+  "settings": {
+    "format_reminder": true,
+    "max_tokens": 2048,
+    "min_tokens": 8,
+    "model": "Qwen/Qwen3-4B-Instruct-2507-FP8",
+    "temperature": 0.7
+  },
+  "plays_with_these_settings": 2160,
+  "plays_at_a_time": 16,
+  "start": "2026-12-26 22:27:36 +0200",
+  "end": "2026-12-27 12:19:42 +0200",
+  "exit_code": 0,
+  "stopped": [],
+  "empty_answers": 0,
+  "trial": {
+    "plays": 18,
+    "games": 3,
+    "empty_answers": 0,
+    "answers": {
+      "whole_note": 34,
+      "with_the_task": 33,
+      "with_the_game": 47,
+      "labelled_advice": 48,
+      "bare_advice": 34,
+      "control": 60
+    },
+    "cut_or_not_usable": {
+      "whole_note": 0,
+      "with_the_task": 0,
+      "with_the_game": 16,
+      "labelled_advice": 7,
+      "bare_advice": 3,
+      "control": 6
+    }
+  }
+}

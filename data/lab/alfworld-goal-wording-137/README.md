@@ -17,10 +17,11 @@ and 20.7% against 47.0% (Qwen3.5-9B). Two solved examples with a similar goal ad
 short rule card that lists the steps of the task type, no gap between the wordings is shown within 50 steps (+2.9
 [−2.7, 8.5] and −1.0 [−5.7, 3.8]).
 
-The models differ in one thing. With the named action, Qwen3-4B gains little from the examples (+4.1 points over no
-memory, 95% interval −3.6 to +11.9), while Qwen3.5-9B still gains 28.0 points (19.2 to 36.8). So for
-Qwen3.5-9B the examples do more on these games than fill in an unsaid action; for Qwen3-4B this is not shown. This paragraph is a description,
-not one of the planned claims.
+The models differ in one thing. With the named action and 50 steps, Qwen3-4B gains little from the examples (+4.1 points over
+no memory, 95% interval −3.6 to +11.9), while Qwen3.5-9B still gains 28.0 points (19.2 to 36.8). **This depends on the step
+limit:** within 20 steps Qwen3-4B gains 22.1 points (14.2 to 30.1) with the named action too. So with a clear goal the
+examples help it to win sooner; with 50 steps to play, a gain is no longer shown. For Qwen3.5-9B the examples do more on
+these games than fill in an unsaid action at both limits. This paragraph is a description, not one of the planned claims.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="chart-dark.svg">
