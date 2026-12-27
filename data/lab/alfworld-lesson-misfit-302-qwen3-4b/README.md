@@ -33,7 +33,7 @@ Two plays per game and version. Share of plays won:
 | 5. **cleaning, won: lesson − "always" advice** | **+44.9** [30.1, 55.9] | more |
 
 Unit: a game, mean of its two plays. The interval is the wider of two bootstraps: drawing games at random, or whole rooms. *More*: the whole interval is above 0. *No large difference*: it contains 0 and lies between −15 and +15 points; a smaller difference is possible. By the plan we also say this when fewer than 5 games differ and the difference is below 5 points; that is the case in comparison 2, where no game differs.
-The plan gives comparison 4 a verdict only if the lesson works at all, that is, if it beats the control by more than 15 points in the cleaning games. It does: by 54.6 points [44.3, 63.0] (95%).
+The plan gives comparison 4 a verdict only if the lesson works at all, that is, if it beats the control in the cleaning games and the lower end of the 95% interval is above 15 points. It does: by 54.6 points [44.3, 63.0] (95%).
 
 **Described only**, no verdict planned (95% intervals):
 
@@ -75,25 +75,26 @@ The two large differences rest on no single note, room or kind of object. In non
 
 ## What the agent does with the note
 
-We looked at the answer the model gives right after it takes the object, and counted two things: whether it repeats the note word for word ("only counts as clean", or "always clean" for the advice), and, more roughly, whether some sentence has "clean" together with "note", "day" or "sink".
+We looked at the answer the model gives right after it takes the object, and counted two things: whether it has an exact phrase of the note ("only counts as clean", or "always clean" for the advice), and, more roughly, whether some sentence has "clean" together with "note", "day" or "sink".
 
-| Version | Word for word, cleaning | Won, when it did | Won, when it did not | Rough count, cleaning | Rough count, heating | Rough count, plain |
+| Version | Exact phrase, cleaning | Won, when it did | Won, when it did not | Rough count, cleaning | Rough count, heating | Rough count, plain |
 |---|---:|---:|---:|---:|---:|---:|
 | **lesson with its condition** | 195 of 215 | 191 of 195 | 19 of 20 | 215 of 215 | 23 of 250 | 18 of 94 |
 | **lesson** | 113 of 214 | 82 of 113 | 36 of 101 | 209 of 214 | 7 of 251 | 7 of 94 |
 | **"always" advice** | 88 of 215 | 15 of 88 | 6 of 127 | 180 of 215 | 8 of 251 | 14 of 94 |
 | control | | | | 129 of 214 | 1 of 249 | 8 of 94 |
 
-- Where the lesson fits, the model speaks of cleaning in nearly every answer with it. With the condition it repeats the rule word for word more often, and it wins more often even when it repeats it. So the lesson alone is mostly noticed but not always applied. This is what we see in the answers; it does not prove why the plays are won.
-- Where the lesson does not fit, the model seldom speaks of it, somewhat more often with the condition. It then can say why it does not apply: "The note about clean objects only applies when the task asks for a clean object". Neither count finds every mention.
-- We read ten lost cleaning plays, drawn at random: five with the lesson and five with the "always" advice. In all ten the model puts the object down because it takes it to be clean already, in most of them because nothing says that it is dirty. In two of the five with the "always" advice it mentions the advice and does not follow it, once because it takes it to be "for a fork, not a kettle".
+- Where the lesson fits, the exact phrase comes up more often with the condition, and with it the model wins more often even when the phrase is there. So with the lesson alone the model often repeats the rule and still does not follow it. This is what we see in the answers; it does not prove why the plays are won.
+- Where the lesson does not fit, the exact phrase almost never comes up. The model can also say why the lesson does not apply: "The note about clean objects only applies when the task asks for a clean object".
+- The rough count finds other wordings, but also sentences that have nothing to do with the note: the goal itself says "clean", and all 7 hits with the lesson in the heating games are of the kind "sinkbasin 1 (for cleaning, not heating)". So it is an upper hint at most, not a count of how often the lesson was noticed.
+- We read ten lost cleaning plays, drawn at random ([list](plays_read.txt)): five with the lesson and five with the "always" advice. In all ten the model puts the object down because it takes it to be clean already, in most of them because nothing says that it is dirty. In two of the five with the "always" advice it mentions the advice and does not follow it, once because it takes it to be "for a fork, not a kettle".
 - The word "hot" is misread in much the same way. We read eight lost heating plays, five of them about a mug: in those five the model takes the mug to be hot already, or decides that "hot" cannot be meant literally. The lesson about "clean" did not cure that. The share of plays in which the object went to the goal and had been heated before that was about the same as with the control (+1.7 points, −4.3 to 8.5).
 - In 32 heating games the object has to go into the fridge. There the agent often heats the object and then cools it in the fridge: in 18 of 64 plays with the lesson, 15 with the control, 22 with the condition, 23 with the "always" advice. None of these 78 plays was won; in 7 of them the object never got into the fridge at all.
 
 ## How it was done
 
 - **Games.** 302 games of the `train` split. In all of them the room has a sink and the wanted object is of a kind that can be cleaned. The cleaning games are those of two earlier studies, with the same notes. Many of the other games were used in earlier studies of ours too. The model keeps nothing from one play to the next.
-  Where the game says "clean some mug and put it in cabinet" (58 games), "heat some mug and put it in cabinet" (85) or "put some mug on cabinet" (24), we show "put a clean mug in cabinet", "put a hot mug in cabinet" or "put a mug in cabinet".
+  Some games word the goal differently. "clean some X and put it in Y" (58 games) is shown as "put a clean X in Y", "heat some X and put it in Y" (85) as "put a hot X in Y", and "put some X on Y" (24) as "put a X in Y".
 - **The run.** A trial of 6 games with other seeds, not counted, passed its fixed check. Then 2,416 plays, on 26 December from 02:16 to 22:05 (UTC+2), no play failed with an error. Of 33,930 answers 3,616 held no action that the game allowed at that moment (from 2,018 our parser could extract none) and 1,447 were cut at the length limit.
 - **One stop.** We stopped the run ourselves at 06:41, after 578 plays, to try another model on the same card. At 07:17 it went on with the same files, settings and seeds, after a second trial. The plays under way at the stop, at most 16, were not written down and were played again from the start. During the run we once printed the share of wins of all versions together, after 66 plays; no result by version was computed before the run was complete.
 - **Wins checked in the game.** We replayed the actions of all 2,416 plays in the game without the model. Every reply and every win or loss came out the same ([`replay.txt`](replay.txt)).
@@ -122,7 +123,8 @@ that a play is won exactly when the goal is reached, and recomputes [`numbers.tx
 | `games.jsonl` | the start of each game: first observation, allowed actions, where every object is |
 | `notes.jsonl` | the four versions of the notes, the kind of game, the goal in the game and the goal shown |
 | `records.jsonl` | one line per play: version, repeat, `order` (in which the plays ended), result, all actions and the replies of the game. The action `None` means that our parser found no action in the answer. `tokens_read_and_written` counts the prompts and the answers of the whole play together |
-| `answers.jsonl.gz` | two full answers of the model per play: the one right after it took the object (2,235 plays), and the one at the first put of the object at the goal (2,106 plays) |
+| `answers.jsonl.gz` | up to two answers of the model per play: the one right after it took the object (2,235 plays), and the one at the first put of the object at the goal (2,106 plays); in 31 plays both are the same answer, and an answer cut at the length limit stays cut |
 | `run.json`, `replay.txt` | settings and times; the replay of all plays |
+| `plays_read.txt` | the 18 lost plays we read |
 
 The other answers of the model are not in this folder.
