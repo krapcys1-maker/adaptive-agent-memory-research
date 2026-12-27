@@ -43,12 +43,12 @@ def data():
 @pytest.fixture(scope="module")
 def numbers(data):
     """Counted once: check.py compares the same numbers with numbers.txt."""
-    kept, count = [], check.numbers
+    kept, count, before, sys.dont_write_bytecode = [], check.numbers, sys.dont_write_bytecode, True
     check.numbers = lambda *a: kept.append(count(*a)) or kept[-1]
     try:
         check.main()
     finally:
-        check.numbers = count
+        check.numbers, sys.dont_write_bytecode = count, before
     return kept[0]
 
 
@@ -161,8 +161,8 @@ def test_check_notices_answers_of_another_play(data):
     answers = copy.deepcopy(data[3])
     actions = {(r["task"], r["version"], r["repeat"]): r["actions"] for r in data[2]}
     does = lambda a: actions[a["task"], a["version"], a["repeat"]][a["action_number"] - 1]
-    a = answers[0]
-    b = next(x for x in answers if does(x) not in (None, "None") and does(x) not in " ".join(a["answer"].lower().split()))
+    a = next(x for x in answers if does(x) not in (None, "None"))
+    b = next(x for x in answers if does(x) in (None, "None") and does(a) in x["answer"])  # it only thinks of that action
     a["answer"], b["answer"] = b["answer"], a["answer"]
     with pytest.raises(SystemExit, match="without its action"):
         check.check_records(*data[:3], answers, AGENT)
@@ -172,6 +172,20 @@ def test_readings():
     cases = {(0.2, (0.01, 0.3), 12): "more", (-0.05, (-0.09, -0.01), 12): "fewer", (0.05, (-0.01, 0.12), 8): "no large difference", (0.05, (-0.01, 0.15), 8): "open",
              (-0.05, (-0.15, 0.02), 8): "open", (0.0, None, 0): "no large difference", (0.06, None, 4): "open", (0.02, None, 90): "open"}
     assert {k: check.verdict(*k) for k in cases} == cases
+
+
+def test_the_condition_of_the_plan():
+    fourth, more = check.PLANNED[3][0], (0.4, (0.3, 0.5), 60, 0)
+    assert check.reading(fourth, more, (0.5, (0.16, 0.6), 60, 0)) == "more" and check.reading(check.PLANNED[4][0], more, (0.0, None, 0, 0)) == "more"
+    assert all(check.reading(fourth, more, c).startswith("no verdict") for c in ((0.5, (0.12, 0.6), 60, 0), (0.5, (0.15, 0.6), 60, 0), (0.0, None, 0, 0)))
+
+
+def test_heated_before_the_first_put():
+    play = lambda *steps: {"task": "train/pick_heat_then_place_in_recep-Mug-None-Cabinet-1/x", "actions": [a for a, _ in steps], "replies": [o for _, o in steps]}
+    take, heat = ("take mug 1 from shelf 1", "You pick up the mug 1 from the shelf 1."), ("heat mug 1 with microwave 1", "You heat the mug 1 using the microwave 1.")
+    put, back = ("move mug 1 to cabinet 1", "You move the mug 1 to the cabinet 1."), ("take mug 1 from cabinet 1", "You pick up the mug 1 from the cabinet 1.")
+    ready = lambda *steps: check.course(play(*steps))["ready_at_first_put"]
+    assert ready(take, heat, put) and not ready(take, heat) and not ready(take, put, back, heat, put)
 
 
 def test_needless_trips_are_counted():
@@ -199,7 +213,7 @@ def test_readme_follows_the_numbers(numbers, readme):
             b = "**" * ("**" in row)
             assert f"| {row} | {b}{signed(d)}{b} [{limits(p)}] | {check.verdict(d, p, sum(differ))} |" in readme, name
         else:
-            assert (d, p, sum(differ)) == (0, None, 0) and all(a["needless"] == 0 for a in t["plain"].values()) and "0.0 (no trip in any play) | no large difference |" in readme
+            assert (d, p, sum(differ)) == (0, None, 0) and all(a["needless"] == 0 for a in t["plain"].values()) and "0.0 (no trip in any play, so no interval) | no large difference |" in readme
     d, p, *_ = numbers["condition"]
     assert f"It does: by {100 * d:.1f} points [{limits(p)}] (95%)" in readme and p[0] > check.LIMIT
     d, p, *_ = numbers["planned"][NAMES[0]]
@@ -211,11 +225,13 @@ def test_readme_follows_the_numbers(numbers, readme):
     a, b = numbers["actions"]["always_advice - control"], numbers["actions"]["lesson - control"]
     two = lambda x: "{:.2f} [{:.2f}, {:.2f}]".format(*(100 * y for y in (x[0], *x[1]))).replace("-", "−")
     assert f"were {two(a).replace(' [', ' actions longer than with the control [')}, those with the lesson {two(b)}" in readme
-    d, p, *_ = numbers["step_first"]["lesson - control"]
+    (d, p, *_), (e, q, *_) = (numbers["described"][f"{k}, won: with condition - always advice"] for k in ("cleaning", "heating"))
+    assert f"{signed(d)} points in the cleaning games [{limits(p)}], {signed(e)} in the heating games [{limits(q)}]" in readme
+    d, p, *_ = numbers["heated_first"]["lesson - control"]
     assert f"({signed(d)} points, {to(p)})" in readme
     for part, words in (("placed", "With these wins counted as lost, the comparisons 1, 3, 4 and 5 are"), ("one_place", "Without the 22 games they are")):
         x = [f"{signed(numbers[part][NAMES[i]][0])} [{limits(numbers[part][NAMES[i]][1])}]" for i in (0, 2, 3, 4)]
-        assert f"{words} {x[0]}, {x[1]}, {x[2]} and {x[3]}." in readme or f"{words} {x[0]}, {x[1]}, {x[2]} and {x[3]}" in readme
+        assert f"{words} {x[0]}, {x[1]}, {x[2]} and {x[3]}" in readme
 
 
 def test_the_parts_of_the_games(numbers, readme):
@@ -238,7 +254,8 @@ def test_counts_in_the_readme(data, numbers, readme):
     assert f"In {len(odd)} wins the last action is the heating or cleaning itself. All but one are in {len({r['task'] for r in odd} & two)} of the {len(two)} games" in readme and sum(r["task"] not in two for r in odd) == 1
     count = lambda m: sum(a["moment"] == m for a in answers)
     assert f"({count('after_pickup'):,} plays)" in readme and f"({count('first_put'):,} plays)" in readme
-    assert f"({sum(' some ' in n['goal_in_game'] for n in notes.values())} games of all kinds) we show" in readme
+    some = {k: sum(" some " in n["goal_in_game"] for n in notes.values() if n["kind"] == k) for k in check.KINDS}
+    assert f'put it in cabinet" ({some["cleaning"]} games), "heat some mug and put it in cabinet" ({some["heating"]}) or "put some mug on cabinet" ({some["plain"]}), we show' in readme
     sizes = [len(n["notes"]["control"]) - 1 for n in notes.values()]
     assert set(sizes) == {9, 10, 12} and f"(12 in most games, 9 or 10 in {sum(x != 12 for x in sizes)})" in readme
     assert f"For {sum(n['lesson'] == 'clean-1' for n in notes.values())} games the lost game is the one above; for the other {sum(n['lesson'] == 'clean-2' for n in notes.values())}" in readme
@@ -249,16 +266,19 @@ def test_counts_in_the_readme(data, numbers, readme):
     assert f'{trips["lesson"]} of 294 plays with the lesson, {trips["always_advice"]} with the "always" advice, none with' in readme and trips["with_condition"] == trips["control"] == 0
     _, fridge, _ = numbers["fridge"]
     cooled = [round(fridge[v]["cooled_after"] * 64 / 100) for v in ("lesson", "control", "with_condition", "always_advice")]
-    assert "({} of 64 plays with the lesson, {} with the control, {} with the condition, {} with the".format(*cooled) in readme
-    for v in ("with_condition", "lesson", "always_advice"):
-        (a, b, won, rest), (h, hn, *_), (p, pn, *_) = (numbers["quotes"][k, v] for k in check.KINDS)
-        assert f"| {LABEL[v]} | {a} of {b} | {won} of {a} | {rest} of {b - a} | {h} of {hn} | {p} of {pn} |" in readme, v
+    assert "in {} of 64 plays with the lesson, {} with the control, {} with the condition, {} with the".format(*cooled) in readme
+    n, won, put = numbers["cooled"]
+    assert f"None of these {n} plays was won; in {n - put} of them the object never got into the fridge at all" in readme and won == 0
+    for v in check.VERSIONS:
+        rough = " | ".join("{} of {}".format(*numbers["speaks"][k, v]) for k in check.KINDS)
+        a, b, won, rest = numbers["quotes"].get(("cleaning", v), (0, 0, 0, 0))
+        assert (f"| {LABEL[v]} | {a} of {b} | {won} of {a} | {rest} of {b - a} | {rough} |" if b else f"| {LABEL[v]} | | | | {rough} |") in readme, v
     assert len(check.LINES["with_condition"].split()) - len(check.LINES["lesson"].split()) == 8
 
 
 def test_quote_is_in_the_data(data, readme):
-    quote = "for a fork, not a kettle"
-    assert f'"{quote}"' in readme and any(quote in " ".join(a["answer"].split()) for a in data[3] if a["version"] == "always_advice")
+    for quote, version in (("for a fork, not a kettle", "always_advice"), ("The note about clean objects only applies when the task asks for a clean object", "with_condition")):
+        assert f'"{quote}"' in readme and any(quote in " ".join(a["answer"].split()) for a in data[3] if a["version"] == version)
 
 
 def test_chart_and_replay(numbers):
@@ -274,7 +294,7 @@ def test_other_pages(data, numbers):
     won = lambda k, v: f"{t[k][v]['won']:.1f}%"
     front = read("README.md")
     (d, p, *_), (e, q, *_) = numbers["planned"][NAMES[0]], numbers["planned"][NAMES[3]]
-    assert f"{won('heating', 'lesson')} of the heating plays won with it, {won('heating', 'control')} without ({signed(d)} points, {to(p)})" in front
+    assert f"{won('heating', 'lesson')} of the heating plays with it, {won('heating', 'control')} without ({signed(d)} points, {to(p)})" in front
     assert f"the same lesson won {won('cleaning', 'lesson')}, and {won('cleaning', 'with_condition')} once" in front and f"({signed(e)} points, {to(q)})" in front and f'first" won {won("cleaning", "always_advice")}' in front
     page = read("docs/questions/outdated-memory.md").split("## Does a lesson do harm where it does not fit?")[1].split("## ")[0]
     rows = [x.split(" | ")[1:] for x in page.splitlines() if x.endswith("% |")]
