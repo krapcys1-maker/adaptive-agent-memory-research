@@ -49,6 +49,7 @@ def test_all_checks_pass_on_the_packages():
     (sn.lesson_story, sn.STORY, "README.md", "\u22129.6 [\u221221.1", "\u22128.6 [\u221221.1"), (sn.lesson_story, sn.STORY, "README.md", "\u22128.8 [\u221220.2, 0.0] | \u22129.6 [\u221221.1, 0.8]", "\u22129.6 [\u221221.1, 0.8] | \u22128.8 [\u221220.2, 0.0]"),
     (sn.lesson_story, sn.STORY, "README.md", "| **name only** | 7.4%", "| **advice only** | 7.4%"), (sn.lesson_story, sn.STORY, "README.md", "advice only beats the control by", "name only beats the control by"),
     (sn.lesson_misfit, sn.MISFIT, "README.md", "| 54.6% | 42.9% |", "| 54.6% | 43.9% |"), (sn.lesson_misfit, sn.MISFIT, "README.md", "**+42.6** [32.6", "**+43.6** [32.6"), (sn.lesson_misfit, sn.MISFIT, "README.md", "[\u22128.8, 11.1] |", "[\u22128.8, 10.1] |"),
+    (sn.lesson_misfit, sn.MISFIT, "README.md", "| 49.6% |", "| 59.6% |"),
     (sn.lesson_misfit, sn.MISFIT, "README.md", "more wins in 19 games and fewer in 37", "more wins in 37 games and fewer in 19"), (sn.lesson_misfit, sn.MISFIT, "README.md", "It does: by 54.6", "It does: by 55.6"),
     (sn.lesson_wording, sn.LESSON, "README.md", "in 57 of 150", "in 58 of 150"), (sn.failure_note, sn.FAIL, "README.md", "\u22126.0 [", "\u22127.0 ["), (sn.failure_note, sn.FAIL, "README.md", "\u22121.0 [", "\u22121.1 ["), (sn.k1, sn.K1, "README.md", "P 32.0%", "P 33.0%"), (sn.k1, sn.K1, "README.md", "[-6.0; 11.4]", "[-5.0; 11.4]")])
 def test_a_changed_number_is_caught(monkeypatch, part, folder, name, old, new):

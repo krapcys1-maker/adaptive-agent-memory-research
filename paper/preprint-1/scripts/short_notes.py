@@ -260,6 +260,10 @@ def lesson_misfit(be):
     d, ci = sum(diff.values()) / len(diff), m.interval(diff, .99)
     out["Misfit/noplates/diff"], out["Misfit/noplates/ci"] = be.f3(d), be.ci3(ci)
     said.append(" points ".join(points(d, ci)) in plain)
+    part = plain.split("## A flaw")[1].split("\n## ")[0]
+    for v, name in (("with_condition", "lesson with its condition"), ("lesson", "lesson"), ("always_advice", "always advice"), ("control", "control")):
+        won = [r["won"] for r in rows if r["version"] == v and notes[r["task"]]["kind"] == "heating" and r["task"] not in plates]
+        said.append(f"| {name} | {100 * sum(won) / len(won):.1f}% |" in part)
     be.check("short notes: the comparisons of the lesson-misfit run used in the text equal the README", all(said), str(said))
     return out
 
