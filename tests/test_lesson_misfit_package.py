@@ -1,5 +1,6 @@
 """The lesson-misfit package: README, chart and other pages follow the data, and check.py notices wrong data."""
 import copy
+import csv
 import hashlib
 import importlib.util
 import re
@@ -155,7 +156,7 @@ def test_check_notices_wrong_records(data, edit, message):
         check.check_records(games, notes, records, answers, AGENT)
 
 
-def test_check_notices_answers_of_another_play(data):
+def test_check_notices_an_answer_with_another_action(data):
     with pytest.raises(SystemExit, match="answers"):
         check.check_records(*data[:3], data[3][1:], AGENT)
     answers = copy.deepcopy(data[3])
@@ -255,7 +256,7 @@ def test_counts_in_the_readme(data, numbers, readme):
     count = lambda m: sum(a["moment"] == m for a in answers)
     assert f"({count('after_pickup'):,} plays)" in readme and f"({count('first_put'):,} plays)" in readme
     some = {k: sum(" some " in n["goal_in_game"] for n in notes.values() if n["kind"] == k) for k in check.KINDS}
-    assert f'put it in cabinet" ({some["cleaning"]} games), "heat some mug and put it in cabinet" ({some["heating"]}) or "put some mug on cabinet" ({some["plain"]}), we show' in readme
+    assert f'put it in Y" ({some["cleaning"]} games) is shown as' in readme and f'"heat some X and put it in Y" ({some["heating"]}) as' in readme and f'"put some X on Y" ({some["plain"]}) as' in readme
     sizes = [len(n["notes"]["control"]) - 1 for n in notes.values()]
     assert set(sizes) == {9, 10, 12} and f"(12 in most games, 9 or 10 in {sum(x != 12 for x in sizes)})" in readme
     assert f"For {sum(n['lesson'] == 'clean-1' for n in notes.values())} games the lost game is the one above; for the other {sum(n['lesson'] == 'clean-2' for n in notes.values())}" in readme
@@ -274,6 +275,19 @@ def test_counts_in_the_readme(data, numbers, readme):
         a, b, won, rest = numbers["quotes"].get(("cleaning", v), (0, 0, 0, 0))
         assert (f"| {LABEL[v]} | {a} of {b} | {won} of {a} | {rest} of {b - a} | {rough} |" if b else f"| {LABEL[v]} | | | | {rough} |") in readme, v
     assert len(check.LINES["with_condition"].split()) - len(check.LINES["lesson"].split()) == 8
+
+
+def test_plays_we_read(data, readme):
+    listed = [re.fullmatch(r"(\w+), (\w+): (\S+), play (\d) \((.+)\)", x).groups() for x in (PACKAGE / "plays_read.txt").read_text(encoding="utf-8").splitlines()[4:]]
+    lost = {(notes_kind, r["version"], r["task"].split("/")[1], str(r["repeat"]), data[1][r["task"]]["goal_shown"]) for r in data[2] for notes_kind in (data[1][r["task"]]["kind"],) if not r["won"]}
+    assert len(set(listed)) == 18 and set(listed) <= lost and [sum(x[0] == k for x in listed) for k in check.KINDS] == [10, 8, 0]
+    assert sum(" mug " in x[4] for x in listed if x[0] == "heating") == 5 and "eight lost heating plays, five of them about a mug" in readme
+
+
+def test_answers_kept_twice(data, readme):
+    assert f"in {check.same_answer_twice(data[3])} plays both are the same answer" in readme
+    hits = [a["answer"] for a in data[3] if a["moment"] == "after_pickup" and a["version"] == "lesson" and data[1][a["task"]]["kind"] == "heating" and check.speaks_of_it(a["answer"])]
+    assert len(hits) == 7 and all(re.search(r"sinkbasin[^.]{0,40}clean|clean[^.]{0,40}sinkbasin", x) for x in hits) and "(for cleaning, not heating)" in " ".join(hits)
 
 
 def test_quote_is_in_the_data(data, readme):
@@ -301,7 +315,12 @@ def test_other_pages(data, numbers):
     assert rows == [[won(k, v) + " |" * (k == "plain") for k in check.KINDS] for v in ("with_condition", "lesson", "always_advice", "control")]
     f, r, *_ = numbers["described"]["heating, won: with condition - control"]
     assert f"{signed(d)} points in the heating games ({to(p)})" in page and f"{signed(e)} points ({to(q)})" in page and f"({-100 * f:.1f} points below no lesson, 95% interval {to(r)})" in page
-    row = next(x for x in read("data/lab/experiment-registry.csv").splitlines() if x.startswith("ALFWORLD-LESSON-MISFIT-302-QWEN3-4B,"))
+    with (ROOT / "data/lab/experiment-registry.csv").open(encoding="utf-8", newline="") as h:
+        table = list(csv.DictReader(h))
+    assert all(None not in r and None not in r.values() for r in table)  # a comma without quotes moves every later field
+    entry = next(r for r in table if r["experiment_id"] == "ALFWORLD-LESSON-MISFIT-302-QWEN3-4B")
+    assert entry["artifact_path"] == "data/lab/alfworld-lesson-misfit-302-qwen3-4b/records.jsonl" and entry["repetitions"] == "2 plays per game and version" and entry["reader_model"].startswith("Qwen3-4B")
+    row = entry["result"]
     for i, words in ((0, "lesson - control"), (2, "always advice - control"), (3, "with condition - lesson"), (4, "lesson - always advice")):
         d, p, *_ = numbers["planned"][NAMES[i]]
         assert f"{words} {100 * d:+.1f} [{100 * p[0]:.1f},{100 * p[1]:.1f}]" in row

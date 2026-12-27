@@ -178,6 +178,18 @@ def works(condition):
     return condition[1] is not None and condition[1][0] > LIMIT
 
 
+def same_answer_twice(answers):
+    """Plays in which both kept answers belong to the same action; their texts must be equal."""
+    first, twice = {}, 0
+    for a in answers:
+        k = a["task"], a["version"], a["repeat"], a["action_number"]
+        if k in first:
+            need(first[k] == a["answer"], f"two texts for one answer: {k}")
+            twice += 1
+        first[k] = a["answer"]
+    return twice
+
+
 def reading(name, a, condition):
     return "no verdict, the lesson does not work" if name == PLANNED[3][0] and not works(condition) else verdict(a[0], a[1], a[2] + a[3])
 
