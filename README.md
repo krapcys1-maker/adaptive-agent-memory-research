@@ -11,6 +11,16 @@
 
 **The catch:** part of the gain is speed. With 50 steps instead of 20, the lead over no memory on the 285 games shrinks to 7 to 21 points. After 50 steps in the four new rooms, neither Qwen model showed a clear advantage over a short written rule (+5.7 and −4.5 points).
 
+**New in December: how should a memory be written?** In each row a small model (Qwen3-4B) plays the same games, and only its memory changes.
+
+| Change to the memory | Without it | With it |
+| --- | --- | --- |
+| [Say when a lesson applies](data/lab/alfworld-lesson-misfit-302-qwen3-4b/README.md): "when the task asks for a clean object" in front of it (108 cleaning games) | 54.6% won | **97.2% won** |
+| [Delete old notes, but keep the lesson one of them holds](data/lab/alfworld-old-lesson-121-qwen3-4b/README.md) (121 games) | 7.4% won | **41.3% won** |
+| [Put a date on every note](data/lab/alfworld-dated-notes-217-qwen3-4b/README.md) (180 games, first move only) | 15.6% went to the right place first | **86.7% did** |
+
+One model, one game, 20 steps. In the second row almost all of the gain is in games where something has to be cooled. Whole games gained less from dates: 6.7 points. The details are in the list below.
+
 <details>
 <summary><strong>The numbers behind the chart, and seven limits</strong></summary>
 
@@ -401,6 +411,8 @@ The generated tables below show them. The two package READMEs print other interv
 **Interval levels.** The package READMEs call most intervals "95%". That is exact only for V3, V4, V6-W2 and K0P. Taken alone, the intervals of HARD, REP and RULE-V2 are 98.3% intervals, and those of SELFBANK, COMPOUND, RT-SWAP and EM7 are 97.5% intervals. The tables below mark such rows "not 95%". The registered intervals of COMPOUND and RT-SWAP are 95% intervals. Each verdict was computed with the interval its row shows, so no verdict changes ([#231](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/231)).
 
 </details>
+
+**This block covers only the studies of our automated lab.** The last of them was published on 9 December. For newer results see the [top of this page](#does-memory-help-llm-agents) and the [status board](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/84).
 
 <details>
 <summary><strong>Current findings</strong> · expand all comparisons, gains, losses and caveats</summary>
