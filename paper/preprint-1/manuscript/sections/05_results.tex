@@ -197,13 +197,13 @@ answer format); with one sentence about usual places it was enough for Qwen3-4B 
 \subsection{What a short note should say}
 \label{sec:notes}
 The cards tested whether a short rule could replace two walkthroughs. We now ask a narrower question: if a memory records just one earlier
-mistake, which words make it useful? Such a note names an earlier game and its task and ends in one sentence, for example ``always clean the fork first''. Five tests, with claims public before the first game, compared versions of it (Table~\ref{tab:notes}).
+mistake, which words make it useful? Such a note names an earlier game and its task and ends in one sentence, for example ``always clean the fork in the sinkbasin first, before putting it in the sidetable''. Five tests, with claims public before the first game, compared versions of it (Table~\ref{tab:notes}).
 They do not test whether a note could replace the walkthroughs. We wrote all the notes. They speak of another object than the game at hand, but except in part of the fourth test the step they name is the one that the game needs. The first test put the note next to filler, the others among true notes on where things are. Where the object must be cleaned, heated or cooled, the goal that we showed does not name this step as an action, as in ``put a clean mug in cabinet''.
 
 \begin{table}[htbp]
 \centering\small
 \caption{Which words make a short note useful: the main comparisons of five tests, as percentage of plays won and difference, with the interval of each plan (98.3\%; third test 98.75\%, fourth 99\%). Qwen3-4B, except the two marked rows.
-The first test allowed 50 steps, the others 20. The tests share games: \ev{Story/shared} of the \ev{Story/n} cooling games of the third are in the first, the fifth plays those \ev{Story/n} again, and the cleaning games of the fourth include all \ev{Lesson/n} of the second and \ev{Misfit/shared} of the first. All versions are in Appendix~\ref{app:results}. Sources: \rec{557}, \rec{556}, \rec{564}, \rec{570}, \rec{578}.}
+Differences are proportions. Three plays per game and version, two in test 4 and four in test 5. The first test allowed 50 steps, the others 20; compare versions within one test only, because the text around the note differs too. The tests share games: \ev{Story/shared} of the \ev{Story/n} cooling games of the third are in the first, the fifth plays those \ev{Story/n} again, and the cleaning games of the fourth include all \ev{Lesson/n} of the second and \ev{Misfit/shared} of the first. The first two rows of test 5 are means over versions with and without the other part, always with ``Note:''. All versions are in Appendix~\ref{app:results}. Sources: \rec{557}, \rec{556}, \rec{564}, \rec{570}, \rec{578}.}
 \label{tab:notes}
 \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{6.5cm}rl@{}}
 \toprule
@@ -224,18 +224,18 @@ Test, games & Comparison & Plays won (\%) & Difference \\
 \midrule
 5: \ev{Parts/n} cooling & with / without ``you played another game and did not solve it'' & -- & \ev{Parts/game/diff} \ev{Parts/game/ci} \\
  & with / without the line with the task of that game & -- & \ev{Parts/task/diff} \ev{Parts/task/ci} \\
- & with / without the word ``Note:'' & \ev{Parts/won/label} / \ev{Parts/won/bare} & \ev{Parts/label/diff} \ev{Parts/label/ci} \\
+ & ``Note:'' and the advice / the advice alone & \ev{Parts/won/label} / \ev{Parts/won/bare} & \ev{Parts/label/diff} \ev{Parts/label/ci} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \textbf{A note that states the mistake helped, and one that gives advice helped more.} Much of the lead of the advice comes from the note about a mug. Without it, by checks made after the run, the lead is \ev{FailFour/nomug/af/diff} (\ev{FailFour/nomug/af/ci}) on Qwen3-4B and \ev{FailNine/nomug/af/diff}
-(\ev{FailNine/nomug/af/ci}) on Qwen3.5-9B. For Qwen3.5-9B it also needs the third repeat, which we could finish only after raising the spending limit during the run, a deviation from the plan; with two repeats it is open. The notes add a third entry to the prompt that the filler does not have. In the cleaning games the advice hardly helped Qwen3-4B (\ev{FailFour/clean/advice}\% won) [C44].
+(\ev{FailNine/nomug/af/ci}) on Qwen3.5-9B. On all \ev{Fail/n} games the lead on Qwen3.5-9B needs the third repeat, which we could finish only after raising the spending limit during the run, a deviation from the plan; with two repeats it is open. The notes add a third entry to the prompt that the filler does not have. In the cleaning games the advice hardly helped Qwen3-4B (\ev{FailFour/clean/advice}\% won) [C44].
 
 \textbf{The words of a lesson changed how much it helped Qwen3-4B.} In cleaning games general words alone did not help by the rule of the plan. A lesson that speaks of any object and also says what was wrong (``the object only counts as clean after you clean it in the sinkbasin, even if it
 looks clean'') helped far more. It also drops the name of a place from the other game, so part of its lead may come from that [C45].
 
-\textbf{The advice did most of the work, and the text around it added to it.} Without any advice the model won \ev{Story/won/control}\% of the plays, with the advice alone \ev{Story/won/advice}\% and with the whole note \ev{Story/won/whole}\%. Whether the note said that the other game was lost or solved made no large difference (\ev{Story/won/diff}, \ev{Story/won/ci}) [C46].
+\textbf{The advice did most of the work, and the text around it added to it.} With a neutral sentence in place of the advice the model won \ev{Story/won/control}\% of the plays, with the advice alone \ev{Story/won/advice}\% and with the whole note \ev{Story/won/whole}\%. Whether the note said that the other game was lost or solved made no large difference (\ev{Story/won/diff}, \ev{Story/won/ci}) [C46].
 The fifth test put the parts of that text back. The sentence about another game added wins. For the task line the evidence is weaker: in two checks announced in the plan its interval contains zero. Which of the two helps more is not shown.
 Both gains come mostly from the games that got the note about a mug. Both parts also make the line longer, and we did not test filler of the same length, so we cannot say that their meaning is what helps [C48].
 
