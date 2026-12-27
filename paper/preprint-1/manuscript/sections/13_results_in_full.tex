@@ -664,15 +664,18 @@ LOOP-V1's sample: it is a hypothesis.
 condition tested, and the walkthroughs still helped.} For the right ingredients in wrong amounts the game used to answer that
 it could not find a valid recipe, although the recipe stood in the prompt. Problems in task set-up or scoring have been
 reported for many agent benchmarks \citep{zhu2025abc}. The laboratory replayed \ev{Clear/replayed} games
-of LOOP-V1 up to the first such mistake and played them on, twice with the old message and twice with one that says the
+of LOOP-V1, one game per task and condition and from \ev{Clear/tasks} different tasks, up to the first such mistake and played them on, twice with the old message and twice with one that says the
 quantities are wrong (\repo{data/lab/textcraft-clear-v1/}; plan and analysis fixed before the first game, but not public).
 All \ev{Clear/n} tasks stay in each count, and a replayed task counts as the mean of its two samples. With the clear message
 the agent solved \ev{Clear/clear/none} tasks without memory instead of \ev{Clear/old/none}, \ev{Clear/clear/placebo} instead
 of \ev{Clear/old/placebo} with the placebo and \ev{Clear/clear/memory} instead of \ev{Clear/old/memory} with two walkthroughs.
 In the clearer game the walkthroughs led the placebo by \ev{Clear/memory-placebo/diff} (\ev{Clear/memory-placebo/ci}) and no
 memory by \ev{Clear/memory-none/diff} (\ev{Clear/memory-none/ci}). So part of the difficulty came from the game, and the gain
-does not come down to this flaw; that the gain became smaller is not shown. The message was tested as a whole, on one model
-and on tasks used before [C32].
+does not come down to this flaw; that the gain became smaller is not shown. Of the \ev{Clear/lead} extra wins over the placebo, \ev{Clear/kept/lead} come from the
+\ev{Clear/kept/n} tasks in which neither of the two games had such an error, so neither was played on (descriptive).
+The message was tested as a whole: the run does not say whether naming the error, repeating the rule or the longer text
+helped. It also does not say whether the walkthroughs help by what to do or by how a command is written. One model, on tasks used
+before [C32].
 \phantomsection\label{app:hinttest}
 \input{sections/05a_hint_test}
 

@@ -58,6 +58,7 @@ def test_clearer_message(values):
     got = [values[f"Clear/{m}/{a}"] for m in ("old", "clear") for a in ("none", "placebo", "memory")]
     assert got == ["191.5", "201.5", "242", "230", "242", "271"]
     assert (values["Clear/memory-placebo/diff"], values["Clear/memory-placebo/ci"]) == ("+0.097", "[+0.053, +0.140]")
+    assert [values[f"Clear/{k}"] for k in ("replayed", "tasks", "kept/n", "kept/lead", "lead")] == ["276", "137", "180", "15", "29"]
 
 
 def test_one_sentence_about_commands(values):
