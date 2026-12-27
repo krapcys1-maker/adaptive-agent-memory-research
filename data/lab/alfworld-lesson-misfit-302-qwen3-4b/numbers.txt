@@ -89,7 +89,7 @@ left out in turn, smallest and largest difference
   cleaning, won: with condition - lesson     each kind of object (21): +37.4 to +44.6
   cleaning, won: lesson - always advice      each room (36): +42.6 to +46.6
   cleaning, won: lesson - always advice      each kind of object (21): +42.6 to +50.0
-heating, 20 games about a plate ("put a hot plate in ..."): 160 plays, 0 won, the plate was taken in 0
+heating, 20 games about a plate ("put a hot plate in ..."): 160 plays, 0 won, a plate was taken in 0, came into view in 107
 heating without them, won: lesson 49.6, with_condition 42.9, always_advice 48.8, control 50.0
   lesson - control, 99%                       -0.4 [-10.6, +11.9], higher in 32 games, lower in 34
   always_advice - control, 99%                -1.2 [-10.6, +8.6], higher in 28 games, lower in 32

@@ -285,7 +285,15 @@ def test_plays_we_read(data, readme):
 
 
 def test_games_with_a_plate(data, numbers, readme):
-    games, plays, won, taken = numbers["plates"]
+    games, plays, won, taken, seen = numbers["plates"]
+    found = check.plate_answers()
+    check.check_plate_answers(data[1], data[2], found, AGENT)
+    assert f"In {seen} of these plays it came across a plate" in readme and f"[{len(found)} answers](plate_answers.jsonl.gz); in two plays" in readme and seen - len(found) == 2
+    assert all("hot plate" in a["answer"].lower() for a in found)
+    with pytest.raises(SystemExit, match="plate answers"):
+        check.check_plate_answers(data[1], data[2], found[1:], AGENT)
+    with pytest.raises(SystemExit, match="without its action"):
+        check.check_plate_answers(data[1], data[2], [{**found[0], "answer": "I wait."}, *found[1:]], AGENT)
     assert (won, taken) == (0, 0) and f"In {games} of the 147 heating games the object is a plate" in readme and f"{plays} plays, none won" in readme
     ours = sum(" some " in n["goal_in_game"] for n in data[1].values() if n["kind"] == "heating" and n["object"] == "plate")
     assert f"In {ours} of these games the words came from us" in readme and f"| {147 - games} heating games |" in readme
