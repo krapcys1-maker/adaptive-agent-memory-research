@@ -69,8 +69,9 @@ reported here. Three programs failed their own checks and are used for no claim
 the shown walkthrough are descriptive.
 
 A condition is a \emph{measurement problem} when its rate of answers without an action tag, cut-off answers left out, differs from the placebo's by more
-than 0.03 per step and the interval of the difference excludes zero. We apply the same limit to comparisons with no memory. For Qwen3-4B they crossed it wherever
-we counted, because any block changes the format of its answers (Section~\ref{sec:placebofmt}); we call such comparisons \emph{format-confounded}.
+than 0.03 per step and the interval of the difference excludes zero. We apply the same limit to comparisons with no memory. For Qwen3-4B, blocks shown in every
+step crossed it wherever we counted, because any such block changes the format of its answers (Section~\ref{sec:placebofmt}); we call such comparisons \emph{format-confounded}.
+The exception is the run with walkthroughs in the first five steps only: over the whole game it stayed within the limit (Appendix~\ref{app:results}).
 Appendix~\ref{app:methods} gives the full design, the exact settings, the statistical rules, a change of the format rule after one
 program had failed, and which programs share games.
 
