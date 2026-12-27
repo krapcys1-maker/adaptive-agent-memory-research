@@ -194,6 +194,19 @@ def lesson_story(be):
     return out
 
 
+def needless(replies, kind):
+    """Did the agent go to a sink, or clean, while it carried an object of the wanted kind?"""
+    held = None
+    for x in replies:
+        if x.startswith(f"You pick up the {kind} "):
+            held = " ".join(x.split()[4:6])
+        elif held and x.startswith(f"You move the {held} "):
+            held = None
+        elif held and x.startswith(("You arrive at sinkbasin", f"You clean the {held} ")):
+            return True
+    return False
+
+
 def lesson_misfit(be):
     out, m, text = {}, module(MISFIT, "aamr_lesson_misfit_check"), readme(MISFIT)
     rebuilds(be, m, MISFIT)
@@ -202,22 +215,19 @@ def lesson_misfit(be):
     kinds, plain = {"cleaning": "clean", "heating": "heat", "plain": "plain"}, text.replace("**", "").replace('"', "")
     out["Misfit/n"], out["Misfit/plays"] = str(len(notes)), f"{len(rows):,}".replace(",", "{,}")
     out.update({f"Misfit/{s}/n": str(sum(n["kind"] == k for n in notes.values())) for k, s in kinds.items()})
-    said, sink = [f"{out['Misfit/n']} games of the" in text and f"Then {len(rows):,} plays" in text], 0
+    said = [f"{out['Misfit/n']} games of the" in text and f"Then {len(rows):,} plays" in text]
     for v, s in APPLIES.items():
         cells = [[r["won"] for r in rows if r["version"] == v and notes[r["task"]]["kind"] == k] for k in kinds]
         out.update({f"Misfit/{p}/{s}": f"{100 * sum(c) / len(c):.1f}" for p, c in zip(kinds.values(), cells)})
         name = {"condition": "lesson with its condition", "always": "always advice"}.get(s, s)
         said.append([len(c) // 2 for c in cells] == [int(out[f"Misfit/{p}/n"]) for p in kinds.values()] and f"| {name} | " + " | ".join(out[f"Misfit/{p}/{s}"] + "%" for p in kinds.values()) + " |" in plain)
     be.check("short notes: shares of the lesson-misfit run, counted from records.jsonl, equal the README", all(said), "; ".join(out[f"Misfit/{p}/{s}"] for p in kinds.values() for s in APPLIES.values()))
-    for r in rows:
-        if notes[r["task"]]["kind"] == "plain":  # carried the object to the sink, or cleaned it
-            taken = next((i for i, x in enumerate(r["replies"]) if x.startswith("You pick up the ")), 99)
-            sink += any(x.startswith(("You arrive at sinkbasin", "You clean the ")) for x in r["replies"][taken:])
+    sink = sum(needless(r["replies"], notes[r["task"]]["object"]) for r in rows if notes[r["task"]]["kind"] == "plain")
     said = [sink == 0 and "0.0 (no trip in any play, so no interval)" in text]
     once = {g["task"] for g in map(json.loads, (ROOT / MISFIT / "games.jsonl").read_text(encoding="utf-8").splitlines()) if not m.two_places(g["task"], g)}
     for key, kind, a, b, level, start in (("heat/lesson", "heating", "lesson", "control", .99, "| 1. heating, won: lesson - control | "), ("heat/always", "heating", "always_advice", "control", .99, "| 3. heating, won: always advice - control | "),
                                           ("clean/condition", "cleaning", "with_condition", "lesson", .99, "| 4. cleaning, won: lesson with its condition - lesson | "), ("clean/always", "cleaning", "lesson", "always_advice", .99, "| 5. cleaning, won: lesson - always advice | "),
-                                          ("clean/lesson-control", "cleaning", "lesson", "control", .95, "the lower end of the 95% interval is above 15 points. It does: by "), ("heat/condition-control", "heating", "with_condition", "control", .95, None)):
+                                          ("clean/lesson-control", "cleaning", "lesson", "control", .95, "the lower end of the 95% interval is above 15 points. It does: by "), ("heat/condition-control", "heating", "with_condition", "control", .95, None), ("heat/condition-lesson", "heating", "with_condition", "lesson", .95, "")):
         diff = {}
         for r in rows:
             if r["version"] in (a, b) and notes[r["task"]]["kind"] == kind:
@@ -228,9 +238,15 @@ def lesson_misfit(be):
         if start is None:
             out["Misfit/heat/better"], out["Misfit/heat/worse"] = str(sum(x > 0 for x in diff.values())), str(sum(x < 0 for x in diff.values()))
             start, shown = "had the lowest share of wins: ", shown.replace(" [", " points against the control [") + f", more wins in {out['Misfit/heat/better']} games and fewer in {out['Misfit/heat/worse']}"
+        elif start == "":  # not in the README, but in numbers.txt
+            part = (ROOT / MISFIT / "numbers.txt").read_text(encoding="utf-8").split("described, 95% intervals")[1].split("heating, the object")[0]
+            said.append(f"{100 * d:+.1f} [{100 * ci[0]:+.1f}, {100 * ci[1]:+.1f}]" in part)
+            continue
         elif level == .95:
             shown = shown.lstrip("+").replace(" [", " points [")
         said.append(start + shown in plain)
+    with open(ROOT / FAIL / "per_episode.csv", encoding="utf-8", newline="") as h:
+        out["Misfit/shared"] = str(len({r["task"] for r in csv.DictReader(h)} & {t for t, n in notes.items() if n["kind"] == "cleaning"}))
     out["Misfit/twoplaces"] = str(len(notes) - len(once))
     said.append(f"Without the {out['Misfit/twoplaces']} games" in text)
     plates = {t for t, n in notes.items() if n["kind"] == "heating" and n["object"] == "plate"}
