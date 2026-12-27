@@ -2,7 +2,7 @@
 
 **Status: draft, unpublished.** The order of authors was decided on 2026-12-20; the list stays open until the cut-off. No number waits for a public package any more; only consents of authors are marked PENDING.
 
-Draft title: *What Do Retrieved Walkthroughs Give an LLM Agent? Placebo-controlled experiments with experience
+Draft title: *Do Retrieved Walkthroughs Beat Length-Matched Filler? Placebo-controlled experiments with experience
 memory in ALFWorld and TextCraft*
 
 | Path | Contents |
