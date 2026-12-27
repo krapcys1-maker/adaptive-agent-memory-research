@@ -4,6 +4,7 @@
 
 `surplus` = both - rule - places + filler: how much more the two parts give together than the sum of what each gives
 alone, in shares of games won. The value of a game is its mean over three plays; intervals are 95% and grouped by room.
+The card of the run and a successful replay of these very records have to lie next to the file.
 """
 from __future__ import annotations
 
@@ -26,15 +27,14 @@ CONTRASTS = {"surplus": SURPLUS,
              "both - places": {"rule_places": 1.0, "places_only": -1.0}}
 LIMITS = (20, 50)
 SMALL = 0.08                  # a surplus below this is too small to matter for a memory (our choice, as in SHORT_PLAN)
-ROOM = 0.90                   # above this sum the parts have no room to show a surplus
-MAX_LENGTH_DIFF = 0.03
+ROOM = 0.90                   # above this sum a surplus has too little room to show
 DRAWS = 4000
 
 
 def check(recs: list) -> None:
     """Refuse anything but the complete planned list, played with one model and the settings of the plan."""
-    want = {(j["unit"], j["arm"]) for j in B.jobs()}
-    have = collections.Counter((r["unit"], r["arm"]) for r in recs)
+    want = {B.V.key(j) for j in B.jobs()}
+    have = collections.Counter(map(B.V.key, recs))
     twice = [k for k, n in have.items() if n > 1]
     if twice or set(have) != want:
         raise ValueError(f"no verdict: {len(want - set(have))} plays are missing, {len(set(have) - want)} are not in "
@@ -42,17 +42,33 @@ def check(recs: list) -> None:
     models = {r["metrics"]["model"] for r in recs}
     if len(models) != 1:
         raise ValueError(f"no verdict: the records come from {sorted(models)}")
+    plan = {**{k: B.FIXED[k] for k in ("temperature", "max_tokens", "min_tokens", "history_length")}, **B.SETTINGS}
     for r in recs:
-        m = r["metrics"]
-        got = {k: m[k] for k in ("temperature", "max_tokens", "min_tokens", "history_length")} | \
-              {k: m[k] for k in B.SETTINGS}
-        if got != {**{k: B.FIXED[k] for k in ("temperature", "max_tokens", "min_tokens", "history_length")}, **B.SETTINGS}:
-            raise ValueError(f"no verdict: {r['unit']} {r['arm']} was played with {got}")
-        if abs(m["block_length_diff"]) > MAX_LENGTH_DIFF:
-            raise ValueError(f"no verdict: the text of {r['unit']} {r['arm']} has another length than planned")
-        won = m["won_step"]
-        if m["won"] != (won is not None) or not (won is None or 1 <= won <= m["steps"] <= B.SETTINGS["max_steps"]):
-            raise ValueError(f"no verdict: {r['unit']} {r['arm']} contradicts itself about its win")
+        m, who = r["metrics"], f"{r['unit']} {r['arm']}"
+        got = {k: m[k] for k in plan}
+        if got != plan or not m.get("guarded_run"):
+            raise ValueError(f"no verdict: {who} was played with {got} or without the repairs of guarded_run.py")
+        if abs(m["block_length_diff"]) > B.MAX_LENGTH_DIFF:
+            raise ValueError(f"no verdict: the text of {who} has another length than planned")
+        won, steps = m["won_step"], m["steps"]
+        over = won == steps if m["won"] else won is None and steps == B.SETTINGS["max_steps"]
+        if not over or not 1 <= steps == len(r["actions"]) <= B.SETTINGS["max_steps"] or \
+                r["solved"] != (m["won"] and won <= B.SETTINGS["t_star"]):
+            raise ValueError(f"no verdict: {who} contradicts itself about its win or its length")
+
+
+def check_origin(path: str, recs: list) -> None:
+    """The card must describe this run, and the replay must have confirmed exactly these records."""
+    card = json.load(open(path + ".card.json", encoding="utf-8"))
+    if card["program"] != B.PROGRAM or card["model"] != recs[0]["metrics"]["model"] or \
+            card["game_files_sha256"] != B.GAME_FILES_SHA256 or card["settings"] != {**B.SETTINGS, **B.FIXED}:
+        raise ValueError("no verdict: the card belongs to another run")
+    done = B.V.read_jsonl(path + ".replay.jsonl")
+    if [d["record_sha256"] for d in done] != [B.digest(r) for r in recs]:
+        raise ValueError("no verdict: play these records again first (`replay`)")
+    bad = sum(not d["same"] for d in done)
+    if bad:
+        raise ValueError(f"no verdict: {bad} plays give another result when played again")
 
 
 def scores(recs: list, limit: int) -> dict:
@@ -95,13 +111,14 @@ def t975(df: int) -> float:
 
 
 def expected(p: dict) -> dict:
-    """What `both` would win if each part helped the same way with and without the other, on three scales."""
+    """What `both` would win if each part helped the same way with and without the other, on three scales. None: the
+    scale has no such value here (a chance above 1 means that plain multiplying does not fit these parts)."""
     filler, rule, places = p["placebo"], p["type_rule"], p["places_only"]
     out = {"sum": rule + places - filler, "odds": None, "chances": None}
     if all(0 < x < 1 for x in (filler, rule, places)):
         logit = sum(s * math.log(x / (1 - x)) for s, x in ((1, rule), (1, places), (-1, filler)))
         out["odds"] = 1 / (1 + math.exp(-logit))
-        out["chances"] = min(1.0, rule * places / filler)
+        out["chances"] = rule * places / filler if rule * places <= filler else None
     return out
 
 
@@ -133,20 +150,25 @@ def above_odds(score: dict, tasks: list) -> dict:
             "dropped_draws": dropped}
 
 
-def verdict(c: dict, p: dict) -> tuple:
-    """(short name, sentence) of the plan, from the contrasts and the four shares at 20 steps."""
-    if c["both - filler"]["ci"][0] <= 0:
-        return "no help", "The two parts together are not shown to help this model, so there is nothing to add up."
-    if expected(p)["sum"] > ROOM:
-        return "no room", "The sum of the two parts is above 90% of the games: there is no room to see a surplus."
-    lo, hi = c["surplus"]["ci"]
+def verdict(surplus: list) -> tuple:
+    """(short name, sentence) of the plan from the 95% interval of the surplus at 20 steps, and from nothing else."""
+    lo, hi = surplus
     if lo > 0:
         return "more", "Together the two parts win more games than the sum of what each part adds alone."
     if hi < 0:
         return "less", "Together the two parts win fewer games than the sum of what each part adds alone."
     if hi < SMALL:
-        return "no large surplus", "A surplus of 8 points or more is excluded: the parts roughly add up, or overlap."
+        return "no large surplus", "A surplus of 8 points or more is excluded."
     return "open", "This run cannot tell: both no surplus and one of 8 points or more are possible."
+
+
+def notes(c: dict, p: dict) -> dict:
+    """The readings of the plan that stand next to the verdict and never change it."""
+    def above(name):
+        return c[name]["ci"][0] > 0
+    helps, room = above("both - filler"), expected(p)["sum"] <= ROOM
+    return {"both_help": helps, "room": room, "counts_for_the_prediction": helps and room,
+            "show_both": above("both - rule") and above("both - places")}
 
 
 def groups(tasks: list) -> dict:
@@ -175,7 +197,10 @@ def report(recs: list) -> dict:
             "groups": {k: {"won": {a: mean(s, a, g) for a in ARMS}, "surplus": contrast(s, SURPLUS, g)}
                        for k, g in groups(tasks).items() if g}}
     first = out["within 20"]
-    out["verdict"], out["sentence"] = verdict(first["contrasts"], first["won"])
+    out["verdict"], out["sentence"] = verdict(first["contrasts"]["surplus"]["ci"])
+    out["notes"] = notes(first["contrasts"], first["won"])
+    s20, s50 = scores(recs, 20), scores(recs, 50)
+    out["surplus_20_minus_50"] = contrast({a: {t: s20[a][t] - s50[a][t] for t in tasks} for a in ARMS}, SURPLUS, tasks)
     late = out["within 50"]["contrasts"]["surplus"]["ci"]
     out["at_50"] = "above zero" if late[0] > 0 else "below zero" if late[1] < 0 else "not shown"
     odds = first["above_odds"]["ci"]
@@ -203,13 +228,22 @@ def text(o: dict) -> str:
         e = w["expected_both"]
         out += [f"Won within {limit} steps: " + ", ".join(f"{names[a]} {100 * w['won'][a]:.1f}%" for a in ARMS)]
         out += [f"  `both` expected from the sum {100 * e['sum']:.1f}%" + ("" if e["odds"] is None else
-                f", from the odds {100 * e['odds']:.1f}%, from the chances {100 * e['chances']:.1f}%")]
+                f", from the odds {100 * e['odds']:.1f}%, from the chances " +
+                ("above 100%" if e["chances"] is None else f"{100 * e['chances']:.1f}%"))]
         out += [f"  {k}: {with_ci(c)}" for k, c in w["contrasts"].items()]
         out += [f"  both - expected from the odds: {'not computed' if w['above_odds']['diff'] is None else with_ci(w['above_odds'])}"]
         out += [f"    {k} ({g['surplus']['games']} games): " + ", ".join(f"{names[a]} {100 * g['won'][a]:.0f}%" for a in ARMS)
                 + f"; surplus {with_ci(g['surplus'])}" for k, g in w["groups"].items()] + [""]
-    out += [f"VERDICT (20 steps): {o['verdict']}. {o['sentence']}", f"Surplus within 50 steps: {o['at_50']}.",
-            f"Surplus on the odds scale, 20 steps: {o['odds_scale']}."]
+    n = o["notes"]
+    out += [f"VERDICT (surplus within 20 steps): {o['verdict']}. {o['sentence']}",
+            "- Both together against filler: " + ("shown to help." if n["both_help"] else "not shown to help this model."),
+            "- Both together against each part alone: " + ("shown to be better than either." if n["show_both"] else
+                                                           "not shown to be better than both the rule and the places."),
+            "- Room for a surplus: " + ("yes." if n["room"] else "little (the sum is above 90% of the games)."),
+            "- Counts for or against the prediction of the plan: " + ("yes." if n["counts_for_the_prediction"] else "no."),
+            f"- Surplus within 50 steps: {o['at_50']}. Surplus at 20 minus at 50: {with_ci(o['surplus_20_minus_50'])}.",
+            f"- Against the odds scale, 20 steps: {o['odds_scale']}. This describes the numbers; it does not show how the "
+            "parts work together."]
     return "\n".join(out)
 
 
@@ -219,9 +253,11 @@ def main(argv=None) -> int:
     ap.add_argument("--json", help="also write the numbers to this file")
     a = ap.parse_args(argv)
     try:
-        o = report(B.read(a.records))
-    except (ValueError, KeyError, TypeError) as e:
-        sys.exit(str(e))
+        recs = B.V.read_jsonl(a.records)
+        o = report(recs)
+        check_origin(a.records, recs)
+    except (ValueError, KeyError, TypeError, OSError) as e:
+        sys.exit(f"{type(e).__name__}: {e}")
     print(text(o))
     if a.json:
         with open(a.json, "w", encoding="utf-8", newline="\n") as f:
