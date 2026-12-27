@@ -79,6 +79,12 @@ def clear_part(be, out):
             bad.append((name, ours, pub))
         out[f"Clear/{name}/diff"] = be.f3(sum(d) / n)
         out[f"Clear/{name}/ci"] = be.ci3([pub[1] / 100, pub[2] / 100])
+    kept = [i for i, t in enumerate(tasks) if (t, M) not in split and (t, P) not in split]  # neither game was played on: the lead comes from LOOP-V1
+    lead = gain["clear", P]
+    out["Clear/tasks"], out["Clear/kept/n"] = str(len({t for t, _ in split})), str(len(kept))
+    out["Clear/kept/lead"], out["Clear/lead"] = half(sum(lead[i] for i in kept)), half(sum(lead))
+    if f"{out['Clear/kept/lead']} of the {out['Clear/lead']} extra wins come from tasks in which neither agent" not in readme or f"In these {len(kept)} tasks" not in readme:
+        be.check("textcraft-clear-v1: the extra wins in tasks that were not played on equal the README", False, str(len(kept)))
     be.check("textcraft-clear-v1: differences equal the README and its intervals are repeated within 0.6 points",
              not bad, str(bad) if bad else f"{len(rows)} rows")
 
