@@ -1,7 +1,7 @@
-"""How a short note is worded: the failure-note run (#531, #557; both Qwen models) the lesson-wording run (#550, #556), the lesson-story run (#555, #564) and the lesson-misfit run (#560, #561, #570; all three Qwen3-4B), and the older run K1 (standard library).
+"""How a short note is worded: the failure-note run (#531, #557; both Qwen models) the lesson-wording run (#550, #556), the lesson-story run (#555, #564), the lesson-misfit run (#560, #561, #570) and the lesson-parts run (#566, #578; all four Qwen3-4B), and the older run K1 (standard library).
 
 Called by build_evidence.py. Input: data/lab/alfworld-failure-note-179/, data/lab/alfworld-lesson-wording-50-qwen3-4b/,
-data/lab/alfworld-lesson-story-90-qwen3-4b/, data/lab/alfworld-lesson-misfit-302-qwen3-4b/ and data/lab/aamr-k1/. The build runs the check.py of the first four packages, which recompute their published results and stop on a difference. Then it counts the shares
+data/lab/alfworld-lesson-story-90-qwen3-4b/, data/lab/alfworld-lesson-misfit-302-qwen3-4b/, data/lab/alfworld-lesson-parts-90-qwen3-4b/ and data/lab/aamr-k1/. The build runs the check.py of the first five packages, which recompute their published results and stop on a difference. Then it counts the shares
 once more with its own few lines and checks that they and the comparisons equal the packages' READMEs. For K1 it counts the solved tasks again;
 its interval is read from the package, because the run's own analysis code is needed for it. The checks are written to
 derived/CHECKS-short-notes.md; a failed one also goes to the build and fails it.
@@ -20,6 +20,8 @@ ROOT = Path(__file__).resolve().parents[3]
 FAIL, LESSON, K1 = "data/lab/alfworld-failure-note-179", "data/lab/alfworld-lesson-wording-50-qwen3-4b", "data/lab/aamr-k1"
 STORY = "data/lab/alfworld-lesson-story-90-qwen3-4b"
 MISFIT = "data/lab/alfworld-lesson-misfit-302-qwen3-4b"
+REBUILT = "data/lab/alfworld-lesson-parts-90-qwen3-4b"
+LINES = {"whole_note": "whole", "with_the_game": "game", "with_the_task": "task", "labelled_advice": "label", "bare_advice": "bare", "control": "control"}
 APPLIES = {"with_condition": "condition", "lesson": "lesson", "always_advice": "always", "control": "control"}
 PARTS = {"whole_note": "whole", "from_a_win": "won", "without_fridge": "noplace", "advice_only": "advice", "name_only": "place", "control": "control"}
 ARMS = {"placebo": "filler", "note_fact": "fact", "note_ban": "ban", "note_advice": "advice", "type_rule": "card"}
@@ -31,6 +33,7 @@ def input_files():
            [f"{LESSON}/{f}" for f in ("README.md", "answers.jsonl.gz", "check.py", "games.jsonl", "notes.jsonl", "numbers.txt", "records.jsonl")] + \
            [f"{STORY}/{f}" for f in ("README.md", "answers.jsonl.gz", "check.py", "games.jsonl", "notes.jsonl", "numbers.txt", "records.jsonl", "run.json")] + \
            [f"{MISFIT}/{f}" for f in ("README.md", "answers.jsonl.gz", "check.py", "games.jsonl", "notes.jsonl", "numbers.txt", "records.jsonl", "run.json")] + \
+           [f"{REBUILT}/{f}" for f in ("README.md", "answers.jsonl.gz", "check.py", "notes.jsonl", "numbers.txt", "records.jsonl", "run.json")] + \
            [f"{K1}/{f}" for f in ("README.md", "eval/S1.jsonl", "eval/S2.jsonl", "eval/S3.jsonl")]
 
 
@@ -268,6 +271,48 @@ def lesson_misfit(be):
     return out
 
 
+def lesson_parts(be):
+    """The parts of the whole note put back one at a time, in the games of the lesson-story run."""
+    out, m, text = {}, module(REBUILT, "aamr_lesson_parts_check"), readme(REBUILT)
+    rebuilds(be, m, REBUILT)
+    rows = [json.loads(x) for x in (ROOT / REBUILT / "records.jsonl").read_text(encoding="utf-8").splitlines()]
+    notes, before = ({n["task"]: n for n in map(json.loads, (ROOT / p / "notes.jsonl").read_text(encoding="utf-8").splitlines())} for p in (REBUILT, STORY))
+    out["Parts/n"], out["Parts/plays"] = str(len(notes)), f"{len(rows):,}".replace(",", "{,}")
+    out["Parts/mug"], out["Parts/pot"] = (str(sum(n["lesson"] == x for n in notes.values())) for x in ("cool-1", "cool-2"))
+    said = [set(notes) == set(before), len(rows) == 6 * 4 * len(notes), f"For {out['Parts/mug']} games it is the one below; for the other {out['Parts/pot']} it speaks of a pot" in text]
+    table = (ROOT / REBUILT / "README.md").read_text(encoding="utf-8").split("| Version | Plays won |")[1].splitlines()[2:8]
+    for line, (v, s) in zip(table, LINES.items()):
+        cell = [r["won"] for r in rows if r["version"] == v]
+        out[f"Parts/won/{s}"] = f"{100 * sum(cell) / len(cell):.1f}"
+        said += [len(cell) == 360, line.replace("**", "").strip("| ").split(" | ")[:2] == [v.replace("_", " "), f"{out[f'Parts/won/{s}']}%"]]
+    be.check("short notes: shares of the lesson-parts run, counted from records.jsonl, equal the README; its games are those of the lesson-story run", all(said), "; ".join(out[f"Parts/won/{s}"] for s in LINES.values()))
+    said, plain, once = [], text.replace("**", ""), {g["task"] for g in map(json.loads, (ROOT / STORY / "games.jsonl").read_text(encoding="utf-8").splitlines()) if not m.two_places(g["task"], g)}
+    task, game = {"whole_note": .5, "with_the_task": .5, "with_the_game": -.5, "labelled_advice": -.5}, {"whole_note": .5, "with_the_game": .5, "with_the_task": -.5, "labelled_advice": -.5}
+    label, both = {"labelled_advice": 1, "bare_advice": -1}, {"whole_note": 1, "with_the_task": -1, "with_the_game": -1, "labelled_advice": 1}
+    level = 1 - .05 / 3
+    for key, weights, conf, games, start in (("task", task, level, notes, "with the game and labelled advice) | "), ("game", game, level, notes, "with the task and labelled advice) | "), ("label", label, level, notes, "(labelled advice - bare advice) | "),
+                                             ("together", both, .95, notes, "with the game + labelled advice is "), ("again", {"whole_note": 1, "bare_advice": -1}, .95, notes, "The whole note beats the bare advice by "),
+                                             ("once/task", task, level, once, "one of them the goal | "), ("placed/task", task, level, notes, "wins that end with the cooling counted as lost | "),
+                                             ("mug/task", task, .95, "cool-1", "only the note about a mug (52), 95% | "), ("mug/game", game, .95, "cool-1", None),
+                                             ("pot/task", task, .95, "cool-2", "only the note about a pot (38), 95% | "), ("pot/game", game, .95, "cool-2", None)):
+        chosen = {t for t in notes if notes[t]["lesson"] == games} if isinstance(games, str) else set(games)
+        diff = dict.fromkeys(sorted(chosen), 0)  # the draws of the bootstrap follow this order
+        for r in rows:
+            if r["task"] in chosen:
+                diff[r["task"]] += (m.old.placed(r) if key == "placed/task" else r["won"]) * weights.get(r["version"], 0) / 4
+        d, ci = sum(diff.values()) / len(diff), m.interval(diff, conf)
+        out[f"Parts/{key}/diff"], out[f"Parts/{key}/ci"] = be.f3(d), be.ci3(ci)
+        shown = " ".join(points(d, ci))
+        if key in ("together", "again"):
+            shown = shown.lstrip("+").replace(" [", " points [")
+        elif start is None:  # the next cell of the row that was just checked
+            start = row
+        row = start + shown + " | "
+        said.append(start + shown in plain)
+    be.check("short notes: the comparisons of the lesson-parts run used in the text equal the README", all(said), str(said))
+    return out
+
+
 def k1(be):
     text, solved = readme(K1), {}
     for part in ("S1", "S2", "S3"):
@@ -284,7 +329,7 @@ def k1(be):
 
 
 def run(be):
-    return {**failure_note(be), **lesson_wording(be), **lesson_story(be), **lesson_misfit(be), **k1(be)}
+    return {**failure_note(be), **lesson_wording(be), **lesson_story(be), **lesson_misfit(be), **lesson_parts(be), **k1(be)}
 
 
 def build(be):

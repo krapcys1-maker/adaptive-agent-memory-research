@@ -197,16 +197,16 @@ answer format); with one sentence about usual places it was enough for Qwen3-4B 
 \subsection{What a short note should say}
 \label{sec:notes}
 The cards tested whether a short rule could replace two walkthroughs. We now ask a narrower question: if a memory records just one earlier
-mistake, which words make it useful? Four tests with claims public before the first game compared versions of such a note (Table~\ref{tab:notes}).
+mistake, which words make it useful? Five tests with claims public before the first game compared versions of such a note (Table~\ref{tab:notes}).
 They do not test whether a note could replace the walkthroughs. A note names an earlier game and its task and ends in one sentence, for example ``always clean the fork
-first''. We wrote all the notes. They speak of another object than the game at hand, but in the first three tests the step they name is the one that the game needs. The fourth also shows such a note where it does not fit.
-In the first three tests the goal leaves the action open, as in ``put a clean mug in cabinet''. The first test put the note next to filler; the others put it among true notes on where things are.
+first''. We wrote all the notes. They speak of another object than the game at hand, but the step they name is the one that the game needs, except in part of the fourth test, which also shows such a note where it does not fit.
+In all but the fourth test the goal leaves the action open, as in ``put a clean mug in cabinet''. The first test put the note next to filler; the others put it among true notes on where things are.
 
 \begin{table}[htbp]
 \centering\small
-\caption{Four tests of short notes, selected versions: percentage of plays won, three plays per game (two in the fourth test). Compare rows within one test only, because
+\caption{Five tests of short notes, selected versions: percentage of plays won, three plays per game (two in the fourth test, four in the fifth). Compare rows within one test only, because
 step limits and the text around the note differ. The wording is shortened here; the notes also named the appliance and most of them the destination of the other game (Appendix~\ref{app:results}). The tests are not independent samples: the third reuses \ev{Story/shared} cooling games of the first and adds
-\ev{Story/new}, and the cleaning games of the fourth include all \ev{Lesson/n} of the second and \ev{Misfit/shared} of the first. Sources: \rec{557}, \rec{556}, \rec{564}, \rec{570}.}
+\ev{Story/new}, and the cleaning games of the fourth include all \ev{Lesson/n} of the second and \ev{Misfit/shared} of the first. The fifth plays the games of the third again. Sources: \rec{557}, \rec{556}, \rec{564}, \rec{570}, \rec{578}.}
 \label{tab:notes}
 \begin{tabular}{@{}lrr@{}}
 \toprule
@@ -236,6 +236,14 @@ What the note says & Qwen3-4B & Qwen3.5-9B \\
 \quad always clean the object first & \ev{Misfit/clean/always} / \ev{Misfit/heat/always} & -- \\
 \quad about any object, says when it counts as clean & \ev{Misfit/clean/lesson} / \ev{Misfit/heat/lesson} & -- \\
 \quad the same after ``when the task asks for a clean object'' & \ev{Misfit/clean/condition} / \ev{Misfit/heat/condition} & -- \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{The story put back in parts: the \ev{Parts/n} cooling games again, 20 steps}} \\
+\quad note on a lost game, no advice & \ev{Parts/won/control} & -- \\
+\quad the advice alone & \ev{Parts/won/bare} & -- \\
+\quad ``Note:'' and the advice & \ev{Parts/won/label} & -- \\
+\quad the task of the other game, ``Note:'' and the advice & \ev{Parts/won/task} & -- \\
+\quad ``you played another game and did not solve it'', ``Note:'' and the advice & \ev{Parts/won/game} & -- \\
+\quad the whole note: that sentence, the task, ``Note:'' and the advice & \ev{Parts/won/whole} & -- \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -258,7 +266,11 @@ from that [C45].
 the model won \ev{Story/won/control}\% of the plays, against \ev{Story/won/whole}\% with the whole note (\ev{Story/whole-control/diff}, \ev{Story/whole-control/ci}, 95\%). With the advice alone, without
 the sentence about the lost game, its task and the word ``Note:'', the share of plays won fell from \ev{Story/won/whole}\% to \ev{Story/won/advice}\% (\ev{Story/advice/diff},
 \ev{Story/advice/ci}, 98.75\%). So the advice alone kept much of the gain, although it is also shorter.
-Which of the three removed parts matters, the test cannot say. Whether the note said that the other game was lost or solved made no large difference (\ev{Story/won/diff}, \ev{Story/won/ci}) [C46].
+This test cannot say which of the three removed parts matters. Whether the note said that the other game was lost or solved made no large difference (\ev{Story/won/diff}, \ev{Story/won/ci}) [C46].
+
+\textbf{Of the text around the advice, the sentence about another game added wins, and the task line only just.} The fifth test put the three parts back one at a time, in the games of the third test with new answers of the model. The sentence ``you played another game and did not solve it''
+added \ev{Parts/game/diff} (\ev{Parts/game/ci}, 98.3\%) and the line with the task of that game \ev{Parts/task/diff} (\ev{Parts/task/ci}); the word ``Note:'' made no large difference (\ev{Parts/label/diff}, \ev{Parts/label/ci}). The result for the task line is weak: in
+two checks announced in the plan its interval contains zero. Both gains come mostly from one of the two notes, the one about a mug. Both parts also make the line longer, and we did not test filler of the same length, so we cannot say that their meaning is what helps [C48].
 
 \textbf{In heating games, where the cleaning lesson did not fit, it made no large difference to the games won; where it fits, saying when it applies added many wins.} The fourth test gave Qwen3-4B the lesson about cleaning in
 heating games. There it won \ev{Misfit/heat/lesson}\% of the plays with the lesson and \ev{Misfit/heat/control}\% without it (\ev{Misfit/heat/lesson/diff}, \ev{Misfit/heat/lesson/ci}, 99\%), so a loss of up to about nine points is not ruled out. In \ev{Misfit/plates/n} of these games (``put a hot plate in'') the model never took a plate
