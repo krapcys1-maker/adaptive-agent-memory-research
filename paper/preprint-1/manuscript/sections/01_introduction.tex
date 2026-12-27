@@ -26,25 +26,25 @@ procedure for the task type (a \emph{procedure card}). Figure~\ref{fig:won} show
 the help is content, and of what it depends on. Figure~\ref{fig:won} shows the shares of games won.
 \begin{enumerate}
   \item \textbf{The walkthroughs give more than added text.} In two tests with claims fixed in public before the first game, they
-  beat filler of the same length on every model tested: three models on \ev{ConfFour/n} new games, and two on \ev{UnsFour/n}
+  beat length-matched filler on every model tested: three models on \ev{ConfFour/n} new games, and two on \ev{UnsFour/n}
   games in four rooms that the memory bank does not contain. The filler showed no gain over no memory
   (Sections~\ref{sec:confirm} and~\ref{sec:unseen}).
   \item \textbf{What helps was not the same on every model.} On the \ev{ConfFour/n} games, within 20 steps, two \emph{random} walkthroughs of the
   right task type already gave Qwen3.5-9B most of its gain; for Qwen3-4B and Llama-3.1-8B most of the gain came only with a similar goal.
   We compared the models after seeing the results, and in the new rooms such a difference is not shown
   (Sections~\ref{sec:confirm} and~\ref{sec:which}).
-  \item \textbf{Part of the gain is speed.} The lead over no memory shrinks when the agent has more steps. For the two Qwen models it
-  stays above zero in the whole game. A stronger model, gpt-6-luna, wins \ev{PP/none50/share}\% of its plays in the end without
+  \item \textbf{Part of the gain is speed.} The estimated lead over no memory is smaller when the agent has more steps (described, not a planned claim; for Llama the
+  change is small). It stays above zero in the whole game on all three models. A stronger model, gpt-6-luna, wins \ev{PP/none50/share}\% of its plays in the end without
   memory, so there the walkthroughs mostly make the wins come sooner (Section~\ref{sec:speed}).
   \item \textbf{Filler is an active control, not a neutral one.} It changed the format of Qwen3-4B's answers and lowered the wins of
   Claude Haiku 5.5 in one run of four and of Llama-3.1-8B within 20 steps. Evaluations should therefore report both baselines
-  together, with counts of malformed answers (Section~\ref{sec:placebo}).
+  together, with counts of malformed answers (Sections~\ref{sec:confirm} and~\ref{sec:placebo}).
 \end{enumerate}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_won.pdf}
-\caption{Walkthroughs won more games than filler of the same length on every model in both main tests. Share of plays won within 20 steps, three
+\caption{Walkthroughs won more games than length-matched filler on every model in both main tests. Share of plays won within 20 steps, three
 plays per game and condition. No intervals are drawn, because the planned intervals are those of the paired differences;
 they are in Figure~\ref{fig:main}. The other conditions are in Table~\ref{tab:shares}.}
 \label{fig:won}
@@ -56,9 +56,9 @@ neither model. For Qwen3-4B on single TextCraft targets, two retrieved solved ga
 commands with two invented examples (Sections~\ref{sec:pending} and~\ref{sec:othertasks}). \emph{What should a short note about one mistake say?} In
 separate tests such notes beat filler on both Qwen models, and a note that ends in advice beat one that only states the mistake. Much of
 that second lead comes from one of four notes, and for Qwen3.5-9B it needs a repeat that a raised spending limit made possible. On
-Qwen3-4B, the words of a lesson, when it applies and where it comes from also mattered. We wrote all these notes (Section~\ref{sec:notes}).
+Qwen3-4B, the words of a lesson, stating when it applies and the text around it about the earlier game also mattered; which part of that text helps is open. We wrote all these notes (Section~\ref{sec:notes}).
 
-The analyses can be rebuilt from public records with one script, including those of the runs that failed; repeating the experiments also needs the
+The tables, figures and numbers are built from public records by one script, including those of the runs that failed, with a few documented exceptions to independent recomputation [C12]; repeating the experiments also needs the
 games and the models (Section~\ref{sec:repro}).
 
 \paragraph{How the work was done.}

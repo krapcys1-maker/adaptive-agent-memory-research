@@ -13,8 +13,8 @@ Since 22 December 2026 the main text is short. Each claim keeps its marker there
 Appendices L to Q (`12_design_in_full` to `16_reproducibility_in_full`), where the earlier text stands unchanged.
 
 Since 27 December 2026 the findings in the introduction carry no markers; they name the sections, where the markers stand. The claims behind them:
-finding 1: C30, C37, C41; finding 2: C30, C41; finding 3: C30, C39; finding 4: C5, C6, C17, C41; the written rule: C16, C34, C37; the short
-notes: C44, C45, C46, C47; the public records: C12.
+finding 1: C30, C37, C41; finding 2: C30, C37, C41; finding 3: C30, C39, C41; finding 4: C5, C6, C17, C41; the written rule: C16, C34, C37; the short
+notes: C44, C45, C46, C47; the public records: C12 (still marked there).
 
 | ID | Claim (as worded in the manuscript) | Evidence (repository paths) | Macro keys | Class of evidence | Status | Caveats that must stay in the text |
 |---|---|---|---|---|---|---|

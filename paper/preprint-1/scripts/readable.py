@@ -150,7 +150,7 @@ def main_result(be, extra, plt):
 def won(be, extra, plt):
     """The shares of plays won within 20 steps without memory, with filler and with similar walkthroughs (Section 1)."""
     names = {"ConfFour": "4b", "ConfNine": "9b", "ConfLlama": "ll", "UnsFour": "4b", "UnsNine": "9b"}
-    bars = (("none", "no memory", "#c9ccd1"), ("placebo", "filler of the same length (placebo)", "#8b9098"), ("rt", "two similar walkthroughs", "#257de0"))
+    bars = (("none", "no memory", "#c9ccd1"), ("placebo", "length-matched filler (placebo)", "#8b9098"), ("rt", "two similar walkthroughs", "#257de0"))
     fig, axes = plt.subplots(1, 2, figsize=(6.5, 2.35), sharey=True, gridspec_kw={"width_ratios": (3, 2)})
     for ax, title, part in zip(axes, ("285 new games", "134 games in 4 new rooms"), (COLUMNS[:3], COLUMNS[3:])):
         for i, (prefix, plays) in enumerate(part):
