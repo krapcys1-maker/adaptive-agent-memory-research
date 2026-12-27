@@ -103,6 +103,10 @@ def run(be):
             e, c = module.contrast(tab, f(module), .95), next(d for d in rep["described"] if d["steps"] == 50 and d["what"] == what)
             module.same(e, c, what)
             out[f"Word{short}/{key}/diff"], out[f"Word{short}/{key}/ci"] = be.f3(e["diff"]), be.ci3(e["ci"])
+        # within 20 steps, for the sentence about the named action
+        e = module.contrast(module.table(mine, 20), module.gain("named", "retrieved_task", "none"), .95)
+        module.same(e, next(d for d in rep["described"] if d["steps"] == 20 and d["what"] == "retrieved_task - none, named action"), "20 steps")
+        out[f"Word{short}/named-rt-none/20/diff"], out[f"Word{short}/named-rt-none/20/ci"] = be.f3(e["diff"]), be.ci3(e["ci"])
         shown = []
         for kind, mark in KINDS.items():
             c = next(x for x in rep["checks"] if x["check"].startswith("1. ") and mark in x["check"])

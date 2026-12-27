@@ -147,6 +147,35 @@ def main_result(be, extra, plt):
     plt.close(fig)
 
 
+def won(be, extra, plt):
+    """The shares of plays won within 20 steps without memory, with filler and with similar walkthroughs (Section 1)."""
+    names = {"ConfFour": "4b", "ConfNine": "9b", "ConfLlama": "ll", "UnsFour": "4b", "UnsNine": "9b"}
+    bars = (("none", "no memory", "#c9ccd1"), ("placebo", "length-matched filler (placebo)", "#8b9098"), ("rt", "two similar walkthroughs", "#257de0"))
+    fig, axes = plt.subplots(1, 2, figsize=(6.5, 2.35), sharey=True, gridspec_kw={"width_ratios": (3, 2)})
+    for ax, title, part in zip(axes, ("285 new games", "134 games in 4 new rooms"), (COLUMNS[:3], COLUMNS[3:])):
+        for i, (prefix, plays) in enumerate(part):
+            for j, (arm, _, color) in enumerate(bars):
+                share = 100 * int(extra[f"{prefix}/won20/{arm}"]) / plays
+                ax.bar(i + (j - 1) * 0.27, share, 0.25, color=color)
+                ax.text(i + (j - 1) * 0.27, share + 1.5, f"{share:.1f}", ha="center", va="bottom", fontsize=6.5, color=INK)
+        ax.set_xticks(range(len(part)))
+        ax.set_xticklabels([MODELS[names[p]][0] for p, _ in part], fontsize=7.5)
+        ax.set_xlim(-0.55, len(part) - 0.45)
+        ax.set_ylim(0, 100)
+        ax.set_title(title, fontsize=8, color=INK)
+        ax.grid(axis="y", color="#e6e6e6", lw=0.5)
+        ax.set_axisbelow(True)
+        for s in ("top", "right", "left"):
+            ax.spines[s].set_visible(False)
+        ax.tick_params(axis="both", length=0)
+    axes[0].set_ylabel("plays won within 20 steps (%)", fontsize=7.5)
+    handles = [plt.Rectangle((0, 0), 1, 1, color=c, label=n) for _, n, c in bars]
+    fig.legend(handles=handles, loc="lower center", ncol=3, frameon=False, fontsize=7.5, bbox_to_anchor=(0.5, -0.05))
+    fig.tight_layout(rect=(0, 0.06, 1, 1))
+    _save(be, fig, "fig_won")
+    plt.close(fig)
+
+
 def design(be, plt):
     """The design in one picture: one game, one place in the prompt, different contents, the same agent and end point."""
     from matplotlib.patches import FancyBboxPatch
@@ -167,7 +196,7 @@ def design(be, plt):
     ax.text(50, 43.5, "The same place in the prompt, one content at a time", ha="center", fontsize=7.5, color=INK)
     blocks = [("no memory: no block", "#ffffff"), ("placebo: empty sentences, same length", "#e9e9e9"),
               ("two random solved games, same task type", "#d6e6fa"), ("two solved games with the most similar goal", "#9cc4f3"),
-              ("a procedure card for the task type", "#fde0d0")]
+              ("a procedure card (second test only)", "#fde0d0")]
     for i, (t, c) in enumerate(blocks):
         box(28, 33.5 - i * 8, 44, 6.2, t, c)
     box(80, 11, 20, 21, "The same agent\nplays the game\n\nwon in 20 steps?\nwon in 50 steps?", "#f4f4f4")
@@ -266,6 +295,7 @@ def run(be, extra):
     os.makedirs(be.OUT_FIGS, exist_ok=True)
     plt.rcParams.update({"font.size": 8, "font.family": "serif"})
     main_result(be, extra, plt)
+    won(be, extra, plt)
     design(be, plt)
     speed(be, extra, plt)
     place_tests(be, extra, plt)
