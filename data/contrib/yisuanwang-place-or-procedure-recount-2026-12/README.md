@@ -2,7 +2,7 @@
 
 CPU-only, standard-library-only independent recount, integrity verification, stress test, and preprint wording audit for [issue #518](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/518) (Result C: **Place or procedure**, `gpt-6-luna`, 134 ALFWorld `valid_unseen` games).
 
-- **Contributor:** Junhao Chen (`@yisuanwang`), Tsinghua University & Xiaomi MiMo LLM.
+- **Contributor:** Junhao Chen (`@yisuanwang`), SIGS, Tsinghua University, Shenzhen (`junhao-c24@mails.tsinghua.edu.cn`).
 - **Data commit:** `47764bd939d56edb11c2821e69d0cc599ccc1ebd` (`records.jsonl` sha256 `2004b23243604007…`, `skeleton.records.jsonl` sha256 `4bc2be8d97cbd02e…`).
 - **Preprint branch audited:** `claude/preprint-1-58b4b6` (`adcb1a3265c0abcef7fc91f33197dbc70cb1c025`).
 - **Independence:** `recount.py` was written from `PLACE_PLAN.md` and the raw JSONL files and executed **before** opening `data/lab/alfworld-place-or-procedure-134-luna/check.py`, which was then run and passed (`all numbers match`).
