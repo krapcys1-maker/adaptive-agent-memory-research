@@ -22,7 +22,7 @@ Section~\ref{sec:limitations} names the main limits. This is the full list.
   against \ev{ConfFour/newrooms/none} without memory (Qwen3-4B, within 20 steps) and \ev{ConfNine/newrooms/rt} against \ev{ConfNine/newrooms/none}
   (Qwen3.5-9B), too few games to judge new rooms. The \texttt{valid\_unseen} run of Appendix~\ref{app:unseen} asks that question.
   \item \textbf{A defect in the memory bank.} \ev{Conf/baddemos/n} of the \ev{Conf/baddemos/bank} walkthroughs in V6's bank were won
-  without the final move, because the game ended too early. In the confirmation they were shown in \ev{Conf/baddemos/games} games.
+  without the final move, because the game ended too early. In each of the two Qwen confirmations they were shown in \ev{Conf/baddemos/games} games.
   Without these games and the \ev{ConfFour/twoplaces} games whose object starts in two places (some games are in both groups),
   \ev{Conf/baddemos/left} games are left,
   and the four differences are \ev{ConfFour/baddemos/diffs} (Qwen3-4B) and \ev{ConfNine/baddemos/diffs} (Qwen3.5-9B; 95\%, computed after the results). For Llama, by the same rule, \ev{ConfLlama/baddemos/left} games are left and they are \ev{ConfLlama/baddemos/diffs}. The \texttt{valid\_unseen} run used the same bank: \ev{Uns/baddemos/games} of its \ev{UnsFour/n} games were
@@ -43,7 +43,7 @@ Section~\ref{sec:limitations} names the main limits. This is the full list.
   rule revised before measurement; the TextCraft instrument was calibrated for headroom. Each program therefore
   measured with a somewhat different instrument (Appendix~\ref{app:methods}).
   \item \textbf{Placebo not neutral for Qwen} (Section~\ref{sec:placebo}). For Qwen3-4B, contrasts against \arm{none} are
-  format-confounded when the block is shown in every step. The confirmation shows that this model wins more games with the walkthroughs than
+  format-confounded when the block is shown in every step. The confirmation shows that this model wins more plays with the walkthroughs than
   without any memory, but not how much of that difference goes through the format of the answers: answers without a tag were
   \ev{ConfFour/format/untagged/rt-none/diff} per step more frequent with walkthroughs than without memory, beyond the
   tolerance of 0.03. Against the placebo they were balanced, but Qwen3-4B gave \ev{ConfFour/format/invalid/rt-placebo/diff} more answers per step that the
@@ -147,7 +147,7 @@ Section~\ref{sec:limitations} names the main limits. This is the full list.
   specific to it. COMPOUND-V1B and RT-SWAP-V1 use the two sides of one pool of goals, with their roles reversed, each with one seed. In RT-SWAP-V1
   a bank walkthrough contained a test target's full solution in \ev{TCS/leak/n} of \ev{TCS/n} units; without those
   units both registered lower bounds stay above zero, but the label is \emph{\ev{TCS/clnoleak/label}} instead of
-  \emph{\ev{TCS/cl/label}}. All TextCraft programs of this report except SYNTAX-V1 also used a vague message: for the
+  \emph{\ev{TCS/cl/label}}. All TextCraft programs of this report except SYNTAX-V1 and one arm of the message test below used a vague message: for the
   right ingredients in wrong amounts the game answered that it could not find a valid recipe, although the recipe stood
   in the prompt. In a later test with Qwen3-4B (\rec{452}, Section~\ref{sec:results}) a clearer message raised every
   condition tested, and the walkthroughs still led the filler and no memory. Its effect on the two Haiku programs was
@@ -182,12 +182,12 @@ Section~\ref{sec:limitations} names the main limits. This is the full list.
 \label{app:discussion}
 \paragraph{The right type or the right goal.} Part of the gain comes from seeing any solved game of the right task type, and
 part from choosing a similar goal, and the two Qwen models split these parts differently. On the \ev{ConfFour/n} new games
-random walkthroughs of the same type gave Qwen3.5-9B most of its gain over no memory (\ev{ConfNine/same-none/20/diff} of
+random walkthroughs of the same type gave Qwen3.5-9B most of its gain over no memory within 20 steps (\ev{ConfNine/same-none/20/diff} of
 \ev{ConfNine/t1/diff}), and Qwen3-4B little of its own (\ev{ConfFour/same-none/20/diff} of \ev{ConfFour/t1/diff}). The same
 pattern appeared before on V6's games \rec{409}, and again on the \ev{UnsFour/n} \texttt{valid\_unseen} games, where random walkthroughs of the same type gave
-Qwen3.5-9B \ev{UnsNine/same-none/20/diff} of its \ev{UnsNine/c1/diff} over no memory and Qwen3-4B \ev{UnsFour/same-none/20/diff} of
+Qwen3.5-9B \ev{UnsNine/same-none/20/diff} of its \ev{UnsNine/c1/diff} over no memory within 20 steps and Qwen3-4B \ev{UnsFour/same-none/20/diff} of
 \ev{UnsFour/c1/diff} (Appendix~\ref{app:unseen}). So the value of better retrieval may depend on the model and on the step
-limit (on the \texttt{valid\_unseen} games the verdicts differ but the difference between the two models' leads is not shown; on the \ev{ConfFour/n} games it is, \ev{models/conf/rt-same/20/diff}): within 50 steps the choice by goal is not shown to matter for Qwen3.5-9B. The two models differ in generation and
+limit (on the \texttt{valid\_unseen} games the verdicts differ but the difference between the two models' leads is not shown; on the \ev{ConfFour/n} games it is, \ev{models/conf/rt-same/20/diff}, 95\%, computed after the results): within 50 steps the choice by goal is not shown to matter for Qwen3.5-9B. The two models differ in generation and
 precision as well as in size, so this is no statement about size.
 
 \paragraph{Demonstrations against the rule cards we tried.} For Qwen, in an exploratory split, the gain was larger in the transform task

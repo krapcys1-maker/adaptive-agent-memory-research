@@ -80,7 +80,7 @@ with theirs.}
 \end{table}
 \begin{table}[H]
 \centering\scriptsize
-\caption{TextCraft contrasts by leakage stratum (strata of the memory arm, called package in EM7 and COMPOUND-V1B and retrieved in RT-SWAP-V1; twin and target strata can overlap).}
+\caption{TextCraft contrasts by leakage stratum (strata of the memory arm, called package in EM7 and COMPOUND-V1B and retrieved in RT-SWAP-V1; twin and target strata can overlap). Paired 95\% Wald intervals; an interval without width means that all paired differences are zero, not that the effect is known exactly.}
 \label{tab:leakage}
 \begin{adjustbox}{max width=\textwidth}\input{generated/tab_leakage.tex}\end{adjustbox}
 \end{table}
@@ -120,7 +120,7 @@ sensitivity result only.
 \begin{table}[H]
 \centering\scriptsize
 \caption{Exploratory runs outside the laboratory pipeline (plans not published before data; not evidence;
-statistics re-computed independently by a contributor, \rec{283} and \rec{288}). $n$ is given where it differs from the number of games.}
+statistics re-computed independently by a contributor, \rec{283} and \rec{288}). $n$ is given where it differs from the number of games. Wins are counted within 50 steps; intervals are 95\%.}
 \label{tab:side}
 \setlength{\tabcolsep}{3.5pt}
 \begin{adjustbox}{max width=\textwidth}\input{generated/tab_side.tex}\end{adjustbox}
@@ -155,8 +155,8 @@ These runs are public but are not used as evidence for the research questions:
   tool-use benchmark in which the agent's own experience gained 4 of 30 tasks and did not meet its registered threshold.
   \item \textbf{K1} (\repo{data/lab/aamr-k1}): a placebo-controlled run on the same kind of tool-use tasks (BFCL multi-turn, 148 tasks, three samples, the same 14B model).
   The memory held raw records of the agent's own solved tasks. The agent solved \ev{Kone/memory}\% of the tasks with it, \ev{Kone/placebo}\% with neutral prose of the same length and \ev{Kone/none}\% without
-  a block. The difference between memory and placebo was \ev{Kone/diff} (\ev{Kone/ci}), which the run's rule calls not decided: the interval contains zero and also its threshold of 0.10.
-  So a gain from content is not shown there, and it is not excluded. Random solved tasks of the same domain did as well as the retrieved ones (\ev{Kone/random}\%; difference \ev{Kone/ms/diff}, \ev{Kone/ms/ci}), but those two blocks differed in length.
+  a block. The difference between memory and placebo was \ev{Kone/diff} (\ev{Kone/ci}, 98.3\%), which the run's rule calls not decided: the interval contains zero and also its threshold of 0.10.
+  So a gain from content is not shown there, and it is not excluded. Random solved tasks of the same domain did as well as the retrieved ones (\ev{Kone/random}\%; difference \ev{Kone/ms/diff}, \ev{Kone/ms/ci}, 98.3\%), but those two blocks differed in length.
   \item \textbf{EXP-XFER-1, NIGHT-1 and NIGHT-2} (\repo{data/lab/experience-xfer-v1}, \repo{data/lab/aamr-night1}, \repo{data/lab/aamr-night2}): development runs on the same benchmark with lessons
   and notes from the agent's own errors. In EXP-XFER-1 three lessons shown in advance removed most of the errors they were about, but the agent solved as many tasks as without them (9 of 30). In NIGHT-1 lessons
   from some tasks were tried on others: 19 tasks solved against 17, a transfer that is not confirmed. In NIGHT-2 a combined memory solved 35 of 88 tasks against 28; the run's rule rejected it because it also lost 13 tasks, and the package

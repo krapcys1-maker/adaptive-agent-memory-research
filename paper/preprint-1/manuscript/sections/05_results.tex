@@ -77,10 +77,11 @@ the two groups of games is not shown.
 is \ev{ConfNine/t3/nocopied/diff} (\ev{ConfNine/t3/nocopied/ci}, 98.75\%). With those wins counted as losses, a deliberately pessimistic count, it is \ev{ConfNine/t3/copiedlost/diff}
 (\ev{ConfNine/t3/copiedlost/ci}). Both this check and the split by matching pairs are post hoc.
 
-\textbf{Cheaper per win, not always per play.} With walkthroughs each step takes more tokens, but the games end sooner. Over 50 steps a win cost
+\textbf{Cheaper per win on the two Qwen models, not always per play.} With walkthroughs each step takes more tokens, but the games end sooner. Over 50 steps a win cost
 Qwen3-4B \ev{ConfFour/tokensperwin/rt} thousand tokens against \ev{ConfFour/tokensperwin/none} without memory, and Qwen3.5-9B
 \ev{ConfNine/tokensperwin/rt} against \ev{ConfNine/tokensperwin/none}. Per play, however, Qwen3-4B used more
-with walkthroughs (\ev{ConfFour/tokensperplay/rt} against \ev{ConfFour/tokensperplay/none} thousand). These counts are descriptive and leave out the cost of building the
+with walkthroughs (\ev{ConfFour/tokensperplay/rt} against \ev{ConfFour/tokensperplay/none} thousand). With Llama a win was not cheaper
+(\ev{ConfLlama/tokensperwin/rt} against \ev{ConfLlama/tokensperwin/none} thousand). These counts are descriptive and leave out the cost of building the
 memory; published studies report both savings and extra cost. Appendix~\ref{app:confirm} has these studies, the results by task type and the
 format counts.
 
@@ -97,12 +98,12 @@ test does not carry over.
 \textbf{Four rooms are few, and one of them dominates.} The kitchen holds \ev{UnsNine/room/kitchen/n} of the \ev{UnsNine/n} games and all heating and cooling games. For Qwen3.5-9B it gives
 \ev{UnsNine/c4/kitchenextra} of the \ev{UnsNine/c4/extra} extra wins over no memory within 50 steps, so that claim rests on the kitchen. When we group the intervals by room, an analysis outside the plan,
 \ev{Uns/roomgrouped} of the \ev{Uns/confirmed}
-confirmed claims (the six above and two below) have intervals that include zero. The results hold for these games; they cannot say how large the lead is in other rooms.
+confirmed claims (the six above and two below) have 99\% intervals that include zero. The results hold for these games; they cannot say how large the lead is in other rooms.
 
 \textbf{Two further claims were each confirmed on one model only.} The lead over random walkthroughs of the same type was confirmed for
-Qwen3-4B (\ev{UnsFour/c3/diff}) and is open for Qwen3.5-9B (\ev{UnsNine/c3/diff}, \ev{UnsNine/c3/ci}). The lead over the
+Qwen3-4B (\ev{UnsFour/c3/diff}) and is open for Qwen3.5-9B (\ev{UnsNine/c3/diff}, \ev{UnsNine/c3/ci}, 99\%). The lead over the
 procedure card was confirmed for Qwen3.5-9B (\ev{UnsNine/c5/diff}) and is open for Qwen3-4B (\ev{UnsFour/c5/diff},
-\ev{UnsFour/c5/ci}). Within 50 steps neither model shows a lead over the card (\ev{UnsFour/rt-rule/50/diff},
+\ev{UnsFour/c5/ci}, 99\%). Within 50 steps neither model shows a lead over the card (\ev{UnsFour/rt-rule/50/diff},
 \ev{UnsFour/rt-rule/50/ci}, and \ev{UnsNine/rt-rule/50/diff}, \ev{UnsNine/rt-rule/50/ci}; 95\%).
 
 \textbf{A prediction fixed in advance held within 20 steps.} We had predicted that walkthroughs add more over the card in cooling and heating games than
@@ -188,7 +189,7 @@ so both comparisons are format-confounded. The comparison of the walkthroughs wi
 established for this model.
 % [C16, C19, C22]
 
-\textbf{The agent's own solved games gave mixed results.} For Haiku they differed from the expert's by \ev{RuleD/rr/retrieved_self-retrieved_task/diff} (\ev{RuleD/rr/retrieved_self-retrieved_task/cilab};
+\textbf{The agent's own solved games gave mixed results.} For Haiku they differed from the expert's by \ev{RuleD/rr/retrieved_self-retrieved_task/diff} (\ev{RuleD/rr/retrieved_self-retrieved_task/cilab}, the interval of the plan;
 descriptive). For Qwen3-4B the comparison was inconclusive within 20 steps, and within 50 steps the own games did worse (descriptive). For Qwen3.5-9B they did worse within 20 steps, but its
 own bank was smaller, had few heating and cooling games, and held mostly shortened games.
 
@@ -219,7 +220,7 @@ In the first test the note stood beside filler, in the others among true notes a
 
 \begin{table}[htbp]
 \centering\small
-\caption{What made a short note useful. Percentage of plays won with each version, and the difference with the interval of its plan (98.3\%; third question 98.75\%, fourth and fifth 99\%). The first two questions allowed 50 steps, the others 20. Where no model is named, it is Qwen3-4B.
+\caption{What made a short note useful. Percentage of plays won with each version, and the difference (as a proportion) with the interval of its plan (98.3\%; third question 98.75\%, fourth and fifth 99\%). The first two questions allowed 50 steps, the others 20. Where no model is named, it is Qwen3-4B.
 Compare versions within a question only, because the text around the note differs.}
 \label{tab:notesmain}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{5.4cm}rl@{}}
@@ -250,7 +251,7 @@ open (\ev{FailNine/two/af/diff}, \ev{FailNine/two/af/ci}). The notes also add an
 % [C44]
 
 \textbf{The words around the advice mattered as well.} In \ev{Story/n} cooling games Qwen3-4B won \ev{Story/won/control}\% of the plays with a neutral sentence, \ev{Story/won/advice}\% with the advice alone and \ev{Story/won/whole}\% with the whole note, which also tells of
-the earlier game and its task. Whether the note said that the earlier game was lost or solved made no large difference: the interval stayed within the $\pm 0.15$ of the plan. In \ev{Lesson/n} cleaning games the plain advice about a fork won \ev{Lesson/won/old}\%. A lesson that speaks of any object and corrects a wrong belief
+the earlier game and its task. Whether the note said that the earlier game was lost or solved made no large difference: the interval stayed within the $\pm 0.15$ of the plan. In \ev{Lesson/n} cleaning games the plain advice about another object (a fork or a bowl) won \ev{Lesson/won/old}\%. A lesson that speaks of any object and corrects a wrong belief
 (``the object only counts as clean after you clean it in the sinkbasin, even if it looks clean'') won \ev{Lesson/won/both}\%; general words without the correction did not help by the rule of the plan. These versions also differ in length or in the places that they name, so
 we cannot say that the meaning of each part is what helps.
 % [C45, C46, C48]

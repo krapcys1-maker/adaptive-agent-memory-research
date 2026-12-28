@@ -146,6 +146,10 @@ def run(be):
     for r in recs:
         for f in ("steps", "untagged_not_truncated", "invalid_actions"):
             count[r["arm"]][f] += r["metrics"][f]
+    # tokens of all plays of a condition per win within 50 steps, as in confirm_games.py
+    for a, s in SHORT.items():
+        used = sum(r["metrics"]["tokens"] for r in recs if r["arm"] == a)
+        out[f"ConfLlama/tokensperwin/{s}"] = f"{used / wins[50][a] / 1000:.1f}"
     for a, s in SHORT.items():
         for f, name in (("untagged_not_truncated", "untagged"), ("invalid_actions", "invalid")):
             out[f"ConfLlama/{name}/{s}"] = f"{100 * count[a][f] / count[a]['steps']:.1f}"

@@ -85,7 +85,7 @@ with the same prompt and sampling settings on rented RTX~3090 cards. A contribut
 dated snapshot), \texttt{max\_tokens} 2048, API-default sampling, no seed. In ALFWorld: thinking disabled, effort
 medium, ``HARD'' mode (command grammar, no admissible-action list). In TextCraft the program requested adaptive
 thinking. The client keeps only the text blocks of an answer, so native thinking blocks were not recorded; the
-package counts the accepted steps whose kept text has no \texttt{<think>} tag, and that holds for all
+package counts the accepted steps whose kept text has no \texttt{<think>} tag, and in COMPOUND-V1B that holds for all
 \ev{TCB/nothink} of them (\ev{TCB/answers} API answers; the others were empty and asked again). How much hidden
 reasoning the model used in TextCraft is therefore not measured. Exact settings are in the \texttt{arms} and
 \texttt{domain\_params} fields of each package's \texttt{program} object.
@@ -189,7 +189,7 @@ its interval excludes zero). All later ALFWorld programs use the new rule; EM7 r
 ``imbalanced'' in the process table of \repo{data/lab/autolab-alfworld-ladder-r4-v6/README.md}) and its main arm would
 be unresolved ($+0.025$ $[+0.011, +0.039]$); our pooled per-step recomputation gives \ev{VsixQ/v4rule/retrieved_steps/diff}
 and \ev{VsixQ/v4rule/retrieved_task/diff}. The criteria are checked only for each arm
-against the placebo. Applied to contrasts against \arm{none} they would fail for the blocks shown in every step in every Qwen3-4B ALFWorld program
+against the placebo. Applied to contrasts against \arm{none} they would fail for the blocks shown in every step in V5B, V6 and W2
 (Section~\ref{sec:placebofmt}).
 
 \paragraph{What we report.} For comparability across programs we report \textbf{95\% paired Wald intervals}
