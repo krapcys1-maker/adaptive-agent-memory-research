@@ -15,7 +15,7 @@ about the order of authors. Details are in
 |---|---|
 | 23 December 2026 | Answer-format counts and control design, @kangtegong (#466, pull request #483) |
 | 26 December 2026 | Changes to §6, @kangtegong (#274) |
-| about 30 December 2026 | Text freeze, as the maintainer wrote in #274 |
+| 31 December 2026, evening | Text freeze: writing ends. After it only corrections of errors and the entries of new authors |
 | 6 January 2027, 23:59 UTC | Cut-off for contributions (#84) |
 | after the cut-off | The maintainer confirms the author list, and every author approves the final text (AUTHORSHIP.md §4) |
 
