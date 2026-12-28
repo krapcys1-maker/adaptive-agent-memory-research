@@ -1,6 +1,6 @@
 # Plan: what in the condition of a lesson helps?
 
-Written on 27 December 2026, before the first game of this study, and changed once on the same day, also before the first game: the opening of "longer only" was "the end of that other game showed this: ...", which tells the model that the lesson is about another game and might do harm. **Status: not started.**
+Written on 27 December 2026, before the first game of this study, and changed once on the same day, also before the first game: the opening of "longer only" was "the end of that other game showed this: ...", which tells the model that the lesson is about another game and might do harm. **Status: played with Qwen3-4B on 27 and 28 December 2026:** [result](../../../data/lab/alfworld-lesson-condition-235-qwen3-4b/README.md). Below this line the plan is as it was before the first game.
 
 ## The question
 
