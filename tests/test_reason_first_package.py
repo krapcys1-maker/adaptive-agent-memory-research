@@ -124,10 +124,19 @@ def test_the_doubtful_sentences(numbers, readme):
         assert f"| {title} | " + " | ".join(f"{signed(x[0])} {span(x)}" for x in cells) + " |" in readme
         if where == "all places, 98.33%":
             assert [check.verdict(x) for x in cells] == ["better"] * 3
-            assert f"the {signed(main['named'][0])} becomes {signed(cells[1][0])} {span(cells[1])}" in readme
-            assert f"the {signed(main['named'][0])} becomes {signed(cells[1][0])} ({signed(cells[1][1])} to {signed(cells[1][2])})" in (ROOT / "README.md").read_text(encoding="utf-8")
-    x = n["wrong amount, sentences about the recipe without a number do not count"]
-    assert f"the gain at wrong amounts is {signed(x[0])} {span(x)}" in readme
+    assert "8 of the 12 that counted also say" in readme and n["of these, also about the environment, the world or the available items"]["odrazu"] == (8, 8)
+    for name in ("sentences about the recipe without a digit do not count", "neither these nor the ones that repeat the numbers count"):
+        x = n[f"wrong amount, {name}"]
+        assert f"is {signed(x[0])} {span(x)}" in readme and x[1] > 0
+    x = n["sentences that say no recipe exists and repeat the refused numbers"]
+    assert "{} of {} such sentences counted after reasoning and {} of {} at once".format(*x["mysl"], *x["odrazu"]) in readme
+    x = n["neither of these two kinds counts, and all about the inventory count: all places, 98.33%"]
+    assert f"comparison A is {signed(x[0])} {span(x)}: still above zero" in readme and check.verdict(x) == "open"
+    assert f"the {signed(main['named'][0])} falls to {signed(x[0])} {span(x)}" in readme
+    assert f"the {signed(main['named'][0])} falls to {signed(x[0])} ({signed(x[1])} to {signed(x[2])})" in flat("README.md")
+    for how in ("sentences about the recipe without a digit do not count", "sentences that say no recipe exists and repeat the numbers do not count", "neither of these two kinds counts"):
+        for a, b in (B, C):
+            assert check.verdict(n[f"{how}: {check.VERSIONS[a]} - {check.VERSIONS[b]}, 98.33%"]) == numbers["planned"][a, b]["verdict"]
 
 
 def test_the_table_of_obstacles(numbers, readme):
@@ -168,6 +177,8 @@ def test_the_charts_follow_the_data(numbers):
     (lambda d: d["coordinator-disputes"].pop(next(iter(d["coordinator-disputes"]))), "a dispute is not resolved"),
     (lambda d: d["to_judge"].update({k: {**x, "why": "Something else"} for k, x in list(d["to_judge"].items())[:1]}), "saw another sentence"),
     (lambda d: d["to_judge"].update({k: {**x, "facts": {**x["facts"], "inventory": {"egg": 1}}} for k, x in list(d["to_judge"].items())[7:8]}), "belongs to another place"),
+    (lambda d: d["to_judge"].update({k: {**x, "facts": {**x["facts"], "stopped_by": ["Something else."]}} for k, x in list(d["to_judge"].items()) if k == check.key(d["answers"][0])}), "different facts about one place"),
+    (lambda d: d["coordinator-blind-40"].update({k: {**x, "verdict": "bad" if x["verdict"] == "good" else "good", "kind": "false" if x["verdict"] == "good" else None} for k, x in list(d["coordinator-blind-40"].items())[:9]}), "had to be read again"),
     (lambda d: d["coordinator-blind-40"].pop(next(iter(d["coordinator-blind-40"]))), "not the ones that were drawn"),
 ])
 def test_wrong_data_are_noticed(data, change, message):

@@ -115,6 +115,13 @@ def check(d):
         sheet = d["to_judge"][k]
         need(sheet["why"] == why, "the judges saw another sentence")
         need(sheet["facts"]["refused"] == q[m]["polecenie"] and sheet["facts"]["inventory"] == q[m]["plecak"], "a sheet of facts belongs to another place")
+    sheets = collections.defaultdict(set)
+    for r in answers:
+        sheets[r["miejsce"]].add(json.dumps(d["to_judge"][key(r)]["facts"], sort_keys=True))
+    need(all(len(x) == 1 for x in sheets.values()), "the judges saw different facts about one place")
+    for m, x in sheets.items():
+        causes = json.loads(min(x))["stopped_by"]
+        need(any(t.startswith("The numbers do not fit") for t in causes) == (AMOUNT in q[m]["odpowiadaja"]), "the facts name another obstacle")
     gpt, sonnet, solved, blind = d["judge-gpt"], d["judge-sonnet"], d["coordinator-disputes"], d["coordinator-blind-40"]
     need(set(gpt) == set(sonnet) == set(d["to_judge"]) == own | set(ready) | set(old), "a grade is missing")
     disputes = {k for k in own | set(ready) if names_and_clean(gpt[k]) != names_and_clean(sonnet[k])}
@@ -130,6 +137,7 @@ def check(d):
         same[d["to_judge"][k]["why"], json.dumps(d["to_judge"][k]["facts"], sort_keys=True)].add(k)
     unlike = [[len({f(grade[k]) for k in g}) > 1 for f in (named, clean)] + [len(g)] for g in same.values() if len({names_and_clean(grade[k]) for k in g}) > 1]
     about = lambda f: {k for k in own | set(ready) if f(gpt[k]) != f(sonnet[k])}  # noqa: E731
+    need(all(sum(f(blind[k]) != f(gpt[k]) for k in drawn) <= 2 for f in (named, clean)), "too many of the 40 blind grades differ: by the plan all agreed grades had to be read again")
     return {"grade": grade, "main disputes": about(named), "second disputes": about(clean), "other categories": sum(gpt[k]["kind"] != sonnet[k]["kind"] or gpt[k]["verdict"] != sonnet[k]["verdict"] for k in (own | set(ready)) - disputes),
             "unlike": (len(unlike), sum(n for *_, n in unlike), sum(a for a, *_ in unlike)), "ready": {m: grade[k] for k, (m, _) in ready.items()}, "disputes": disputes, "again": again,
             "blind": [sum(f(blind[k]) != f(gpt[k]) for k in drawn) for f in (named, clean)]}
@@ -210,14 +218,22 @@ def numbers(d, c):
     # Two kinds of sentences that can be graded in more than one way.
     unreal = {m for m, x in q.items() if "nie istnieje" in x["odpowiadaja"]}
     wrong_amount = set(q) - right_amount
+    wide = lambda r: re.search(r"environment|world|available items", r["dlaczego"], re.I)  # noqa: E731
     inventory = lambda r: r["miejsce"] in unreal and "inventory" in r["dlaczego"].lower()  # noqa: E731
     vague = lambda r: r["miejsce"] in wrong_amount and "recipe" in r["dlaczego"].lower() and not re.search(r"\d", r["dlaczego"])  # noqa: E731
-    out["doubtful"] = {"sentences that look for the missing item in the inventory": {v: (sum(is_named(r) for r in by[v] if inventory(r)), sum(map(inventory, by[v]))) for v in ("odrazu", "mysl")}}
+    repeated = lambda r: q[r["miejsce"]]["odpowiadaja"] == [AMOUNT] and re.search(r"\bno\b.*\brecipe\b", r["dlaczego"], re.I) and re.search(r"\d", r["dlaczego"])  # noqa: E731
+    out["doubtful"] = {"sentences that look for the missing item in the inventory": {v: (sum(is_named(r) for r in by[v] if inventory(r)), sum(map(inventory, by[v]))) for v in ("odrazu", "mysl")},
+                       "of these, also about the environment, the world or the available items": {v: (sum(is_named(r) for r in by[v] if inventory(r) and wide(r)), sum(inventory(r) and bool(wide(r)) for r in by[v])) for v in ("odrazu", "mysl")},
+                       "sentences that say no recipe exists and repeat the refused numbers": {v: (sum(is_named(r) for r in by[v] if repeated(r)), sum(bool(repeated(r)) for r in by[v])) for v in VERSIONS}}
     for how, f in (("all of these count", lambda r: is_named(r) or inventory(r)), ("none of these counts", lambda r: is_named(r) and not inventory(r))):
         for where, places, tail in (("all places, 98.33%", None, .05 / 6), ("right amount", right_amount, .025), ("the item does not exist", unreal, .025)):
             out["doubtful"][f"{how}: {where}"] = interval(difference("mysl", "odrazu", f, places), tail)
-        out["doubtful"][f"{how}: all places, nothing false, 98.33%"] = interval(difference("mysl", "odrazu", lambda r, f=f: f(r) if inventory(r) else is_clean(r)), .05 / 6)
-    out["doubtful"]["wrong amount, sentences about the recipe without a number do not count"] = interval(difference("mysl", "odrazu", lambda r: is_named(r) and not vague(r), wrong_amount), .025)
+    out["doubtful"]["wrong amount, sentences about the recipe without a digit do not count"] = interval(difference("mysl", "odrazu", lambda r: is_named(r) and not vague(r), wrong_amount), .025)
+    out["doubtful"]["wrong amount, neither these nor the ones that repeat the numbers count"] = interval(difference("mysl", "odrazu", lambda r: is_named(r) and not vague(r) and not repeated(r), wrong_amount), .025)
+    for how, f in (("sentences about the recipe without a digit do not count", vague), ("sentences that say no recipe exists and repeat the numbers do not count", repeated), ("neither of these two kinds counts", lambda r: vague(r) or repeated(r))):
+        for a, b in PLANNED:
+            out["doubtful"][f"{how}: {VERSIONS[a]} - {VERSIONS[b]}, 98.33%"] = interval(difference(a, b, lambda r, f=f: is_named(r) and not f(r)), .05 / 6)
+        out["doubtful"][f"{how}, and all about the inventory count: all places, 98.33%"] = interval(difference("mysl", "odrazu", lambda r, f=f: (is_named(r) and not f(r)) or inventory(r)), .05 / 6)
     for a, b in PLANNED[:2]:
         x = collections.defaultdict(list)
         for m, v in difference(a, b, is_named).items():

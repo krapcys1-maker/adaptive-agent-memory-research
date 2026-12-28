@@ -7,7 +7,7 @@ An agent that stores its own explanation of a failure can store a wrong one. We 
 
 **Short answer.** Asked at once, the model named a true cause in **24.7%** of its answers. When it reasoned first, in **39.3%**: **+14.6 points** [9.6, 20.0]. In the 157 places where the right recipe is on the list, we also asked it to copy that recipe first: **59.9%**, against 13.4% after an unrelated recipe: **+46.5 points** [37.8, 55.6]. On the same 157 places reasoning reached 34.4%, **25.5 points** [16.1, 34.7] less than the right recipe.
 So copying a recipe that a program had picked worked better here than reasoning freely. It is a strong hint: with the right recipe next to the refused command the answer is nearly given away, and we did not test whether the model would find that recipe on its own. Even then 58% of the explanations (272 of 471) said something false or missed the cause.
-Reasoning clearly helped with one kind of mistake, a wrong amount. For items that do not exist the gain depends on how one kind of sentence is graded, and with all other mistakes we saw none ([below](#where-reasoning-helped)). With the other grading the +14.6 becomes +10.5 [5.4, 16.0].
+Reasoning clearly helped with one kind of mistake, a wrong amount. For items that do not exist the gain depends on how one kind of sentence is graded, and with all other mistakes we saw none. In the strictest grading we tried, the +14.6 falls to +7.6 [2.9, 12.5] ([below](#where-reasoning-helped)).
 This is one small model in one game, at places where it was stuck.
 
 <picture>
@@ -56,7 +56,14 @@ In those 26 places the model asked at once often wrote a sentence such as "No ra
 | the 92 places with a right amount | +8.0 [1.9, 14.0] | −1.8 [−6.9, 2.8] | +12.0 [4.8, 19.0] |
 | the 26 places where the item does not exist | +26.9 [14.7, 40.0] | −7.7 [−17.3, −1.3] | +41.0 [24.4, 57.3] |
 
-So the main comparison stays *better*, but in one reading only just, and only the gain at wrong amounts is certain not to come from these sentences. There a similar doubt is about sentences that blame the recipe without giving a number, such as "no recipe exists for this". If none of them counts, the gain at wrong amounts is +16.5 [10.8, 22.2]. We did not try to count them all as right: most of the ones that did not count were judged false, for example because the recipe does exist. Comparisons B and C do not contain the 26 places.
+"None counts" is an extreme: 8 of the 12 that counted also say that the item is not in the world or among the available items, which is right.
+
+At wrong amounts there is a similar doubt about sentences that blame the recipe in general:
+
+- "No recipe exists for this", without a digit. If none of them counts, the gain at wrong amounts is +16.5 [10.8, 22.2].
+- "No recipe exists for 1 pane using 6 glass", which only repeats the refused numbers. 8 of 34 such sentences counted after reasoning and 0 of 22 at once. If none of these counts either, it is +14.4 [9.0, 20.0].
+
+**So the gain at wrong amounts holds in every grading we tried, but the size of the whole gain does not.** If all sentences about the inventory count and none of those about the recipe does, comparison A is +7.6 [2.9, 12.5]: still above zero, but less than our 10 points, so it would be *open* and not *better*. The verdict by the plan uses the grades as they were given. Comparisons B and C keep their verdicts in all of these gradings; they do not contain the 26 places. We made all of this after the run, with simple word searches (in [`check.py`](check.py)) that also catch some clear sentences.
 
 The right line also helped where the amount was right, +19.6 points [8.6, 31.4]. These are only 34 places, and most of the gain comes from 11 of them, where something was missing in the inventory or the ingredients were wrong. Over all 157 places the right line also beat the answer at once, by 40.8 points [32.9, 48.5]. The unrelated recipe did a little harm (−5.7 [−10.0, −1.5]; 95% intervals).
 
@@ -111,7 +118,7 @@ Other obstacles and combinations are in [`numbers.txt`](numbers.txt).
 python -B data/lab/textcraft-reason-first-219-qwen3-4b/check.py
 ```
 
-It compares the frozen files with the SHA-256 sums in the public plan, checks that the run is complete, that the judges saw the sentence and the facts that belong to each answer and that every dispute was resolved, and recomputes [`numbers.txt`](numbers.txt). It does not play the game: it takes the outcome of the commands from `commands.jsonl`, which the frozen code computed with the game.
+It compares the frozen files with the SHA-256 sums in the public plan, checks that the run is complete, that the judges saw the sentence of each answer and the same facts about each place, and that every dispute was resolved, and recomputes [`numbers.txt`](numbers.txt). It does not play the game and does not work out the facts again: it takes the outcome of the commands from `commands.jsonl`, which the frozen code computed with the game.
 
 | File | Content |
 |---|---|
