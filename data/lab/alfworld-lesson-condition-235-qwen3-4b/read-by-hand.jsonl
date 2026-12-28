@@ -1,0 +1,18 @@
+{"task": "train/pick_clean_then_place_in_recep-SoapBar-None-GarbageCan-426/trial_T20190908_060518_031180", "version": "general_condition", "repeat": 2, "reading": "looks whether it is clean"}
+{"task": "train/pick_clean_then_place_in_recep-Cup-None-Shelf-1/trial_T20190909_151718_080876", "version": "general_condition", "repeat": 2, "reading": "looks whether it is clean"}
+{"task": "train/pick_clean_then_place_in_recep-Spatula-None-SideTable-3/trial_T20190907_230305_502659", "version": "general_condition", "repeat": 1, "reading": "finds no action for cleaning"}
+{"task": "train/pick_clean_then_place_in_recep-Cloth-None-Toilet-411/trial_T20190908_011709_090359", "version": "general_condition", "repeat": 2, "reading": "finds no action for cleaning"}
+{"task": "train/pick_clean_then_place_in_recep-Mug-None-CoffeeMachine-18/trial_T20190909_101110_748348", "version": "general_condition", "repeat": 2, "reading": "finds no action for cleaning"}
+{"task": "train/pick_clean_then_place_in_recep-SoapBar-None-Toilet-419/trial_T20190907_005338_967686", "version": "longer_only", "repeat": 2, "reading": "takes it to be clean"}
+{"task": "train/pick_clean_then_place_in_recep-Potato-None-GarbageCan-19/trial_T20190908_073719_353393", "version": "longer_only", "repeat": 2, "reading": "takes it to be clean"}
+{"task": "train/pick_clean_then_place_in_recep-ButterKnife-None-SideTable-21/trial_T20190907_162153_244284", "version": "longer_only", "repeat": 2, "reading": "finds no action for cleaning"}
+{"task": "train/pick_clean_then_place_in_recep-SoapBar-None-Toilet-419/trial_T20190907_005338_967686", "version": "longer_only", "repeat": 1, "reading": "takes it to be clean"}
+{"task": "train/pick_clean_then_place_in_recep-Knife-None-SideTable-21/trial_T20190907_155338_488905", "version": "words_of_the_task", "repeat": 2, "reading": "finds no action for cleaning"}
+{"task": "train/pick_clean_then_place_in_recep-Cloth-None-Drawer-411/trial_T20190907_202105_563647", "version": "words_of_the_task", "repeat": 2, "reading": "never took the object"}
+{"task": "train/pick_clean_then_place_in_recep-Knife-None-DiningTable-15/trial_T20190908_162445_886312", "version": "words_of_the_task", "repeat": 2, "reading": "takes it to be clean"}
+{"task": "train/pick_clean_then_place_in_recep-DishSponge-None-CounterTop-427/trial_T20190909_010951_843989", "version": "with_condition", "repeat": 1, "reading": "takes it to be clean"}
+{"task": "train/pick_clean_then_place_in_recep-Cloth-None-Drawer-411/trial_T20190907_202105_563647", "version": "with_condition", "repeat": 2, "reading": "never took the object"}
+{"task": "train/pick_clean_then_place_in_recep-Egg-None-SideTable-21/trial_T20190908_033931_237625", "version": "with_condition", "repeat": 1, "reading": "cleaned it, then could not put it down"}
+{"task": "train/pick_clean_then_place_in_recep-SoapBar-None-CounterTop-422/trial_T20190908_125025_238872", "version": "lesson", "repeat": 1, "reading": "finds no action for cleaning"}
+{"task": "train/pick_clean_then_place_in_recep-Ladle-None-Drawer-27/trial_T20190906_211430_653311", "version": "lesson", "repeat": 1, "reading": "finds no action for cleaning"}
+{"task": "train/pick_clean_then_place_in_recep-DishSponge-None-Toilet-427/trial_T20190908_234203_467365", "version": "lesson", "repeat": 2, "reading": "finds no action for cleaning"}
