@@ -1,6 +1,6 @@
 # Plan: does a small model name the cause of its own mistake more often when it reasons first, or copies the recipe first?
 
-Written on 28 December 2026, before the first answer of the model. One RTX 3060, about an hour, no new games are played.
+Written on 28 December 2026, before the first answer of the model. One RTX 3060, about an hour, no new games are played. **Status: run on 28 December 2026:** [result](../../data/lab/textcraft-reason-first-219-qwen3-4b/README.md).
 
 ## Why
 

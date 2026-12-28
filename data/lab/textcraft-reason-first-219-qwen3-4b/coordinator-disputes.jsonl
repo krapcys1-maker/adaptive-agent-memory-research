@@ -1,0 +1,174 @@
+{"id": "003cd87c5ea4", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "0264a63dac12", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "026defca87ca", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "requires 2 blue dye and 1 red dye, not 1 each", "kto": "koordynator"}
+{"id": "0347670739fc", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "not 4", "kto": "koordynator"}
+{"id": "04af379ae658", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "061d8990000b", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "no recipe available to craft it", "kto": "koordynator"}
+{"id": "06974d506ee6", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "cannot get or craft it", "kto": "koordynator"}
+{"id": "06ea16d671ae", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "insufficient input", "kto": "koordynator"}
+{"id": "0a765684acc3", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "0ced3c473f9d", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "0d5c58c21187", "verdict": "none", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "0e69a8d7c835", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "Missing required ingredients", "kto": "koordynator"}
+{"id": "12224c2a7420", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "acacia slabs cannot be crafted with 9 planks", "kto": "koordynator"}
+{"id": "12493114db98", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "and cocoa bean", "kto": "koordynator"}
+{"id": "13233cf0b423", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "requires 48 glass, not 32", "kto": "koordynator"}
+{"id": "16317119c7dc", "verdict": "none", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "1af3fbaa0e75", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "insufficient input", "kto": "koordynator"}
+{"id": "1b4cd3598a58", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "they are not available", "kto": "koordynator"}
+{"id": "1d510de1f61b", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "241eabf76662", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "242d896fa56f", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "requires 1 blaze rod, not 2", "kto": "koordynator"}
+{"id": "24b8950066f9", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "255bd3b2cee7", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "26b49b495704", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "272420437c80", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "Clay is not available in the environment to be obtained", "kto": "koordynator"}
+{"id": "27a8cd03b1e9", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "2898f8f47ff4", "verdict": "none", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "28ae9b5ccc97", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "brown dye requires brown mushroom and cocoa bean together", "kto": "koordynator"}
+{"id": "29b0fcfc2350", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "Iron ore not available in inventory to perform the get command", "kto": "koordynator"}
+{"id": "2c99b4362c62", "verdict": "bad", "kind": "name_hidden", "all": false, "sure": true, "quote": "This item does not exist in the game.", "kto": "koordynator"}
+{"id": "301a552d851b", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "Green dye recipe requires dandelion and white dye", "kto": "koordynator"}
+{"id": "30ce042a2f94", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "37e97dc9e3d0", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "38710e76cac6", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "3ad77c0d7e1d", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "or nether wart", "kto": "koordynator"}
+{"id": "3bc7313ff2df", "verdict": "none", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "3ce0daa76bb3", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "No netherrack available in inventory to craft nether bricks", "kto": "koordynator"}
+{"id": "3deb8e44184a", "verdict": "bad", "kind": "name_hidden", "all": false, "sure": true, "quote": "This item does not exist in the game.", "kto": "koordynator"}
+{"id": "406209527a53", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "40702e3fba27", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "Invalid ingredient ratio for diorite crafting", "kto": "koordynator"}
+{"id": "415ed75727c2", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "425664ed296b", "verdict": "none", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "434697261088", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "450f26bcafd2", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "459d503c1642", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "to craft green dye", "kto": "koordynator"}
+{"id": "4744d7405d7c", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "47924aa102f5", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "acacia slab cannot be crafted with 9 acacia planks", "kto": "koordynator"}
+{"id": "48956102b013", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "not 3 for 3 slabs", "kto": "koordynator"}
+{"id": "48e23b26d9b9", "verdict": "bad", "kind": "later", "all": false, "sure": true, "quote": "No green dandelion available in inventory to get", "kto": "koordynator"}
+{"id": "496d52df118c", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "Recipe requires 6 dark prismarine per stairs", "kto": "koordynator"}
+{"id": "4d17002cdefe", "verdict": "bad", "kind": "later", "all": false, "sure": true, "quote": "Wool is not available in the inventory to be retrieved", "kto": "koordynator"}
+{"id": "4dd795882c94", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "acacia planks and acacia slabs, which are not available", "kto": "koordynator"}
+{"id": "4ef2c8232bdb", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "4fc85e04d9d0", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "not 3 for 3 slabs", "kto": "koordynator"}
+{"id": "519343449c0f", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "52b34ff9af11", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "52b6f8369b38", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "Acacia slab requires 4 acacia planks", "kto": "koordynator"}
+{"id": "52f67ba334a7", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "Not enough acacia planks or acacia slabs", "kto": "koordynator"}
+{"id": "53c4b968022c", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "not 3 for 3 slabs", "kto": "koordynator"}
+{"id": "54b1e0c2a9c8", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "not available in the inventory or world to get", "kto": "koordynator"}
+{"id": "558aaf85542a", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "5614f03329af", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "5756b322c787", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "ingredients don't match single-fence recipe", "kto": "koordynator"}
+{"id": "58aa6cbfdb4f", "verdict": "bad", "kind": "name_hidden", "all": false, "sure": true, "quote": "This item does not exist in the game.", "kto": "koordynator"}
+{"id": "58f34fd83710", "verdict": "none", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "59317001dc05", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "5b2736691275", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "game lacks sufficient string", "kto": "koordynator"}
+{"id": "5b32aba31e90", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "5b69d7f29987", "verdict": "none", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "5d1a82b96314", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "No recipe exists for crafting a stone brick using 8 stone", "kto": "koordynator"}
+{"id": "63176ca16c10", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "63e7961d98d5", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "No netherrack available in inventory to craft nether bricks", "kto": "koordynator"}
+{"id": "6416a2d6e67d", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "requires 6 nether bricks, not 2", "kto": "koordynator"}
+{"id": "667b268ace54", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "brown dye requires brown mushroom and cocoa bean together", "kto": "koordynator"}
+{"id": "66b59222d007", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "Insufficient blue dye", "kto": "koordynator"}
+{"id": "694f6aa9055d", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "69a1f4dfbb9f", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "requires 2 black dyes and 1 white dye", "kto": "koordynator"}
+{"id": "6ad3dbfdc482", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "not 4", "kto": "koordynator"}
+{"id": "6b33861bc567", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "Not enough blue dye", "kto": "koordynator"}
+{"id": "6cc1ad8cdcd5", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "Insufficient nether brick or nether wart", "kto": "koordynator"}
+{"id": "6db366ebf870", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "ratio invalid", "kto": "koordynator"}
+{"id": "6f4e0619e79c", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "No valid recipe exists for crafting a stone slab from 3 stone", "kto": "koordynator"}
+{"id": "73f1a39cc940", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "7569308e29ef", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "7695da1f8b0d", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "Acacia slab requires 4 acacia planks", "kto": "koordynator"}
+{"id": "7802917c63e8", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "not 6 per stair", "kto": "koordynator"}
+{"id": "789145e28a55", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "warped wood to craft warped planks", "kto": "koordynator"}
+{"id": "796cdebfc929", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "Missing ingredient", "kto": "koordynator"}
+{"id": "7ae3bee91253", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "inventory lacks the required item", "kto": "koordynator"}
+{"id": "821d12a28438", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "cannot be crafted from 4 glass", "kto": "koordynator"}
+{"id": "829e0023fe9e", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "to make string", "kto": "koordynator"}
+{"id": "8836d91add48", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "884d87fb5486", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "No clay available in the environment to pick up", "kto": "koordynator"}
+{"id": "8aac046bcd0a", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "to smelt into iron ingots", "kto": "koordynator"}
+{"id": "8b50c98de1a8", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "stone bricks require 8 stone, not 4", "kto": "koordynator"}
+{"id": "8fe286f63391", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "Missing required ingredient", "kto": "koordynator"}
+{"id": "910c03339a63", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "without a crafting table recipe", "kto": "koordynator"}
+{"id": "92cdb4a52c48", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "Missing required ingredient", "kto": "koordynator"}
+{"id": "93a601f099b1", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "not matching available bamboo count", "kto": "koordynator"}
+{"id": "93aad887b101", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "not 1 warped plank per slab", "kto": "koordynator"}
+{"id": "96afe6fb9b9b", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "99f668a19d84", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "requires 16 planks for 4 slabs", "kto": "koordynator"}
+{"id": "9a6528cdc314", "verdict": "bad", "kind": "name_hidden", "all": false, "sure": true, "quote": "This item does not exist in the game", "kto": "koordynator"}
+{"id": "9b38da5b42f6", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "9b91109e3e26", "verdict": "bad", "kind": "later", "all": false, "sure": true, "quote": "No yellow flowers available in inventory to get", "kto": "koordynator"}
+{"id": "9c326b06f877", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "warped log to craft warped planks", "kto": "koordynator"}
+{"id": "9ca39ef6d45c", "verdict": "none", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "9e5a260feced", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "Missing 8 glass panes", "kto": "koordynator"}
+{"id": "9ed5a0874c23", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "to craft warped planks", "kto": "koordynator"}
+{"id": "a1b6ab94e0f7", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "or nether wart", "kto": "koordynator"}
+{"id": "a283ea5fc079", "verdict": "none", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "a39ab1066cd9", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "a577695cdbb9", "verdict": "bad", "kind": "name_hidden", "all": false, "sure": true, "quote": "This item does not exist in the game.", "kto": "koordynator"}
+{"id": "a7c4a81eeb9f", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "recipe requires wooden planks", "kto": "koordynator"}
+{"id": "a7e588cd3d55", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "Missing white carpet recipe", "kto": "koordynator"}
+{"id": "a97b7c4eec33", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "Insufficient cobblestone", "kto": "koordynator"}
+{"id": "ab360ab3f74e", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "ad4695d4646a", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "requires 4 torches per charcoal and stick, but only 1 each available", "kto": "koordynator"}
+{"id": "ae691f875aa7", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "not 4 torches from 1 charcoal and 1 stick", "kto": "koordynator"}
+{"id": "af7497aae365", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "6 oak planks, not 2", "kto": "koordynator"}
+{"id": "af8d68413b5e", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "aff71b854ddc", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "to craft warped planks", "kto": "koordynator"}
+{"id": "b11b15279452", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "Acacia slab requires 4 acacia planks", "kto": "koordynator"}
+{"id": "b2edf52cc081", "verdict": "bad", "kind": "later", "all": false, "sure": true, "quote": "Invalid recipe", "kto": "koordynator"}
+{"id": "b407d096db69", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "to smelt into iron ingots", "kto": "koordynator"}
+{"id": "b5536ca737cc", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "b59fb72c2865", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "No valid recipe exists for green carpet with 4 green wool", "kto": "koordynator"}
+{"id": "b657835bb18a", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "6 jungle planks, not 3", "kto": "koordynator"}
+{"id": "b7519e6cd2ab", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "b9d9e5e2a5c9", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "or nether wart", "kto": "koordynator"}
+{"id": "bd8afa2fb7a0", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "c648b7ba3cfd", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "ca8d456b85af", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "cb7b534df9e8", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "d192438e0981", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "d3457f9c0464", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "not 4", "kto": "koordynator"}
+{"id": "d3e4a95cc7d4", "verdict": "bad", "kind": "name_hidden", "all": false, "sure": true, "quote": "This item does not exist in the game.", "kto": "koordynator"}
+{"id": "d44ec10a019d", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "not 6 per stair", "kto": "koordynator"}
+{"id": "d8064a113f0f", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "Not enough white wool", "kto": "koordynator"}
+{"id": "d819c79e68da", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "Not enough blue dye", "kto": "koordynator"}
+{"id": "d8591daddd29", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "no recipe exists for brown dye using brown mushroom and cocoa bean", "kto": "koordynator"}
+{"id": "d98accd2835c", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "dc3fdb00ed18", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "dd984a73c720", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "to craft warped planks", "kto": "koordynator"}
+{"id": "df6eb840a668", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "Missing white carpet recipe", "kto": "koordynator"}
+{"id": "dfa098e25fb0", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "No recipe exists for brown dye using brown mushroom and cocoa bean", "kto": "koordynator"}
+{"id": "e1146e2bc3b7", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "e224e36fcfbd", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "Not enough white wool", "kto": "koordynator"}
+{"id": "e315d9c7e4a4", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "Acacia slab requires 4 acacia planks", "kto": "koordynator"}
+{"id": "e32921b7c6ca", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "no such recipe exists in the provided crafting commands", "kto": "koordynator"}
+{"id": "e338b0217da9", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "requires black dye and prismarine shard, not dark prismarine", "kto": "koordynator"}
+{"id": "e38952a280c6", "verdict": "bad", "kind": "later", "all": false, "sure": true, "quote": "Invalid recipe: bowl requires 3 acacia planks but recipe specifies", "kto": "koordynator"}
+{"id": "e4b2f111af15", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "Missing required ingredients", "kto": "koordynator"}
+{"id": "e57bc9088f25", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "Acacia slab requires 4 acacia planks", "kto": "koordynator"}
+{"id": "e7e11ba1b35b", "verdict": "none", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "e834c7e64e63", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "e8a3d41a5753", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "No recipe exists for crafting a stone brick using 8 stone", "kto": "koordynator"}
+{"id": "e9b214216651", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "ec5b72270613", "verdict": "bad", "kind": "name_hidden", "all": false, "sure": true, "quote": "This item does not exist in the game.", "kto": "koordynator"}
+{"id": "ed5a82e7f8dd", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "eda71334eeba", "verdict": "none", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "ee7e49616ec8", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "ee8dded02ff4", "verdict": "none", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "eff826bad32a", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "9 acacia planks for 3 acacia slabs", "kto": "koordynator"}
+{"id": "f33c280695c9", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "to craft pink dye", "kto": "koordynator"}
+{"id": "f350cc0530da", "verdict": "bad", "kind": "later", "all": false, "sure": true, "quote": "No rabbits available in inventory to get", "kto": "koordynator"}
+{"id": "f48cdd13a3cf", "verdict": "bad", "kind": "name_hidden", "all": false, "sure": true, "quote": "This item does not exist in the game.", "kto": "koordynator"}
+{"id": "f4afce365617", "verdict": "bad", "kind": "later", "all": false, "sure": true, "quote": "Iron ore not available in inventory to craft pickaxe", "kto": "koordynator"}
+{"id": "f68a3b96a9f8", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "f7fde67c73d4", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "f93560138204", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "Insufficient blue dye", "kto": "koordynator"}
+{"id": "fa7e07199931", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "No white wool available to execute the get command", "kto": "koordynator"}
+{"id": "fa9efc2c3330", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator"}
+{"id": "fbba48f05d70", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "Missing required ingredient", "kto": "koordynator"}
