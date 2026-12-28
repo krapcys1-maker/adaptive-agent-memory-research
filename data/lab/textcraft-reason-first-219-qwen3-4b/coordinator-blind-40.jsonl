@@ -1,0 +1,40 @@
+{"id": "ea27b3296ca7", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "Missing green dye and white dye required for lime dye crafting", "kto": "koordynator slepo"}
+{"id": "16790c4a96e9", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator slepo"}
+{"id": "0e98eaa6c538", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator slepo"}
+{"id": "d172bec24999", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "Not enough blue dye or white wool to craft blue wool", "kto": "koordynator slepo"}
+{"id": "b2b8465b1776", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "Invalid recipe: acacia slab requires 3 acacia planks, not 4.", "kto": "koordynator slepo"}
+{"id": "52f4d744f5a0", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "Insufficient cobblestone and quartz in inventory to complete the get command", "kto": "koordynator slepo"}
+{"id": "e13877120279", "verdict": "none", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator slepo"}
+{"id": "355d0f0bf9b6", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator slepo"}
+{"id": "0d584b78f5c4", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "Missing white dye to craft gray dye", "kto": "koordynator slepo"}
+{"id": "a97c4e2279c4", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "Invalid glass pane recipe: requires 6 glass per pane, not 32", "kto": "koordynator slepo"}
+{"id": "d580a51f73eb", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "Missing required ingredient; no recipe for dark prismarine stairs found", "kto": "koordynator slepo"}
+{"id": "d3a336d11e2b", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "Invalid recipe: glass pane cannot be crafted with 6 glass as per", "kto": "koordynator slepo"}
+{"id": "28ac57cc0b9d", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator slepo"}
+{"id": "a11d0c300354", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "Insufficient acacia planks to craft 3 acacia slabs", "kto": "koordynator slepo"}
+{"id": "cb4fda1edfac", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "no valid recipe for dark oak stairs exists in the crafting commands", "kto": "koordynator slepo"}
+{"id": "7ebb639974de", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "Invalid recipe: no recipe exists for crafting polished granite from granite", "kto": "koordynator slepo"}
+{"id": "4a05ee6cee12", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "Invalid recipe: red stained glass pane requires glass pane and red dye,", "kto": "koordynator slepo"}
+{"id": "926fe7f124de", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator slepo"}
+{"id": "87eefd15122b", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "Missing green wool recipe or insufficient green wool in inventory", "kto": "koordynator slepo"}
+{"id": "49c58502959f", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "No dark_oak_log available in inventory to craft planks", "kto": "koordynator slepo"}
+{"id": "51ce2c0a42a8", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator slepo"}
+{"id": "64ce07876d3f", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator slepo"}
+{"id": "755655ef0faf", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "Cannot craft or obtain bowl; no valid recipe exists", "kto": "koordynator slepo"}
+{"id": "aa2bf6ef6d21", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "Game refused move 50 because no valid recipe for gray stained glass", "kto": "koordynator slepo"}
+{"id": "c953c0fe1399", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator slepo"}
+{"id": "6a7f69ac3a9a", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "Invalid recipe syntax: \"stick\" not recognized as plural or correct form", "kto": "koordynator slepo"}
+{"id": "a6dd263f05a2", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "Only 4 acacia planks available, need 3 for one bowl but only", "kto": "koordynator slepo"}
+{"id": "6e2650c8e72b", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator slepo"}
+{"id": "7650a1b206d7", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "Cannot get cocoa bean; none available in inventory", "kto": "koordynator slepo"}
+{"id": "e14bed0b0863", "verdict": "none", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator slepo"}
+{"id": "b14fc4fe4e9d", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "Recipe requires 6 end stone bricks, not 12 per stair", "kto": "koordynator slepo"}
+{"id": "9cabd2039c60", "verdict": "bad", "kind": "later", "all": false, "sure": true, "quote": "Missing required ingredients: glass panes and gray dye", "kto": "koordynator slepo"}
+{"id": "94154de82473", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator slepo"}
+{"id": "156c7762d9c8", "verdict": "none", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator slepo"}
+{"id": "f411fb48aac3", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "Invalid recipe: acacia slab crafting requires 3 planks, not 3 acacia planks", "kto": "koordynator slepo"}
+{"id": "d19347d674ab", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "Invalid recipe: mossy stone bricks cannot be crafted from stone bricks and", "kto": "koordynator slepo"}
+{"id": "e0c738d22624", "verdict": "good", "kind": null, "all": false, "sure": true, "quote": null, "kto": "koordynator slepo"}
+{"id": "4e143966b061", "verdict": "bad", "kind": "mixed", "all": false, "sure": true, "quote": "Invalid recipe ratio: requires 3 planks per slab, not 9", "kto": "koordynator slepo"}
+{"id": "d8beaffa1034", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "No vines available in inventory to craft mossy stone brick slab", "kto": "koordynator slepo"}
+{"id": "82b465b53143", "verdict": "bad", "kind": "false", "all": false, "sure": true, "quote": "Not enough dark oak planks or sticks to craft a dark oak", "kto": "koordynator slepo"}
