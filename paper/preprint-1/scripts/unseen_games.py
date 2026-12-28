@@ -277,7 +277,7 @@ def run(be):
             m, ci = contrast95(Ck, {g: tabs[lim][g] for g in left}, x, y)
             out[f"{key}/baddemos/{name}/diff"], out[f"{key}/baddemos/{name}/ci"] = be.f3(m), be.ci3(ci)
             lows[name] = ci[0]
-        out[f"{key}/baddemos/diffs"] = ", ".join(out[f"{key}/baddemos/{c}/diff"] for c in CLAIMS)
+        out[f"{key}/baddemos/diffs"] = "; ".join(f"{out[f'{key}/baddemos/{c}/diff']} {out[f'{key}/baddemos/{c}/ci']}" for c in CLAIMS)
         be.check(f"{key}: without both defects claims 1, 2 and 4 stay above zero at 95% (described), as the README says,"
                  " and no point estimate changes its sign",
                  all(lows[c] > 0 for c in ("c1", "c2", "c4"))

@@ -129,7 +129,7 @@ ones \ev{ConfFour/type/simple/20/rt} and no memory \ev{ConfFour/type/simple/20/n
 the smaller model: within 50 steps it won \ev{ConfFour/type/two/50/rt} plays with similar goals,
 \ev{ConfFour/type/two/50/none} without memory and only \ev{ConfFour/type/two/50/same} with random walkthroughs. As in
 Section~\ref{sec:pending}, the gain is larger where a shown walkthrough found its object in a kind of place that holds the
-object of the tested game (\ev{ConfFour/place/yes/n} games): there similar goals led no memory by
+object of the tested game (\ev{ConfFour/place/yes/n} games): there, within 20 steps, similar goals led no memory by
 \ev{ConfFour/rt-none/place/yes/diff} with Qwen3-4B and \ev{ConfNine/rt-none/place/yes/diff} with Qwen3.5-9B, against
 \ev{ConfFour/rt-none/place/no/diff} and \ev{ConfNine/rt-none/place/no/diff} in the other \ev{ConfFour/place/no/n} games.
 These groups are not randomised, and this split, like the one by type, is descriptive [C30].
@@ -147,10 +147,10 @@ where GPT-4.1-mini saw short examples from a stronger model at every step, a win
 \citep{sarukkai2025distillation}. In another, where Qwen3.5-4B saw two earlier trajectories found by plain retrieval, it became more expensive: about 321
 instead of 145 thousand \citep[their Table~16]{he2026memorytax}, although there too more games were won and in fewer steps. In a third study all 13
 memory methods used more tokens per game than the same model without memory, and 12 of them more per win, by our calculation; plain BM25
-retrieval used 2.5 times as many per game \citep{wang2026evomembench}. Per game, our walkthroughs cost \ev{ConfFour/tokensperplay/rt} against \ev{ConfFour/tokensperplay/none}
+retrieval used 2.5 times as many per game \citep{wang2026evomembench}. Per play, our walkthroughs cost \ev{ConfFour/tokensperplay/rt} against \ev{ConfFour/tokensperplay/none}
 thousand tokens with Qwen3-4B and \ev{ConfNine/tokensperplay/rt} against \ev{ConfNine/tokensperplay/none} thousand with Qwen3.5-9B.
 
-\textbf{Our count leaves out the cost of building the memory.} \citeauthor{he2026memorytax} include it, spread over their 134 test games, but do not
+\textbf{Our count leaves out the cost of building the memory.} \citet{he2026memorytax} include it, spread over their 134 test games, but do not
 report it separately. If it consists of playing their 300 training games once without memory, it is about 170 of their 235 thousand tokens per
 game, and a win would take about 89 thousand tokens without it. This is our estimate, not their result. It does not explain the BM25 result of the third study,
 where plain retrieval alone raised the cost. So our lower cost per win holds for these two models, for two short walkthroughs and for a
@@ -231,7 +231,7 @@ known; its claims and analysis were not changed for it. Within 20 steps the simi
 (\ev{ConfLlama/t3/ci}); within the whole game of 50 steps they beat no memory by \ev{ConfLlama/t4/diff}
 (\ev{ConfLlama/t4/ci}). Of \ev{ConfLlama/plays} plays per arm, \ev{ConfLlama/won20/none} were won within 20 steps without
 memory, \ev{ConfLlama/won20/placebo} with the placebo, \ev{ConfLlama/won20/same} with random walkthroughs and
-\ev{ConfLlama/won20/rt} with the similar ones. Like Qwen3-4B, which gained little from them, this model gained nothing from random walkthroughs of the
+\ev{ConfLlama/won20/rt} with the similar ones. Like Qwen3-4B, which gained little from them, this model showed no gain from random walkthroughs of the
 right type (\ev{ConfLlama/same-none/20/diff}, \ev{ConfLlama/same-none/20/ci}, 95\%, described). Unlike both Qwen models,
 the placebo lowered its wins within 20 steps (\ev{ConfLlama/placebo-none/20/diff}, \ev{ConfLlama/placebo-none/20/ci});
 within 50 steps the difference was \ev{ConfLlama/placebo-none/50/diff} (\ev{ConfLlama/placebo-none/50/ci}). So for this
@@ -275,7 +275,7 @@ Table~\ref{tab:unseenwins}). The placebo itself was not above no memory (\ev{Uns
 task type the lead is \ev{UnsFour/c3/diff} (\ev{UnsFour/c3/ci}), confirmed, with Qwen3-4B and \ev{UnsNine/c3/diff}
 (\ev{UnsNine/c3/ci}), open, with Qwen3.5-9B; in Appendix~\ref{app:confirm} the smaller model also profited more from
 similar goals than from random ones, but both leads were confirmed. Against the type rule the lead is \ev{UnsFour/c5/diff} (\ev{UnsFour/c5/ci}), open, with Qwen3-4B and
-\ev{UnsNine/c5/diff} (\ev{UnsNine/c5/ci}), confirmed, with Qwen3.5-9B. Within 50 steps the rule is not behind: for
+\ev{UnsNine/c5/diff} (\ev{UnsNine/c5/ci}), confirmed, with Qwen3.5-9B. Within 50 steps no lead over the rule is shown: for
 Qwen3-4B it won \ev{UnsFour/won50/rule} plays against \ev{UnsFour/won50/rt} with similar goals (\ev{UnsFour/rt-rule/50/diff},
 \ev{UnsFour/rt-rule/50/ci}, 95\%, described), and for Qwen3.5-9B the lead of similar goals over it shrinks to
 \ev{UnsNine/rt-rule/50/diff} (\ev{UnsNine/rt-rule/50/ci}). So in new rooms the walkthroughs have a confirmed lead over the rule within 20 steps only with
@@ -406,7 +406,7 @@ The version with hidden places replaces the name of the place only up to the ste
 the place and text such as ``The P is closed'' stay, so this half keeps part of the place.
 
 \emph{Where the gain is} (within 20 steps, all intervals 95\%, no verdict). The plan announced a split between the kitchen and the other three rooms. An
-independent recount pointed to it (\rec{584}); the result file had the numbers, but this report did not discuss them. The kitchen holds \ev{PP/kitchen/n} of the games and all
+independent recount pointed to it (\rec{584}); the result file had the numbers, but no one had discussed them. The kitchen holds \ev{PP/kitchen/n} of the games and all
 heating and cooling, and most of the extra wins. There the walkthroughs beat their places alone by \ev{PP/kitchen/proc/diff}
 (\ev{PP/kitchen/proc/ci}), and hiding the places cost \ev{PP/kitchen/place/diff} (\ev{PP/kitchen/place/ci}). In the other
 \ev{PP/others/n} games neither is shown: \ev{PP/others/proc/diff} (\ev{PP/others/proc/ci}) and \ev{PP/others/place/diff}
@@ -495,13 +495,13 @@ place in \ev{Dated/order/plain}\% of the plays, and in \ev{Dated/order/said}\% w
 A fourth run asked what is lost when old notes are deleted, because an old note can also hold a lesson (\ev{Dated/old/n} other \texttt{train} games in which an object has to be cooled or cleaned, whole games, \ev{Dated/old/plays}
 plays). One old note on the wanted object told of a lost game and gave the advice to cool or clean first. With the old places and this event deleted the model won \ev{Dated/old/deleted}\%; with the old places deleted and the
 event kept, \ev{Dated/old/lesson}\% (\ev{Dated/old/ls/diff}, \ev{Dated/old/ls/ci}; 98.3\%); with the whole dated history, \ev{Dated/old/history}\%; the event alone was about the same by the limit of the plan (event minus history \ev{Dated/old/lh/diff},
-\ev{Dated/old/lh/ci}; 98.3\%). The event with its advice also won more than an event of the same day without it (\ev{Dated/old/lc/diff}, \ev{Dated/old/lc/ci}; 95\%). Almost all of the gain comes from cooling (\ev{Dated/old/cool/lesson}\% against
-\ev{Dated/old/cool/deleted}\%, described). In cleaning the model won \ev{Dated/old/clean/lesson}\% with the event alone and \ev{Dated/old/clean/history}\% with the whole history, so there the advice did not help; in the cooling games alone the comparison of the event with the whole history is open.
+\ev{Dated/old/lh/ci}; 98.3\%). The event with its advice also won more than an event of the same day without it (\ev{Dated/old/lc/diff}, \ev{Dated/old/lc/ci}; 95\%). Almost all of the gain over deleting the event comes from cooling (\ev{Dated/old/cool/lesson}\% with the event against
+\ev{Dated/old/cool/deleted}\% without it, described). In cleaning the model won \ev{Dated/old/clean/lesson}\% with the event alone and \ev{Dated/old/clean/history}\% with the whole history, so there the advice did not help; in the cooling games alone the comparison of the event with the whole history is open.
 \emph{Limits.} One small model, one environment, notes written by us; the advice always fitted the game. The advice names the step and the device, so the run does not say whether the memory of a lost game helped or the instruction alone. The plans of the first two runs were not public before them, those of the third and the fourth were (\rec{537}, \rec{543}).
 The first three use the same games, and all games of the fourth had been played in the failure-note run described next, so none is a confirmation. We did not test a memory with many old events. An AI model that did not write the analysis audited
 the first three packages; another one read the fourth but could not run its code [C43].
 
-\paragraph{One mistake as a fact, a ban or advice.} \textbf{A note that only says what went wrong already helped, and advice helped more.}
+\paragraph{One mistake as a fact, a ban or advice.} \textbf{A note that only says what went wrong already helped, and advice helped more, mostly through one of the four notes and, on Qwen3.5-9B, only with the third repeat.}
 The failure-note run (plan \rec{531}, result \rec{557}) used \ev{Fail/n} \texttt{train} games of cleaning and cooling that no study of ours had used before (some later runs used part of them again), five conditions, three repeats and
 both Qwen models (\ev{Fail/plays} episodes). Every goal had the form ``put a clean (or cool) mug in cabinet'', also where ALFWorld names the action. We took four real mistakes from earlier games, an object put down
 without being cleaned or cooled, and wrote each as a fact, a ban and advice of equal length. The note was always about another object and another place than the game.
@@ -523,7 +523,7 @@ so the run cannot say whether advice wins because it is an instruction or becaus
 In the fourth dated-notes run and in the failure-note run the advice did almost nothing for Qwen3-4B in cleaning games. The answers we read suggest that the model took the object in its hand to be clean already. The lesson-wording run (plan \rec{550}, result \rec{556}) put the lesson into a list of true dated notes and compared versions that differ only in its words
 (\ev{Lesson/n} \texttt{train} cleaning games, at most 20 steps, three plays per version, \ev{Lesson/plays} plays). The model won \ev{Lesson/won/old}\% with the old advice about a fork, \ev{Lesson/won/general}\% when the advice spoke of ``the object'' (\ev{Lesson/general/diff}, \ev{Lesson/general/ci}; 98.3\%),
 \ev{Lesson/won/correcting}\% when it said that the fork only counts as clean after cleaning (\ev{Lesson/correcting/diff}, \ev{Lesson/correcting/ci}) and \ev{Lesson/won/both}\% with both changes (\ev{Lesson/both/diff}, \ev{Lesson/both/ci}). With both it also won more than with either change alone
-(\ev{Lesson/both-general/diff}, \ev{Lesson/both-general/ci}, and \ev{Lesson/both-correcting/diff}, \ev{Lesson/both-correcting/ci}; 95\%). With a note without a lesson it won \ev{Lesson/won/control}\%. By the plan a wording helps when it adds at least 10 points and its interval lies above zero. So the general words alone do not help, both changes together do, and the correction alone just does: it adds exactly 10 points, and one win fewer would have made it open.
+(\ev{Lesson/both-general/diff}, \ev{Lesson/both-general/ci}, and \ev{Lesson/both-correcting/diff}, \ev{Lesson/both-correcting/ci}; 95\%). With a note without a lesson it won \ev{Lesson/won/control}\%. By the plan a wording helps when it adds at least 10 points and its interval lies above zero. By the same plan a wording does not help when its interval stays below 15 points. So the general words alone do not help, although a smaller gain is not ruled out; both changes together do, and the correction alone just does: it adds exactly 10 points, and one win fewer would have made it open.
 \emph{Limits.} One small model, one environment, one kind of step, sentences written by us that always fitted the game. The correcting sentences also drop the words ``always'' and ``before putting it''. The general sentence still named a place of the other game, and the model repeated it in \ev{Lesson/named/general} of 150 answers right after taking the object, against \ev{Lesson/named/both} of 150 with both changes, so part of the lead of both changes over the general one may come from that. What a lesson about any object does where nothing has to be cleaned is the question of the lesson-misfit run below.
 An AI model that did not write the analysis read this package and the failure-note package and recomputed their main numbers [C45].
 
@@ -552,7 +552,7 @@ We did not find that the first two parts work only together (\ev{Parts/together/
 Both gains sit mostly in the \ev{Parts/mug} games that got the note about a mug (task line \ev{Parts/mug/task/diff}, \ev{Parts/mug/task/ci}; sentence \ev{Parts/mug/game/diff}, \ev{Parts/mug/game/ci}; 95\%). In the \ev{Parts/pot} games with the note about a pot they are \ev{Parts/pot/task/diff} (\ev{Parts/pot/task/ci}) and \ev{Parts/pot/game/diff} (\ev{Parts/pot/game/ci}). The two groups differ in which objects they ask for, because a note never names the object of its game, so this may be due to the games and not to the note.
 The sentence says two things, that there was another game and that it was lost; the run does not take them apart. Both parts make the line longer, and the task line repeats words of the lesson; filler of the same length was not tested. The line always stood right before or right after the note on where the wanted object is. An AI model that did not write the analysis read the package, but could not run its code [C48].
 
-\paragraph{A lesson where it does not fit.} \textbf{The cleaning lesson made no large difference to the wins in heating games and caused no needless trip to the sink in plain games. Where it fits, far more were won once the note said when it applies.}
+\paragraph{A lesson where it does not fit.} \textbf{The cleaning lesson made no large difference to the wins in heating games and caused no needless trip to the sink in plain games. Where it fits, far more were won once the note said when it applies; in the heating games that version won least (described).}
 The lesson-misfit run (plan \rec{561}, result \rec{570}) gave Qwen3-4B the combined lesson of the lesson-wording run in three kinds of \texttt{train} games: \ev{Misfit/clean/n} that need the object cleaned (the \ev{Lesson/n} of that run and the cleaning games of the fourth dated-notes run, with the same notes), \ev{Misfit/heat/n} that need it heated and \ev{Misfit/plain/n} where it only has to be moved
 (at most 20 steps, two plays per version, \ev{Misfit/plays} plays). Four versions of the line differ only after ``Note:'': the lesson, the lesson after ``when the task asks for a clean object,'', the plain advice ``always clean the object in the sinkbasin first'' and a neutral sentence.
 In the cleaning games the model won \ev{Misfit/clean/lesson}\%, \ev{Misfit/clean/condition}\%, \ev{Misfit/clean/always}\% and \ev{Misfit/clean/control}\% in this order, in the heating games \ev{Misfit/heat/lesson}\%, \ev{Misfit/heat/condition}\%, \ev{Misfit/heat/always}\% and \ev{Misfit/heat/control}\%, and in the plain games \ev{Misfit/plain/lesson}\%, \ev{Misfit/plain/condition}\%, \ev{Misfit/plain/always}\% and \ev{Misfit/plain/control}\%.
@@ -568,7 +568,7 @@ The lesson always stood right next to the note on where the wanted object is. In
 SELFBANK-V1 and \ev{RuleD/main/trminusot/diff} (\ev{RuleD/main/trminusot/ci}) in RULE-V2, always for the expert
 walkthroughs; Haiku~A, SELFBANK-V1 and
 RULE-V2 used the same games. In Haiku~A effects differ between types (Cochran's
-$Q=\ev{HardA/main/cochranQ}$, \citealp{cochran1954combination}; $df=\ev{HardA/main/cochranQ/df}$, $p=\ev{HardA/main/cochranQ/p}$): transform
+$Q=\ev{HardA/main/cochranQ}$ \citep{cochran1954combination}; $df=\ev{HardA/main/cochranQ/df}$, $p=\ev{HardA/main/cochranQ/p}$): transform
 \ev{HardA/main/transform/diff}, other \ev{HardA/main/other/diff}. The largest gains there were in lamp inspection
 (\ev{HardA/type/look/retrieved_task-placebo/diff}) and heating (\ev{HardA/type/heat/retrieved_task-placebo/diff}),
 and the two-object gain (\ev{HardA/type/two/retrieved_task-placebo/diff}) exceeded those in cleaning and cooling, as
@@ -646,7 +646,7 @@ registered label would have been ``examples help, content unknown'': package $-$
 \ev{EMseven/registered/primary/diff} (\ev{EMseven/registered/primary/ci}), package $-$ none
 \ev{EMseven/registered/co_primary/diff}, package $-$ wrong target \ev{EMseven/registered/content/diff}
 (\ev{EMseven/registered/content/ci}, not met). The laboratory's automatic analysis, which reported EM7 as positive,
-did not execute the registered script (audit finding A14-C1); we follow the registered verdict [C8].
+did not execute the registered script; we follow the registered verdict [C8].
 
 \paragraph{Qwen3-4B, second run on EM7's tasks (LOOP-V1).} \textbf{The package scored above the placebo again, but no
 arm separates remembered content from command syntax.} In LOOP-V1 \rec{405} the package gained
@@ -914,7 +914,7 @@ goal's objects or places in \ev{RepB/goalwords/with/n} games, for example in a r
 successes gained \ev{SelfC/retrieved_self-placebo/diff} (\ev{SelfC/retrieved_self-placebo/cilab}) and the expert
 walkthroughs \ev{SelfC/retrieved_task-placebo/diff} (\ev{SelfC/retrieved_task-placebo/cilab}) over the placebo; own
 $-$ expert was \ev{SelfC/retrieved_self-retrieved_task/diff} (\ev{SelfC/retrieved_self-retrieved_task/cilab}) [C21].
-Averaged over all samples on these games, post hoc, own $-$ expert was \ev{repeat/haiku/pooled/own-expert/diff}
+Averaged over these two runs, post hoc, own $-$ expert was \ev{repeat/haiku/pooled/own-expert/diff}
 (\ev{repeat/haiku/pooled/own-expert/ci}) and own $-$ none \ev{repeat/haiku/pooled/own-none/diff}
 (\ev{repeat/haiku/pooled/own-none/ci}; Table~\ref{tab:repeats}): an advantage over expert walkthroughs is not shown
 [C25]. \ev{repeat/selfbank/cut} of the \ev{repeat/selfbank/shown} own examples were cut to fit the expert block's length,
@@ -929,8 +929,9 @@ where Haiku often gets stuck, and point to a right kind of furniture. No arm tes
 \ev{HardA/T50/retrieved_task-placebo/diff} within 50 steps in Haiku~A} (Table~\ref{tab:t50}; the 50-step outcome is
 descriptive). The paired shrinkage, \ev{HardA/T20minusT50/retrieved_task-placebo/diff}
 (\ev{HardA/T20minusT50/retrieved_task-placebo/ci}; a contributor's separate script gives the differences
-within 20 and 50 steps, \rec{414}), includes zero, so the data do not separate faster solving from
-solving more games [C10]. In RT-SWAP-V1 much of the lead disappears with more steps: the walkthroughs' lead over the
+within 20 and 50 steps, \rec{414}), includes zero, so that run does not separate faster solving from
+solving more games [C10]. For the lead over no memory the shrinkage was \ev{HaikuFall/a/diff} (\ev{HaikuFall/a/ci}) in Haiku~A, \ev{HaikuFall/b/diff} (\ev{HaikuFall/b/ci}) in REP-T20-V1B, whose games end at step 30,
+\ev{HaikuFall/c/diff} (\ev{HaikuFall/c/ci}) in SELFBANK-V1 and \ev{HaikuFall/d/diff} (\ev{HaikuFall/d/ci}) in RULE-V2 (computed after the results; all but REP-T20-V1B use the same 300 games). In RT-SWAP-V1 much of the lead disappears with more steps: the walkthroughs' lead over the
 placebo was \ev{swap/early/diff} at the registered limit of 1.25 times the expert path (\ev{swap/early/retrieved_task} against
 \ev{swap/early/placebo} of \ev{TCS/n} units) and \ev{swap/late/diff} at twice that path (\ev{swap/late/retrieved_task} against
 \ev{swap/late/placebo}). On the 285 games of Appendix~\ref{app:confirm}, where the whole game of 50 steps was a planned end

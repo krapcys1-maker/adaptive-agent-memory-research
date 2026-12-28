@@ -10,9 +10,9 @@ insights, workflows or rules
 \citep{zhao2024expel,zheng2024synapse,wang2025awm,kagaya2024rap,shinn2023reflexion,sarukkai2025selfgen}.
 Such ``experience memory'' is often evaluated by comparing the agent with and without the memory block. That
 comparison changes two things at once: what the prompt says, and how long it is. A longer prompt can help or hurt for
-reasons unrelated to its content \citep{shi2023distracted,liu2024lost,cuconasu2024power,pfau2024dot}. Work on in-context
-learning has long separated the two with content-free or randomised demonstrations
-\citep{zhao2021calibrate,min2022rethinking}; in agent-memory evaluations the controls that our search found are recent
+reasons unrelated to its content \citep{shi2023distracted,liu2024lost,cuconasu2024power,levy2024same}. Work on in-context
+learning has long separated the two with content-free test inputs \citep{zhao2021calibrate} or random labels
+\citep{min2022rethinking}; in agent-memory evaluations the controls that our search found are recent
 \citep{jia2026drivingmemory,xu2026memcryst,yu2026skillrsi} (Section~\ref{sec:related}) [C14].
 
 This report asks one question: \emph{when an agent is shown two expert walkthroughs retrieved by goal similarity,
@@ -23,7 +23,7 @@ same task type, walkthroughs of another type, the same walkthroughs with their p
 procedure for the task type (a \emph{procedure card}). Figure~\ref{fig:won} shows the main result and Figure~\ref{fig:design} the design.
 
 \paragraph{Findings.} That retrieved trajectories help an agent is known. What we add is a controlled estimate of how much of
-the help is content, and of what it depends on. Figure~\ref{fig:won} shows the shares of games won.
+the help is content, and of what it depends on. Figure~\ref{fig:won} shows the shares of plays won.
 \begin{enumerate}
   \item \textbf{The walkthroughs give more than added text.} In two tests with claims fixed in public before the first game, they
   beat length-matched filler on every model tested: three models on \ev{ConfFour/n} new games, and two on \ev{UnsFour/n}
@@ -56,7 +56,7 @@ neither model. For Qwen3-4B on single TextCraft targets, two retrieved solved ga
 commands with two invented examples (Sections~\ref{sec:pending} and~\ref{sec:othertasks}). \emph{What should a short note about one mistake say?} In
 separate tests such notes beat filler on both Qwen models, and a note that ends in advice beat one that only states the mistake. Much of
 that second lead comes from one of four notes, and for Qwen3.5-9B it needs a repeat that a raised spending limit made possible. On
-Qwen3-4B, the words of a lesson, stating when it applies and the text around it about the earlier game also mattered. Of that text, the sentence that another game was not solved added wins; for the line with its task the evidence is weaker. We wrote all these notes (Section~\ref{sec:notes}).
+Qwen3-4B, the words of a lesson, stating when it applies and the text around it about the earlier game also mattered. Of that text, the sentence about another, unsolved game added wins, but calling that game solved made no large difference; for the line with its task the evidence is weaker. We wrote all these notes (Section~\ref{sec:notes}).
 
 The tables, figures and numbers are built from public records by one script, including those of the runs that failed, with a few documented exceptions to independent recomputation [C12]; repeating the experiments also needs the
 games and the models (Section~\ref{sec:repro}).

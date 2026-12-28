@@ -233,8 +233,8 @@
 | yes | the prediction verdict is the one the README states | the prediction holds |
 | yes | the confirmed claims whose interval grouped by room alone contains zero: the README's 4 of 8 | 4 of 8 |
 | yes | the unseen packages: defective bank examples, games shown one, games with two places and games left equal the READMEs | 11 of 350, 18 shown, 14 two places, 109 left |
-| yes | UnsFour: without both defects claims 1, 2 and 4 stay above zero at 95% (described), as the README says, and no point estimate changes its sign | +0.171, +0.205, +0.110, +0.110, +0.070 |
-| yes | UnsNine: without both defects claims 1, 2 and 4 stay above zero at 95% (described), as the README says, and no point estimate changes its sign | +0.254, +0.275, +0.070, +0.171, +0.168 |
+| yes | UnsFour: without both defects claims 1, 2 and 4 stay above zero at 95% (described), as the README says, and no point estimate changes its sign | +0.171 [+0.081, +0.261]; +0.205 [+0.123, +0.286]; +0.110 [+0.029, +0.191]; +0.110 [+0.029, +0.191]; +0.070 [-0.035, +0.175] |
+| yes | UnsNine: without both defects claims 1, 2 and 4 stay above zero at 95% (described), as the README says, and no point estimate changes its sign | +0.254 [+0.161, +0.347]; +0.275 [+0.187, +0.364]; +0.070 [-0.002, +0.142]; +0.171 [+0.078, +0.264]; +0.168 [+0.076, +0.260] |
 | yes | UnsNine: claim 4 without both defects equals the README's sentence | claim 4 falls from +23.6 to +17.1 without both defects |
 | yes | no shown example starts in the right place in 36 games (the README's number) | 36 |
 | yes | ConfFour: the file of answer formats covers the published episodes | 3420 episodes |

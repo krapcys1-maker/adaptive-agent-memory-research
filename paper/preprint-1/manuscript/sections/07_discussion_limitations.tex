@@ -30,7 +30,7 @@ these points with other studies.
 
 \paragraph{What to write into a memory.} On both Qwen models a note did better when it said what to do and not only what went wrong; much of that lead comes from one of four notes, and on Qwen3.5-9B it needs the third repeat. The rest was tested on Qwen3-4B only (Section~\ref{sec:notes}). In cleaning games it gained most from a lesson
 that joined general words with the correction of a wrong belief; general words alone did not meet the criterion of the plan. In cooling games the advice did better next to the
-earlier game and its task than alone; the sentence that another game was not solved added wins, for the line with its task the evidence is weaker, and we did not separate their meaning from their length. In heating games, where the cleaning lesson did not fit, it made no large difference to the games won; saying when it applies helped where it did fit; whether those words cost something elsewhere is open. All these lessons were true and written by us.
+earlier game and its task than alone; the sentence about another, unsolved game added wins, although calling that game solved made no large difference; for the line with its task the evidence is weaker, and we did not separate their meaning from their length. In heating games, where the cleaning lesson did not fit, it made no large difference to the games won; saying when it applies helped where it did fit; whether those words cost something elsewhere is open. All these lessons were true and written by us.
 
 \paragraph{The released package.} The released package met the registered equivalence criterion on the W2 pool. That pool
 had no heating, cooling or lamp-inspection games and few cleaning games, the types with the largest earlier gains; the laboratory
@@ -90,8 +90,8 @@ with the agent's own solved tasks as memory (K1), decided nothing (Appendix~\ref
 \label{sec:conclusion}
 On the ALFWorld games and models that we tested, two expert walkthroughs with a similar goal helped more than filler of the same length, so added length does not explain
 their lead. The lead can come from knowledge of the task or from examples of how commands are written. Filler is not neutral either: for Llama the lead over filler was
-\ev{ConfLlama/t2/diff} and over no memory \ev{ConfLlama/t1/diff}. The result held on games that no study of ours had played, among them games in four rooms outside the memory bank, with the claims fixed in advance. What in the walkthroughs helps depends on the model: within 20 steps, for one,
-random examples of the right task type gave most of the gain; for Qwen3-4B and Llama a similar goal mattered more. On both Qwen models part of the gain is speed, so it should be reported at
+\ev{ConfLlama/t2/diff} and over no memory \ev{ConfLlama/t1/diff}. The result held on games that no study of ours had played, among them games in four rooms outside the memory bank, with the claims fixed in advance. What in the walkthroughs helps depends on the model: within 20 steps, for Qwen3.5-9B,
+random examples of the right task type gave most of the gain; for Qwen3-4B and Llama a similar goal mattered more (compared after the results, and not shown in the new rooms). On both Qwen models part of the gain is speed, so it should be reported at
 more than one step limit. Short notes that we wrote about relevant mistakes helped too, and their wording mattered; whether agents can write such lessons from their own experience is open. We therefore recommend that studies of agent
 memory report no memory and a length-matched placebo side by side, count malformed answers in both, and add a short written rule as a rival to
 the memory. The open questions are which part of a walkthrough carries the gain, and whether the result holds in more rooms, in other environments and

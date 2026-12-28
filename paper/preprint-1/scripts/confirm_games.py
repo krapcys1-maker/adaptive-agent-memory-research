@@ -248,8 +248,9 @@ def run(be):
              and f"({len(shown)} games in all)" in texts[1] and f"({len(left)} games left)" in texts[1],
              f"{len(bad)} of {len(walks)}, {len(shown)} games, {len(left)} left")
     for (key, _), (_, tabs), t in zip(RUNS, done, texts):
-        mine = [C.contrast({g: tabs[lim][g] for g in left}, x, y, 0.95)["diff"] for _, x, y, lim in C.CLAIMS]
-        out[f"{key}/baddemos/diffs"] = ", ".join(be.f3(d) for d in mine)
+        clean = [C.contrast({g: tabs[lim][g] for g in left}, x, y, 0.95) for _, x, y, lim in C.CLAIMS]
+        mine = [c["diff"] for c in clean]
+        out[f"{key}/baddemos/diffs"] = "; ".join(f"{be.f3(c['diff'])} {be.ci3(c['ci'])}" for c in clean)
         said = "{:+.1f}, {:+.1f}, {:+.1f} and {:+.1f} points".format(*(100 * d for d in mine))
         be.check(f"{key}: the four differences without these games equal the README and stay positive",
                  said in t and min(mine) > 0, said)

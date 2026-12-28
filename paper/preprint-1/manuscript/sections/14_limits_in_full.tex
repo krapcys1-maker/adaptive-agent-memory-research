@@ -17,7 +17,7 @@ Section~\ref{sec:limitations} names the main limits. This is the full list.
   games were among the rows of an earlier offline analysis of all \texttt{train} games, although no model had played them.
   They are the games that were left, so their mix of types differs from V6's and has no lamp inspection. The step that
   removed games of unpublished studies can be checked from outside only for the published files. The maintainer ran both
-  models; nobody else has repeated these runs. A contributor played the same games with a third model, Llama-3.1-8B-Instruct, and confirmed the same four claims \rec{506}. Only \ev{Conf/newrooms/games} games, in \ev{Conf/newrooms/rooms} rooms, lie in rooms
+  Qwen models; nobody else has repeated these runs. A contributor played the same games with a third model, Llama-3.1-8B-Instruct, and confirmed the same four claims \rec{506}. Only \ev{Conf/newrooms/games} games, in \ev{Conf/newrooms/rooms} rooms, lie in rooms
   that the bank does not contain. There the similar walkthroughs won \ev{ConfFour/newrooms/rt} of \ev{Conf/newrooms/plays} plays
   against \ev{ConfFour/newrooms/none} without memory (Qwen3-4B, within 20 steps) and \ev{ConfNine/newrooms/rt} against \ev{ConfNine/newrooms/none}
   (Qwen3.5-9B), too few games to judge new rooms. The \texttt{valid\_unseen} run of Appendix~\ref{app:unseen} asks that question.
@@ -25,12 +25,11 @@ Section~\ref{sec:limitations} names the main limits. This is the full list.
   without the final move, because the game ended too early. In the confirmation they were shown in \ev{Conf/baddemos/games} games.
   Without these games and the \ev{ConfFour/twoplaces} games whose object starts in two places (some games are in both groups),
   \ev{Conf/baddemos/left} games are left,
-  and the four differences are \ev{ConfFour/baddemos/diffs} (Qwen3-4B) and \ev{ConfNine/baddemos/diffs} (Qwen3.5-9B; point
-  estimates). The \texttt{valid\_unseen} run used the same bank: \ev{Uns/baddemos/games} of its \ev{UnsFour/n} games were
+  and the four differences are \ev{ConfFour/baddemos/diffs} (Qwen3-4B) and \ev{ConfNine/baddemos/diffs} (Qwen3.5-9B; 95\%, computed after the results). For Llama, by the same rule, \ev{ConfLlama/baddemos/left} games are left and they are \ev{ConfLlama/baddemos/diffs}. The \texttt{valid\_unseen} run used the same bank: \ev{Uns/baddemos/games} of its \ev{UnsFour/n} games were
   shown such a walkthrough and \ev{Uns/twoplaces} have their object in two places. Without both, \ev{Uns/baddemos/left}
   games are left and the five differences are \ev{UnsFour/baddemos/diffs} (Qwen3-4B) and \ev{UnsNine/baddemos/diffs}
-  (Qwen3.5-9B; point estimates, in the order of Table~\ref{tab:unseen}); no sign changes, but the lead of Qwen3.5-9B over
-  no memory within 50 steps falls from \ev{UnsNine/c4/diff} to \ev{UnsNine/baddemos/c4/diff}. We did not check the effect
+  (Qwen3.5-9B; 95\%, computed after the results, in the order of Table~\ref{tab:unseen}); no sign changes, but the leads over the placebo within 20 steps and that of Qwen3.5-9B over
+  no memory within 50 steps (from \ev{UnsNine/c4/diff} to \ev{UnsNine/baddemos/c4/diff}) are smaller by six or seven points. We did not check the effect
   on the earlier runs that used this bank.
   \item \textbf{Generalisation.} The results cover two environments, one open model (Qwen3-4B) in most programs and a second one
   (Qwen3.5-9B) on V6's games, on the \ev{ConfFour/n} games of the confirmation and on the \ev{UnsFour/n} \texttt{valid\_unseen} games, one small closed model (Claude Haiku 5.5), two more models in one run each (Llama-3.1-8B-Instruct on the \ev{ConfLlama/n} games, run by a contributor, and gpt-6-luna on the \ev{UnsFour/n} \texttt{valid\_unseen} games, \rec{507}), 200--300
