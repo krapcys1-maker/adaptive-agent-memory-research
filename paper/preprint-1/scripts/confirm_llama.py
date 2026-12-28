@@ -91,6 +91,7 @@ def run(be):
     for lim in (20, 50):
         for a, s in SHORT.items():
             out[f"ConfLlama/won{lim}/{s}"] = str(wins[lim][a])
+            out[f"ConfLlama/rate{lim}/{s}"] = f"{100 * wins[lim][a] / (3 * n):.1f}"
     be.check("confirm-llama: wins per condition, recounted by this build from records.jsonl, equal report.json",
              {f"{lim} steps": dict(wins[lim]) for lim in wins} == report["wins"] and n == 285 and n_records == 3420,
              json.dumps({lim: dict(w) for lim, w in wins.items()}))

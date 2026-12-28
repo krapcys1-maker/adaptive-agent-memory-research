@@ -501,6 +501,40 @@ event kept, \ev{Dated/old/lesson}\% (\ev{Dated/old/ls/diff}, \ev{Dated/old/ls/ci
 The first three use the same games, and all games of the fourth had been played in the failure-note run described next, so none is a confirmation. We did not test a memory with many old events. An AI model that did not write the analysis audited
 the first three packages; another one read the fourth but could not run its code [C43].
 
+\begin{table}[htbp]
+\centering\small
+\caption{All six tests of short notes: the main comparisons, as percentage of plays won and difference, with the interval of each plan (98.3\%; third test 98.75\%, fourth and sixth 99\%). Qwen3-4B, except the two marked rows.
+Differences are proportions. Three plays per game and version, two in test 4, four in test 5, and in test 6 two (cleaning) or six (heating). The first test allowed 50 steps, the others 20; compare versions within one test only, because the text around the note differs too. The tests share games: \ev{Story/shared} of the \ev{Story/n} cooling games of the third are in the first, the fifth plays those \ev{Story/n} again, and the cleaning games of the fourth include all \ev{Lesson/n} of the second and \ev{Misfit/shared} of the first, and the sixth plays the fourth again, without its plain games and its \ev{Misfit/plates/n} games about a plate. The first two rows of test 5 are means over versions with and without the other part, always with ``Note:''. The text gives all versions. Sources: \rec{557}, \rec{556}, \rec{564}, \rec{570}, \rec{578}, \rec{595}.}
+\label{tab:notes}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{6.5cm}rl@{}}
+\toprule
+Test, games & Comparison & Plays won (\%) & Difference \\
+\midrule
+1: \ev{Fail/n} cleaning, & states the mistake / filler & \ev{FailFour/won50/fact} / \ev{FailFour/won50/filler} & \ev{FailFour/ff/diff} \ev{FailFour/ff/ci} \\
+\quad cooling & \quad the same, Qwen3.5-9B & \ev{FailNine/won50/fact} / \ev{FailNine/won50/filler} & \ev{FailNine/ff/diff} \ev{FailNine/ff/ci} \\
+ & gives advice / states the mistake & \ev{FailFour/won50/advice} / \ev{FailFour/won50/fact} & \ev{FailFour/af/diff} \ev{FailFour/af/ci} \\
+ & \quad the same, Qwen3.5-9B (open with two repeats) & \ev{FailNine/won50/advice} / \ev{FailNine/won50/fact} & \ev{FailNine/af/diff} \ev{FailNine/af/ci} \\
+\midrule
+2: \ev{Lesson/n} cleaning & any object / one object & \ev{Lesson/won/general} / \ev{Lesson/won/old} & \ev{Lesson/general/diff} \ev{Lesson/general/ci} \\
+ & any object, and when it counts as clean / one object & \ev{Lesson/won/both} / \ev{Lesson/won/old} & \ev{Lesson/both/diff} \ev{Lesson/both/ci} \\
+\midrule
+3: \ev{Story/n} cooling & the advice alone / the whole note & \ev{Story/won/advice} / \ev{Story/won/whole} & \ev{Story/advice/diff} \ev{Story/advice/ci} \\
+\midrule
+4: \ev{Misfit/heat/n} heating & lesson about cleaning / no lesson & \ev{Misfit/heat/lesson} / \ev{Misfit/heat/control} & \ev{Misfit/heat/lesson/diff} \ev{Misfit/heat/lesson/ci} \\
+\quad \ev{Misfit/clean/n} cleaning & that lesson after ``when the task asks for a clean object'' / without these words & \ev{Misfit/clean/condition} / \ev{Misfit/clean/lesson} & \ev{Misfit/clean/condition/diff} \ev{Misfit/clean/condition/ci} \\
+\midrule
+5: \ev{Parts/n} cooling & with / without ``you played another game and did not solve it'' & -- & \ev{Parts/game/diff} \ev{Parts/game/ci} \\
+ & with / without the line with the task of that game & -- & \ev{Parts/task/diff} \ev{Parts/task/ci} \\
+ & ``Note:'' and the advice / the advice alone & \ev{Parts/won/label} / \ev{Parts/won/bare} & \ev{Parts/label/diff} \ev{Parts/label/ci} \\
+\midrule
+6: \ev{Cond/clean/n} cleaning & ``when the task asks for a clean object'' and the lesson / the lesson alone & \ev{Cond/clean/condition} / \ev{Cond/clean/lesson} & \ev{Cond/clean/condition-lesson/diff} \ev{Cond/clean/condition-lesson/ci} \\
+ & an opening that only makes the lesson longer / the lesson alone & \ev{Cond/clean/longer} / \ev{Cond/clean/lesson} & \ev{Cond/clean/longer-lesson/diff} \ev{Cond/clean/longer-lesson/ci} \\
+ & ``some tasks ask you for a clean object'' / that longer opening & \ev{Cond/clean/words} / \ev{Cond/clean/longer} & \ev{Cond/clean/words-longer/diff} \ev{Cond/clean/words-longer/ci} \\
+\quad \ev{Cond/heat/n} heating & the first version / no lesson & \ev{Cond/heat/condition} / \ev{Cond/heat/control} & \ev{Cond/heat/condition-control/diff} \ev{Cond/heat/condition-control/ci} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \paragraph{One mistake as a fact, a ban or advice.} \textbf{A note that only says what went wrong already helped, and advice helped more; with Qwen3-4B most of that second gain came from one of the four notes, and with Qwen3.5-9B it was shown only with the third repeat.}
 The failure-note run (plan \rec{531}, result \rec{557}) used \ev{Fail/n} \texttt{train} games of cleaning and cooling that no study of ours had used before (some later runs used part of them again), five conditions, three repeats and
 both Qwen models (\ev{Fail/plays} episodes). Every goal had the form ``put a clean (or cool) mug in cabinet'', also where ALFWorld names the action. We took four real mistakes from earlier games, an object put down

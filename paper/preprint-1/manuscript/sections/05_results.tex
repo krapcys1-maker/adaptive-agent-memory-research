@@ -1,8 +1,8 @@
 \section{Results}
 \label{sec:results}
 
-A difference of $+0.20$ below means 20 more games won per 100. Table~\ref{tab:shares} gives the share of games won in the two
-confirmations, and Figure~\ref{fig:main} the planned comparisons.
+Table~\ref{tab:shares} gives the share of plays won in the two main tests, and Figure~\ref{fig:main} the planned comparisons. Differences are
+proportions: $+0.20$ means 20 more wins per 100 plays. Brackets hold intervals.
 
 \begin{figure}[t]
 \centering
@@ -17,7 +17,7 @@ Tables~\ref{tab:confirm} and~\ref{tab:unseen} and, for Llama, in Appendix~\ref{a
 
 \begin{table}[t]
 \centering\small
-\caption{Share of games won in the two confirmations, in percent of \ev{ConfFour/plays} plays (\ev{ConfFour/n} games) and
+\caption{Share of plays won in the two confirmations, in percent of \ev{ConfFour/plays} plays (\ev{ConfFour/n} games) and
 \ev{UnsFour/plays} plays (\ev{UnsFour/n} games) per condition. The first test had no procedure card.}
 \label{tab:shares}
 \input{generated/tab_shares.tex}
@@ -27,14 +27,18 @@ Tables~\ref{tab:confirm} and~\ref{tab:unseen} and, for Llama, in Appendix~\ref{a
 \label{sec:confirm}
 \textbf{The walkthroughs beat the placebo on all three models.} Within 20 steps the lead was
 \ev{ConfFour/t2/diff} for Qwen3-4B, \ev{ConfNine/t2/diff} for Qwen3.5-9B and \ev{ConfLlama/t2/diff} for Llama-3.1-8B.
-All four planned claims were confirmed on each model: similar walkthroughs beat the placebo, no memory and random walkthroughs
-of the same type within 20 steps, and no memory within 50 steps [C30, C41]. The maintainer ran the two Qwen models. A
-contributor, @Hoyant-Su, ran Llama on their own GPUs after the Qwen results were known, with the same games, claims and
-analysis \rec{506}; the random pairs were drawn again in \ev{ConfLlama/redrawn} games, to fit this model's tokenizer.
+All four planned claims were confirmed on each model: within 20 steps similar walkthroughs beat the placebo, no memory and random walkthroughs
+of the same type, and within 50 steps they still beat no memory.
+% [C30, C41]
+
+\textbf{The two baselines tell different stories.} Llama shows why both are needed. It won \ev{ConfLlama/rate20/rt}\% of its plays with walkthroughs, \ev{ConfLlama/rate20/none}\% without
+memory and only \ev{ConfLlama/rate20/placebo}\% with the placebo. The lead over the placebo is \ev{ConfLlama/t2/diff}, but \ev{ConfLlama/t1/diff} over no memory; the rest is what
+the placebo cost. On the Qwen models the placebo scored close to no memory (Table~\ref{tab:secondary}). For Qwen3-4B there is another problem. A block in the prompt
+changes the format of its answers, so its comparisons with no memory are format-confounded. Its comparison with the placebo passes that check.
 
 \begin{table}[t]
 \centering\small
-\caption{Comparisons of the first confirmation that were not among the planned claims: difference in the share of games won, with 95\% intervals. An
+\caption{Comparisons of the first confirmation that were not among the planned claims: difference in the share of plays won, with 95\% intervals. An
 interval that contains zero means that a difference is not shown, not that there is none.}
 \label{tab:secondary}
 \begin{adjustbox}{max width=\textwidth}
@@ -55,65 +59,65 @@ similar $-$ random, same type & \ev{ConfFour/rt-same/50/diff} \ev{ConfFour/rt-sa
 \end{adjustbox}
 \end{table}
 
-\textbf{For the Qwen models the placebo changed little; for Llama it cost wins} (Table~\ref{tab:secondary}). So part of Llama's lead over the
-placebo is what the placebo cost: its lead over no memory is \ev{ConfLlama/t1/diff}.
+\textbf{A similar goal was worth more to some models than to others.} Random walkthroughs of the right type already gave Qwen3.5-9B
+\ev{ConfNine/same-none/20/diff} over no memory, most of its gain of \ev{ConfNine/t1/diff}. Qwen3-4B did better with them than with the placebo, but a gain over no memory is not
+established; for Llama neither is shown. In a direct post hoc comparison the similar goal added \ev{models/conf/rt-same/20/diff} (\ev{models/conf/rt-same/20/ci}) more for
+Qwen3-4B than for Qwen3.5-9B. In the new rooms of the second test we do not see this difference.
 
-\textbf{The models differ in what they need.} Random walkthroughs of the right type already gave Qwen3.5-9B
-\ev{ConfNine/same-none/20/diff} over no memory, most of its gain of \ev{ConfNine/t1/diff}. For Qwen3-4B a gain from them over no memory is not
-established, though they beat the placebo; for Llama neither is shown. Compared directly, after the results, the similar goal was worth more for Qwen3-4B than for Qwen3.5-9B by
-\ev{models/conf/rt-same/20/diff} (\ev{models/conf/rt-same/20/ci}); in the new rooms of the second test such a difference is not shown.
+\textbf{The lead over the placebo does not need a close match; some other leads may.} In \ev{Conf/pairs/rt/samepair} of the games a shown walkthrough had the same object and target
+as the game. In the other \ev{Conf/pairs/rt/othergoal} the lead over the placebo stays above zero on all three models. Four other claims are no longer shown there at the planned
+level: Qwen3-4B's lead over no memory within 50 steps, Qwen3.5-9B's lead over random walkthroughs, and both of Llama's leads over no memory
+(Table~\ref{tab:confirmpairs}). Half the games also means wider intervals, and for the two Qwen claims a difference between
+the two groups of games is not shown.
 
-\textbf{Two weak points.} First, in \ev{Conf/pairs/rt/samepair} of the games a shown walkthrough had the same object and target
-as the game. In the other \ev{Conf/pairs/rt/othergoal} the lead over the placebo stays above zero on all three models, but
-some other claims are no longer shown at the planned level: for Qwen3-4B the lead over no memory within 50
-steps, for Qwen3.5-9B the lead over random walkthroughs, and for Llama both leads over no memory
-(Table~\ref{tab:confirmpairs}). With half the games the intervals are also wider, and for the two Qwen claims a difference between
-the two groups is not shown. Second, the lead of Qwen3.5-9B over random walkthroughs is sensitive to games in which it
-copied a walkthrough action by action: without these games it is \ev{ConfNine/t3/nocopied/diff} (\ev{ConfNine/t3/nocopied/ci}, 98.75\%), and
-with those wins counted as losses, a deliberately pessimistic count, \ev{ConfNine/t3/copiedlost/diff}
-(\ev{ConfNine/t3/copiedlost/ci}). Both checks were chosen after the results.
+\textbf{One lead is sensitive to copying.} In some games Qwen3.5-9B repeated a walkthrough action by action. Without these games its lead over random walkthroughs
+is \ev{ConfNine/t3/nocopied/diff} (\ev{ConfNine/t3/nocopied/ci}, 98.75\%). With those wins counted as losses, a deliberately pessimistic count, it is \ev{ConfNine/t3/copiedlost/diff}
+(\ev{ConfNine/t3/copiedlost/ci}). Both this check and the split by matching pairs are post hoc.
 
-\textbf{Cost.} With walkthroughs each step takes more tokens, but the games end sooner. Over 50 steps (described, not tested) a win cost
-\ev{ConfFour/tokensperwin/rt} thousand tokens against \ev{ConfFour/tokensperwin/none} without memory for Qwen3-4B, and
-\ev{ConfNine/tokensperwin/rt} against \ev{ConfNine/tokensperwin/none} for Qwen3.5-9B. Per play, Qwen3-4B used more tokens
-with walkthroughs (\ev{ConfFour/tokensperplay/rt} against \ev{ConfFour/tokensperplay/none} thousand). This leaves out the cost of building the
-memory, and published costs point both ways. Appendix~\ref{app:confirm} has these comparisons, the results by task type and the
+\textbf{Cheaper per win, not always per play.} With walkthroughs each step takes more tokens, but the games end sooner. Over 50 steps a win cost
+Qwen3-4B \ev{ConfFour/tokensperwin/rt} thousand tokens against \ev{ConfFour/tokensperwin/none} without memory, and Qwen3.5-9B
+\ev{ConfNine/tokensperwin/rt} against \ev{ConfNine/tokensperwin/none}. Per play, however, Qwen3-4B used more
+with walkthroughs (\ev{ConfFour/tokensperplay/rt} against \ev{ConfFour/tokensperplay/none} thousand). These counts are descriptive and leave out the cost of building the
+memory; published studies report both savings and extra cost. Appendix~\ref{app:confirm} has the details, the results by task type and the
 format counts.
 
-\subsection{It holds in four new rooms: \ev{UnsFour/n} games, two models}
+\subsection{Walkthroughs also beat filler in four new rooms: \ev{UnsFour/n} games, two models}
 \label{sec:unseen}
-\textbf{In four rooms that the memory bank does not contain, the lead over the placebo and over no memory held on both Qwen
-models.} Within 20 steps the walkthroughs beat the placebo by \ev{UnsFour/c2/diff} (Qwen3-4B) and \ev{UnsNine/c2/diff}
-(Qwen3.5-9B), and no memory by \ev{UnsFour/c1/diff} and \ev{UnsNine/c1/diff}. Within 50 steps they beat no memory by
-\ev{UnsFour/c4/diff} and \ev{UnsNine/c4/diff}. The placebo was not above no memory (\ev{UnsFour/placebo-none/20/diff} and
-\ev{UnsNine/placebo-none/20/diff}). Answers without an action tag were not counted in this run, so the format check of the first
-confirmation does not carry over [C37].
+\textbf{In four rooms that the memory bank does not contain, both Qwen models again won more with walkthroughs than with the placebo or without memory.}
+Within 20 steps the lead over the placebo was \ev{UnsFour/c2/diff} for Qwen3-4B and \ev{UnsNine/c2/diff}
+for Qwen3.5-9B, and over no memory \ev{UnsFour/c1/diff} and \ev{UnsNine/c1/diff}. Within 50 steps the lead over no memory was
+\ev{UnsFour/c4/diff} and \ev{UnsNine/c4/diff}. All six claims were confirmed. The placebo again gave no gain over no memory (\ev{UnsFour/placebo-none/20/diff} and
+\ev{UnsNine/placebo-none/20/diff}). We did not count malformed answers in this run, so the format check of the first
+test does not carry over.
+% [C37]
 
-\textbf{The other two claims split between the models.} The lead over random walkthroughs of the same type was confirmed for
+\textbf{Four rooms are few, and one of them dominates.} The kitchen holds \ev{UnsNine/room/kitchen/n} of the \ev{UnsNine/n} games and all heating and cooling. For Qwen3.5-9B it gives
+\ev{UnsNine/c4/kitchenextra} of the \ev{UnsNine/c4/extra} extra wins over no memory within 50 steps, so the kitchen carries that claim. When we group the intervals by room, an analysis outside the plan,
+\ev{Uns/roomgrouped} of the \ev{Uns/confirmed}
+confirmed claims include zero. The results hold for these games; how large the lead is in other rooms, they cannot say.
+
+\textbf{Two further claims were each confirmed on one model only.} The lead over random walkthroughs of the same type was confirmed for
 Qwen3-4B (\ev{UnsFour/c3/diff}) and is open for Qwen3.5-9B (\ev{UnsNine/c3/diff}, \ev{UnsNine/c3/ci}). The lead over the
 procedure card was confirmed for Qwen3.5-9B (\ev{UnsNine/c5/diff}) and is open for Qwen3-4B (\ev{UnsFour/c5/diff},
 \ev{UnsFour/c5/ci}). Within 50 steps neither model shows a lead over the card (\ev{UnsFour/rt-rule/50/diff},
 \ev{UnsFour/rt-rule/50/ci}, and \ev{UnsNine/rt-rule/50/diff}, \ev{UnsNine/rt-rule/50/ci}; 95\%).
 
-\textbf{Four rooms are few.} The kitchen holds \ev{UnsNine/room/kitchen/n} of the games. For Qwen3.5-9B it gives
-\ev{UnsNine/c4/kitchenextra} of the \ev{UnsNine/c4/extra} extra wins over no memory within 50 steps, so we read that claim as
-carried by the kitchen. With intervals grouped by room, an analysis outside the plan, \ev{Uns/roomgrouped} of the \ev{Uns/confirmed}
-confirmed claims include zero. The results hold for these games and say nothing about rooms in general. A prediction fixed in
-advance also held, in a narrow sense: within 20 steps the walkthroughs added more over the card in cooling and heating games than
-in the others, by \ev{Uns/pred/diff} on average over the two models (95\% interval \ev{Uns/pred/ci}); random walkthroughs of the same type give
-\ev{Uns/pred/same/share}\% of that difference; within 50 steps the difference was \ev{Uns/pred/rt50/diff}
-(\ev{Uns/pred/50/ci}). So they speed these games up, which does not show that they are needed there. All those games are in the one kitchen, so the test cannot tell the task type from
+\textbf{A prediction fixed in advance held within 20 steps.} We had predicted that walkthroughs add more over the card in cooling and heating games than
+in the others. They did, by \ev{Uns/pred/diff} on average over the two models (95\% interval \ev{Uns/pred/ci}). Random walkthroughs of the same type give
+\ev{Uns/pred/same/share}\% of that difference, and within 50 steps it is \ev{Uns/pred/rt50/diff}
+(\ev{Uns/pred/50/ci}). So walkthroughs speed these games up; that they are needed there does not follow. All these games are in the one kitchen, so the test cannot tell the task type from
 the room (Appendix~\ref{app:unseen}).
 
-\subsection{Earlier runs agree}
+\subsection{Earlier runs point the same way, with weaker evidence}
 \label{sec:earlier}
-Most earlier runs point the same way; for the released package a gain is not established (Section~\ref{sec:othertasks}). Qwen3-4B gained \ev{VsixQ/retrieved_task-placebo/diff}
-(\ev{VsixQ/retrieved_task-placebo/ci}) over the placebo within 50 steps in the 300-game run and
-\ev{VfiveB/retrieved_task-placebo/diff} in the development run, which stopped early and is therefore biased upwards [C1].
+The earlier runs used games that we had looked at many times, mostly with one play per game. Over the placebo, Qwen3-4B gained \ev{VsixQ/retrieved_task-placebo/diff}
+(\ev{VsixQ/retrieved_task-placebo/ci}) within 50 steps in the 300-game run and
+\ev{VfiveB/retrieved_task-placebo/diff} in the development run, which stopped early and is therefore biased upwards.
 Claude Haiku 5.5 gained \ev{HardA/retrieved_task-placebo/diff} (\ev{HardA/retrieved_task-placebo/ci}) within 20 steps on the same
-300 games [C2]. None of these three runs established a gain of at least 0.12, the size that the laboratory calls practical. Over no memory Haiku gained \ev{HardA/retrieved_task-none/diff}
-(\ev{HardA/retrieved_task-none/ci}); for Qwen3-4B that comparison was inconclusive under the laboratory's own intervals. The
-confirmations show more wins, but the comparison stays format-confounded for this model [C6]. Figure~\ref{fig:forest} shows all programs.
+300 games. None of these runs established a gain of at least 0.12, the size that the laboratory calls practical. Over no memory Haiku gained \ev{HardA/retrieved_task-none/diff}
+(\ev{HardA/retrieved_task-none/ci}); for Qwen3-4B that comparison was inconclusive under the laboratory's own intervals and is format-confounded. One implementation, the released memory package, did not show a gain
+on its own test pool (Section~\ref{sec:othertasks}). Figure~\ref{fig:forest} shows all programs.
+% [C1, C2, C6]
 
 \begin{takeaway}{Is the gain content?}
 Two walkthroughs with a similar goal beat filler of the same length on new games with three model families and in four
@@ -123,68 +127,75 @@ confounded by answer format, and for Llama part of the lead over filler is what 
 
 \subsection{Which content helps: type, goal, place and procedure}
 \label{sec:which}
-\textbf{Task type and goal.} In the development run, walkthroughs of other task types were equivalent to the placebo for
+\textbf{Walkthroughs help more when the goal leaves out the action.} ALFWorld states its cleaning, heating and cooling goals in two ways:
+\begin{quote}
+``clean some mug and put it in cabinet'' \quad (names the action)\\
+``put a clean mug in cabinet'' \quad (only describes the object)
+\end{quote}
+With claims fixed in public before the first game \rec{516},
+both Qwen models played the \ev{Word/n} such games of the first confirmation in both wordings. Without memory, leaving the action out cut the wins within 50 steps from
+\ev{WordFour/won50/named/none}\% to \ev{WordFour/won50/adj/none}\% for Qwen3-4B and from \ev{WordNine/won50/named/none}\% to \ev{WordNine/won50/adj/none}\% for Qwen3.5-9B. The lead of the walkthroughs over
+the placebo was then larger as well, by \ev{WordFour/more-placebo/diff} (\ev{WordFour/more-placebo/ci}, 97.5\%) and
+\ev{WordNine/more-placebo/diff} (\ev{WordNine/more-placebo/ci}). On these games a part of the gain thus depends on how the goal is
+phrased, but not all of it: with the action named, the walkthroughs still led the placebo by
+\ev{WordFour/named-rt-placebo/diff} (\ev{WordFour/named-rt-placebo/ci}) and \ev{WordNine/named-rt-placebo/diff}
+(\ev{WordNine/named-rt-placebo/ci}). Over no memory they then led on both models within 20 steps (\ev{WordFour/named-rt-none/20/diff}, \ev{WordFour/named-rt-none/20/ci}, format-confounded, and \ev{WordNine/named-rt-none/20/diff}, \ev{WordNine/named-rt-none/20/ci}), but within 50 steps on Qwen3.5-9B only. The two sentences differ in more than the
+action, and for heating alone an effect of the wording without memory is not shown (Appendix~\ref{app:results}).
+% [C42]
+
+\textbf{The right task type matters, but how much differs.} In the development run, walkthroughs of other task types were equivalent to the placebo for
 Qwen3-4B (\ev{VfiveB/mismatched_type-placebo/diff}, \ev{VfiveB/mismatched_type-placebo/ci}), and similar ones beat
-them (not registered). For Haiku, which gets no list of allowed commands, walkthroughs of other types also helped
-(\ev{HardA/mismatched_type-placebo/diff}, \ev{HardA/mismatched_type-placebo/ci}), possibly because they show how commands are
-written; there the further gain from a similar goal is not established (\ev{HardA/retrieved_task-mismatched_type/diff},
-\ev{HardA/retrieved_task-mismatched_type/ci}). These walkthroughs differ from the similar ones in goal as well as in type, so the comparison does not isolate
-the task type [C3]. In the 300-game run, showing Qwen3-4B only the goals and the actions, without what the agent saw, did about as
-well as the full walkthroughs (difference \ev{VsixQ/retrieved_steps-retrieved_task/diff},
-\ev{VsixQ/retrieved_steps-retrieved_task/ci}); by the rule of that run the comparison is undecided.
+them (not registered). Haiku gained from other types too
+(\ev{HardA/mismatched_type-placebo/diff}, \ev{HardA/mismatched_type-placebo/ci}); a further gain from a similar goal is not established there (\ev{HardA/retrieved_task-mismatched_type/diff},
+\ev{HardA/retrieved_task-mismatched_type/ci}). Haiku gets no list of allowed commands, so any walkthrough may help it by showing how commands are
+written. These walkthroughs differ from the similar ones in goal as well as in type, so the comparison does not isolate
+the type. What the agent saw along the way may matter less than what it did: in the 300-game run, goals and actions alone differed from the
+full walkthroughs by \ev{VsixQ/retrieved_steps-retrieved_task/diff} (\ev{VsixQ/retrieved_steps-retrieved_task/ci}), which by the rule of that run decides nothing.
+% [C3]
 
-\textbf{Place or procedure.} A walkthrough names places (where its object was found) and shows a procedure (which steps, in
+\textbf{Places alone are not enough.} A walkthrough names places (where its object was found) and shows a procedure (which steps, in
 which order). With gpt-6-luna on the \ev{PP/n} games in new rooms, within 20 steps, full walkthroughs beat their places alone by
-\ev{PP/proc/diff} (\ev{PP/proc/ci}, 97.5\%). The other two planned comparisons are open: hiding the
-places cost \ev{PP/place/diff} (\ev{PP/place/ci}), and whether the places or the rest matter more is not shown (\ev{PP/dom/diff}, \ev{PP/dom/ci}); each half alone beat the placebo. The two halves overlap: we hid the name of the place only up to the step at which the object was taken, and the description of the room and text such as ``The P is closed'' stayed. A block that kept the layout of the walkthroughs
-but had every word emptied was not above no memory (\ev{PP/skel-none/diff}, \ev{PP/skel-none/ci}, 95\%), so
-form and length alone explain little of the gain. This model wins most games within 50 steps without memory, so these numbers measure
-speed and need not carry over to the Qwen models. Most of the extra wins within 20 steps are in the kitchen, which holds \ev{PP/kitchen/n} of the games and all heating and cooling. In the
+\ev{PP/proc/diff} (\ev{PP/proc/ci}, 97.5\%). Each half alone beat the placebo, but the other two planned comparisons are open: hiding the
+places cost \ev{PP/place/diff} (\ev{PP/place/ci}), and which half matters more is not shown (\ev{PP/dom/diff}, \ev{PP/dom/ci}).
+A block that kept the layout of the walkthroughs but had every word emptied gave no clear gain over no memory (\ev{PP/skel-none/diff}, \ev{PP/skel-none/ci}, 95\%); a small effect of form and length remains possible.
+Three limits apply. The halves overlap: we hid the name of the place only up to the step at which the object was taken, and text such as ``The P is closed'' stayed.
+This model wins most games within 50 steps without memory, so the numbers measure
+speed. And most of the extra wins are in the kitchen; in the
 other \ev{PP/others/n} games the gain over the places alone (\ev{PP/others/proc/diff}, \ev{PP/others/proc/ci}, 95\%) and over the emptied block
-(\ev{PP/others/full-skel/diff}, \ev{PP/others/full-skel/ci}, 95\%) is not shown; we did not test whether the rooms differ [C39].
+(\ev{PP/others/full-skel/diff}, \ev{PP/others/full-skel/ci}, 95\%) is not shown.
+% [C39]
 
-\textbf{Task types.} In the next paragraph, V5B is the development run and V6 the 300-game run. \emph{Transform} tasks are cleaning,
+In the next paragraph, V5B is the development run and V6 the 300-game run. \emph{Transform} tasks are cleaning,
 heating and cooling, where the goal needs an extra step at an appliance.
 
 \input{sections/05c_where_the_gain_sits}
 
 \noindent The Haiku runs disagree on this split, so we report it only for Qwen3-4B (Appendix~\ref{app:results}).
 
-\textbf{The wording of the goal.} ALFWorld states transform goals in two ways. ``Clean some mug and put it in cabinet'' names
-the action; ``put a clean mug in cabinet'' only describes the object. With claims fixed in public before the first game \rec{516},
-both Qwen models played the \ev{Word/n} transform games of the first confirmation in both wordings. Within 50 steps and without memory they
-won far fewer games when the action was not named: \ev{WordFour/won50/adj/none}\% against \ev{WordFour/won50/named/none}\%
-(Qwen3-4B) and \ev{WordNine/won50/adj/none}\% against \ev{WordNine/won50/named/none}\% (Qwen3.5-9B). The lead of the walkthroughs over
-the placebo was also larger there than with the action named, by \ev{WordFour/more-placebo/diff} (\ev{WordFour/more-placebo/ci}, 97.5\%) and
-\ev{WordNine/more-placebo/diff} (\ev{WordNine/more-placebo/ci}). So on these games part of the gain depends on how the goal is
-phrased. With the action named, the walkthroughs still led the placebo on both models, by
-\ev{WordFour/named-rt-placebo/diff} (\ev{WordFour/named-rt-placebo/ci}) and \ev{WordNine/named-rt-placebo/diff}
-(\ev{WordNine/named-rt-placebo/ci}; 95\%, described); a lead over no memory within 50 steps is then shown for Qwen3.5-9B only. Within 20 steps both models have one (\ev{WordFour/named-rt-none/20/diff}, \ev{WordFour/named-rt-none/20/ci}, and \ev{WordNine/named-rt-none/20/diff}, \ev{WordNine/named-rt-none/20/ci}; 95\%, described; for Qwen3-4B format-confounded). For heating alone an effect of the wording
-without memory is not shown, and the two sentences differ in more than the action (Appendix~\ref{app:results}) [C42].
-
 \subsection{Can a written rule or own experience replace the walkthroughs?}
 \label{sec:pending}
-\textbf{For Haiku the procedure card did not replace the walkthroughs.} The card test (RULE-V2) played the 300 games again. The
+\textbf{Within 20 steps the procedure card did not replace the walkthroughs.} We tested it on the 300 games of the earlier runs. For Haiku the
 walkthroughs beat the padded card by \ev{RuleD/rr/retrieved_task-type_rule/diff}
 (\ev{RuleD/rr/retrieved_task-type_rule/cilab}) and the bare card by \ev{RuleD/rr/retrieved_task-type_rule_bare/diff}
-(\ev{RuleD/rr/retrieved_task-type_rule_bare/cilab}); both cards were equivalent to no memory. Haiku's own solved games did as well
-as the expert's (\ev{RuleD/rr/retrieved_self-retrieved_task/diff}, \ev{RuleD/rr/retrieved_self-retrieved_task/cilab};
-descriptive). The intervals of this test are those of its plan, wider than 95\% [C16].
+(\ev{RuleD/rr/retrieved_task-type_rule_bare/cilab}; intervals of the plan, wider than 95\%), and both cards were equivalent to no memory. Over the padded card, Qwen3-4B's lead was
+\ev{RuleQ/retrieved_task-type_rule/diff} (\ev{RuleQ/retrieved_task-type_rule/ci}) and Qwen3.5-9B's
+\ev{RuleNine/retrieved_task-type_rule/diff} (\ev{RuleNine/retrieved_task-type_rule/ci}), adjusted for four comparisons. On these two models the bare card did help over no memory.
+For Qwen3-4B the padded card drew more answers without an action tag than the walkthroughs (\ev{RuleQ/untagged/type_rule} against \ev{RuleQ/untagged/retrieved_task} per step, cut-off answers not counted), and the bare card more than no memory,
+so both comparisons are format-confounded. Its lead over the bare card is not (\ev{RuleQ/retrieved_task-type_rule_bare/diff}, \ev{RuleQ/retrieved_task-type_rule_bare/ci}, descriptive). Within 50 steps no lead over a card is
+established for this model.
+% [C16, C19, C22]
 
-\textbf{On both Qwen models the walkthroughs also led the padded card within 20 steps,} by
-\ev{RuleQ/retrieved_task-type_rule/diff} (\ev{RuleQ/retrieved_task-type_rule/ci}) for Qwen3-4B and
-\ev{RuleNine/retrieved_task-type_rule/diff} (\ev{RuleNine/retrieved_task-type_rule/ci}) for Qwen3.5-9B, on the same 300
-games. These intervals are adjusted for four comparisons. There the bare card did help over no memory. For Qwen3-4B these two comparisons are format-confounded, because the padded card drew more answers without an action tag (cut-off answers not counted) than the walkthroughs (\ev{RuleQ/untagged/type_rule} against \ev{RuleQ/untagged/retrieved_task} per step) and the bare card more than no memory; the lead
-over the bare card is not (\ev{RuleQ/retrieved_task-type_rule_bare/diff}, \ev{RuleQ/retrieved_task-type_rule_bare/ci}, descriptive). Within 50 steps no lead over a card is
-established for this model. Within 20 steps own episodes against the expert's were inconclusive for Qwen3-4B (within 50 steps they did worse, descriptive) and worse for Qwen3.5-9B, whose
-own bank had few heating and cooling games [C19, C22].
+\textbf{The agent's own solved games gave mixed results.} For Haiku they differed from the expert's by \ev{RuleD/rr/retrieved_self-retrieved_task/diff} (\ev{RuleD/rr/retrieved_self-retrieved_task/cilab};
+descriptive). For Qwen3-4B the comparison was inconclusive within 20 steps, and within 50 steps the own games did worse (descriptive). For Qwen3.5-9B they did worse, but its
+own bank had few heating and cooling games.
 
 \textbf{The lead over the card lies mostly in games where a shown walkthrough points to the right kind of place,} that is,
 where it takes its object from a kind of furniture that also holds the object of the tested game. This is so in
 \ev{split/place/yes/n} of the 300 games. There the walkthroughs won \ev{split/RuleNine/place/yes/net} games net
 against the card with Qwen3.5-9B and \ev{split/RuleQ/place/yes/net} with Qwen3-4B, against
-\ev{split/RuleNine/place/no/net} and \ev{split/RuleQ/place/no/net} in the other \ev{split/place/no/n}. We chose this split after
-seeing the results [C23]. The tests below followed it up. Appendix~\ref{app:rule} has the card tests in full.
+\ev{split/RuleNine/place/no/net} and \ev{split/RuleQ/place/no/net} in the other \ev{split/place/no/n}. This split is post hoc;
+the tests below followed it up. Appendix~\ref{app:rule} has the card tests in full.
+% [C23]
 
 \input{sections/05b_place_tests_short}
 
@@ -198,77 +209,71 @@ answer format); with one sentence about usual places it was enough for Qwen3-4B 
 
 \subsection{What a short note should say}
 \label{sec:notes}
-The cards tested whether a short rule could replace two walkthroughs. We now ask a narrower question: if a memory records just one earlier
-mistake, which words make it useful? Such a note names an earlier game and its task and ends in one sentence, for example ``always clean the fork in the sinkbasin first, before putting it in the sidetable''. Six tests, with claims public before the first game, compared versions of it (Table~\ref{tab:notes}).
-They do not test whether a note could replace the walkthroughs. We wrote all the notes. They speak of another object than the game at hand, but except in part of the fourth test the step they name is the one that the game needs. The first test put the note next to filler, the others among true notes on where things are. Where the object must be cleaned, heated or cooled, the goal that we showed does not name this step as an action, as in ``put a clean mug in cabinet''.
+The cards asked whether a short rule can replace two walkthroughs. Here we ask something narrower: if a memory keeps only a note about one earlier
+mistake, which words make the note useful? Such a note names an earlier game with another object and ends in a sentence like ``always clean the fork in the sinkbasin first, before putting it in the sidetable''.
+Six tests, with claims public before the first game, compared versions of it, five of them on Qwen3-4B only. We wrote all the notes. Except in the heating games below, they name the step that the game needs and that the goal, as in ``put a clean mug in cabinet'', does not name as an action.
+No test compares a note with walkthroughs. Table~\ref{tab:notesmain} gives the main comparisons; Appendix~\ref{app:results} has all six tests in full, with the games that they share (Table~\ref{tab:notes}).
 
 \begin{table}[htbp]
 \centering\small
-\caption{Which words make a short note useful: the main comparisons of six tests, as percentage of plays won and difference, with the interval of each plan (98.3\%; third test 98.75\%, fourth and sixth 99\%). Qwen3-4B, except the two marked rows.
-Differences are proportions. Three plays per game and version, two in test 4, four in test 5, and in test 6 two (cleaning) or six (heating). The first test allowed 50 steps, the others 20; compare versions within one test only, because the text around the note differs too. The tests share games: \ev{Story/shared} of the \ev{Story/n} cooling games of the third are in the first, the fifth plays those \ev{Story/n} again, and the cleaning games of the fourth include all \ev{Lesson/n} of the second and \ev{Misfit/shared} of the first, and the sixth plays the fourth again, without its plain games and its \ev{Misfit/plates/n} games about a plate. The first two rows of test 5 are means over versions with and without the other part, always with ``Note:''. All versions are in Appendix~\ref{app:results}. Sources: \rec{557}, \rec{556}, \rec{564}, \rec{570}, \rec{578}, \rec{595}.}
-\label{tab:notes}
-\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{6.5cm}rl@{}}
+\caption{What made a short note useful. Percentage of plays won with each version, and the difference with the interval of its plan (98.3\%; third question 98.75\%, fourth and fifth 99\%). The first two questions allowed 50 steps, the others 20.
+Compare versions within a question only, because the text around the note differs.}
+\label{tab:notesmain}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{5.1cm}rl@{}}
 \toprule
-Test, games & Comparison & Plays won (\%) & Difference \\
+Question & Versions compared & Plays won (\%) & Difference \\
 \midrule
-1: \ev{Fail/n} cleaning, & states the mistake / filler & \ev{FailFour/won50/fact} / \ev{FailFour/won50/filler} & \ev{FailFour/ff/diff} \ev{FailFour/ff/ci} \\
-\quad cooling & \quad the same, Qwen3.5-9B & \ev{FailNine/won50/fact} / \ev{FailNine/won50/filler} & \ev{FailNine/ff/diff} \ev{FailNine/ff/ci} \\
- & gives advice / states the mistake & \ev{FailFour/won50/advice} / \ev{FailFour/won50/fact} & \ev{FailFour/af/diff} \ev{FailFour/af/ci} \\
- & \quad the same, Qwen3.5-9B (open with two repeats, see text) & \ev{FailNine/won50/advice} / \ev{FailNine/won50/fact} & \ev{FailNine/af/diff} \ev{FailNine/af/ci} \\
-\midrule
-2: \ev{Lesson/n} cleaning & any object / one object & \ev{Lesson/won/general} / \ev{Lesson/won/old} & \ev{Lesson/general/diff} \ev{Lesson/general/ci} \\
- & any object, and when it counts as clean / one object & \ev{Lesson/won/both} / \ev{Lesson/won/old} & \ev{Lesson/both/diff} \ev{Lesson/both/ci} \\
-\midrule
-3: \ev{Story/n} cooling & the advice alone / the whole note & \ev{Story/won/advice} / \ev{Story/won/whole} & \ev{Story/advice/diff} \ev{Story/advice/ci} \\
-\midrule
-4: \ev{Misfit/heat/n} heating & lesson about cleaning / no lesson & \ev{Misfit/heat/lesson} / \ev{Misfit/heat/control} & \ev{Misfit/heat/lesson/diff} \ev{Misfit/heat/lesson/ci} \\
-\quad \ev{Misfit/clean/n} cleaning & that lesson after ``when the task asks for a clean object'' / without these words & \ev{Misfit/clean/condition} / \ev{Misfit/clean/lesson} & \ev{Misfit/clean/condition/diff} \ev{Misfit/clean/condition/ci} \\
-\midrule
-5: \ev{Parts/n} cooling & with / without ``you played another game and did not solve it'' & -- & \ev{Parts/game/diff} \ev{Parts/game/ci} \\
- & with / without the line with the task of that game & -- & \ev{Parts/task/diff} \ev{Parts/task/ci} \\
- & ``Note:'' and the advice / the advice alone & \ev{Parts/won/label} / \ev{Parts/won/bare} & \ev{Parts/label/diff} \ev{Parts/label/ci} \\
-\midrule
-6: \ev{Cond/clean/n} cleaning & ``when the task asks for a clean object'' and the lesson / the lesson alone & \ev{Cond/clean/condition} / \ev{Cond/clean/lesson} & \ev{Cond/clean/condition-lesson/diff} \ev{Cond/clean/condition-lesson/ci} \\
- & an opening that only makes the lesson longer / the lesson alone & \ev{Cond/clean/longer} / \ev{Cond/clean/lesson} & \ev{Cond/clean/longer-lesson/diff} \ev{Cond/clean/longer-lesson/ci} \\
- & ``some tasks ask you for a clean object'' / that longer opening & \ev{Cond/clean/words} / \ev{Cond/clean/longer} & \ev{Cond/clean/words-longer/diff} \ev{Cond/clean/words-longer/ci} \\
-\quad \ev{Cond/heat/n} heating & the first version / no lesson & \ev{Cond/heat/condition} / \ev{Cond/heat/control} & \ev{Cond/heat/condition-control/diff} \ev{Cond/heat/condition-control/ci} \\
+Does naming the mistake help? & states the mistake / filler, Qwen3-4B & \ev{FailFour/won50/fact} / \ev{FailFour/won50/filler} & \ev{FailFour/ff/diff} \ev{FailFour/ff/ci} \\
+ & \quad the same, Qwen3.5-9B & \ev{FailNine/won50/fact} / \ev{FailNine/won50/filler} & \ev{FailNine/ff/diff} \ev{FailNine/ff/ci} \\
+\addlinespace
+Is advice better? & gives advice / states the mistake, Qwen3-4B & \ev{FailFour/won50/advice} / \ev{FailFour/won50/fact} & \ev{FailFour/af/diff} \ev{FailFour/af/ci} \\
+ & \quad the same, Qwen3.5-9B (see text) & \ev{FailNine/won50/advice} / \ev{FailNine/won50/fact} & \ev{FailNine/af/diff} \ev{FailNine/af/ci} \\
+\addlinespace
+Is the advice enough? & the advice alone / the whole note & \ev{Story/won/advice} / \ev{Story/won/whole} & \ev{Story/advice/diff} \ev{Story/advice/ci} \\
+\addlinespace
+Should it say when it applies? & ``when the task asks for a clean object'' and the lesson / the lesson alone & \ev{Cond/clean/condition} / \ev{Cond/clean/lesson} & \ev{Cond/clean/condition-lesson/diff} \ev{Cond/clean/condition-lesson/ci} \\
+ & an opening that only adds length / the lesson alone & \ev{Cond/clean/longer} / \ev{Cond/clean/lesson} & \ev{Cond/clean/longer-lesson/diff} \ev{Cond/clean/longer-lesson/ci} \\
+\addlinespace
+And where it does not apply? & the first version / no lesson, heating games & \ev{Cond/heat/condition} / \ev{Cond/heat/control} & \ev{Cond/heat/condition-control/diff} \ev{Cond/heat/condition-control/ci} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{A note that states the mistake helped, and one that gives advice helped more.} Much of the lead of the advice comes from one of the four notes, the one about a mug. Without it, by checks made after the run (98.3\%), the lead is \ev{FailFour/nomug/af/diff} (\ev{FailFour/nomug/af/ci}) on Qwen3-4B and \ev{FailNine/nomug/af/diff}
-(\ev{FailNine/nomug/af/ci}) on Qwen3.5-9B. On all \ev{Fail/n} games the lead on Qwen3.5-9B needs the third repeat, which we could finish only after raising the spending limit during the run, a deviation from the plan; with two repeats it is open (\ev{FailNine/two/af/diff}, \ev{FailNine/two/af/ci}). The notes add a third entry to the prompt that the filler does not have. In the cleaning games the advice hardly helped Qwen3-4B (\ev{FailFour/clean/advice}\% won) [C44].
+\textbf{Saying what to do helped more than saying what went wrong.} On \ev{Fail/n} cleaning and cooling games a note that states the mistake beat filler on both Qwen models, and a note that gives advice beat the one that states the
+mistake. This second lead has two weak points. Much of it comes from one of the four notes, the one about a mug; without that note it is \ev{FailFour/nomug/af/diff} (\ev{FailFour/nomug/af/ci}) on Qwen3-4B and
+\ev{FailNine/nomug/af/diff} (\ev{FailNine/nomug/af/ci}) on Qwen3.5-9B (98.3\%, post hoc). And on Qwen3.5-9B it needs the third repeat, which we could finish only after raising the spending limit during the run, a deviation from the plan; with two repeats it is
+open (\ev{FailNine/two/af/diff}, \ev{FailNine/two/af/ci}). The notes also add an entry to the prompt that the filler does not have.
+% [C44]
 
-\textbf{The words of a lesson changed how much it helped Qwen3-4B.} In cleaning games general words alone did not help by the rule of the plan. A lesson that speaks of any object and also says what was wrong (``the object only counts as clean after you clean it in the sinkbasin, even if it
-looks clean'') helped far more. It also drops the name of a place from the other game, so part of its lead may come from that [C45].
+\textbf{The words around the advice mattered as well.} In \ev{Story/n} cooling games the advice alone did most of the work: \ev{Story/won/advice}\% of the plays won, against \ev{Story/won/control}\% with a neutral sentence in its place. The whole note, which also tells of
+the earlier game and its task, won \ev{Story/won/whole}\%. Whether it said that this game was lost or solved made no large difference. In \ev{Lesson/n} cleaning games the plain advice about a fork won \ev{Lesson/won/old}\%. A lesson that speaks of any object and corrects a wrong belief
+(``the object only counts as clean after you clean it in the sinkbasin, even if it looks clean'') won \ev{Lesson/won/both}\%; general words without the correction did not help by the rule of the plan. These versions also differ in length or in the places that they name, so
+we cannot say that the meaning of each part is what helps.
+% [C45, C46, C48]
 
-\textbf{The advice did most of the work, and the text around it added to it.} With a neutral sentence in place of the advice the model won \ev{Story/won/control}\% of the plays, with the advice alone \ev{Story/won/advice}\% and with the whole note \ev{Story/won/whole}\%. Whether the note said that the other game was lost or solved made no large difference (\ev{Story/won/diff}, \ev{Story/won/ci}) [C46].
-The fifth test put the parts of that text back. The sentence about another game added wins. For the task line the evidence is weaker: in two checks announced in the plan its interval contains zero. Which of the two helps more is not shown.
-Both gains come mostly from the games that got the note about a mug. Both parts also make the line longer, and we did not test filler of the same length, so we cannot say that their meaning is what helps [C48].
+\textbf{Saying when a lesson applies helped where it fits, and may cost wins where it does not.} In \ev{Cond/clean/n} cleaning games the opening ``when the task asks for a clean object'' raised the wins from \ev{Cond/clean/lesson}\% to \ev{Cond/clean/condition}\%. Length explains a part of this. Words close to the task did more: ``some tasks ask you for a clean object'', of the same length but without a condition, won
+\ev{Cond/clean/words-longer/diff} more than the opening that only adds length. In the \ev{Cond/heat/n} heating games, where the cleaning lesson does not fit, the version with the condition made no large difference by the rule of the plan. But in the \ev{Cond/away/n} of them that do not end at a fridge, a post hoc split, it
+won fewer plays (\ev{Cond/away/condition-control/diff}, \ev{Cond/away/condition-control/ci}, 95\%).
+% [C47, C49]
 
-\textbf{In heating games, where the cleaning lesson did not fit, it made no large difference to the games won; where it fits, saying when it applies added many wins.} In the heating games a loss of up to about nine points is not ruled out. In \ev{Misfit/plates/n} of them (``put a hot plate in'') the model never took a plate
-and never won; without them the difference is \ev{Misfit/noplates/diff} (\ev{Misfit/noplates/ci}). In the heating games the version with ``when the task asks for a clean object'' had the lowest share of wins (against the note without a lesson \ev{Misfit/heat/condition-control/diff}, \ev{Misfit/heat/condition-control/ci}, 95\%; no verdict was planned) [C47].
-
-\textbf{Length explains only a part of what these words add.} The sixth test played the games again, and the gain came back. An opening that says nothing about the task helped too, but one of the same length that speaks of a clean object, without stating a condition, won
-\ev{Cond/clean/words-longer/diff} more. A condition in general words (``when the task at hand depends on it'', \ev{Cond/clean/general}\% won) is not shown to beat the opening that only adds length (\ev{Cond/clean/general-longer/diff}, \ev{Cond/clean/general-longer/ci}). The test does not say why words close to the task help. They may also cost wins where the lesson does not fit: over all heating games
-the difference is not large by the rule of the plan, but in the \ev{Cond/away/n} that do not end at a fridge, a split made after the results, the version with the condition won fewer plays (\ev{Cond/away/condition-control/diff}, \ev{Cond/away/condition-control/ci}, 95\%) [C49].
-
-So for these models a true and fitting lesson can help, and its wording matters. The tests do not show that an agent can write such lessons
-from its own mistakes, or what happens with many lessons at once. Appendix~\ref{app:results} has them in full, with four runs on
-short notes about places that go out of date [C43].
+So a true and fitting lesson can help these models, and its wording matters. The tests do not show that an agent can write such lessons
+from its own mistakes, or what happens with many lessons at once. Appendix~\ref{app:results} also has four runs on notes about places that go out of date.
+% [C43]
 
 \subsection{Part of the gain is speed}
 \label{sec:speed}
 \textbf{Part of the gain is speed; this is shown for the two Qwen models and in three of four Haiku runs.} On the \ev{ConfFour/n} games the lead over no memory fell from \ev{ConfFour/t1/diff} within
 20 steps to \ev{ConfFour/t4/diff} within 50 for Qwen3-4B, from \ev{ConfNine/t1/diff} to \ev{ConfNine/t4/diff} for
 Qwen3.5-9B and from \ev{ConfLlama/t1/diff} to \ev{ConfLlama/t4/diff} for Llama. It stayed above zero on all three (Figure~\ref{fig:speed}). For Haiku in ALFWorld the decrease is not
-established in the first run (\ev{HaikuFall/a/diff}, \ev{HaikuFall/a/ci}), but in the three later runs it lies above zero (\ev{HaikuFall/b/diff}, \ev{HaikuFall/b/ci}, by step 30; \ev{HaikuFall/c/diff}, \ev{HaikuFall/c/ci}; \ev{HaikuFall/d/diff}, \ev{HaikuFall/d/ci}; lead over no memory, 95\%, computed after the results; the first, third and fourth use the same 300 games). On the \ev{ConfFour/n} games the lead over no memory
+established in the first run (\ev{HaikuFall/a/diff}, \ev{HaikuFall/a/ci}), but in the three later runs it lies above zero (\ev{HaikuFall/b/diff}, \ev{HaikuFall/b/ci}, by step 30; \ev{HaikuFall/c/diff}, \ev{HaikuFall/c/ci}; \ev{HaikuFall/d/diff}, \ev{HaikuFall/d/ci}; three of the four runs use the same 300 games).
+
+\textbf{How sure is the decrease?} All these decreases are post hoc, with 95\% intervals. On the \ev{ConfFour/n} games the lead over no memory
 fell by \ev{ConfFour/fall/diff} (\ev{ConfFour/fall/ci}) for Qwen3-4B and by \ev{ConfNine/fall/diff} (\ev{ConfNine/fall/ci}) for Qwen3.5-9B; for Llama a decrease is not shown
-(\ev{ConfLlama/fall/diff}, \ev{ConfLlama/fall/ci}; 95\%, computed after the results). In the second compound
-TextCraft run the lead of Haiku over the placebo fell from \ev{swap/early/diff} to \ev{swap/late/diff} when we also counted
-wins up to twice the length of the expert's path [C18]. gpt-6-luna won \ev{PP/won50/none} of \ev{PP/plays} plays within 50 steps without
-any memory; its lead of \ev{PP/gateplacebo/diff} (\ev{PP/gateplacebo/ci}) over the placebo within 20 steps is therefore mostly
-speed (\ev{PP/won50/full} plays won with walkthroughs within 50) [C39].
+(\ev{ConfLlama/fall/diff}, \ev{ConfLlama/fall/ci}). Two other results fit the picture. In the second compound
+TextCraft run Haiku's lead over the placebo fell from \ev{swap/early/diff} to \ev{swap/late/diff} when we also counted
+wins up to twice the length of the expert's path. And gpt-6-luna won \ev{PP/won50/none} of \ev{PP/plays} plays within 50 steps without
+any memory and \ev{PP/won50/full} with walkthroughs, so its lead of \ev{PP/gateplacebo/diff} (\ev{PP/gateplacebo/ci}) over the placebo within 20 steps is mostly speed.
+% [C18, C39]
 
 \begin{figure}[htbp]
 \centering
@@ -280,11 +285,12 @@ planned comparisons are in Figure~\ref{fig:main}.}
 \end{figure}
 
 \textbf{Walkthroughs shown only in the first five steps still helped Qwen3-4B.} They beat no memory within 50 steps by
-\ev{First/t2/diff} (\ev{First/t2/ci}, 97.5\%). Whether five steps are as good as every step is open: the difference was
-\ev{First/t1/diff} (\ev{First/t1/ci}), and the plan asked for an interval above \ev{First/limit}. This run had no placebo, so
-the lead over no memory does not separate what the walkthroughs say from the effect of a longer prompt. Over the whole game the format of the answers
-stayed within our limit (\ev{First/untagged/first5} answers without an action tag per step against \ev{First/untagged/none}). In the first five steps, where the
-walkthroughs were shown, the records show more answers without an action (\ev{First/none15/first5} against \ev{First/none15/none}) [C40].
+\ev{First/t2/diff} (\ev{First/t2/ci}, 97.5\%). They may still be worse than walkthroughs in every step: the difference was
+\ev{First/t1/diff} (\ev{First/t1/ci}), and to call five steps as good, the plan asked for an interval above \ev{First/limit}. This run had no placebo, so
+the lead over no memory does not separate what the walkthroughs say from the effect of a longer prompt. It also shows how an average can hide a problem. Over the whole game the format of the answers
+stayed within our limit (\ev{First/untagged/first5} answers without an action tag per step against \ev{First/untagged/none}), but in the first five steps, where the
+walkthroughs were shown, the records show more answers without an action (\ev{First/none15/first5} against \ev{First/none15/none}).
+% [C40]
 
 \begin{takeaway}{Does the gain last?}
 Part of the gain is speed. With more steps the lead over no memory shrank on all three open models but stayed above zero;
@@ -298,25 +304,29 @@ wins almost every game within 50 steps without memory, the lead is mostly speed.
 \ev{TCB/experience_memory-placebo/diff} (\ev{TCB/cl/experience_memory-placebo/ci}, clustered by target) over the placebo, and
 \ev{TCS/retrieved_task-placebo/diff} (\ev{TCS/cl/retrieved_task-placebo/ci}) when the bank and the test targets were
 swapped. In the swapped run \ev{TCS/leak/n} of the \ev{TCS/n} tasks were shown a walkthrough that contains the full solution of
-one target; without them the lead is \ev{TCS/noleak/retrieved_task-placebo/diff} (\ev{TCS/clnoleak/retrieved_task-placebo/ci}). Walkthroughs for a similar target beat those for other targets in both runs, by
-\ev{TCB/experience_memory-mismatched_target/diff} and \ev{TCS/retrieved_task-mismatched_target/diff} [C9, C18].
+one target; without them the lead is \ev{TCS/noleak/retrieved_task-placebo/diff} (\ev{TCS/clnoleak/retrieved_task-placebo/ci}). A similar target mattered here: such walkthroughs beat those for other targets in both runs, by
+\ev{TCB/experience_memory-mismatched_target/diff} and \ev{TCS/retrieved_task-mismatched_target/diff}.
+% [C9, C18]
 
-\textbf{In single TextCraft tasks the first run of Qwen3-4B (EM7) failed its format check and gives no evidence [C8].} A second run
-on the same tasks (LOOP-V1) gave a lead of \ev{LoopV/experience_memory-placebo/diff} over the placebo and showed a flaw in the game: when the
-amounts were wrong, it answered that it found no valid recipe. The laboratory then replayed \ev{Clear/replayed} of these games (task and condition; \ev{Clear/tasks} of the \ev{Clear/n} tasks) up to the first such error and played them on with a clearer message; the plan was not public. All three replayed conditions won more, and the walkthroughs still led the placebo by \ev{Clear/memory-placebo/diff}
-(\ev{Clear/memory-placebo/ci}); that the lead became smaller is not shown [C32]. Many lost games also had mistakes in how a command was written, which led to the next test.
+\textbf{In single TextCraft tasks a flaw of the game came to light first.} The first run of Qwen3-4B (EM7) failed its format check and gives no evidence. A second run
+on the same tasks (LOOP-V1) gave a lead of \ev{LoopV/experience_memory-placebo/diff} over the placebo, but when the
+amounts in a command were wrong, the game answered that it found no valid recipe. The laboratory then replayed \ev{Clear/replayed} of these games (task and condition; \ev{Clear/tasks} of the \ev{Clear/n} tasks) up to the first such error and played them on with a clearer message; the plan was not public. All three replayed conditions won more, and the walkthroughs still led the placebo by \ev{Clear/memory-placebo/diff}
+(\ev{Clear/memory-placebo/ci}); that the lead became smaller is not shown. Many lost games also had mistakes in how a command was written, which led to the next test.
+% [C8, C32]
 
 \input{sections/05a_hint_test_short}
 
-\textbf{ScienceWorld.} One solved variation of the same task raised the number of variations that Haiku solved from
-\ev{Science/won/none} to \ev{Science/won/walkthrough} of \ev{Science/n}, with one play each. The whole gain lies in three of the six task types. This run had no placebo, so it cannot separate the
-walkthrough from added text [C33].
+\textbf{ScienceWorld gives a limited hint.} One solved variation of the same task raised the number of variations that Haiku solved from
+\ev{Science/won/none} to \ev{Science/won/walkthrough} of \ev{Science/n}, with one play each. The whole gain lies in three of the six task types, and without a placebo the run cannot separate the
+walkthrough from added text.
+% [C33]
 
 \textbf{For the released package a gain is not established on its acceptance pool.} The memory package that the project released was equivalent to the placebo on the
-\ev{WtwoQ/n} games kept for its test (\ev{WtwoQ/experience_memory-placebo/diff}, \ev{WtwoQ/experience_memory-placebo/ci})
-[C7]. That pool had no heating, cooling or lamp games, the types with large earlier gains, and the laboratory had predicted this
-outcome. It does not show how the package does on a representative set of games. In the Haiku run, with all
+\ev{WtwoQ/n} games kept for its test (\ev{WtwoQ/experience_memory-placebo/diff}, \ev{WtwoQ/experience_memory-placebo/ci}).
+That pool had no heating, cooling or lamp games, the types with large earlier gains; the laboratory knew this and had predicted the
+outcome. The test does not show how the package does on a representative set of games. In the Haiku run, with all
 six types, the package shows the same block as the similar walkthroughs and gave \ev{HardA/experience_memory-placebo/diff} over the placebo in its own plays. Appendix~\ref{app:results} gives all these runs in full.
+% [C7]
 
 \begin{takeaway}{Does it hold elsewhere?}
 In compound TextCraft, walkthroughs with a similar target helped Claude Haiku 5.5, also with bank and test swapped. In
