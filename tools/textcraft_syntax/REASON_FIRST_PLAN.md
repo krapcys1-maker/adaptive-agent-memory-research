@@ -16,7 +16,7 @@ An agent that stores its own explanation of a failure can store a wrong one. In 
 
 1. **at once:** nothing;
 2. **reasoning:** the model reasons step by step about why the game refused, up to 1500 tokens;
-3. **right line:** it copies from the list of recipes the line that makes the item of the refused command, up to 80 tokens;
+3. **right line:** it copies from the list of recipes the line that makes the item of the refused command (named as on the list), up to 80 tokens;
 4. **other line (control):** it copies another line of the same list that has nothing to do with the move, of similar length (46 and 47 characters on average).
 
 **Step B, the same everywhere:** a forced `<why>`: one sentence, at most 25 words are asked for, hard limit 90 tokens. **Step C, the same everywhere:** one command to enter now.
@@ -54,6 +54,8 @@ Simulated: the intervals are about ±7 points (A) and ±9 points (B, C). A true 
 
 6 places × 4 versions with another seed, not counted. It checks only the form: does step A really differ, does the model copy the line it was given and no other one (at least 4 of 6), is at most one sentence per version cut off. It does not look at whether answers are right.
 
+**A first trial (28 December, frozen set `52cac11a7cf2e08c`, commit 53f18df) stopped the study before any counted answer.** After the tag `<think>` the model did not reason but wrote one sentence, and in version 3 it copied its own refused command in half of the places. We changed step A only: the tags are now `<reasoning>` and `<line>`, and version 3 names the item, as version 4 always did. We chose the new form on 24 places with one uncounted answer each, looking only at the length of the reasoning (median 157 tokens) and at whether the line was copied (21 and 24 of 24). We did read the 24 answers of the first trial, so we have seen 24 explanations. The measures and the rules were not changed after that.
+
 ## What this cannot show
 
 - One small model, one game, places chosen because the model was stuck there. The new places come from the same tasks and games, so this is not an independent confirmation.
@@ -66,22 +68,22 @@ We searched for a study that answers this question directly and found none. The 
 
 ## Frozen files
 
-Identifier of the frozen set: `52cac11a7cf2e08c`. The run starts only when this plan is public with this identifier and these SHA-256 sums; the program checks it. The files, the data and the result will be published afterwards, whatever the result is.
+Identifier of the frozen set: `a58b51f57c00602d`. The run starts only when this plan is public with this identifier and these SHA-256 sums; the program checks it. The files, the data and the result will be published afterwards, whatever the result is.
 
 ```text
-7b0409d52065e2044f68586f2c8edb363acc73b413eeaa4c51f496bd47f1dd3b  PLAN.md
+d0ec9398d514cafeb30ed0a00f8fe4f965884ffb11a8e4b6ac8052664e995b3f  PLAN.md
 22a44b447426920eb33a239593ee8094d3860da4737a809e197d00b091339830  przyczyny.py
 f99404ebed7513f792ca92bcde63cfd475884e89962e53d041fccc714921c341  fakty.py
 2173f83094ff9930920b8770cd6723bfe5e54656447476c51a626532a4f07161  sedzia.py
 327eaa9e97737a86bef1e69f3eb5fabf6dd2cb00317d27b89d0e4f045ce98d33  SEDZIA.md
-4d120ff24c676dfc011108c0f3572af7a20b1cb3df7682d702534082a171410b  pytania.jsonl
+f08bd3c6dc3097604b272a2567845c49f197628f590c23af2936e39c88680b8e  pytania.jsonl
 ca76c990e30a29a9967a0515cf75eb4844aab2f6f0d556bf74f4f9db47d7c744  wzorzec.jsonl
 92134ce5d006c7d0253bb0c2b637c60ecd2641342ebcf96b5fbb20a6c069ec13  wzorzec.py
-1592f5032422c5fa2239dbae5d48f217832411592d67df208e2716774f983e88  material.py
-430d9bca0abb7db55cdad34bc7b41708b0f3ffeaa67bcb3b532fb809b1701143  gry.py
-a093e602a98955fedccaedfaf93d8a414743d76f95a445b45ef4067578dde8d8  analiza.py
-609898e2126f835a23d01df9dab50a3e1b8fa2136b50d33bbd056d5ae1d586d0  proba_analizy.py
-46c9652f28a1dc90c809d72fe9abf43355570b44a833dca6b7f249f3249ec339  sprawdz_probe.py
+911cae88addecfd069008ee4ad40ea571219f0b712b6a9313501027a53603652  material.py
+f60d253b774d1c2b6d29bef963410671b92788978e50876bdd6ffe86ac7c0885  gry.py
+e806bef5fe8db1b794233b589a859c554112d8f06c875fc94d2ac75690849781  analiza.py
+455ae9e542d5e47ff13853b45d154e3ce669f697d6ac929f6a958588fb8ecb57  proba_analizy.py
+5dad384123318bbab136fd79682e74055d218ec4b77c6099a3024d43ef88ed22  sprawdz_probe.py
 ad1243b73c87d81a69d9f0c1a02d3256c321e8344ffac5a03c39284141f13bfb  zestaw.py
 8e6211e46c4993d0a5d2a26e6c47fa424541a9411173ae81a11b6c3eaaaefc5c  zgoda.py
 a5bf0f1078d4ff0dde1caa33e7a1997da494d04f5cc72199ee9a745aca9b740d  calosc.sh
