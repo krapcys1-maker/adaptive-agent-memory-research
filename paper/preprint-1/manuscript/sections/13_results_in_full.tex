@@ -24,7 +24,7 @@ direction. Program names are shortened as in Figure~\ref{fig:forest}.}
 \includegraphics[width=\textwidth]{figures/fig_forest.pdf}
 \caption{Lead of the walkthroughs over the placebo and over no memory in each program; for SELFBANK-V1 they come from the agent's own bank. Lines: 95\% Wald intervals,
 unadjusted. Light wide bands: the laboratory's intervals at each program's own cutoff (the critical value of the
-stopping look for V5B and V6, Bonferroni over the program's treatment arms elsewhere); for TextCraft they are unit-level intervals, and Table~\ref{tab:cluster} has the registered ones, clustered by target.
+stopping look for V5B and V6, Bonferroni over the program's treatment arms elsewhere); for TextCraft they are unit-level intervals. Table~\ref{tab:cluster} has the registered intervals of the two compound programs, clustered by target; for EM7 see Appendix~\ref{app:checks}.
 For V5B and V6, the unadjusted memory $-$ none intervals exclude zero, but the intervals adjusted for the stopping
 looks include zero; the registered secondary contrasts are therefore inconclusive. Dotted line: SESOI $0.12$. Hollow markers: programs the laboratory flagged as measurement problems.}
 \label{fig:forest}
@@ -682,7 +682,7 @@ counters and found a third process artefact, since added to the laboratory's err
 
 \subsection{RQ5: TextCraft}
 \paragraph{Qwen3-4B (EM7).} \textbf{EM7 is a measurement problem and provides no evidence.} The registered binding
-analysis, whose pooled point difference we recompute exactly (its format intervals are copied), found that the pooled format-failure rate differed by more than the tolerance
+analysis, whose pooled point difference we recompute exactly (and repeat its published intervals, Appendix~\ref{app:checks}), found that the pooled format-failure rate differed by more than the tolerance
 between the package arm and the wrong-target control, mostly through truncated answers. Without that failure the
 registered label would have been ``examples help, content unknown'': package $-$ placebo
 \ev{EMseven/registered/primary/diff} (\ev{EMseven/registered/primary/ci}), package $-$ none

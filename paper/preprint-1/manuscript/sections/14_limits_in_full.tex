@@ -177,8 +177,8 @@ Section~\ref{sec:limitations} names the main limits. This is the full list.
 \label{app:discussion}
 \paragraph{The right type or the right goal.} The gain can be split into what random walkthroughs of the right task type give and what a similar goal adds, and the two Qwen models differ in this split. On the \ev{ConfFour/n} new games
 random walkthroughs of the same type gave Qwen3.5-9B most of its gain over no memory within 20 steps (\ev{ConfNine/same-none/20/diff} of
-\ev{ConfNine/t1/diff}), and Qwen3-4B little of its own (\ev{ConfFour/same-none/20/diff} of \ev{ConfFour/t1/diff}, not established). The same
-pattern appeared before on V6's games \rec{409}, and again on the \ev{UnsFour/n} \texttt{valid\_unseen} games, where random walkthroughs of the same type gave
+\ev{ConfNine/t1/diff}), and Qwen3-4B little of its own (\ev{ConfFour/same-none/20/diff} of \ev{ConfFour/t1/diff}, not established). A larger gain from a similar goal on Qwen3-4B
+appeared before on V6's games, over the placebo \rec{409}. The same split appears again on the \ev{UnsFour/n} \texttt{valid\_unseen} games, where random walkthroughs of the same type gave
 Qwen3.5-9B \ev{UnsNine/same-none/20/diff} of its \ev{UnsNine/c1/diff} over no memory within 20 steps and Qwen3-4B \ev{UnsFour/same-none/20/diff} of
 \ev{UnsFour/c1/diff} (Appendix~\ref{app:unseen}). So the value of better retrieval may depend on the model and on the step
 limit (on the \texttt{valid\_unseen} games the verdicts differ but the difference between the two models' leads is not shown; on the \ev{ConfFour/n} games it is, \ev{models/conf/rt-same/20/diff}, 95\%, computed after the results): within 50 steps the choice by goal is not shown to matter for Qwen3.5-9B. The two models differ in generation and
