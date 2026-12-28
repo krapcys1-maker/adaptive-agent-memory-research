@@ -7,7 +7,7 @@ An agent that stores its own explanation of a failure can store a wrong one. We 
 
 **Short answer.** Asked at once, the model named a true cause in **24.7%** of its answers. When it reasoned first, in **39.3%**: **+14.6 points** [9.6, 20.0]. In the 157 places where the right recipe is on the list, we also asked it to copy that recipe first: **59.9%**, against 13.4% after an unrelated recipe: **+46.5 points** [37.8, 55.6]. On the same 157 places reasoning reached 34.4%, **25.5 points** [16.1, 34.7] less than the right recipe.
 So copying a recipe that a program had picked worked better here than reasoning freely. It is a strong hint: with the right recipe next to the refused command the answer is nearly given away, and we did not test whether the model would find that recipe on its own. Even then 58% of the explanations (272 of 471) said something false or missed the cause.
-Reasoning helped with two kinds of mistakes, a wrong amount and an item that does not exist. With all others we saw no gain ([below](#where-reasoning-helped)).
+Reasoning clearly helped with one kind of mistake, a wrong amount. For items that do not exist the gain depends on how one kind of sentence is graded, and with all other mistakes we saw none ([below](#where-reasoning-helped)). With the other grading the +14.6 becomes +10.5 [5.4, 16.0].
 This is one small model in one game, at places where it was stuck.
 
 <picture>
@@ -34,19 +34,29 @@ The last two versions exist only where the right recipe is on the list that the 
 
 Unit: a place, mean of its three answers; the bootstrap draws whole tasks. All answers count, also the 22 in which the model did not copy the right line as asked. *Better*: the interval is above zero and the difference is at least 10 points; *worse* is the reverse. The difference also had to have the same sign for each of the two judges alone: A is +15.2 for one and +10.8 for the other, B +45.4 for both, C −22.5 and −27.2.
 
-In the 86 places that were not in our pilot the gains were smaller: +10.5 [4.3, 17.0] for A and +36.4 [24.6, 47.9] for B, against +17.3 and +53.6 in the places of the pilot (95% intervals).
+In the places that were not in our pilot the gains were smaller: +10.5 [4.3, 17.0] for A (86 places) and +36.4 [24.6, 47.9] for B (65 places), against +17.3 (133) and +53.6 (92) in the places of the pilot (95% intervals).
 
 **A simple rule does better than all four versions.** It says "the quantities in the command do not match the recipe" for every `craft` and "this item does not exist in the game" for every `get`, without reading the task. It names a true cause in 69.9% of the places (127 of 160 and 26 of 59), because these two mistakes are common. So a high share here does not mean that the model understands its mistakes.
 
 ## Where reasoning helped
 
-The plan allows us to say that the model "names the cause better" if there is also a gain in the 92 places where the amount was right. There is one: +8.0 points [1.9, 14.0]. But after the run we split these places further (as Atlas, another AI model of our lab, suggested), and the whole gain comes from one kind of mistake (95% intervals):
+The plan allows us to say that the model "names the cause better" if there is also a gain in the 92 places where the amount was right. There is one: +8.0 points [1.9, 14.0]. **We do not claim it, because it depends on how one kind of sentence is graded.** After the run Atlas, another AI model of our lab, suggested to split these places further, and the whole gain comes from the items that do not exist (95% intervals):
 
 | What stopped the command | Places | At once | Reasoning | Difference |
 |---|---:|---:|---:|---:|
 | the amount was wrong, alone or with something else | 127 | 72 of 381 | 146 of 381 | +19.4 [13.5, 25.4] |
 | the item does not exist | 26 | 51 of 78 | 72 of 78 | +26.9 [14.7, 40.0] |
 | anything else | 66 | 39 of 198 | 40 of 198 | +0.5 [−5.6, 6.2] |
+
+In those 26 places the model asked at once often wrote a sentence such as "No rabbit available in inventory to get" (39 of 78 answers); after reasoning it did so once. A `get` takes an item from the world, not from the inventory, so the sentence can be read as a wrong reason, or as a clumsy way to say that there is no rabbit. Our rules for the judges did not settle this. 12 of the 39 counted and 27 did not, and both judges mostly agreed, so the disputes do not show it. If we treat all of them alike:
+
+| Reasoning − at once | As graded | All of these sentences count | None counts |
+|---|---:|---:|---:|
+| all 219 places (98.33% interval) | +14.6 [9.6, 20.0] | +10.5 [5.4, 16.0] | +16.3 [11.0, 22.0] |
+| the 92 places with a right amount | +8.0 [1.9, 14.0] | −1.8 [−6.9, 2.8] | +12.0 [4.8, 19.0] |
+| the 26 places where the item does not exist | +26.9 [14.7, 40.0] | −7.7 [−17.3, −1.3] | +41.0 [24.4, 57.3] |
+
+So the main comparison stays *better*, but in one reading only just, and only the gain at wrong amounts is certain not to come from these sentences. There a similar doubt is about sentences that blame the recipe without giving a number, such as "no recipe exists for this". If none of them counts, the gain at wrong amounts is +16.5 [10.8, 22.2]. We did not try to count them all as right: most of the ones that did not count were judged false, for example because the recipe does exist. Comparisons B and C do not contain the 26 places.
 
 The right line also helped where the amount was right, +19.6 points [8.6, 31.4]. These are only 34 places, and most of the gain comes from 11 of them, where something was missing in the inventory or the ingredients were wrong. Over all 157 places the right line also beat the answer at once, by 40.8 points [32.9, 48.5]. The unrelated recipe did a little harm (−5.7 [−10.0, −1.5]; 95% intervals).
 
@@ -74,8 +84,8 @@ Other obstacles and combinations are in [`numbers.txt`](numbers.txt).
 
 - GPT-6.3 Astra and Claude Sonnet 5.6 graded every explanation separately, with a sheet of facts computed from the game. They got neither the version nor the first step. They gave the same grade as before to 57 and 59 of 60 old explanations (at least 54 were needed).
 - They disagreed about at least one of the two measures in 174 of 2,475 sentences (the answers and the ready-made ones). The coordinator of this lab, an AI model, resolved these without seeing the version. Before that it had seen the numbers on commands by version and had read 12 answers together with their version, but it had seen no grades by version. Then it read 40 random agreed answers without seeing the grade: all 40 came out the same in both measures.
-- **If every dispute about the main measure had been resolved the other way**, the three differences would be +11.4 [6.8, 16.2], +44.4 [35.5, 53.8] and −24.2 [−33.6, −14.4]. No verdict changes.
-- **The grades are not fully consistent.** An AI model of another family checked them after the run and found 8 groups, 22 sentences in all, where the same sentence about the same facts got different results; 2 of the groups differ in the main measure. The coordinator was not fully consistent either: it gave "no recipe exists for crafting 1 stone slab from 1 stone" no point, but "no recipe exists to craft a stone slab from one stone" a point. We left the grades as they were.
+- **If every dispute about the main measure had been resolved the other way**, the three differences would be +11.4 [6.8, 16.2], +44.4 [35.5, 53.8] and −24.2 [−33.6, −14.4]. No verdict changes. This does not cover sentences that both judges graded alike.
+- **The grades are not fully consistent.** An AI model of another family checked them after the run and found 8 groups, 22 sentences in all, where the same sentence about the same facts got different results; 2 of the groups differ in the main measure. The largest doubt, sentences about the inventory, is described [above](#where-reasoning-helped). The coordinator was not fully consistent either: it gave "no recipe exists for crafting 1 stone slab from 1 stone" no point, but "no recipe exists to craft a stone slab from one stone" a point. We left the grades as they were.
 - **A sentence can give its version away.** None speaks of copying. But 24 of 471 explanations after the unrelated recipe name the item of that recipe, which has nothing to do with the move; in the other versions none does. Whether a judge noticed we do not know.
 - In another 207 sentences the judges chose different kinds of error without changing a result. The counts of kinds in `numbers.txt` follow GPT there.
 - No human graded the answers.

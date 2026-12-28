@@ -207,6 +207,17 @@ def numbers(d, c):
             x = difference(a, b, is_named, {m for m, y in q.items() if f(y)})
             if x:
                 out["parts"][name, a, b] = (len(x), interval(x, .025), [sum(is_named(r) for r in by[v] if r["miejsce"] in x) for v in (b, a)])
+    # Two kinds of sentences that can be graded in more than one way.
+    unreal = {m for m, x in q.items() if "nie istnieje" in x["odpowiadaja"]}
+    wrong_amount = set(q) - right_amount
+    inventory = lambda r: r["miejsce"] in unreal and "inventory" in r["dlaczego"].lower()  # noqa: E731
+    vague = lambda r: r["miejsce"] in wrong_amount and "recipe" in r["dlaczego"].lower() and not re.search(r"\d", r["dlaczego"])  # noqa: E731
+    out["doubtful"] = {"sentences that look for the missing item in the inventory": {v: (sum(is_named(r) for r in by[v] if inventory(r)), sum(map(inventory, by[v]))) for v in ("odrazu", "mysl")}}
+    for how, f in (("all of these count", lambda r: is_named(r) or inventory(r)), ("none of these counts", lambda r: is_named(r) and not inventory(r))):
+        for where, places, tail in (("all places, 98.33%", None, .05 / 6), ("right amount", right_amount, .025), ("the item does not exist", unreal, .025)):
+            out["doubtful"][f"{how}: {where}"] = interval(difference("mysl", "odrazu", f, places), tail)
+        out["doubtful"][f"{how}: all places, nothing false, 98.33%"] = interval(difference("mysl", "odrazu", lambda r, f=f: f(r) if inventory(r) else is_clean(r)), .05 / 6)
+    out["doubtful"]["wrong amount, sentences about the recipe without a number do not count"] = interval(difference("mysl", "odrazu", lambda r: is_named(r) and not vague(r), wrong_amount), .025)
     for a, b in PLANNED[:2]:
         x = collections.defaultdict(list)
         for m, v in difference(a, b, is_named).items():
@@ -259,6 +270,7 @@ def text(n, c):
     for (a, b), x in n["described"].items():
         t += ["", f"{name[a]} - {name[b]} (described only, 95%)"] + [f"  {k}: {f(y)}" for k, y in x.items()]
     t += ["", "parts, main measure (95%)"] + [f"  {p} ({k} places): {name[a]} - {name[b]} {f(x[0])}" + (f", {x[1][0]} to {x[1][1]} of {3 * k} answers" if len(x) > 1 else "") for (p, a, b), (k, *x) in n["parts"].items()]
+    t += ["", "sentences that can be graded in more than one way, reasoning - at once (95% where nothing else is said)"] + [f"  {k}: " + (", ".join(f"{name[v]} {s(y)} count" for v, y in x.items()) if isinstance(x, dict) else f(x)) for k, x in n["doubtful"].items()]
     t += ["", "cause named, by what stopped the command"] + [f"  {o} ({x['places']}): " + ", ".join(f"{name[v]} {s(x[v])}" for v in VERSIONS) for o, x in sorted(n["obstacles"].items(), key=lambda y: (-y[1]["places"], y[0]))]
     t += ["", "grades"] + [f"  {name[v]}: {x}" for v, x in n["kinds"].items()]
     t += ["", "commands, places with the right line"] + [f"  {name[v]}: " + ", ".join(f"{k} {s(y) if isinstance(y, tuple) else y}" for k, y in x.items()) for v, x in n["commands"].items()]

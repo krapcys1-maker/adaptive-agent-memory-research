@@ -108,10 +108,26 @@ def test_the_sentences_with_numbers(numbers, readme):
     assert {kinds[v]["words"] for v in kinds} == {10, 11, 13}
     p = numbers["parts"]
     old, new = p["places of the pilot", *A], p["new places", *A]
-    assert (old[0], new[0]) == (133, 86) and f"{signed(new[1][0])} {span(new[1])} for A and {signed(p['new places', *B][1][0])} {span(p['new places', *B][1])} for B, against {signed(old[1][0])} and {signed(p['places of the pilot', *B][1][0])}" in readme
+    assert (old[0], new[0]) == (133, 86) and f"{signed(new[1][0])} {span(new[1])} for A ({new[0]} places) and {signed(p['new places', *B][1][0])} {span(p['new places', *B][1])} for B ({p['new places', *B][0]} places), against {signed(old[1][0])} ({old[0]}) and {signed(p['places of the pilot', *B][1][0])} ({p['places of the pilot', *B][0]})" in readme
     for part, title in (("wrong amount", "the amount was wrong, alone or with something else"), ("the item does not exist", "the item does not exist"), ("right amount, the item exists", "anything else")):
         k, x, (first, second) = p[part, *A]
         assert f"| {title} | {k} | {first} of {3 * k} | {second} of {3 * k} | {signed(x[0])} {span(x)} |" in readme
+
+
+def test_the_doubtful_sentences(numbers, readme):
+    n, main, p = numbers["doubtful"], numbers["planned"][A], numbers["parts"]
+    assert n["sentences that look for the missing item in the inventory"] == {"odrazu": (12, 39), "mysl": (1, 1)}
+    assert "(39 of 78 answers); after reasoning it did so once" in readme and "12 of the 39 counted and 27 did not" in readme
+    for title, where, graded in (("all 219 places (98.33% interval)", "all places, 98.33%", main["named"]), ("the 92 places with a right amount", "right amount", main["right amount"]),
+                                 ("the 26 places where the item does not exist", "the item does not exist", p["the item does not exist", *A][1])):
+        cells = [graded, n[f"all of these count: {where}"], n[f"none of these counts: {where}"]]
+        assert f"| {title} | " + " | ".join(f"{signed(x[0])} {span(x)}" for x in cells) + " |" in readme
+        if where == "all places, 98.33%":
+            assert [check.verdict(x) for x in cells] == ["better"] * 3
+            assert f"the {signed(main['named'][0])} becomes {signed(cells[1][0])} {span(cells[1])}" in readme
+            assert f"the {signed(main['named'][0])} becomes {signed(cells[1][0])} ({signed(cells[1][1])} to {signed(cells[1][2])})" in (ROOT / "README.md").read_text(encoding="utf-8")
+    x = n["wrong amount, sentences about the recipe without a number do not count"]
+    assert f"the gain at wrong amounts is {signed(x[0])} {span(x)}" in readme
 
 
 def test_the_table_of_obstacles(numbers, readme):
