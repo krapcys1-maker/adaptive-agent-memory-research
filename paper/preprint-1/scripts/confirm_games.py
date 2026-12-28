@@ -100,8 +100,10 @@ def one_model(be, out, key, pkg, right, near):
         put(f"{SHORT[x]}-{SHORT[y]}/{lim}", c)
         ok.append(agrees(c, theirs))
     # after the results: by how much the lead over no memory falls between the two step limits, paired by game
-    put("fall", C.contrast({g: {a: v[a] - tabs[50][g][a] for a in ("retrieved_task", "none")} for g, v in tabs[20].items()},
-                           "retrieved_task", "none", 0.95))
+    # (no games better/worse: differences of thirds do not cancel exactly, so ties would be miscounted)
+    fall = C.contrast({g: {a: v[a] - tabs[50][g][a] for a in ("retrieved_task", "none")} for g, v in tabs[20].items()},
+                      "retrieved_task", "none", 0.95)
+    out[f"{key}/fall/diff"], out[f"{key}/fall/ci"] = be.f3(fall["diff"]), be.ci3(fall["ci"])
     two = {r["task"] for r in rows if r["two_places"] == "1"}
     checks = iter(report["checks"])
     for tag, (_, x, y, lim) in zip(CLAIMS, C.CLAIMS):
