@@ -1026,7 +1026,8 @@ def figures(progs):
         ax.grid(axis="y", color=grid, lw=0.6)
         readable._bare(ax, "top", "right", "left", "bottom")
         ax.set_title(title, fontsize=9.5, color=ink, loc="left", pad=5)
-    fig.supylabel("difference in the share of games won", fontsize=9, x=0.03)
+    axes[0].set_ylabel("Paired difference")
+    axes[1].set_ylabel("Paired difference")
     handles = [plt.Line2D([], [], color=marks[p["program"]][0], marker=marks[p["program"]][1], ms=4.6, lw=1.3, mec="white", mew=0.6,
                           label=p["program"].replace("ALFWORLD-", "").replace("LADDER-R4-", "")) for p in alf]
     fig.legend(handles=handles, fontsize=8.5, frameon=False, loc="lower center", ncol=4, bbox_to_anchor=(0.52, -0.06))

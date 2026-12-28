@@ -2,13 +2,13 @@
 \label{sec:discussion}
 
 \paragraph{Two baselines, two questions.} The comparison with no memory asks what the whole block does. The comparison with the placebo asks what
-its content does at the same length; ``content'' here has a broad sense that includes how commands are written. The two answers can differ, because added text can change what a model does even when it says nothing about the task. For Llama, filler alone cost wins within 20 steps, so the lead over the placebo overstates what adding the block brings. In ALFWorld, Qwen3-4B changes the format of its answers when any block stands in the prompt in every step, so its comparison with no memory mixes help with that change. Its
-comparison with the placebo passes the format check in the first test; in the second the format was not counted. With one baseline we would have reported one of these numbers and missed what stands behind it.
+its content does at the same length; ``content'' here has a broad sense that includes how commands are written. The two answers can differ, because added text can change what a model does even when it says nothing about the task. Both cases occurred in the first main test (Section~\ref{sec:confirm}). For Llama, filler alone cost wins within 20 steps, so the lead over the placebo overstates what adding the block brings. For Qwen3-4B
+any block shown in every step changes the format of the answers, so its comparison with no memory mixes help with that change. With one baseline we would have reported one of these numbers and missed what stands behind it.
 
 \paragraph{What the walkthroughs may supply.} Four explanations fit different parts of our data. They do not exclude each other, and our comparisons do not say how much each contributes.
 \begin{description}
   \item[How commands are written.] Haiku gets no list of commands, and even walkthroughs of other task types helped it. In single TextCraft tasks one sentence about commands with two invented
-  examples was enough by the limit of the plan. But in ALFWorld the Qwen models see a list of allowed actions and still gain, and in the development run walkthroughs of other types were equivalent to the placebo for Qwen3-4B, by our wide margin.
+  examples was enough by the limit of the plan. But in ALFWorld the Qwen models see a list of allowed actions and still gain. On all three models of the first main test the similar walkthroughs beat random ones of the same type, which show the same kinds of command. And in the development run walkthroughs of other types were equivalent to the placebo for Qwen3-4B, by our wide margin.
   \item[The step that the goal leaves out.] Both Qwen models gained more over the placebo when the goal did not name the cleaning, heating or cooling, and random walkthroughs of the same type gave Qwen3.5-9B most of its
   gain. But with the action named the walkthroughs still led the placebo.
   \item[Where to look.] The lead over the procedure card sits mostly in games where a walkthrough points to the right kind of place, one sentence about usual places improved the card on both Qwen models, and
@@ -32,7 +32,7 @@ these points with other studies.
 
 \paragraph{For builders of agent memory.} Our runs suggest four habits, each limited to the models and games above.
 \begin{enumerate}
-  \item \emph{Try a short written text first.} For Qwen3-4B, within 50 steps, a hint about commands in single TextCraft tasks and a card with a sentence about usual places in ALFWorld were enough by the limits of their plans.
+  \item \emph{Try a short written text first.} For Qwen3-4B, within 50 steps, a hint about commands in single TextCraft tasks and a card with a sentence about usual places in ALFWorld were enough by the limits of their plans. In the new rooms of the second main test neither Qwen model showed a lead of the walkthroughs over the procedure card within 50 steps (Section~\ref{sec:unseen}).
   \item \emph{Measure retrieval apart from memory.} Random walkthroughs of the same type gave Qwen3.5-9B most of its gain, so its gain over no memory says little about the search. On the \ev{ConfFour/n} games a similar goal added more for Qwen3-4B than for Qwen3.5-9B, in a post hoc comparison; the two also differ in generation and precision,
   so this is no statement about model size. For Haiku a gain from a similar goal is not established in ALFWorld, but a gain from a similar target is established in both compound TextCraft runs.
   \item \emph{Treat old facts as a risk.} Both Qwen models followed walkthroughs to a wrong place, and one of them lost wins by it.
@@ -81,7 +81,7 @@ Appendix~\ref{app:limits} has the full list with the numbers. These limits matte
 
 \section{Conclusion}
 \label{sec:conclusion}
-In two tests in ALFWorld, two retrieved walkthroughs helped agents more than filler of the same length did. The games were ones that no study of ours had played, some of them in four rooms outside the memory bank, and the claims were fixed in advance. So added length does not explain the
+In two tests in ALFWorld, two retrieved walkthroughs helped agents more than filler of the same length did. On the \ev{ConfFour/n} new games they raised the share of plays won within 20 steps by \ev{ConfLlama/t2/diff} to \ev{ConfNine/t2/diff} over the filler, on three models. The games were ones that no study of ours had played, some of them in four rooms outside the memory bank, and the claims were fixed in advance. So added length does not explain the
 gain, although the tests leave open how much comes from knowledge of the task and how much from examples of how commands are written. The size of the gain is not one number. For Llama it was
 \ev{ConfLlama/t2/diff} over filler and \ev{ConfLlama/t1/diff} over no memory within 20 steps, because filler cost this model wins. For Qwen3-4B filler and walkthroughs alike changed the format of the answers, which blurs its comparison with no memory. On both Qwen models the lead was smaller within 50 steps than within 20, so part of the lead at 20 steps is speed. And on the \ev{ConfFour/n} games random
 walkthroughs of the same type gave Qwen3.5-9B most of its gain and the other two models much less. We compared the limits and the models after seeing the results. A study with one baseline and one step limit would not have seen the differences between baselines and between limits. We therefore recommend no memory and a

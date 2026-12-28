@@ -65,7 +65,7 @@ similar $-$ random, same type & \ev{ConfFour/rt-same/50/diff} \ev{ConfFour/rt-sa
 \ev{ConfNine/same-none/20/diff} over no memory, most of its gain of \ev{ConfNine/t1/diff}. Qwen3-4B did better with them than with the placebo, but a gain over no memory is not
 established; for Llama neither is shown. In a direct post hoc comparison the similar goal added \ev{models/conf/rt-same/20/diff} (\ev{models/conf/rt-same/20/ci}) more for
 Qwen3-4B (\ev{ConfFour/t3/diff}) than for Qwen3.5-9B (\ev{ConfNine/t3/diff}). In the new rooms of the second test the estimated difference is similar, but it is not established
-(\ev{models/uns/rt-same/20/diff}, \ev{models/uns/rt-same/20/ci}); Llama did not play there.
+(\ev{models/uns/rt-same/20/diff}, \ev{models/uns/rt-same/20/ci}); Llama did not play there. The relevance test on the 300 earlier games points the same way (Section~\ref{sec:pending}).
 
 \textbf{The lead over the placebo remains where no shown walkthrough has both the object and the target of the game; some other leads are no longer established.} In \ev{Conf/pairs/rt/samepair} of the games a shown walkthrough had the same object and target
 as the game. In the other \ev{Conf/pairs/rt/othergoal} the lead over the placebo stays above zero on all three models. Four other claims are no longer shown there at the planned
@@ -104,7 +104,7 @@ confirmed claims (the six above and two below) have 99\% intervals that include 
 Qwen3-4B (\ev{UnsFour/c3/diff}) and is open for Qwen3.5-9B (\ev{UnsNine/c3/diff}, \ev{UnsNine/c3/ci}, 99\%). The lead over the
 procedure card was confirmed for Qwen3.5-9B (\ev{UnsNine/c5/diff}) and is open for Qwen3-4B (\ev{UnsFour/c5/diff},
 \ev{UnsFour/c5/ci}, 99\%). Within 50 steps neither model shows a lead over the card (\ev{UnsFour/rt-rule/50/diff},
-\ev{UnsFour/rt-rule/50/ci}, and \ev{UnsNine/rt-rule/50/diff}, \ev{UnsNine/rt-rule/50/ci}; 95\%).
+\ev{UnsFour/rt-rule/50/ci}, and \ev{UnsNine/rt-rule/50/diff}, \ev{UnsNine/rt-rule/50/ci}; 95\%). The card, which here has the length of the walkthroughs, itself won more plays than the placebo and than no memory on both models and at both limits (Table~\ref{tab:shares}; described).
 
 \textbf{A prediction fixed in advance held within 20 steps.} We had predicted that walkthroughs add more over the card in cooling and heating games than
 in the others. They did, by \ev{Uns/pred/diff} on average over the two models (95\% interval \ev{Uns/pred/ci}). For random walkthroughs of the same type the same difference is \ev{Uns/pred/same/diff}, or
@@ -118,7 +118,7 @@ The earlier runs used games that we had looked at many times, mostly with one pl
 (\ev{VsixQ/retrieved_task-placebo/ci}) within 50 steps in the 300-game run and
 \ev{VfiveB/retrieved_task-placebo/diff} in the development run, which stopped early and is therefore biased upwards.
 Claude Haiku 5.5 gained \ev{HardA/retrieved_task-placebo/diff} (\ev{HardA/retrieved_task-placebo/ci}) within 20 steps on the same
-300 games. None of these three runs established a gain of at least 0.12, the size that the laboratory calls practical. Over no memory Haiku gained \ev{HardA/retrieved_task-none/diff}
+300 games. None of these three runs established a gain of at least 0.12, the size that the laboratory calls practical. The confirmations did for the two Qwen models: there the whole planned interval of the lead over the placebo lies above 0.12 in both tests (Figure~\ref{fig:main}). For Llama it does not, and this size was not a criterion of their plans. Over no memory Haiku gained \ev{HardA/retrieved_task-none/diff}
 (\ev{HardA/retrieved_task-none/ci}); for Qwen3-4B that comparison was inconclusive under the laboratory's own intervals and is format-confounded. One implementation, the released memory package, did not show a gain
 on its own test pool (Section~\ref{sec:othertasks}). Figure~\ref{fig:forest} shows the twelve programs of the laboratory with a memory condition.
 % [C1, C2, C6]

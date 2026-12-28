@@ -25,7 +25,7 @@ MODELS = {"4b": ("Qwen3-4B", "#257de0", "o"), "9b": ("Qwen3.5-9B", "#f47230", "s
           "ll": ("Llama-3.1-8B", "#00b894", "^")}
 INK, MUTED, GRID = "#191919", "#666666", "#e8e8e8"
 NO_MEMORY_GREY, PLACEBO_GREY = "#d3d5d9", "#8f949c"  # no memory and placebo; a model's own colour is for its walkthroughs
-STYLE = {"font.family": "STIXGeneral", "mathtext.fontset": "stix", "font.size": 9, "axes.edgecolor": "#8a8a8a", "axes.linewidth": 0.6}
+STYLE = {"pdf.fonttype": 42, "font.family": "STIXGeneral", "mathtext.fontset": "stix", "font.size": 9, "axes.edgecolor": "#8a8a8a", "axes.linewidth": 0.6}
 CONFIRM = (("4b", "ConfFour", "data/lab/alfworld-confirm-285-qwen3-4b"), ("9b", "ConfNine", "data/lab/alfworld-confirm-285-qwen35-9b"),
            ("ll", "ConfLlama", "data/contrib/confirm-llama31-8b-hoyant-su"))
 ARMS = (("none", "none"), ("placebo", "placebo"), ("random_same_type", "same"), ("retrieved_task", "rt"))

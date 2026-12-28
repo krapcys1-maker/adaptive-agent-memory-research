@@ -36,7 +36,7 @@ size depends on.
   models a lead remains at 50 steps, which was a planned claim (Section~\ref{sec:speed}).
   \item \textbf{It also depends on the baseline.} Within 20 steps the placebo itself cost Llama wins: the walkthroughs led the placebo by
   \ev{ConfLlama/t2/diff}, but no memory by \ev{ConfLlama/t1/diff}. For Qwen3-4B walkthroughs and filler alike changed the format of the answers. So this model's
-  comparisons with no memory are confounded; between walkthroughs and placebo the format was balanced in the first test, and in the second we did not count it. Either baseline alone would have hidden this (Sections~\ref{sec:confirm} and~\ref{sec:placebo}).
+  comparisons with no memory are confounded, while its comparison with the placebo passed the format check in the first test. Either baseline alone would have hidden this (Sections~\ref{sec:confirm} and~\ref{sec:placebo}).
   \item \textbf{What helps was not the same on every model or goal.} On the \ev{ConfFour/n} games, within 20 steps, two \emph{random} walkthroughs of
   the same task type already gave Qwen3.5-9B most of its gain; for Qwen3-4B and Llama most of it came only with a similar goal. We compared
   the models after seeing the results; the test in the new rooms had only the two Qwen models and does not show a difference between them. On both Qwen models the walkthroughs helped more when
