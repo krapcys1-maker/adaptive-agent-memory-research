@@ -7,7 +7,7 @@ paired Wald interval at its critical value with its state (where it published no
 ones (Table~\ref{tab:rule}), and K0P. For EM7, COMPOUND-V1B and RT-SWAP-V1 the binding verdicts come from a bootstrap
 (Appendix~\ref{app:methods}, Table~\ref{tab:cluster}), not from the states here. The state of V6 \arm{retrieved\_plan} is meaningless (measurement problem).}
 \label{tab:contrasts}
-\begin{adjustbox}{max width=\textwidth}\input{generated/tab_contrasts.tex}\end{adjustbox}
+\begin{adjustbox}{max width=\textwidth,max totalheight=0.8\textheight}\input{generated/tab_contrasts.tex}\end{adjustbox}
 \end{table}
 
 \section{Registered hypotheses and verdicts}
@@ -80,7 +80,7 @@ with theirs.}
 \end{table}
 \begin{table}[H]
 \centering\scriptsize
-\caption{TextCraft contrasts by leakage stratum (strata of the memory arm, called package in EM7 and COMPOUND-V1B and retrieved in RT-SWAP-V1; twin and target strata can overlap).}
+\caption{TextCraft contrasts by leakage stratum (strata of the memory arm, called package in EM7 and COMPOUND-V1B and retrieved in RT-SWAP-V1; twin and target strata can overlap). Paired 95\% Wald intervals; an interval without width means that all paired differences are zero, not that the effect is known exactly.}
 \label{tab:leakage}
 \begin{adjustbox}{max width=\textwidth}\input{generated/tab_leakage.tex}\end{adjustbox}
 \end{table}
@@ -120,7 +120,7 @@ sensitivity result only.
 \begin{table}[H]
 \centering\scriptsize
 \caption{Exploratory runs outside the laboratory pipeline (plans not published before data; not evidence;
-statistics re-computed independently by a contributor, \rec{283} and \rec{288}). $n$ is given where it differs from the number of games.}
+statistics re-computed independently by a contributor, \rec{283} and \rec{288}). $n$ is given where it differs from the number of games. Wins are counted within 50 steps; intervals are 95\%.}
 \label{tab:side}
 \setlength{\tabcolsep}{3.5pt}
 \begin{adjustbox}{max width=\textwidth}\input{generated/tab_side.tex}\end{adjustbox}
@@ -155,8 +155,8 @@ These runs are public but are not used as evidence for the research questions:
   tool-use benchmark in which the agent's own experience gained 4 of 30 tasks and did not meet its registered threshold.
   \item \textbf{K1} (\repo{data/lab/aamr-k1}): a placebo-controlled run on the same kind of tool-use tasks (BFCL multi-turn, 148 tasks, three samples, the same 14B model).
   The memory held raw records of the agent's own solved tasks. The agent solved \ev{Kone/memory}\% of the tasks with it, \ev{Kone/placebo}\% with neutral prose of the same length and \ev{Kone/none}\% without
-  a block. The difference between memory and placebo was \ev{Kone/diff} (\ev{Kone/ci}), which the run's rule calls not decided: the interval contains zero and also its threshold of 0.10.
-  So a gain from content is not shown there, and it is not excluded. Random solved tasks of the same domain did as well as the retrieved ones (\ev{Kone/random}\%; difference \ev{Kone/ms/diff}, \ev{Kone/ms/ci}), but those two blocks differed in length.
+  a block. The difference between memory and placebo was \ev{Kone/diff} (\ev{Kone/ci}, 98.3\%), which the run's rule calls not decided: the interval contains zero and also its threshold of 0.10.
+  So a gain from content is not shown there, and it is not excluded. Random solved tasks of the same domain did as well as the retrieved ones (\ev{Kone/random}\%; difference \ev{Kone/ms/diff}, \ev{Kone/ms/ci}, 98.3\%), but those two blocks differed in length.
   \item \textbf{EXP-XFER-1, NIGHT-1 and NIGHT-2} (\repo{data/lab/experience-xfer-v1}, \repo{data/lab/aamr-night1}, \repo{data/lab/aamr-night2}): development runs on the same benchmark with lessons
   and notes from the agent's own errors. In EXP-XFER-1 three lessons shown in advance removed most of the errors they were about, but the agent solved as many tasks as without them (9 of 30). In NIGHT-1 lessons
   from some tasks were tried on others: 19 tasks solved against 17, a transfer that is not confirmed. In NIGHT-2 a combined memory solved 35 of 88 tasks against 28; the run's rule rejected it because it also lost 13 tasks, and the package
@@ -190,10 +190,9 @@ The build script's checks are listed in \texttt{paper/preprint-1/derived/CHECKS.
 \ev{checks/intervals} reproduce every published difference and Wald interval to $10^{-5}$, and the others verify that
 each protocol object precedes the end of its measurement and, where the run records its work time, its estimated start;
 that the three registered EM7 bootstrap intervals for the solve rate are reproduced to $10^{-9}$ (Python
-\texttt{random.Random(20261202)}, a fresh generator per contrast, 10{,}000 resamples, percentile interval; the registered
-script draws from the laboratory's own unit order, which is not public, and we use the sorted identifiers; the two
-descriptive intervals of that analysis are not part of this check, and one of them, wrong target $-$ placebo, comes out
-one game in 300 lower at both ends); that
+\texttt{random.Random(20261202)}, a fresh generator per contrast, 10{,}000 resamples, percentile interval; with the
+sorted unit identifiers; a second check repeats all \ev{Repeat/EMseven/n} intervals of that analysis to the same precision in the registered
+order of the games); that
 Newcombe's method~10 gives the interval published for an example in his paper; that the failure tags of
 Section~\ref{sec:failures} agree with the contributor's output; that our numbers for the Qwen3-4B and Qwen3.5-9B repeats of RULE-V2
 (planned comparisons, solve rates, games) match their package READMEs, that LOOP-V1's solve counts match its README, that
@@ -205,7 +204,9 @@ Appendix~\ref{app:budgetcontrols} compare paired changes with win totals and RT-
 The build also stops on duplicate unit--arm rows or a mismatch between the target map and the per-unit tables.
 For the analysis clustered by target the checks verify that the packages list the expected source file
 hashes and that the point estimates agree.
-The packages do not print the clustered intervals, so those have no published value to be compared with. Other checks
+The packages do not print the clustered intervals, so those have no published value to be compared with. Checks listed in
+\texttt{derived/CHECKS-repeat-intervals.md} compute the laboratory's process-criterion (format) bootstrap intervals and the three planned
+intervals of K1 again and find the published values, except for \ev{Repeat/process/absent} format intervals whose count is not in the public tables. Other checks
 replay the goal-similarity retrieval of V5B and V6 from the public banks and compare it with the published
 similarities.
 
@@ -231,7 +232,7 @@ its permanent address on GitHub.
   \item[\rec{239}] Pull request by @2018cx: Per-task re-analysis of V5B outcomes.
   \item[\rec{240}] Pull request by @2018cx: Audit of the V5B action-format counter (doubled action tags).
   \item[\rec{241}] Pull request by @2018cx: Audit of V5B scoring after mixed retry exhaustion.
-  \item[\rec{242}] Pull request by @2018cx: Placebo versus no memory in V5B, by task type.
+  \item[\rec{242}] Pull request by @2018cx: Placebo versus no memory in V5B, game by game.
   \item[\rec{268}] Pull request by @Paramesh-Aennam: Incomplete volunteer placebo-check cell B01 (not validated, not used).
   \item[\rec{274}] Issue by project bot: Scope, inclusion criteria and cut-off of this report; contributors' affiliations and acceptance.
   \item[\rec{276}] Issue by project bot: Decision rule and power for the \texttt{valid\_unseen} confirmation; its plan is in \rec{477} and \rec{478}, its result in \rec{499}.
@@ -275,7 +276,7 @@ its permanent address on GitHub.
   \item[\rec{417}] Pull request by maintainer: Audit page of EM7, with the causes of the lost games (merged).
   \item[\rec{423}] Pull request by @kangtegong: The place lists and the runner of \rec{404}, with tests (merged).
   \item[\rec{426}] Pull request by maintainer: Place labels read from the start state only, not from the goal (merged).
-  \item[\rec{427}] Issue by maintainer: Is a memory better than one sentence about the commands in TextCraft; plan with eight independent chunks.
+  \item[\rec{427}] Issue by maintainer: Is a memory better than one sentence about the commands in TextCraft; plan with eight separately run chunks.
   \item[\rec{430}] Pull request by maintainer: Plan and runner of the laboratory's Qwen3-4B run for \rec{404} (merged).
   \item[\rec{431}] Pull request by @kangtegong: \rec{357} on Qwen3.5-9B and Qwen3-4B (merged).
   \item[\rec{434}] Pull request by @kangtegong: \rec{409} on Qwen3.5-9B (merged).
@@ -338,6 +339,9 @@ its permanent address on GitHub.
   \item[\rec{564}] Pull request by maintainer: Result of the lesson-story run, \ev{Story/plays} plays, Qwen3-4B (merged).
   \item[\rec{566}] Pull request by maintainer: Plan of the lesson-parts run, fixed before its first play (merged); its result is \rec{578}.
   \item[\rec{570}] Pull request by maintainer: Result of the lesson-misfit run, \ev{Misfit/plays} plays, Qwen3-4B (merged).
+  \item[\rec{571}] Pull request by maintainer: Plan of the lesson-condition run (merged); changed before the first play by \rec{573}.
+  \item[\rec{573}] Pull request by maintainer: Final plan of the lesson-condition run, fixed before its first play (merged); its result is \rec{595}.
   \item[\rec{578}] Pull request by maintainer: Result of the lesson-parts run, \ev{Parts/plays} plays, Qwen3-4B (merged).
   \item[\rec{584}] Pull request by @yisuanwang: Independent recount of the place-or-procedure run \rec{507}, with splits by room, task and shared walkthroughs (merged).
+  \item[\rec{595}] Pull request by maintainer: Result of the lesson-condition run, \ev{Cond/plays} plays, Qwen3-4B (merged).
 \end{description}

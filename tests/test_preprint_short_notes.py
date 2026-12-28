@@ -18,7 +18,7 @@ def _be(checks):
 def test_all_checks_pass_on_the_packages():
     checks = []
     out = sn.run(_be(checks))
-    assert len(checks) == 26 and sum("lesson-parts" in n for n, _ in checks) == 3 and all(ok for _, ok in checks), [n for n, ok in checks if not ok]
+    assert len(checks) == 29 and sum("lesson-condition" in n for n, _ in checks) == 3 and sum("lesson-parts" in n for n, _ in checks) == 3 and all(ok for _, ok in checks), [n for n, ok in checks if not ok]
     assert (out["Fail/n"], out["Fail/plays"], out["Lesson/n"], out["Lesson/plays"], out["Kone/plays"]) == ("179", "5{,}370", "50", "750", "444")
     assert [out[f"FailNine/won50/{a}"] for a in sn.ARMS.values()] == ["16.9", "50.3", "57.2", "58.1", "70.4"]
     assert (out["FailNine/af/diff"], out["FailNine/af/ci"]) == ("+0.078", "[+0.013, +0.143]")
@@ -42,6 +42,8 @@ def test_all_checks_pass_on_the_packages():
     assert [out[f"Parts/{k}/ci"] for k in ("task", "game", "label", "once/task", "placed/task")] == ["[+0.003, +0.129]", "[+0.033, +0.132]", "[-0.089, +0.093]", "[-0.010, +0.131]", "[-0.006, +0.119]"]
     assert [out[f"Parts/{k}"] for k in ("reworded", "cooled", "cooled/games", "twoplaces", "once/n", "rooms", "mug", "pot")] == ["54", "74", "8", "9", "81", "24", "52", "38"]
     assert (out["Parts/once/label/ci"], out["Parts/pair/whole-game/ci"], out["Parts/pair/task-game/diff"]) == ("[-0.080, +0.102]", "[-0.016, +0.114]", "-0.017")
+    assert [out[f"Cond/clean/{s}"] for s in sn.OPENINGS.values()] + [out["Cond/heat/condition"], out["Cond/heat/control"]] == ["95.4", "89.8", "76.4", "67.6", "51.4", "42.4", "46.6"]
+    assert [out[f"Cond/{k}/ci"] for k in ("clean/condition-lesson", "clean/general-longer", "heat/condition-control", "away/condition-control")] == ["[+0.340, +0.557]", "[-0.014, +0.185]", "[-0.096, +0.010]", "[-0.131, -0.042]"]
     assert [out[f"Kone/{a}"] for a in ("none", "placebo", "random", "memory")] == ["32.9", "32.0", "34.9", "34.7"]
 
 
@@ -57,6 +59,8 @@ def test_all_checks_pass_on_the_packages():
     (sn.lesson_misfit, sn.MISFIT, "README.md", "more wins in 19 games and fewer in 37", "more wins in 37 games and fewer in 19"), (sn.lesson_misfit, sn.MISFIT, "README.md", "It does: by 54.6", "It does: by 55.6"),
     (sn.lesson_parts, sn.REBUILT, "README.md", "| **with the task** | 69.2%", "| **with the task** | 70.2%"), (sn.lesson_parts, sn.REBUILT, "README.md", "**+6.5** [0.3", "**+6.5** [0.4"),
     (sn.lesson_parts, sn.REBUILT, "README.md", "+3.9 [\u22121.0, 9.2]", "+3.9 [\u22120.1, 9.2]"), (sn.lesson_parts, sn.REBUILT, "README.md", "+5.7 [\u22120.6", "+5.7 [\u22120.5"),
+    (sn.lesson_condition, sn.CONDITION, "README.md", "| **general condition** | 76.4%", "| **general condition** | 77.4%"), (sn.lesson_condition, sn.CONDITION, "README.md", "**+22.2** [12.5", "**+22.2** [12.6"),
+    (sn.lesson_condition, sn.CONDITION, "README.md", "\u22128.8 [\u221213.1, \u22124.2]", "\u22128.8 [\u221213.1, \u22123.2]"), (sn.lesson_condition, sn.CONDITION, "README.md", "| 46.6% |", "| 47.6% |"),
     (sn.lesson_wording, sn.LESSON, "README.md", "in 57 of 150", "in 58 of 150"), (sn.failure_note, sn.FAIL, "README.md", "\u22126.0 [", "\u22127.0 ["), (sn.failure_note, sn.FAIL, "README.md", "\u22121.0 [", "\u22121.1 ["), (sn.k1, sn.K1, "README.md", "P 32.0%", "P 33.0%"), (sn.k1, sn.K1, "README.md", "[-6.0; 11.4]", "[-5.0; 11.4]")])
 def test_a_changed_number_is_caught(monkeypatch, part, folder, name, old, new):
     original = pathlib.Path.read_text

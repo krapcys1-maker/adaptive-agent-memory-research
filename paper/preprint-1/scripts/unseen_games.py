@@ -170,6 +170,11 @@ def run(be):
     done = [one_model(be, out, key, pkg) for key, pkg in RUNS]
     (C, four, _), (_, nine, _) = done
     be.check("the unseen packages: both models played the same games", set(four[20]) == set(nine[20]), f"{len(four[20])} games")
+    # what a similar goal adds over random walkthroughs of the same type, Qwen3-4B minus Qwen3.5-9B, paired by game (95%, after the results)
+    gap = {g: {"x": four[20][g]["retrieved_task"] - four[20][g]["random_same_type"],
+               "y": nine[20][g]["retrieved_task"] - nine[20][g]["random_same_type"]} for g in four[20]}
+    mean, ci = contrast95(C, gap, "x", "y")
+    out["models/uns/rt-same/20/diff"], out["models/uns/rt-same/20/ci"] = be.f3(mean), be.ci3(ci)
     pred = json.loads((ROOT / PRED).read_text(encoding="utf-8"))
     with (ROOT / BLOCKS).open(encoding="utf-8", newline="") as f:
         pairs = list(csv.DictReader(f))
@@ -229,8 +234,10 @@ def run(be):
     out["Uns/pred/ci"], out["Uns/pred/diff"] = be.ci3(pred["test"]["ci"]), be.f3(pred["test"]["diff"])
     out["Uns/pred/50/ci"] = be.ci3(pred["within_50_steps"]["ci"])
     for key, short in (("UnsFour", "qwen3-4b"), ("UnsNine", "qwen3.5-9b")):
-        out[f"{key}/pred/diff"] = be.f3(pred["each_model_alone"][short]["diff"])
-        out[f"{key}/pred/ci"] = be.ci3(pred["each_model_alone"][short]["ci"])
+        # from per_episode.csv: prediction.json keeps four places, and rounding those again can move the third
+        pkg = "alfworld-unseen-134-" + short.replace("qwen3.5", "qwen35")
+        diff, ci, _ = P.two_groups(P.lead(pkg, "retrieved_task", 20))
+        out[f"{key}/pred/diff"], out[f"{key}/pred/ci"] = be.f3(diff), be.ci3(ci)
         out[f"{key}/pred/50/diff"] = be.f3(pred["within_50_steps"]["each_model_alone"][short]["diff"])
     out["Uns/pred/verdict"] = pred["test"]["verdict"]
     be.check("the prediction verdict is the one the README states", pred["test"]["verdict"] == "the prediction holds"

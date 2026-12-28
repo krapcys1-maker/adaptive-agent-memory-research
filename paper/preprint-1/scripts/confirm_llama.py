@@ -91,6 +91,7 @@ def run(be):
     for lim in (20, 50):
         for a, s in SHORT.items():
             out[f"ConfLlama/won{lim}/{s}"] = str(wins[lim][a])
+            out[f"ConfLlama/rate{lim}/{s}"] = f"{100 * wins[lim][a] / (3 * n):.1f}"
     be.check("confirm-llama: wins per condition, recounted by this build from records.jsonl, equal report.json",
              {f"{lim} steps": dict(wins[lim]) for lim in wins} == report["wins"] and n == 285 and n_records == 3420,
              json.dumps({lim: dict(w) for lim, w in wins.items()}))
@@ -145,6 +146,10 @@ def run(be):
     for r in recs:
         for f in ("steps", "untagged_not_truncated", "invalid_actions"):
             count[r["arm"]][f] += r["metrics"][f]
+    # tokens of all plays of a condition per win within 50 steps, as in confirm_games.py
+    for a, s in SHORT.items():
+        used = sum(r["metrics"]["tokens"] for r in recs if r["arm"] == a)
+        out[f"ConfLlama/tokensperwin/{s}"] = f"{used / wins[50][a] / 1000:.1f}"
     for a, s in SHORT.items():
         for f, name in (("untagged_not_truncated", "untagged"), ("invalid_actions", "invalid")):
             out[f"ConfLlama/{name}/{s}"] = f"{100 * count[a][f] / count[a]['steps']:.1f}"

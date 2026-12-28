@@ -947,7 +947,10 @@ def figures(progs):
         check("matplotlib available for figures", False)
         return
     os.makedirs(OUT_FIGS, exist_ok=True)
+    import readable
+    ink, muted, grid = readable.INK, readable.MUTED, readable.GRID
     plt.rcParams.update({"font.size": 8, "font.family": "serif"})
+    plt.rcParams.update(readable.STYLE)
     # Forest plot: memory - placebo and memory - none for every non-instrument program
     rows = []
     for p in progs:
@@ -960,35 +963,38 @@ def figures(progs):
         main = p["memory_arms"][0]
         rows.append((f"{label} [{p['model'].replace('Claude ', '')}]", p["contrasts"].get(f"{main}-placebo"),
                      p["contrasts"].get(f"{main}-none"), p["role"]))
-    fig, ax = plt.subplots(figsize=(6.3, 0.32 * len(rows) + 0.9))
+    # the colours of the other figures name models; here ink and grey name the two comparisons
+    fig, ax = plt.subplots(figsize=(6.5, 0.36 * len(rows) + 0.7))
     for i, (lab, cp, cn, role) in enumerate(rows):
         y = len(rows) - 1 - i
-        hollow = role == "invalid"
+        if i % 2:
+            ax.axhspan(y - 0.5, y + 0.5, color="#f7f7f7", lw=0)
         # light wide band behind each marker: the laboratory interval at the program's own critical value
-        for c, dy, col in ((cp, 0.13, "#1f4e79"), (cn, -0.13, "#b85c00")):
-            if c and c.get("ci_lab"):
-                ax.plot(c["ci_lab"], [y + dy, y + dy], color=col, lw=4.5, alpha=0.22, solid_capstyle="butt")
-        if cp:
-            ax.errorbar(cp["diff"], y + 0.13, xerr=[[cp["diff"] - cp["ci95"][0]], [cp["ci95"][1] - cp["diff"]]],
-                        fmt="o", color="#1f4e79", mfc="white" if hollow else "#1f4e79", ms=4, capsize=2, lw=1)
-        if cn:
-            ax.errorbar(cn["diff"], y - 0.13, xerr=[[cn["diff"] - cn["ci95"][0]], [cn["ci95"][1] - cn["diff"]]],
-                        fmt="s", color="#b85c00", mfc="white" if hollow else "#b85c00", ms=3.5, capsize=2, lw=1)
+        for c, dy, col, mark in ((cp, 0.17, ink, "o"), (cn, -0.17, "#8f949c", "s")):
+            if not c:
+                continue
+            if c.get("ci_lab"):
+                ax.plot(c["ci_lab"], [y + dy, y + dy], color=col, lw=5, alpha=0.22, solid_capstyle="butt")
+            ax.plot(c["ci95"], [y + dy, y + dy], color=col, lw=1.4, solid_capstyle="round")
+            ax.plot(c["diff"], y + dy, mark, color=col, mfc="white" if role == "invalid" else col, ms=4.8, mew=1.1)
         if cp is None and cn is None:
             ax.text(0.0, y, "PENDING", ha="center", va="center", fontsize=7, color="grey")
-    ax.axvline(0, color="black", lw=0.6)
-    ax.axvline(0.12, color="grey", lw=0.6, ls=":")
+    ax.axvline(0, color=ink, lw=0.8)
+    ax.axvline(0.12, color=muted, lw=0.8, ls=(0, (1, 2)))
     ax.set_yticks(range(len(rows)))
-    ax.set_yticklabels([r[0] for r in rows][::-1])
-    ax.set_xlabel("Paired difference in solve rate")
-    ax.plot([], [], "o", color="#1f4e79", label="memory − placebo (95% Wald, unadjusted)")
-    ax.plot([], [], "s", color="#b85c00", label="memory − none (95% Wald, unadjusted)")
-    ax.plot([], [], color="grey", lw=4.5, alpha=0.35, label="band: lab interval at the program's own cutoff")
-    ax.plot([], [], "o", color="grey", mfc="white", label="hollow: flagged invalid by the lab")
-    # legend below the axes, so it covers no error bar
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.11), ncol=2,
-              fontsize=6.5, frameon=False)
-    fig.tight_layout()
+    ax.set_yticklabels([r[0] for r in rows][::-1], fontsize=8.5)
+    ax.set_ylim(-0.5, len(rows) - 0.5)
+    ax.set_xticks([-0.1, 0, 0.1, 0.2, 0.3])
+    ax.set_xticklabels(["−0.1", "0", "+0.1", "+0.2", "+0.3"], fontsize=8.5)
+    ax.grid(axis="x", color=grid, lw=0.6)
+    readable._bare(ax, "top", "right", "left", "bottom")
+    ax.set_xlabel("difference in the share of games won", fontsize=9)
+    ax.plot([], [], "o-", color=ink, ms=4.8, lw=1.4, label="walkthroughs − placebo, 95% interval")
+    ax.plot([], [], "s-", color="#8f949c", ms=4.8, lw=1.4, label="walkthroughs − no memory, 95% interval")
+    ax.plot([], [], color="grey", lw=5, alpha=0.35, label="band: the laboratory's own interval")
+    ax.plot([], [], "o", color=ink, mfc="white", ms=4.8, mew=1.1, label="hollow: failed the laboratory's checks")
+    # legend below the axes, so it covers no interval
+    ax.legend(loc="upper center", bbox_to_anchor=(0.32, -0.11), ncol=2, fontsize=8.5, frameon=False, columnspacing=2)
     fig.savefig(os.path.join(OUT_FIGS, "fig_forest.pdf"), metadata={"CreationDate": None}, bbox_inches="tight")
     fig.savefig(os.path.join(OUT_FIGS, "fig_forest.png"), dpi=200, bbox_inches="tight")
     plt.close(fig)
@@ -996,31 +1002,39 @@ def figures(progs):
     # Per-type plot for the valid ALFWorld programs
     alf = [p for p in progs if p["env"] == "ALFWorld" and p["status"] != PENDING and p["role"] in
            ("development", "replication", "acceptance", "extension")]
-    fig, axes = plt.subplots(1, 2, figsize=(6.3, 2.6), sharey=True)
-    for ax, key_fn, title in [(axes[0], lambda p: f"{p['memory_arms'][0]}-placebo", "memory − placebo"),
-                              (axes[1], lambda p: "placebo-none", "placebo − none")]:
+    looks = {"Qwen3-4B": ("#257de0", iter("os^D")), "Claude Haiku 5.5": ("#6a4ce2", iter("os^D"))}  # colour: model, marker: program
+    fig, axes = plt.subplots(2, 1, figsize=(6.5, 4.3), sharex=True, gridspec_kw={"hspace": 0.28})
+    marks = {p["program"]: (looks[p["model"]][0], next(looks[p["model"]][1])) for p in alf}
+    for ax, key_fn, title in [(axes[0], lambda p: f"{p['memory_arms'][0]}-placebo", "walkthroughs − placebo"),
+                              (axes[1], lambda p: "placebo-none", "placebo − no memory")]:
+        for i in range(1, len(ALFWORLD_TYPES), 2):
+            ax.axvspan(i - 0.5, i + 0.5, color="#f7f7f7", lw=0)
         for j, p in enumerate(alf):
-            xs, ys, lo, hi = [], [], [], []
+            color, mark = marks[p["program"]]
             for i, t in enumerate(ALFWORLD_TYPES):
                 r = p["by_type"].get(t, {}).get(key_fn(p))
                 if r:
-                    xs.append(i + (j - (len(alf) - 1) / 2) * 0.15)
-                    ys.append(r["diff"])
-                    lo.append(r["diff"] - r["ci95_newcombe"][0])
-                    hi.append(r["ci95_newcombe"][1] - r["diff"])
-            ax.errorbar(xs, ys, yerr=[lo, hi], fmt="o", ms=3, capsize=1.5, lw=0.8,
-                        label=p["program"].replace("ALFWORLD-", "").replace("LADDER-R4-", ""))
-        ax.axhline(0, color="black", lw=0.6)
+                    x = i + (j - (len(alf) - 1) / 2) * 0.115
+                    ax.plot([x, x], r["ci95_newcombe"], color=color, lw=1.3, solid_capstyle="round")
+                    ax.plot(x, r["diff"], mark, color=color, ms=4.6, mec="white", mew=0.6)
+        ax.axhline(0, color=ink, lw=0.8)
         ax.set_xticks(range(len(ALFWORLD_TYPES)))
-        ax.set_xticklabels([TYPE_SHORT[t] for t in ALFWORLD_TYPES], rotation=0)
-        ax.set_title(title)
+        ax.set_xticklabels([TYPE_SHORT[t] for t in ALFWORLD_TYPES], fontsize=9)
+        ax.set_xlim(-0.5, len(ALFWORLD_TYPES) - 0.5)
+        ax.set_yticks([-0.25, 0, 0.25, 0.5])
+        ax.set_yticklabels(["−0.25", "0", "+0.25", "+0.50"], fontsize=8.5)
+        ax.grid(axis="y", color=grid, lw=0.6)
+        readable._bare(ax, "top", "right", "left", "bottom")
+        ax.set_title(title, fontsize=9.5, color=ink, loc="left", pad=5)
     axes[0].set_ylabel("Paired difference")
-    fig.legend(*axes[0].get_legend_handles_labels(), fontsize=6, frameon=False,
-               loc="lower center", ncol=3, bbox_to_anchor=(0.5, 0.0))
-    fig.tight_layout(rect=(0, 0.17, 1, 1))
-    fig.savefig(os.path.join(OUT_FIGS, "fig_types.pdf"), metadata={"CreationDate": None})
-    fig.savefig(os.path.join(OUT_FIGS, "fig_types.png"), dpi=200)
+    axes[1].set_ylabel("Paired difference")
+    handles = [plt.Line2D([], [], color=marks[p["program"]][0], marker=marks[p["program"]][1], ms=4.6, lw=1.3, mec="white", mew=0.6,
+                          label=p["program"].replace("ALFWORLD-", "").replace("LADDER-R4-", "")) for p in alf]
+    fig.legend(handles=handles, fontsize=8.5, frameon=False, loc="lower center", ncol=4, bbox_to_anchor=(0.52, -0.06))
+    fig.savefig(os.path.join(OUT_FIGS, "fig_types.pdf"), metadata={"CreationDate": None}, bbox_inches="tight")
+    fig.savefig(os.path.join(OUT_FIGS, "fig_types.png"), dpi=200, bbox_inches="tight")
     plt.close(fig)
+    plt.rcdefaults()
 
 
 # ----------------------------------------------------------------------------- main
@@ -1112,6 +1126,8 @@ def main():
     extra.update(dated_notes.build(sys.modules[__name__]))
     import short_notes  # Section 5 and Appendix M: the wording of a short note (#531, #550, #555, #556, #557, #560, #561, #564, #570); Appendix H: K1
     extra.update(short_notes.build(sys.modules[__name__]))
+    import repeat_intervals  # published intervals computed again: process criterion, EM7, K1
+    extra.update(repeat_intervals.build(sys.modules[__name__]))
     import confirm_llama  # Section 5: the 285 games with Llama-3.1-8B-Instruct, by @Hoyant-Su (#463, #494, #506)
     extra.update(confirm_llama.run(sys.modules[__name__]))
     import textcraft_syntax  # Section 5: the registered intervals and answer of #427, checked against other_tasks.py
@@ -1178,7 +1194,7 @@ def main():
                                  consistency_analyses.input_files() + audit_supplement.input_files()
                                  + double_placement.input_files() + hint_split.input_files()
                                  + repeated_runs.input_files() + place_tests.input_files() + seed_places.input_files()
-                                 + confirm_games.input_files() + unseen_games.input_files() + pilots.input_files() + first_steps.input_files() + place_procedure.input_files() + goal_wording.input_files() + dated_notes.input_files() + short_notes.input_files() + confirm_llama.input_files() + confirm_format.input_files() + other_tasks.input_files()
+                                 + confirm_games.input_files() + unseen_games.input_files() + pilots.input_files() + first_steps.input_files() + place_procedure.input_files() + goal_wording.input_files() + dated_notes.input_files() + short_notes.input_files() + repeat_intervals.input_files() + confirm_llama.input_files() + confirm_format.input_files() + other_tasks.input_files()
                                  + textcraft_syntax.input_files() + section6.input_files()
                                  + stopped_programs.input_files() + readable.input_files() + ["tools/api_studies/MANIFEST.json"]},
                 "extra": extra, "unit_overlap": dep_matrix, "checks": CHECKS}

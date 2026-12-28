@@ -1,0 +1,97 @@
+cleaning: 108 games, 36 rooms
+  lesson            won 51.4 (111 of 216; by repeat 58, 53) | took the object 99.1, was at a sink with it 64.8, cleaned it 62.0, first put at the goal: cleaned 46.8, not cleaned 50.0, never  3.2, needless trips 0.0
+  with_condition    won 95.4 (206 of 216; by repeat 103, 103) | took the object 99.1, was at a sink with it 98.1, cleaned it 98.1, first put at the goal: cleaned 91.2, not cleaned  2.3, never  6.5, needless trips 0.0
+  general_condition won 76.4 (165 of 216; by repeat 85, 80) | took the object 99.5, was at a sink with it 87.5, cleaned it 87.5, first put at the goal: cleaned 71.8, not cleaned 23.6, never  4.6, needless trips 0.0
+  words_of_the_task won 89.8 (194 of 216; by repeat 100, 94) | took the object 99.1, was at a sink with it 96.3, cleaned it 94.4, first put at the goal: cleaned 87.5, not cleaned  8.3, never  4.2, needless trips 0.0
+  longer_only       won 67.6 (146 of 216; by repeat 73, 73) | took the object 99.5, was at a sink with it 79.2, cleaned it 79.2, first put at the goal: cleaned 62.5, not cleaned 34.3, never  3.2, needless trips 0.0
+heating: 127 games, 27 rooms
+  with_condition    won 42.4 (323 of 762; by repeat 50, 55, 60, 55, 57, 46) | took the object 98.7, was at a sink with it  0.7, heated it 63.4, first put at the goal: heated 38.3, not heated 48.8, never 12.9, needless trips 0.7
+  control           won 46.6 (355 of 762; by repeat 60, 57, 62, 60, 60, 56) | took the object 98.7, was at a sink with it  0.4, heated it 65.1, first put at the goal: heated 40.8, not heated 46.7, never 12.5, needless trips 0.5
+planned, 99% intervals
+  cleaning: with_condition - lesson                    +44.0 [+34.0, +55.7], higher in 64 games, lower in 0: more
+  cleaning: longer_only - lesson                       +16.2 [+5.2, +27.4], higher in 46 games, lower in 18: more
+  cleaning: general_condition - longer_only             +8.8 [-1.4, +18.5], higher in 30 games, lower in 16: open
+  cleaning: words_of_the_task - longer_only            +22.2 [+12.5, +32.4], higher in 46 games, lower in 8: more
+  heating: with_condition - control                     -4.2 [-9.6, +1.0], higher in 34 games, lower in 49: no large difference
+planned, without the games that list the object in two places, one of them the goal (102 and 111 games left), 99% intervals
+  cleaning: with_condition - lesson                    +44.6 [+34.5, +56.5], higher in 61 games, lower in 0
+  cleaning: longer_only - lesson                       +17.2 [+5.9, +28.9], higher in 45 games, lower in 17
+  cleaning: general_condition - longer_only             +8.3 [-2.0, +18.6], higher in 28 games, lower in 16
+  cleaning: words_of_the_task - longer_only            +22.5 [+12.3, +33.3], higher in 44 games, lower in 8
+  heating: with_condition - control                     -2.9 [-8.7, +2.9], higher in 32 games, lower in 39
+planned, only wins that end with putting the object down, 99% intervals
+  cleaning: with_condition - lesson                    +42.1 [+31.9, +53.8], higher in 61 games, lower in 0
+  cleaning: longer_only - lesson                       +16.2 [+5.2, +27.4], higher in 45 games, lower in 17
+  cleaning: general_condition - longer_only             +8.3 [-1.4, +18.5], higher in 29 games, lower in 16
+  cleaning: words_of_the_task - longer_only            +21.8 [+12.0, +31.9], higher in 45 games, lower in 8
+  heating: with_condition - control                     -2.8 [-8.1, +2.4], higher in 34 games, lower in 43
+described, 95% intervals
+  cleaning: with_condition - longer_only               +27.8 [+20.8, +34.7], higher in 50 games, lower in 3
+  cleaning: with_condition - general_condition         +19.0 [+12.5, +25.5], higher in 40 games, lower in 6
+  cleaning: with_condition - words_of_the_task          +5.6 [+0.9, +11.0], higher in 16 games, lower in 6
+  cleaning: general_condition - words_of_the_task      -13.4 [-20.4, -6.5], higher in 9 games, lower in 34
+  cleaning: general_condition - lesson                 +25.0 [+15.7, +34.3], higher in 50 games, lower in 14
+  cleaning: words_of_the_task - lesson                 +38.4 [+29.2, +47.9], higher in 59 games, lower in 7
+heating, hot when it was first put at the goal, 95% interval: heating: with_condition - control  -2.5 [-6.2, +1.3], higher in 34 games, lower in 41
+heating, needless trips to the sink, 95% interval: heating: with_condition - control  +0.1 [-0.7, +0.9], higher in 5 games, lower in 4
+parts of the games, share of plays won with each version, 95% intervals
+  cleaning: with_condition - lesson                    lesson: clean-1, 67 games: 96.3 and 49.3, +47.0 [+37.3, +56.7], higher in 43 games, lower in 0
+  cleaning: with_condition - lesson                    lesson: clean-2, 41 games: 93.9 and 54.9, +39.0 [+26.2, +52.3], higher in 21 games, lower in 0
+  cleaning: with_condition - lesson                    goal in the game: as an action, 58 games: 95.7 and 49.1, +46.6 [+36.2, +57.8], higher in 36 games, lower in 0
+  cleaning: with_condition - lesson                    goal in the game: short, 50 games: 95.0 and 54.0, +41.0 [+29.1, +56.8], higher in 28 games, lower in 0
+  cleaning: with_condition - lesson                    study: old memories, 58 games: 93.1 and 48.3, +44.8 [+34.7, +56.1], higher in 35 games, lower in 0
+  cleaning: with_condition - lesson                    study: words of a lesson, 50 games: 98.0 and 55.0, +43.0 [+32.0, +55.0], higher in 29 games, lower in 0
+  cleaning: longer_only - lesson                       lesson: clean-1, 67 games: 73.1 and 49.3, +23.9 [+13.4, +34.3], higher in 32 games, lower in 8
+  cleaning: longer_only - lesson                       lesson: clean-2, 41 games: 58.5 and 54.9,  +3.7 [-11.0, +17.1], higher in 14 games, lower in 10
+  cleaning: longer_only - lesson                       goal in the game: as an action, 58 games: 62.1 and 49.1, +12.9 [+1.7, +24.1], higher in 23 games, lower in 11
+  cleaning: longer_only - lesson                       goal in the game: short, 50 games: 74.0 and 54.0, +20.0 [+8.0, +32.0], higher in 23 games, lower in 7
+  cleaning: longer_only - lesson                       study: old memories, 58 games: 63.8 and 48.3, +15.5 [+3.9, +28.4], higher in 26 games, lower in 10
+  cleaning: longer_only - lesson                       study: words of a lesson, 50 games: 72.0 and 55.0, +17.0 [+3.8, +28.7], higher in 20 games, lower in 8
+  cleaning: general_condition - longer_only            lesson: clean-1, 67 games: 79.9 and 73.1,  +6.7 [-1.5, +14.9], higher in 16 games, lower in 9
+  cleaning: general_condition - longer_only            lesson: clean-2, 41 games: 70.7 and 58.5, +12.2 [-2.6, +29.4], higher in 14 games, lower in 7
+  cleaning: general_condition - longer_only            goal in the game: as an action, 58 games: 74.1 and 62.1, +12.1 [+1.6, +25.0], higher in 21 games, lower in 11
+  cleaning: general_condition - longer_only            goal in the game: short, 50 games: 79.0 and 74.0,  +5.0 [-4.0, +14.0], higher in 9 games, lower in 5
+  cleaning: general_condition - longer_only            study: old memories, 58 games: 70.7 and 63.8,  +6.9 [-4.2, +18.5], higher in 18 games, lower in 12
+  cleaning: general_condition - longer_only            study: words of a lesson, 50 games: 83.0 and 72.0, +11.0 [+2.0, +21.0], higher in 12 games, lower in 4
+  cleaning: words_of_the_task - longer_only            lesson: clean-1, 67 games: 93.3 and 73.1, +20.1 [+11.9, +28.4], higher in 26 games, lower in 3
+  cleaning: words_of_the_task - longer_only            lesson: clean-2, 41 games: 84.1 and 58.5, +25.6 [+10.9, +41.0], higher in 20 games, lower in 5
+  cleaning: words_of_the_task - longer_only            goal in the game: as an action, 58 games: 90.5 and 62.1, +28.4 [+18.1, +39.7], higher in 29 games, lower in 3
+  cleaning: words_of_the_task - longer_only            goal in the game: short, 50 games: 89.0 and 74.0, +15.0 [+5.0, +25.0], higher in 17 games, lower in 5
+  cleaning: words_of_the_task - longer_only            study: old memories, 58 games: 87.1 and 63.8, +23.3 [+12.9, +33.6], higher in 26 games, lower in 5
+  cleaning: words_of_the_task - longer_only            study: words of a lesson, 50 games: 93.0 and 72.0, +21.0 [+10.0, +32.0], higher in 20 games, lower in 3
+  heating: with_condition - control                    lesson: clean-1, 84 games: 40.5 and 43.7,  -3.2 [-8.1, +1.8], higher in 23 games, lower in 28
+  heating: with_condition - control                    lesson: clean-2, 43 games: 46.1 and 52.3,  -6.2 [-14.4, +1.9], higher in 11 games, lower in 21
+  heating: with_condition - control                    goal in the game: as an action, 75 games: 45.3 and 48.7,  -3.3 [-8.7, +2.0], higher in 18 games, lower in 26
+  heating: with_condition - control                    goal in the game: short, 52 games: 38.1 and 43.6,  -5.4 [-11.9, +0.6], higher in 16 games, lower in 23
+  heating: with_condition - control                    goal: elsewhere, 99 games: 48.1 and 56.9,  -8.8 [-13.1, -4.2], higher in 19 games, lower in 48
+  heating: with_condition - control                    goal: fridge, 28 games: 22.0 and 10.1, +11.9 [+5.4, +18.5], higher in 15 games, lower in 1
+  heating: with_condition - control                    goal in three parts: coffeemachine, 30 games: 33.3 and 52.2, -18.9 [-28.3, -10.0], higher in 4 games, lower in 19
+  heating: with_condition - control                    goal in three parts: fridge, 28 games: 22.0 and 10.1, +11.9 [+5.4, +18.5], higher in 15 games, lower in 1
+  heating: with_condition - control                    goal in three parts: other, 69 games: 54.6 and 58.9,  -4.3 [-9.2, +0.6], higher in 15 games, lower in 29
+left out in turn, smallest and largest difference
+  cleaning: with_condition - lesson                    each room (36): +41.8 to +45.3
+  cleaning: with_condition - lesson                    each kind of object (21): +41.9 to +46.0
+  cleaning: longer_only - lesson                       each room (36): +13.9 to +17.6
+  cleaning: longer_only - lesson                       each kind of object (21): +14.4 to +18.5
+  cleaning: general_condition - longer_only            each room (36): +7.6 to +9.9
+  cleaning: general_condition - longer_only            each kind of object (21): +7.1 to +11.4
+  cleaning: words_of_the_task - longer_only            each room (36): +21.4 to +23.8
+  cleaning: words_of_the_task - longer_only            each kind of object (21): +20.2 to +24.3
+  heating: with_condition - control                    each room (27): -4.8 to -3.6
+  heating: with_condition - control                    each kind of object (6): -5.8 to +0.2
+answers that could not be used, and lost plays
+  cleaning, lesson            2997 answers: 411 not usable, 141 cut at the length limit | 105 plays lost, 23 of them after the object was cleaned, in 21 the next action was a put at the goal that the game refused
+  cleaning, with_condition    1725 answers: 138 not usable, 39 cut at the length limit | 10 plays lost, 6 of them after the object was cleaned, in 6 the next action was a put at the goal that the game refused
+  cleaning, general_condition 2340 answers: 337 not usable, 94 cut at the length limit | 51 plays lost, 24 of them after the object was cleaned, in 21 the next action was a put at the goal that the game refused
+  cleaning, words_of_the_task 1914 answers: 218 not usable, 79 cut at the length limit | 22 plays lost, 10 of them after the object was cleaned, in 9 the next action was a put at the goal that the game refused
+  cleaning, longer_only       2593 answers: 370 not usable, 136 cut at the length limit | 70 plays lost, 25 of them after the object was cleaned, in 21 the next action was a put at the goal that the game refused
+  heating, with_condition    12005 answers: 1939 not usable, 1057 cut at the length limit | 439 plays lost, 160 of them after the object was heated, in 64 the next action was a put at the goal that the game refused
+  heating, control           11729 answers: 1673 not usable, 771 cut at the length limit | 407 plays lost, 141 of them after the object was heated, in 39 the next action was a put at the goal that the game refused
+the answer right after taking the object, and the action it led to
+  cleaning, lesson            214 answers: went straight to a sink 84 (84 won), examined something 75 (23 won), has the words "counts as clean" 137 (88 won), has them and did not go straight to a sink 65 (16 won), a sentence that seems to miss an action for cleaning 155 (88 won)
+  cleaning, with_condition    214 answers: went straight to a sink 180 (178 won), examined something 26 (24 won), has the words "counts as clean" 193 (187 won), has them and did not go straight to a sink 30 (25 won), a sentence that seems to miss an action for cleaning 129 (122 won)
+  cleaning, general_condition 215 answers: went straight to a sink 122 (122 won), examined something 56 (29 won), has the words "counts as clean" 193 (152 won), has them and did not go straight to a sink 77 (36 won), a sentence that seems to miss an action for cleaning 128 (93 won)
+  cleaning, words_of_the_task 214 answers: went straight to a sink 156 (156 won), examined something 42 (32 won), has the words "counts as clean" 191 (174 won), has them and did not go straight to a sink 49 (32 won), a sentence that seems to miss an action for cleaning 155 (137 won)
+  cleaning, longer_only       215 answers: went straight to a sink 101 (101 won), examined something 68 (35 won), has the words "counts as clean" 170 (125 won), has them and did not go straight to a sink 79 (34 won), a sentence that seems to miss an action for cleaning 136 (94 won)
+  heating, with_condition    752 answers: went straight to a sink 0 (0 won), examined something 349 (137 won), has the words "counts as clean" 4 (2 won), has them and did not go straight to a sink 4 (2 won), a sentence that seems to miss an action for cleaning 0 (0 won)
+  heating, control           752 answers: went straight to a sink 0 (0 won), examined something 416 (200 won), has the words "counts as clean" 0 (0 won), has them and did not go straight to a sink 0 (0 won), a sentence that seems to miss an action for cleaning 0 (0 won)

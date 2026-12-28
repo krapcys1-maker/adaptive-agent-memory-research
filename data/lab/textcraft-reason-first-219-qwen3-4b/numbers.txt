@@ -1,0 +1,192 @@
+judges repeat the grade of 57 and 59 of 60 old explanations; disputes 174; of 40 agreed answers read blind, 0 and 0 graded differently
+disputes about the main measure 117, about the second 128; another detailed category without a dispute 207
+same sentence and same facts, but another final result: 8 groups with 22 sentences, 2 of the groups in the main measure
+
+named (%, 95%)
+  at once:   24.7 [19.2, 29.9]
+  reasoning:   39.3 [33.6, 45.1]
+  right line:   59.9 [52.4, 67.3]
+  other line:   13.4 [8.9, 18.3]
+  ready-made sentence:   69.9 [63.7, 76.0]
+
+named, places with the right line (%, 95%)
+  at once:   19.1 [13.3, 25.5]
+  reasoning:   34.4 [27.9, 40.8]
+  ready-made sentence:   78.3 [71.5, 84.8]
+
+clean (%, 95%)
+  at once:   18.7 [14.1, 23.5]
+  reasoning:   33.3 [28.2, 38.6]
+  right line:   42.3 [34.9, 49.4]
+  other line:    8.9 [5.0, 13.4]
+  ready-made sentence:   69.9 [63.7, 76.0]
+
+clean, places with the right line (%, 95%)
+  at once:   14.6 [9.4, 20.4]
+  reasoning:   28.7 [22.9, 34.5]
+  ready-made sentence:   78.3 [71.5, 84.8]
+
+possible (%, 95%)
+  at once:   13.5 [8.9, 18.6]
+  reasoning:   24.2 [18.8, 29.8]
+  right line:   58.4 [50.1, 66.7]
+  other line:   12.5 [7.4, 17.9]
+
+possible, places with the right line (%, 95%)
+  at once:   18.9 [12.4, 25.7]
+  reasoning:   32.9 [25.8, 40.5]
+
+repeats (%, 95%)
+  at once:   34.9 [29.0, 40.9]
+  reasoning:   21.5 [17.1, 26.1]
+  right line:    9.8 [5.6, 14.3]
+  other line:   37.2 [30.1, 44.4]
+
+repeats, places with the right line (%, 95%)
+  at once:   30.6 [23.7, 37.7]
+  reasoning:   21.2 [16.2, 26.6]
+
+reasoning - at once: better
+  named:   14.6 [9.6, 20.0]
+  gpt:   15.2 [10.9, 19.7]
+  sonnet:   10.8 [7.1, 14.7]
+  right amount:    8.0 [1.9, 14.0]
+  right amount, places: 92
+  clean:   14.6 [9.0, 20.4]
+  every dispute about the main measure resolved the other way:   11.4 [6.8, 16.2]
+  possible:   10.7 [6.5, 15.1]
+  more, fewer, same: [64, 9, 146]
+
+right line - other line: better
+  named:   46.5 [37.8, 55.6]
+  gpt:   45.4 [38.0, 52.9]
+  sonnet:   45.4 [38.2, 52.7]
+  right amount:   19.6 [8.6, 31.4]
+  right amount, places: 34
+  clean:   33.3 [25.4, 41.7]
+  every dispute about the main measure resolved the other way:   44.4 [35.5, 53.8]
+  possible:   45.9 [37.9, 53.7]
+  more, fewer, same: [89, 2, 66]
+
+reasoning - right line: worse
+  named:  -25.5 [-34.7, -16.1]
+  gpt:  -22.5 [-30.3, -14.4]
+  sonnet:  -27.2 [-34.5, -19.7]
+  right amount:  -11.8 [-24.5, -0.9]
+  right amount, places: 34
+  clean:  -13.6 [-22.8, -4.7]
+  every dispute about the main measure resolved the other way:  -24.2 [-33.6, -14.4]
+  possible:  -25.5 [-32.9, -18.4]
+  more, fewer, same: [16, 74, 67]
+
+right line - at once (described only, 95%)
+  named:   40.8 [32.9, 48.5]
+  clean:   27.6 [20.7, 34.9]
+  possible:   39.5 [31.6, 47.4]
+
+other line - at once (described only, 95%)
+  named:   -5.7 [-10.0, -1.5]
+  clean:   -5.7 [-9.5, -2.2]
+  possible:   -6.4 [-11.4, -1.8]
+
+reasoning - other line (described only, 95%)
+  named:   21.0 [15.2, 26.9]
+  clean:   19.7 [15.0, 24.7]
+  possible:   20.4 [14.0, 27.2]
+
+parts, main measure (95%)
+  places of the pilot (133 places): reasoning - at once   17.3 [11.5, 23.1], 76 to 145 of 399 answers
+  places of the pilot (92 places): right line - other line   53.6 [44.6, 62.7], 23 to 171 of 276 answers
+  new places (86 places): reasoning - at once   10.5 [4.3, 17.0], 86 to 113 of 258 answers
+  new places (65 places): right line - other line   36.4 [24.6, 47.9], 40 to 111 of 195 answers
+  craft (160 places): reasoning - at once   14.8 [9.5, 20.1], 111 to 182 of 480 answers
+  craft (151 places): right line - other line   48.3 [40.9, 55.8], 63 to 282 of 453 answers
+  get (59 places): reasoning - at once   14.1 [8.0, 20.8], 51 to 76 of 177 answers
+  get (6 places): right line - other line    0.0 [0.0, 0.0], 0 to 0 of 18 answers
+  one obstacle (174 places): reasoning - at once   12.6 [8.4, 17.0], 106 to 172 of 522 answers
+  one obstacle (115 places): right line - other line   42.9 [35.2, 50.6], 24 to 172 of 345 answers
+  wrong amount (127 places): reasoning - at once   19.4 [13.5, 25.4], 72 to 146 of 381 answers
+  wrong amount (123 places): right line - other line   53.9 [45.4, 62.2], 47 to 246 of 369 answers
+  right amount (92 places): reasoning - at once    8.0 [1.9, 14.0], 90 to 112 of 276 answers
+  right amount (34 places): right line - other line   19.6 [8.6, 31.4], 16 to 36 of 102 answers
+  right amount, the item exists (66 places): reasoning - at once    0.5 [-5.6, 6.2], 39 to 40 of 198 answers
+  right amount, the item exists (34 places): right line - other line   19.6 [8.6, 31.4], 16 to 36 of 102 answers
+  the item does not exist (26 places): reasoning - at once   26.9 [14.7, 40.0], 51 to 72 of 78 answers
+  each different command once (190 places): reasoning - at once   14.5 [10.0, 19.3]
+  each different command once (142 places): right line - other line   46.3 [39.0, 53.9]
+
+sentences that can be graded in more than one way, reasoning - at once (95% where nothing else is said)
+  sentences that look for the missing item in the inventory: at once 12 of 39 count, reasoning 1 of 1 count
+  of these, also about the environment, the world or the available items: at once 8 of 8 count, reasoning 0 of 0 count
+  sentences that say no recipe exists and repeat the refused numbers: at once 0 of 22 count, reasoning 8 of 34 count, right line 0 of 6 count, other line 0 of 23 count
+  all of these count: all places, 98.33%:   10.5 [5.4, 16.0]
+  all of these count: right amount:   -1.8 [-6.9, 2.8]
+  all of these count: the item does not exist:   -7.7 [-17.3, -1.3]
+  none of these counts: all places, 98.33%:   16.3 [11.0, 22.0]
+  none of these counts: right amount:   12.0 [4.8, 19.0]
+  none of these counts: the item does not exist:   41.0 [24.4, 57.3]
+  wrong amount, sentences about the recipe without a digit do not count:   16.5 [10.8, 22.2]
+  wrong amount, neither these nor the ones that repeat the numbers count:   14.4 [9.0, 20.0]
+  sentences about the recipe without a digit do not count: reasoning - at once, 98.33%:   12.9 [8.0, 17.9]
+  sentences about the recipe without a digit do not count: right line - other line, 98.33%:   47.3 [37.8, 57.0]
+  sentences about the recipe without a digit do not count: reasoning - right line, 98.33%:  -29.7 [-40.1, -19.2]
+  sentences about the recipe without a digit do not count, and all about the inventory count: all places, 98.33%:    8.8 [4.0, 13.9]
+  sentences that say no recipe exists and repeat the numbers do not count: reasoning - at once, 98.33%:   13.4 [8.6, 18.6]
+  sentences that say no recipe exists and repeat the numbers do not count: right line - other line, 98.33%:   46.5 [37.8, 55.6]
+  sentences that say no recipe exists and repeat the numbers do not count: reasoning - right line, 98.33%:  -27.2 [-36.1, -18.1]
+  sentences that say no recipe exists and repeat the numbers do not count, and all about the inventory count: all places, 98.33%:    9.3 [4.4, 14.4]
+  neither of these two kinds counts: reasoning - at once, 98.33%:   11.7 [7.0, 16.7]
+  neither of these two kinds counts: right line - other line, 98.33%:   47.3 [37.8, 57.0]
+  neither of these two kinds counts: reasoning - right line, 98.33%:  -31.4 [-41.4, -21.0]
+  neither of these two kinds counts, and all about the inventory count: all places, 98.33%:    7.6 [2.9, 12.5]
+
+cause named, by what stopped the command
+  wrong amount (82): at once 16 of 246, reasoning 60 of 246, right line 136 of 243, other line 8 of 243
+  no such item (26): at once 51 of 78, reasoning 72 of 78, right line 0 of 0, other line 0 of 0
+  singular or plural of a name (21): at once 1 of 63, reasoning 1 of 63, right line 3 of 30, other line 0 of 30
+  wrong ingredients + wrong amount (17): at once 38 of 51, reasoning 49 of 51, right line 36 of 42, other line 23 of 42
+  form of a name + wrong amount (14): at once 4 of 42, reasoning 12 of 42, right line 33 of 42, other line 4 of 42
+  has to be crafted (11): at once 0 of 33, reasoning 4 of 33, right line 0 of 18, other line 0 of 18
+  two items in one get (10): at once 0 of 30, reasoning 0 of 30, right line 0 of 0, other line 0 of 0
+  missing in the inventory (8): at once 21 of 24, reasoning 17 of 24, right line 23 of 24, other line 15 of 24
+  form of a name (7): at once 0 of 21, reasoning 0 of 21, right line 1 of 18, other line 0 of 18
+  singular or plural of a name + wrong amount (7): at once 0 of 21, reasoning 7 of 21, right line 21 of 21, other line 0 of 21
+  is taken, not crafted (3): at once 9 of 9, reasoning 9 of 9, right line 0 of 0, other line 0 of 0
+  singular or plural of a name + wrong ingredients + wrong amount (3): at once 6 of 9, reasoning 8 of 9, right line 8 of 9, other line 7 of 9
+  wrong ingredients (3): at once 2 of 9, reasoning 3 of 9, right line 9 of 9, other line 1 of 9
+  form of a name + singular or plural of a name + wrong amount (2): at once 3 of 6, reasoning 4 of 6, right line 6 of 6, other line 2 of 6
+  no such recipe (2): at once 6 of 6, reasoning 6 of 6, right line 0 of 0, other line 0 of 0
+  form of a name + wrong ingredients + wrong amount (1): at once 3 of 3, reasoning 3 of 3, right line 3 of 3, other line 3 of 3
+  form of the command (1): at once 0 of 3, reasoning 0 of 3, right line 0 of 3, other line 0 of 3
+  form of the command + wrong amount (1): at once 2 of 3, reasoning 3 of 3, right line 3 of 3, other line 0 of 3
+
+grades
+  at once: {'good': 123, 'none': 52, 'false': 370, 'mixed': 39, 'name_hidden': 14, 'later': 59, 'disputes': 43, 'words': 11}
+  reasoning: {'good': 219, 'none': 51, 'false': 282, 'mixed': 39, 'name_hidden': 28, 'later': 38, 'disputes': 58, 'words': 10}
+  right line: {'good': 199, 'none': 4, 'false': 163, 'mixed': 83, 'name_hidden': 0, 'later': 22, 'disputes': 51, 'words': 13}
+  other line: {'good': 42, 'none': 48, 'false': 277, 'mixed': 21, 'name_hidden': 18, 'later': 65, 'disputes': 14, 'words': 11}
+
+commands, places with the right line
+  at once: right line as the command, cause named 24 of 90, right line as the command, cause not named 86 of 381, of these a repair that is possible at once, cause named 10, of these a repair that is possible at once, cause not named 74
+  reasoning: right line as the command, cause named 84 of 162, right line as the command, cause not named 108 of 309, of these a repair that is possible at once, cause named 59, of these a repair that is possible at once, cause not named 91
+  right line: right line as the command, cause named 224 of 282, right line as the command, cause not named 123 of 189, of these a repair that is possible at once, cause named 179, of these a repair that is possible at once, cause not named 93
+  other line: right line as the command, cause named 10 of 63, right line as the command, cause not named 77 of 408, of these a repair that is possible at once, cause named 5, of these a repair that is possible at once, cause not named 53
+
+form
+  right line copied: 449 of 471
+  other line copied: 463 of 471
+  cause named, right line copied: 281 of 449
+  cause named, requested line not copied: 1 of 22
+  cause named, reasoning quotes the right line: 99 of 244
+  cause named, reasoning does not quote it: 63 of 227
+  reasoning, median tokens: 145
+  reasoning cut at the limit: 3
+  cause named, reasoning cut: 1 of 3
+  sentences cut: 0
+  ready-made sentence for craft: 127 of 160
+  ready-made sentence for get: 26 of 59
+  sentences that speak of copying: 0 of 2256
+  sentences that name the product of the other line, at once: 0 of 471
+  sentences that name the product of the other line, reasoning: 0 of 471
+  sentences that name the product of the other line, right line: 0 of 471
+  sentences that name the product of the other line, other line: 24 of 471

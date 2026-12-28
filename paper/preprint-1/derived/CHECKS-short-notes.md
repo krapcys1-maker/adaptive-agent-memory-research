@@ -2,7 +2,7 @@
 
 Written by `scripts/short_notes.py`; not counted in `CHECKS.md`.
 
-26 of 26 checks passed.
+29 of 29 checks passed.
 
 | Passed | Check | Detail |
 |---|---|---|
@@ -31,4 +31,7 @@ Written by `scripts/short_notes.py`; not counted in `CHECKS.md`.
 | yes | short notes: check.py of alfworld-lesson-parts-90-qwen3-4b rebuilds its results | check.py |
 | yes | short notes: shares of the lesson-parts run, counted from records.jsonl, equal the README; its games are those of the lesson-story run | 75.8; 70.8; 69.2; 61.1; 60.8; 12.8 |
 | yes | short notes: the comparisons of the lesson-parts run used in the text equal the README | [True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True] |
+| yes | short notes: check.py of alfworld-lesson-condition-235-qwen3-4b rebuilds its results | check.py |
+| yes | short notes: shares of the lesson-condition run, counted from records.jsonl, equal the README; its games are those of the lesson-misfit run without the plates | 108; 127; 95.4; 89.8; 76.4; 67.6; 51.4; 42.4; 46.6 |
+| yes | short notes: the comparisons of the lesson-condition run used in the text equal the README | [True, True, True, True, True, True, True, True] |
 | yes | short notes: solved tasks of K1, counted from its eval files, and its interval equal the README | M 154; S 155; N 146; P 142; X 136 |

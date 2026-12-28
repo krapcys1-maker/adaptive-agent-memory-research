@@ -33,10 +33,9 @@ re-weighting, D8 comparisons) are exploratory.
   expert bank, and does a single task-type rule match the walkthroughs? Registered for Claude Haiku 5.5 as RULE-V2
   (arm $-$ arm contrasts) and SELFBANK-V1 (own and expert bank against the placebo); for Qwen3-4B there is a repeat of
   RULE-V2, whose plan was not registered publicly, and exploratory across-run evidence (D8); for Qwen3.5-9B there is a
-  repeat by a co-author: one seed suggested the questions, and two more seeds tested them under plans that were public before the runs (\rec{359}, \rec{403}). Seeds 1 and 2 of the
-  Qwen3-4B repeat follow the public plan of \rec{403}. All are in
-  Section~\ref{sec:pending}. In TextCraft, for Qwen3-4B, SYNTAX-V1 compares two retrieved solved games with one sentence
-  about commands and two invented examples; its plan was public before the run (\rec{427}; Section~\ref{sec:results}, RQ5).
+  repeat by a co-author: one seed suggested the questions, and two more seeds tested them under a plan that was public before the runs (\rec{403}); the first seed had its own public plan (\rec{359}). Seeds 1 and 2 of the
+  Qwen3-4B repeat follow the public plan of \rec{403}. The results are in Section~\ref{sec:pending} and Appendix~\ref{app:rule}. In TextCraft, for Qwen3-4B, SYNTAX-V1 compares two retrieved solved games with one sentence
+  about commands and two invented examples; its plan was public before the run (\rec{427}; Section~\ref{sec:othertasks}).
 \end{description}
 
 The laboratory's registered predictions and their outcomes, including refuted ones, are listed per program in
@@ -85,12 +84,12 @@ with the same prompt and sampling settings on rented RTX~3090 cards. A contribut
 dated snapshot), \texttt{max\_tokens} 2048, API-default sampling, no seed. In ALFWorld: thinking disabled, effort
 medium, ``HARD'' mode (command grammar, no admissible-action list). In TextCraft the program requested adaptive
 thinking. The client keeps only the text blocks of an answer, so native thinking blocks were not recorded; the
-package counts the accepted steps whose kept text has no \texttt{<think>} tag, and that holds for all
+package counts the accepted steps whose kept text has no \texttt{<think>} tag, and in COMPOUND-V1B that holds for all
 \ev{TCB/nothink} of them (\ev{TCB/answers} API answers; the others were empty and asked again). How much hidden
 reasoning the model used in TextCraft is therefore not measured. Exact settings are in the \texttt{arms} and
 \texttt{domain\_params} fields of each package's \texttt{program} object.
 In ALFWorld the prompt of each step lists the observations and actions of up to 50 earlier steps, but not the reasoning that the
-agent wrote in those steps.
+agent wrote in those steps. An ALFWorld episode of the laboratory that ran longer than 5{,}400 seconds was stopped and played again from the start: 2 episodes in V4, 1 in V6 and 20 of 618 in W2. Counted as lost, they change no verdict, and the interval of W2 for the package minus the placebo stays the same.
 
 \paragraph{How the Haiku ALFWorld instrument was chosen.} A ceiling pilot (ANT-CEIL-2,
 \repo{data/lab/ant-ceil-1/README.md}) found that Haiku without memory solved most of 52 development games within 50
@@ -131,10 +130,10 @@ All memory arms share one wrapper (the AdaMEM retrieval block) and differ only i
   arm, was independently re-checked on CPU by a contributor \rec{280}) called through its API with the same bank and rule; in Haiku~A its block equalled the
   \arm{retrieved\_task} block byte for byte in every game (a pre-registered contract of that arm), so the two arms
   form an A/A comparison.
-  \item[Content controls] \arm{mismatched\_type}: two walkthroughs of other task types, the least goal-similar ones,
-  length-matched (mean goal similarity \ev{VfiveB/similarity/mismatched_type} in V5B, against
+  \item[Content controls] \arm{mismatched\_type}: two walkthroughs of other task types: from the quarter least similar in goal (the half, if no pair fits), the pair
+  closest in length to the \arm{retrieved\_task} block (mean goal similarity \ev{VfiveB/similarity/mismatched_type} in V5B, against
   \ev{VfiveB/similarity/retrieved_task} for \arm{retrieved\_task});
-  because it always picks the least similar items, a few walkthroughs recur often.
+  because it draws only from the least similar items, a few walkthroughs recur often.
   \arm{mismatched\_target} (TextCraft): two walkthroughs whose crafting trees share no item with the unit.
   \arm{retrieved\_steps}/\arm{retrieved\_plan} (V6): the same walkthroughs reduced to actions or to an abstract plan.
   An actions-only item keeps the walkthrough's goal line and its numbered actions and drops the observations. Both
@@ -142,8 +141,7 @@ All memory arms share one wrapper (the AdaMEM retrieval block) and differ only i
   items, so they show four items (two of them empty) where \arm{retrieved\_task} shows two; a comparison with
   \arm{retrieved\_task} therefore also changes the layout and the share of content in the block, as the frozen
   instrument notes.
-  \arm{type\_only}/\arm{entity\_only}: the Haiku program REP-T20-V1B, which belongs to RQ3 and is reported at the end of Appendix~\ref{app:rule}; \arm{retrieved\_self}, \arm{type\_rule}: the Haiku programs reported under RQ6
-  (Section~\ref{sec:results}).
+  \arm{type\_only}/\arm{entity\_only}: the Haiku program REP-T20-V1B, which belongs to RQ3 and is reported at the end of Appendix~\ref{app:rule}; \arm{retrieved\_self}, \arm{type\_rule}: the Haiku programs reported in Section~\ref{sec:pending} and Appendix~\ref{app:rule}.
 \end{description}
 
 \subsection{Design, internal pre-registration and analysis}
@@ -160,7 +158,7 @@ records its work time: it did so by \ev{protocolgap/min} to \ev{protocolgap/max}
 for V3, V4 and V5B the start cannot be bounded from public data and only precedence over the end of
 measurement is checked (Appendix~\ref{app:checks}). Each arm often carries several registered hypotheses with
 different expected states (Table~\ref{tab:findings}), so ``a hypothesis was supported'' is weak evidence on its own;
-we report states and intervals instead. In V5B, V6 and Haiku~A the laboratory's autonomy rule ran the measurement
+we report states and intervals instead. In V3, V5B, V6, Haiku~A and EM7 the laboratory's autonomy rule ran the measurement
 although reviewers' remaining objection was statistical power (decision \texttt{run\_despite\_power\_block}).
 
 The laboratory's primary analysis is a paired Wald interval on the per-unit difference with a family-wise $z$
@@ -189,7 +187,7 @@ its interval excludes zero). All later ALFWorld programs use the new rule; EM7 r
 ``imbalanced'' in the process table of \repo{data/lab/autolab-alfworld-ladder-r4-v6/README.md}) and its main arm would
 be unresolved ($+0.025$ $[+0.011, +0.039]$); our pooled per-step recomputation gives \ev{VsixQ/v4rule/retrieved_steps/diff}
 and \ev{VsixQ/v4rule/retrieved_task/diff}. The criteria are checked only for each arm
-against the placebo. Applied to contrasts against \arm{none} they would fail for the blocks shown in every step in every Qwen3-4B ALFWorld program
+against the placebo. Applied to contrasts against \arm{none} they would fail for the blocks shown in every step in V5B, V6 and W2
 (Section~\ref{sec:placebofmt}).
 
 \paragraph{What we report.} For comparability across programs we report \textbf{95\% paired Wald intervals}
@@ -198,8 +196,8 @@ against the placebo. Applied to contrasts against \arm{none} they would fail for
 (Appendix~\ref{app:stats}). The 95\% intervals are per comparison and not adjusted for multiplicity: inferential
 claims rest on the laboratory's family-wise or sequential intervals for the registered primary contrasts and on the
 tests fixed in public plans before their runs (the confirmation \rec{456}, the \texttt{valid\_unseen} confirmation
-\rec{477} and \rec{478}, \rec{357}, \rec{403}, \rec{404}, \rec{409}, \rec{430}, SYNTAX-V1, three comparisons of \rec{359}, the first-steps run \rec{482}, the place-or-procedure run \rec{504}, the goal-wording run \rec{516} and the runs on short notes with public plans, \rec{531}, \rec{537}, \rec{543}, \rec{550}, \rec{555}, \rec{561} and \rec{566}), each within its own plan; everything else, including all per-type results, is descriptive. EM7 has a separately registered binding analysis
-(paired bootstrap with a pooled process criterion), fixed during its measurement but before any result was seen, with
+\rec{477} and \rec{478}, \rec{357}, \rec{403}, \rec{404}, \rec{409}, \rec{430}, SYNTAX-V1, three comparisons of \rec{359}, the first-steps run \rec{482}, the place-or-procedure run \rec{504}, the goal-wording run \rec{516} and the runs on short notes with public plans, \rec{531}, \rec{537}, \rec{543}, \rec{550}, \rec{555}, \rec{561}, \rec{566} and \rec{573}), each within its own plan; everything else, including all per-type results, is descriptive. EM7 has a separately registered binding analysis
+(paired bootstrap with a pooled process criterion), fixed before its measurement; a note written during the measurement, before any result was seen, confirmed that this analysis decides. It uses
 a unit-identifier adapter applied after the data; we reproduce its intervals from the public table
 (Appendix~\ref{app:checks}). In COMPOUND-V1B and
 RT-SWAP-V1 each unit has two targets and a target recurs in up to 10 units. Both programs registered, as binding for
@@ -235,7 +233,7 @@ designed iteratively on related game pools. A \emph{replication} repeats an earl
 new games: V6, whose \arm{retrieved\_task} arm was registered as the V5B replication on fresh games. An
 \emph{acceptance} test checks a released artefact (W2). \emph{Extensions} ask the question under a different model,
 instrument or environment (the Haiku programs and COMPOUND-V1B). The laboratory itself rates every finding in every
-package as developmental. No laboratory program is confirmatory in the strict sense: protocols are registered inside the
+package as developmental, except those of the instrument check K0P, which it rates as descriptive. No laboratory program is confirmatory in the strict sense: protocols are registered inside the
 laboratory, not with an external registry. The runs of \rec{403} and \rec{456} come closer, because their tests were public
 before the first game: \rec{403} repeats two findings with new seeds on the same games, and \rec{456} tests four claims on
 other games. We call \rec{456} a \emph{confirmation} in this sense only: it ran in our own project and it uses rooms of the
@@ -257,8 +255,8 @@ outcome. Table~\ref{tab:stopped} lists them all, with the reason and the program
 \subsection{Which runs went through the laboratory's pipeline}
 \label{app:whoran}
 Table~\ref{tab:names} lists the runs. The two confirmations did not go through the laboratory's pipeline: the maintainer ran the Qwen models and a contributor ran Llama, from plans that were public before
-the first game. The same holds for the goal-wording run \rec{533}, the failure-note run \rec{557}, the lesson-wording run \rec{556}, the lesson-story run \rec{564}, the lesson-misfit run \rec{570} and the lesson-parts run \rec{578}, all with public plans, and for the four dated-notes
-runs: the plans of \rec{536} and \rec{545} were not public before the run, those of \rec{547} and \rec{549} were. Section~\ref{sec:intro} names the earlier runs of this group.
+the first game. The same holds for the goal-wording run \rec{533}, the failure-note run \rec{557}, the lesson-wording run \rec{556}, the lesson-story run \rec{564}, the lesson-misfit run \rec{570}, the lesson-parts run \rec{578} and the lesson-condition run \rec{595}, all with public plans, and for the four dated-notes
+runs: the plans of \rec{536} and \rec{545} were not public before the run, those of \rec{547} and \rec{549} were. The TextCraft run with a clearer message \rec{452} and the ScienceWorld run \rec{462} belong here too; neither had a public plan. Section~\ref{sec:intro} names the other runs of this group.
 
 \begin{table}[t]
 \centering\small
@@ -288,6 +286,7 @@ lesson-wording run & \rec{550}, \rec{556} & Qwen3-4B & \ev{Lesson/n}, other game
 lesson-story run & \rec{555}, \rec{564} & Qwen3-4B & \ev{Story/n}, \ev{Story/shared} of them from the failure-note run & parts of a note \\
 lesson-misfit run & \rec{561}, \rec{570} & Qwen3-4B & \ev{Misfit/n}, partly reused & a note that does not fit \\
 lesson-parts run & \rec{566}, \rec{578} & Qwen3-4B & \ev{Parts/n}, those of the lesson-story run & which part of a note \\
+lesson-condition run & \rec{573}, \rec{595} & Qwen3-4B & \ev{Cond/clean/n} and \ev{Cond/heat/n}, those of the lesson-misfit run & when a note applies \\
 type-or-object run & REP-T20-V1B & Claude Haiku 5.5 & \ev{RepB/n}, \ev{RepB/shared/VfiveB} of them from the development run & which content (appendix) \\
 package test & W2 & Qwen3-4B & \ev{WtwoQ/n} & released package \\
 \midrule

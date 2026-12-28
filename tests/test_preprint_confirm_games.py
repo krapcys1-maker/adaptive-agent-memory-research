@@ -84,6 +84,7 @@ def test_abstract_fits_arxiv():
     tex = (PAPER / "manuscript/sections/00_abstract.tex").read_text(encoding="utf-8")
     body = tex.split(r"\begin{abstract}")[1].split(r"\end{abstract}")[0]
     body = re.sub(r"\\ev\{(.+?)\}", lambda m: macros[m.group(1)], body)
+    body = body.replace(r"\%", "%")  # the web form of arXiv takes a plain percent sign
     body = re.sub(r"\s+", " ", body.replace("``", '"').replace("''", '"')).strip()
     assert "\\" not in body
     assert len(body) <= 1920, len(body)

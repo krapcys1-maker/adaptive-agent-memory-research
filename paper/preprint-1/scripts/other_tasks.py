@@ -1,11 +1,11 @@
 """TextCraft with a clearer message (#452), one sentence against remembered wins in TextCraft (#427) and the ScienceWorld
-run with Claude Haiku 5.5 (#462), for Section 5 (standard library).
+run with Claude Haiku 5.5 (#462), for Section 5.
 
 Called by build_evidence.py. Inputs:
 - data/lab/textcraft-clear-v1/ (per_run.csv, README.md) and data/lab/textcraft-loop-v1/per_unit.csv. The solved counts
-  are computed with `load` of the package's check.py. The intervals are the ones of the README, from the script fixed
-  before the run (20,000 resamples with numpy); the build repeats them with its own 5,000 resamples and stops if a limit
-  differs by more than 0.6 points.
+  are computed with `load` of the package's check.py. The intervals use the method of the script fixed before the run
+  (numpy `default_rng(20261215)`, 20,000 multinomial resamples of the sorted tasks); the build stops if one differs from
+  the README at its one decimal.
 - data/contrib/textcraft-syntax-qwen3-4b-kangtegong-c1 to -c8/records.jsonl and
   data/contrib/textcraft-syntax-qwen35-9b-kangtegong-tune/records.jsonl (@kangtegong, PR #469 and #459). Counts,
   differences, steps and tokens only. The registered interval groups the items by raw material, which needs
@@ -22,6 +22,8 @@ import random
 import re
 from pathlib import Path
 
+import numpy as np
+
 ROOT = Path(__file__).resolve().parents[3]
 CLEAR = "data/lab/textcraft-clear-v1"
 LOOP = "data/lab/textcraft-loop-v1/per_unit.csv"
@@ -30,7 +32,6 @@ TUNE = "data/contrib/textcraft-syntax-qwen35-9b-kangtegong-tune/records.jsonl"
 SCIENCE = "data/lab/scienceworld-walkthrough-haiku-v1/per_episode.csv"
 CONDS = ("none", "placebo", "syntax_hint", "experience_memory")
 KEY = {"none": "none", "placebo": "placebo", "syntax_hint": "hint", "experience_memory": "memory"}
-REPS = 5000
 
 
 def input_files():
@@ -56,8 +57,8 @@ def clear_part(be, out):
     out["Clear/n"], out["Clear/replayed"], out["Clear/continuations"] = str(n), str(len(split)), f"{len(new):,}".replace(",", "{,}")
     for (m, a), v in y.items():
         out[f"Clear/{m}/{KEY[a]}"] = half(sum(v))
-    rng = random.Random(20261219)
-    draws = [collections.Counter(rng.choices(range(n), k=n)) for _ in range(REPS)]
+    # the package's own bootstrap: its seed, 20,000 multinomial draws over the sorted tasks
+    draws = np.random.default_rng(20261215).multinomial(n, np.full(n, 1 / n), size=20000) / n
     M, P, N = "experience_memory", "placebo", "none"
 
     def minus(a, b):
@@ -73,12 +74,11 @@ def clear_part(be, out):
     for name, (d, pattern) in rows.items():
         m = re.search(pattern, readme, re.M)
         pub = [float(x) for x in m.groups()] if m else [math.nan] * 3
-        sums = sorted(sum(d[i] * k for i, k in w.items()) / n * 100 for w in draws)
-        ours = [100 * sum(d) / n, sums[int(0.025 * REPS)], sums[int(0.975 * REPS)]]
-        if not (abs(ours[0] - pub[0]) <= 0.051 and all(abs(a - b) <= 0.6 for a, b in zip(ours[1:], pub[1:]))):
+        ours = [100 * sum(d) / n, *(100 * float(q) for q in np.quantile(draws @ np.array(d), (0.025, 0.975)))]
+        if not all(abs(a - b) <= 0.0501 for a, b in zip(ours, pub)):
             bad.append((name, ours, pub))
         out[f"Clear/{name}/diff"] = be.f3(sum(d) / n)
-        out[f"Clear/{name}/ci"] = be.ci3([pub[1] / 100, pub[2] / 100])
+        out[f"Clear/{name}/ci"] = be.ci3([ours[1] / 100, ours[2] / 100])
     kept = [i for i, t in enumerate(tasks) if (t, M) not in split and (t, P) not in split]  # neither game was played on: the lead comes from LOOP-V1
     lead = gain["clear", P]
     out["Clear/tasks"], out["Clear/kept/n"] = str(len({t for t, _ in split})), str(len(kept))
@@ -86,7 +86,7 @@ def clear_part(be, out):
     said = re.search(r"^([\d.]+) of the ([\d.]+) extra wins come from tasks in which neither agent.* In these (\d+) tasks", readme, re.M)
     if not said or said.groups() != (out["Clear/kept/lead"], out["Clear/lead"], str(len(kept))):
         be.check("textcraft-clear-v1: the extra wins in tasks that were not played on equal the README", False, str(len(kept)))
-    be.check("textcraft-clear-v1: differences equal the README and its intervals are repeated within 0.6 points",
+    be.check("textcraft-clear-v1: differences equal the README and its intervals are repeated to its one decimal",
              not bad, str(bad) if bad else f"{len(rows)} rows")
 
 

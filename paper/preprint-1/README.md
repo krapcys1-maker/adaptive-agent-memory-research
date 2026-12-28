@@ -18,6 +18,7 @@ memory in ALFWorld and TextCraft*
 | `data/` | Anonymised unit-to-target map of those programs, two lists of those games (Appendix B2; all ALFWorld programs), the answer-format counts of the confirmation, and the two files that stand in for the Minecraft recipes in SYNTAX-V1, with descriptions |
 | `scripts/confirm_games.py` | The confirmation on 285 games that no earlier study had played, both Qwen models (#456), and three of its tables |
 | `scripts/confirm_format.py` | Answers without an action tag in that confirmation, and their table; `--records` makes the data file again from the full records |
+| `scripts/repeat_intervals.py` | The laboratory's process-criterion intervals, all intervals of EM7 and the three of K1, computed again from public files |
 | `scripts/other_tasks.py` | TextCraft with a clearer message (#452), one sentence against remembered wins (#427) and ScienceWorld (#462) |
 | `scripts/textcraft_syntax.py` | The registered intervals and answer of #427 on Qwen3-4B (#469) and the Qwen3.5-9B tune run (#459), with the runner's own `decide` code, checked against `other_tasks.py`; `--recipes` makes its two data files again |
 | `scripts/section6.py` | Section 6: answer format, wasted steps and copied commands in the Qwen runs (#466, #483) and the failure tags of the five other RULE-V2 runs (#487), checked against the two packages' output |

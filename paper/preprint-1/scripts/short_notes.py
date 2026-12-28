@@ -1,7 +1,8 @@
-"""How a short note is worded: the failure-note run (#531, #557; both Qwen models) the lesson-wording run (#550, #556), the lesson-story run (#555, #564), the lesson-misfit run (#560, #561, #570) and the lesson-parts run (#566, #578; all four Qwen3-4B), and the older run K1 (standard library).
+"""How a short note is worded: the failure-note run (#531, #557; both Qwen models) the lesson-wording run (#550, #556), the lesson-story run (#555, #564), the lesson-misfit run (#560, #561, #570) the lesson-parts run (#566, #578) and the lesson-condition run (#571, #573, #595; all five Qwen3-4B), and the older run K1 (standard library).
 
 Called by build_evidence.py. Input: data/lab/alfworld-failure-note-179/, data/lab/alfworld-lesson-wording-50-qwen3-4b/,
-data/lab/alfworld-lesson-story-90-qwen3-4b/, data/lab/alfworld-lesson-misfit-302-qwen3-4b/, data/lab/alfworld-lesson-parts-90-qwen3-4b/ and data/lab/aamr-k1/. The build runs the check.py of the first five packages, which recompute their published results and stop on a difference. Then it counts the shares
+data/lab/alfworld-lesson-story-90-qwen3-4b/, data/lab/alfworld-lesson-misfit-302-qwen3-4b/, data/lab/alfworld-lesson-parts-90-qwen3-4b/,
+data/lab/alfworld-lesson-condition-235-qwen3-4b/ and data/lab/aamr-k1/. The build runs the check.py of the first six packages, which recompute their published results and stop on a difference. Then it counts the shares
 once more with its own few lines and checks that they and the comparisons equal the packages' READMEs. For K1 it counts the solved tasks again;
 its interval is read from the package, because the run's own analysis code is needed for it. The checks are written to
 derived/CHECKS-short-notes.md; a failed one also goes to the build and fails it.
@@ -21,8 +22,10 @@ FAIL, LESSON, K1 = "data/lab/alfworld-failure-note-179", "data/lab/alfworld-less
 STORY = "data/lab/alfworld-lesson-story-90-qwen3-4b"
 MISFIT = "data/lab/alfworld-lesson-misfit-302-qwen3-4b"
 REBUILT = "data/lab/alfworld-lesson-parts-90-qwen3-4b"
+CONDITION = "data/lab/alfworld-lesson-condition-235-qwen3-4b"
 LINES = {"whole_note": "whole", "with_the_game": "game", "with_the_task": "task", "labelled_advice": "label", "bare_advice": "bare", "control": "control"}
 APPLIES = {"with_condition": "condition", "lesson": "lesson", "always_advice": "always", "control": "control"}
+OPENINGS = {"with_condition": "condition", "words_of_the_task": "words", "general_condition": "general", "longer_only": "longer", "lesson": "lesson"}
 PARTS = {"whole_note": "whole", "from_a_win": "won", "without_fridge": "noplace", "advice_only": "advice", "name_only": "place", "control": "control"}
 ARMS = {"placebo": "filler", "note_fact": "fact", "note_ban": "ban", "note_advice": "advice", "type_rule": "card"}
 WORDINGS = {"specific": "old", "general": "general", "correcting": "correcting", "general_and_correcting": "both", "control": "control"}
@@ -34,6 +37,7 @@ def input_files():
            [f"{STORY}/{f}" for f in ("README.md", "answers.jsonl.gz", "check.py", "games.jsonl", "notes.jsonl", "numbers.txt", "records.jsonl", "run.json")] + \
            [f"{MISFIT}/{f}" for f in ("README.md", "answers.jsonl.gz", "check.py", "games.jsonl", "notes.jsonl", "numbers.txt", "records.jsonl", "run.json")] + \
            [f"{REBUILT}/{f}" for f in ("README.md", "answers.jsonl.gz", "check.py", "notes.jsonl", "numbers.txt", "records.jsonl", "run.json")] + \
+           [f"{CONDITION}/{f}" for f in ("README.md", "answers.jsonl.gz", "check.py", "notes.jsonl", "numbers.txt", "records.jsonl", "run.json")] + \
            [f"{K1}/{f}" for f in ("README.md", "eval/S1.jsonl", "eval/S2.jsonl", "eval/S3.jsonl")]
 
 
@@ -320,6 +324,41 @@ def lesson_parts(be):
     return out
 
 
+def lesson_condition(be):
+    """The condition in front of the lesson taken apart, in the cleaning games of the lesson-misfit run and in its heating games without those about a plate."""
+    out, m, text = {}, module(CONDITION, "aamr_lesson_condition_check"), readme(CONDITION)
+    rebuilds(be, m, CONDITION)
+    rows = [json.loads(x) for x in (ROOT / CONDITION / "records.jsonl").read_text(encoding="utf-8").splitlines()]
+    notes, before = ({n["task"]: n for n in map(json.loads, (ROOT / p / "notes.jsonl").read_text(encoding="utf-8").splitlines())} for p in (CONDITION, MISFIT))
+    clean, heat = ({t for t, n in notes.items() if n["kind"] == k} for k in ("cleaning", "heating"))
+    plain = text.replace("**", "")
+    out["Cond/plays"], out["Cond/clean/n"], out["Cond/heat/n"] = f"{len(rows):,}".replace(",", "{,}"), str(len(clean)), str(len(heat))
+    said = [set(notes) == {t for t, n in before.items() if n["kind"] == "cleaning" or n["kind"] == "heating" and n["object"] != "plate"}, len(rows) == 5 * 2 * len(clean) + 2 * 6 * len(heat), f"Then {len(rows):,} plays" in text]
+    for kind, chosen, plays, versions in (("clean", clean, 2, OPENINGS), ("heat", heat, 6, {"with_condition": "condition", "control": "control"})):
+        for v, s in versions.items():
+            cell = [r["won"] for r in rows if r["version"] == v and r["task"] in chosen]
+            out[f"Cond/{kind}/{s}"] = f"{100 * sum(cell) / len(cell):.1f}"
+            name = {"control": "control, no lesson"}.get(v, v.removeprefix("with_").replace("_", " "))
+            said += [len(cell) == plays * len(chosen), f"| {name} | {out[f'Cond/{kind}/{s}']}% |" in plain]
+    be.check("short notes: shares of the lesson-condition run, counted from records.jsonl, equal the README; its games are those of the lesson-misfit run without the plates", all(said), "; ".join(v for k, v in out.items() if k.count("/") == 2))
+    away, said = {t for t in heat if m.names(t)[1] != "fridge"}, []
+    out["Cond/away/n"] = str(len(away))
+    for key, chosen, a, b, level, start in (("clean/condition-lesson", clean, "with_condition", "lesson", .99, "| 1. cleaning: condition - lesson | "), ("clean/longer-lesson", clean, "longer_only", "lesson", .99, "| 2. cleaning: longer only - lesson | "),
+                                            ("clean/general-longer", clean, "general_condition", "longer_only", .99, "| 3. cleaning: general condition - longer only | "), ("clean/words-longer", clean, "words_of_the_task", "longer_only", .99, "| 4. cleaning: words of the task - longer only | "),
+                                            ("heat/condition-control", heat, "with_condition", "control", .99, "| 5. heating: condition - control | "), ("clean/condition-words", clean, "with_condition", "words_of_the_task", .95, "| condition - words of the task | "),
+                                            ("clean/condition-longer", clean, "with_condition", "longer_only", .95, "| condition - longer only | "),
+                                            ("away/condition-control", away, "with_condition", "control", .95, f"| goal is not a fridge ({len(away)}) | 48.1% | 56.9% | ")):
+        diff, plays = dict.fromkeys(sorted(chosen), 0), 2 if chosen is clean else 6  # whole numbers until the end, so that a tie is exactly 0
+        for r in rows:
+            if r["task"] in chosen and r["version"] in (a, b):
+                diff[r["task"]] += r["won"] if r["version"] == a else -r["won"]
+        d, ci = sum(diff.values()) / len(diff) / plays, [x / plays for x in m.old.interval(diff, level)]
+        out[f"Cond/{key}/diff"], out[f"Cond/{key}/ci"] = be.f3(d), be.ci3(ci)
+        said.append(start + " ".join(points(d, ci)) + " |" in plain)
+    be.check("short notes: the comparisons of the lesson-condition run used in the text equal the README", all(said), str(said))
+    return out
+
+
 def k1(be):
     text, solved = readme(K1), {}
     for part in ("S1", "S2", "S3"):
@@ -327,8 +366,10 @@ def k1(be):
             r = json.loads(x)
             solved.setdefault(r["arm"], []).append(r["solved"])
     out = {f"Kone/{s}": f"{100 * sum(solved[a]) / len(solved[a]):.1f}" for a, s in (("N", "none"), ("P", "placebo"), ("S", "random"), ("M", "memory"))}
-    out["Kone/plays"], out["Kone/diff"], out["Kone/ci"] = str(len(solved["M"])), "+0.027", "[-0.060, +0.114]"
-    out["Kone/ms/diff"], out["Kone/ms/ci"] = "-0.002", "[-0.081, +0.077]"
+    out["Kone/plays"], out["Kone/diff"], out["Kone/ci"] = str(len(solved["M"])), None, None
+    import repeat_intervals
+    for tag, (d, ci) in zip(("Kone/", "Kone/ms/"), map(repeat_intervals.k1_intervals().get, "PS")):  # points to shares
+        out[f"{tag}diff"], out[f"{tag}ci"] = be.f3(d / 100), be.ci3([x / 100 for x in ci])
     be.check("short notes: solved tasks of K1, counted from its eval files, and its interval equal the README",
              all(len(v) == 444 for v in solved.values()) and f"N {out['Kone/none']}%, P {out['Kone/placebo']}%," in text and f"M {out['Kone/memory']}%" in text
              and f"S {out['Kone/random']}%," in text and "| M - P | +2.7 | [-6.0; 11.4] |" in text and "| M - S | -0.2 | [-8.1; 7.7] |" in text and abs(sum(solved["M"]) - sum(solved["P"])) / 444 - .027 < .0005, "; ".join(f"{k} {sum(v)}" for k, v in solved.items()))
@@ -336,7 +377,7 @@ def k1(be):
 
 
 def run(be):
-    return {**failure_note(be), **lesson_wording(be), **lesson_story(be), **lesson_misfit(be), **lesson_parts(be), **k1(be)}
+    return {**failure_note(be), **lesson_wording(be), **lesson_story(be), **lesson_misfit(be), **lesson_parts(be), **lesson_condition(be), **k1(be)}
 
 
 def build(be):

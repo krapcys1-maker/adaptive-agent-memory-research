@@ -95,7 +95,7 @@ Place and object are read from the pair. In 18 of the 163 games they come from d
 | delivered, but the goal was not met | 2 | 1 | 1 | 4 |
 | **All lost games** | **226** | **229** | **198** | **162** |
 
-The two conditions with mostly the right task type each had 13 lost games in which the agent took the object but did not heat, cool or clean it, against 26 with filler. In many of these games it had already put the object down unprepared. Some of these agents picked the object up in the last steps. Matching examples also leave fewer games in which the object was never seen.
+The two conditions with mostly the right task type each had 13 lost games in which the agent took the object but did not heat, cool or clean it, against 26 with filler. In many of these games it had already put the object down unprepared. Some of these agents picked the object up in the last steps. Matching examples also leave fewer games in which the object was never seen. The first row counts games in which the agent never saw the object with free hands: in 40 of its 414 games (13, 14, 8 and 5, in the order of the columns) the object came into view only while the agent was holding something else, or after the last move.
 
 ## Read this before you cite it
 

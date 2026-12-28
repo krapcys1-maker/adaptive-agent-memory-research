@@ -111,6 +111,15 @@ Changes after the reviewer roles (`registers/review_log.md`, A1–A14):
   whether that counts as reliance under path 2 is the maintainer's call. Path 1 is not offered, because lab GPU
   spot-checks are paused and the B01 card is off the reference configuration (A3).
 
+## Open before posting (state on 28 December 2026)
+
+These points stood as marked notes in the draft. The text no longer shows them; none of them is settled by that.
+
+- Every author reads the final text and accepts it, with their own entry and name. Until then the title page says WORKING DRAFT.
+- Xiao Cui (@2018cx): confirm the entry for #480.
+- Yus-Builds (@Yusyer174): confirm the entry for #414, and answer the offer of 19 December in #274 (group 2, after Xiao Cui, with Methodology (supporting) for the two random controls). Without an answer the place in group 3 stays.
+- Everyone named in the acknowledgements may opt out.
+
 ## Gaps in CONTRIBUTORS.md
 
 State on 2026-12-09. A separate change to CONTRIBUTORS.md that closes these gaps was prepared on 2026-12-14. At the
