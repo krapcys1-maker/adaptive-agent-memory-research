@@ -198,7 +198,7 @@ against the placebo. Applied to contrasts against \arm{none} they would fail for
 (Appendix~\ref{app:stats}). The 95\% intervals are per comparison and not adjusted for multiplicity: inferential
 claims rest on the laboratory's family-wise or sequential intervals for the registered primary contrasts and on the
 tests fixed in public plans before their runs (the confirmation \rec{456}, the \texttt{valid\_unseen} confirmation
-\rec{477} and \rec{478}, \rec{357}, \rec{403}, \rec{404}, \rec{409}, \rec{430}, SYNTAX-V1, three comparisons of \rec{359}, the first-steps run \rec{482}, the place-or-procedure run \rec{504}, the goal-wording run \rec{516} and the runs on short notes with public plans, \rec{531}, \rec{537}, \rec{543}, \rec{550}, \rec{555}, \rec{561} and \rec{566}), each within its own plan; everything else, including all per-type results, is descriptive. EM7 has a separately registered binding analysis
+\rec{477} and \rec{478}, \rec{357}, \rec{403}, \rec{404}, \rec{409}, \rec{430}, SYNTAX-V1, three comparisons of \rec{359}, the first-steps run \rec{482}, the place-or-procedure run \rec{504}, the goal-wording run \rec{516} and the runs on short notes with public plans, \rec{531}, \rec{537}, \rec{543}, \rec{550}, \rec{555}, \rec{561}, \rec{566} and \rec{573}), each within its own plan; everything else, including all per-type results, is descriptive. EM7 has a separately registered binding analysis
 (paired bootstrap with a pooled process criterion), fixed during its measurement but before any result was seen, with
 a unit-identifier adapter applied after the data; we reproduce its intervals from the public table
 (Appendix~\ref{app:checks}). In COMPOUND-V1B and
@@ -257,7 +257,7 @@ outcome. Table~\ref{tab:stopped} lists them all, with the reason and the program
 \subsection{Which runs went through the laboratory's pipeline}
 \label{app:whoran}
 Table~\ref{tab:names} lists the runs. The two confirmations did not go through the laboratory's pipeline: the maintainer ran the Qwen models and a contributor ran Llama, from plans that were public before
-the first game. The same holds for the goal-wording run \rec{533}, the failure-note run \rec{557}, the lesson-wording run \rec{556}, the lesson-story run \rec{564}, the lesson-misfit run \rec{570} and the lesson-parts run \rec{578}, all with public plans, and for the four dated-notes
+the first game. The same holds for the goal-wording run \rec{533}, the failure-note run \rec{557}, the lesson-wording run \rec{556}, the lesson-story run \rec{564}, the lesson-misfit run \rec{570}, the lesson-parts run \rec{578} and the lesson-condition run \rec{595}, all with public plans, and for the four dated-notes
 runs: the plans of \rec{536} and \rec{545} were not public before the run, those of \rec{547} and \rec{549} were. Section~\ref{sec:intro} names the earlier runs of this group.
 
 \begin{table}[t]
@@ -288,6 +288,7 @@ lesson-wording run & \rec{550}, \rec{556} & Qwen3-4B & \ev{Lesson/n}, other game
 lesson-story run & \rec{555}, \rec{564} & Qwen3-4B & \ev{Story/n}, \ev{Story/shared} of them from the failure-note run & parts of a note \\
 lesson-misfit run & \rec{561}, \rec{570} & Qwen3-4B & \ev{Misfit/n}, partly reused & a note that does not fit \\
 lesson-parts run & \rec{566}, \rec{578} & Qwen3-4B & \ev{Parts/n}, those of the lesson-story run & which part of a note \\
+lesson-condition run & \rec{573}, \rec{595} & Qwen3-4B & \ev{Cond/clean/n} and \ev{Cond/heat/n}, those of the lesson-misfit run & when a note applies \\
 type-or-object run & REP-T20-V1B & Claude Haiku 5.5 & \ev{RepB/n}, \ev{RepB/shared/VfiveB} of them from the development run & which content (appendix) \\
 package test & W2 & Qwen3-4B & \ev{WtwoQ/n} & released package \\
 \midrule

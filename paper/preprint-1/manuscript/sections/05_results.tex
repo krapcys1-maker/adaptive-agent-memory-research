@@ -199,13 +199,13 @@ answer format); with one sentence about usual places it was enough for Qwen3-4B 
 \subsection{What a short note should say}
 \label{sec:notes}
 The cards tested whether a short rule could replace two walkthroughs. We now ask a narrower question: if a memory records just one earlier
-mistake, which words make it useful? Such a note names an earlier game and its task and ends in one sentence, for example ``always clean the fork in the sinkbasin first, before putting it in the sidetable''. Five tests, with claims public before the first game, compared versions of it (Table~\ref{tab:notes}).
+mistake, which words make it useful? Such a note names an earlier game and its task and ends in one sentence, for example ``always clean the fork in the sinkbasin first, before putting it in the sidetable''. Six tests, with claims public before the first game, compared versions of it (Table~\ref{tab:notes}).
 They do not test whether a note could replace the walkthroughs. We wrote all the notes. They speak of another object than the game at hand, but except in part of the fourth test the step they name is the one that the game needs. The first test put the note next to filler, the others among true notes on where things are. Where the object must be cleaned, heated or cooled, the goal that we showed does not name this step as an action, as in ``put a clean mug in cabinet''.
 
 \begin{table}[htbp]
 \centering\small
-\caption{Which words make a short note useful: the main comparisons of five tests, as percentage of plays won and difference, with the interval of each plan (98.3\%; third test 98.75\%, fourth 99\%). Qwen3-4B, except the two marked rows.
-Differences are proportions. Three plays per game and version, two in test 4 and four in test 5. The first test allowed 50 steps, the others 20; compare versions within one test only, because the text around the note differs too. The tests share games: \ev{Story/shared} of the \ev{Story/n} cooling games of the third are in the first, the fifth plays those \ev{Story/n} again, and the cleaning games of the fourth include all \ev{Lesson/n} of the second and \ev{Misfit/shared} of the first. The first two rows of test 5 are means over versions with and without the other part, always with ``Note:''. All versions are in Appendix~\ref{app:results}. Sources: \rec{557}, \rec{556}, \rec{564}, \rec{570}, \rec{578}.}
+\caption{Which words make a short note useful: the main comparisons of six tests, as percentage of plays won and difference, with the interval of each plan (98.3\%; third test 98.75\%, fourth and sixth 99\%). Qwen3-4B, except the two marked rows.
+Differences are proportions. Three plays per game and version, two in test 4, four in test 5, and in test 6 two (cleaning) or six (heating). The first test allowed 50 steps, the others 20; compare versions within one test only, because the text around the note differs too. The tests share games: \ev{Story/shared} of the \ev{Story/n} cooling games of the third are in the first, the fifth plays those \ev{Story/n} again, and the cleaning games of the fourth include all \ev{Lesson/n} of the second and \ev{Misfit/shared} of the first, and the sixth plays the fourth again, without its plain games and its \ev{Misfit/plates/n} games about a plate. The first two rows of test 5 are means over versions with and without the other part, always with ``Note:''. All versions are in Appendix~\ref{app:results}. Sources: \rec{557}, \rec{556}, \rec{564}, \rec{570}, \rec{578}, \rec{595}.}
 \label{tab:notes}
 \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{6.5cm}rl@{}}
 \toprule
@@ -227,6 +227,11 @@ Test, games & Comparison & Plays won (\%) & Difference \\
 5: \ev{Parts/n} cooling & with / without ``you played another game and did not solve it'' & -- & \ev{Parts/game/diff} \ev{Parts/game/ci} \\
  & with / without the line with the task of that game & -- & \ev{Parts/task/diff} \ev{Parts/task/ci} \\
  & ``Note:'' and the advice / the advice alone & \ev{Parts/won/label} / \ev{Parts/won/bare} & \ev{Parts/label/diff} \ev{Parts/label/ci} \\
+\midrule
+6: \ev{Cond/clean/n} cleaning & ``when the task asks for a clean object'' and the lesson / the lesson alone & \ev{Cond/clean/condition} / \ev{Cond/clean/lesson} & \ev{Cond/clean/condition-lesson/diff} \ev{Cond/clean/condition-lesson/ci} \\
+ & an opening that only makes the lesson longer / the lesson alone & \ev{Cond/clean/longer} / \ev{Cond/clean/lesson} & \ev{Cond/clean/longer-lesson/diff} \ev{Cond/clean/longer-lesson/ci} \\
+ & ``some tasks ask you for a clean object'' / that longer opening & \ev{Cond/clean/words} / \ev{Cond/clean/longer} & \ev{Cond/clean/words-longer/diff} \ev{Cond/clean/words-longer/ci} \\
+\quad \ev{Cond/heat/n} heating & the first version / no lesson & \ev{Cond/heat/condition} / \ev{Cond/heat/control} & \ev{Cond/heat/condition-control/diff} \ev{Cond/heat/condition-control/ci} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -242,9 +247,11 @@ The fifth test put the parts of that text back. The sentence about another game 
 Both gains come mostly from the games that got the note about a mug. Both parts also make the line longer, and we did not test filler of the same length, so we cannot say that their meaning is what helps [C48].
 
 \textbf{In heating games, where the cleaning lesson did not fit, it made no large difference to the games won; where it fits, saying when it applies added many wins.} In the heating games a loss of up to about nine points is not ruled out. In \ev{Misfit/plates/n} of them (``put a hot plate in'') the model never took a plate
-and never won; without them the difference is \ev{Misfit/noplates/diff} (\ev{Misfit/noplates/ci}). Why the words ``when the task asks for a clean object'' help so much where the lesson fits, the test cannot say: they
-also make the sentence longer and use the words of the task. In the heating games this version had the lowest share of wins (against the note without a lesson \ev{Misfit/heat/condition-control/diff}, \ev{Misfit/heat/condition-control/ci}, 95\%; no verdict was planned), so
-we do not claim that it is free of cost [C47].
+and never won; without them the difference is \ev{Misfit/noplates/diff} (\ev{Misfit/noplates/ci}). In the heating games the version with ``when the task asks for a clean object'' had the lowest share of wins (against the note without a lesson \ev{Misfit/heat/condition-control/diff}, \ev{Misfit/heat/condition-control/ci}, 95\%; no verdict was planned) [C47].
+
+\textbf{Length explains only a part of what these words add.} The sixth test played the games again, and the gain came back. An opening that says nothing about the task helped too, but one of the same length that speaks of a clean object, without stating a condition, won
+\ev{Cond/clean/words-longer/diff} more. A condition in general words (``when the task at hand depends on it'', \ev{Cond/clean/general}\% won) is not shown to beat the opening that only adds length (\ev{Cond/clean/general-longer/diff}, \ev{Cond/clean/general-longer/ci}). The test does not say why words close to the task help. They may also cost wins where the lesson does not fit: over all heating games
+the difference is not large by the rule of the plan, but in the \ev{Cond/away/n} that do not end at a fridge, a split made after the results, the version with the condition won fewer plays (\ev{Cond/away/condition-control/diff}, \ev{Cond/away/condition-control/ci}, 95\%) [C49].
 
 So for these models a true and fitting lesson can help, and its wording matters. The tests do not show that an agent can write such lessons
 from its own mistakes, or what happens with many lessons at once. Appendix~\ref{app:results} has them in full, with four runs on
