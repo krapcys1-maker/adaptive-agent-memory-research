@@ -67,8 +67,8 @@ successful trajectories did as well as the expert walkthroughs for Claude Haiku 
 a repeat on Qwen3-4B was inconclusive, and on Qwen3.5-9B the own bank did worse than the expert bank (Section~\ref{sec:pending}).
 
 \paragraph{Controls for added context.}
-In in-context learning, content-free test inputs \citep{zhao2021calibrate} and randomised labels \citep{min2022rethinking}
-separate the format of demonstrations from their content, and similarity-based selection of demonstrations is known
+In in-context learning, content-free test inputs measure a model's bias \citep{zhao2021calibrate}, randomised labels \citep{min2022rethinking}
+separate the format of demonstrations from their labels, and similarity-based selection of demonstrations is known
 to matter \citep{liu2022makes,rubin2022learning}. Added text can hurt -- irrelevant context distracts
 \citep{shi2023distracted}, longer inputs degrade reasoning \citep{levy2024same,du2025context}, and position matters
 \citep{liu2024lost} -- or help: random documents improved RAG accuracy \citep{cuconasu2024power}, and filler or pause

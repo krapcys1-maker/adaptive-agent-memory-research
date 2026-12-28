@@ -174,7 +174,7 @@ descriptive). The intervals of this test are those of its plan, wider than 95\% 
 \textbf{On both Qwen models the walkthroughs also led the padded card within 20 steps,} by
 \ev{RuleQ/retrieved_task-type_rule/diff} (\ev{RuleQ/retrieved_task-type_rule/ci}) for Qwen3-4B and
 \ev{RuleNine/retrieved_task-type_rule/diff} (\ev{RuleNine/retrieved_task-type_rule/ci}) for Qwen3.5-9B, on the same 300
-games. These intervals are adjusted for four comparisons. There the bare card did help over no memory. For Qwen3-4B these two comparisons are format-confounded, because the padded card drew more answers without an action tag than the walkthroughs (\ev{RuleQ/untagged/type_rule} against \ev{RuleQ/untagged/retrieved_task} per step) and the bare card more than no memory; the lead
+games. These intervals are adjusted for four comparisons. There the bare card did help over no memory. For Qwen3-4B these two comparisons are format-confounded, because the padded card drew more answers without an action tag (cut-off answers not counted) than the walkthroughs (\ev{RuleQ/untagged/type_rule} against \ev{RuleQ/untagged/retrieved_task} per step) and the bare card more than no memory; the lead
 over the bare card is not (\ev{RuleQ/retrieved_task-type_rule_bare/diff}, \ev{RuleQ/retrieved_task-type_rule_bare/ci}, descriptive). Within 50 steps no lead over a card is
 established for this model. Within 20 steps own episodes against the expert's were inconclusive for Qwen3-4B (within 50 steps they did worse, descriptive) and worse for Qwen3.5-9B, whose
 own bank had few heating and cooling games [C19, C22].

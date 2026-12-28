@@ -28,8 +28,8 @@ Section~\ref{sec:limitations} names the main limits. This is the full list.
   and the four differences are \ev{ConfFour/baddemos/diffs} (Qwen3-4B) and \ev{ConfNine/baddemos/diffs} (Qwen3.5-9B; 95\%, computed after the results). For Llama, by the same rule, \ev{ConfLlama/baddemos/left} games are left and they are \ev{ConfLlama/baddemos/diffs}. The \texttt{valid\_unseen} run used the same bank: \ev{Uns/baddemos/games} of its \ev{UnsFour/n} games were
   shown such a walkthrough and \ev{Uns/twoplaces} have their object in two places. Without both, \ev{Uns/baddemos/left}
   games are left and the five differences are \ev{UnsFour/baddemos/diffs} (Qwen3-4B) and \ev{UnsNine/baddemos/diffs}
-  (Qwen3.5-9B; 95\%, computed after the results, in the order of Table~\ref{tab:unseen}); no sign changes, but the leads over the placebo within 20 steps and that of Qwen3.5-9B over
-  no memory within 50 steps (from \ev{UnsNine/c4/diff} to \ev{UnsNine/baddemos/c4/diff}) are smaller by six or seven points. We did not check the effect
+  (Qwen3.5-9B; 95\%, computed after the results, in the order of Table~\ref{tab:unseen}); no sign changes, but the leads are smaller: over the placebo within 20 steps by about four points with each model, and that of Qwen3.5-9B over
+  no memory within 50 steps by six or seven (from \ev{UnsNine/c4/diff} to \ev{UnsNine/baddemos/c4/diff}). We did not check the effect
   on the earlier runs that used this bank.
   \item \textbf{Generalisation.} The results cover two environments, one open model (Qwen3-4B) in most programs and a second one
   (Qwen3.5-9B) on V6's games, on the \ev{ConfFour/n} games of the confirmation and on the \ev{UnsFour/n} \texttt{valid\_unseen} games, one small closed model (Claude Haiku 5.5), two more models in one run each (Llama-3.1-8B-Instruct on the \ev{ConfLlama/n} games, run by a contributor, and gpt-6-luna on the \ev{UnsFour/n} \texttt{valid\_unseen} games, \rec{507}), 200--300

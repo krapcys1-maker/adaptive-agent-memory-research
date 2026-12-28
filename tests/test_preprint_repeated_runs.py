@@ -62,3 +62,18 @@ def test_fall_of_the_lead_in_four_haiku_runs():
                     seen[r["arm"]] += 1
         assert seen == {"retrieved_task": 300, "none": 300} and net == games, (name, net, seen)
         assert f'"HaikuFall/{tag}/diff": "{net / 300:+.3f}"' in evidence
+
+
+def test_loop_intervals_equal_the_published_ones(values):
+    """The build compares only the solved counts of LOOP-V1 with its README; here the intervals are compared too."""
+    import re
+    keys = {"examples − filler (planned)": "LoopV/planned/experience_memory-placebo",
+            "loop line − filler (planned)": "LoopV/planned/placebo_loop_note-placebo",
+            "examples − nothing": "LoopV/experience_memory-none", "filler − nothing": "LoopV/placebo-none"}
+    readme = (ROOT / "data/lab/textcraft-loop-v1/README.md").read_text(encoding="utf-8")
+    for name, key in keys.items():
+        row = next(x for x in readme.splitlines() if x.startswith(f"| {name} |"))
+        said = [float(x) for x in re.findall(r"[+-][0-9]+\.[0-9]", row)]
+        mine = [100 * float(x) for x in re.findall(r"[+-][0-9]\.[0-9]+", values[f"{key}/diff"] + values[f"{key}/ci"])]
+        assert len(said) == len(mine) == 3
+        assert all(abs(a - b) <= 0.1001 for a, b in zip(said, mine)), (name, said, mine)
