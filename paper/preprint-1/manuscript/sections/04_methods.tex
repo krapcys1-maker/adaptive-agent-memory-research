@@ -26,18 +26,18 @@ The agent plays every game three times in each condition. The value of a game is
 average the differences between two conditions game by game. A difference of $+0.20$ means 20 more wins per 100 plays; it does not mean that 20 more games became winnable.
 
 The maintainer ran both tests on the two Qwen models. A contributor, @Hoyant-Su, ran the first test with Llama-3.1-8B on their own GPUs after the Qwen
-results were known, with the same games, claims and analysis \rec{506}; the random pairs were drawn again in \ev{ConfLlama/redrawn} games, to fit this model's tokenizer.
+results were known, with the same games, claims and analysis \rec{506}. The random pairs were drawn again in \ev{ConfLlama/redrawn} games to fit this model's tokenizer.
 
 \paragraph{Conditions.} The memory block stands in the same place in the prompt in every condition that has one.
 Table~\ref{tab:example} shows what stands in it. The public records call the conditions \emph{arms} and use the names in brackets.
 \begin{description}
   \item[No memory] (\arm{none}): the prompt without a block.
   \item[Placebo] (\arm{placebo}): fixed sentences that say nothing about the task, repeated to the length of the walkthroughs
-  of the same game. We also call it filler. The length is counted with the tokenizer of each open model and, for Haiku, with that of Qwen3; in Haiku's own tokens the ALFWorld placebo is about \ev{HardA/placebolength/pct}\% longer.
+  of the same game. We also call it filler. The length is counted with the tokenizer of each open model and, for Haiku, with that of Qwen3. In Haiku's own tokens the ALFWorld placebo is about \ev{HardA/placebolength/pct}\% longer.
   \item[Similar walkthroughs] (\arm{retrieved\_task}): the two solved games in the memory bank whose goal is most similar
   to the goal of the game (Jaccard similarity of the content words), with actions and observations. The choice does not look at the task type, so a pair
   sometimes contains another type. The bank of most runs holds 350 games solved by
-  the environment's own planner. It has no game of the same family (task type, objects, target and floor plan).
+  the environment's own planner. It holds no game of the same family as a tested game (task type, objects, target and floor plan).
   \item[Random walkthroughs, same type] (\arm{random\_same\_type}): two random solved games of the same task type, about as
   long as the similar pair (in the first confirmation, \ev{Conf/pairs/same/offlength} pairs differ by more than 3\%).
   \item[Procedure card] (\arm{type\_rule}): the steps that at least 80\% of the walkthroughs of this task type share, written
@@ -74,16 +74,16 @@ shown is the one of this task type.}
 
 \paragraph{Models.} Qwen3-4B (in full Qwen3-4B-Instruct-2507, FP8 weights), Qwen3.5-9B and Llama-3.1-8B-Instruct ran with vLLM on local or rented cards at temperature 0.7.
 Claude Haiku 5.5 and gpt-6-luna were called through their APIs. The open models and gpt-6-luna choose from a list of allowed
-actions. In ALFWorld, Haiku gets the command grammar without a list, and its
-runs count wins within 20 steps, because a pilot showed that it wins most games within 50 steps even without memory. The rule of that pilot was made
-stricter before the main run, which moved the limit from 30 to 20 steps (Appendix~\ref{app:methods}).
+actions. In ALFWorld, Haiku gets the command grammar without a list. Its
+runs count wins within 20 steps, because a pilot showed that it wins most games within 50 steps even without memory. After that pilot, and before the main run, the
+laboratory made its rule stricter, which moved the limit from 30 to 20 steps (Appendix~\ref{app:methods}).
 
 \paragraph{How to read a result.} The claims of one main test share a 5\% error for each model, so
-their intervals are at 98.75\% (four claims) and 99\% (five claims), and we use the wider of two: with games independent, and with
-games grouped by room (first test) or by goal and room (second test). A claim is \emph{confirmed} when its interval lies
-above zero, and in the second test also only when the mean lead stays positive with any one room left out. Otherwise it is \emph{open}: the test decides
+their intervals are at 98.75\% (four claims) and 99\% (five claims). We compute each interval twice, with games independent and with
+games grouped by room (first test) or by goal and room (second test), and use the wider. A claim is \emph{confirmed} when its interval lies
+above zero; in the second test the mean lead must also stay positive with any one room left out. Otherwise it is \emph{open}: the test decides
 neither for nor against it.
-The supporting runs that had a public plan use the interval level of that plan, which we give with the number. All other intervals are unadjusted 95\% intervals and only describe. \emph{Post hoc} marks what we chose to compute after seeing the results.
+The supporting runs that had a public plan use the interval level of that plan, which we give with the number. All other intervals are unadjusted 95\% intervals and are descriptive. \emph{Post hoc} marks what we chose to compute after seeing the results.
 The laboratory calls a difference \emph{equivalent} to zero when its
 interval contains zero and stays within $\pm 0.12$. This margin is wide: it does not exclude effects almost as large as some gains
 reported here.
@@ -96,9 +96,9 @@ Three programs failed their own checks and are used for no claim
 (Section~\ref{sec:failures}). Splits by task type or by a property of
 the shown walkthrough are descriptive. Table~\ref{tab:names} in the appendix lists the main runs with their names, models, games and records.
 
-\paragraph{Malformed answers.} A condition is a \emph{measurement problem} when its rate of answers without an action tag, cut-off answers left out, differs from the placebo's by more
+\paragraph{Malformed answers.} Our measure of malformed answers is the rate of answers without an action tag, cut-off answers left out. A condition is a \emph{measurement problem} when this rate differs from the placebo's by more
 than 0.03 per step and the interval of the difference excludes zero. We apply the same limit to comparisons with no memory. For Qwen3-4B, blocks shown in every
-step crossed it wherever we counted, because any such block changes the format of its answers (Section~\ref{sec:placebofmt}); we call such comparisons \emph{format-confounded}.
+step crossed this limit wherever we counted, because any such block changes the format of its answers (Section~\ref{sec:placebofmt}). We call such comparisons \emph{format-confounded}.
 The exception is walkthroughs shown in the first five steps only: over the whole game they stayed within the limit (Appendix~\ref{app:results}).
 Appendix~\ref{app:methods} gives the full design, the exact settings, the statistical rules, a change of the format rule after one
 program had failed, and which programs share games.

@@ -1,15 +1,16 @@
 % arXiv takes at most 1920 characters of abstract; tests/test_preprint_confirm_games.py counts them with the macros filled in.
 \begin{abstract}
-Language-model agents are often given records of solved tasks as ``experience memory''. When this helps, is it because of
-what the records say, or because the prompt is longer? In the household text game ALFWorld we compare two retrieved expert
+Language-model agents are often given records of solved tasks as ``experience memory''. When the records help, is it because of
+what they say, or because the prompt is longer? In the household text game ALFWorld we compare two retrieved expert
 walkthroughs with no memory and with a placebo: content-free text of the same length in the same place. The claims of both main
 tests were public before the first game. The walkthroughs beat the placebo on every model tested. On \ev{ConfFour/n} new games
 they raised the share of plays won within 20 steps from \ev{ConfFour/rate20/placebo}\% to \ev{ConfFour/rate20/rt}\% for Qwen3-4B, from
 \ev{ConfNine/rate20/placebo}\% to \ev{ConfNine/rate20/rt}\% for Qwen3.5-9B and from \ev{ConfLlama/rate20/placebo}\% to \ev{ConfLlama/rate20/rt}\% for
-Llama-3.1-8B. On \ev{UnsFour/n} further games, in only four rooms that the memory bank does not contain, both Qwen models gained as well.
+Llama-3.1-8B. On \ev{UnsFour/n} further games, in only four rooms that the memory bank does not contain, both Qwen models again won more
+with walkthroughs than with either baseline.
 The gain may come from knowledge of the task or from examples of how commands are written; the tests do not separate the two. How
-large it looks depends on two choices. The first is the step limit: on both Qwen models the lead over no memory shrank when the
-agent had 50 steps instead of 20, so part of the gain is speed. The second is the baseline: the placebo cost Llama some wins, and
+large the gain looks depends on two choices. The first is the step limit: on both Qwen models the lead over no memory shrank with 50 steps
+instead of 20, so part of the gain is speed. The second is the baseline: the placebo cost Llama some wins, and
 it changed the format of Qwen3-4B's answers, which confounds that model's comparisons with no memory. Studies of agent memory should
 report no memory and a length-matched placebo side by side, count malformed answers in both, and use more than one step limit.
 Data and the script that builds this report are public.

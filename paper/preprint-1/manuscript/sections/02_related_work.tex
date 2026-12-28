@@ -2,7 +2,7 @@
 \label{sec:related}
 % The full overview is in 15_related_in_full.tex. Entries were verified on 2026-12-09 and 2026-12-19; see registers/literature_review.md.
 
-\paragraph{Experience memory for agents.} Showing an agent solved episodes is established practice in ALFWorld
+\paragraph{Experience memory for agents.} Showing an agent solved episodes has been established practice in ALFWorld
 \citep{shridhar2021alfworld} since ReAct \citep{yao2023react}. Later systems retrieve whole trajectories
 \citep{zheng2024synapse,zhao2024expel}, retrieve experience per state or step \citep{kagaya2024rap,zhou2024trad,adamem2026},
 or store reflections, skills and lessons \citep{shinn2023reflexion,wang2024voyager,ouyang2026reasoningbank}. The benefit depends on how similar the
@@ -15,14 +15,14 @@ memories with irrelevant filler of the same token count in simulated driving, an
 In ALFWorld, MemCryst used length-matched random records \citep{xu2026memcryst} and SkillRSI a placebo of the
 same length and structure as its skills \citep{yu2026skillrsi}. Length-matched controls for agent memory thus predate this
 work, and so do random examples of the same task type. We bring them together on the same games. The placebo, matched to each game, gives the lead of
-the walkthroughs at a fixed prompt length. Random walkthroughs of the same type show what a similar goal adds. Counts of malformed answers show when
+the walkthroughs at a fixed prompt length. Random walkthroughs of the same type show what a similar goal adds, and counts of malformed answers show when
 a control itself changes the measurement. The claims of the main tests were fixed in advance, on games not used before. Appendix~\ref{app:related} discusses these and further
 studies, with their numbers.
 
 \paragraph{Rules or examples.} Many systems turn trajectories into workflows, scripts or rules
 \citep{wang2025awm,fang2026memp,chen2024automanual}. The evidence on which form is better is mixed: raw trajectories were
 as good or better in some studies \citep{zhang2026faulty,wang2026antipersistence}, written procedures in others
-\citep{zhu2026uce,yuan2026rpms,allard2026erl}. In ALFWorld, ExpeL did about as well with retrieved trajectories alone as with extracted insights alone (55 and 50\%) and best with both (59\%) \citep{zhao2024expel}, and
-AutoGuide led it with written guidelines chosen by the state of the game \citep{fu2024autoguide}. Trajectories seem most useful within a task family and abstractions across
+\citep{zhu2026uce,yuan2026rpms,allard2026erl}. In ALFWorld, ExpeL did about as well with retrieved trajectories alone as with extracted insights alone (55 and 50\%) and best with both (59\%) \citep{zhao2024expel}.
+AutoGuide led it with written guidelines chosen by the state of the game \citep{fu2024autoguide}. In one study, trajectories were most useful within a task family and abstractions across
 families \citep{hu2026experiencereuse}. We test one kind of written rule, derived mechanically from the walkthroughs, so
 our result is about these cards and not about rules in general.

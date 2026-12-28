@@ -1,19 +1,18 @@
 \section{Discussion}
 \label{sec:discussion}
 
-\paragraph{Two baselines, two questions.} Walkthroughs against no memory asks what the whole block does. Walkthroughs against the placebo asks what
-its content does at the same length. The answers can differ, because a block of text is never nothing to a model. Llama gained \ev{ConfLlama/t2/diff} over the placebo and \ev{ConfLlama/t1/diff} over no memory,
-since the placebo itself cost wins. Qwen3-4B changes the format of its answers when any block stands in the prompt in every step, so its comparison with no memory mixes help with that change; its
-comparison with the placebo passes the format check in the first test, and in the second the format was not counted. With one baseline we would have reported one of these numbers and missed what stands behind it.
-We use ``content'' in a broad sense that includes how commands are written.
+\paragraph{Two baselines, two questions.} The comparison with no memory asks what the whole block does. The comparison with the placebo asks what
+its content does at the same length; ``content'' here has a broad sense that includes how commands are written. The two answers can differ, because added text can change what a model does even when it says nothing about the task. Llama gained \ev{ConfLlama/t2/diff} over the placebo and \ev{ConfLlama/t1/diff} over no memory,
+since the placebo itself cost wins. Qwen3-4B changes the format of its answers when any block stands in the prompt in every step, so its comparison with no memory mixes help with that change. Its
+comparison with the placebo passes the format check in the first test; in the second the format was not counted. With one baseline we would have reported one of these numbers and missed what stands behind it.
 
-\paragraph{What the walkthroughs may supply.} Four explanations fit parts of our data. None fits all of them.
+\paragraph{What the walkthroughs may supply.} Four explanations each fit part of our data, and none fits all of it.
 \begin{description}
   \item[How commands are written.] Haiku gets no list of commands, and even walkthroughs of other task types helped it. In single TextCraft tasks one sentence about commands with two invented
   examples was enough by the limit of the plan. But the Qwen models choose from a list of allowed actions and still gain, and in the development run walkthroughs of other types gave Qwen3-4B no more than the placebo.
-  \item[The step that the goal leaves out.] Both Qwen models gained more over the placebo when the goal did not name the cleaning, heating or cooling, and random walkthroughs of the right type gave Qwen3.5-9B most of its
+  \item[The step that the goal leaves out.] Both Qwen models gained more over the placebo when the goal did not name the cleaning, heating or cooling, and random walkthroughs of the same type gave Qwen3.5-9B most of its
   gain. But with the action named the walkthroughs still led the placebo.
-  \item[Where to look.] The lead over the procedure card sits mostly in games where a walkthrough points to a right kind of place, one sentence about usual places improved the card on both Qwen models, and
+  \item[Where to look.] The lead over the procedure card sits mostly in games where a walkthrough points to the right kind of place, one sentence about usual places improved the card on both Qwen models, and
   a wrong place drew both to it. But for gpt-6-luna the walkthroughs did more than their places alone.
   \item[A solution to copy.] In about half of the \ev{ConfFour/n} games a shown walkthrough had the same object and target, and one lead of Qwen3.5-9B is sensitive to copied games. But the lead over the placebo
   stays above zero where no walkthrough matched.
@@ -21,22 +20,22 @@ We use ``content'' in a broad sense that includes how commands are written.
 These observations come from different runs, and several were chosen after the results, so they do not divide the gain into shares. Conditions that change one of these four things at a time, in the same games, would. The most useful
 one would show how commands are written without any knowledge of the task.
 
-\paragraph{Why the step limit matters.} A short limit rewards both solving a task and solving it soon. On the \ev{ConfFour/n} games the lead over no memory was smaller with 50 steps than with 20 on all three models, though for Llama a decrease is not shown. gpt-6-luna shows the extreme case: within 50 steps it wins almost everything without memory, so little is left to gain but speed. In another study a memory's lead grew with more steps (Appendix~\ref{app:discussion}), so the direction is not a law.
+\paragraph{Why the step limit matters.} A short limit rewards both solving a task and solving it soon. On the \ev{ConfFour/n} games the lead over no memory was smaller with 50 steps than with 20 on all three models, though for Llama a decrease is not shown. The extreme case is gpt-6-luna: within 50 steps it wins almost every game without memory, so little is left to gain but speed. In another study a memory's lead grew with more steps (Appendix~\ref{app:discussion}), so a lead need not shrink when the limit is longer.
 A gain at 20 steps should not be read as the same gain in what the agent can solve.
 
 \paragraph{When a short text can replace examples.} The card did not replace the walkthroughs within 20 steps, while in single TextCraft tasks a hint was enough. One possible reason is what each game leaves
 unsaid: TextCraft lists every recipe, but an ALFWorld goal does not say where the object is, and the card did not say it either. With one sentence about usual places the card was enough for Qwen3-4B by the limit of that plan (a loss of at
 most 8 points); for Qwen3.5-9B this is open. No single program tests this explanation, and the two results may
 differ less than they seem. The TextCraft test allows 50 steps, and within 50 steps Qwen3-4B's lead over the card is not established in ALFWorld either. The hint, whose limit was a loss of less than 5 points, was also
-written from errors on tasks that are 300 of the 508 in its test. Procedures written by a language model did very well elsewhere
+written from errors on 300 of the 508 tasks in its test. Procedures written by a language model did very well elsewhere
 \citep{zhu2026uce}, so our result is about these cards, not about rules in general. Appendix~\ref{app:discussion} compares
 these points with other studies.
 
 \paragraph{For builders of agent memory.} Our runs suggest four habits, each limited to the models and games above.
 \begin{enumerate}
-  \item \emph{Try the cheap rival first.} A sentence about commands or usual places may give much of what stored episodes give.
-  \item \emph{Measure retrieval apart from memory.} Random examples of the right type gave Qwen3.5-9B most of its gain, so its gain over no memory says little about the search. How much a similar goal adds differed between models that also differ in generation, precision
-  and family, so this is no statement about size. For Haiku it is not established in ALFWorld, but it is in both compound TextCraft runs.
+  \item \emph{Try the cheap rival first.} For Qwen3-4B a hint about commands in single TextCraft tasks, and a card with a sentence about usual places in ALFWorld, were enough by the limits of their plans.
+  \item \emph{Measure retrieval apart from memory.} Random walkthroughs of the same type gave Qwen3.5-9B most of its gain, so its gain over no memory says little about the search. How much a similar goal adds differed between models that also differ in generation, precision
+  and family, so this is no statement about model size. For Haiku a gain from a similar goal is not established in ALFWorld, but a gain from a similar target is established in both compound TextCraft runs.
   \item \emph{Treat old facts as a risk.} Both Qwen models followed walkthroughs to a wrong place, and one of them lost wins by it.
   \item \emph{Write what to do and when it applies.} Notes did better with advice than with the mistake alone, and better still when they said when the lesson applies. The same words may cost wins where the lesson does not fit. We wrote these notes; whether
   agents can write such notes from their own errors is open.
@@ -70,13 +69,13 @@ Appendix~\ref{app:limits} has the full list with the numbers. These limits matte
   program had failed, and most protocols were registered only inside the laboratory. The whole series has no joint error guarantee.
   \item \textbf{The new games overlap with the bank.} \ev{Conf/bankrooms/games} of the \ev{ConfFour/n} games lie in rooms that the bank also contains, and
   in about half a shown walkthrough had the same object and target. The second test has new rooms, but only \ev{UnsFour/rooms}, and
-  its \ev{UnsFour/n} games have been used twice. In addition, \ev{Conf/baddemos/n} of the \ev{Conf/baddemos/bank} walkthroughs in the bank end without the final move. Without the
+  its \ev{UnsFour/n} games were used again later, for the test of places with gpt-6-luna. In addition, \ev{Conf/baddemos/n} of the \ev{Conf/baddemos/bank} walkthroughs in the bank end without the final move. Without the
   games that saw them, and without those whose object starts in two places, no difference in the Qwen confirmations changes its sign, but some shrink. We did
   not check the earlier runs that used this bank.
   \item \textbf{Few models, environments and rules.} We used one retrieval rule and did not compare with published memory systems under the same
-  conditions. The gain depends on how the goal is phrased (Section~\ref{sec:which}), and we tested two wordings on two models. The procedure cards are one kind of rule. Except in the second main test, they were tried on the same 300 games, as were the changed places,
-  and the splits by a right place are not randomised, so they do not show why walkthroughs help. In TextCraft, units share targets, the difficulty was set by a pilot to leave room for a gain, and the hint was written from
-  this model's own errors. An older run with the same kind of placebo in a tool-use benchmark (K1) decided nothing (Appendix~\ref{app:inventory}).
+  conditions. In cleaning, heating and cooling games the gain depends on how the goal is phrased (Section~\ref{sec:which}); we tested two wordings on two models. The procedure cards are one kind of rule. Except in the second main test, they were tried on the same 300 games, as were the changed places.
+  The splits by a right place are not randomised, so they do not show why walkthroughs help. In TextCraft, units share targets, the difficulty was set by a pilot to leave room for a gain, and the hint was written from
+  Qwen3-4B's own errors. An older run with the same kind of placebo in a tool-use benchmark (K1) decided nothing (Appendix~\ref{app:inventory}).
   \item \textbf{The placebo is not inert} (Section~\ref{sec:placebo}). It changes the format of Qwen3-4B's answers, and for Haiku it is
   longer than the walkthroughs (about \ev{HardA/placebolength/pct}\% in ALFWorld). How the format change lowers the number of wins is inferred from counts, not tested by a condition.
   \item \textbf{The short notes were ours.} We wrote every note, five of the six tests used Qwen3-4B only, and the tests share many games (Table~\ref{tab:notes}). The notes fitted their games, except in the heating and plain games of two tests.
@@ -87,9 +86,9 @@ Appendix~\ref{app:limits} has the full list with the numbers. These limits matte
 
 \section{Conclusion}
 \label{sec:conclusion}
-Two retrieved walkthroughs helped agents more than filler of the same length did, on games that no study of ours had played, some of them in four rooms outside the memory bank, and with claims fixed in advance. So added length does not explain what
-they gain, although the tests leave open how much comes from knowledge of the task and how much from examples of how commands are written. The size of the gain is not one number. For Llama it was
-\ev{ConfLlama/t2/diff} over filler and \ev{ConfLlama/t1/diff} over no memory, because filler cost this model wins. On both Qwen models it was smaller with 50 steps than with 20, so a part of it is speed. And in the first test random
-walkthroughs of the right type gave one model most of its gain and the other two much less, though in the new rooms no such difference is shown. A study that reports one baseline at one step limit would have missed all of this. We therefore recommend no memory and a
+Two retrieved walkthroughs helped agents more than filler of the same length did. The games were ones that no study of ours had played, some of them in four rooms outside the memory bank, and the claims were fixed in advance. So added length does not explain the
+gain, although the tests leave open how much comes from knowledge of the task and how much from examples of how commands are written. The size of the gain is not one number. For Llama it was
+\ev{ConfLlama/t2/diff} over filler and \ev{ConfLlama/t1/diff} over no memory, because filler cost this model wins. On both Qwen models it was smaller with 50 steps than with 20, so a part of it is speed. In the first test, random
+walkthroughs of the same type gave one model most of its gain and the other two much less, though in the new rooms no such difference is shown. A study that reports one baseline at one step limit would have missed most of this. We therefore recommend no memory and a
 length-matched placebo side by side, more than one step limit, a count of malformed answers in every condition, and a short written rule as a rival to
 the memory. Whether the result holds in more rooms, in other environments and with memories that agents build for themselves is open.
