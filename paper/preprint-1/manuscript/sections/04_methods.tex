@@ -13,7 +13,7 @@ from the same memory bank.}
 \paragraph{Games and win rates.} ALFWorld \citep{shridhar2021alfworld} is a text version of household tasks of six types: put an object
 somewhere, put two objects somewhere, look at an object under a lamp, and clean, heat or cool an object before putting it
 away. The agent reads what it sees and types a command. We count a game as won within 20 steps or within the whole game of 50 steps. Both main tests have planned claims at both limits. Of the other runs, the earlier ones with
-Qwen3-4B and several later tests (among them goal wording, failure note and first steps) judge the 50-step count, most others the 20-step count, because some models win most games when they have 50 steps.
+Qwen3-4B and several later tests (among them goal wording, failure note and first steps) judge the 50-step count, many others the 20-step count, because some models win most games when they have 50 steps.
 TextCraft \citep{prasad2024adapt} is a crafting game with Minecraft recipes; we use it to ask whether the result holds elsewhere.
 
 \paragraph{The two main tests.} Most earlier ALFWorld runs used the same 300 games, which we looked at many times. Our main
@@ -89,8 +89,8 @@ interval contains zero and stays within $\pm 0.12$. This margin is wide: it does
 reported here.
 
 \paragraph{The other runs.} We treat all other runs as supporting evidence. Three names return often: the \emph{development run} (V5B, Qwen3-4B, \ev{VfiveB/n} games, stopped early), the \emph{300-game run} (V6, Qwen3-4B) and the \emph{Haiku run} on the same 300 games.
-Most of these runs play each game once per condition, and some lack one of the controls. Of the runs with walkthroughs, \rec{430},
-\rec{502} and the ScienceWorld run have no placebo, and \rec{409} has no condition without memory. Most protocols were registered only inside the laboratory, with its own time
+Many of these runs play each game once per condition, and some lack one of the controls. Of the runs with walkthroughs, \rec{430},
+\rec{502} and the ScienceWorld run have no placebo, \rec{409} has no condition without memory, and the small test \rec{448} has neither. Most protocols were registered only inside the laboratory, with its own time
 stamps. The plans of the tests of places, relevance, place or procedure, first steps, goal wording, short notes and the command hint were public before their runs.
 Three programs failed their own checks and are used for no claim
 (Section~\ref{sec:failures}). Splits by task type or by a property of

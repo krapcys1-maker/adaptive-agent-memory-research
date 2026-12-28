@@ -137,7 +137,7 @@ def main_result(be, extra, plt):
         for s in ("top", "right", "left"):
             ax.spines[s].set_visible(False)
         ax.tick_params(axis="y", length=0)
-        ax.set_xlabel("difference in the share of games won", fontsize=7.5)
+        ax.set_xlabel("difference in the share of plays won", fontsize=7.5)
     axes[0].set_yticks(range(len(rows)))
     axes[0].set_yticklabels([r[0] for r in rows][::-1], fontsize=7)
     handles = [plt.Line2D([], [], color=c, marker=k, ms=5, lw=1.6, mec="white", mew=0.7, label=n) for n, c, k in MODELS.values()]

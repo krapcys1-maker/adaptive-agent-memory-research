@@ -22,9 +22,9 @@ direction. Program names are shortened as in Figure~\ref{fig:forest}.}
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_forest.pdf}
-\caption{Memory $-$ placebo and memory $-$ none per program. Markers with error bars: 95\% Wald intervals,
+\caption{Memory $-$ placebo and memory $-$ none per program; for SELFBANK-V1 the memory is the agent's own bank. Markers with error bars: 95\% Wald intervals,
 unadjusted. Light wide bands: the laboratory's intervals at each program's own cutoff (the critical value of the
-stopping look for V5B and V6, Bonferroni over the program's treatment arms elsewhere).
+stopping look for V5B and V6, Bonferroni over the program's treatment arms elsewhere); for TextCraft they are unit-level intervals, and Table~\ref{tab:cluster} has the registered ones, clustered by target.
 For V5B and V6, the unadjusted memory $-$ none intervals exclude zero, but the intervals adjusted for the stopping
 looks include zero; the registered secondary contrasts are therefore inconclusive. Dotted line: SESOI $0.12$. Hollow markers: programs the laboratory flagged as measurement problems.}
 \label{fig:forest}
@@ -82,7 +82,7 @@ without a tag were more frequent with walkthroughs than without memory, by \ev{C
 \subsection{Confirmation on 285 other games, both Qwen models}
 \label{app:confirm}
 \textbf{On \ev{ConfFour/n} games that no earlier study of ours had played, all four planned claims were confirmed on both
-Qwen models.} Most ALFWorld results in this report come from the same 300 games, which we looked at many times. \rec{456}
+Qwen models.} Most of our ALFWorld results until then came from the same 300 games, which we had looked at many times. \rec{456}
 therefore fixed, before the first game, a list of \ev{ConfFour/n} other \texttt{train} games in \ev{ConfFour/rooms} rooms,
 the walkthroughs to be shown, three samples per game and arm, the analysis and four claims with one shared 5\% error. The
 maintainer ran Qwen3-4B and Qwen3.5-9B, and each model is judged alone (Table~\ref{tab:confirm}; wins in
@@ -221,7 +221,7 @@ Qwen3.5-9B each arm had fewer than ten answers without a tag that were not cut o
 \begin{adjustbox}{max width=\textwidth}\input{generated/tab_confirm_format.tex}\end{adjustbox}
 \end{table}
 
-\paragraph{The same games with a third model family.} \textbf{A contributor ran the \ev{ConfLlama/n} games with
+\paragraph{The same games with another model family.} \textbf{A contributor ran the \ev{ConfLlama/n} games with
 Llama-3.1-8B-Instruct, and all four claims held again.} @Hoyant-Su ran the games, similar walkthroughs, samples and analysis of
 \rec{456} on two RTX 4090 cards, \ev{ConfLlama/episodes} episodes (\rec{463}, \rec{494}, \rec{506}). The filler was matched in length under
 this model's tokenizer, and for the same reason the random walkthroughs were drawn again in \ev{ConfLlama/redrawn} of the games. Unlike the two Qwen runs, this run came after the Qwen results were
@@ -379,7 +379,7 @@ more is open.} A walkthrough names places (where its object was found) and shows
 order, written how). This run asks which of the two helps. Its plan was fixed before the first episode (\rec{504},
 \rec{507}). It played the games of Appendix~\ref{app:unseen} with gpt-6-luna (OpenAI API, reasoning effort low), three
 samples per game, in six conditions: \arm{none}; \arm{placebo}; the two similar walkthroughs (\arm{full}); the same
-walkthroughs with every place hidden (\arm{masked}); the same walkthroughs with the places replaced by wrong ones
+walkthroughs with the place where the object was found hidden (\arm{masked}); the same with that place replaced by a wrong one
 (\arm{stale}); and their places alone, padded (\arm{places\_only}). A seventh condition, added to the plan
 while the other six were being played, before any of their results was read and before its own first episode, keeps the layout of the walkthroughs and empties every word.
 
@@ -500,7 +500,7 @@ event kept, \ev{Dated/old/lesson}\% (\ev{Dated/old/ls/diff}, \ev{Dated/old/ls/ci
 \ev{Dated/old/cool/deleted}\% without it, described). In cleaning the model won \ev{Dated/old/clean/lesson}\% with the event alone and \ev{Dated/old/clean/history}\% with the whole history, so there the advice did not help; in the cooling games alone the comparison of the event with the whole history is open.
 \emph{Limits.} One small model, one environment, notes written by us; the advice always fitted the game. The advice names the step and the device, so the run does not say whether the memory of a lost game helped or the instruction alone. The plans of the first two runs were not public before them, those of the third and the fourth were (\rec{537}, \rec{543}).
 The first three use the same games, and all games of the fourth had been played in the failure-note run described next, so none is a confirmation. We did not test a memory with many old events. An AI model that did not write the analysis audited
-the first three packages; another one read the fourth but could not run its code [C43].
+the first three packages; another one read the fourth but could not run its code, and a model of another family later audited it [C43].
 
 \begin{table}[htbp]
 \centering\small
@@ -598,7 +598,7 @@ The lesson always stood right next to the note on where the wanted object is. In
 
 \paragraph{What in the condition of a lesson helps.} \textbf{The gain from the condition came back. The added length explains a part of it, words close to the task more; in the heating games a cost is possible.}
 The lesson-condition run (plan \rec{571}, changed before the first play by \rec{573}; result \rec{595}) gave Qwen3-4B the cleaning and heating games of the lesson-misfit run again, with the same lists of notes, but without the \ev{Misfit/plates/n} games about a plate: \ev{Cond/clean/n} cleaning games with two plays per version and \ev{Cond/heat/n} heating games with six (at most 20 steps, \ev{Cond/plays} plays).
-Only the opening before the lesson differs: ``when the task asks for a clean object,'' (the condition), ``some tasks ask you for a clean object:'' (the words of the task), ``when the task at hand depends on it,'' (a general condition), ``this is what was written down that day:'' (only longer), or none. The last three openings have the same number of words and tokens.
+Only the opening before the lesson differs: ``when the task asks for a clean object,'' (the condition), ``some tasks ask you for a clean object:'' (the words of the task), ``when the task at hand depends on it,'' (a general condition), ``this is what was written down that day:'' (only longer), or none. All four openings have eight words and nine tokens.
 In the cleaning games the model won \ev{Cond/clean/condition}\%, \ev{Cond/clean/words}\%, \ev{Cond/clean/general}\%, \ev{Cond/clean/longer}\% and \ev{Cond/clean/lesson}\% in this order. In the heating games the version with the condition won \ev{Cond/heat/condition}\% and the neutral sentence without a lesson \ev{Cond/heat/control}\%.
 Five comparisons were planned (99\%, the wider of games independent and grouped by room). In the cleaning games the condition beat the lesson alone (\ev{Cond/clean/condition-lesson/diff}, \ev{Cond/clean/condition-lesson/ci}), the opening that is only longer beat it too (\ev{Cond/clean/longer-lesson/diff}, \ev{Cond/clean/longer-lesson/ci}), and the words of the task beat the opening that is only longer (\ev{Cond/clean/words-longer/diff}, \ev{Cond/clean/words-longer/ci}). Whether the general condition beats it is open (\ev{Cond/clean/general-longer/diff}, \ev{Cond/clean/general-longer/ci}).
 In the heating games the condition made no large difference (\ev{Cond/heat/condition-control/diff}, \ev{Cond/heat/condition-control/ci}): by the plan the interval contains zero and stays within $\pm 0.15$. Described at 95\%, the condition won \ev{Cond/clean/condition-longer/diff} (\ev{Cond/clean/condition-longer/ci}) more than the opening that is only longer and \ev{Cond/clean/condition-words/diff} (\ev{Cond/clean/condition-words/ci}) more than the words of the task.
@@ -668,7 +668,7 @@ $-$ placebo \ev{WtwoQ/experience_memory-placebo/diff} (\ev{WtwoQ/experience_memo
 margin) [C7]. The pool was the remainder (\ev{Wtwo/mix}), its composition
 was known when V6 was designed, and the laboratory registered before the data a hypothesis (H2) predicting
 equivalence because the pool lacks heating, cooling and lamp-inspection games and has few cleaning games; H2 was
-supported (Table~\ref{tab:findings}). The per-type estimates match V6: cleaning \ev{Wtwo/match/clean/w2} in W2 against
+supported (Table~\ref{tab:findings}). The per-type estimate is close to V6 for cleaning and differs by about 0.08 for the other two types: cleaning \ev{Wtwo/match/clean/w2} in W2 against
 \ev{Wtwo/match/clean/v6} in V6, two-object \ev{Wtwo/match/two/w2} against \ev{Wtwo/match/two/v6}, simple
 \ev{Wtwo/match/simple/w2} against \ev{Wtwo/match/simple/v6}. Re-weighting V6's per-type effects to W2's proportions
 predicts \ev{Wtwo/v6weighted/diff} (\ev{Wtwo/v6weighted/ci}); the observed \ev{WtwoQ/experience_memory-placebo/diff}

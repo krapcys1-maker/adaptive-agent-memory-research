@@ -33,7 +33,7 @@ re-weighting, D8 comparisons) are exploratory.
   expert bank, and does a single task-type rule match the walkthroughs? Registered for Claude Haiku 5.5 as RULE-V2
   (arm $-$ arm contrasts) and SELFBANK-V1 (own and expert bank against the placebo); for Qwen3-4B there is a repeat of
   RULE-V2, whose plan was not registered publicly, and exploratory across-run evidence (D8); for Qwen3.5-9B there is a
-  repeat by a co-author: one seed suggested the questions, and two more seeds tested them under plans that were public before the runs (\rec{359}, \rec{403}). Seeds 1 and 2 of the
+  repeat by a co-author: one seed suggested the questions, and two more seeds tested them under a plan that was public before the runs (\rec{403}); the first seed had its own public plan (\rec{359}). Seeds 1 and 2 of the
   Qwen3-4B repeat follow the public plan of \rec{403}. All are in
   Section~\ref{sec:pending}. In TextCraft, for Qwen3-4B, SYNTAX-V1 compares two retrieved solved games with one sentence
   about commands and two invented examples; its plan was public before the run (\rec{427}; Section~\ref{sec:results}, RQ5).
@@ -131,10 +131,10 @@ All memory arms share one wrapper (the AdaMEM retrieval block) and differ only i
   arm, was independently re-checked on CPU by a contributor \rec{280}) called through its API with the same bank and rule; in Haiku~A its block equalled the
   \arm{retrieved\_task} block byte for byte in every game (a pre-registered contract of that arm), so the two arms
   form an A/A comparison.
-  \item[Content controls] \arm{mismatched\_type}: two walkthroughs of other task types, the least goal-similar ones,
-  length-matched (mean goal similarity \ev{VfiveB/similarity/mismatched_type} in V5B, against
+  \item[Content controls] \arm{mismatched\_type}: two walkthroughs of other task types: from the quarter least similar in goal (the half, if no pair fits), the pair
+  closest in length to the \arm{retrieved\_task} block (mean goal similarity \ev{VfiveB/similarity/mismatched_type} in V5B, against
   \ev{VfiveB/similarity/retrieved_task} for \arm{retrieved\_task});
-  because it always picks the least similar items, a few walkthroughs recur often.
+  because it draws only from the least similar items, a few walkthroughs recur often.
   \arm{mismatched\_target} (TextCraft): two walkthroughs whose crafting trees share no item with the unit.
   \arm{retrieved\_steps}/\arm{retrieved\_plan} (V6): the same walkthroughs reduced to actions or to an abstract plan.
   An actions-only item keeps the walkthrough's goal line and its numbered actions and drops the observations. Both
@@ -235,7 +235,7 @@ designed iteratively on related game pools. A \emph{replication} repeats an earl
 new games: V6, whose \arm{retrieved\_task} arm was registered as the V5B replication on fresh games. An
 \emph{acceptance} test checks a released artefact (W2). \emph{Extensions} ask the question under a different model,
 instrument or environment (the Haiku programs and COMPOUND-V1B). The laboratory itself rates every finding in every
-package as developmental. No laboratory program is confirmatory in the strict sense: protocols are registered inside the
+package as developmental, except those of the instrument check K0P, which it rates as descriptive. No laboratory program is confirmatory in the strict sense: protocols are registered inside the
 laboratory, not with an external registry. The runs of \rec{403} and \rec{456} come closer, because their tests were public
 before the first game: \rec{403} repeats two findings with new seeds on the same games, and \rec{456} tests four claims on
 other games. We call \rec{456} a \emph{confirmation} in this sense only: it ran in our own project and it uses rooms of the

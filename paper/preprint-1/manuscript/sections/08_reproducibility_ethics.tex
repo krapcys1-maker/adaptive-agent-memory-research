@@ -2,8 +2,8 @@
 \label{sec:repro}
 Every program has a public package that holds its results and one row per game and condition; almost all packages also hold the protocol and a script that checks them. One script,
 \repo{paper/preprint-1/scripts/build_evidence.py}, builds the numbers, tables and figures of this paper from public files, including those of the runs that failed. It stops if a
-number that it checks against the published one differs. Instructions are in \repo{paper/preprint-1/REPRODUCE.md}. Tags such as [C7], mostly in the appendices, name entries of \repo{paper/preprint-1/registers/claims_evidence.md}, which links every
-claim to its source; [R506] links to the public record with that number.
+number that it checks against the published one differs. Instructions are in \repo{paper/preprint-1/REPRODUCE.md}. Tags such as [C7], mostly in the appendices, name entries of \repo{paper/preprint-1/registers/claims_evidence.md}, which links the
+main claims to their sources; [R506] links to the public record with that number.
 
 Three things need care. First, some intervals are copied from the packages or repeated only approximately, and some checks of the source files used private records; the appendix lists these exceptions.
 Second, the raw model outputs of the laboratory's programs are private. Third, repeating an experiment, unlike repeating its analysis, needs the games and the models. This is possible for the runs whose code, games and memory bank are public, among them both
@@ -28,7 +28,7 @@ used, with their consent (Section~\ref{sec:credit}).
   coordinator posts appear under the maintainer's account after passing the bot's gate. A Codex agent drafted the
   scope proposal for this report \rec{274}.
   \item \textbf{This manuscript.} This draft, its build script and its registers were prepared by Claude Opus 5.5 at the
-  maintainer's request, from the public repository; every empirical statement is linked to a repository source in
+  maintainer's request, from the public repository; its main empirical claims are linked to repository sources in
   \texttt{registers/claims\_evidence.md}. The contributor audit, the proposed CRediT roles and the invitations to co-authors were also drafted by Claude
   Opus 5.5. The draft was then criticised by six reviewer roles (statistics, novelty, methodology, experiments,
   authorship, reproducibility), each an instance of the same model given only the repository; their objections and our

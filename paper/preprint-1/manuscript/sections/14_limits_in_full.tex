@@ -5,7 +5,7 @@ Section~\ref{sec:limitations} names the main limits. This is the full list.
 \begin{enumerate}
   \item \textbf{Two confirmations, both from our own project.} Protocols are pre-registered inside the laboratory, by
   language-model roles, with internal timestamps and hashes, not in an external registry. V5B and V6 were designed after
-  V3/V4 on related pools. The laboratory rates all its findings as developmental. The exceptions are the two
+  V3/V4 on related pools. The laboratory rates all findings of its memory tests as developmental. The exceptions are the two
   confirmations, on \ev{ConfFour/n} \texttt{train} games (Appendix~\ref{app:confirm}) and on \ev{UnsFour/n} held-out
   \texttt{valid\_unseen} games (Appendix~\ref{app:unseen}), whose claims were public before the first game. The maintainer
   ran both, on both models, in our own project, with the same memory bank. The first has limits of its own.
@@ -28,7 +28,7 @@ Section~\ref{sec:limitations} names the main limits. This is the full list.
   and the four differences are \ev{ConfFour/baddemos/diffs} (Qwen3-4B) and \ev{ConfNine/baddemos/diffs} (Qwen3.5-9B; 95\%, computed after the results). For Llama, by the same rule, \ev{ConfLlama/baddemos/left} games are left and they are \ev{ConfLlama/baddemos/diffs}. The \texttt{valid\_unseen} run used the same bank: \ev{Uns/baddemos/games} of its \ev{UnsFour/n} games were
   shown such a walkthrough and \ev{Uns/twoplaces} have their object in two places. Without both, \ev{Uns/baddemos/left}
   games are left and the five differences are \ev{UnsFour/baddemos/diffs} (Qwen3-4B) and \ev{UnsNine/baddemos/diffs}
-  (Qwen3.5-9B; 95\%, computed after the results, in the order of Table~\ref{tab:unseen}); no sign changes, but the leads are smaller: over the placebo within 20 steps by about four points with each model, and that of Qwen3.5-9B over
+  (Qwen3.5-9B; 95\%, computed after the results, in the order of Table~\ref{tab:unseen}); no sign changes, but the leads over no memory and over the placebo are smaller: over the placebo within 20 steps by about four points with each model, and that of Qwen3.5-9B over
   no memory within 50 steps by six or seven (from \ev{UnsNine/c4/diff} to \ev{UnsNine/baddemos/c4/diff}). We did not check the effect
   on the earlier runs that used this bank.
   \item \textbf{Generalisation.} The results cover two environments, one open model (Qwen3-4B) in most programs and a second one
@@ -80,7 +80,7 @@ Section~\ref{sec:limitations} names the main limits. This is the full list.
   \item \textbf{Content controls.} The retrieved and the other-type walkthroughs differ in goal similarity as well as
   in task type, so their contrast does not isolate type. With
   an equivalence margin of 0.12, close to the gains over the placebo in V6 and Haiku~A, ``equivalent''
-  cannot exclude effects nearly as large; the wrong-type control picks the least similar walkthroughs and
+  cannot exclude effects nearly as large; the wrong-type control picks from the least similar walkthroughs and
   repeats a few of them often, so it confounds relevance with exposure; and the generic share of Haiku's gain is
   estimated imprecisely.
   \item \textbf{Rule versus demonstration.} For Claude Haiku 5.5 the registered within-run test (RULE-V2) covers one
@@ -147,7 +147,7 @@ Section~\ref{sec:limitations} names the main limits. This is the full list.
   specific to it. COMPOUND-V1B and RT-SWAP-V1 use the two sides of one pool of goals, with their roles reversed, each with one seed. In RT-SWAP-V1
   a bank walkthrough contained a test target's full solution in \ev{TCS/leak/n} of \ev{TCS/n} units; without those
   units both registered lower bounds stay above zero, but the label is \emph{\ev{TCS/clnoleak/label}} instead of
-  \emph{\ev{TCS/cl/label}}. All TextCraft programs of this report except SYNTAX-V1 and one arm of the message test below used a vague message: for the
+  \emph{\ev{TCS/cl/label}}. All TextCraft programs of this report except SYNTAX-V1 and the clear-message half of the test below used a vague message: for the
   right ingredients in wrong amounts the game answered that it could not find a valid recipe, although the recipe stood
   in the prompt. In a later test with Qwen3-4B (\rec{452}, Section~\ref{sec:results}) a clearer message raised every
   condition tested, and the walkthroughs still led the filler and no memory. Its effect on the two Haiku programs was
