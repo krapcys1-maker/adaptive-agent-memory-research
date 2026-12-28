@@ -87,7 +87,7 @@ def shares(be, extra):
     out = [HEAD, r"\begin{tabular}{@{}lrrrrr@{}}", r"\toprule",
            r" & \multicolumn{3}{c}{285 new games} & \multicolumn{2}{c}{134 games in new rooms} \\",
            r"\cmidrule(lr){2-4}\cmidrule(l){5-6}",
-           r"Games won (\%) & Qwen3-4B & Qwen3.5-9B & Llama-3.1-8B & Qwen3-4B & Qwen3.5-9B \\"]
+           r"Plays won (\%) & Qwen3-4B & Qwen3.5-9B & Llama-3.1-8B & Qwen3-4B & Qwen3.5-9B \\"]
     for lim in (20, 50):
         out += [r"\midrule", rf"\multicolumn{{6}}{{@{{}}l}}{{\emph{{within {lim} steps}}}} \\"]
         for arm, name in (("none", "no memory"), ("placebo", "placebo"), ("rule", "procedure card"),

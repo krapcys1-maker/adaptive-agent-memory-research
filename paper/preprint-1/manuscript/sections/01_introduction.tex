@@ -2,8 +2,8 @@
 \label{sec:intro}
 
 Suppose an agent in a text game has to put a cooled apple in a microwave. It finds the apple, but what should it do next? We
-show it how two similar tasks were solved: where the apple was, and that the command \texttt{cool apple 1 with fridge 1} came before the
-microwave. If the agent now wins more often, how much of the gain comes from what the two records say, and how much would any text of that length have given?
+show it how two similar tasks were solved: where the apple was, and that the agent used the command \texttt{cool apple 1 with fridge 1} before
+going to the microwave. If the agent now wins more often, how much of the gain comes from what the two records say, and how much would any text of that length have given?
 
 Many systems give agents such records of earlier episodes: full trajectories, distilled
 insights, workflows or rules
@@ -19,7 +19,7 @@ learning has long used inputs without content to measure a model's bias \citep{z
 We therefore let the same agent play the same games in three ways: with two expert walkthroughs whose goals are similar to that of the game, with
 a \emph{placebo} (content-free filler of the same length in the same place), and with no memory. Comparing the walkthroughs with
 each of the other two answers a different question. Against no memory, the question is whether adding the block helps. Against the
-placebo, it is whether the content of the block helps at the same length. Only a lead over both says that the content is worth its place in the prompt. Further conditions
+placebo, it is whether the content of the block helps at the same length. A lead over both means that the walkthroughs do better than leaving the block out and better than filling the same space with text that says nothing. Further conditions
 ask \emph{which} content matters: random walkthroughs of the same task type, walkthroughs of another type, the same walkthroughs with their
 places hidden or changed, and a short written procedure for the task type (a \emph{procedure card}).
 Figure~\ref{fig:won} shows the main result and Figure~\ref{fig:design} the design.
@@ -29,17 +29,17 @@ size depends on.
 \begin{enumerate}
   \item \textbf{The walkthroughs give more than added text.} In two tests with claims fixed in public before the first game, they
   beat the placebo on every model tested: three models on \ev{ConfFour/n} new games, and two on \ev{UnsFour/n}
-  games in four rooms that the memory bank does not contain. The placebo showed no gain over no memory
+  games in four rooms that the memory bank does not contain. In these two tests the placebo showed no gain over no memory
   (Sections~\ref{sec:confirm} and~\ref{sec:unseen}).
-  \item \textbf{The size of the gain depends on the step limit.} On both Qwen models the lead over no memory shrinks when the agent has 50
-  steps instead of 20, so part of the gain is speed; for Llama-3.1-8B a decrease is not shown. On all three models a lead remains
-  at 50 steps (Section~\ref{sec:speed}).
-  \item \textbf{It also depends on the baseline.} The placebo itself cost Llama wins: for this model the walkthroughs led the placebo by
-  \ev{ConfLlama/t2/diff}, but no memory by \ev{ConfLlama/t1/diff}. For Qwen3-4B the placebo changed the format of the answers, so that model's comparisons
-  with no memory are confounded. Either baseline alone would have hidden this (Sections~\ref{sec:confirm} and~\ref{sec:placebo}).
+  \item \textbf{The size of the gain depends on the step limit.} On the \ev{ConfFour/n} games the lead over no memory was smaller within 50
+  steps than within 20 on both Qwen models, so part of the gain is speed; for Llama-3.1-8B a decrease is not shown. We made this comparison after seeing the results. On all three
+  models a lead remains at 50 steps, which was a planned claim (Section~\ref{sec:speed}).
+  \item \textbf{It also depends on the baseline.} Within 20 steps the placebo itself cost Llama wins: the walkthroughs led the placebo by
+  \ev{ConfLlama/t2/diff}, but no memory by \ev{ConfLlama/t1/diff}. For Qwen3-4B walkthroughs and filler alike changed the format of the answers. So this model's
+  comparisons with no memory are confounded; between walkthroughs and placebo the format was balanced in the first test, and in the second we did not count it. Either baseline alone would have hidden this (Sections~\ref{sec:confirm} and~\ref{sec:placebo}).
   \item \textbf{What helps was not the same on every model or goal.} On the \ev{ConfFour/n} games, within 20 steps, two \emph{random} walkthroughs of
   the same task type already gave Qwen3.5-9B most of its gain; for Qwen3-4B and Llama most of it came only with a similar goal. We compared
-  the models after seeing the results, and in the new rooms such a difference is not shown. On both Qwen models the walkthroughs helped more when
+  the models after seeing the results; the test in the new rooms had only the two Qwen models and does not show a difference between them. On both Qwen models the walkthroughs helped more when
   the goal did not name the action it needs, as in ``put a clean mug in cabinet'' (Sections~\ref{sec:confirm} and~\ref{sec:which}).
 \end{enumerate}
 
@@ -53,8 +53,8 @@ they are in Figure~\ref{fig:main}. The other conditions are in Table~\ref{tab:sh
 \end{figure}
 
 \paragraph{Can something shorter do the same?} A procedure card made from the same walkthroughs did not replace them within 20 steps on the 300 games
-of our earlier runs. Within 50 steps and in the new rooms, the evidence for a lead over the card is weaker (Sections~\ref{sec:unseen} and~\ref{sec:pending}). In single TextCraft tasks,
-where every recipe is listed, one sentence about commands with two invented examples was enough for Qwen3-4B, by the limit of that plan (Section~\ref{sec:othertasks}).
+of our earlier runs. In the new rooms the lead over the card was confirmed within 20 steps for Qwen3.5-9B only, and within 50 steps it is shown for neither model (Sections~\ref{sec:unseen} and~\ref{sec:pending}). In TextCraft tasks with one target,
+where the prompt lists every recipe, one sentence about commands with two invented examples was enough for Qwen3-4B: by the rule of that plan it lost less than 5 points against two walkthroughs (Section~\ref{sec:othertasks}).
 Separate tests of short notes about one mistake, all written by us, show that their wording matters (Section~\ref{sec:notes}).
 
 \paragraph{How the work was done.}

@@ -2,7 +2,7 @@
 \label{sec:repro}
 Every program has a public package that holds its results and one row per game and condition; almost all packages also hold the protocol and a script that checks them. One script,
 \repo{paper/preprint-1/scripts/build_evidence.py}, builds the numbers, tables and figures of this paper from public files, including those of the runs that failed. It stops if a
-number that it checks against the published one differs. Instructions are in \repo{paper/preprint-1/REPRODUCE.md}. Tags such as [C7] name entries of \repo{paper/preprint-1/registers/claims_evidence.md}, which links every
+number that it checks against the published one differs. Instructions are in \repo{paper/preprint-1/REPRODUCE.md}. Tags such as [C7], mostly in the appendices, name entries of \repo{paper/preprint-1/registers/claims_evidence.md}, which links every
 claim to its source; [R506] links to the public record with that number.
 
 Three things need care. First, some intervals are copied from the packages or repeated only approximately, and some checks of the source files used private records; the appendix lists these exceptions.
@@ -45,4 +45,4 @@ used, with their consent (Section~\ref{sec:credit}).
 
 \paragraph{Compute and cost.} Qwen3-4B programs ran on a single local GPU (see \repo{docs/research-map/VOLUNTEER_COMPUTE.md}); volunteer cells and the Qwen3.5-9B repeat ran on
 the volunteers' own hardware; the laboratory has one GPU and runs one measurement at a time. The Qwen runs of the confirmation on
-\ev{ConfFour/n} games ran on rented RTX~3090 cards, and so did the Qwen runs on the \texttt{valid\_unseen} games, \rec{533} and \rec{557}; \rec{502} ran on a rented machine with an RTX~3060; a contributor ran the Llama confirmation on two RTX~4090 cards of their own. The gpt-6-luna run of \rec{507} was a paid API run. Paid API runs used a capped budget with a per-call ledger.
+\ev{ConfFour/n} games ran on rented RTX~3090 cards, and so did the Qwen runs on the \texttt{valid\_unseen} games, \rec{533} and \rec{557}; \rec{502} ran on a rented machine with an RTX~3060; the other five tests of short notes ran on the maintainer's own RTX~3060; a contributor ran the Llama confirmation on two RTX~4090 cards of their own. The gpt-6-luna run of \rec{507} was a paid API run. Paid API runs used a capped budget with a per-call ledger.

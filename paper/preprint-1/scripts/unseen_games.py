@@ -170,6 +170,11 @@ def run(be):
     done = [one_model(be, out, key, pkg) for key, pkg in RUNS]
     (C, four, _), (_, nine, _) = done
     be.check("the unseen packages: both models played the same games", set(four[20]) == set(nine[20]), f"{len(four[20])} games")
+    # what a similar goal adds over random walkthroughs of the same type, Qwen3-4B minus Qwen3.5-9B, paired by game (95%, after the results)
+    gap = {g: {"x": four[20][g]["retrieved_task"] - four[20][g]["random_same_type"],
+               "y": nine[20][g]["retrieved_task"] - nine[20][g]["random_same_type"]} for g in four[20]}
+    mean, ci = contrast95(C, gap, "x", "y")
+    out["models/uns/rt-same/20/diff"], out["models/uns/rt-same/20/ci"] = be.f3(mean), be.ci3(ci)
     pred = json.loads((ROOT / PRED).read_text(encoding="utf-8"))
     with (ROOT / BLOCKS).open(encoding="utf-8", newline="") as f:
         pairs = list(csv.DictReader(f))

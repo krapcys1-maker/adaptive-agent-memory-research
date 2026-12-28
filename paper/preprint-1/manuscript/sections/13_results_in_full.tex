@@ -227,7 +227,7 @@ Llama-3.1-8B-Instruct, and all four claims held again.} @Hoyant-Su ran the games
 this model's tokenizer, and for the same reason the random walkthroughs were drawn again in \ev{ConfLlama/redrawn} of the games. Unlike the two Qwen runs, this run came after the Qwen results were
 known; its claims and analysis were not changed for it. Within 20 steps the similar walkthroughs beat no memory by
 \ev{ConfLlama/t1/diff} (98.75\% interval \ev{ConfLlama/t1/ci}), the placebo by \ev{ConfLlama/t2/diff}
-(\ev{ConfLlama/t2/ci}) and two random walkthroughs of the same task type by \ev{ConfLlama/t3/diff}
+(\ev{ConfLlama/t2/ci}; \ev{ConfLlama/t2/wl} games better/worse) and two random walkthroughs of the same task type by \ev{ConfLlama/t3/diff}
 (\ev{ConfLlama/t3/ci}); within the whole game of 50 steps they beat no memory by \ev{ConfLlama/t4/diff}
 (\ev{ConfLlama/t4/ci}). Of \ev{ConfLlama/plays} plays per arm, \ev{ConfLlama/won20/none} were won within 20 steps without
 memory, \ev{ConfLlama/won20/placebo} with the placebo, \ev{ConfLlama/won20/same} with random walkthroughs and
@@ -274,7 +274,8 @@ Table~\ref{tab:unseenwins}). The placebo itself was not above no memory (\ev{Uns
 \ev{UnsFour/placebo-none/20/ci} and \ev{UnsNine/placebo-none/20/diff} \ev{UnsNine/placebo-none/20/ci} within 20 steps; 95\%, described). The two models differ in the other two claims. Against random walkthroughs of the same
 task type the lead is \ev{UnsFour/c3/diff} (\ev{UnsFour/c3/ci}), confirmed, with Qwen3-4B and \ev{UnsNine/c3/diff}
 (\ev{UnsNine/c3/ci}), open, with Qwen3.5-9B; in Appendix~\ref{app:confirm} the smaller model also profited more from
-similar goals than from random ones, but both leads were confirmed. Against the type rule the lead is \ev{UnsFour/c5/diff} (\ev{UnsFour/c5/ci}), open, with Qwen3-4B and
+similar goals than from random ones, but both leads were confirmed. The lead of similar goals over random ones was larger with Qwen3-4B by \ev{models/uns/rt-same/20/diff}
+(\ev{models/uns/rt-same/20/ci}, 95\%, chosen after the results), so a difference between the models is not shown here. Against the type rule the lead is \ev{UnsFour/c5/diff} (\ev{UnsFour/c5/ci}), open, with Qwen3-4B and
 \ev{UnsNine/c5/diff} (\ev{UnsNine/c5/ci}), confirmed, with Qwen3.5-9B. Within 50 steps no lead over the rule is shown: for
 Qwen3-4B it won \ev{UnsFour/won50/rule} plays against \ev{UnsFour/won50/rt} with similar goals (\ev{UnsFour/rt-rule/50/diff},
 \ev{UnsFour/rt-rule/50/ci}, 95\%, described), and for Qwen3.5-9B the lead of similar goals over it shrinks to

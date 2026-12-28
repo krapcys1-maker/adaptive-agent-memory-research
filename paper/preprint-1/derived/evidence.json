@@ -13399,6 +13399,8 @@
   "UnsNine/c4/roommean": "+0.110",
   "UnsNine/c4/kitchenextra": "91",
   "UnsNine/c4/extra": "95",
+  "models/uns/rt-same/20/diff": "+0.062",
+  "models/uns/rt-same/20/ci": "[-0.030, +0.154]",
   "Uns/pred/needed": "44",
   "Uns/pred/other": "90",
   "Uns/pred/kitchens": "1",
