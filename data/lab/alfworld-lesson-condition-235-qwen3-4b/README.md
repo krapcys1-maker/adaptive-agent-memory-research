@@ -80,7 +80,7 @@ The planned answer is "no large difference". It hides something that we saw only
 | Heating games | Condition | Control | Difference | The same games in the last study |
 |---|---:|---:|---:|---:|
 | goal is not a fridge (99) | 48.1% | 56.9% | −8.8 [−13.1, −4.2] | −7.1 [−14.8, 0.5] |
-| goal is a fridge (28) | 22.0% | 10.1% | +11.9 [5.4, 18.5] | −7.1 [−18.3, 6.0] |
+| goal is a fridge (28) | 22.0% | 10.1% | +11.9 [5.4, 18.5] | −7.1 [−18.5, 6.0] |
 
 In the first group both studies point the same way and to about the same size, so we now think that the lesson with its condition does cost some wins there. In the second the sign turned round between the studies, and we have no explanation. Those games are odd in another way too: the agent often heats the object and then cools it in the fridge, and then it nearly always loses. We chose this split after seeing the numbers, so it needs its own test.
 
