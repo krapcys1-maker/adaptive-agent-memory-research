@@ -142,10 +142,27 @@ An agent keeps a lesson, and the next task may have nothing to do with it. We ga
 | always clean the object in the sinkbasin first | 9.7% | 42.2% | 97.9% |
 | no lesson | 0.0% | 43.2% | 100.0% |
 
-So here the lesson made no large difference to the games won where it did not fit: −0.3 points in the heating games (−8.8 to 11.1), where a loss of up to about 9 points is not ruled out. (In 20 of these games the goal says "put a hot plate in ..."; the model never took a plate and never won; without them −0.4 points, −10.6 to 11.9.) Where the object only had to be moved, the agent never took it to the sink. To say when the lesson applies helped a lot where it fits, +42.6 points (32.6 to 55.6). Why, we do not know yet.
-In the heating games the version with the condition had the lowest share of wins (6.1 points below no lesson, 95% interval −12.2 to 0.0). We had planned no verdict on that, and it needs its own test. This is one small model and one lesson, written by us.
+So here the lesson made no large difference to the games won where it did not fit: −0.3 points in the heating games (−8.8 to 11.1), where a loss of up to about 9 points is not ruled out. (In 20 of these games the goal says "put a hot plate in ..."; the model never took a plate and never won; without them −0.4 points, −10.6 to 11.9.) Where the object only had to be moved, the agent never took it to the sink. To say when the lesson applies helped a lot where it fits, +42.6 points (32.6 to 55.6). Which part of the words does it, the next section tells.
+In the heating games the version with the condition had the lowest share of wins (6.1 points below no lesson, 95% interval −12.2 to 0.0). We had planned no verdict on that; its own test is in the next section too. This is one small model and one lesson, written by us.
 
 [Lesson that does not fit](../../data/lab/alfworld-lesson-misfit-302-qwen3-4b/README.md)
+
+## What in the condition helps?
+
+The eight words "when the task asks for a clean object, ..." say when the lesson applies, use the words of the task, and make the note longer. We took these apart in the same 108 cleaning games (same model, new plays, two per game and version, plan public before the run). Each opening has eight words:
+
+| What stands before "the object only counts as clean after you clean it in the sinkbasin, even if it looks clean" | Plays won |
+| --- | ---: |
+| when the task asks for a clean object, ... | 95.4% |
+| some tasks ask you for a clean object: ... | 89.8% |
+| when the task at hand depends on it, ... | 76.4% |
+| this is what was written down that day: ... | 67.6% |
+| nothing | 51.4% |
+
+So here: begin a lesson with the words in which the task will come. "Some tasks ask you for a clean object" won 22.2 points more than the opening that says nothing about the task (12.5 to 32.4). Whether the condition in general words beats that opening is open (+8.8, −1.4 to 18.5). What decides a play is the next move: the agent won 641 of the 643 plays in which it went straight to a sink after it took the object.
+In 127 games where something has to be heated the version with the condition made no large difference (−4.2 points, −9.6 to 1.0). After the run we split these games: in the 99 that do not end at a fridge it won 8.8 points less (95% interval −13.1 to −4.2), as in the study before (−7.1), and in the other 28 it won more. So it may cost some wins where it does not fit. This is one small model and one lesson.
+
+[Condition of a lesson](../../data/lab/alfworld-lesson-condition-235-qwen3-4b/README.md)
 
 ## How far this goes
 
