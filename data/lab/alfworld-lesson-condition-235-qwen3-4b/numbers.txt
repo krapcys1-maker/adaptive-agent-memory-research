@@ -65,6 +65,9 @@ parts of the games, share of plays won with each version, 95% intervals
   heating: with_condition - control                    goal in the game: short, 52 games: 38.1 and 43.6,  -5.4 [-11.9, +0.6], higher in 16 games, lower in 23
   heating: with_condition - control                    goal: elsewhere, 99 games: 48.1 and 56.9,  -8.8 [-13.1, -4.2], higher in 19 games, lower in 48
   heating: with_condition - control                    goal: fridge, 28 games: 22.0 and 10.1, +11.9 [+5.4, +18.5], higher in 15 games, lower in 1
+  heating: with_condition - control                    goal in three parts: coffeemachine, 30 games: 33.3 and 52.2, -18.9 [-28.3, -10.0], higher in 4 games, lower in 19
+  heating: with_condition - control                    goal in three parts: fridge, 28 games: 22.0 and 10.1, +11.9 [+5.4, +18.5], higher in 15 games, lower in 1
+  heating: with_condition - control                    goal in three parts: other, 69 games: 54.6 and 58.9,  -4.3 [-9.2, +0.6], higher in 15 games, lower in 29
 left out in turn, smallest and largest difference
   cleaning: with_condition - lesson                    each room (36): +41.8 to +45.3
   cleaning: with_condition - lesson                    each kind of object (21): +41.9 to +46.0
@@ -76,6 +79,14 @@ left out in turn, smallest and largest difference
   cleaning: words_of_the_task - longer_only            each kind of object (21): +20.2 to +24.3
   heating: with_condition - control                    each room (27): -4.8 to -3.6
   heating: with_condition - control                    each kind of object (6): -5.8 to +0.2
+answers that could not be used, and lost plays
+  cleaning, lesson            2997 answers: 411 not usable, 141 cut at the length limit | 105 plays lost, 23 of them after the object was cleaned, in 21 the next action was a put at the goal that the game refused
+  cleaning, with_condition    1725 answers: 138 not usable, 39 cut at the length limit | 10 plays lost, 6 of them after the object was cleaned, in 6 the next action was a put at the goal that the game refused
+  cleaning, general_condition 2340 answers: 337 not usable, 94 cut at the length limit | 51 plays lost, 24 of them after the object was cleaned, in 21 the next action was a put at the goal that the game refused
+  cleaning, words_of_the_task 1914 answers: 218 not usable, 79 cut at the length limit | 22 plays lost, 10 of them after the object was cleaned, in 9 the next action was a put at the goal that the game refused
+  cleaning, longer_only       2593 answers: 370 not usable, 136 cut at the length limit | 70 plays lost, 25 of them after the object was cleaned, in 21 the next action was a put at the goal that the game refused
+  heating, with_condition    12005 answers: 1939 not usable, 1057 cut at the length limit | 439 plays lost, 160 of them after the object was heated, in 64 the next action was a put at the goal that the game refused
+  heating, control           11729 answers: 1673 not usable, 771 cut at the length limit | 407 plays lost, 141 of them after the object was heated, in 39 the next action was a put at the goal that the game refused
 the answer right after taking the object, and the action it led to
   cleaning, lesson            214 answers: went straight to a sink 84 (84 won), examined something 75 (23 won), has the words "counts as clean" 137 (88 won), has them and did not go straight to a sink 65 (16 won), a sentence that seems to miss an action for cleaning 155 (88 won)
   cleaning, with_condition    214 answers: went straight to a sink 180 (178 won), examined something 26 (24 won), has the words "counts as clean" 193 (187 won), has them and did not go straight to a sink 30 (25 won), a sentence that seems to miss an action for cleaning 129 (122 won)

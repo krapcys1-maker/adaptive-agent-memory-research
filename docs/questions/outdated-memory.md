@@ -159,7 +159,7 @@ The eight words "when the task asks for a clean object, ..." say when the lesson
 | this is what was written down that day: ... | 67.6% |
 | nothing | 51.4% |
 
-So here: begin a lesson with the words in which the task will come. "Some tasks ask you for a clean object" won 22.2 points more than the opening that says nothing about the task (12.5 to 32.4). Whether the condition in general words beats that opening is open (+8.8, −1.4 to 18.5). What decides a play is the next move: the agent won 641 of the 643 plays in which it went straight to a sink after it took the object.
+The two openings that speak of a clean object worked best. We cannot say whether the shared words, the hint that the rule applies or the clearer object does it. "Some tasks ask you for a clean object" won 22.2 points more than the opening that says nothing about the task (12.5 to 32.4). Whether the condition in general words beats that opening is open (+8.8, −1.4 to 18.5). The next move goes with the result: the agent won 641 of the 643 plays in which it went straight to a sink after it took the object.
 In 127 games where something has to be heated the version with the condition made no large difference (−4.2 points, −9.6 to 1.0). After the run we split these games: in the 99 that do not end at a fridge it won 8.8 points less (95% interval −13.1 to −4.2), as in the study before (−7.1), and in the other 28 it won more. So it may cost some wins where it does not fit. This is one small model and one lesson.
 
 [Condition of a lesson](../../data/lab/alfworld-lesson-condition-235-qwen3-4b/README.md)

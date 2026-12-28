@@ -126,6 +126,36 @@ def test_check_notices_a_missing_answer(data):
         check.check_records(*data[:3], data[3][1:], AGENT)
 
 
+def test_check_notices_two_texts_for_one_answer(data):
+    answers = copy.deepcopy(data[3])
+    assert check.misfit.same_answer_twice(answers) == 35
+    seen = set()
+    for a in answers:
+        k = a["task"], a["version"], a["repeat"], a["action_number"]
+        if k in seen:
+            a["answer"] = "Another text. " + a["answer"]
+            break
+        seen.add(k)
+    with pytest.raises(SystemExit, match="two texts"):
+        check.misfit.same_answer_twice(answers)
+
+
+@pytest.mark.parametrize("path, value", [(("settings", "temperature"), 0.0), (("settings", "model"), "other"), (("trial", "games"), 1), (("exit_code",), 1), (("stopped",), ["x"])])
+def test_check_notices_a_wrong_run_file(tmp_path, monkeypatch, path, value):
+    for f in PACKAGE.iterdir():
+        if f.is_file() and f.name != "run.json":
+            (tmp_path / f.name).write_bytes(f.read_bytes())
+    run = json.loads((PACKAGE / "run.json").read_text(encoding="utf-8"))
+    place = run
+    for k in path[:-1]:
+        place = place[k]
+    place[path[-1]] = value
+    (tmp_path / "run.json").write_text(json.dumps(run), encoding="utf-8")
+    monkeypatch.setattr(check, "HERE", tmp_path)
+    with pytest.raises(SystemExit, match="run.json|the trial"):
+        check.main()
+
+
 def test_the_first_put():
     play = lambda task, *steps: check.first_put({"task": f"train/{task}-Mug-None-Cabinet-1/x", "actions": [a for a, _ in steps], "replies": [o for _, o in steps]})
     do = lambda verb, tool: (f"{verb} mug 1 with {tool} 1", f"You {verb} the mug 1 using the {tool} 1.")
@@ -186,9 +216,15 @@ def test_the_parts_of_the_games(data, numbers, readme):
 
 def test_heating_games_with_and_without_a_fridge(data, numbers, readme):
     """The last column is counted from the records of the last study, for the same games."""
-    before = Counter()
+    before, last_wins = Counter(), Counter()
     for r in map(json.loads, (check.MISFIT / "records.jsonl").read_text(encoding="utf-8").splitlines()):
         before[r["task"], r["version"]] += r["won"]
+    for t, n in data[1].items():
+        if n["kind"] == "heating" and (goal := check.names(t)[1]) != "fridge":
+            last_wins[goal == "coffeemachine"] += before[t, "with_condition"] - before[t, "control"]
+    for name, label in (("coffeemachine", "of these: goal is a coffee machine (30, all with a mug)"), ("other", "of these: any other goal (69)")):
+        size, a, b, d = numbers["groups"][FIVE, f"goal in three parts: {name}"]
+        assert f"| {label} | {a:.1f}% | {b:.1f}% | {cell(d)} | {signed(last_wins[name == 'coffeemachine'] / 2 / size)} |" in readme and f"({size}" in label
     for name, label in (("elsewhere", "goal is not a fridge"), ("fridge", "goal is a fridge")):
         size, a, b, d = numbers["groups"][FIVE, f"goal: {name}"]
         chosen = [t for t, n in data[1].items() if n["kind"] == "heating" and (check.names(t)[1] == "fridge") == (name == "fridge")]
@@ -200,8 +236,8 @@ def test_heating_games_with_and_without_a_fridge(data, numbers, readme):
 
 def test_counts_in_the_readme(data, numbers, readme):
     games, notes, records, answers = data
-    assert f"Of {sum(len(r['actions']) for r in records):,} answers {sum(r['invalid_answers'] for r in records):,} held no action" in readme
-    assert f"(for {sum(a in (None, 'None') for r in records for a in r['actions']):,} of these our parser wrote " in readme and f"{sum(r['truncated_answers'] for r in records):,} were cut" in readme
+    assert f"Of {sum(len(r['actions']) for r in records):,} answers {sum(r['invalid_answers'] for r in records):,} gave us no action" in readme
+    assert f"(in {sum(a in (None, 'None') for r in records for a in r['actions']):,} of these our parser found none" in readme and f"{sum(r['truncated_answers'] for r in records):,} were cut" in readme
     odd, two = [r for r in records if r["won"] and not check.old.placed(r)], {t for t in notes if check.two_places(t, games[t])}
     assert f"In {len(odd)} wins the last action is the cleaning or heating itself. All are in {len({r['task'] for r in odd})} of the {len(two)} games" in readme and {r["task"] for r in odd} <= two and all(r["actions"][-1].split()[0] in ("clean", "heat") for r in odd)
     count = lambda m: sum(a["moment"] == m for a in answers)
@@ -216,13 +252,21 @@ def test_counts_in_the_readme(data, numbers, readme):
     straight, wins = total(lambda a: a["straight"][0]), total(lambda a: a["straight"][1])
     won = {(r["task"], r["version"], r["repeat"]) for r in records if r["won"]}
     all_wins = sum((a["task"], a["version"], a["repeat"]) in won for a in answers if a["moment"] == "after_pickup" and notes[a["task"]]["kind"] == "cleaning")
+    lost = [w for (k, _), w in numbers["wasted"].items() if k == "cleaning"]
+    assert f"Of the {sum(w['lost'] for w in lost)} lost plays, {sum(w['lost_after_step'] for w in lost)} had the object cleaned. In {sum(w['refused'] for w in lost)} of these" in readme
+    w = numbers["wasted"]["cleaning", "with_condition"]
+    assert f"in {w['refused']} of the {w['lost']} lost plays" in readme
     assert f"In {straight} plays it went straight to a sink, and {wins} of them were won. In the other {total(lambda a: a['n']) - straight} it did something else first, and {all_wins - wins} were won" in readme
     g, c = after["general_condition"], after["with_condition"]
     assert f"stand in {g['rule'][0]} of {g['n']} answers with the general condition and in {c['rule'][0]} of {c['n']} with the condition, but {g['rule'][1]} of the first and {c['rule'][1]} of the second were won" in readme
     miss = [a["no_step"][0] for a in after.values()]
     assert f"finds them in {min(miss)} to {max(miss)} of about 215 answers in every version" in readme
-    h = numbers["table"]["heating"]
-    assert f"in {h['with_condition']['sink']:.1f}% of the plays with the condition and in {h['control']['sink']:.1f}% without" in readme
+    trips = lambda v: sum(check.course(r)["needless"] for r in records if r["version"] == v and notes[r["task"]]["kind"] == "heating")
+    assert f"in {trips('with_condition')} of 762 plays with the condition and in {trips('control')} of 762 without" in readme
+    w, x = (numbers["wasted"]["heating", v] for v in ("with_condition", "control"))
+    assert f"({w['cut']:,} of {w['answers']:,}) than without ({x['cut']:,} of {x['answers']:,})" in readme
+    mistake = next(a for a in answers if a["task"].split("/")[1].endswith("Mug-None-CoffeeMachine-28") and (a["version"], a["repeat"], a["moment"]) == ("with_condition", 4, "first_put"))
+    assert "either a mistake" in readme and "either a mistake" in " ".join(mistake["answer"].split())
     quote = 'the available actions do not include "clean kettle 1 in sinkbasin" or any similar action'
     assert quote in readme and any(quote in " ".join(a["answer"].split()) for a in answers)
 
@@ -231,10 +275,12 @@ def test_the_plays_we_read(data, readme):
     plays = [json.loads(x) for x in (PACKAGE / "read-by-hand.jsonl").read_text(encoding="utf-8").splitlines()]
     key = lambda r: (r["task"], r["version"], r["repeat"])
     lost = {key(r) for r in data[2] if not r["won"] and "pick_clean" in r["task"]}
-    assert len({key(x) for x in plays}) == 18 and {key(x) for x in plays} <= lost and "We read 18 lost plays" in readme
+    assert len({key(x) for x in plays}) == 18 and {key(x) for x in plays} <= lost and "in 18 lost plays, drawn at random" in readme
     assert Counter(x["reading"] for x in plays) == {"finds no action for cleaning": 8, "takes it to be clean": 5, "looks whether it is clean": 2, "never took the object": 2, "cleaned it, then could not put it down": 1}
     took = {key(a) for a in data[3] if a["moment"] == "after_pickup"}
     assert all((key(x) in took) == (x["reading"] != "never took the object") for x in plays)
+    refused = {key(r) for r in data[2] if check.refused_put(r)}
+    assert sum(key(x) in refused for x in plays) == 7 and "Seven of the 18" in readme
     miss = {key(a) for a in data[3] if a["moment"] == "after_pickup" and check.finds_no_step(a["answer"])}
     assert all(key(x) in miss for x in plays if x["reading"] == "finds no action for cleaning")
 

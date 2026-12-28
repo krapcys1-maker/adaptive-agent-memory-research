@@ -21,6 +21,7 @@ DESCRIBED = (("cleaning", "with_condition", "longer_only"), ("cleaning", "with_c
 RULE = "counts as clean"
 NO_STEP = re.compile(r"(not|n't) (\w+ ){0,3}(include|list|have|contain|offer|provide)|\bno (\w+ ){0,3}(action|option|way)\b|not (\w+ ){0,3}(available|listed|admissible)|n't (available|listed)")
 DONE = re.compile(r"\b(taken|performed|occurred|recorded|happened|been|mention|mentioned|notes?|record)\b")
+SETTINGS = {"format_reminder": True, "max_tokens": 2048, "min_tokens": 8, "model": "Qwen/Qwen3-4B-Instruct-2507-FP8", "temperature": 0.7}
 SENTENCE = re.compile(r"(?<=[.!?:])\s|\n")
 
 
@@ -86,6 +87,13 @@ def first_put(r):
     return "never"
 
 
+def refused_put(r):
+    """The object was cleaned (or heated), and the very next action, putting it at the goal, got "Nothing happens.": the agent was still at the sink (or the microwave)."""
+    (thing, goal), verb = names(r["task"]), "clean" if "pick_clean" in r["task"] else "heat"
+    steps = list(zip(r["actions"], r["replies"]))
+    return any(re.match(rf"You {verb} the {thing} \d+ ", o) and re.match(rf"move {thing} \d+ to {goal} ", a or "") and answer == "Nothing happens." for (_, o), (a, answer) in zip(steps, steps[1:]))
+
+
 def finds_no_step(answer):
     """A rough sign that the model misses the action "clean": one sentence has "clean" or "wash", "action", and words such as "does not include" or "no action";
     sentences about what was done or noted before ("no action has been taken to clean it") do not count."""
@@ -118,14 +126,20 @@ def numbers(games, notes, records, answers):
         return {"n": len(rows), "straight": count(lambda x: x[1].startswith("go to sinkbasin ")), "looks": count(lambda x: x[1].startswith("examine ")), "rule": count(lambda x: RULE in " ".join(x[0].lower().split())),
                 "no_step": count(lambda x: finds_no_step(x[0])), "rule_not_straight": count(lambda x: RULE in " ".join(x[0].lower().split()) and not x[1].startswith("go to sinkbasin "))}
 
+    def wasted(kind, version):
+        rows = [by[t, version, p] for t in tasks[kind] for p in REPEATS[kind]]
+        lost = [r for r in rows if not r["won"]]
+        return {"answers": sum(len(r["actions"]) for r in rows), "not_usable": sum(r["invalid_answers"] for r in rows), "cut": sum(r["truncated_answers"] for r in rows),
+                "lost": len(lost), "lost_after_step": sum(course(r)["step"] for r in lost), "refused": sum(map(refused_put, lost))}
+
     one_place = {k: [t for t in tasks[k] if not two_places(t, games[t])] for k in GAMES}
     parts = {"lesson": lambda t: notes[t]["lesson"], "goal in the game": lambda t: "as an action" if " some " in notes[t]["goal_in_game"] else "short"}
     source = lambda t: "words of a lesson" if t in misfit.EARLIER["wording"] else "old memories"
     out = {"table": {k: {v: shares(k, v) for v in VERSIONS[k]} for k in GAMES}, "rooms": {k: len({room(t) for t in tasks[k]}) for k in GAMES}, "planned": {x: pair(x, won, LEVEL) for x in PLANNED}, "described": {x: pair(x, won, 0.95) for x in DESCRIBED},
            "one_place": ({k: len(v) for k, v in one_place.items()}, {x: pair(x, won, LEVEL, one_place[x[0]]) for x in PLANNED}), "placed": {x: pair(x, placed, LEVEL) for x in PLANNED},
-           "heated": pair(PLANNED[4], lambda k: first[k] == "ready", 0.95), "needless": pair(PLANNED[4], lambda k: how[k]["needless"], 0.95), "after": {(k, v): after(k, v) for k in GAMES for v in VERSIONS[k]}, "groups": {}, "without one": {}}
+           "heated": pair(PLANNED[4], lambda k: first[k] == "ready", 0.95), "needless": pair(PLANNED[4], lambda k: how[k]["needless"], 0.95), "after": {(k, v): after(k, v) for k in GAMES for v in VERSIONS[k]}, "wasted": {(k, v): wasted(k, v) for k in GAMES for v in VERSIONS[k]}, "groups": {}, "without one": {}}
     for x in PLANNED:
-        for label, of in {**parts, **({"study": source} if x[0] == "cleaning" else {"goal": lambda t: "fridge" if names(t)[1] == "fridge" else "elsewhere"})}.items():
+        for label, of in {**parts, **({"study": source} if x[0] == "cleaning" else {"goal": lambda t: "fridge" if names(t)[1] == "fridge" else "elsewhere", "goal in three parts": lambda t: g if (g := names(t)[1]) in ("coffeemachine", "fridge") else "other"})}.items():
             for g in sorted({of(t) for t in tasks[x[0]]}):
                 chosen = [t for t in tasks[x[0]] if of(t) == g]
                 out["groups"][x, f"{label}: {g}"] = (len(chosen), shares(x[0], x[1], chosen)["won"], shares(x[0], x[2], chosen)["won"], pair(x, won, 0.95, chosen))
@@ -156,6 +170,8 @@ def lines(games, notes, records, answers):
     out += ["parts of the games, share of plays won with each version, 95% intervals"] + [f"  {name(x):52s} {part}, {size} games: {a:.1f} and {b:.1f}, {show(d)}" for (x, part), (size, a, b, d) in n["groups"].items()]
     out += ["left out in turn, smallest and largest difference"] + [f"  {name(x):52s} each {part} ({size}): {100 * a:+.1f} to {100 * b:+.1f}" for (x, part), (size, a, b) in n["without one"].items()]
     of = lambda x: f"{x[0]} ({x[1]} won)"
+    out += ["answers that could not be used, and lost plays"] + [f"  {k}, {v:17s} {a['answers']} answers: {a['not_usable']} not usable, {a['cut']} cut at the length limit | {a['lost']} plays lost, {a['lost_after_step']} of them after the object was {'cleaned' if k == 'cleaning' else 'heated'}, "
+        f"in {a['refused']} the next action was a put at the goal that the game refused" for (k, v), a in n["wasted"].items()]
     return out + ["the answer right after taking the object, and the action it led to"] + [f"  {k}, {v:17s} {a['n']} answers: went straight to a sink {of(a['straight'])}, examined something {of(a['looks'])}, has the words \"{RULE}\" {of(a['rule'])}, "
         f"has them and did not go straight to a sink {of(a['rule_not_straight'])}, a sentence that seems to miss an action for cleaning {of(a['no_step'])}" for (k, v), a in n["after"].items()]
 
@@ -164,11 +180,12 @@ def main():
     games, notes, records, answers = load()
     need(len(records) == 2604, "number of rows")
     run = json.loads((HERE / "run.json").read_text(encoding="utf-8"))
-    need(run["plays_with_these_settings"] == len(records), "run.json")
+    need(run["plays_with_these_settings"] == len(records) and run["settings"] == SETTINGS and run["exit_code"] == 0 and run["stopped"] == [], "run.json")
     trial = run["trial"]  # counted from the full log, which is not in this folder
-    need(run["empty_answers"] == trial["empty_answers"] == 0 and trial["plays"] == 14, "the trial or an empty answer")
+    need(run["empty_answers"] == trial["empty_answers"] == 0 and trial["plays"] == 14 and trial["games"] == 4 and set(trial["answers"]) == set(trial["not_usable"]) == {v for x in VERSIONS.values() for v in x}, "the trial or an empty answer")
     check_notes(games, notes)
     check_records(games, notes, records, answers, old.whole_games.first_move.agent())
+    misfit.same_answer_twice(answers)
     out = lines(games, notes, records, answers)
     need("\n".join(out) + "\n" == (HERE / "numbers.txt").read_text(encoding="utf-8"), "numbers.txt does not follow from the data")
     print("\n".join(out) + "\nOK: 235 sets of notes, 2604 first prompts and results checked, numbers.txt follows from them")

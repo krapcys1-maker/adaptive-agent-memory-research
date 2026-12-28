@@ -14,7 +14,7 @@ FONT = "system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif"
 LABELS = {"with_condition": "“when the task asks for a clean object, …”", "words_of_the_task": "“some tasks ask you for a clean object: …”", "general_condition": "“when the task at hand depends on it, …”",
           "longer_only": "“this is what was written down that day: …”", "lesson": "Lesson alone", "control": "No lesson"}
 PANELS = {"cleaning": "Tasks where the lesson fits: put a clean mug in cabinet", "heating": "Tasks where it does not fit: put a hot mug in cabinet"}
-TITLE = "Begin a lesson with the words of the task"
+TITLE = "The two openings that speak of a clean object worked best"
 
 
 def chart(theme, tables):

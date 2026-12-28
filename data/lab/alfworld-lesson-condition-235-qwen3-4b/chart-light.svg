@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="361" viewBox="0 0 800 361" role="img" aria-labelledby="title desc">
-<title id="title">Begin a lesson with the words of the task</title>
+<title id="title">The two openings that speak of a clean object worked best</title>
 <desc id="desc">Share of plays won. cleaning, “when the task asks for a clean object, …”: 95.4%. cleaning, “some tasks ask you for a clean object: …”: 89.8%. cleaning, “when the task at hand depends on it, …”: 76.4%. cleaning, “this is what was written down that day: …”: 67.6%. cleaning, Lesson alone: 51.4%. heating, “when the task asks for a clean object, …”: 42.4%. heating, No lesson: 46.6%.</desc>
 <rect x=".5" y=".5" width="799" height="360" rx="12" fill="#ffffff" stroke="#d1d9e0"/>
 <g font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
-<text x="28" y="38" font-size="20" font-weight="700" fill="#1f2328">Begin a lesson with the words of the task</text>
+<text x="28" y="38" font-size="20" font-weight="700" fill="#1f2328">The two openings that speak of a clean object worked best</text>
 <text x="28" y="60" font-size="14" fill="#59636e">Share of plays won: 108 games with two plays each, 127 with six, within 20 steps; Qwen3-4B, ALFWorld</text>
 <text x="340" y="344" font-size="13" text-anchor="middle" fill="#59636e">0%</text>
 <text x="438" y="344" font-size="13" text-anchor="middle" fill="#59636e">25%</text>
