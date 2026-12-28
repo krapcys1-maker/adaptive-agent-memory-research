@@ -182,7 +182,7 @@ def main():
     run = json.loads((HERE / "run.json").read_text(encoding="utf-8"))
     need(run["plays_with_these_settings"] == len(records) and run["settings"] == SETTINGS and run["exit_code"] == 0 and run["stopped"] == [], "run.json")
     trial = run["trial"]  # counted from the full log, which is not in this folder
-    need(run["empty_answers"] == trial["empty_answers"] == 0 and trial["plays"] == 14 and trial["games"] == 4 and set(trial["answers"]) == set(trial["not_usable"]) == {v for x in VERSIONS.values() for v in x}, "the trial or an empty answer")
+    need(run["empty_answers"] == trial["empty_answers"] == 0 and trial["plays"] == 14 and trial["games"] == 4 and set(trial["answers"]) == set(trial["not_usable"]) == {v for x in VERSIONS.values() for v in x} and all(0 <= trial["not_usable"][v] <= a and a > 0 for v, a in trial["answers"].items()), "the trial or an empty answer")
     check_notes(games, notes)
     check_records(games, notes, records, answers, old.whole_games.first_move.agent())
     misfit.same_answer_twice(answers)

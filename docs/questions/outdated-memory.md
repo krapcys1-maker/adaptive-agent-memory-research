@@ -142,14 +142,14 @@ An agent keeps a lesson, and the next task may have nothing to do with it. We ga
 | always clean the object in the sinkbasin first | 9.7% | 42.2% | 97.9% |
 | no lesson | 0.0% | 43.2% | 100.0% |
 
-So here the lesson made no large difference to the games won where it did not fit: −0.3 points in the heating games (−8.8 to 11.1), where a loss of up to about 9 points is not ruled out. (In 20 of these games the goal says "put a hot plate in ..."; the model never took a plate and never won; without them −0.4 points, −10.6 to 11.9.) Where the object only had to be moved, the agent never took it to the sink. To say when the lesson applies helped a lot where it fits, +42.6 points (32.6 to 55.6). Which part of the words does it, the next section tells.
+So here the lesson made no large difference to the games won where it did not fit: −0.3 points in the heating games (−8.8 to 11.1), where a loss of up to about 9 points is not ruled out. (In 20 of these games the goal says "put a hot plate in ..."; the model never took a plate and never won; without them −0.4 points, −10.6 to 11.9.) Where the object only had to be moved, the agent never took it to the sink. To say when the lesson applies helped a lot where it fits, +42.6 points (32.6 to 55.6). The next section compares four such openings; why they help stays open.
 In the heating games the version with the condition had the lowest share of wins (6.1 points below no lesson, 95% interval −12.2 to 0.0). We had planned no verdict on that; its own test is in the next section too. This is one small model and one lesson, written by us.
 
 [Lesson that does not fit](../../data/lab/alfworld-lesson-misfit-302-qwen3-4b/README.md)
 
 ## What in the condition helps?
 
-The eight words "when the task asks for a clean object, ..." say when the lesson applies, use the words of the task, and make the note longer. We took these apart in the same 108 cleaning games (same model, new plays, two per game and version, plan public before the run). Each opening has eight words:
+The eight words "when the task asks for a clean object, ..." say when the lesson applies, use the words of the task, and make the note longer. We compared four openings in the same 108 cleaning games (same model, new plays, two per game and version, plan public before the run). Each opening has eight words:
 
 | What stands before "the object only counts as clean after you clean it in the sinkbasin, even if it looks clean" | Plays won |
 | --- | ---: |
