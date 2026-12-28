@@ -95,6 +95,11 @@ def run(be):
              {f"{lim} steps": dict(wins[lim]) for lim in wins} == report["wins"] and n == 285 and n_records == 3420,
              json.dumps({lim: dict(w) for lim, w in wins.items()}))
 
+    # after the results: by how much the lead over no memory falls between the two step limits, paired by game
+    fall = C.contrast({g: {a: v[a] - tabs[50][g][a] for a in ("retrieved_task", "none")} for g, v in tabs[20].items()},
+                      "retrieved_task", "none", 0.95)
+    out["ConfLlama/fall/diff"], out["ConfLlama/fall/ci"] = be.f3(fall["diff"]), be.ci3(fall["ci"])
+
     ok = []
     for tag, (_, x, y, lim), theirs in zip(CLAIMS, C.CLAIMS, report["claims"]):
         c = C.contrast(tabs[lim], x, y, 0.9875)

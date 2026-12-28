@@ -95,7 +95,7 @@ Section~\ref{sec:limitations} names the main limits. This is the full list.
   planned for them in \rec{403}. They were run by the same co-author on the same games, bank and hardware, so they show
   how much one run moves, not how the result carries over to other games, and nobody else has repeated these model runs.
   The same holds for seeds 1 and 2 on Qwen3-4B, which the maintainer ran; there the lead over the padded card is also
-  format-confounded. The card was not an arm of the confirmation on other games. The three models cannot show
+  format-confounded. The card was not an arm of the confirmation on the \ev{ConfFour/n} games; on the \texttt{valid\_unseen} games it was. The three models cannot show
   whether model capability decides if a rule helps
   or how long the lead lasts: they also differ in vendor or generation, precision, prompt and own bank. How the
   walkthroughs help was tested only on these games and this bank: \rec{357} changes only the place in the same
@@ -115,15 +115,14 @@ Section~\ref{sec:limitations} names the main limits. This is the full list.
   three of A's arms on the same games: walkthroughs $-$ placebo was \ev{HardA/retrieved_task-placebo/diff} in A and
   \ev{RuleD/retrieved_task-placebo/diff} in RULE-V2, placebo $-$ none \ev{HardA/placebo-none/diff} and
   \ev{RuleD/placebo-none/diff}, a measure of how much a single sample of the API model moves. The Qwen seed-1
-  re-runs are exploratory (Table~\ref{tab:side}). There are five exceptions. SYNTAX-V1 played every item twice. The replayed games of \rec{452} were continued
+  re-runs are exploratory (Table~\ref{tab:side}). Several runs have more. SYNTAX-V1 played every item twice. The replayed games of \rec{452} were continued
   with two seeds per condition. The place-sentence arms of \rec{404} have two seeds on Qwen3.5-9B, and a later third one. Four arms of RULE-V2 have three seeds on both
   Qwen models, and with the walkthroughs a game had the same outcome in all three in \ev{RuleSeeds/agree3/retrievedtask} of
-  \ev{RuleSeeds/n} games with Qwen3.5-9B and in \ev{RuleSeedsFour/agree3/retrievedtask} with Qwen3-4B. The confirmation
-  played every game three times per arm, with the same shown walkthroughs each time.
-  \item \textbf{Small samples and multiplicity.} Per-type estimates rest on \ev{types/nmin}--\ev{types/nmax} games and
+  \ev{RuleSeeds/n} games with Qwen3.5-9B and in \ev{RuleSeedsFour/agree3/retrievedtask} with Qwen3-4B. Both confirmations,
+  the goal-wording run and the place-or-procedure run played every game three times per arm, with the same shown walkthroughs each time. Most runs on short notes have two to four plays per version (Appendix~\ref{app:results}).
+  \item \textbf{Small samples and multiplicity.} In the laboratory's programs, per-type estimates rest on \ev{types/nmin}--\ev{types/nmax} games and
   each volunteer cell on 20, too few to decide anything alone. The 95\% intervals are unadjusted: only the registered
-  primary contrasts and the tests fixed in public plans before their runs (the two confirmations, \rec{357}, \rec{403},
-  \rec{404}, \rec{409} and SYNTAX-V1) are inferential, each within its own plan, and the per-type results, the pooled
+  primary contrasts and the tests fixed in public plans before their runs (listed in Appendix~\ref{app:methods}) are inferential, each within its own plan, and the per-type results, the pooled
   placebo effect, the same-goal split, the W2 re-weighting and the D8 comparisons are descriptive or post hoc. The
   laboratory's cutoffs control error within one program and these plans within themselves; the series of
   \ev{findings/programs} programs, \ev{findings/n} recorded hypothesis verdicts and these planned tests has no joint

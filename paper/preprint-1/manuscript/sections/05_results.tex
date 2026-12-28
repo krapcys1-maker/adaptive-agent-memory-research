@@ -10,7 +10,7 @@ confirmations, and Figure~\ref{fig:main} the planned comparisons.
 \caption{Two walkthroughs with a similar goal led the placebo and no memory on every model in both confirmations. In the new rooms the
 leads over random walkthroughs and over the card were each confirmed on one model only. Points right of zero favour the first of the two conditions. The
 intervals above the grey line are those of the plans (98.75\% on the left, 99\% on the right); below it, described 95\% intervals. A claim is confirmed when
-its interval lies above zero, on the right also only when no single room carries the lead. Exact values are in
+its interval lies above zero, on the right the mean lead must also stay positive when any one room is left out. Exact values are in
 Tables~\ref{tab:confirm} and~\ref{tab:unseen} and, for Llama, in Appendix~\ref{app:confirm}.}
 \label{fig:main}
 \end{figure}
@@ -252,10 +252,12 @@ short notes about places that go out of date [C43].
 
 \subsection{Part of the gain is speed}
 \label{sec:speed}
-\textbf{Part of the gain is speed.} On the \ev{ConfFour/n} games the lead over no memory fell from \ev{ConfFour/t1/diff} within
+\textbf{Part of the gain is speed; this is shown for the two Qwen models.} On the \ev{ConfFour/n} games the lead over no memory fell from \ev{ConfFour/t1/diff} within
 20 steps to \ev{ConfFour/t4/diff} within 50 for Qwen3-4B, from \ev{ConfNine/t1/diff} to \ev{ConfNine/t4/diff} for
 Qwen3.5-9B and from \ev{ConfLlama/t1/diff} to \ev{ConfLlama/t4/diff} for Llama. It stayed above zero on all three (Figure~\ref{fig:speed}). For Haiku in ALFWorld the decrease is not
-established (\ev{HardA/T20minusT50/retrieved_task-placebo/diff}, \ev{HardA/T20minusT50/retrieved_task-placebo/ci}). In the second compound
+established (against the placebo: \ev{HardA/T20minusT50/retrieved_task-placebo/diff}, \ev{HardA/T20minusT50/retrieved_task-placebo/ci}). On the \ev{ConfFour/n} games the lead over no memory
+fell by \ev{ConfFour/fall/diff} (\ev{ConfFour/fall/ci}) for Qwen3-4B and by \ev{ConfNine/fall/diff} (\ev{ConfNine/fall/ci}) for Qwen3.5-9B; for Llama a decrease is not shown
+(\ev{ConfLlama/fall/diff}, \ev{ConfLlama/fall/ci}; 95\%, computed after the results). In the second compound
 TextCraft run the lead of Haiku over the placebo fell from \ev{swap/early/diff} to \ev{swap/late/diff} when we also counted
 wins up to twice the length of the expert's path [C18]. gpt-6-luna won \ev{PP/won50/none} of \ev{PP/plays} plays within 50 steps without
 any memory; its lead of \ev{PP/gateplacebo/diff} (\ev{PP/gateplacebo/ci}) over the placebo within 20 steps is therefore mostly

@@ -1,7 +1,7 @@
 % The full text on reproducibility, moved here unchanged when the main text was shortened.
 \section{Reproducibility in full}
 \label{app:repro}
-Every program's public package (\repo{data/lab/autolab-alfworld-ladder-r4-v6/} and siblings) contains
+The public package of a laboratory program (\repo{data/lab/autolab-alfworld-ladder-r4-v6/} and siblings) contains
 \texttt{per\_unit.csv} (one row per game and arm with outcome and process counters), \texttt{knowledge.jsonl} (the
 laboratory's objects: program, protocol, calibration, run, result, audit, findings, decisions, with SHA-256 chains),
 \texttt{PROVENANCE.json} and a verifier (\texttt{verify\_provenance.py}); \repo{scripts/verify_autolab_packages.py}
@@ -10,9 +10,9 @@ frozen packages are never edited. Exploratory side runs publish per-game tables 
 (\repo{data/lab/side-runs-2026-11/}). Community cells and re-analyses are under \repo{data/contrib/}, each with a
 script.
 
-This paper is built by \repo{paper/preprint-1/scripts/build_evidence.py}: it reads only the files above, computes
-every number, table and figure, writes \texttt{derived/evidence.json} with the SHA-256 of its input files, and fails if
-any solve-rate contrast interval published by the laboratory cannot be reproduced. One exception: the bootstrap
+This paper is built by \repo{paper/preprint-1/scripts/build_evidence.py}: it reads public files only, computes
+the numbers, tables and figures, writes \texttt{derived/evidence.json} with the SHA-256 of its input files, and fails if
+any solve-rate contrast interval published by the laboratory cannot be reproduced. There are exceptions. The bootstrap
 intervals of the TextCraft run with a clearer message (\rec{452}) use another random generator, so the build repeats them
 within 0.6 points and prints the published ones. Instructions are in
 \repo{paper/preprint-1/REPRODUCE.md}. The script also reproduces the three registered EM7 bootstrap intervals

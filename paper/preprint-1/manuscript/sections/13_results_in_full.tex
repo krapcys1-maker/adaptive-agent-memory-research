@@ -5,8 +5,8 @@ Section~\ref{sec:results} gives the results in short. This appendix gives every 
 
 \subsection{All programs at a glance}
 Table~\ref{tab:headline} gives the solve rates and the three key contrasts of every memory program;
-Figure~\ref{fig:forest} plots them. All contrasts with their laboratory intervals and states are in
-Table~\ref{tab:contrasts} (Appendix). Our script reproduces all \ev{checks/intervals} Wald intervals in the
+Figure~\ref{fig:forest} plots them. The contrasts with their laboratory intervals and states are in
+Table~\ref{tab:contrasts}; its caption names those left out, and Table~\ref{tab:rule} has the ones of RULE-V2. Our script reproduces all \ev{checks/intervals} Wald intervals in the
 laboratory's result objects and the three registered bootstrap intervals of EM7 (Appendix~\ref{app:checks}).
 
 \begin{table}[t]
@@ -58,7 +58,7 @@ The volunteer placebo-check cells on the V4 pool are reported separately, as the
 \ev{BzeroThree/retrieved_task-placebo/diff} (\ev{BzeroThree/retrieved_task-placebo/wl} games gained/lost; 20 games).
 The empty-response retry rates differed substantially between arms (\ev{BzeroThree/retry/retrieved_task} per step under
 \arm{retrieved\_task} and \ev{BzeroThree/retry/placebo} under \arm{placebo}). B03 is not pooled with the
-reference cell B07; the same kind of imbalance invalidated V3 (Table~\ref{tab:cells}, Appendix~\ref{app:inventory}) [C11]. Exploratory runs outside the laboratory
+reference cell B07; the same kind of imbalance invalidated V3 (Table~\ref{tab:cells}) [C11]. Exploratory runs outside the laboratory
 pipeline with DeepSeek V4.1 Flash and Mistral Nemo 12B on V6 games also gave positive memory $-$ placebo differences
 (Table~\ref{tab:side}); their rules were not published before the data, so we list them without using them as
 evidence (their qualification pilots are in Appendix~\ref{app:inventory}).
@@ -162,7 +162,7 @@ for that, and whether it gets this back depends on how many games the bank then 
 random walkthroughs is \ev{ConfNine/t3/nocopied/diff} (\ev{ConfNine/t3/nocopied/ci}); with these wins counted as losses, a
 deliberately pessimistic recoding (the interval is still two-sided), it is \ev{ConfNine/t3/copiedlost/diff} (\ev{ConfNine/t3/copiedlost/ci}). For Qwen3-4B the same
 test leaves \ev{ConfFour/t3/copiedlost/diff} (\ev{ConfFour/t3/copiedlost/ci}). In \ev{ConfFour/notputdown} and
-\ev{ConfNine/notputdown} wins the agent never put the object at the target, because the game ends too early in some games
+\ev{ConfNine/notputdown} wins, all four conditions together, the agent never put the object at the target, because the game ends too early in some games
 whose object starts in two places; with these wins counted as losses all four claims stay confirmed on both models. All four
 differences also stay above zero (95\% intervals) without the \ev{ConfFour/twoplaces} games of that kind and with every task
 type counted the same. Without the \ev{Conf/pairs/same/offlength} games whose random pair is more than 3\% longer or shorter than
@@ -394,7 +394,7 @@ layout was not above no memory (\ev{PP/skel-none/diff}, \ev{PP/skel-none/ci}) or
 \ev{PP/skel-placebo/ci}), and the walkthroughs beat it by \ev{PP/full-skel/diff} (\ev{PP/full-skel/ci}). Form and
 length alone therefore explain little of the gain.
 
-\emph{Places or the rest.} The plan had three primary contrasts, with 97.5\% intervals. One is shown: the walkthroughs
+\emph{Places or the rest.} The plan had three primary contrasts, with 97.5\% intervals. (Together the three can carry an error of up to 7.5\%; a strict split of 5\% needs 98.3\% intervals, and the reading is the same there.) One is shown: the walkthroughs
 beat their places alone by \ev{PP/proc/diff} (\ev{PP/proc/ci}). Two are not. Hiding the places cost
 \ev{PP/place/diff} (\ev{PP/place/ci}). The walkthroughs without places, against the places alone, gave
 \ev{PP/dom/diff} (\ev{PP/dom/ci}). By the plan's rule the reading is ``\ev{PP/reading}'': the run does not say which
@@ -498,11 +498,11 @@ event kept, \ev{Dated/old/lesson}\% (\ev{Dated/old/ls/diff}, \ev{Dated/old/ls/ci
 \ev{Dated/old/lh/ci}; 98.3\%). The event with its advice also won more than an event of the same day without it (\ev{Dated/old/lc/diff}, \ev{Dated/old/lc/ci}; 95\%). Almost all of the gain comes from cooling (\ev{Dated/old/cool/lesson}\% against
 \ev{Dated/old/cool/deleted}\%, described). In cleaning the model won \ev{Dated/old/clean/lesson}\% with the event alone and \ev{Dated/old/clean/history}\% with the whole history, so there the advice did not help; in the cooling games alone the comparison of the event with the whole history is open.
 \emph{Limits.} One small model, one environment, notes written by us; the advice always fitted the game. The advice names the step and the device, so the run does not say whether the memory of a lost game helped or the instruction alone. The plans of the first two runs were not public before them, those of the third and the fourth were (\rec{537}, \rec{543}).
-The first three use the same games, and those of the fourth had been played in earlier studies, so none is a confirmation. We did not test a memory with many old events. An AI model that did not write the analysis audited
+The first three use the same games, and all games of the fourth had been played in the failure-note run described next, so none is a confirmation. We did not test a memory with many old events. An AI model that did not write the analysis audited
 the first three packages; another one read the fourth but could not run its code [C43].
 
 \paragraph{One mistake as a fact, a ban or advice.} \textbf{A note that only says what went wrong already helped, and advice helped more.}
-The failure-note run (plan \rec{531}, result \rec{557}) used \ev{Fail/n} \texttt{train} games of cleaning and cooling that no study of ours had used, five conditions, three repeats and
+The failure-note run (plan \rec{531}, result \rec{557}) used \ev{Fail/n} \texttt{train} games of cleaning and cooling that no study of ours had used before (some later runs used part of them again), five conditions, three repeats and
 both Qwen models (\ev{Fail/plays} episodes). Every goal had the form ``put a clean (or cool) mug in cabinet'', also where ALFWorld names the action. We took four real mistakes from earlier games, an object put down
 without being cleaned or cooled, and wrote each as a fact, a ban and advice of equal length. The note was always about another object and another place than the game.
 The other two conditions were the placebo, here called filler, of the same total length and the procedure card, which names all steps and so says more than a note.
@@ -529,10 +529,10 @@ An AI model that did not write the analysis read this package and the failure-no
 
 \paragraph{A lesson without its story.} \textbf{The advice did most of the work; without the text around it, or without the name of the device, the model won fewer games.}
 In the fourth dated-notes run one note about a lost game helped a lot in cooling. It says what to do, names the fridge and tells of a lost game. The lesson-story run (plan \rec{555}, result \rec{564}) took these parts away one at a time
-(\ev{Story/n} \texttt{train} cooling games, \ev{Story/new} of them new and the rest from that run, at most 20 steps, three plays per version, \ev{Story/plays} plays, Qwen3-4B). The model won \ev{Story/won/whole}\% with the whole note (``you played another game and did not solve it. Task: put a cool mug in sidetable.
+(\ev{Story/n} \texttt{train} cooling games, \ev{Story/new} of them new and the rest from the fourth dated-notes run, at most 20 steps, three plays per version, \ev{Story/plays} plays, Qwen3-4B). The model won \ev{Story/won/whole}\% with the whole note (``you played another game and did not solve it. Task: put a cool mug in sidetable.
 Note: always cool the mug in the fridge first, before putting it in the sidetable''), \ev{Story/won/won}\% when the same note said ``solved it'', \ev{Story/won/noplace}\% without the words ``in the fridge'' and \ev{Story/won/advice}\% with the advice alone. With a neutral sentence in place of the advice it won \ev{Story/won/control}\%,
 and with the added remark that the room of that other game also had a fridge \ev{Story/won/place}\%.
-Four comparisons were planned (98.75\%, the wider of games independent and grouped by room). Fewer games were won without the fridge than with the whole note (\ev{Story/noplace/diff}, \ev{Story/noplace/ci}) and with the advice alone (\ev{Story/advice/diff}, \ev{Story/advice/ci}).
+Four comparisons were planned (98.75\%, the wider of games independent and grouped by room). Compared with the whole note, fewer games were won without the fridge (\ev{Story/noplace/diff}, \ev{Story/noplace/ci}) and fewer with the advice alone (\ev{Story/advice/diff}, \ev{Story/advice/ci}).
 ``Solved'' against ``did not solve'' (\ev{Story/won/diff}, \ev{Story/won/ci}) and the remark about the fridge against the neutral note (\ev{Story/place/diff}, \ev{Story/place/ci}) made no large difference: by the plan the interval contains zero and stays within $\pm 0.15$. The advice alone still beat the neutral note by \ev{Story/advice-control/diff} (\ev{Story/advice-control/ci}; 95\%, described).
 \emph{Limits.} One small model, one environment, one kind of step, two notes written by us that always fitted the game. The two drops rest mostly on the note about a mug; with the note about a pot alone they are \ev{Story/pot/noplace/diff} (\ev{Story/pot/noplace/ci}) and \ev{Story/pot/advice/diff} (\ev{Story/pot/advice/ci}; 95\%, computed after the run). In 9 games the wanted object starts in two places and a play can be won by the cooling alone. Without them the remark about the fridge is slightly behind the neutral note (\ev{Story/once/place/diff}, \ev{Story/once/place/ci}); the other three comparisons read the same. The reading of this comparison also rests on single rooms: without room 16, or without room 27, its whole interval lies below zero (computed after the run).
 The lesson always stood right next to the note on where the wanted object is, in the same place in every version of a game; whether it helps as much elsewhere in the list was not tested. Of the \ev{Story/n} games \ev{Story/shared} are also in the failure-note run.
@@ -961,7 +961,7 @@ within 20 steps (described): \ev{First/won20/none}, \ev{First/won20/first5} and 
 
 Two checks passed. The known effect appeared: walkthroughs in every step beat no memory within 20 steps by
 \ev{First/known/diff} (\ev{First/known/ci}, 95\%). And all \ev{First/replay} recorded episodes, of both rounds, gave the recorded result
-when replayed without the model. A second round, which by the plan adds an estimate and no verdict, stopped when the
+when replayed without the model. A second round of the two conditions with walkthroughs, which by the plan adds an estimate and no verdict, stopped when the
 rented machine ran out of credit (\ev{First/round2/games} of \ev{First/n} games per condition) and is not used here.
 The limits are one model, one cut point, one sample per game, and \texttt{train} games that earlier runs had used
 [C40].

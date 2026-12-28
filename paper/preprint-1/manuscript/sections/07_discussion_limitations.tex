@@ -9,7 +9,7 @@ in the second, format was not counted. And the placebo is not neutral everywhere
 (Section~\ref{sec:placebo}).
 
 \paragraph{How large the gain is depends on the step limit.} In our runs the lead is largest under a short limit and shrinks when the agent has more
-steps; in another study a memory's lead grew with more steps (Appendix~\ref{app:discussion}). A walkthrough saves steps; how much it raises the number of tasks solved depends on the limit and on the model. A gain
+steps; in another study a memory's lead grew with more steps (Appendix~\ref{app:discussion}). On both Qwen models part of the lead comes from winning sooner; how much it raises the number of tasks solved depends on the limit and on the model. A gain
 at 20 steps should not be read as the same gain in what the agent can solve.
 
 \paragraph{The right type or the right goal.} Within 20 steps most of Qwen3.5-9B's gain comes from random solved games of the right type; for
@@ -21,7 +21,7 @@ The models differ in generation, precision and family as well as in size, so thi
 much of the walkthroughs' lead sat in games where they pointed to a right kind of place. In the new rooms the lead over the card
 was confirmed for one model of two. One sentence about usual places helped both Qwen models when added to the card; with it the
 card was enough for Qwen3-4B by the limit of that plan (a loss of at most 8 points), and for Qwen3.5-9B this is open. In single TextCraft tasks, one
-sentence and two invented examples did as well as retrieved games. One possible explanation is that TextCraft lists every recipe, while an
+sentence and two invented examples were enough by the limit of that plan (a loss of less than 5 points against retrieved games); the sentence was written from errors on tasks that are 300 of the 508 in the test. One possible explanation is that TextCraft lists every recipe, while an
 ALFWorld goal does not say where the object is; no single program tests this. The two results may
 also differ less than they seem: the TextCraft test allows 50 steps, and within 50 steps the walkthroughs' lead over the card in ALFWorld is not
 established for Qwen3-4B either. Procedures written by a language model did very well elsewhere
@@ -91,7 +91,7 @@ with the agent's own solved tasks as memory (K1), decided nothing (Appendix~\ref
 On the ALFWorld games and models that we tested, two expert walkthroughs with a similar goal helped more than filler of the same length, so added length does not explain
 their lead. The lead can come from knowledge of the task or from examples of how commands are written. Filler is not neutral either: for Llama the lead over filler was
 \ev{ConfLlama/t2/diff} and over no memory \ev{ConfLlama/t1/diff}. The result held on games that no study of ours had played, among them games in four rooms outside the memory bank, with the claims fixed in advance. What in the walkthroughs helps depends on the model: within 20 steps, for one,
-random examples of the right task type gave most of the gain; for Qwen3-4B and Llama a similar goal mattered more. Part of the gain is speed, so it should be reported at
+random examples of the right task type gave most of the gain; for Qwen3-4B and Llama a similar goal mattered more. On both Qwen models part of the gain is speed, so it should be reported at
 more than one step limit. Short notes that we wrote about relevant mistakes helped too, and their wording mattered; whether agents can write such lessons from their own experience is open. We therefore recommend that studies of agent
 memory report no memory and a length-matched placebo side by side, count malformed answers in both, and add a short written rule as a rival to
 the memory. The open questions are which part of a walkthrough carries the gain, and whether the result holds in more rooms, in other environments and

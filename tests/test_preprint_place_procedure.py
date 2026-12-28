@@ -40,6 +40,26 @@ def test_where_the_gain_is():
     assert out["PP/linked/proc/ci"] == "[+0.018, +0.191]" and out["PP/full-skel/ci"] == "[+0.138, +0.324]"
 
 
+def test_the_reading_is_the_same_at_a_strict_split_of_the_error():
+    """Appendix M says so: three contrasts at 98.3% instead of the 97.5% of the plan. Only full - places_only stays above zero."""
+    check = _package_check()
+    won, plays = pp.raw_wins(20)
+    games = sorted(won["full"])
+    pg = {g: {arm: won[arm][g] / 3 for arm in won} for g in games}
+    assert len(games) == 134 and plays["full"] == 402
+    low = {k: check.contrast(pg, *arms, 1 - 0.05 / 3)["low"]
+           for k, arms in {"place": ("full", "masked"), "proc": ("full", "places_only"), "dom": ("masked", "places_only")}.items()}
+    assert low["proc"] > 0 and low["place"] < 0 and low["dom"] < 0
+
+
+def _package_check():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("pp_package_check", pp.ROOT / pp.PKG / "check.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 @pytest.mark.parametrize("break_what", ["result", "readme"])
 def test_a_changed_number_is_caught(monkeypatch, break_what):
     original = pathlib.Path.read_text
