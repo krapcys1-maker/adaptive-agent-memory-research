@@ -32,7 +32,7 @@ size depends on.
   games in four rooms that the memory bank does not contain. In these two tests the placebo showed no gain over no memory
   (Sections~\ref{sec:confirm} and~\ref{sec:unseen}).
   \item \textbf{The size of the gain depends on the step limit.} On the \ev{ConfFour/n} games the lead over no memory was smaller within 50
-  steps than within 20 on both Qwen models, so part of the gain is speed; for Llama-3.1-8B a decrease is not shown. We made this comparison after seeing the results. On all three
+  steps than within 20 on both Qwen models, so part of the gain at 20 steps is speed; for Llama-3.1-8B a decrease is not shown. We made this comparison after seeing the results. On all three
   models a lead remains at 50 steps, which was a planned claim (Section~\ref{sec:speed}).
   \item \textbf{It also depends on the baseline.} Within 20 steps the placebo itself cost Llama wins: the walkthroughs led the placebo by
   \ev{ConfLlama/t2/diff}, but no memory by \ev{ConfLlama/t1/diff}. For Qwen3-4B walkthroughs and filler alike changed the format of the answers. So this model's
@@ -66,6 +66,6 @@ the confirmations on \ev{ConfFour/n} games (both Qwen models and Llama-3.1-8B-In
 games, the first-steps run \rec{502} and the place-or-procedure run \rec{507}. Their plans were public before the
 run, except the plan of the first Qwen3-4B repeat, a private note, and one comparison of the first Qwen3.5-9B
 repeat (Appendices~\ref{app:methods} and~\ref{app:rule}). So both main tests were run outside the laboratory's own pipeline, from public plans. The later runs on the wording of the goal and
-on short notes belong to this group too; Appendix~\ref{app:whoran} lists them. Research pipelines run by
+on short notes belong to this group too; Appendix~\ref{app:whoran} lists all of them and names those without a public plan. Research pipelines run by
 language models are not new \citep{lu2024aiscientist,schmidgall2025agentlaboratory}; here the pipeline is the instrument, not
 the subject. The series includes invalid programs, an uninformative acceptance test and corrections, all reported here.

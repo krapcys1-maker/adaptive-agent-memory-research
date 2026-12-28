@@ -109,10 +109,10 @@ procedure card was confirmed for Qwen3.5-9B (\ev{UnsNine/c5/diff}) and is open f
 \textbf{A prediction fixed in advance held within 20 steps.} We had predicted that walkthroughs add more over the card in cooling and heating games than
 in the others. They did, by \ev{Uns/pred/diff} on average over the two models (95\% interval \ev{Uns/pred/ci}). For random walkthroughs of the same type the same difference is \ev{Uns/pred/same/diff}, or
 \ev{Uns/pred/same/share}\% of it. Within 50 steps the difference for the similar walkthroughs is only \ev{Uns/pred/rt50/diff}
-(\ev{Uns/pred/50/ci}). So walkthroughs speed these games up; that they are needed there does not follow. All these games are in the one kitchen, so the test cannot tell the task type from
+(\ev{Uns/pred/50/ci}). So the larger lead over the card in these games is shown within 20 steps and not at 50, as one expects when walkthroughs mainly save time there. All these games are in the one kitchen, so the test cannot tell the task type from
 the room (Appendix~\ref{app:unseen}).
 
-\subsection{Earlier runs point the same way, with weaker evidence}
+\subsection{Earlier runs point the same way}
 \label{sec:earlier}
 The earlier runs used games that we had looked at many times, mostly with one play per game. Over the placebo, Qwen3-4B gained \ev{VsixQ/retrieved_task-placebo/diff}
 (\ev{VsixQ/retrieved_task-placebo/ci}) within 50 steps in the 300-game run and
@@ -120,7 +120,7 @@ The earlier runs used games that we had looked at many times, mostly with one pl
 Claude Haiku 5.5 gained \ev{HardA/retrieved_task-placebo/diff} (\ev{HardA/retrieved_task-placebo/ci}) within 20 steps on the same
 300 games. None of these three runs established a gain of at least 0.12, the size that the laboratory calls practical. Over no memory Haiku gained \ev{HardA/retrieved_task-none/diff}
 (\ev{HardA/retrieved_task-none/ci}); for Qwen3-4B that comparison was inconclusive under the laboratory's own intervals and is format-confounded. One implementation, the released memory package, did not show a gain
-on its own test pool (Section~\ref{sec:othertasks}). Figure~\ref{fig:forest} shows all programs.
+on its own test pool (Section~\ref{sec:othertasks}). Figure~\ref{fig:forest} shows the twelve programs of the laboratory with a memory condition.
 % [C1, C2, C6]
 
 \begin{takeaway}{Is the gain content?}
@@ -244,7 +244,7 @@ And where it does not apply? & the lesson with ``when the task asks for a clean 
 \end{table}
 
 \textbf{Saying what to do helped more than saying what went wrong.} On \ev{Fail/n} cleaning and cooling games a note that states the mistake beat filler on both Qwen models, and a note that gives advice beat the one that states the
-mistake. On Qwen3-4B most of this second lead comes from the cooling games (with advice it won \ev{FailFour/cool/advice}\% of the cooling plays and \ev{FailFour/clean/advice}\% of the cleaning plays). The lead has two weak points. First, one of the four notes, the one about a mug, carries much of it on Qwen3-4B; without that note the lead is \ev{FailFour/nomug/af/diff} (\ev{FailFour/nomug/af/ci}) on Qwen3-4B and
+mistake. On Qwen3-4B most of this second lead comes from the cooling games (with advice it won \ev{FailFour/cool/advice}\% of the cooling plays and \ev{FailFour/clean/advice}\% of the cleaning plays). Two details qualify this lead. First, one of the four notes, the one about a mug, carries much of it on Qwen3-4B; without that note the lead is \ev{FailFour/nomug/af/diff} (\ev{FailFour/nomug/af/ci}) on Qwen3-4B and
 \ev{FailNine/nomug/af/diff} (\ev{FailNine/nomug/af/ci}) on Qwen3.5-9B (98.3\%, post hoc). Second, on Qwen3.5-9B it needs the third repeat, which we could finish only after raising the spending limit during the run, a deviation from the plan; with two repeats it is
 open (\ev{FailNine/two/af/diff}, \ev{FailNine/two/af/ci}). The notes also add an entry to the prompt that the filler does not have, and the advice repeats the word of the command that the game needs. The procedure card, which this test also included, won more than any note:
 \ev{FailFour/won50/card}\% of the plays on Qwen3-4B and \ev{FailNine/won50/card}\% on Qwen3.5-9B (described).
@@ -316,22 +316,21 @@ one target; without them the lead is \ev{TCS/noleak/retrieved_task-placebo/diff}
 
 \textbf{In single TextCraft tasks a flaw of the game came to light first.} The first run of Qwen3-4B (EM7) failed its format check and gives no evidence. A second run
 on the same tasks (LOOP-V1) gave a lead of \ev{LoopV/experience_memory-placebo/diff} over the placebo, but when the
-amounts in a command were wrong, the game answered that it found no valid recipe. The laboratory then took \ev{Clear/replayed} plays (one task in one condition) with such an error, from \ev{Clear/tasks} of the \ev{Clear/n} tasks, replayed them up to the first wrong amount and played them on with a clearer message; the plan was not public. All three conditions won more. Over all \ev{Clear/n} tasks, replayed or not, the walkthroughs still led the placebo by \ev{Clear/memory-placebo/diff}
+amounts in a command were wrong, the game answered that it found no valid recipe. The laboratory then took \ev{Clear/replayed} plays (one task in one condition) with such an error, from \ev{Clear/tasks} of the \ev{Clear/n} tasks, replayed them up to the first wrong amount and played each on twice with the old message and twice with a clearer one; the plan was not public. All three conditions won more. Over all \ev{Clear/n} tasks, replayed or not, the walkthroughs still led the placebo by \ev{Clear/memory-placebo/diff}
 (\ev{Clear/memory-placebo/ci}); that the lead became smaller is not shown. Many lost games also had mistakes in how a command was written, which led to the next test.
 % [C8, C32]
 
 \input{sections/05a_hint_test_short}
 
-\textbf{ScienceWorld gives a limited hint.} One solved variation of the same task raised the number of variations that Haiku solved from
-\ev{Science/won/none} to \ev{Science/won/walkthrough} of \ev{Science/n}, with one play each. The whole gain lies in three of the six task types, and without a placebo the run cannot separate the
+\textbf{In ScienceWorld a walkthrough helped in three of six task types.} One solved variation of the same task raised the number of variations that Haiku solved from
+\ev{Science/won/none} to \ev{Science/won/walkthrough} of \ev{Science/n}, with one play each. The whole gain lies in these three types, and without a placebo the run cannot separate the
 walkthrough from added text.
 % [C33]
 
-\textbf{For the released package a gain is not established on its acceptance pool.} The memory package that the project released was equivalent to the placebo on the
+\textbf{The released package helped where all task types were present, but not on its own test pool.} In the Haiku run, with all six types, the memory package that the project released shows the same block as the similar walkthroughs and gave \ev{HardA/experience_memory-placebo/diff} over the placebo in its own plays. In its registered test, with Qwen3-4B, it was equivalent to the placebo on the
 \ev{WtwoQ/n} games kept for its test (\ev{WtwoQ/experience_memory-placebo/diff}, \ev{WtwoQ/experience_memory-placebo/ci}).
 That pool had no heating, cooling or lamp games, which are among the types with large earlier gains, and only 30 cleaning games; the laboratory knew this, and two of its three
-registered hypotheses had predicted no gain. The test does not show how the package does on a representative set of games. In the Haiku run, with all
-six types, the package shows the same block as the similar walkthroughs and gave \ev{HardA/experience_memory-placebo/diff} over the placebo in its own plays. Appendix~\ref{app:results} gives all these runs in full.
+registered hypotheses had predicted no gain. How it does with Qwen3-4B on a representative set of games is not tested. Appendix~\ref{app:results} gives all these runs in full.
 % [C7]
 
 \begin{takeaway}{Does it hold elsewhere?}

@@ -6,19 +6,28 @@
 \usepackage[margin=1in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{newtxtext}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{newtxmath}
 \usepackage{microtype}
-\usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{float}
-\usepackage[skip=6pt]{caption}
+\usepackage[skip=6pt,font=small,labelfont=bf]{caption}
 \usepackage{graphicx}
 \usepackage{xcolor}
 \usepackage{adjustbox}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{etoolbox}
+\titleformat*{\section}{\large\bfseries}
+\titleformat*{\subsection}{\normalsize\bfseries}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{3pt}
+\titlespacing*{\paragraph}{0pt}{7pt plus 2pt minus 1pt}{0.8em}
 \setlist{itemsep=1pt,topsep=3pt}
 
 \input{generated/macros.tex}
@@ -32,8 +41,15 @@
 \newcommand{\rec}[1]{\href{https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/#1}{[R#1]}}
 \newcommand{\repo}[1]{\href{https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/#1}{\nolinkurl{#1}}}
 
-\title{Do Retrieved Walkthroughs Beat Length-Matched Filler?\\
-\large Placebo-controlled experiments with experience memory in ALFWorld and TextCraft\\
+% authors in a grid of four columns
+\newcolumntype{A}{>{\centering\arraybackslash}p{0.2485\textwidth}}
+\makeatletter
+\patchcmd{\@maketitle}{\begin{tabular}[t]{c}}{\begin{tabular}[t]{@{}A@{}}}{}{\errmessage{title block not patched}}
+\def\and{\end{tabular}\hskip 0pt \begin{tabular}[t]{@{}A@{}}}
+\makeatother
+\newcommand{\fullrow}[2]{\end{tabular}\par\vskip 0.8em\begin{tabular}[t]{c}\parbox{#1}{#2}}
+\title{\vspace{-2.5em}\LARGE\textbf{Do Retrieved Walkthroughs Beat Length-Matched Filler?}\\[5pt]
+\large Placebo-controlled experiments with experience memory in ALFWorld and TextCraft\\[4pt]
 \normalsize\textcolor{red!70!black}{WORKING DRAFT -- \today{} -- not for circulation outside the AAMR review}}
 
 \author{Krzysztof Teodorowski\thanks{Equal contribution (joint first authors).}\\ \small Independent Researcher
@@ -44,7 +60,7 @@
 \and Jiachen Li\\ \small The University of Texas at Austin
 \and Andre Shmelkov\\ \small Independent Researcher
 \and Haoyang Su\\ \small Fudan University, Shanghai Innovation Institute
-\and \parbox{0.85\textwidth}{\centering\small\pending{order decided by the maintainer on 2026-12-20; open: the group of Yus-Builds and every author's approval of the final text. Contributions merged before the cut-off can add authors}}}
+\fullrow{0.85\textwidth}{\centering\small\pending{order decided by the maintainer on 2026-12-20; open: the group of Yus-Builds and every author's approval of the final text. Contributions merged before the cut-off can add authors}}}
 \date{}
 
 \setlength{\emergencystretch}{4em}

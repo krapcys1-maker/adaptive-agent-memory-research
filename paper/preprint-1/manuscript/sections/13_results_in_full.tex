@@ -4,7 +4,7 @@
 Section~\ref{sec:results} gives the results in short. This appendix gives every analysis behind them, by research question.
 
 \subsection{All programs at a glance}
-Table~\ref{tab:headline} gives the solve rates and the three key contrasts of every memory program;
+Table~\ref{tab:headline} gives the solve rates and the three key contrasts of every memory program of the laboratory;
 Figure~\ref{fig:forest} plots them. The contrasts with their laboratory intervals and states are in
 Table~\ref{tab:contrasts}; its caption names those left out, and Table~\ref{tab:rule} has the ones of RULE-V2. Our script reproduces all \ev{checks/intervals} Wald intervals in the
 laboratory's result objects and the three registered bootstrap intervals of EM7 (Appendix~\ref{app:checks}).
@@ -22,7 +22,7 @@ direction. Program names are shortened as in Figure~\ref{fig:forest}.}
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_forest.pdf}
-\caption{Memory $-$ placebo and memory $-$ none per program; for SELFBANK-V1 the memory is the agent's own bank. Markers with error bars: 95\% Wald intervals,
+\caption{Lead of the walkthroughs over the placebo and over no memory in each program; for SELFBANK-V1 they come from the agent's own bank. Lines: 95\% Wald intervals,
 unadjusted. Light wide bands: the laboratory's intervals at each program's own cutoff (the critical value of the
 stopping look for V5B and V6, Bonferroni over the program's treatment arms elsewhere); for TextCraft they are unit-level intervals, and Table~\ref{tab:cluster} has the registered ones, clustered by target.
 For V5B and V6, the unadjusted memory $-$ none intervals exclude zero, but the intervals adjusted for the stopping
@@ -36,8 +36,7 @@ V5B on fresh games, run to its final look -- gave \ev{VsixQ/retrieved_task-place
 (\ev{VsixQ/retrieved_task-placebo/ci}, \ev{VsixQ/retrieved_task-placebo/wl} games gained/lost; $n=\ev{VsixQ/n}$). The
 development program V5B gave \ev{VfiveB/retrieved_task-placebo/diff} (\ev{VfiveB/retrieved_task-placebo/ci};
 $n=\ev{VfiveB/n}$); it stopped at its second look once both primary contrasts were decided, so this estimate is biased
-upwards [C1]. Both intervals exclude zero under the laboratory's sequential critical values
-(\ev{VfiveB/retrieved_task-placebo/cilab}, \ev{VsixQ/retrieved_task-placebo/cilab}) and with clustering by floor plan
+upwards [C1]. Both intervals exclude zero, in V5B and V6 in this order, under the laboratory's sequential critical values (\ev{VfiveB/retrieved_task-placebo/cilab}, \ev{VsixQ/retrieved_task-placebo/cilab}) and with clustering by floor plan
 (\ev{VfiveB/retrieved_task-placebo/cifp}, \ev{VsixQ/retrieved_task-placebo/cifp}), and in both programs the main arm
 and the placebo were balanced on the registered format criterion (Section~\ref{sec:placebofmt}).
 
@@ -48,7 +47,7 @@ $z=\ev{HardA/zlab}$: \ev{HardA/retrieved_task-placebo/cilab}; exact McNemar $p=\
 (\emph{practical} and \emph{positive below SESOI}) was \emph{inconclusive} (Table~\ref{tab:findings}). Neither V5B, V6
 nor Haiku~A reached the \emph{practical} threshold (lower bound $\ge 0.12$). V4 did
 (\ev{VfourQ/retrieved_task-placebo/diff}), but it is a measurement problem (Section~\ref{sec:failures}). In RULE-V2
-expert and own walkthroughs reached it against the placebo (Section~\ref{sec:pending}); those contrasts are secondary
+expert and own walkthroughs reached it against the placebo (Appendix~\ref{app:rule}); those contrasts are secondary
 there, and in that run the placebo itself scored below no memory (\ev{RuleD/placebo-none/diff}).
 
 The volunteer placebo-check cells on the V4 pool are reported separately, as the volunteer analysis plan requires
@@ -157,7 +156,7 @@ where plain retrieval alone raised the cost. So our lower cost per win holds for
 bank that already exists. Ours came from the environment's own planner and cost no model tokens. An agent that must first play to fill its bank pays
 for that, and whether it gets this back depends on how many games the bank then serves.
 
-\textbf{Claim 3 on Qwen3.5-9B is the least robust one.} In \ev{ConfNine/copied/episodes} of its wins with similar goals
+\textbf{The lead over random walkthroughs (claim 3 in Table~\ref{tab:confirm}) is the least robust one on Qwen3.5-9B.} In \ev{ConfNine/copied/episodes} of its wins with similar goals
 (\ev{ConfNine/copied/games} games) the actions are exactly those of a shown walkthrough. Without these games the lead over
 random walkthroughs is \ev{ConfNine/t3/nocopied/diff} (\ev{ConfNine/t3/nocopied/ci}; this and the next two intervals are 98.75\%); with these wins counted as losses, a
 deliberately pessimistic recoding (the interval is still two-sided), it is \ev{ConfNine/t3/copiedlost/diff} (\ev{ConfNine/t3/copiedlost/ci}). For Qwen3-4B the same
@@ -368,8 +367,7 @@ well as the full walkthroughs}
 margin at 95\%), in agreement with \citet{li2026mate}. Under the instrument's own pre-registered rule for this
 direct contrast (three arm-versus-arm comparisons, $z=2.394$) its state is \emph{undecided}: not separable at this
 sample size. The actions-only items keep each walkthrough's goal line and its numbered actions, and they come after
-two filler items (Appendix~\ref{app:methods}), so the arm shows that the observations added little in this rendering,
-not that a sequence of actions without its goal is enough. The actions-only arm passes the format rule in force since V5B and
+two filler items (Appendix~\ref{app:methods}), so in this rendering the observations may add little; the arm does not show that a sequence of actions without its goal is enough. The actions-only arm passes the format rule in force since V5B and
 would have failed the rule used for V4 (Appendix~\ref{app:methods}). The abstract-plan arm
 (\ev{VsixQ/retrieved_plan-placebo/diff}) is a format measurement problem and supports no conclusion [C3].
 
@@ -497,7 +495,7 @@ A fourth run asked what is lost when old notes are deleted, because an old note 
 plays). One old note on the wanted object told of a lost game and gave the advice to cool or clean first. With the old places and this event deleted the model won \ev{Dated/old/deleted}\%; with the old places deleted and the
 event kept, \ev{Dated/old/lesson}\% (\ev{Dated/old/ls/diff}, \ev{Dated/old/ls/ci}; 98.3\%); with the whole dated history, \ev{Dated/old/history}\%; the event alone was about the same by the limit of the plan (event minus history \ev{Dated/old/lh/diff},
 \ev{Dated/old/lh/ci}; 98.3\%). The event with its advice also won more than an event of the same day without it (\ev{Dated/old/lc/diff}, \ev{Dated/old/lc/ci}; 95\%). Almost all of the gain over deleting the event comes from cooling (\ev{Dated/old/cool/lesson}\% with the event against
-\ev{Dated/old/cool/deleted}\% without it, described). In cleaning the model won \ev{Dated/old/clean/lesson}\% with the event alone and \ev{Dated/old/clean/history}\% with the whole history, so there the advice did not help; in the cooling games alone the comparison of the event with the whole history is open.
+\ev{Dated/old/cool/deleted}\% without it, described). In cleaning the model won \ev{Dated/old/clean/lesson}\% with the event alone and \ev{Dated/old/clean/history}\% with the whole history, so it lost almost every cleaning play with either memory; in the cooling games alone the comparison of the event with the whole history is open.
 \emph{Limits.} One small model, one environment, notes written by us; the advice always fitted the game. The advice names the step and the device, so the run does not say whether the memory of a lost game helped or the instruction alone. The plans of the first two runs were not public before them, those of the third and the fourth were (\rec{537}, \rec{543}).
 The first three use the same games, and all games of the fourth had been played in the failure-note run described next, so none is a confirmation. We did not test a memory with many old events. An AI model that did not write the analysis audited
 the first three packages; another one read the fourth but could not run its code, and a model of another family later audited it [C43].
@@ -549,7 +547,7 @@ the ban wins fewer games by a small amount (this rests on one of the four notes,
 The lead of the advice over the fact on Qwen3-4B also comes mostly from the mug note; without it it is \ev{FailFour/nomug/af/diff} (\ev{FailFour/nomug/af/ci}, just above zero) and, on Qwen3.5-9B, open (\ev{FailNine/nomug/af/diff}, \ev{FailNine/nomug/af/ci}).
 \emph{By kind of game (described).} Almost all of Qwen3-4B's gain is in cooling: with the advice it won \ev{FailFour/cool/advice}\% of the cooling plays and \ev{FailFour/clean/advice}\% of the cleaning plays, with filler \ev{FailFour/cool/filler}\% and \ev{FailFour/clean/filler}\%.
 Qwen3.5-9B gained in both. It often won after making the same mistake: with the fact it put the object at the goal unprepared in \ev{FailNine/late/fact} plays and still won \ev{FailNine/late/fact/won} of them, with filler \ev{FailNine/late/filler/won} of \ev{FailNine/late/filler}. In \ev{FailNine/back/fact} and \ev{FailNine/back/filler} of these wins it had only put the object back where it had just taken it.
-\emph{A deviation from the plan.} The plan fixed the spending limit before the first episode. We raised it once, by about 5\%, during the third repeat of Qwen3.5-9B. Nobody had looked at the wins of that model, but those of Qwen3-4B were known.
+\emph{A deviation from the plan.} The plan fixed the spending limit before the first episode. We raised it once, by about 5\%, during the third repeat of Qwen3.5-9B. By our own account nobody had looked at the wins of that model; those of Qwen3-4B were known.
 Under the old limit the first two repeats would most likely have counted. With them the lead of the advice over the fact on Qwen3.5-9B is open (\ev{FailNine/two/af/diff}, \ev{FailNine/two/af/ci}); the other two claims on that model read the same. It is also open without the 18 games whose object starts in two places (\ev{FailNine/once/af/diff}, \ev{FailNine/once/af/ci}).
 \emph{Limits.} Two small models, one environment, four mistakes, notes written by us that always fitted the game. The filler has one entry less in the prompt than the notes. The notes name the step and the device, and the advice does so in the form of the game's command,
 so the run cannot say whether advice wins because it is an instruction or because it repeats that word [C44].
@@ -596,12 +594,12 @@ In the plain games, where the plan counted needless trips to the sink, there was
 \emph{Limits.} One small model, one environment, one true lesson with two examples, written by us. In \ev{Misfit/plates/n} of the heating games the goal reads ``put a hot plate in'' a place. The model never picked up a plate and won none of these \ev{Misfit/plates/plays} plays, whatever the note said. In the answers that we read it went on looking for a ``hot plate'' as another thing after it had found a plate. We saw this only after the run. Without them the lesson against the neutral sentence is \ev{Misfit/noplates/diff} (\ev{Misfit/noplates/ci}, 99\%), still no large difference. So a loss of up to nine or, without these games, eleven points is not ruled out. In the heating games the lesson with its condition won least (\ev{Misfit/heat/condition-control/diff}, \ev{Misfit/heat/condition-control/ci} against the neutral sentence, 95\%; more wins in \ev{Misfit/heat/better} games, fewer in \ev{Misfit/heat/worse}). Against the lesson alone it is \ev{Misfit/heat/condition-lesson/diff} (\ev{Misfit/heat/condition-lesson/ci}, 95\%). No verdict was planned for these pairs. The condition adds eight words, names the task it is meant for and has the form of the goal at hand (``a clean mug''), and we cannot tell which of these helps.
 The lesson always stood right next to the note on where the wanted object is. In \ev{Misfit/twoplaces} games the object starts in two places, one of them the goal, and a play can be won by the step alone; without them the five comparisons read the same. An AI model that did not write the analysis read the package, but could not run its code [C47].
 
-\paragraph{What in the condition of a lesson helps.} \textbf{The gain from the condition came back. The added length explains a part of it, words close to the task more; in the heating games a cost is possible.}
+\paragraph{What in the condition of a lesson helps.} \textbf{The gain from the condition came back. A neutral opening gave a part of it, words close to the task more; in the heating games a cost is possible.}
 The lesson-condition run (plan \rec{571}, changed before the first play by \rec{573}; result \rec{595}) gave Qwen3-4B the cleaning and heating games of the lesson-misfit run again, with the same lists of notes, but without the \ev{Misfit/plates/n} games about a plate: \ev{Cond/clean/n} cleaning games with two plays per version and \ev{Cond/heat/n} heating games with six (at most 20 steps, \ev{Cond/plays} plays).
 Only the opening before the lesson differs: ``when the task asks for a clean object,'' (the condition), ``some tasks ask you for a clean object:'' (the words of the task), ``when the task at hand depends on it,'' (a general condition), ``this is what was written down that day:'' (only longer), or none. All four openings have eight words and nine tokens.
 In the cleaning games the model won \ev{Cond/clean/condition}\%, \ev{Cond/clean/words}\%, \ev{Cond/clean/general}\%, \ev{Cond/clean/longer}\% and \ev{Cond/clean/lesson}\% in this order. In the heating games the version with the condition won \ev{Cond/heat/condition}\% and the neutral sentence without a lesson \ev{Cond/heat/control}\%.
 Five comparisons were planned (99\%, the wider of games independent and grouped by room). In the cleaning games the condition beat the lesson alone (\ev{Cond/clean/condition-lesson/diff}, \ev{Cond/clean/condition-lesson/ci}), the opening that is only longer beat it too (\ev{Cond/clean/longer-lesson/diff}, \ev{Cond/clean/longer-lesson/ci}), and the words of the task beat the opening that is only longer (\ev{Cond/clean/words-longer/diff}, \ev{Cond/clean/words-longer/ci}). Whether the general condition beats it is open (\ev{Cond/clean/general-longer/diff}, \ev{Cond/clean/general-longer/ci}).
-In the heating games the condition made no large difference (\ev{Cond/heat/condition-control/diff}, \ev{Cond/heat/condition-control/ci}): by the plan the interval contains zero and stays within $\pm 0.15$. Described at 95\%, the condition won \ev{Cond/clean/condition-longer/diff} (\ev{Cond/clean/condition-longer/ci}) more than the opening that is only longer and \ev{Cond/clean/condition-words/diff} (\ev{Cond/clean/condition-words/ci}) more than the words of the task.
+In the heating games the condition made no large difference (\ev{Cond/heat/condition-control/diff}, \ev{Cond/heat/condition-control/ci}): by the plan the interval contains zero and stays within $\pm 0.15$. Back in the cleaning games, described at 95\%, the condition won \ev{Cond/clean/condition-longer/diff} (\ev{Cond/clean/condition-longer/ci}) more than the opening that is only longer and \ev{Cond/clean/condition-words/diff} (\ev{Cond/clean/condition-words/ci}) more than the words of the task.
 \emph{Limits.} One small model, one true lesson with two examples, written by us, and each opening in one wording. The games are those in which we first saw the effect, so the repeat does not carry it to other games. ``Some tasks ask you for a clean object'' also hints that this task may be one of them, so it is close to a condition, and after it the words ``the object'' are clearer; we cannot separate these. The opening that is only longer has a meaning of its own.
 The verdict for the heating games hides a split that this plan did not announce: in the \ev{Cond/away/n} games that do not end at a fridge the version with the condition won fewer plays (\ev{Cond/away/condition-control/diff}, \ev{Cond/away/condition-control/ci}, 95\%), as the lesson-misfit run had suggested for the same games; in the others it won more, which that run had not shown. The split was chosen after the numbers were seen and needs its own test. An AI model that did not write the analysis read the package before it was published [C49].
 
@@ -629,7 +627,7 @@ Headroom also differs between types: in V6 the placebo already solved
 \centering
 \includegraphics[width=\textwidth]{figures/fig_types.pdf}
 \caption{Contrasts by ALFWorld task type (95\% Newcombe score intervals, \ev{types/nmin}--\ev{types/nmax} games per
-point; exploratory, unadjusted). For SELFBANK-V1 the memory arm is the agent's own bank, its first registered arm.}
+point; exploratory, unadjusted). Blue: Qwen3-4B; violet: Claude Haiku 5.5. For SELFBANK-V1 the memory arm is the agent's own bank, its first registered arm.}
 \label{fig:types}
 \end{figure}
 
@@ -650,7 +648,7 @@ of \ev{VsixQ/samegoal/N} V6 games, \ev{VfiveB/samegoal/n} of \ev{VfiveB/samegoal
 of \ev{WtwoQ/samegoal/N} in W2. In V6 the gain was \ev{VsixQ/samegoal/exact/diff} (\ev{VsixQ/samegoal/exact/ci}) on
 such games and \ev{VsixQ/samegoal/nonexact/diff} (\ev{VsixQ/samegoal/nonexact/ci}) on the rest, but same-goal games are
 mostly lamp-inspection and transform games: within the transform/other strata the difference between the two groups shrinks to
-\ev{VsixQ/samegoal/stratified/diff} in V6 and hardly changes in V5B (\ev{VfiveB/samegoal/stratified/diff}). For Haiku, without strata, it reverses
+\ev{VsixQ/samegoal/stratified/diff} in V6; in V5B, where the gains were \ev{VfiveB/samegoal/exact/diff} and \ev{VfiveB/samegoal/nonexact/diff}, it hardly changes (\ev{VfiveB/samegoal/stratified/diff}). For Haiku, without strata, it reverses
 (\ev{HardA/samegoal/exact/diff} versus \ev{HardA/samegoal/nonexact/diff}). The literal goal text matched less often:
 the first walkthrough had it in \ev{VsixQ/literal/same/n} V6 games and \ev{VfiveB/literal/same/n} V5B games. Split
 that way, the gain was \ev{VsixQ/literal/same/diff} against \ev{VsixQ/literal/rest/diff} for the rest in V6, and
@@ -727,7 +725,7 @@ before [C32].
 \ev{TCB/experience_memory-placebo/diff}, and goal-similar walkthroughs beat walkthroughs of other targets.} With two targets per
 unit and a step budget of 1.25 times the expert path, the solve rate rose from \ev{TCB/solve/placebo} (placebo) to
 \ev{TCB/solve/experience_memory} (unit-level Wald \ev{TCB/experience_memory-placebo/ci}) [C9].
-The placebo was neutral (\ev{TCB/placebo-none/diff}). The registered
+The placebo estimate was close to no memory (\ev{TCB/placebo-none/diff}). The registered
 content contrast, package $-$ wrong-target walkthroughs, was \ev{TCB/experience_memory-mismatched_target/diff}
 (\ev{TCB/experience_memory-mismatched_target/ci}); wrong-target walkthroughs against the placebo, registered with
 hypotheses H3 and H4, both inconclusive (Table~\ref{tab:findings}), gave \ev{TCB/mismatched_target-placebo/diff} (\ev{TCB/mismatched_target-placebo/ci}). Units share

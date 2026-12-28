@@ -243,7 +243,7 @@
 | yes | ConfNine: the file of answer formats covers the published episodes | 3420 episodes |
 | yes | ConfNine: the answers without a tag fit the published counters of every episode |  |
 | yes | ConfNine: no request was repeated after an empty answer |  |
-| yes | textcraft-clear-v1: differences equal the README and its intervals are repeated within 0.6 points | 5 rows |
+| yes | textcraft-clear-v1: differences equal the README and its intervals are repeated to its one decimal | 5 rows |
 | yes | #427 Qwen3-4B: every game of the eight chunks was played once in all four conditions, every item twice | 4064 episodes, 1016 games, 508 items |
 | yes | #427 Qwen3.5-9B tune run: no-help games only, above the 85% limit of the plan | 77 of 80 |
 | yes | ScienceWorld: every variation was played in both conditions, and solved means score 100 | 72 variations |

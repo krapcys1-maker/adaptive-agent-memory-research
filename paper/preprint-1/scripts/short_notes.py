@@ -366,8 +366,10 @@ def k1(be):
             r = json.loads(x)
             solved.setdefault(r["arm"], []).append(r["solved"])
     out = {f"Kone/{s}": f"{100 * sum(solved[a]) / len(solved[a]):.1f}" for a, s in (("N", "none"), ("P", "placebo"), ("S", "random"), ("M", "memory"))}
-    out["Kone/plays"], out["Kone/diff"], out["Kone/ci"] = str(len(solved["M"])), "+0.027", "[-0.060, +0.114]"
-    out["Kone/ms/diff"], out["Kone/ms/ci"] = "-0.002", "[-0.081, +0.077]"
+    out["Kone/plays"], out["Kone/diff"], out["Kone/ci"] = str(len(solved["M"])), None, None
+    import repeat_intervals
+    for tag, (d, ci) in zip(("Kone/", "Kone/ms/"), map(repeat_intervals.k1_intervals().get, "PS")):  # points to shares
+        out[f"{tag}diff"], out[f"{tag}ci"] = be.f3(d / 100), be.ci3([x / 100 for x in ci])
     be.check("short notes: solved tasks of K1, counted from its eval files, and its interval equal the README",
              all(len(v) == 444 for v in solved.values()) and f"N {out['Kone/none']}%, P {out['Kone/placebo']}%," in text and f"M {out['Kone/memory']}%" in text
              and f"S {out['Kone/random']}%," in text and "| M - P | +2.7 | [-6.0; 11.4] |" in text and "| M - S | -0.2 | [-8.1; 7.7] |" in text and abs(sum(solved["M"]) - sum(solved["P"])) / 444 - .027 < .0005, "; ".join(f"{k} {sum(v)}" for k, v in solved.items()))

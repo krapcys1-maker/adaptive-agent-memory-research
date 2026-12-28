@@ -234,8 +234,10 @@ def run(be):
     out["Uns/pred/ci"], out["Uns/pred/diff"] = be.ci3(pred["test"]["ci"]), be.f3(pred["test"]["diff"])
     out["Uns/pred/50/ci"] = be.ci3(pred["within_50_steps"]["ci"])
     for key, short in (("UnsFour", "qwen3-4b"), ("UnsNine", "qwen3.5-9b")):
-        out[f"{key}/pred/diff"] = be.f3(pred["each_model_alone"][short]["diff"])
-        out[f"{key}/pred/ci"] = be.ci3(pred["each_model_alone"][short]["ci"])
+        # from per_episode.csv: prediction.json keeps four places, and rounding those again can move the third
+        pkg = "alfworld-unseen-134-" + short.replace("qwen3.5", "qwen35")
+        diff, ci, _ = P.two_groups(P.lead(pkg, "retrieved_task", 20))
+        out[f"{key}/pred/diff"], out[f"{key}/pred/ci"] = be.f3(diff), be.ci3(ci)
         out[f"{key}/pred/50/diff"] = be.f3(pred["within_50_steps"]["each_model_alone"][short]["diff"])
     out["Uns/pred/verdict"] = pred["test"]["verdict"]
     be.check("the prediction verdict is the one the README states", pred["test"]["verdict"] == "the prediction holds"

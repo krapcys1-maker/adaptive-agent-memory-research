@@ -3,7 +3,7 @@
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.92\textwidth]{figures/fig_design.pdf}
+\includegraphics[width=\textwidth]{figures/fig_design.pdf}
 \caption{The design of the two main tests. Every game is played in every condition of its test. The memory block is left out or filled with different content; the
 agent, its instructions and the game stay the same. The first main test had four conditions, without the card; the second had all five. The procedure card is derived
 from the same memory bank.}
@@ -73,14 +73,13 @@ shown is the one of this task type.}
 \end{table}
 
 \paragraph{Models.} Qwen3-4B (in full Qwen3-4B-Instruct-2507, FP8 weights), Qwen3.5-9B and Llama-3.1-8B-Instruct ran with vLLM on local or rented cards at temperature 0.7.
-Claude Haiku 5.5 and gpt-6-luna were called through their APIs. The open models and gpt-6-luna choose from a list of allowed
-actions. In ALFWorld, Haiku gets the command grammar without a list. Its
+Claude Haiku 5.5 and gpt-6-luna were called through their APIs. In ALFWorld the open models and gpt-6-luna see a list of the allowed actions, but can still write another command; in TextCraft every model gets only the forms of the commands. In ALFWorld, Haiku gets the command grammar without a list. Its
 runs count wins within 20 steps, because a pilot showed that it wins most games within 50 steps even without memory. After that pilot, and before the main run, the
 laboratory made its rule stricter, which moved the limit from 30 to 20 steps (Appendix~\ref{app:methods}).
 
 \paragraph{How to read a result.} The claims of one main test share a 5\% error for each model, so
 their intervals are at 98.75\% (four claims) and 99\% (five claims). We compute each interval twice, with games independent and with
-games grouped by room (first test) or by goal and room (second test), and use the wider. A claim is \emph{confirmed} when its interval lies
+games grouped by room (first test) or by the pair of goal and room (second test), and use the wider. A claim is \emph{confirmed} when its interval lies
 above zero; in the second test the mean lead must also stay positive with any one room left out. Otherwise it is \emph{open}: the test decides
 neither for nor against it.
 In the supporting runs the verdicts follow the plan of each run, whether it was public, private or registered inside the laboratory. Unless we say otherwise, the intervals shown are unadjusted 95\% intervals. \emph{Post hoc} marks what we chose to compute after seeing the results.
@@ -89,16 +88,15 @@ interval contains zero and stays within $\pm 0.12$. This margin is wide: it does
 reported here.
 
 \paragraph{The other runs.} We treat all other runs as supporting evidence. Three names return often: the \emph{development run} (V5B, Qwen3-4B, \ev{VfiveB/n} games, stopped early), the \emph{300-game run} (V6, Qwen3-4B) and the \emph{Haiku run} on the same 300 games.
-Many of these runs play each game once per condition, and some lack one of the controls. Of the runs with walkthroughs, \rec{430},
-\rec{502} and the ScienceWorld run have no placebo, \rec{409} has no condition without memory, and the small test \rec{448} has neither. Most protocols were registered only inside the laboratory, with its own time
-stamps. The plans of the tests of places, relevance, place or procedure, first steps, goal wording, short notes and the command hint were public before their runs.
+Many of these runs play each game once per condition, and some lack one of the controls. Of the runs with walkthroughs, the usual-places run on Qwen3-4B (\rec{430}), the first-steps run (\rec{502}) and the ScienceWorld run have no placebo, the relevance test (\rec{409}) has no condition without memory, and a 54-game test of hidden places (\rec{448}) has neither. The protocols of the earlier laboratory programs were registered only inside the laboratory, with its own time
+stamps. The plans of the tests of places, relevance, place or procedure, first steps, goal wording, the six tests of short notes in Section~\ref{sec:notes} and the command hint were public before their runs.
 Three programs failed their own checks and are used for no claim
 (Section~\ref{sec:failures}). Splits by task type or by a property of
 the shown walkthrough are descriptive. Table~\ref{tab:names} in the appendix lists the main runs with their names, models, games and records.
 
 \paragraph{Malformed answers.} Our measure of malformed answers is the rate of answers without an action tag, cut-off answers left out. In the ALFWorld runs a condition is a \emph{measurement problem} when this rate differs from the placebo's by more
 than 0.03 per step and the interval of the difference excludes zero; earlier programs had further or other criteria (Appendix~\ref{app:methods}). We apply the same limit to comparisons with no memory. For Qwen3-4B, blocks shown in every
-step crossed this limit wherever we counted, because any such block changes the format of its answers (Section~\ref{sec:placebofmt}). We call such comparisons \emph{format-confounded}.
+step crossed this limit wherever we counted in ALFWorld, because any such block changes the format of its answers (Section~\ref{sec:placebofmt}). We call such comparisons \emph{format-confounded}.
 The exception is walkthroughs shown in the first five steps only: over the whole game they stayed within the limit (Appendix~\ref{app:results}).
 Appendix~\ref{app:methods} gives the full design, the exact settings, the statistical rules, a change of the format rule after one
 program had failed, and which programs share games.
