@@ -145,7 +145,7 @@ without any caching; descriptive, without an interval). With the placebo a win c
 \textbf{Published costs per win point both ways.} We divided the published tokens per game by the share of wins. In one ALFWorld study,
 where GPT-4.1-mini saw short examples from a stronger model at every step, a win became cheaper, as in our data for the Qwen models: about 72 instead of 237 thousand tokens
 \citep{sarukkai2025distillation}. In another, where Qwen3.5-4B saw two earlier trajectories found by plain retrieval, it became more expensive: about 321
-instead of 145 thousand \citep[their Table~16]{he2026memorytax}, although there too more games were won and in fewer steps. In a third study all 13
+instead of 145 thousand \citep[their Table~17]{he2026memorytax}, although there too more games were won and in fewer steps. In a third study all 13
 memory methods used more tokens per game than the same model without memory, and 12 of them more per win, by our calculation; plain BM25
 retrieval used 2.5 times as many per game \citep{wang2026evomembench}. Per play, our walkthroughs cost \ev{ConfFour/tokensperplay/rt} against \ev{ConfFour/tokensperplay/none}
 thousand tokens with Qwen3-4B and \ev{ConfNine/tokensperplay/rt} against \ev{ConfNine/tokensperplay/none} thousand with Qwen3.5-9B.
@@ -615,8 +615,8 @@ RULE-V2 used the same games. In Haiku~A effects differ between types (Cochran's
 $Q=\ev{HardA/main/cochranQ}$ \citep{cochran1954combination}; $df=\ev{HardA/main/cochranQ/df}$, $p=\ev{HardA/main/cochranQ/p}$): transform
 \ev{HardA/main/transform/diff}, other \ev{HardA/main/other/diff}. The largest gains there were in lamp inspection
 (\ev{HardA/type/look/retrieved_task-placebo/diff}) and heating (\ev{HardA/type/heat/retrieved_task-placebo/diff}),
-and the two-object gain (\ev{HardA/type/two/retrieved_task-placebo/diff}) exceeded those in cleaning and cooling, as
-other ALFWorld setups have reported for demonstrations \citep{wang2025dice}. We therefore report the type pattern, as
+and the two-object gain (\ev{HardA/type/two/retrieved_task-placebo/diff}) exceeded those in cleaning and cooling. In one
+other study a better choice of demonstrations also helped a ReAct agent most on the two-object task \citep{wang2025dice}. We therefore report the type pattern, as
 an exploratory result, only for Qwen3-4B.
 In a separate exploratory analysis pooling the four Haiku runs by distinct heating game
 (Appendix~\ref{app:budgetcontrols}), the expert advantage was \ev{pooled/heat/retrieved_task-placebo/diff}

@@ -12,7 +12,7 @@ Voyager a skill library \citep{wang2024voyager}, and CLIN and ReasoningBank accu
 \citep{majumder2023clin,ouyang2026reasoningbank}. Our ALFWorld harness, prompts and retrieval wrapper come from
 the public AdaMEM code \citep{adamem2026code}. Surveys cover the wider design space
 \citep{zhang2025memorysurvey,hu2025memoryage}. Retrieved demonstrations are brittle: their benefit depends on how
-similar they are to the task \citep{verma2024brittle}, and in ALFWorld demonstration effects are large on some task
+similar they are to the task \citep{verma2024brittle}, and in ALFWorld a better choice of demonstrations helps more on some task
 types, including the two-object task \citep{wang2025dice}. A randomly chosen trajectory can already carry much of the gain:
 on AppWorld it raised task completion from 35.1 to 58.9\%, and selection by similarity raised it further to 64.0\%
 \citep{gupta2025leveraging}. Gains in new rooms are not guaranteed: with Qwen3-8B an agent without memory solved 76.9\% of
@@ -36,8 +36,8 @@ question, \citet{kohar2025procedural} study retrieval of equivalent procedures w
 and \citet{hu2026experiencereuse} report that abstract procedural memories transfer more reliably across task
 families, while detailed trajectories are highly informative within a family: in one transfer direction in ALFWorld, filling the
 memory first with another task changed success by $-9.5$ points for raw trajectories and $+6.5$ for insights; both ended at a
-similar level (71.0 and 72.0\%), above the 54\% without memory. \citet{xing2026agentsreaddemos} find that subgoal structure is the active ingredient of web-agent
-demonstrations. Counter-evidence that raw episodes are competitive with abstractions also exists
+similar level (71.0 and 72.0\%), above the 54\% without memory. \citet{xing2026agentsreaddemos} find that on vaguely described web tasks grouping the steps under subgoals makes demonstrations
+useful, and that on precisely described tasks no format helps. Counter-evidence that raw episodes are competitive with abstractions also exists
 \citep{zhang2026faulty,wang2026antipersistence,lei2026skillevolbench}: in ALFWorld, summarised trajectories gave GPT-5.4-mini 91.1\%, against 75.3\% for
 the best of three lesson-style memories built from them \citep{zhang2026faulty}. With Qwen3-Coder-Next, raw trajectories and stored
 abstractions did equally well there (84.4 and 84.7\%), and an agent that chose for each task whether to use trajectories directly or turn them into
@@ -60,9 +60,9 @@ type-level procedure card did not replace the walkthroughs for Claude Haiku 5.5,
 
 \paragraph{Own versus expert experience.}
 An agent's own successful trajectories can serve as in-context examples \citep{sarukkai2025selfgen}; ExpRAG retrieves expert trajectories and the agent's own failed first attempts, includes a mismatched-expert
-control, and reports that its fine-tuned variant helps in ALFWorld but not in ScienceWorld \citep{ferraz2026exprag}.
-ExpeL, ReasoningBank, AdaMEM and Memp build banks from the agent's own successes
-\citep{zhao2024expel,ouyang2026reasoningbank,adamem2026,fang2026memp}. In our RULE-V2 program the agent's own
+control, and reports that its fine-tuned variant can use those failed attempts in ALFWorld but not in ScienceWorld \citep{ferraz2026exprag}.
+ExpeL and AdaMEM retrieve from the agent's own successes
+\citep{zhao2024expel,adamem2026}, ReasoningBank distils its successes and failures \citep{ouyang2026reasoningbank}, and Memp starts from the gold trajectories of the training set \citep{fang2026memp}. In our RULE-V2 program the agent's own
 successful trajectories did as well as the expert walkthroughs for Claude Haiku 5.5 (a descriptive comparison);
 a repeat on Qwen3-4B was inconclusive, and on Qwen3.5-9B the own bank did worse than the expert bank (Section~\ref{sec:pending}).
 
@@ -101,10 +101,10 @@ every arm, three model families on the same games, and a confirmation on other g
 \paragraph{Statistics of agent evaluations.}
 We follow recommendations to report paired differences and clustered standard errors \citep{miller2024errorbars},
 and we report score intervals \citep{newcombe1998improved} and exact McNemar tests \citep{mcnemar1947note} next to Wald intervals because Wald intervals are
-unreliable for small subsets \citep{bowyer2025clt}. Concerns about seeds and reporting practice in deep RL
+unreliable for small subsets \citep{bowyer2025clt}. Concerns about seeds and reporting practice in deep RL and NLP
 \citep{henderson2018deep,agarwal2021precipice,dodge2019show} apply, and language models can give different results for the same input even
 under settings meant to be deterministic \citep{atil2024nondeterminism}: the laboratory's programs use a single seed; \rec{452} uses two, \rec{456} uses three, and \rec{403} and \rec{404} on Qwen3.5-9B test two new seeds next to a first one that suggested their questions.
 
 \paragraph{Open, many-author science.}
-Our authorship rule follows BIG-bench's cut-off-based inclusion \citep{srivastava2022bigbench}, and contributions are
+As in BIG-bench \citep{srivastava2022bigbench}, people whose contributions were accepted are invited to be authors; we add a cut-off date. Contributions are
 recorded with the CRediT taxonomy \citep{brand2015beyond,niso2022credit}.
