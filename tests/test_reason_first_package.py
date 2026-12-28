@@ -71,6 +71,8 @@ def test_the_result_tables(numbers, readme):
         assert f"| {title} | **{signed(x['named'][0])}** {span(x['named'])} | {x['verdict']} | {signed(x['clean'][0])} {span(x['clean'])} |" in readme
     both = level["named, places with the right line"]
     assert f'On those 157 places "at once" named a true cause in {both["odrazu"][0]:.1f}% and "reasoning" in {both["mysl"][0]:.1f}%' in readme
+    alt = {v: round((both if v in ("odrazu", "mysl") else level["named"])[v][0]) for v in check.VERSIONS}
+    assert f"{alt['inna']}% after an unrelated recipe, {alt['odrazu']}% at once, {alt['mysl']}% after reasoning, {alt['przepis']}% after the right recipe" in readme
 
 
 def test_the_sentences_with_numbers(numbers, readme):
@@ -78,10 +80,16 @@ def test_the_sentences_with_numbers(numbers, readme):
     assert f"A is {signed(planned[A]['gpt'][0])} for one and {signed(planned[A]['sonnet'][0])} for the other, B {signed(planned[B]['gpt'][0])} for both, C {signed(planned[C]['gpt'][0])} and {signed(planned[C]['sonnet'][0])}" in readme
     assert f"{planned[B]['gpt'][0]:.1f}" == f"{planned[B]['sonnet'][0]:.1f}"
     assert planned[A]["right amount, places"] == 92 and planned[B]["right amount, places"] == 34
-    assert f"reasoning gained {plain(planned[A]['right amount'][0])} points {span(planned[A]['right amount'])} and the right line {plain(planned[B]['right amount'][0])} {span(planned[B]['right amount'])} (34 places)" in readme
+    assert f"There is one: {signed(planned[A]['right amount'][0])} points {span(planned[A]['right amount'])}" in readme
+    assert f"The right line also helped where the amount was right, {signed(planned[B]['right amount'][0])} points {span(planned[B]['right amount'])}. These are only 34 places" in readme
+    key = "every dispute about the main measure resolved the other way"
+    x, y, w = (planned[p][key] for p in (A, B, C))
+    assert f"{signed(x[0])} {span(x)}, {signed(y[0])} {span(y)} and {signed(w[0])} {span(w)}. No verdict changes" in readme
+    assert [check.verdict(v) for v in (x, y, w)] == [planned[p]["verdict"] for p in (A, B, C)] == ["better", "better", "worse"]
     x, y = described["przepis", "odrazu"]["named"], described["inna", "odrazu"]["named"]
-    assert f"{signed(x[0])} points {span(x)}" in readme and f"({signed(y[0])} {span(y)})" in readme
-    assert f"names a true cause in {level['named']['ready'][0]:.1f}% of the places" in readme
+    assert f"by {x[0]:.1f} points {span(x)}" in readme and f"({signed(y[0])} {span(y)}; 95% intervals)" in readme
+    f = numbers["form"]
+    assert "names a true cause in {:.1f}% of the places ({} of {} and {} of {})".format(level["named"]["ready"][0], *f["ready-made sentence for craft"], *f["ready-made sentence for get"]) in readme
     wrong = 471 - kinds["przepis"]["good"]
     assert f"{100 * wrong / 471:.0f}% of the explanations ({wrong} of 471)" in readme
     form = [obstacles[o]["mysl"] for o in ("singular or plural of a name", "form of a name", "two items in one get")]
@@ -89,15 +97,21 @@ def test_the_sentences_with_numbers(numbers, readme):
     form = [obstacles[o]["przepis"] for o in ("singular or plural of a name", "form of a name")]
     assert f"({sum(a for a, _ in form)} of {sum(b for _, b in form)})" in readme
     x = numbers["commands"]["przepis"]
-    assert "in {} of the {} answers that named a true cause, and in {} of the {} that did not".format(*x["right line as the command, cause named"], *x["right line as the command, cause not named"]) in readme
+    lost, found = x["right line as the command, cause not named"], x["right line as the command, cause named"]
+    assert f"{lost[0]} of the {lost[1]} answers that missed the cause still gave exactly that line as the next command, and {x['of these a repair that is possible at once, cause not named']} of these repaired" in readme
+    assert f"Of the {found[1]} answers that named a true cause, {found[0]} gave the line" in readme
     form = numbers["form"]
-    assert "stand in {1} of 471 reasonings; {0} of these answers named a true cause. Without them it was {2} of {3}".format(*form["cause named, reasoning quotes the right line"], *form["cause named, reasoning does not quote it"]) in readme
+    assert "In {1} of 471 reasonings the text of the right recipe stands word for word; {0} of these answers named a true cause. Of the other {3} it was {2}".format(*form["cause named, reasoning quotes the right line"], *form["cause named, reasoning does not quote it"]) in readme
     assert f"The right line was copied in {form['right line copied'][0]} of 471 answers, the other line in {form['other line copied'][0]}" in readme
-    assert f"median of {form['reasoning, median tokens']} tokens" in readme and form["reasoning cut at the limit"] == 3 and form["sentences cut"] == 0
+    assert f"median of {form['reasoning, median tokens']} tokens" in readme and form["cause named, reasoning cut"] == (1, 3) and form["sentences cut"] == 0
+    assert form["sentences that speak of copying"][0] == 0 and [form[f"sentences that name the product of the other line, {v}"][0] for v in check.VERSIONS.values()] == [0, 0, 0, 24] and "24 of 471 explanations after the unrelated recipe" in readme
     assert {kinds[v]["words"] for v in kinds} == {10, 11, 13}
     p = numbers["parts"]
     old, new = p["places of the pilot", *A], p["new places", *A]
-    assert (old[0], new[0]) == (133, 86) and f"{plain(old[1][0])} points in the first and {plain(new[1][0])} {span(new[1])} in the new ones; for the right line {plain(p['places of the pilot', *B][1][0])} and {plain(p['new places', *B][1][0])}" in readme
+    assert (old[0], new[0]) == (133, 86) and f"{signed(new[1][0])} {span(new[1])} for A and {signed(p['new places', *B][1][0])} {span(p['new places', *B][1])} for B, against {signed(old[1][0])} and {signed(p['places of the pilot', *B][1][0])}" in readme
+    for part, title in (("wrong amount", "the amount was wrong, alone or with something else"), ("the item does not exist", "the item does not exist"), ("right amount, the item exists", "anything else")):
+        k, x, (first, second) = p[part, *A]
+        assert f"| {title} | {k} | {first} of {3 * k} | {second} of {3 * k} | {signed(x[0])} {span(x)} |" in readme
 
 
 def test_the_table_of_obstacles(numbers, readme):
@@ -113,11 +127,11 @@ def test_the_short_answer_and_the_other_pages(numbers, readme):
     level, planned = numbers["level"]["named"], numbers["planned"]
     a, b, c = (planned[p]["named"] for p in (A, B, C))
     assert f"in **{level['odrazu'][0]:.1f}%** of its answers. When it reasoned first, in **{level['mysl'][0]:.1f}%**: **{signed(a[0])} points** {span(a)}" in readme
-    assert f"in **{level['przepis'][0]:.1f}%**, against {level['inna'][0]:.1f}% after an unrelated recipe: **{signed(b[0])} points** {span(b)}" in readme
-    assert f"reasoning did **{-c[0]:.1f} points** [{-c[2]:.1f}, {-c[1]:.1f}] worse" in readme
+    assert f"copy that recipe first: **{level['przepis'][0]:.1f}%**, against {level['inna'][0]:.1f}% after an unrelated recipe: **{signed(b[0])} points** {span(b)}" in readme
+    assert f"**{-c[0]:.1f} points** [{-c[2]:.1f}, {-c[1]:.1f}] less than the right recipe" in readme
     front = flat("README.md")
     assert f"in {level['odrazu'][0]:.1f}% of its answers, after reasoning in {level['mysl'][0]:.1f}% (**{signed(a[0])} points**, 98.33% interval **{signed(a[1])} to {signed(a[2])}**)" in front
-    assert f"it was {level['przepis'][0]:.1f}%, after an unrelated one {level['inna'][0]:.1f}% (**{signed(b[0])} points**, **{signed(b[1])} to {signed(b[2])}**)" in front
+    assert f"it named a true cause in {level['przepis'][0]:.1f}%, with an unrelated one in {level['inna'][0]:.1f}% (**{signed(b[0])} points**, **{signed(b[1])} to {signed(b[2])}**; 157 places)" in front
     with (ROOT / "data/lab/experiment-registry.csv").open(encoding="utf-8", newline="") as f:
         row = next(r for r in csv.DictReader(f) if r["experiment_id"] == "TEXTCRAFT-REASON-FIRST-219-QWEN3-4B")
     raw = lambda x: f"{x[0]:+.1f} [{x[1]:.1f},{x[2]:.1f}]"  # noqa: E731
@@ -136,18 +150,30 @@ def test_the_charts_follow_the_data(numbers):
     (lambda d: d["answers"][0].update(pytanie_sha="0" * 64), "another prompt"),
     (lambda d: d["judge-gpt"].pop(next(iter(d["judge-gpt"]))), "a grade is missing"),
     (lambda d: d["coordinator-disputes"].pop(next(iter(d["coordinator-disputes"]))), "a dispute is not resolved"),
+    (lambda d: d["to_judge"].update({k: {**x, "why": "Something else"} for k, x in list(d["to_judge"].items())[:1]}), "saw another sentence"),
+    (lambda d: d["to_judge"].update({k: {**x, "facts": {**x["facts"], "inventory": {"egg": 1}}} for k, x in list(d["to_judge"].items())[7:8]}), "belongs to another place"),
     (lambda d: d["coordinator-blind-40"].pop(next(iter(d["coordinator-blind-40"]))), "not the ones that were drawn"),
 ])
 def test_wrong_data_are_noticed(data, change, message):
     d = {k: copy.copy(v) for k, v in data.items()}
     d["answers"] = [dict(r) for r in d["answers"]]
     change(d)
-    with pytest.raises((AssertionError, KeyError), match=message):
+    with pytest.raises(ValueError, match=message):
         check.check(d)
 
 
 def test_a_changed_explanation_is_noticed(data):
     d = {**data, "answers": [dict(r) for r in data["answers"]]}
     d["answers"][5]["dlaczego"] += " or not"
-    with pytest.raises(KeyError):
+    with pytest.raises(ValueError, match="saw another sentence"):
         check.check(d)
+
+
+def test_a_wrong_or_repeated_grade_is_noticed(monkeypatch):
+    rows = check.lines("coordinator-disputes.jsonl")
+    for bad in ([{**rows[0], "kto": "gpt"}, *rows[1:]], [{**rows[0], "verdict": "good", "kind": "false"}, *rows[1:]], [*rows, rows[0]]):
+        real = check.lines
+        with monkeypatch.context() as m:
+            m.setattr(check, "lines", lambda name, bad=bad, real=real: bad if name == "coordinator-disputes.jsonl" else real(name))
+            with pytest.raises(ValueError):
+                check.load()

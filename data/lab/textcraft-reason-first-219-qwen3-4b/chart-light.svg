@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="280" viewBox="0 0 800 280" role="img" aria-labelledby="title desc">
 <title id="title">Reasoning helps it name the cause, the right recipe helps more</title>
-<desc id="desc">Share of explanations that name a true cause of the refusal. copies an unrelated recipe first: 13.4%, without anything false 8.9%. answers at once: 19.1%, without anything false 14.6%. reasons first: 34.4%, without anything false 28.7%. copies the right recipe first: 59.9%, without anything false 42.3%.</desc>
+<desc id="desc">Share of explanations that name a true cause of the refusal. copy an unrelated recipe first: 13.4%, without anything false 8.9%. answer at once: 19.1%, without anything false 14.6%. reason first: 34.4%, without anything false 28.7%. copy the right recipe first: 59.9%, without anything false 42.3%.</desc>
 <rect x=".5" y=".5" width="799" height="279" rx="12" fill="#ffffff" stroke="#d1d9e0"/>
 <g font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
 <text x="28" y="38" font-size="20" font-weight="700" fill="#1f2328">Reasoning helps it name the cause, the right recipe helps more</text>
@@ -10,19 +10,19 @@
 <path d="M392 110V244" stroke="#e6e9ed"/><text x="392" y="262" font-size="13" text-anchor="middle" fill="#59636e">20%</text>
 <path d="M524 110V244" stroke="#e6e9ed"/><text x="524" y="262" font-size="13" text-anchor="middle" fill="#59636e">40%</text>
 <path d="M656 110V244" stroke="#e6e9ed"/><text x="656" y="262" font-size="13" text-anchor="middle" fill="#59636e">60%</text>
-<text x="28" y="132" font-size="14" fill="#59636e">copies an unrelated recipe first</text>
+<text x="28" y="132" font-size="14" fill="#59636e">copy an unrelated recipe first</text>
 <path d="M260 118h57.9v18h-57.9z" fill="#0969da"/>
 <path d="M319.9 118h24.4a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-24.4z" fill="#9ec8f5"/>
 <text x="356.3" y="133" font-size="14" fill="#1f2328">13% <tspan fill="#59636e">(9%)</tspan></text>
-<text x="28" y="164" font-size="14" fill="#59636e">answers at once</text>
+<text x="28" y="164" font-size="14" fill="#59636e">answer at once</text>
 <path d="M260 150h95.7v18h-95.7z" fill="#0969da"/>
 <path d="M357.7 150h24.4a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-24.4z" fill="#9ec8f5"/>
 <text x="394.1" y="165" font-size="14" fill="#1f2328">19% <tspan fill="#59636e">(15%)</tspan></text>
-<text x="28" y="196" font-size="14" fill="#59636e">reasons first</text>
+<text x="28" y="196" font-size="14" fill="#59636e">reason first</text>
 <path d="M260 182h188.2v18h-188.2z" fill="#0969da"/>
 <path d="M450.2 182h32.8a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-32.8z" fill="#9ec8f5"/>
 <text x="495.0" y="197" font-size="14" fill="#1f2328">34% <tspan fill="#59636e">(29%)</tspan></text>
-<text x="28" y="228" font-size="14" fill="#59636e">copies the right recipe first</text>
+<text x="28" y="228" font-size="14" fill="#59636e">copy the right recipe first</text>
 <path d="M260 214h277.9v18h-277.9z" fill="#0969da"/>
 <path d="M539.9 214h111.3a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-111.3z" fill="#9ec8f5"/>
 <text x="663.2" y="229" font-size="14" fill="#1f2328">60% <tspan fill="#59636e">(42%)</tspan></text>

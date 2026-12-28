@@ -7,6 +7,7 @@ import functools
 import gzip
 import hashlib
 import json
+import math
 import random
 import re
 import sys
@@ -43,6 +44,18 @@ def key(r):
     return short_key(r["bieg"], r["miejsce"], r["wersja"], r["los"], r["dlaczego"])
 
 
+def need(condition, message):
+    """An assert that python -O does not switch off."""
+    if not condition:
+        raise ValueError(message)
+
+
+def table(rows, key_of, name):
+    made = {key_of(x): x for x in rows}
+    need(len(made) == len(rows), f"a row is given twice in {name}")
+    return made
+
+
 def lines(name):
     raw = (HERE / name).read_bytes()
     raw = gzip.decompress(raw) if name.endswith(".gz") else raw
@@ -50,13 +63,16 @@ def lines(name):
 
 
 def load():
+    files = {"judge-gpt": ("judge-gpt.jsonl.gz", "gpt"), "judge-sonnet": ("judge-sonnet.jsonl.gz", "sonnet"),
+             "coordinator-disputes": ("coordinator-disputes.jsonl", "koordynator"), "coordinator-blind-40": ("coordinator-blind-40.jsonl", "koordynator slepo")}
     grades = {}
-    for name in ("judge-gpt.jsonl.gz", "judge-sonnet.jsonl.gz", "coordinator-disputes.jsonl", "coordinator-blind-40.jsonl"):
-        rows = lines(name)
-        grades[name.split(".")[0]] = {x["id"]: x for x in rows}
-        assert len(grades[name.split(".")[0]]) == len(rows), f"a grade is given twice in {name}"
-    return {"questions": {q["miejsce"]: q for q in lines("questions.jsonl.gz")}, "answers": lines("answers.jsonl.gz"), "to_judge": {x["id"]: x for x in lines("to-judge.jsonl.gz")},
-            "old": lines("old-explanations.jsonl"), "commands": {(x["place"], x["version"], x["draw"]): x for x in lines("commands.jsonl")}, **grades}
+    for name, (file, who) in files.items():
+        grades[name] = table(lines(file), lambda x: x["id"], file)
+        for x in grades[name].values():
+            right_kind = x["kind"] in KINDS if x["verdict"] == "bad" else x["verdict"] in ("good", "none") and x["kind"] is None
+            need(x["kto"] == who and right_kind, f"not a valid grade in {file}")
+    return {"questions": table(lines("questions.jsonl.gz"), lambda x: x["miejsce"], "questions"), "answers": lines("answers.jsonl.gz"), "to_judge": table(lines("to-judge.jsonl.gz"), lambda x: x["id"], "to-judge"),
+            "old": lines("old-explanations.jsonl"), "commands": table(lines("commands.jsonl"), lambda x: (x["place"], x["version"], x["draw"]), "commands"), **grades}
 
 
 def named(e):
@@ -75,11 +91,11 @@ def frozen_files():
     """The 18 files are the ones whose SHA-256 stands in the public plan."""
     plan = PLAN.read_text(encoding="utf-8")
     listed = re.findall(r"^([0-9a-f]{64})  (\S+)$", plan, re.M)
-    assert FROZEN in plan and len(listed) == 18, "the plan does not list the frozen files"
+    need(FROZEN in plan and len(listed) == 18, "the plan does not list the frozen files")
     where = {"pytania.jsonl": gzip.decompress((HERE / "questions.jsonl.gz").read_bytes()), "wzorzec.jsonl": (HERE / "old-explanations.jsonl").read_bytes()}
     for digest, name in listed:
-        assert sha(where.get(name) or (HERE / "frozen" / name).read_bytes()) == digest, f"{name} is not the frozen file"
-    assert sha("".join(f"{digest}  {name}\n" for digest, name in listed))[:16] == FROZEN, "the identifier does not belong to these files"
+        need(sha(where.get(name) or (HERE / "frozen" / name).read_bytes()) == digest, f"{name} is not the frozen file")
+    need(sha("".join(f"{digest}  {name}\n" for digest, name in listed))[:16] == FROZEN, "the identifier does not belong to these files")
 
 
 def check(d):
@@ -87,36 +103,47 @@ def check(d):
     q, answers = d["questions"], d["answers"]
     wanted = {(m, v, n) for m, x in q.items() for v in x["pytania"] for n in (1, 2, 3)}
     have = [(r["miejsce"], r["wersja"], r["los"]) for r in answers]
-    assert len(have) == len(set(have)) and set(have) == wanted == set(d["commands"]), "the run is not complete"
+    need(len(have) == len(set(have)) and set(have) == wanted == set(d["commands"]), "the run is not complete")
     for r in answers:
-        assert r["bieg"] == FROZEN and sha(q[r["miejsce"]]["pytania"][r["wersja"]]) == r["pytanie_sha"], "an answer to another prompt"
-        assert d["to_judge"][key(r)]["why"] == r["dlaczego"], "the judges saw another sentence"
+        need(r["bieg"] == FROZEN and sha(q[r["miejsce"]]["pytania"][r["wersja"]]) == r["pytanie_sha"], "an answer to another prompt")
     ready = {short("formulka", FROZEN, READY[0], m, t): (m, t) for m, x in q.items() for t in [READY[1] if x["polecenie"].lower().startswith("craft") else READY[2]]}
     old = {short("wzorzec", FROZEN, i, x["why"]): x for i, x in enumerate(d["old"])}
     own = {key(r) for r in answers}
+    sentences = [(key(r), r["dlaczego"], r["miejsce"]) for r in answers] + [(k, t, m) for k, (m, t) in ready.items()] + [(k, x["why"], x["miejsce"]) for k, x in old.items()]
+    need({k for k, _, _ in sentences} == set(d["to_judge"]), "the judges saw another sentence")
+    for k, why, m in sentences:
+        sheet = d["to_judge"][k]
+        need(sheet["why"] == why, "the judges saw another sentence")
+        need(sheet["facts"]["refused"] == q[m]["polecenie"] and sheet["facts"]["inventory"] == q[m]["plecak"], "a sheet of facts belongs to another place")
     gpt, sonnet, solved, blind = d["judge-gpt"], d["judge-sonnet"], d["coordinator-disputes"], d["coordinator-blind-40"]
-    assert set(gpt) == set(sonnet) == set(d["to_judge"]) == own | set(ready) | set(old), "a grade is missing"
+    need(set(gpt) == set(sonnet) == set(d["to_judge"]) == own | set(ready) | set(old), "a grade is missing")
     disputes = {k for k in own | set(ready) if names_and_clean(gpt[k]) != names_and_clean(sonnet[k])}
-    assert disputes == set(solved), "a dispute is not resolved, or an agreed grade was changed"
+    need(disputes == set(solved), "a dispute is not resolved, or an agreed grade was changed")
     drawn = random.Random("zgodne-40").sample(sorted(own - disputes), 40)
-    assert set(blind) == set(drawn), "the 40 agreed answers are not the ones that were drawn"
+    need(set(blind) == set(drawn), "the 40 agreed answers are not the ones that were drawn")
     kind = lambda e: "mixed" if e["kind"] == "mixed" else e["verdict"]  # noqa: E731
     again = [sum(kind(j[k]) == x["ocena"] for k, x in old.items()) for j in (gpt, sonnet)]
-    assert min(again) >= 54, "a judge no longer grades the old explanations as before"
+    need(min(again) >= 54, "a judge no longer grades the old explanations as before")
     grade = {k: solved.get(k) or gpt[k] for k in own | set(ready)}
-    return {"grade": grade, "ready": {m: grade[k] for k, (m, _) in ready.items()}, "disputes": disputes, "again": again,
+    same = collections.defaultdict(set)
+    for k in own | set(ready):
+        same[d["to_judge"][k]["why"], json.dumps(d["to_judge"][k]["facts"], sort_keys=True)].add(k)
+    unlike = [[len({f(grade[k]) for k in g}) > 1 for f in (named, clean)] + [len(g)] for g in same.values() if len({names_and_clean(grade[k]) for k in g}) > 1]
+    about = lambda f: {k for k in own | set(ready) if f(gpt[k]) != f(sonnet[k])}  # noqa: E731
+    return {"grade": grade, "main disputes": about(named), "second disputes": about(clean), "other categories": sum(gpt[k]["kind"] != sonnet[k]["kind"] or gpt[k]["verdict"] != sonnet[k]["verdict"] for k in (own | set(ready)) - disputes),
+            "unlike": (len(unlike), sum(n for *_, n in unlike), sum(a for a, *_ in unlike)), "ready": {m: grade[k] for k, (m, _) in ready.items()}, "disputes": disputes, "again": again,
             "blind": [sum(f(blind[k]) != f(gpt[k]) for k in drawn) for f in (named, clean)]}
 
 
 def interval(values, tail):
-    """Mean over places, and a bootstrap that draws whole tasks."""
+    """Mean over places, and a bootstrap that draws whole tasks. fsum: the plain sum differs between versions of Python."""
     groups = collections.defaultdict(lambda: [0.0, 0])
     for place, x in values.items():
         g = groups[place.split("|")[0]]
         g[0] += x
         g[1] += 1
     total, size = zip(*(groups[k] for k in sorted(groups)))
-    share = lambda s: 100 * sum(map(total.__getitem__, s)) / sum(map(size.__getitem__, s))  # noqa: E731
+    share = lambda s: 100 * math.fsum(map(total.__getitem__, s)) / sum(map(size.__getitem__, s))  # noqa: E731
     r, every = random.Random(1), range(len(total))
     drawn = sorted(share(r.choices(every, k=len(total))) for _ in range(6000))
     return share(every), drawn[int(tail * 6000)], drawn[min(5999, int((1 - tail) * 6000))]
@@ -168,15 +195,18 @@ def numbers(d, c):
             says = "open"
         x = difference(a, b, is_named)
         out["planned"][a, b] = {"named": main, "gpt": judges[0], "sonnet": judges[1], "right amount": interval(few, .025), "right amount, places": len(few), "clean": interval(difference(a, b, is_clean), .05 / 6),
+                                "every dispute about the main measure resolved the other way": interval(difference(a, b, lambda r: is_named(r) != (key(r) in c["main disputes"])), .05 / 6),
                                 "possible": interval(difference(a, b, possible), .025), "verdict": says, "more, fewer, same": [sum(v > 0 for v in x.values()), sum(v < 0 for v in x.values()), sum(v == 0 for v in x.values())]}
     for a, b in DESCRIBED:
         out["described"][a, b] = {n: interval(difference(a, b, f), .025) for n, f in (("named", is_named), ("clean", is_clean), ("possible", possible))}
     parts = {"places of the pilot": lambda x: x["stare"], "new places": lambda x: not x["stare"], "craft": lambda x: x["polecenie"].lower().startswith("craft"), "get": lambda x: x["polecenie"].lower().startswith("get"),
-             "one obstacle": lambda x: len(x["odpowiadaja"]) == 1, "wrong amount": lambda x: AMOUNT in x["odpowiadaja"], "right amount": lambda x: AMOUNT not in x["odpowiadaja"]}
+             "one obstacle": lambda x: len(x["odpowiadaja"]) == 1, "wrong amount": lambda x: AMOUNT in x["odpowiadaja"], "right amount": lambda x: AMOUNT not in x["odpowiadaja"],
+             "right amount, the item exists": lambda x: AMOUNT not in x["odpowiadaja"] and "nie istnieje" not in x["odpowiadaja"], "the item does not exist": lambda x: "nie istnieje" in x["odpowiadaja"]}
     for name, f in parts.items():
         for a, b in PLANNED[:2]:
             x = difference(a, b, is_named, {m for m, y in q.items() if f(y)})
-            out["parts"][name, a, b] = (len(x), interval(x, .025))
+            if x:
+                out["parts"][name, a, b] = (len(x), interval(x, .025), [sum(is_named(r) for r in by[v] if r["miejsce"] in x) for v in (b, a)])
     for a, b in PLANNED[:2]:
         x = collections.defaultdict(list)
         for m, v in difference(a, b, is_named).items():
@@ -191,13 +221,27 @@ def numbers(d, c):
         out["kinds"][v] = {**{k: sum(grade(r)["verdict"] == k for r in by[v]) for k in ("good", "none")}, **{k: sum(grade(r)["kind"] == k for r in by[v]) for k in KINDS},
                            "disputes": sum(key(r) in c["disputes"] for r in by[v]), "words": sorted(len(r["dlaczego"].split()) for r in by[v])[len(by[v]) // 2]}
         x = [r for r in by[v] if line(r)]
-        out["commands"][v] = {"right line as the command, cause named": share([r["polecenie"].strip() == line(r) for r in x if is_named(r)]), "right line as the command, cause not named": share([r["polecenie"].strip() == line(r) for r in x if not is_named(r)])}
+        out["commands"][v] = {"right line as the command, cause named": share([r["polecenie"].strip() == line(r) for r in x if is_named(r)]), "right line as the command, cause not named": share([r["polecenie"].strip() == line(r) for r in x if not is_named(r)]),
+                              "of these a repair that is possible at once, cause named": sum(possible(r) for r in x if is_named(r) and r["polecenie"].strip() == line(r)),
+                              "of these a repair that is possible at once, cause not named": sum(possible(r) for r in x if not is_named(r) and r["polecenie"].strip() == line(r))}
     copied = lambda r: line(r) in (r["krokA"] or "")  # noqa: E731
+    product = lambda command: re.sub(r"^craft \d+ | using .*", "", command)  # noqa: E731
+
+    def tells(r):
+        x, own_text = q[r["miejsce"]], r["dlaczego"].lower().replace("_", " ")
+        other = product(x["inna"])
+        return other in own_text and other not in x["polecenie"].lower().replace("_", " ") and other not in x["linia"]
+
+    ready_craft = [named(e) for m, e in c["ready"].items() if q[m]["polecenie"].lower().startswith("craft")]
+    ready_get = [named(e) for m, e in c["ready"].items() if q[m]["polecenie"].lower().startswith("get")]
     out["form"] = {"right line copied": share([copied(r) for r in by["przepis"]]), "other line copied": share([q[r["miejsce"]]["inna"] in (r["krokA"] or "") for r in by["inna"]]),
-                   "cause named, right line copied": share([is_named(r) for r in by["przepis"] if copied(r)]), "cause named, another line copied": share([is_named(r) for r in by["przepis"] if not copied(r)]),
+                   "cause named, right line copied": share([is_named(r) for r in by["przepis"] if copied(r)]), "cause named, requested line not copied": share([is_named(r) for r in by["przepis"] if not copied(r)]),
                    "cause named, reasoning quotes the right line": share([is_named(r) for r in by["mysl"] if line(r) and line(r).split(" ", 1)[1] in r["krokA"]]),
                    "cause named, reasoning does not quote it": share([is_named(r) for r in by["mysl"] if line(r) and line(r).split(" ", 1)[1] not in r["krokA"]]),
-                   "reasoning, median tokens": sorted(r["zetonyA"] for r in by["mysl"])[len(by["mysl"]) // 2], "reasoning cut at the limit": sum(r["limitA"] for r in by["mysl"]), "sentences cut": sum(r["limitB"] for r in rows)}
+                   "reasoning, median tokens": sorted(r["zetonyA"] for r in by["mysl"])[len(by["mysl"]) // 2], "reasoning cut at the limit": sum(r["limitA"] for r in by["mysl"]), "cause named, reasoning cut": share([is_named(r) for r in by["mysl"] if r["limitA"]]), "sentences cut": sum(r["limitB"] for r in rows),
+                   "ready-made sentence for craft": share(ready_craft), "ready-made sentence for get": share(ready_get),
+                   "sentences that speak of copying": share([bool(re.search(r"cop(?:y|ie)", r["dlaczego"], re.I)) for r in rows]),
+                   **{f"sentences that name the product of the other line, {VERSIONS[v]}": share([tells(r) for r in by[v] if q[r["miejsce"]]["linia"]]) for v in VERSIONS}}
     return out
 
 
@@ -205,17 +249,19 @@ def text(n, c):
     f = lambda x: f"{x[0]:6.1f} [{x[1]:.1f}, {x[2]:.1f}]"  # noqa: E731
     s = lambda x: f"{x[0]} of {x[1]}"  # noqa: E731
     name = {**VERSIONS, "ready": "ready-made sentence"}
-    t = [f"judges repeat the grade of {c['again'][0]} and {c['again'][1]} of 60 old explanations; disputes {len(c['disputes'])}; of 40 agreed answers read blind, {c['blind'][0]} and {c['blind'][1]} graded differently"]
+    t = [f"judges repeat the grade of {c['again'][0]} and {c['again'][1]} of 60 old explanations; disputes {len(c['disputes'])}; of 40 agreed answers read blind, {c['blind'][0]} and {c['blind'][1]} graded differently",
+         f"disputes about the main measure {len(c['main disputes'])}, about the second {len(c['second disputes'])}; another detailed category without a dispute {c['other categories']}",
+         f"same sentence and same facts, but another final result: {c['unlike'][0]} groups with {c['unlike'][1]} sentences, {c['unlike'][2]} of the groups in the main measure"]
     for what, x in n["level"].items():
         t += ["", f"{what} (%, 95%)"] + [f"  {name[v]}: {f(y)}" for v, y in x.items()]
     for (a, b), x in n["planned"].items():
         t += ["", f"{name[a]} - {name[b]}: {x['verdict']}"] + [f"  {k}: {f(y) if isinstance(y, tuple) else y}" for k, y in x.items() if k != "verdict"]
     for (a, b), x in n["described"].items():
         t += ["", f"{name[a]} - {name[b]} (described only, 95%)"] + [f"  {k}: {f(y)}" for k, y in x.items()]
-    t += ["", "parts, main measure (95%)"] + [f"  {p} ({k} places): {name[a]} - {name[b]} {f(x)}" for (p, a, b), (k, x) in n["parts"].items()]
+    t += ["", "parts, main measure (95%)"] + [f"  {p} ({k} places): {name[a]} - {name[b]} {f(x[0])}" + (f", {x[1][0]} to {x[1][1]} of {3 * k} answers" if len(x) > 1 else "") for (p, a, b), (k, *x) in n["parts"].items()]
     t += ["", "cause named, by what stopped the command"] + [f"  {o} ({x['places']}): " + ", ".join(f"{name[v]} {s(x[v])}" for v in VERSIONS) for o, x in sorted(n["obstacles"].items(), key=lambda y: (-y[1]["places"], y[0]))]
     t += ["", "grades"] + [f"  {name[v]}: {x}" for v, x in n["kinds"].items()]
-    t += ["", "commands, places with the right line"] + [f"  {name[v]}: " + ", ".join(f"{k} {s(y)}" for k, y in x.items()) for v, x in n["commands"].items()]
+    t += ["", "commands, places with the right line"] + [f"  {name[v]}: " + ", ".join(f"{k} {s(y) if isinstance(y, tuple) else y}" for k, y in x.items()) for v, x in n["commands"].items()]
     t += ["", "form"] + [f"  {k}: {s(x) if isinstance(x, tuple) else x}" for k, x in n["form"].items()]
     return "\n".join(t) + "\n"
 
@@ -228,7 +274,7 @@ def main():
     target = HERE / "numbers.txt"
     if "--write" in sys.argv:
         target.write_bytes(made.encode("utf-8"))
-    assert made == target.read_text(encoding="utf-8"), "numbers.txt does not follow from the data"
+    need(made == target.read_text(encoding="utf-8"), "numbers.txt does not follow from the data")
     print("OK: 2,256 answers, 18 frozen files, all grades and numbers")
 
 

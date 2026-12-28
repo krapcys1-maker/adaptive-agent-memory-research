@@ -1,4 +1,6 @@
 judges repeat the grade of 57 and 59 of 60 old explanations; disputes 174; of 40 agreed answers read blind, 0 and 0 graded differently
+disputes about the main measure 117, about the second 128; another detailed category without a dispute 207
+same sentence and same facts, but another final result: 8 groups with 22 sentences, 2 of the groups in the main measure
 
 named (%, 95%)
   at once:   24.7 [19.2, 29.9]
@@ -51,6 +53,7 @@ reasoning - at once: better
   right amount:    8.0 [1.9, 14.0]
   right amount, places: 92
   clean:   14.6 [9.0, 20.4]
+  every dispute about the main measure resolved the other way:   11.4 [6.8, 16.2]
   possible:   10.7 [6.5, 15.1]
   more, fewer, same: [64, 9, 146]
 
@@ -61,6 +64,7 @@ right line - other line: better
   right amount:   19.6 [8.6, 31.4]
   right amount, places: 34
   clean:   33.3 [25.4, 41.7]
+  every dispute about the main measure resolved the other way:   44.4 [35.5, 53.8]
   possible:   45.9 [37.9, 53.7]
   more, fewer, same: [89, 2, 66]
 
@@ -71,6 +75,7 @@ reasoning - right line: worse
   right amount:  -11.8 [-24.5, -0.9]
   right amount, places: 34
   clean:  -13.6 [-22.8, -4.7]
+  every dispute about the main measure resolved the other way:  -24.2 [-33.6, -14.4]
   possible:  -25.5 [-32.9, -18.4]
   more, fewer, same: [16, 74, 67]
 
@@ -90,20 +95,23 @@ reasoning - other line (described only, 95%)
   possible:   20.4 [14.0, 27.2]
 
 parts, main measure (95%)
-  places of the pilot (133 places): reasoning - at once   17.3 [11.5, 23.1]
-  places of the pilot (92 places): right line - other line   53.6 [44.6, 62.7]
-  new places (86 places): reasoning - at once   10.5 [4.3, 17.0]
-  new places (65 places): right line - other line   36.4 [24.6, 47.9]
-  craft (160 places): reasoning - at once   14.8 [9.5, 20.1]
-  craft (151 places): right line - other line   48.3 [40.9, 55.8]
-  get (59 places): reasoning - at once   14.1 [8.0, 20.8]
-  get (6 places): right line - other line    0.0 [0.0, 0.0]
-  one obstacle (174 places): reasoning - at once   12.6 [8.4, 17.0]
-  one obstacle (115 places): right line - other line   42.9 [35.2, 50.6]
-  wrong amount (127 places): reasoning - at once   19.4 [13.5, 25.4]
-  wrong amount (123 places): right line - other line   53.9 [45.4, 62.2]
-  right amount (92 places): reasoning - at once    8.0 [1.9, 14.0]
-  right amount (34 places): right line - other line   19.6 [8.6, 31.4]
+  places of the pilot (133 places): reasoning - at once   17.3 [11.5, 23.1], 76 to 145 of 399 answers
+  places of the pilot (92 places): right line - other line   53.6 [44.6, 62.7], 23 to 171 of 276 answers
+  new places (86 places): reasoning - at once   10.5 [4.3, 17.0], 86 to 113 of 258 answers
+  new places (65 places): right line - other line   36.4 [24.6, 47.9], 40 to 111 of 195 answers
+  craft (160 places): reasoning - at once   14.8 [9.5, 20.1], 111 to 182 of 480 answers
+  craft (151 places): right line - other line   48.3 [40.9, 55.8], 63 to 282 of 453 answers
+  get (59 places): reasoning - at once   14.1 [8.0, 20.8], 51 to 76 of 177 answers
+  get (6 places): right line - other line    0.0 [0.0, 0.0], 0 to 0 of 18 answers
+  one obstacle (174 places): reasoning - at once   12.6 [8.4, 17.0], 106 to 172 of 522 answers
+  one obstacle (115 places): right line - other line   42.9 [35.2, 50.6], 24 to 172 of 345 answers
+  wrong amount (127 places): reasoning - at once   19.4 [13.5, 25.4], 72 to 146 of 381 answers
+  wrong amount (123 places): right line - other line   53.9 [45.4, 62.2], 47 to 246 of 369 answers
+  right amount (92 places): reasoning - at once    8.0 [1.9, 14.0], 90 to 112 of 276 answers
+  right amount (34 places): right line - other line   19.6 [8.6, 31.4], 16 to 36 of 102 answers
+  right amount, the item exists (66 places): reasoning - at once    0.5 [-5.6, 6.2], 39 to 40 of 198 answers
+  right amount, the item exists (34 places): right line - other line   19.6 [8.6, 31.4], 16 to 36 of 102 answers
+  the item does not exist (26 places): reasoning - at once   26.9 [14.7, 40.0], 51 to 72 of 78 answers
   each different command once (190 places): reasoning - at once   14.5 [10.0, 19.3]
   each different command once (142 places): right line - other line   46.3 [39.0, 53.9]
 
@@ -134,18 +142,26 @@ grades
   other line: {'good': 42, 'none': 48, 'false': 277, 'mixed': 21, 'name_hidden': 18, 'later': 65, 'disputes': 14, 'words': 11}
 
 commands, places with the right line
-  at once: right line as the command, cause named 24 of 90, right line as the command, cause not named 86 of 381
-  reasoning: right line as the command, cause named 84 of 162, right line as the command, cause not named 108 of 309
-  right line: right line as the command, cause named 224 of 282, right line as the command, cause not named 123 of 189
-  other line: right line as the command, cause named 10 of 63, right line as the command, cause not named 77 of 408
+  at once: right line as the command, cause named 24 of 90, right line as the command, cause not named 86 of 381, of these a repair that is possible at once, cause named 10, of these a repair that is possible at once, cause not named 74
+  reasoning: right line as the command, cause named 84 of 162, right line as the command, cause not named 108 of 309, of these a repair that is possible at once, cause named 59, of these a repair that is possible at once, cause not named 91
+  right line: right line as the command, cause named 224 of 282, right line as the command, cause not named 123 of 189, of these a repair that is possible at once, cause named 179, of these a repair that is possible at once, cause not named 93
+  other line: right line as the command, cause named 10 of 63, right line as the command, cause not named 77 of 408, of these a repair that is possible at once, cause named 5, of these a repair that is possible at once, cause not named 53
 
 form
   right line copied: 449 of 471
   other line copied: 463 of 471
   cause named, right line copied: 281 of 449
-  cause named, another line copied: 1 of 22
+  cause named, requested line not copied: 1 of 22
   cause named, reasoning quotes the right line: 99 of 244
   cause named, reasoning does not quote it: 63 of 227
   reasoning, median tokens: 145
   reasoning cut at the limit: 3
+  cause named, reasoning cut: 1 of 3
   sentences cut: 0
+  ready-made sentence for craft: 127 of 160
+  ready-made sentence for get: 26 of 59
+  sentences that speak of copying: 0 of 2256
+  sentences that name the product of the other line, at once: 0 of 471
+  sentences that name the product of the other line, reasoning: 0 of 471
+  sentences that name the product of the other line, right line: 0 of 471
+  sentences that name the product of the other line, other line: 24 of 471

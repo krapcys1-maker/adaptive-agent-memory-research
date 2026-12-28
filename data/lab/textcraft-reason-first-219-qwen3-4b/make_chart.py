@@ -11,7 +11,7 @@ spec.loader.exec_module(check)
 THEMES = {"light": {"bg": "#ffffff", "edge": "#d1d9e0", "ink": "#1f2328", "mut": "#59636e", "grid": "#e6e9ed", "acc": "#0969da", "soft": "#9ec8f5"},
           "dark": {"bg": "#0d1117", "edge": "#3d444d", "ink": "#f0f6fc", "mut": "#9198a1", "grid": "#262c36", "acc": "#58a6ff", "soft": "#27507f"}}
 FONT = "system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif"
-ROWS = {"inna": "copies an unrelated recipe first", "odrazu": "answers at once", "mysl": "reasons first", "przepis": "copies the right recipe first"}
+ROWS = {"inna": "copy an unrelated recipe first", "odrazu": "answer at once", "mysl": "reason first", "przepis": "copy the right recipe first"}
 TITLE = "Reasoning helps it name the cause, the right recipe helps more"
 
 
