@@ -32,8 +32,8 @@ Table~\ref{tab:example} shows what stands in it. The public records call the con
   with symbols for objects and places. It is padded with filler to the length of the walkthroughs, or shown bare
   (\arm{type\_rule\_bare}).
 \end{description}
-Other conditions appear in single runs and are explained there. Four runs lack one of the two baselines: \rec{430},
-\rec{502} and the ScienceWorld run have no placebo, and \rec{409} has no condition without memory.
+Other conditions appear in single runs and are explained there. Of the runs with walkthroughs, \rec{430},
+\rec{502} and the ScienceWorld run have no placebo, and \rec{409} has no condition without memory. The runs on short notes have controls of their own.
 
 \begin{table}[t]
 \centering\small
@@ -44,7 +44,7 @@ shown is the one of this task type.}
 \input{generated/tab_example.tex}
 \end{table}
 
-\paragraph{Models.} Qwen3-4B, Qwen3.5-9B and Llama-3.1-8B-Instruct ran with vLLM on local or rented cards at temperature 0.7.
+\paragraph{Models.} Qwen3-4B (in full Qwen3-4B-Instruct-2507, FP8 weights), Qwen3.5-9B and Llama-3.1-8B-Instruct ran with vLLM on local or rented cards at temperature 0.7.
 Claude Haiku 5.5 and gpt-6-luna were called through their APIs. The open models and gpt-6-luna choose from a list of allowed
 actions. In ALFWorld, Haiku gets the command grammar without a list, and its
 runs count wins within 20 steps, because a pilot showed that it wins most games within 50 steps even without memory. The rule of that pilot was made

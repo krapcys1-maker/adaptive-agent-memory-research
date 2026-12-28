@@ -5,8 +5,7 @@ We re-score existing trajectories by the first winning step. A missing win is a 
 the recorded horizon. The analyses below use the original prompts. They cannot establish how an
 agent would adapt its plan if given a different limit. The earlier endpoints determine the original
 decisions. Code and tests are in \texttt{scripts/audit\_budget\_controls.py} and
-\texttt{tests/test\_audit\_budget\_controls.py} at the root of the repository on the branch of this report
-(\texttt{claude/preprint-1-58b4b6}, pull request \rec{342}); they are not on \texttt{main} until that pull request is merged.
+\texttt{tests/test\_audit\_budget\_controls.py} at the root of the repository.
 
 \paragraph{RULE-V2 [B1].} Compare expert examples with the bare rule on the same games.
 For each game subtract the binary expert-minus-rule difference at 50 steps from the difference at 20.
@@ -84,7 +83,6 @@ the REP games: in the pool shared by the other three runs the contributor's chec
 close to zero. We therefore do not read it as a property of heating. On these \ev{pooled/heat/placebo-none/n} heating games
 the pattern is consistent with harm from the placebo, but the data cannot establish the cause.
 Filler length, game mix and model variability could all contribute.
-We invite independent checks in \rec{356}, \rec{376} and \rec{377}.
 
 In \ev{double/n} of the \ev{pooled/gap/placebo-none/n} games, \ev{double/heat/n} of them heating games, the target
 object starts in more than one receptacle, so the engine can find the goal satisfied while the agent still holds the

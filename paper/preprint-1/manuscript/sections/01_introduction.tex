@@ -10,9 +10,9 @@ insights, workflows or rules
 \citep{zhao2024expel,zheng2024synapse,wang2025awm,kagaya2024rap,shinn2023reflexion,sarukkai2025selfgen}.
 Such ``experience memory'' is often evaluated by comparing the agent with and without the memory block. That
 comparison changes two things at once: what the prompt says, and how long it is. A longer prompt can help or hurt for
-reasons unrelated to its content \citep{shi2023distracted,liu2024lost,cuconasu2024power,pfau2024dot}. Work on in-context
-learning has long separated the two with content-free or randomised demonstrations
-\citep{zhao2021calibrate,min2022rethinking}; in agent-memory evaluations the controls that our search found are recent
+reasons unrelated to its content \citep{shi2023distracted,liu2024lost,cuconasu2024power,levy2024same}. Work on in-context
+learning has long used inputs without content to measure a model's bias \citep{zhao2021calibrate} and random labels to see what demonstrations contribute
+\citep{min2022rethinking}; in agent-memory evaluations the controls that our search found are recent
 \citep{jia2026drivingmemory,xu2026memcryst,yu2026skillrsi} (Section~\ref{sec:related}) [C14].
 
 This report asks one question: \emph{when an agent is shown two expert walkthroughs retrieved by goal similarity,
@@ -23,18 +23,18 @@ same task type, walkthroughs of another type, the same walkthroughs with their p
 procedure for the task type (a \emph{procedure card}). Figure~\ref{fig:won} shows the main result and Figure~\ref{fig:design} the design.
 
 \paragraph{Findings.} That retrieved trajectories help an agent is known. What we add is a controlled estimate of how much of
-the help is content, and of what it depends on. Figure~\ref{fig:won} shows the shares of games won.
+the help is content, and of what it depends on. Figure~\ref{fig:won} shows the shares of plays won.
 \begin{enumerate}
   \item \textbf{The walkthroughs give more than added text.} In two tests with claims fixed in public before the first game, they
   beat length-matched filler on every model tested: three models on \ev{ConfFour/n} new games, and two on \ev{UnsFour/n}
-  games in four rooms that the memory bank does not contain. The filler showed no gain over no memory
+  games in four rooms that the memory bank does not contain. In these tests the filler showed no gain over no memory
   (Sections~\ref{sec:confirm} and~\ref{sec:unseen}).
   \item \textbf{What helps was not the same on every model.} On the \ev{ConfFour/n} games, within 20 steps, two \emph{random} walkthroughs of the
   right task type already gave Qwen3.5-9B most of its gain; for Qwen3-4B and Llama-3.1-8B most of the gain came only with a similar goal.
   We compared the models after seeing the results, and in the new rooms such a difference is not shown
   (Sections~\ref{sec:confirm} and~\ref{sec:which}).
-  \item \textbf{Part of the gain is speed.} The estimated lead over no memory is smaller when the agent has more steps (described, not a planned claim; for Llama the
-  change is small). It stays above zero in the whole game on all three models. A stronger model, gpt-6-luna, wins \ev{PP/none50/share}\% of its plays in the end without
+  \item \textbf{Part of the gain is speed.} The estimated lead over no memory is smaller when the agent has more steps (described, not a planned claim; the
+  decrease is shown for both Qwen models and not for Llama). It stays above zero in the whole game on all three models. A stronger model, gpt-6-luna, wins \ev{PP/none50/share}\% of its plays in the end without
   memory, so there the walkthroughs mostly make the wins come sooner (Section~\ref{sec:speed}).
   \item \textbf{Filler is an active control, not a neutral one.} It changed the format of Qwen3-4B's answers and lowered the wins of
   Claude Haiku 5.5 in one run of four and of Llama-3.1-8B within 20 steps. Evaluations should therefore report both baselines
@@ -56,7 +56,7 @@ neither model. For Qwen3-4B on single TextCraft targets, two retrieved solved ga
 commands with two invented examples (Sections~\ref{sec:pending} and~\ref{sec:othertasks}). \emph{What should a short note about one mistake say?} In
 separate tests such notes beat filler on both Qwen models, and a note that ends in advice beat one that only states the mistake. Much of
 that second lead comes from one of four notes, and for Qwen3.5-9B it needs a repeat that a raised spending limit made possible. On
-Qwen3-4B, the words of a lesson, stating when it applies and the text around it about the earlier game also mattered. Of that text, the sentence that another game was not solved added wins; for the line with its task the evidence is weaker. We wrote all these notes (Section~\ref{sec:notes}).
+Qwen3-4B, the words of a lesson, stating when it applies and the text around it about the earlier game also mattered. Of that text, the sentence about another, unsolved game added wins, but calling that game solved made no large difference; for the line with its task the evidence is weaker. We wrote all these notes (Section~\ref{sec:notes}).
 
 The tables, figures and numbers are built from public records by one script, including those of the runs that failed, with a few documented exceptions to independent recomputation [C12]; repeating the experiments also needs the
 games and the models (Section~\ref{sec:repro}).

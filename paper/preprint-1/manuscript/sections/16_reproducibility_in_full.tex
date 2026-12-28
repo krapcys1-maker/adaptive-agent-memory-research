@@ -1,7 +1,7 @@
 % The full text on reproducibility, moved here unchanged when the main text was shortened.
 \section{Reproducibility in full}
 \label{app:repro}
-Every program's public package (\repo{data/lab/autolab-alfworld-ladder-r4-v6/} and siblings) contains
+The public package of a laboratory program (\repo{data/lab/autolab-alfworld-ladder-r4-v6/} and siblings) contains
 \texttt{per\_unit.csv} (one row per game and arm with outcome and process counters), \texttt{knowledge.jsonl} (the
 laboratory's objects: program, protocol, calibration, run, result, audit, findings, decisions, with SHA-256 chains),
 \texttt{PROVENANCE.json} and a verifier (\texttt{verify\_provenance.py}); \repo{scripts/verify_autolab_packages.py}
@@ -10,9 +10,9 @@ frozen packages are never edited. Exploratory side runs publish per-game tables 
 (\repo{data/lab/side-runs-2026-11/}). Community cells and re-analyses are under \repo{data/contrib/}, each with a
 script.
 
-This paper is built by \repo{paper/preprint-1/scripts/build_evidence.py}: it reads only the files above, computes
-every number, table and figure, writes \texttt{derived/evidence.json} with the SHA-256 of its input files, and fails if
-any solve-rate contrast interval published by the laboratory cannot be reproduced. One exception: the bootstrap
+This paper is built by \repo{paper/preprint-1/scripts/build_evidence.py}: it reads public files only, computes
+the numbers, tables and figures, writes \texttt{derived/evidence.json} with the SHA-256 of its input files, and fails if
+any solve-rate contrast interval published by the laboratory cannot be reproduced. There are exceptions. The bootstrap
 intervals of the TextCraft run with a clearer message (\rec{452}) use another random generator, so the build repeats them
 within 0.6 points and prints the published ones. Instructions are in
 \repo{paper/preprint-1/REPRODUCE.md}. The script also reproduces the three registered EM7 bootstrap intervals
@@ -26,9 +26,11 @@ paper releases the first as group numbers, without the materials, and the runner
 which holds the splits (\repo{paper/preprint-1/data/}); the build checks every registered number against that output.
 With the recipes, one command replays every game and makes both files again.
 The laboratory's process-criterion (format) bootstrap intervals are copied from the packages and not recomputed,
-because their bootstrap parameters are not all stated there (REPRODUCE.md). \textbf{The analyses are
-reproducible; the experiments can be repeated for the six Claude Haiku programs, whose instrument we release in}
-\repo{tools/api_studies}: the agent and environment code, the prompt builder, the unit lists and the memory banks.
+because their bootstrap parameters are not all stated there (REPRODUCE.md). The two intervals of K1 (Appendix~\ref{app:inventory}) are copied from its README as well, and two
+descriptive intervals of EM7 are not checked (Appendix~\ref{app:checks}). The counts of answer formats in the two Qwen runs of the first confirmation
+come from the full records, which are not public; the per-episode counts are. \textbf{The analyses are
+reproducible; the experiments can be repeated for the runs whose code, games and memory bank are public.} For both confirmations, the RULE-V2 repeats and the failure-note run the programs are in
+\repo{tools/alfworld_ladder}; the agent's own memory banks of the RULE-V2 repeats are in their packages in \repo{data/contrib}. For the dated-notes and lesson runs we publish the plans and the recorded plays with a program that checks them, but not the program that played them. For the six Claude Haiku programs we release the instrument in \repo{tools/api_studies}: the agent and environment code, the prompt builder, the unit lists and the memory banks.
 Files that named paths of our computers or spending figures were edited, and \repo{tools/api_studies/MANIFEST.json}
 gives the digest of every original. The released code builds the same memory texts as the studies (6{,}000 ALFWorld
 blocks with the recorded token counts), and 100 recorded ALFWorld episodes replayed with it gave the recorded prompt
@@ -38,5 +40,4 @@ rebuild the ALFWorld blocks and compare them with the released hashes. A repetit
 recipe files, which we name but do not redistribute, and a hosted model can change. Table~\ref{tab:instruments} counts
 the pinned files of every program. What cannot be reproduced from public data: the raw model outputs of these programs
 (private), per-step counts for the side runs, and the laboratory's power simulations beyond their recorded results.
-API costs of the Haiku programs are recorded per episode; in total
-A: \$\ev{HardA/usd}, TextCraft V1B: \$\ev{TCB/usd}.
+API costs of the Haiku programs are recorded per episode in their packages.

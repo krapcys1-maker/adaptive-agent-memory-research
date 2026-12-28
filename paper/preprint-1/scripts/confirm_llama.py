@@ -95,6 +95,22 @@ def run(be):
              {f"{lim} steps": dict(wins[lim]) for lim in wins} == report["wins"] and n == 285 and n_records == 3420,
              json.dumps({lim: dict(w) for lim, w in wins.items()}))
 
+    # after the results: by how much the lead over no memory falls between the two step limits, paired by game
+    fall = C.contrast({g: {a: v[a] - tabs[50][g][a] for a in ("retrieved_task", "none")} for g, v in tabs[20].items()},
+                      "retrieved_task", "none", 0.95)
+    out["ConfLlama/fall/diff"], out["ConfLlama/fall/ci"] = be.f3(fall["diff"]), be.ci3(fall["ci"])
+
+    # after the results: without the games shown a bank walkthrough won without its final move, and without those whose object
+    # starts in two places (the same rule as confirm_games.py)
+    walks = [json.loads(x) for x in open(ROOT / "tools/alfworld_ladder/v6/data/bank.jsonl", encoding="utf-8")]
+    bad = {w["task"] for w in walks if w["steps"][-1]["action"].split()[0] in ("clean", "heat", "cool")}
+    with open(ROOT / PKG / "per_episode.csv", encoding="utf-8", newline="") as f:
+        cut_games = {r["task"] for r in csv.DictReader(f) if r["two_places"] in ("1", "True") or {r["source_1"], r["source_2"]} & bad}
+    left = [g for g in tabs[20] if g not in cut_games]
+    clean = [C.contrast({g: tabs[lim][g] for g in left}, x, y, 0.95) for _, x, y, lim in C.CLAIMS]
+    out["ConfLlama/baddemos/left"] = str(len(left))
+    out["ConfLlama/baddemos/diffs"] = "; ".join(f"{be.f3(c['diff'])} {be.ci3(c['ci'])}" for c in clean)
+
     ok = []
     for tag, (_, x, y, lim), theirs in zip(CLAIMS, C.CLAIMS, report["claims"]):
         c = C.contrast(tabs[lim], x, y, 0.9875)

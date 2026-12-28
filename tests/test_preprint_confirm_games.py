@@ -29,6 +29,12 @@ def values():
         sys.path.pop(0)
 
 
+def test_the_lead_falls_between_the_two_step_limits(values):
+    """Expected values from a separate program that reads only per_episode.csv."""
+    assert (values["ConfFour/fall/diff"], values["ConfFour/fall/ci"]) == ("+0.088", "[+0.046, +0.130]")
+    assert (values["ConfNine/fall/diff"], values["ConfNine/fall/ci"]) == ("+0.077", "[+0.035, +0.120]")
+
+
 def test_four_claims_on_both_models(values):
     expected = {"ConfFour": ("+0.195 [+0.135, +0.255]", "+0.207 [+0.148, +0.266]", "+0.147 [+0.088, +0.206]",
                              "+0.108 [+0.049, +0.167]"),

@@ -128,6 +128,16 @@ def run(be, progs, cells) -> dict:
             out[f"HardA/T20minusT50/{a}-{b}/diff"] = _f3(m_)
             out[f"HardA/T20minusT50/{a}-{b}/ci"] = _ci(*ci_)
 
+    # the same difference for the lead over no memory in every Haiku run in ALFWorld (computed after the results)
+    for tag, name in (("a", "hard-v1"), ("b", "rep-t20-v1b"), ("c", "selfbank-v1"), ("d", "rule-v2")):
+        p = next(x for x in progs if x.get("package") == f"autolab-alfworld-api-haiku-{name}")
+        won = collections.defaultdict(dict)
+        for r in _rows(os.path.join(be.REPO, p["source"]["per_unit"])):
+            won[r["unit"]][r["arm"]] = int(r["solved"]) - int(r["won_step"] not in ("", None))
+        ds = [x["retrieved_task"] - x["none"] for x in won.values()]
+        m_, se_, ci_ = be.wald(ds, Z)
+        out[f"HaikuFall/{tag}/diff"], out[f"HaikuFall/{tag}/ci"] = _f3(m_), _ci(*ci_)
+
     # ---------------------------------------------------------------- 3. format counters against `none` (Qwen)
     for key in ("VfiveB", "VsixQ", "WtwoQ", "HardA"):
         p = P.get(key)

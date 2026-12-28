@@ -71,7 +71,7 @@ calibrated by a pilot so that \arm{none} solves about half of the units. The 300
 used in up to 10 units; the plan had foreseen at most three units per target and the laboratory changed this to
 balanced reuse before measurement (program object, \texttt{target\_reuse}). Test units are disjoint from the bank by
 target item.
-\paragraph{Models and decoding.} Qwen3-4B-Instruct-2507-FP8 (revision \texttt{8591804}; \citealp{yang2025qwen3}), served with vLLM 0.33.0 \citep{kwon2023vllm}
+\paragraph{Models and decoding.} Qwen3-4B-Instruct-2507-FP8 (revision \texttt{8591804}) \citep{yang2025qwen3}, served with vLLM 0.33.0 \citep{kwon2023vllm}
 (Marlin FP8 kernel) on one RTX~3060, ALFWorld 0.4.2 and TextWorld 1.7.0: the laboratory's reference configuration
 published in \repo{docs/research-map/VOLUNTEER_COMPUTE.md}. Sampling: temperature 0.7, \texttt{max\_tokens} 2048,
 \texttt{min\_tokens}~8 from V4 on, other sampling parameters at the server defaults, vLLM \texttt{--seed 0} and a
@@ -125,7 +125,7 @@ All memory arms share one wrapper (the AdaMEM retrieval block) and differ only i
   both walkthroughs had the game's task type in \ev{VfiveB/sametype/two} of \ev{VfiveB/n} V5B games and
   \ev{VsixQ/sametype/two} of \ev{VsixQ/n} V6 games, one had it in \ev{VfiveB/sametype/one} and
   \ev{VsixQ/sametype/one}, and neither in \ev{VfiveB/sametype/zero} and \ev{VsixQ/sametype/zero}. Two same-type
-  demonstrations are essentially the protocol of ReAct \citep{yao2023react}; what is added here is the controls.
+  demonstrations are close to the protocol of ReAct \citep{yao2023react}, which used fixed ones with written thoughts; here they are chosen by goal, have no thoughts and stand next to controls.
   \item[\arm{experience\_memory}] The released package \texttt{experience\_memory} 0.1.0 (\repo{tools/experience_memory},
   certified commit \texttt{7ec35fa4}; the parity certificate against V5B, which shows that the package retrieves and renders the same blocks as the V5B
   arm, was independently re-checked on CPU by a contributor \rec{280}) called through its API with the same bank and rule; in Haiku~A its block equalled the
@@ -142,12 +142,12 @@ All memory arms share one wrapper (the AdaMEM retrieval block) and differ only i
   items, so they show four items (two of them empty) where \arm{retrieved\_task} shows two; a comparison with
   \arm{retrieved\_task} therefore also changes the layout and the share of content in the block, as the frozen
   instrument notes.
-  \arm{type\_only}/\arm{entity\_only}, \arm{retrieved\_self}, \arm{type\_rule}: the Haiku programs reported under RQ6
+  \arm{type\_only}/\arm{entity\_only}: the Haiku program REP-T20-V1B, which belongs to RQ3 and is reported at the end of Appendix~\ref{app:rule}; \arm{retrieved\_self}, \arm{type\_rule}: the Haiku programs reported under RQ6
   (Section~\ref{sec:results}).
 \end{description}
 
 \subsection{Design, internal pre-registration and analysis}
-Each program is a within-game paired design: every unit is played once in every arm with seed~0. Before measurement
+Each program of the laboratory is a within-game paired design: every unit is played once in every arm (with seed~0 for the local models; the API of Haiku takes no seed). Before measurement
 the laboratory's language-model roles write a protocol object (arms, hypotheses with expected states, SESOI $=0.12$,
 family size, number of units from a power simulation) and pin instrument files by SHA-256; the package's
 \texttt{knowledge.jsonl} records the protocol, the run, the result and the code audit. We call this \emph{internal}
@@ -164,11 +164,11 @@ we report states and intervals instead. In V5B, V6 and Haiku~A the laboratory's 
 although reviewers' remaining objection was statistical power (decision \texttt{run\_despite\_power\_block}).
 
 The laboratory's primary analysis is a paired Wald interval on the per-unit difference with a family-wise $z$
-(Bonferroni over the treatment arms, \citealp{dunn1961multiple}; $z=2.394$ for three arms) or, in V5B and V6, the critical value of the
-sequential look at which the program stopped (2.7777 and 2.4166; registered as O'Brien--Fleming looks, \citealp{obrien1979multiple}). V5B's registered power calibration was a single-look
+(Bonferroni over the treatment arms \citep{dunn1961multiple}; $z=2.394$ for three arms) or, in V5B and V6, the critical value of the
+sequential look at which the program stopped (2.7777 and 2.4166; registered as O'Brien--Fleming looks \citep{obrien1979multiple}). V5B's registered power calibration was a single-look
 rule; the sequential schedule it actually executed was not calibrated before measurement (V5B README, caveats). V5B
 stopped early at its second of three looks because both primary contrasts were decided, so its point estimate is
-biased upwards \citep{bassler2010stopping} and its unadjusted 95\% interval does not have nominal coverage; V6 ran to its final look, and we use
+biased upwards \citep{bassler2010stopping} and its unadjusted 95\% interval does not have nominal coverage; V6 ran to its final look, and within the laboratory's own series we use
 V6 as the main Qwen3-4B estimate. An external statistical audit pointed out that intervals computed at sequential critical values had been
 labelled as 95\% intervals \rec{231}; the laboratory's intervals are now labelled by their critical value in errata rather than as ``95\%'' intervals. A contrast is \emph{practical} if its lower bound reaches the SESOI; otherwise \emph{positive} if the
 lower bound is above 0, \emph{negative} if the upper bound is below 0, and \emph{equivalent} if the interval contains 0 and
@@ -198,7 +198,7 @@ against the placebo. Applied to contrasts against \arm{none} they would fail for
 (Appendix~\ref{app:stats}). The 95\% intervals are per comparison and not adjusted for multiplicity: inferential
 claims rest on the laboratory's family-wise or sequential intervals for the registered primary contrasts and on the
 tests fixed in public plans before their runs (the confirmation \rec{456}, the \texttt{valid\_unseen} confirmation
-\rec{477} and \rec{478}, \rec{357}, \rec{403}, \rec{404}, \rec{409} and SYNTAX-V1), each within its own plan; everything else, including all per-type results, is descriptive. EM7 has a separately registered binding analysis
+\rec{477} and \rec{478}, \rec{357}, \rec{403}, \rec{404}, \rec{409}, \rec{430}, SYNTAX-V1, three comparisons of \rec{359}, the first-steps run \rec{482}, the place-or-procedure run \rec{504}, the goal-wording run \rec{516} and the runs on short notes with public plans, \rec{531}, \rec{537}, \rec{543}, \rec{550}, \rec{555}, \rec{561} and \rec{566}), each within its own plan; everything else, including all per-type results, is descriptive. EM7 has a separately registered binding analysis
 (paired bootstrap with a pooled process criterion), fixed during its measurement but before any result was seen, with
 a unit-identifier adapter applied after the data; we reproduce its intervals from the public table
 (Appendix~\ref{app:checks}). In COMPOUND-V1B and
@@ -225,7 +225,7 @@ per model gave the same result). Episodes that ended in a server error were play
 \subsection{Evidence classes}
 \label{sec:classes}
 Table~\ref{tab:programs} lists every published program of this line with the class we assign,
-except LOOP-V1, a second run on EM7's tasks: its package has no protocol object yet, so we treat it as descriptive.
+except LOOP-V1, a second run on EM7's tasks: its package has no protocol object, so we treat it as descriptive.
 SYNTAX-V1 is not in the table either: a co-author ran it outside the laboratory pipeline, from a plan with a fixed
 decision table that the laboratory made public before the run (\rec{427}), and we report its registered answer.
 \emph{Instrument}
@@ -243,7 +243,7 @@ other games. We call \rec{456} a \emph{confirmation} in this sense only: it ran 
 its claims, a prediction and the analysis were fixed in public before the first episode (\rec{276}, \rec{477},
 \rec{478}), and its result is in Appendix~\ref{app:unseen} (\rec{499}). Other public runs of this line that we do not use as evidence (pilots, side runs, screens) are listed in
 Appendix~\ref{app:inventory}. The one-sentence convention arm (D8) is listed there too; we use it only as
-exploratory, across-run evidence (Section~\ref{sec:pending}).
+exploratory, across-run evidence (Appendix~\ref{app:rule}).
 The laboratory also registered \ev{stopped/n} programs of this line that it stopped before any game had a recorded
 outcome. Table~\ref{tab:stopped} lists them all, with the reason and the program that followed.
 
