@@ -39,11 +39,12 @@ MARKDOWN_SUFFIXES = {".md", ".markdown"}
 
 FENCE = re.compile(r"^(?:[ \t>]|[-*+] |\d+[.)] )*(`{3,}|~{3,})(.*)$")
 COMMENT = re.compile(r"<!--.*?-->", re.DOTALL)
-CODE_SPAN = re.compile(r"(?<![`\\])(`+)(?!`)(.+?)(?<!`)\1(?!`)", re.DOTALL)
+CODE_SPAN = re.compile(r"(?<![`\\])(`+)(?!`)((?:(?!\n[ \t]*\n).)+?)(?<!`)\1(?!`)", re.DOTALL)
 INLINE_LINK = re.compile(r"\]\(\s*(?:<([^<>\n]*)>|((?:[^\s()\\]|\\.|\([^\s()]*\))+))(?:\s+(?:\"[^\"]*\"|'[^']*'|\([^()]*\)))?\s*\)")
 REFERENCE_LINK = re.compile(r"^ {0,3}\[(?!\^)[^\]\n]+\]:[ \t]*(?:<([^<>\n]*)>|(\S+))", re.MULTILINE)
 HTML_LINK = re.compile(r"<[a-zA-Z][^<>]*?\s(?:href|src)\s*=\s*(?:\"([^\"]*)\"|'([^']*)')", re.DOTALL)
-HTML_ANCHOR = re.compile(r"<[a-zA-Z][^<>]*?\s(?:id|name)\s*=\s*[\"']([^\"']+)[\"']", re.DOTALL)
+HTML_TAG = re.compile(r"<[a-zA-Z][^<>]*")
+HTML_ANCHOR = re.compile(r"\s(?:id|name)\s*=\s*[\"']([^\"']+)[\"']")
 HTML_HEADING = re.compile(r"<h([1-6])\b[^>]*>(.*?)</h\1\s*>", re.DOTALL | re.IGNORECASE)
 ATX_HEADING = re.compile(r"^ {0,3}#{1,6}(?:[ \t]+(.*?))?(?:[ \t]+#+)?[ \t]*$")
 SETEXT_UNDERLINE = re.compile(r"^ {0,3}(?:=+|-+)[ \t]*$")
@@ -128,7 +129,8 @@ def anchors(text: str) -> set[str]:
             headings.append((number, match.group(1) or ""))
         elif number and SETEXT_UNDERLINE.match(line) and not NOT_A_PARAGRAPH.match(lines[number - 1]):
             headings.append((number, lines[number - 1]))
-    found = set(HTML_ANCHOR.findall(CODE_SPAN.sub(_blank, body)))
+    tags = HTML_TAG.findall(CODE_SPAN.sub(_blank, body))
+    found = {name for tag in tags for name in HTML_ANCHOR.findall(tag)}
     seen: dict[str, int] = {}
     for _, heading in sorted(headings):
         name = slug(heading)

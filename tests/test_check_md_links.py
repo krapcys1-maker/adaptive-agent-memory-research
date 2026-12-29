@@ -21,7 +21,7 @@ GUIDE = """\
 ## Notes
 Two words
 ---------
-<a id="Old-Name"></a>
+<a id="Old-Name" name="older"></a>
 ```bash
 # not a heading
 ```
@@ -31,7 +31,7 @@ Two words
 GOOD = """\
 [file](docs/guide.md) [folder](docs) [space](docs/with%20space.md) [angle](<docs/with space.md> "title")
 [own](#start) [long](docs/guide.md#set-up-my_tool-step-1-then-step-2--more) [again](docs/guide.md#notes-1)
-[setext](docs/guide.md#two-words) [id](docs/guide.md#Old-Name) [html](docs/guide.md#za%C5%BC%C3%B3%C5%82%C4%87-it)
+[setext](docs/guide.md#two-words) [id](docs/guide.md#Old-Name) [name](docs/guide.md#older) [html](docs/guide.md#za%C5%BC%C3%B3%C5%82%C4%87-it)
 [![image](docs/a(1).svg)](/docs/guide.md#guide) <img src="docs/a(1).svg?raw=true" alt="x"> [line](run.py#L10)
 [web](https://example.org/no#where) [mail](mailto:a@example.org) [site](../../labels/kernel) [reference][ref]
 `[code](missing-1.md)` <!-- [comment](missing-2.md) -->
@@ -65,7 +65,7 @@ def run(root: Path, capsys, *names: str) -> tuple[int, list[str]]:
 def test_links_that_github_resolves_are_accepted(tree, capsys):
     assert run(tree, capsys) == (
         0,
-        ["0 broken of 15 relative links in 1 documents; 1 to pages of the GitHub site not checked"],
+        ["0 broken of 16 relative links in 1 documents; 1 to pages of the GitHub site not checked"],
     )
 
 
@@ -77,6 +77,7 @@ def test_links_that_github_resolves_are_accepted(tree, capsys):
         ("[x]\n\n[x]: docs/gone.md", "docs/gone.md", "no such file or folder"),
         ('<a\n  href="docs/gone.md">x</a>', "docs/gone.md", "no such file or folder"),
         ("[![x](docs/gone.svg)](docs/guide.md)", "docs/gone.svg", "no such file or folder"),
+        ("one ` alone\n \n[x](docs/gone.md) and ` again", "docs/gone.md", "no such file or folder"),
         ("[x](#nowhere)", "#nowhere", "no heading with the anchor '#nowhere'"),
         ("[x](docs/guide.md#notes-2)", "docs/guide.md#notes-2", "no heading with the anchor '#notes-2'"),
         ("[x](docs/guide.md#not-a-heading)", "docs/guide.md#not-a-heading", "no heading with the anchor '#not-a-heading'"),
