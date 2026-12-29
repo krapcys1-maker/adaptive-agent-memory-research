@@ -6,8 +6,8 @@ AAMR (Adaptive Agent Memory Research) studies long-term memory for LLM agents: l
 
 ## What AAMR is, in five lines
 
-- **Goal.** Find out whether *measured future usefulness*, rather than similarity or retrieval frequency, should decide what an agent keeps, consolidates, revises and forgets. See [the five research questions](../../README.md#the-five-research-questions).
-- **What works today.** A dependency-free, offline, append-only project memory with an MCP server and a CLI ([two-minute setup](../../README.md#give-claude-code-persistent-project-memory-in-two-minutes)); a one-file memory module; deterministic synthetic corpora and a synthetic-life generator; the mechanical checks that keep the evidence honest (`python tasks.py check`).
+- **Goal.** Find out whether *measured future usefulness*, rather than similarity or retrieval frequency, should decide what an agent keeps, consolidates, revises and forgets. See [five questions and what we found](../../README.md#five-questions-five-short-answers).
+- **What works today.** A dependency-free, offline, append-only project memory with an MCP server and a CLI ([setup and usage](../../memory/README.md)); a one-file memory module; deterministic synthetic corpora and a synthetic-life generator; the mechanical checks that keep the evidence honest (`python tasks.py check`).
 - **What is experimental.** Every claim that a memory *design* helps an agent. Nothing here is independently reviewed, and the [delivery audit](project-delivery-audit-2026-11-04.md) separates implemented tools from missing agent-level evidence. A generic adaptive-memory product is not validated.
 - **How it is run.** Experiments are preregistered in a README before the first model call, frozen by SHA-256 digests, and reported with their limits. Failed and retracted results stay in the repository.
 - **Where to look first.** [Status and where help is wanted (#84)](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/84) and the [laboratory map](../11-research-laboratory/lab-map.md).
@@ -15,7 +15,7 @@ AAMR (Adaptive Agent Memory Research) studies long-term memory for LLM agents: l
 ## The first hour
 
 1. `git clone https://github.com/krapcys1-maker/adaptive-agent-memory-research` (a full clone: one audit test reads history), then `python -m pip install -r requirements-dev.txt` and `python tasks.py check`. About six minutes after the install on one Windows machine.
-2. Try the memory tool on your own project: [two-minute setup](../../README.md#give-claude-code-persistent-project-memory-in-two-minutes). Rough edges you meet there are reportable.
+2. Try the memory tool on your own project: [setup and usage](../../memory/README.md). Rough edges you meet there are reportable.
 3. Read the [laboratory map](../11-research-laboratory/lab-map.md) for the area you like (the memory module `kernel`, the writer-memory benchmark `wmb`, `lifesim`).
 4. Choose a task below or ask in [Discussions](https://github.com/krapcys1-maker/adaptive-agent-memory-research/discussions/85) ("Introduce yourself").
 5. Comment on the issue to claim it. Fork, branch, change, open a pull request against `main`.

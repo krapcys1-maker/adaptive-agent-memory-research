@@ -1,9 +1,10 @@
-"""scripts/check_md_links.py: relative links and anchors of the entry documents.
+"""scripts/check_md_links.py: relative links and anchors of Markdown documents.
 
 A small tree of invented documents, and one check of this repository's own entry documents.
 """
 from __future__ import annotations
 
+import subprocess
 import sys
 from pathlib import Path
 
@@ -93,6 +94,21 @@ def test_a_broken_link_is_reported_with_its_line(tree, capsys, text, target, rea
     line = 6 + text[: text.index(target)].count("\n")
     assert code == 1
     assert out[0] == f"page.md:{line}: {target}: {reason}"
+
+
+def test_all_takes_every_tracked_document_but_the_experiment_records(tree, capsys):
+    for name in ("docs/tracked.md", "docs/untracked.md", "data/lab/run/PLAN.md"):
+        (tree / name).parent.mkdir(parents=True, exist_ok=True)
+        (tree / name).write_text("[x](gone.md)\n", encoding="utf-8")
+    subprocess.run(["git", "init", "-q"], cwd=tree, check=True)
+    subprocess.run(["git", "add", "README.md", "docs/guide.md", "docs/tracked.md", "data"], cwd=tree, check=True)
+    code, out = run(tree, capsys, "--all")
+    assert code == 1
+    assert out == [
+        "docs/guide.md:3: other.md: no such file or folder",
+        "docs/tracked.md:1: gone.md: no such file or folder",
+        "2 broken of 18 relative links in 3 documents; 1 to pages of the GitHub site not checked",
+    ]
 
 
 def test_a_document_that_does_not_exist_is_an_error(tree, capsys):

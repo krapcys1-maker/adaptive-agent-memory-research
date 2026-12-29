@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Check the relative links and ``#anchors`` of the entry documents.
+"""Check the relative links and ``#anchors`` of Markdown documents.
 
 ``scripts/audit_repository_claims.py`` checks that link targets under ``docs/`` exist. This
 command covers the documents a reader opens first (README.md, START_HERE.md and
-CONTRIBUTING.md, or the files you name) and also checks that an ``#anchor`` names a heading
+CONTRIBUTING.md, the files you name, or with ``--all`` every tracked one) and also checks that an ``#anchor`` names a heading
 or an ``id`` of the file it points to.
 
 A link is broken when its file or folder does not exist with the same letter case (GitHub
@@ -13,6 +13,10 @@ repeated headings. Not checked: external URLs (no network is used), links that l
 repository, such as ``../../labels/kernel``, which GitHub serves as pages of the site, and
 anchors into files that are not Markdown, such as ``#L10``.
 
+``--all`` leaves out ``data/lab/``: its packages are records of finished runs, and
+manifests pin many of their files by SHA-256 (``scripts/pinned_files.py --under data/lab``
+lists them), so a link there cannot be mended without breaking a declared digest.
+
 It uses only the standard library and writes nothing. Exit codes: 0 all links resolve,
 1 at least one is broken, 2 a named document does not exist.
 
@@ -20,6 +24,7 @@ Usage::
 
     python scripts/check_md_links.py
     python scripts/check_md_links.py ROADMAP.md docs/README.md
+    python scripts/check_md_links.py --all
 """
 
 from __future__ import annotations
@@ -28,6 +33,7 @@ import argparse
 import html
 import os
 import re
+import subprocess
 import sys
 import unicodedata
 from pathlib import Path
@@ -36,6 +42,7 @@ from urllib.parse import unquote
 ROOT = Path(__file__).resolve().parents[1]
 ENTRY_DOCUMENTS = ("README.md", "START_HERE.md", "CONTRIBUTING.md")
 MARKDOWN_SUFFIXES = {".md", ".markdown"}
+RECORDS = "data/lab/"
 
 FENCE = re.compile(r"^(?:[ \t>]|[-*+] |\d+[.)] )*(`{3,}|~{3,})(.*)$")
 COMMENT = re.compile(r"<!--.*?-->", re.DOTALL)
@@ -193,11 +200,22 @@ def check(documents: list[Path], root: Path) -> tuple[list[str], int, int]:
     return broken, checked, outside
 
 
+def tracked_documents(root: Path) -> list[str]:
+    """Every Markdown file that Git tracks, but for the experiment records."""
+    listed = subprocess.run(["git", "-C", str(root), "ls-files", "-z"], check=True, capture_output=True).stdout
+    names = listed.decode("utf-8").split("\0")
+    return [name for name in names if Path(name).suffix.lower() in MARKDOWN_SUFFIXES and not name.startswith(RECORDS)]
+
+
 def main(argv: list[str] | None = None, root: Path = ROOT) -> int:
     parser = argparse.ArgumentParser(description="Check relative links and #anchors in Markdown documents.")
-    parser.add_argument("documents", nargs="*", default=list(ENTRY_DOCUMENTS), help="paths from the repository root")
-    names = parser.parse_args(argv).documents
+    parser.add_argument("documents", nargs="*", help="paths from the repository root (default: the entry documents)")
+    parser.add_argument("--all", action="store_true", help=f"every tracked Markdown file outside {RECORDS}")
+    options = parser.parse_args(argv)
+    if options.all and options.documents:
+        parser.error("name documents or give --all, not both")
     root = root.resolve()
+    names = tracked_documents(root) if options.all else options.documents or list(ENTRY_DOCUMENTS)
     documents = [Path(os.path.normpath(root / name)) for name in names]
     missing = [name for name, path in zip(names, documents) if not path.is_file() or not path.is_relative_to(root)]
     if missing:
