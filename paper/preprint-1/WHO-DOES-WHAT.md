@@ -5,7 +5,7 @@ State on 22 December 2026, after the merge of #505, the result of #507 and the r
 
 **The order of authors was decided by the maintainer on 20 December 2026:** Krzysztof Teodorowski and Minchul Kang (@kangtegong) as
 joint first authors with equal contribution, then Xiao Cui (@2018cx), then Yus-Builds (@Yusyer174), whose group still depends on their answer to the offer
-of 19 December. Everyone else follows AUTHORSHIP.md in alphabetical order; so far these are Junhao Chen (@yisuanwang), who accepted on 28 December, Jiachen Li (@utjiachenli2001), who accepted on 27 December, Andre Shmelkov (@shmlkv), who asked for it on 27 December, and Haoyang Su (@Hoyant-Su), who accepted on 22 December. New authors can join until the cut-off. The order of names and rows in the tables below says nothing
+of 19 December. Everyone else follows AUTHORSHIP.md in alphabetical order; so far these are Anas Bedraoui (@AnasBedr), who asked for it on 29 December, Junhao Chen (@yisuanwang), who accepted on 28 December, Jiachen Li (@utjiachenli2001), who accepted on 27 December, Andre Shmelkov (@shmlkv), who asked for it on 27 December, and Haoyang Su (@Hoyant-Su), who accepted on 22 December. New authors can join until the cut-off. The order of names and rows in the tables below says nothing
 about the order of authors. Details are in
 [`authorship/contributor_audit.md`](authorship/contributor_audit.md), the rules are in [AUTHORSHIP.md](../../AUTHORSHIP.md).
 

@@ -69,7 +69,7 @@ Legend: [x] done · [ ] open · [~] partly done · **(O)** needs the owner's dec
 - [~] Cut-off: announcement 2026-12-09, cut-off 2027-01-06 23:59 UTC (owner's approval relayed 2026-12-09); final texts in `community/FINAL-84.md`, `FINAL-274.md` and `FINAL-invitations-274.md`, to be posted through the NIA bot gate.
 - [~] Each author accepts, chooses their credited name and approves the final text (AUTHORSHIP.md §4). Accepted so
   far: Xiao Cui (2018cx) and Minchul Kang (kangtegong), 2026-12-09, and Yus-Builds (Yusyer174), 2026-12-10, all in #274, and Haoyang Su (Hoyant-Su), 2026-12-22, in #463. Final-text approval is still open for everyone.
-  Accepted later: Jiachen Li (utjiachenli2001) and Andre Shmelkov (shmlkv), both 2026-12-27, and Junhao Chen (yisuanwang), 2026-12-28, all in #274.
+  Accepted later: Jiachen Li (utjiachenli2001) and Andre Shmelkov (shmlkv), both 2026-12-27, Junhao Chen (yisuanwang), 2026-12-28, and Anas Bedraoui (AnasBedr), 2026-12-29, all in #274.
 - [ ] **(O)** Bring CONTRIBUTORS.md up to date (separate PR).
 
 ## Technical
@@ -77,6 +77,6 @@ Legend: [x] done · [ ] open · [~] partly done · **(O)** needs the owner's dec
 - [x] Reproduction instructions (`REPRODUCE.md`).
 - [x] Built with Tectonic and BibTeX after fixing the verification notes. Independent clean-clone testing remains welcome in #345.
 - [ ] CITATION.cff and a release with a DOI, after the author list is final.
-- [ ] arXiv category and licence **(O)**: suggested cs.CL, with cs.AI and cs.LG as cross-lists; CC BY 4.0.
+- [ ] Place and licence: the maintainer decided on 2026-12-29 to post the report on Zenodo (DOI) and on arXiv (cs.AI, with cs.CL and cs.LG suggested as cross-lists), both under CC BY 4.0. Open: the agreement of the other authors, together with their approval of the final text.
 - [x] AI-tool disclosure (§8). AI systems are not listed as authors.
 - [x] No private or sealed data is used.
