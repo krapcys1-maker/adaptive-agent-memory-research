@@ -224,17 +224,28 @@ def rel_part(be, ra, out):
         sorted(win[k][a]) == games for k in REL_RUNS for a in REL_ARMS), f"{len(games)} games")
     be.check("#409: the place hint of retrieved_task is the split by a right place of #357",
              all(hint[g] == right[g] for g in games), f"{sum(hint.values())} games with a right place")
+    def contrast(x, y, z):
+        # ra.contrast at full precision: it rounds to four places, and ci3 then rounds again to three (#342)
+        games = sorted(x.keys() & y.keys())
+        d = {t: x[t] - y[t] for t in games}
+        n, gains, losses = len(d), sum(v == 1 for v in d.values()), sum(v == -1 for v in d.values())
+        both = sum(x[t] and y[t] for t in games)
+        diff, se = (gains - losses) / n, ra.clustered_se(d)
+        nc = ra.newcombe(both, gains, losses, n - both - gains - losses, z)
+        cl = (diff - z * se, diff + z * se) if se == se else nc
+        return {"diff": diff, "ci": (min(nc[0], cl[0]), max(nc[1], cl[1])), "gains": gains, "losses": losses}
+
     for k in REL_RUNS:
         w = win[k]
         for a in REL_ARMS:
             out[f"{k}/won/{a.replace('_', '')}"] = str(sum(w[a].values()))
         for name, x, y in REL_PLANNED:
-            c = ra.contrast(w[x], w[y], ra.Z_ADJ)
+            c = contrast(w[x], w[y], ra.Z_ADJ)
             out[f"{k}/{name}/diff"], out[f"{k}/{name}/ci"] = be.f3(c["diff"]), be.ci3(c["ci"])
             out[f"{k}/{name}/wl"] = f"{c['gains']}/{c['losses']}"
         for part, keep in (("yes", True), ("no", False)):
             sub = {a: {g: v for g, v in w[a].items() if hint[g] == keep} for a in REL_ARMS}
-            c = ra.contrast(sub["retrieved_task"], sub["random_same_type"], ra.Z95)
+            c = contrast(sub["retrieved_task"], sub["random_same_type"], ra.Z95)
             out[f"{k}/rt-same/{part}/diff"], out[f"{k}/rt-same/{part}/ci"] = be.f3(c["diff"]), be.ci3(c["ci"])
         test = ra.place_hint_test(w, {"retrieved_task": hint})
         out[f"{k}/rt-same/gap/diff"], out[f"{k}/rt-same/gap/ci"] = be.f3(test["difference"]), be.ci3(test["ci95"])

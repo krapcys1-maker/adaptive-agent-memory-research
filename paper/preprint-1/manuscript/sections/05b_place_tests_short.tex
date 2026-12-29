@@ -4,20 +4,21 @@
 public before the run \rec{403}, the walkthroughs led the padded card by \ev{RuleSeeds/t1/diff} (\ev{RuleSeeds/t1/ci}) on
 Qwen3.5-9B and \ev{RuleSeedsFour/t1/diff} (\ev{RuleSeedsFour/t1/ci}) on Qwen3-4B, and the lead was larger where a shown
 walkthrough points to a right kind of place, by \ev{RuleSeeds/t2/diff} and \ev{RuleSeedsFour/t2/diff}. On Qwen3-4B the
-first test is format-confounded [C28, C31].
+first test is format-confounded [C28, C31]. Here and below each interval is that of its plan, adjusted for the number of
+its tests.
 
-\textbf{In the same walkthroughs, the place helped Qwen3-4B clearly and Qwen3.5-9B little, but a wrong place hurt
+\textbf{In the same walkthroughs, the place helped Qwen3-4B clearly and Qwen3.5-9B not clearly, but a wrong place hurt
 Qwen3.5-9B.} The place test \rec{357} showed the same two walkthroughs on the same \ev{RuleNine/n} games with the place
 where each found its object hidden (\arm{loc\_masked}) or replaced by another receptacle of the room (\arm{loc\_stale}).
-Showing the place added \ev{StaleFour/rt-masked/diff} (\ev{StaleFour/rt-masked/ci}) on Qwen3-4B and at most a small amount
-on Qwen3.5-9B (\ev{StaleNine/rt-masked/diff}, \ev{StaleNine/rt-masked/ci}). A wrong place instead of a hidden one cost
-Qwen3.5-9B \ev{StaleNine/stale-masked/diff} (\ev{StaleNine/stale-masked/ci}) and Qwen3-4B no more than hiding it
-(\ev{StaleFour/stale-masked/diff}). Both models followed it: the first \texttt{go to} led to the wrong place in
+Showing the place added \ev{StaleFour/rt-masked/diff} (\ev{StaleFour/rt-masked/ci}) on Qwen3-4B; on Qwen3.5-9B a gain was
+not shown (\ev{StaleNine/rt-masked/diff}, \ev{StaleNine/rt-masked/ci}), though one of up to 12 points is not excluded. With a wrong place instead of a hidden one
+Qwen3.5-9B won less (\ev{StaleNine/stale-masked/diff}, \ev{StaleNine/stale-masked/ci}); for Qwen3-4B no extra cost was shown
+(\ev{StaleFour/stale-masked/diff}, \ev{StaleFour/stale-masked/ci}). Both models followed it: the first \texttt{go to} led to the wrong place in
 \ev{StaleNine/stale/firstR} and \ev{StaleFour/stale/firstR} games, against \ev{StaleNine/masked/firstR} and
-\ev{StaleFour/masked/firstR} with the place hidden. Within 20 steps walkthroughs with a wrong place still beat filler and
-no memory on both models (Table~\ref{tab:stale}) [C26].
+\ev{StaleFour/masked/firstR} with the place hidden. Within 20 steps walkthroughs with a wrong place still beat filler and,
+in a comparison chosen after the results, no memory on both models (Table~\ref{tab:stale}) [C26].
 
-\textbf{Which walkthroughs are shown mattered for Qwen3-4B but hardly for Qwen3.5-9B.} In \rec{409} similar goals beat
+\textbf{Which walkthroughs of the right task type are shown mattered for Qwen3-4B but hardly for Qwen3.5-9B.} In \rec{409} similar goals beat
 random walkthroughs of the same task type by \ev{RelFour/rt-same/diff} (\ev{RelFour/rt-same/ci}) with Qwen3-4B and by
 \ev{RelNine/rt-same/diff} (\ev{RelNine/rt-same/ci}) with Qwen3.5-9B, where the plan's rule calls a choice by goal not worth
 it and leaves the place explanation open. On both, the task type mattered: random walkthroughs of the same type beat those

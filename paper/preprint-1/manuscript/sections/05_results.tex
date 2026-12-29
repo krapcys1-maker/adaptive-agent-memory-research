@@ -124,7 +124,7 @@ on its own test pool (Section~\ref{sec:othertasks}). Figure~\ref{fig:forest} sho
 % [C1, C2, C6]
 
 \begin{takeaway}{Is the gain content?}
-Two walkthroughs with a similar goal beat filler of the same length on new games with three model families and in four
+Two walkthroughs with a similar goal beat filler of the same length on new games with three models of two families and, for the two Qwen models, in four
 new rooms, and they also beat no memory, so the gain is more than added text. For Qwen3-4B the comparison with no memory is
 confounded by answer format, and for Llama part of the lead over filler is what the filler cost.
 \end{takeaway}
@@ -206,9 +206,9 @@ the tests below followed it up. Appendix~\ref{app:rule} has the card tests in fu
 \begin{takeaway}{Which content?}
 Within 20 steps, random walkthroughs of the right task type gave Qwen3.5-9B most of its gain, while for Qwen3-4B and Llama a
 similar goal mattered more. Part of the content is where to look: showing the place helped Qwen3-4B, a wrong place drew both Qwen models and hurt
-Qwen3.5-9B, and with gpt-6-luna, within 20 steps, the walkthroughs beat their places alone and an empty copy of their layout. A procedure card
+Qwen3.5-9B, and with gpt-6-luna, within 20 steps, the walkthroughs beat their places alone and an empty copy of their layout. On the 300 games of the earlier runs a procedure card
 did not replace the walkthroughs within 20 steps on any of the three models tested (for Qwen3-4B the comparison with the padded card is confounded by
-answer format); with one sentence about usual places it was enough for Qwen3-4B within 50 steps, by the limit of that plan.
+answer format; in the new rooms this is open for Qwen3-4B); with one sentence about usual places it was enough for Qwen3-4B within 50 steps, by the limit of that plan.
 \end{takeaway}
 
 \subsection{What a short note should say}
@@ -270,7 +270,7 @@ from its own mistakes, or what happens with many lessons at once. Appendix~\ref{
 \label{sec:speed}
 \textbf{Part of the gain is speed; this is shown for the two Qwen models and in three of four Haiku runs.} On the \ev{ConfFour/n} games the lead over no memory fell from \ev{ConfFour/t1/diff} within
 20 steps to \ev{ConfFour/t4/diff} within 50 for Qwen3-4B, from \ev{ConfNine/t1/diff} to \ev{ConfNine/t4/diff} for
-Qwen3.5-9B and from \ev{ConfLlama/t1/diff} to \ev{ConfLlama/t4/diff} for Llama. It stayed above zero on all three (Figure~\ref{fig:speed}). For Haiku in ALFWorld the decrease is not
+Qwen3.5-9B and from \ev{ConfLlama/t1/diff} to \ev{ConfLlama/t4/diff} for Llama. It stayed above zero on all three (Figure~\ref{fig:main}; Figure~\ref{fig:speed} shows how the lead changes with the step limit). For Haiku in ALFWorld the decrease is not
 established in the first run (\ev{HaikuFall/a/diff}, \ev{HaikuFall/a/ci}), but in the three later runs it lies above zero (\ev{HaikuFall/b/diff}, \ev{HaikuFall/b/ci}, by step 30; \ev{HaikuFall/c/diff}, \ev{HaikuFall/c/ci}; \ev{HaikuFall/d/diff}, \ev{HaikuFall/d/ci}; three of the four runs use the same 300 games).
 
 \textbf{How sure is the decrease?} All these decreases are post hoc, with 95\% intervals. On the \ev{ConfFour/n} games the lead over no memory
@@ -299,7 +299,7 @@ walkthroughs were shown (\ev{First/none15/first5} against \ev{First/none15/none}
 % [C40]
 
 \begin{takeaway}{Does the gain last?}
-Part of the gain is speed. With more steps the lead over no memory shrank on all three open models but stayed above zero;
+Part of the gain is speed. With more steps the lead over no memory shrank on the two Qwen models (for Llama a decrease is not shown) and stayed above zero on all three open models;
 in the second compound TextCraft run most of Haiku's lead over filler disappeared at twice the expert's path, and for gpt-6-luna, which
 wins almost every game within 50 steps without memory, the lead is mostly speed.
 \end{takeaway}
@@ -336,6 +336,6 @@ registered hypotheses had predicted a null result. How it does with Qwen3-4B on 
 \begin{takeaway}{Does it hold elsewhere?}
 In compound TextCraft, walkthroughs with a similar target helped Claude Haiku 5.5, also with bank and test swapped. In
 single TextCraft tasks one sentence about commands with two invented examples did as well for Qwen3-4B as two solved
-games. For the released package a gain was not established on a pool that lacked the task types carrying the gain, as
-predicted; in Haiku's run, where all task types were present, it helped.
+games. For the released package a gain was not established on a pool that lacked most of the task types carrying the gain, as
+two of its three registered hypotheses predicted; in Haiku's run, where all task types were present, it helped.
 \end{takeaway}
