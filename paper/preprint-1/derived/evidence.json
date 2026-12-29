@@ -12468,7 +12468,7 @@
   "RelFour/other-placebo/ci": "[-0.057, +0.037]",
   "RelFour/other-placebo/wl": "15/18",
   "RelFour/rt-same/yes/diff": "+0.179",
-  "RelFour/rt-same/yes/ci": "[+0.107, +0.251]",
+  "RelFour/rt-same/yes/ci": "[+0.108, +0.251]",
   "RelFour/rt-same/no/diff": "+0.026",
   "RelFour/rt-same/no/ci": "[-0.063, +0.114]",
   "RelFour/rt-same/gap/diff": "+0.153",

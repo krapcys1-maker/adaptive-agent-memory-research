@@ -64,7 +64,7 @@ game (RULE-V2: game and seed), with 95% intervals clustered by floor plan, as in
 (0.048–0.052) with goal-similar walkthroughs and 3.30 (0.101) with the procedure card. Other-type walkthroughs in V5B
 give 1.83 (0.050). So for missing tags, memory − none works against memory. Cut answers do not follow this pattern:
 Qwen3.5-9B has more cut answers per episode without memory than with walkthroughs (3.31 against 2.60 in RULE-V2) and
-fewer per step (0.107 against 0.136). Qwen3.5-9B gives no untagged answers in any condition (at most 0.01 per episode),
+fewer per step (0.107 against 0.136). Qwen3.5-9B rarely gives untagged answers (29 in 4,200 episodes, at least one in every condition; at most about 0.01 per episode over the three seeds),
 shows no placebo harm and has the largest gain over no memory.
 
 **Walkthroughs add refused commands, many of them copied, and mostly by repeating the same command.**
