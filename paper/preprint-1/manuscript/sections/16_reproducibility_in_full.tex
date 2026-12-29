@@ -35,6 +35,9 @@ digests at every step. The TextCraft programs recorded no prompt digests; there 
 results, step counts and memory sources. These two comparisons used the private records; from public data one can
 rebuild the ALFWorld blocks and compare them with the released hashes. A repetition needs a paid API, the Qwen3 tokenizer and the public Minecraft
 recipe files, which we name but do not redistribute, and a hosted model can change. Table~\ref{tab:instruments} counts
-the pinned files of every program. What cannot be reproduced from public data: the raw model outputs of these programs
-(private), per-step counts for the side runs, and the laboratory's power simulations beyond their recorded results.
+the pinned files of every program. What cannot be reproduced from public data: per-step counts for the side runs, and the laboratory's power simulations beyond their recorded results.
+
+The model's full answers were not saved in the laboratory's programs, in either confirmation or in the repeats of RULE-V2, so what the model wrote before an action cannot be
+checked. The records keep every result, the counters and excerpts of invalid answers; the TextCraft programs also keep invalid answers in full (EM7 and LOOP-V1 only some of them). They also
+keep every action, except in V3, V4, V5B and V6: these keep the last actions of each game, and their games cannot be replayed. The game, not the model's text, decides whether a game is won.
 API costs of the Haiku programs are recorded per episode in their packages.
