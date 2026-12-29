@@ -1,9 +1,10 @@
-"""scripts/check_md_links.py: relative links and anchors of the entry documents.
+"""scripts/check_md_links.py: relative links and anchors of Markdown documents.
 
 A small tree of invented documents, and one check of this repository's own entry documents.
 """
 from __future__ import annotations
 
+import subprocess
 import sys
 from pathlib import Path
 
@@ -21,7 +22,7 @@ GUIDE = """\
 ## Notes
 Two words
 ---------
-<a id="Old-Name"></a>
+<a id="Old-Name" name="older"></a>
 ```bash
 # not a heading
 ```
@@ -31,7 +32,7 @@ Two words
 GOOD = """\
 [file](docs/guide.md) [folder](docs) [space](docs/with%20space.md) [angle](<docs/with space.md> "title")
 [own](#start) [long](docs/guide.md#set-up-my_tool-step-1-then-step-2--more) [again](docs/guide.md#notes-1)
-[setext](docs/guide.md#two-words) [id](docs/guide.md#Old-Name) [html](docs/guide.md#za%C5%BC%C3%B3%C5%82%C4%87-it)
+[setext](docs/guide.md#two-words) [id](docs/guide.md#Old-Name) [name](docs/guide.md#older) [html](docs/guide.md#za%C5%BC%C3%B3%C5%82%C4%87-it)
 [![image](docs/a(1).svg)](/docs/guide.md#guide) <img src="docs/a(1).svg?raw=true" alt="x"> [line](run.py#L10)
 [web](https://example.org/no#where) [mail](mailto:a@example.org) [site](../../labels/kernel) [reference][ref]
 `[code](missing-1.md)` <!-- [comment](missing-2.md) -->
@@ -65,7 +66,7 @@ def run(root: Path, capsys, *names: str) -> tuple[int, list[str]]:
 def test_links_that_github_resolves_are_accepted(tree, capsys):
     assert run(tree, capsys) == (
         0,
-        ["0 broken of 15 relative links in 1 documents; 1 to pages of the GitHub site not checked"],
+        ["0 broken of 16 relative links in 1 documents; 1 to pages of the GitHub site not checked"],
     )
 
 
@@ -77,6 +78,7 @@ def test_links_that_github_resolves_are_accepted(tree, capsys):
         ("[x]\n\n[x]: docs/gone.md", "docs/gone.md", "no such file or folder"),
         ('<a\n  href="docs/gone.md">x</a>', "docs/gone.md", "no such file or folder"),
         ("[![x](docs/gone.svg)](docs/guide.md)", "docs/gone.svg", "no such file or folder"),
+        ("one ` alone\n \n[x](docs/gone.md) and ` again", "docs/gone.md", "no such file or folder"),
         ("[x](#nowhere)", "#nowhere", "no heading with the anchor '#nowhere'"),
         ("[x](docs/guide.md#notes-2)", "docs/guide.md#notes-2", "no heading with the anchor '#notes-2'"),
         ("[x](docs/guide.md#not-a-heading)", "docs/guide.md#not-a-heading", "no heading with the anchor '#not-a-heading'"),
@@ -92,6 +94,21 @@ def test_a_broken_link_is_reported_with_its_line(tree, capsys, text, target, rea
     line = 6 + text[: text.index(target)].count("\n")
     assert code == 1
     assert out[0] == f"page.md:{line}: {target}: {reason}"
+
+
+def test_all_takes_every_tracked_document_but_the_experiment_records(tree, capsys):
+    for name in ("docs/tracked.md", "docs/untracked.md", "data/lab/run/PLAN.md"):
+        (tree / name).parent.mkdir(parents=True, exist_ok=True)
+        (tree / name).write_text("[x](gone.md)\n", encoding="utf-8")
+    subprocess.run(["git", "init", "-q"], cwd=tree, check=True)
+    subprocess.run(["git", "add", "README.md", "docs/guide.md", "docs/tracked.md", "data"], cwd=tree, check=True)
+    code, out = run(tree, capsys, "--all")
+    assert code == 1
+    assert out == [
+        "docs/guide.md:3: other.md: no such file or folder",
+        "docs/tracked.md:1: gone.md: no such file or folder",
+        "2 broken of 18 relative links in 3 documents; 1 to pages of the GitHub site not checked",
+    ]
 
 
 def test_a_document_that_does_not_exist_is_an_error(tree, capsys):

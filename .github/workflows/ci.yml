@@ -147,6 +147,13 @@ jobs:
       - name: Audit declared hashes, registry paths, and cross-references
         run: python scripts/audit_repository_claims.py --format text
 
+      # Advisory: broken links are listed and do not fail the job, since a renamed
+      # heading or a moved file breaks links in documents the change does not touch.
+      # External URLs are not checked, so no network is used.
+      - name: Check relative links and anchors of the tracked Markdown (advisory)
+        continue-on-error: true
+        run: python scripts/check_md_links.py --all
+
   licences:
     name: Licence map (reuse lint)
     runs-on: ubuntu-latest

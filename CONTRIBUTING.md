@@ -58,7 +58,7 @@ python tasks.py audit     # ~15s  -- the audits and the autolab package check, w
 python tasks.py --list    # what each target runs, and roughly how long it takes
 ```
 
-If you edited README.md, START_HERE.md or this file, `python scripts/check_md_links.py` checks their relative links and `#anchors` in under a second.
+If you edited a Markdown file, `python scripts/check_md_links.py --all` checks the relative links and `#anchors` of every tracked one outside `data/lab/` in about a second.
 
 For the newer parts of the repository, run only what you touched:
 

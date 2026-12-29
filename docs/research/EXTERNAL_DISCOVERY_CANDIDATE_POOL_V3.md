@@ -14,7 +14,7 @@ Every mechanism tested to date (D through I) operates read-side or query-side on
 
 ## Selected: `EXTRACTION_COMPLETENESS_VERIFICATION_PASS`, as Mechanism J
 
-Highest-confidence verdict (`STRONG_CANDIDATE` vs. the other two's `VIABLE_WITH_CAVEATS`), most direct match to the campaign's own named priority-1 gap, and the only one of the three with a fully clean transplant spec requiring no correction to its own proposed lever. Per the archaeology's own explicit recommendation and this project's established discipline (`EVENT_TIME_RESOLUTION_AT_EXTRACTION`'s prior calibration-first precedent), this candidate gets a cheap capability calibration before any paid exploratory-scale spend — see [`EXTRACTION_COMPLETENESS_VERIFICATION_V1.md`](EXTRACTION_COMPLETENESS_VERIFICATION_V1.md).
+Highest-confidence verdict (`STRONG_CANDIDATE` vs. the other two's `VIABLE_WITH_CAVEATS`), most direct match to the campaign's own named priority-1 gap, and the only one of the three with a fully clean transplant spec requiring no correction to its own proposed lever. Per the archaeology's own explicit recommendation and this project's established discipline (`EVENT_TIME_RESOLUTION_AT_EXTRACTION`'s prior calibration-first precedent), this candidate gets a cheap capability calibration before any paid exploratory-scale spend — see [`EXTRACTION_COMPLETENESS_VERIFICATION_V1.md`](EXTRACTION_COMPLETENESS_VERIFICATION_PASS_V1.md).
 
 ## Separately, an AAMR-internal finding surfaced independently (not from this workflow)
 
