@@ -68,7 +68,7 @@ In the earlier studies, agents solved more tasks with **two similar examples** t
 | A 12 GB GPU | Ask for a placebo check of 20 games, about two hours | [GPU board](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/179) |
 | A 24 GB GPU or more | Run a full study that fits your card | [long GPU jobs](https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee+label%3Agpu-volunteer+label%3Aeffort%3AL) |
 
-Useful work is credited by name, and it can make you a co-author of the next report ([the rules](AUTHORSHIP.md)). A mistake you find in our results counts as much as a new run.
+Useful work is credited by name, and it can make you a co-author of the next report ([the rules](AUTHORSHIP.md)). The first report takes new contributions until **6 January 2027, 23:59 UTC** ([what counts and where to start](https://github.com/krapcys1-maker/adaptive-agent-memory-research/discussions/605)). A mistake you find in our results counts as much as a new run.
 
 **People behind the results**
 
