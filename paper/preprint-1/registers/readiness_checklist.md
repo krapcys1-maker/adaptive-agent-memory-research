@@ -77,6 +77,6 @@ Legend: [x] done · [ ] open · [~] partly done · **(O)** needs the owner's dec
 - [x] Reproduction instructions (`REPRODUCE.md`).
 - [x] Built with Tectonic and BibTeX after fixing the verification notes. Independent clean-clone testing remains welcome in #345.
 - [ ] CITATION.cff and a release with a DOI, after the author list is final.
-- [ ] Place and licence: the maintainer decided on 2026-12-29 to post the report on Zenodo (DOI) and on arXiv (cs.AI, with cs.CL and cs.LG suggested as cross-lists), both under CC BY 4.0. Open: the agreement of the other authors, together with their approval of the final text.
+- [ ] Place and licence: the maintainer decided on 2026-12-29 to post the report on Zenodo (DOI) and on arXiv (cs.AI, with cs.CL and cs.LG suggested as cross-lists), both under CC BY 4.0. The joint first author agreed to both places and to the licence on 2026-12-29 (#342). Open: the agreement of the other authors, together with every author's approval of the final text.
 - [x] AI-tool disclosure (§8). AI systems are not listed as authors.
 - [x] No private or sealed data is used.
