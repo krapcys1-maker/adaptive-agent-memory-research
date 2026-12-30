@@ -278,7 +278,12 @@ def test_a_line_seen_before_its_bytes_is_read_again_not_skipped(ledger):
     import threading
     good = '{"kind": "settle", "id": "a", "usd": 1.0}\n{"kind": "settle", "id": "b", "usd": 2.0}\n'
     ledger.write_bytes(good.split("\n")[0].encode() + b"\n" + b"\0" * 40 + b"\n")
-    threading.Timer(0.3, lambda: ledger.write_bytes(good.encode())).start()
+
+    def bytes_arrive():                                   # in place: write_bytes would empty the file first, and a read just then sees no lines
+        with open(ledger, "r+b") as f:
+            f.seek(good.index("\n") + 1)
+            f.write(good.encode()[good.index("\n") + 1:])
+    threading.Timer(0.3, bytes_arrive).start()
     assert P.spent() == pytest.approx(3.0)            # both lines counted once the bytes are there
     assert P.LEDGER["offset"] == len(good.encode())
 
