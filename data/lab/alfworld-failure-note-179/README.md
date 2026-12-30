@@ -15,7 +15,8 @@ The note is always about another object and another place than the game at hand.
 
 **Short answer.** On both models a note that only says what happened wins more games than filler of the same length: +6.0 points [3.0, 9.0] for Qwen3-4B and **+33.3 [26.5, 40.2]** for Qwen3.5-9B. The same mistake written as advice wins more than the plain fact: 9.5 points [5.3, 13.7] and 7.8 [1.3, 14.3] more.
 A ban does about as well as advice on Qwen3.5-9B and slightly worse on Qwen3-4B. So for these models and these texts an instruction did better than the bare record of the mistake. How much better depends on the note: most of it on Qwen3-4B comes from one of the four notes, the one about a mug ([checks](#checks)).
-For Qwen3.5-9B the lead of the advice is the weakest of these results: it needs the third repeat, which we could finish only because we [raised the limit of money](#one-change-of-the-rules-during-the-run) during the run.
+For Qwen3.5-9B the lead of the advice is the weakest of these results. After the first two repeats it was 5.9 points [−1.2, 12.9], which leaves the comparison open; the 7.8 above needs the third repeat, which we could finish only because we [raised the limit of money](#one-change-of-the-rules-during-the-run) during the run. That the fact beats filler holds either way.
+"Advice" here means the wording we tested: it also names the step with the game's own command word ("clean" or "cool"), so the run does not show which of the two makes the difference ([limits](#what-this-does-not-show)).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="chart-dark.svg">
