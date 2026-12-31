@@ -6,10 +6,14 @@ number that it checks against the published one differs. Instructions are in \re
 main claims to their sources; [R506] links to the public record with that number.
 
 Three things need care. First, some checks of the source files used private records; the appendix lists them.
-Second, the model's full answers were not saved in the laboratory's programs, in either confirmation or in the repeats of RULE-V2. The records keep every result, the counters, excerpts of invalid answers and every action, except in V3, V4, V5B and V6, which keep only the last actions of a game, so those games cannot be replayed. Third, repeating an experiment, unlike repeating its analysis, needs the games and the models. This is possible for the runs whose code, games and memory bank are public, among them both
+Second, the model's full answers were not saved in the laboratory's programs, in either confirmation or in the repeats of RULE-V2. The laboratory's own records keep every result, the counters, excerpts of invalid answers and every action, except in V3, V4, V5B and V6, which keep only the last actions of a game, so those games cannot be replayed. The public packages of V5B, V6, W2 and all Haiku runs contain no action logs. Third, repeating an experiment, unlike repeating its analysis, needs the games and the models. This is possible for the runs whose code, games and memory bank are public, among them both
 main tests, but hosted models can change. Appendix~\ref{app:repro}
 gives the details, and Appendix~\ref{app:checks} the checks.
 % [C12]
+
+\paragraph{Licences.} Our code is under the Apache License 2.0; our data and documentation are under CC~BY~4.0, apart from the third-party material that the file \repo{NOTICE} of the repository lists. ALFWorld and
+the published TextCraft code are under the MIT License, ScienceWorld and the AdaMEM code under the Apache License 2.0. The weights of both Qwen models are under the Apache License 2.0, those of Llama-3.1-8B-Instruct under the
+Llama~3.1 Community License. We do not redistribute the games; our packages hold goals, observations and actions from them.
 
 \section{Ethics and AI disclosure}
 \label{sec:ethics}
@@ -27,7 +31,7 @@ used, with their consent (Section~\ref{sec:credit}).
   \item \textbf{Project assistants.} A bot (NIA) and a coordinator agent answer issues within published rules; some
   coordinator posts appear under the maintainer's account after passing the bot's gate. A Codex agent drafted the
   scope proposal for this report \rec{274}.
-  \item \textbf{This manuscript.} This draft, its build script and its registers were prepared by Claude Opus 5.5 at the
+  \item \textbf{This manuscript.} The first draft, its build script and its registers were prepared by Claude Opus 5.5 at the
   maintainer's request, from the public repository; its main empirical claims are linked to repository sources in
   \texttt{registers/claims\_evidence.md}. The contributor audit, the proposed CRediT roles and the invitations to co-authors were also drafted by Claude
   Opus 5.5. The draft was then criticised by six reviewer roles (statistics, novelty, methodology, a reviewer told to argue for rejection,
@@ -35,13 +39,13 @@ used, with their consent (Section~\ref{sec:credit}).
   responses are logged in \texttt{registers/review\_log.md}. This is AI review of AI-drafted text and does not replace
   human review. In the revision of 22 December 2026, Claude Fable 5.2 reviewed and rewrote parts of the maintainer's sections, and Claude
   Opus 5.6 checked them, shortened the main text and moved the details to the appendix. In the revision of 28 December 2026, Claude Opus 5.6 rewrote the maintainer's sections after comparing them with ten published papers, Claude Fable 5.2 edited the language,
-  GPT-6.3 Astra and Gemini 4 reviewed the result, and Claude Opus 5.6 made the corrections. The human authors answer for the text; it is posted only after each of them has read and accepted it.
+  GPT-6.3 Astra and Gemini 4 reviewed the result, and Claude Opus 5.6 made the corrections. On 31 December 2026 two instances of Claude Fable 5.2 read the main text and the appendix once more, and Claude Opus 5.6 checked their remarks and made the corrections. The human authors answer for the text; it is posted only after each of them has read and accepted it.
   \item \textbf{Contributors' tools.} Contributors disclosed AI assistance in their own work (e.g.\ WorkBuddy and Codex for the V5B re-analysis \rec{239}; ChatGPT and Codex for the V5B parity re-check
   \rec{280}; GPT-6.2/Codex for the side-run and interval re-checks); one audit, the external statistical audit
   \rec{231}, was written
   by an AI agent and is acknowledged, not credited as authorship.
   \item \textbf{Subject model.} Claude Haiku 5.5 is a subject of the experiments; its vendor is also the vendor of the
-  drafting model and of some of the reviewing models.
+  drafting model and of some of the reviewing models. gpt-6-luna is a subject too (\rec{507}); its vendor is also the vendor of GPT-6.2 and GPT-6.3 Astra, named above.
 \end{itemize}
 
 \paragraph{Compute and cost.} Qwen3-4B programs ran on a single local GPU (see \repo{docs/research-map/VOLUNTEER_COMPUTE.md}); volunteer cells ran on

@@ -1,4 +1,4 @@
-% AAMR preprint 1 -- WORKING DRAFT. Not approved for publication by the project owner or by the co-authors.
+% AAMR preprint 1 -- frozen on 2026-12-31. To be posted only after every author has approved the final text.
 % Every number in the text comes from generated/macros.tex (the ev macro) or a generated table, built by
 % paper/preprint-1/scripts/build_evidence.py from the published packages. Do not type results by hand.
 % Claim markers [Cn] refer to paper/preprint-1/registers/claims_evidence.md.
@@ -31,6 +31,25 @@
 \setlist{itemsep=1pt,topsep=3pt}
 
 \input{generated/macros.tex}
+% numbers from \ev: a real minus sign, which also keeps the sign and the digits on one line, and 3.4e-06 as a power of ten
+\let\evplain\ev
+\ExplSyntaxOn
+\tl_new:N \l_aamr_ev_tl
+\cs_new_protected:Npn \aamr_minus: { \ensuremath { { - } } }
+\cs_new_protected:Npn \aamr_power:n #1 { \ensuremath { \times 10 \sp { - #1 } } }
+\RenewDocumentCommand \ev { m }
+  {
+    \cs_if_exist:cTF { ev@ #1 }
+      {
+        \tl_set_eq:Nc \l_aamr_ev_tl { ev@ #1 }
+        \regex_replace_all:nnN { (\A|[\[\(\ ]) \- (\d) } { \1 \c{aamr_minus:} \2 } \l_aamr_ev_tl
+        \regex_replace_all:nnN { (\d) e \- 0* (\d+) } { \1 \c{aamr_power:n} \cB\{ \2 \cE\} } \l_aamr_ev_tl
+        \tl_use:N \l_aamr_ev_tl
+      }
+      { \evplain {#1} }
+  }
+\ExplSyntaxOff
+\pdfstringdefDisableCommands{\let\ev\evplain}
 % box with only xcolor, so that the text builds without another package
 \newsavebox{\takeawaybox}
 \newenvironment{takeaway}[1]{\par\medskip\noindent\begin{lrbox}{\takeawaybox}\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}\textbf{Key takeaway: #1}\ \ignorespaces}%
@@ -47,10 +66,9 @@
 \patchcmd{\@maketitle}{\begin{tabular}[t]{c}}{\begin{tabular}[t]{@{}A@{}}}{}{\errmessage{title block not patched}}
 \def\and{\end{tabular}\hskip 0pt \begin{tabular}[t]{@{}A@{}}}
 \makeatother
-\newcommand{\fullrow}[2]{\end{tabular}\par\vskip 0.8em\begin{tabular}[t]{c}\parbox{#1}{#2}}
 \title{\vspace{-2.5em}\LARGE\textbf{Do Retrieved Walkthroughs Beat Length-Matched Filler?}\\[5pt]
 \large Placebo-controlled experiments with experience memory in ALFWorld and TextCraft\\[4pt]
-\normalsize\textcolor{red!70!black}{WORKING DRAFT -- \today{} -- not for circulation outside the AAMR review}}
+\normalsize Version of 31 December 2026, under review by its authors}
 
 \author{Krzysztof Teodorowski\thanks{Equal contribution (joint first authors).}\\ \small Independent Researcher
 \and Minchul Kang\footnotemark[1]\\ \small Korea University
@@ -61,8 +79,7 @@
 \and Jiachen Li\\ \small The University of Texas at Austin
 \and Andre Shmelkov\\ \small Independent Researcher
 \and Haoyang Su\\ \small Fudan University, Shanghai Innovation Institute
-\and Ruslan Udintsev\\ \small Independent Researcher
-\fullrow{0.85\textwidth}{\centering\small\pending{order decided by the maintainer on 2026-12-20; open: the group of Yus-Builds and every author's approval of the final text. Contributions merged before the cut-off can add authors}}}
+\and Ruslan Udintsev\\ \small Independent Researcher}
 \date{}
 
 \setlength{\emergencystretch}{4em}
@@ -70,6 +87,7 @@
 \maketitle
 
 \input{sections/00_abstract}
+\begin{center}\small\textbf{Code, data and contact:} \url{https://github.com/krapcys1-maker/adaptive-agent-memory-research}\end{center}
 \input{sections/01_introduction}
 \input{sections/02_related_work}
 \input{sections/03_questions}

@@ -6,7 +6,7 @@ Legend: [x] done · [ ] open · [~] partly done · **(O)** needs the owner's dec
 
 - [x] Every empirical number in the text comes from `\ev{}`, built from public packages. The static check flags
   hand-typed decimals.
-- [x] All 255/255 checks pass in `derived/CHECKS.md`. They include 65 Wald intervals, 3 EM7 bootstrap intervals
+- [x] All 331/331 checks pass in `derived/CHECKS.md`. They include 65 Wald intervals, 3 EM7 bootstrap intervals
   reproduced to 1e-9, a published example for Newcombe's method 10, 5 checks of the second audit's supplement, 12 checks of the Qwen3-4B repeat of RULE-V2 against its package, 11 of the Qwen3.5-9B repeat, 3 of the exploratory split, 3 of the repeated runs, and protocol timing
   against the end and, where recorded, the start of measurement. The three appendix checks compare paired
   changes with win totals in both RULE-V2 runs and confirm early RT-SWAP outcomes from winning steps. Four more check Appendix B2 without the games of
@@ -41,11 +41,11 @@ Legend: [x] done · [ ] open · [~] partly done · **(O)** needs the owner's dec
 
 ## Scope and novelty
 
-- [x] Literature review on OpenAlex/arXiv (`registers/literature_review.md`), with 103 verified BibTeX entries, all cited.
+- [x] Literature review on OpenAlex/arXiv (`registers/literature_review.md`), with 104 verified BibTeX entries, all cited.
 - [x] No priority claim for retrieved walkthroughs or for placebo controls. Jia & Li, MemCryst, SkillRSI and the
   self-simulation study are cited as prior work.
 - [x] Claims, and the claims deliberately not made, are listed in `registers/claims_evidence.md`.
-- [ ] **(O)** The title. The draft title differs from the working title posted in #274.
+- [x] The title was chosen by the maintainer on 2026-12-27.
 
 ## Review
 
@@ -53,6 +53,7 @@ Legend: [x] done · [ ] open · [~] partly done · **(O)** needs the owner's dec
   (71 fixed, 11 partly, 3 open, 2 owner, 1 rejected).
 - [ ] Round 2 of the reviewer roles on the revised text.
 - [x] Readability edit and a design figure (review X11, X15), 2026-12-22: short main text, details in Appendices L to Q, table of run names instead of a glossary. Open: whether the paragraphs by @kangtegong and @2018cx in §5 also move to the appendix is their decision.
+- [x] Last reading of the whole text before the freeze of 2026-12-31: two instances of Claude Fable 5.2 (main text; appendix), every remark checked against the sources. Added: licences, funding and interests, the public address, the definitions of the run names used in §6 and §7. After the freeze only errors are corrected and authors added.
 - [ ] Contributors review the draft (AUTHORSHIP.md §2: every author is invited to review).
 - [~] Open invitation to review and join in #274 (`community/FINAL-274.md`); draft PR #342 opened 2026-12-09.
 

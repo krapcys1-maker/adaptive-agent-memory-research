@@ -161,7 +161,7 @@ full walkthroughs by \ev{VsixQ/retrieved_steps-retrieved_task/diff} (\ev{VsixQ/r
 which order). With gpt-6-luna on the \ev{PP/n} games in new rooms, within 20 steps, full walkthroughs beat their places alone by
 \ev{PP/proc/diff} (\ev{PP/proc/ci}, 97.5\%). The places alone and the walkthroughs with hidden places each beat the placebo, but the other two planned comparisons are open at the same level: the estimated lead of full walkthroughs over those with
 hidden places is \ev{PP/place/diff} (\ev{PP/place/ci}), and which of the two parts matters more is not shown (\ev{PP/dom/diff}, \ev{PP/dom/ci}).
-A block that kept the layout of the walkthroughs but had every word emptied gave no clear gain over no memory (\ev{PP/skel-none/diff}, \ev{PP/skel-none/ci}, 95\%), and the full walkthroughs beat it by \ev{PP/full-skel/diff} (\ev{PP/full-skel/ci}, 95\%); a small effect of form and length remains possible.
+A block that kept the layout of the walkthroughs but had every word emptied, a condition added during the run and played hours after the others, gave no clear gain over no memory (\ev{PP/skel-none/diff}, \ev{PP/skel-none/ci}, 95\%), and the full walkthroughs beat it by \ev{PP/full-skel/diff} (\ev{PP/full-skel/ci}, 95\%); a small effect of form and length remains possible.
 Three limits apply. First, the two parts overlap: we hid the name of the place only up to the step at which the object was taken, and text such as ``The P is closed'' stayed.
 Second, this model wins most games within 50 steps without memory, so the numbers measure
 speed. Third, most of the extra wins are in the kitchen; in the
@@ -178,7 +178,7 @@ heating and cooling, where the goal needs an extra step at an appliance.
 
 \subsection{Can a written rule or own experience replace the walkthroughs?}
 \label{sec:pending}
-\textbf{Within 20 steps the procedure card did not replace the walkthroughs.} We tested it on the 300 games of the earlier runs. For Haiku the
+\textbf{Within 20 steps the procedure card did not replace the walkthroughs.} We tested it on the 300 games of the earlier runs (RULE-V2). For Haiku the
 walkthroughs beat the padded card by \ev{RuleD/rr/retrieved_task-type_rule/diff}
 (\ev{RuleD/rr/retrieved_task-type_rule/cilab}) and the bare card by \ev{RuleD/rr/retrieved_task-type_rule_bare/diff}
 (\ev{RuleD/rr/retrieved_task-type_rule_bare/cilab}; intervals of the plan, wider than 95\%), and both cards were equivalent to no memory. Over the padded card, Qwen3-4B's lead was
@@ -316,7 +316,7 @@ one target; without them the lead is \ev{TCS/noleak/retrieved_task-placebo/diff}
 
 \textbf{In single TextCraft tasks a flaw of the game came to light first.} The first run of Qwen3-4B (EM7) failed its format check and gives no evidence. A second run
 on the same tasks (LOOP-V1) gave a lead of \ev{LoopV/experience_memory-placebo/diff} over the placebo, but when the
-amounts in a command were wrong, the game answered that it found no valid recipe. The laboratory then took \ev{Clear/replayed} plays (one task in one condition) with such an error, from \ev{Clear/tasks} of the \ev{Clear/n} tasks, replayed them up to the first wrong amount and played each on twice with the old message and twice with a clearer one; the plan was not public. All three conditions won more. Over all \ev{Clear/n} tasks, replayed or not, the walkthroughs still led the placebo by \ev{Clear/memory-placebo/diff}
+amounts in a command were wrong, the game answered that it found no valid recipe. We then took \ev{Clear/replayed} plays (one task in one condition) with such an error, from \ev{Clear/tasks} of the \ev{Clear/n} tasks, replayed them up to the first wrong amount and played each on twice with the old message and twice with a clearer one; the plan was not public. All three conditions won more. Over all \ev{Clear/n} tasks, replayed or not, the walkthroughs still led the placebo by \ev{Clear/memory-placebo/diff}
 (\ev{Clear/memory-placebo/ci}); that the lead became smaller is not shown. Many lost games also had mistakes in how a command was written, which led to the next test.
 % [C8, C32]
 
@@ -327,7 +327,7 @@ amounts in a command were wrong, the game answered that it found no valid recipe
 walkthrough from added text.
 % [C33]
 
-\textbf{The released package helped where all task types were present; on its own test pool a gain was not established.} In the Haiku run, with all six types, the memory package that the project released shows the same block as the similar walkthroughs and gave \ev{HardA/experience_memory-placebo/diff} over the placebo in its own plays. In its registered test, with Qwen3-4B, it was equivalent to the placebo on the
+\textbf{The released package helped where all task types were present; on its own test pool a gain was not established.} In the Haiku run, with all six types, the memory package that the project released shows the same block as the similar walkthroughs and gave \ev{HardA/experience_memory-placebo/diff} over the placebo in the plays of its own condition. In its registered test (W2), with Qwen3-4B, it was equivalent to the placebo on the
 \ev{WtwoQ/n} games kept for its test (\ev{WtwoQ/experience_memory-placebo/diff}, \ev{WtwoQ/experience_memory-placebo/ci}).
 That pool had no heating, cooling or lamp games, which are among the types with large earlier gains, and only 30 cleaning games; the laboratory knew this, and two of its three
 registered hypotheses had predicted a null result. How it does with Qwen3-4B on a representative set of games is not tested. Appendix~\ref{app:results} gives all these runs in full.

@@ -7,7 +7,7 @@ agent would adapt its plan if given a different limit. The earlier endpoints det
 decisions. Code and tests are in \texttt{scripts/audit\_budget\_controls.py} and
 \texttt{tests/test\_audit\_budget\_controls.py} at the root of the repository.
 
-\paragraph{RULE-V2 [B1].} Compare expert examples with the bare rule on the same games.
+\paragraph{RULE-V2.} Compare expert examples with the bare rule on the same games.
 For each game subtract the binary expert-minus-rule difference at 50 steps from the difference at 20.
 A positive mean indicates a narrower lead at the later endpoint.
 For Haiku, expert and rule won \ev{budget/haiku/retrieved_task/20} and \ev{budget/haiku/type_rule_bare/20}
@@ -42,7 +42,7 @@ No memory & \ev{early/none/n} & \ev{early/none/mean} & \ev{common/none} \\
 \end{tabular}
 \end{table}
 
-\paragraph{RT-SWAP [B1].} At $\lceil 1.25L\rceil$ steps for an expert path of length $L$,
+\paragraph{RT-SWAP.} At $\lceil 1.25L\rceil$ steps for an expert path of length $L$,
 retrieval solved \ev{swap/early/retrieved_task} and filler \ev{swap/early/placebo} of \ev{TCS/n} units.
 At $2L$ the numbers were \ev{swap/late/retrieved_task} and \ev{swap/late/placebo}. Of
 \ev{swap/retrieved_task/only} units won only by retrieval at the first deadline, filler won
@@ -50,7 +50,7 @@ At $2L$ the numbers were \ev{swap/late/retrieved_task} and \ev{swap/late/placebo
 retrieval won \ev{swap/placebo/caught} by $2L$. Both arms approach a ceiling. These late counts are
 descriptive. The target-clustered analysis in the main report applies to the original endpoint.
 
-\paragraph{Heating and the control [B2, exploratory].}
+\paragraph{Heating and the control (exploratory).}
 We selected heating after inspecting outcomes for each of the six ALFWorld types against
 its complement in the filler comparison and examining the transform grouping.
 For each of the three contrasts, we averaged
