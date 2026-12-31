@@ -1,6 +1,6 @@
 # Plan: does writing down the true cause of a mistake help an agent win its next game?
 
-**Status: running. This plan became public while the games were being played, not before.** The original, in Polish, was frozen on 29 December 2026 before the first game, which started that day at 15:40 UTC. This page is an English account of it, written on 30 December, when 523 of 1140 games were saved. We should have published it before the first game. [What we had already seen](#what-we-had-seen-by-then) is listed below, with one deviation from the plan. Whether the result and the data are published is a separate decision, not yet made.
+**Status: finished on 31 December 2026:** [result](../../data/lab/textcraft-next-game-76-qwen3-4b/README.md). **This plan became public while the games were being played, not before.** The rest of this page is as it was then. The original, in Polish, was frozen on 29 December 2026 before the first game, which started that day at 15:40 UTC. This page is an English account of it, written on 30 December, when 523 of 1140 games were saved. We should have published it before the first game. [What we had already seen](#what-we-had-seen-by-then) is listed below, with one deviation from the plan. Whether the result and the data are published was then a separate decision, not yet made.
 
 One run, no repetition, on one RTX 3060: about 37 hours. The study is not part of our first report.
 

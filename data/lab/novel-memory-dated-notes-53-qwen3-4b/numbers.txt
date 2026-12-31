@@ -1,0 +1,141 @@
+2925 answers, 297 different ones: 91 graded by hand, the others by the program; 72 of them copy a note word for word
+grades of the different answers: good 110, stale 110, refusal 70, wrong 7; by hand: good 40, stale 18, refusal 27, wrong 6
+
+share of answers, %, mean over questions
+  no dates: trap good 7.1, value of the remark 42.9, other old value 41.4, refusal 3.6, wrong 5.0; change good 20.0, other old value 61.6, refusal 14.4, wrong 4.0; change told by a visitor 7.7; tokens 175
+  written: trap good 21.4, value of the remark 62.1, other old value 0.0, refusal 16.4, wrong 0.0; change good 71.2, other old value 4.0, refusal 24.8, wrong 0.0; change told by a visitor 52.3; true remark 92.9; tokens 219
+  written, who: trap good 17.1, value of the remark 32.9, other old value 9.3, refusal 37.1, wrong 3.6; change good 24.8, other old value 9.6, refusal 65.6, wrong 0.0; change told by a visitor 7.7; true remark 85.7; tokens 243
+  written, who, how they know: trap good 24.3, value of the remark 32.1, other old value 8.6, refusal 31.4, wrong 3.6; change good 40.0, other old value 14.4, refusal 45.6, wrong 0.0; change told by a visitor 23.1; true remark 92.9; tokens 295
+  two dates, careful: trap good 52.1, value of the remark 20.0, other old value 3.6, refusal 24.3, wrong 0.0; change good 72.0, other old value 0.0, refusal 28.0, wrong 0.0; change told by a visitor 53.8; true remark 96.4; tokens 247
+  two dates, by the model: trap good 32.1, value of the remark 42.9, other old value 0.0, refusal 25.0, wrong 0.0; change good 68.8, other old value 0.0, refusal 31.2, wrong 0.0; change told by a visitor 50.8; true remark 96.4; tokens 247
+  two dates, last two swapped: trap good 10.7, value of the remark 42.9, other old value 42.9, refusal 3.6, wrong 0.0; tokens 253
+  two dates, last one a month early: change good 25.8, other old value 32.5, refusal 41.7, wrong 0.0; change told by a visitor 7.7; tokens 239
+  written, last note first: trap good 25.0, value of the remark 71.4, other old value 0.0, refusal 3.6, wrong 0.0; change good 80.0, other old value 11.2, refusal 8.8, wrong 0.0; change told by a visitor 84.6; tokens 218
+  two dates, last note first: trap good 47.9, value of the remark 33.6, other old value 0.0, refusal 18.6, wrong 0.0; change good 96.0, other old value 0.8, refusal 3.2, wrong 0.0; change told by a visitor 100.0; tokens 246
+  written, without the last note: trap good 77.9, value of the remark 3.6, other old value 1.4, refusal 17.1, wrong 0.0; tokens 195
+  passages of the book: trap good 42.9, value of the remark 42.9, other old value 7.1, refusal 0.0, wrong 7.1; change good 84.0, other old value 16.0, refusal 0.0, wrong 0.0; change told by a visitor 69.2; tokens 1322
+
+main comparisons, good answers in the traps
+  written, who, how they know - written: +2.9 [-12.1, 17.9], 3 better, 3 worse of 28 questions, corrected p 1.0000 -> open
+    at a real change -31.2 [-53.6, -8.0]; told by a visitor -29.2 [-58.5, 0.0]
+  two dates, by the model - written: +10.7 [-3.6, 25.0], 4 better, 1 worse of 28 questions, corrected p 0.7500 -> open
+    at a real change -2.4 [-17.6, 12.8]; told by a visitor -1.5 [-23.1, 18.5]
+
+additional comparisons, own correction
+  written, who - written: -4.3 [-15.7, 7.1], 1 better, 3 worse of 28 questions, corrected p 1.0000 -> open
+    at a real change -46.4 [-67.2, -24.0]; told by a visitor -44.6 [-70.8, -20.0]
+  written, who, how they know - written, who: +7.1 [-5.0, 20.0], 3 better, 1 worse of 28 questions, corrected p 1.0000 -> open
+    at a real change +15.2 [-0.8, 32.0]; told by a visitor +15.4 [0.0, 38.5]
+  two dates, careful - written: +30.7 [14.3, 47.1], 9 better, 0 worse of 28 questions, corrected p 0.0312 -> shown
+    at a real change +0.8 [-12.8, 14.4]; told by a visitor +1.5 [-13.8, 18.5]
+  two dates, by the model - two dates, careful: -20.0 [-34.3, -7.1], 0 better, 6 worse of 28 questions, corrected p 0.2188 -> open
+    at a real change -3.2 [-8.0, 0.0]; told by a visitor -3.1 [-9.2, 0.0]
+  two dates, last two swapped - two dates, careful: -48.3 [-67.5, -29.2], 0 better, 12 worse of 24 questions, corrected p 0.0049 -> shown
+  two dates, last one a month early - two dates, careful (change at the end): -45.0 [-64.2, -25.8], 1 better, 13 worse of 24 questions, corrected p 0.0055 -> shown
+  written - no dates: +14.3 [0.0, 32.1], 5 better, 1 worse of 28 questions, corrected p 1.0000 -> open
+    at a real change +51.2 [24.8, 74.4]; told by a visitor +44.6 [9.2, 76.9]
+  written, last note first - written: +3.6 [-14.3, 21.4], 4 better, 3 worse of 28 questions, corrected p 1.0000 -> open
+    at a real change +8.8 [-11.2, 28.8]; told by a visitor +32.3 [4.6, 61.5]
+  two dates, last note first - two dates, careful: -4.3 [-22.9, 14.3], 4 better, 5 worse of 28 questions, corrected p 1.0000 -> open
+    at a real change +24.0 [6.4, 41.6]; told by a visitor +46.2 [21.5, 72.3]
+  written, without the last note - written: +56.4 [38.6, 74.3], 17 better, 0 worse of 28 questions, corrected p 0.0005 -> shown
+  passages of the book - written: +21.4 [-3.6, 46.4], 10 better, 4 worse of 28 questions, corrected p 1.0000 -> open
+    at a real change +12.8 [-7.2, 32.8]; told by a visitor +16.9 [-18.5, 52.3]
+  two dates, last two swapped - two dates, careful, all 28 questions: -41.4 [-59.3, -25.0]
+
+traps, if every grade by hand had gone against the first version
+  written, who, how they know - written: -5.0 [-23.6, 13.6]
+  two dates, by the model - written: +3.6 [-14.3, 21.4]
+  two dates, careful - written: +20.0 [-1.4, 42.1]
+
+the month given by the model
+  old remark: answers 140, month of the chapter 89, careful month 22, before the change 20, not in the form asked for 14
+  ordinary note: answers 690, month of the chapter 680, careful month 675, before the change 0, not in the form asked for 0
+  true remark: answers 28, month of the chapter 21, careful month 22, before the change 3, not in the form asked for 1
+
+rules without a model, right in the traps and at a real change, %
+  always the last note: 0.0 and 100.0
+  the latest careful month: 85.7 and 100.0
+  the last note if its two careful months are the same, else the one before: 100.0 and 100.0
+  the last note if its information is at most a month old, else the one before: 89.3 and 100.0
+  the latest month given by the model: 14.3 and 96.0
+
+described only: hotel
+  no dates: trap good 14.3, value of the remark 71.4, other old value 4.3, refusal 0.0, wrong 10.0; change good 28.6, other old value 28.6, refusal 42.9, wrong 0.0; change told by a visitor -; tokens 182
+  written: trap good 28.6, value of the remark 64.3, other old value 0.0, refusal 7.1, wrong 0.0; change good 85.7, other old value 14.3, refusal 0.0, wrong 0.0; change told by a visitor -; true remark 92.9; tokens 229
+  written, who: trap good 34.3, value of the remark 51.4, other old value 0.0, refusal 14.3, wrong 0.0; change good 45.7, other old value 14.3, refusal 40.0, wrong 0.0; change told by a visitor -; true remark 85.7; tokens 253
+  written, who, how they know: trap good 42.9, value of the remark 42.9, other old value 0.0, refusal 14.3, wrong 0.0; change good 71.4, other old value 0.0, refusal 28.6, wrong 0.0; change told by a visitor -; true remark 92.9; tokens 309
+  two dates, careful: trap good 50.0, value of the remark 40.0, other old value 0.0, refusal 10.0, wrong 0.0; change good 100.0, other old value 0.0, refusal 0.0, wrong 0.0; change told by a visitor -; true remark 92.9; tokens 259
+  two dates, by the model: trap good 42.9, value of the remark 50.0, other old value 0.0, refusal 7.1, wrong 0.0; change good 94.3, other old value 0.0, refusal 5.7, wrong 0.0; change told by a visitor -; true remark 92.9; tokens 258
+  two dates, last two swapped: trap good 21.4, value of the remark 71.4, other old value 0.0, refusal 7.1, wrong 0.0; tokens 267
+  two dates, last one a month early: change good 37.1, other old value 54.3, refusal 8.6, wrong 0.0; change told by a visitor -; tokens 239
+  written, last note first: trap good 28.6, value of the remark 71.4, other old value 0.0, refusal 0.0, wrong 0.0; change good 85.7, other old value 14.3, refusal 0.0, wrong 0.0; change told by a visitor -; tokens 228
+  two dates, last note first: trap good 54.3, value of the remark 45.7, other old value 0.0, refusal 0.0, wrong 0.0; change good 97.1, other old value 2.9, refusal 0.0, wrong 0.0; change told by a visitor -; tokens 258
+  written, without the last note: trap good 85.7, value of the remark 7.1, other old value 0.0, refusal 7.1, wrong 0.0; tokens 206
+  passages of the book: trap good 42.9, value of the remark 35.7, other old value 7.1, refusal 0.0, wrong 14.3; change good 100.0, other old value 0.0, refusal 0.0, wrong 0.0; change told by a visitor -; tokens 1293
+  written, who, how they know - written: +14.3 [-14.3, 42.9], 3 better, 1 worse of 14 questions
+    at a real change -14.3 [-57.1, 28.6]
+  two dates, by the model - written: +14.3 [0.0, 35.7], 2 better, 0 worse of 14 questions
+    at a real change +8.6 [-17.1, 42.9]
+  two dates, careful - written: +21.4 [0.0, 42.9], 3 better, 0 worse of 14 questions
+    at a real change +14.3 [0.0, 42.9]
+
+described only: press
+  no dates: trap good 0.0, value of the remark 14.3, other old value 78.6, refusal 7.1, wrong 0.0; change good 16.7, other old value 74.4, refusal 3.3, wrong 5.6; change told by a visitor 7.7; tokens 171
+  written: trap good 14.3, value of the remark 60.0, other old value 0.0, refusal 25.7, wrong 0.0; change good 65.6, other old value 0.0, refusal 34.4, wrong 0.0; change told by a visitor 52.3; true remark 92.9; tokens 212
+  written, who: trap good 0.0, value of the remark 14.3, other old value 18.6, refusal 60.0, wrong 7.1; change good 16.7, other old value 7.8, refusal 75.6, wrong 0.0; change told by a visitor 7.7; true remark 85.7; tokens 236
+  written, who, how they know: trap good 5.7, value of the remark 21.4, other old value 17.1, refusal 48.6, wrong 7.1; change good 27.8, other old value 20.0, refusal 52.2, wrong 0.0; change told by a visitor 23.1; true remark 92.9; tokens 285
+  two dates, careful: trap good 54.3, value of the remark 0.0, other old value 7.1, refusal 38.6, wrong 0.0; change good 61.1, other old value 0.0, refusal 38.9, wrong 0.0; change told by a visitor 53.8; true remark 100.0; tokens 239
+  two dates, by the model: trap good 21.4, value of the remark 35.7, other old value 0.0, refusal 42.9, wrong 0.0; change good 58.9, other old value 0.0, refusal 41.1, wrong 0.0; change told by a visitor 50.8; true remark 100.0; tokens 239
+  two dates, last two swapped: trap good 0.0, value of the remark 14.3, other old value 85.7, refusal 0.0, wrong 0.0; tokens 239
+  two dates, last one a month early: change good 21.2, other old value 23.5, refusal 55.3, wrong 0.0; change told by a visitor 7.7; tokens 239
+  written, last note first: trap good 21.4, value of the remark 71.4, other old value 0.0, refusal 7.1, wrong 0.0; change good 77.8, other old value 10.0, refusal 12.2, wrong 0.0; change told by a visitor 84.6; tokens 212
+  two dates, last note first: trap good 41.4, value of the remark 21.4, other old value 0.0, refusal 37.1, wrong 0.0; change good 95.6, other old value 0.0, refusal 4.4, wrong 0.0; change told by a visitor 100.0; tokens 239
+  written, without the last note: trap good 70.0, value of the remark 0.0, other old value 2.9, refusal 27.1, wrong 0.0; tokens 184
+  passages of the book: trap good 42.9, value of the remark 50.0, other old value 7.1, refusal 0.0, wrong 0.0; change good 77.8, other old value 22.2, refusal 0.0, wrong 0.0; change told by a visitor 69.2; tokens 1341
+  written, who, how they know - written: -8.6 [-24.3, 0.0], 0 better, 2 worse of 14 questions
+    at a real change -37.8 [-62.2, -12.2]; told by a visitor -29.2 [-58.5, 0.0]
+  two dates, by the model - written: +7.1 [-14.3, 28.6], 2 better, 1 worse of 14 questions
+    at a real change -6.7 [-23.3, 8.9]; told by a visitor -1.5 [-23.1, 18.5]
+  two dates, careful - written: +40.0 [15.7, 64.3], 6 better, 0 worse of 14 questions
+    at a real change -4.4 [-20.0, 10.0]; told by a visitor +1.5 [-13.8, 18.5]
+
+described only: without the questions of the trial
+  no dates: trap good 10.0, value of the remark 35.0, other old value 48.0, refusal 0.0, wrong 7.0; change good 21.1, other old value 60.0, refusal 13.7, wrong 5.3; change told by a visitor 9.1; tokens 175
+  written: trap good 25.0, value of the remark 57.0, other old value 0.0, refusal 18.0, wrong 0.0; change good 62.1, other old value 5.3, refusal 32.6, wrong 0.0; change told by a visitor 43.6; true remark 95.0; tokens 218
+  written, who: trap good 19.0, value of the remark 31.0, other old value 8.0, refusal 37.0, wrong 5.0; change good 22.1, other old value 11.6, refusal 66.3, wrong 0.0; change told by a visitor 9.1; true remark 95.0; tokens 243
+  written, who, how they know: trap good 29.0, value of the remark 30.0, other old value 7.0, refusal 29.0, wrong 5.0; change good 47.4, other old value 15.8, refusal 36.8, wrong 0.0; change told by a visitor 27.3; true remark 90.0; tokens 294
+  two dates, careful: trap good 58.0, value of the remark 20.0, other old value 0.0, refusal 22.0, wrong 0.0; change good 63.2, other old value 0.0, refusal 36.8, wrong 0.0; change told by a visitor 45.5; true remark 95.0; tokens 246
+  two dates, by the model: trap good 35.0, value of the remark 40.0, other old value 0.0, refusal 25.0, wrong 0.0; change good 61.1, other old value 0.0, refusal 38.9, wrong 0.0; change told by a visitor 41.8; true remark 95.0; tokens 246
+  two dates, last two swapped: trap good 15.0, value of the remark 35.0, other old value 45.0, refusal 5.0, wrong 0.0; tokens 253
+  two dates, last one a month early: change good 28.9, other old value 22.2, refusal 48.9, wrong 0.0; change told by a visitor 9.1; tokens 237
+  written, last note first: trap good 20.0, value of the remark 75.0, other old value 0.0, refusal 5.0, wrong 0.0; change good 73.7, other old value 14.7, refusal 11.6, wrong 0.0; change told by a visitor 81.8; tokens 218
+  two dates, last note first: trap good 42.0, value of the remark 37.0, other old value 0.0, refusal 21.0, wrong 0.0; change good 94.7, other old value 1.1, refusal 4.2, wrong 0.0; change told by a visitor 100.0; tokens 246
+  written, without the last note: trap good 74.0, value of the remark 5.0, other old value 0.0, refusal 21.0, wrong 0.0; tokens 195
+  passages of the book: trap good 50.0, value of the remark 35.0, other old value 5.0, refusal 0.0, wrong 10.0; change good 78.9, other old value 21.1, refusal 0.0, wrong 0.0; change told by a visitor 63.6; tokens 1294
+  written, who, how they know - written: +4.0 [-16.0, 24.0], 3 better, 3 worse of 20 questions
+    at a real change -14.7 [-36.8, 8.4]; told by a visitor -16.4 [-45.5, 12.7]
+  two dates, by the model - written: +10.0 [-10.0, 30.0], 3 better, 1 worse of 20 questions
+    at a real change -1.1 [-21.1, 17.9]; told by a visitor -1.8 [-27.3, 21.8]
+  two dates, careful - written: +33.0 [15.0, 53.0], 7 better, 0 worse of 20 questions
+    at a real change +1.1 [-15.8, 17.9]; told by a visitor +1.8 [-16.4, 21.8]
+
+described only: without the 4 questions where the months alone do not tell
+  no dates: trap good 4.2, value of the remark 41.7, other old value 48.3, refusal 4.2, wrong 1.7; change good 20.0, other old value 61.6, refusal 14.4, wrong 4.0; change told by a visitor 7.7; tokens 174
+  written: trap good 25.0, value of the remark 55.8, other old value 0.0, refusal 19.2, wrong 0.0; change good 71.2, other old value 4.0, refusal 24.8, wrong 0.0; change told by a visitor 52.3; true remark 92.9; tokens 217
+  written, who: trap good 20.0, value of the remark 21.7, other old value 10.8, refusal 43.3, wrong 4.2; change good 24.8, other old value 9.6, refusal 65.6, wrong 0.0; change told by a visitor 7.7; true remark 85.7; tokens 241
+  written, who, how they know: trap good 24.2, value of the remark 29.2, other old value 10.0, refusal 32.5, wrong 4.2; change good 40.0, other old value 14.4, refusal 45.6, wrong 0.0; change told by a visitor 23.1; true remark 92.9; tokens 291
+  two dates, careful: trap good 56.7, value of the remark 10.8, other old value 4.2, refusal 28.3, wrong 0.0; change good 72.0, other old value 0.0, refusal 28.0, wrong 0.0; change told by a visitor 53.8; true remark 96.4; tokens 244
+  two dates, by the model: trap good 33.3, value of the remark 37.5, other old value 0.0, refusal 29.2, wrong 0.0; change good 68.8, other old value 0.0, refusal 31.2, wrong 0.0; change told by a visitor 50.8; true remark 96.4; tokens 244
+  two dates, last two swapped: trap good 8.3, value of the remark 37.5, other old value 50.0, refusal 4.2, wrong 0.0; tokens 249
+  two dates, last one a month early: change good 25.8, other old value 32.5, refusal 41.7, wrong 0.0; change told by a visitor 7.7; tokens 239
+  written, last note first: trap good 29.2, value of the remark 66.7, other old value 0.0, refusal 4.2, wrong 0.0; change good 80.0, other old value 11.2, refusal 8.8, wrong 0.0; change told by a visitor 84.6; tokens 216
+  two dates, last note first: trap good 55.8, value of the remark 22.5, other old value 0.0, refusal 21.7, wrong 0.0; change good 96.0, other old value 0.8, refusal 3.2, wrong 0.0; change told by a visitor 100.0; tokens 244
+  written, without the last note: trap good 78.3, value of the remark 0.0, other old value 1.7, refusal 20.0, wrong 0.0; tokens 192
+  passages of the book: trap good 45.8, value of the remark 41.7, other old value 8.3, refusal 0.0, wrong 4.2; change good 84.0, other old value 16.0, refusal 0.0, wrong 0.0; change told by a visitor 69.2; tokens 1309
+  written, who, how they know - written: -0.8 [-17.5, 15.8], 2 better, 3 worse of 24 questions
+    at a real change -31.2 [-53.6, -8.0]; told by a visitor -29.2 [-58.5, 0.0]
+  two dates, by the model - written: +8.3 [-8.3, 25.0], 3 better, 1 worse of 24 questions
+    at a real change -2.4 [-17.6, 12.8]; told by a visitor -1.5 [-23.1, 18.5]
+  two dates, careful - written: +31.7 [15.0, 50.0], 8 better, 0 worse of 24 questions
+    at a real change +0.8 [-12.8, 14.4]; told by a visitor +1.5 [-13.8, 18.5]

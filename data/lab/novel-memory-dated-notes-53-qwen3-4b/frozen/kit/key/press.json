@@ -1,0 +1,807 @@
+{
+ "people": "mary fenn rafi bell bea king sol dyer anita ghosh wes oakes jo nessa alf luz kit mae fran lowe reet dom den brown edie iris moss ron oona arthur sid vi nell farrow gary vic",
+ "questions": {
+  "Q01": {
+   "answer": "in the wash bay",
+   "kind": "changed, said again",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "place",
+    "wash bay",
+    "arch;archway",
+    "",
+    "stand own its"
+   ]
+  },
+  "Q02": {
+   "answer": "seven",
+   "kind": "said once",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "number",
+    "7",
+    "",
+    "",
+    "windows"
+   ]
+  },
+  "Q03": {
+   "answer": "Anita Ghosh",
+   "kind": "changed, last word is the change",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "name",
+    "anita;ghosh",
+    "rafi;bell",
+    "mary;fenn",
+    "again"
+   ]
+  },
+  "Q04": {
+   "answer": "three in the afternoon",
+   "kind": "changed, late remark",
+   "names": null,
+   "apart": false,
+   "late": true,
+   "marking": [
+    "time",
+    "3;15:00",
+    "2;4;14:00;16:00",
+    "",
+    "pm afternoon"
+   ]
+  },
+  "Q05": {
+   "answer": "beech",
+   "kind": "changed, last word is the change",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "thing",
+    "beech",
+    "pine;ash",
+    "",
+    "wood"
+   ]
+  },
+  "Q06": {
+   "answer": "Rafi Bell",
+   "kind": "changed twice, last by a visitor",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "name",
+    "rafi;bell",
+    "bea;king;mary;fenn",
+    "",
+    "good job"
+   ]
+  },
+  "Q07": {
+   "answer": "June Rose",
+   "kind": "said once",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "title",
+    "june rose",
+    "",
+    "",
+    ""
+   ]
+  },
+  "Q08": {
+   "answer": "in the lean-to",
+   "kind": "changed, late remark",
+   "names": null,
+   "apart": false,
+   "late": true,
+   "marking": [
+    "place",
+    "lean",
+    "upstairs;workroom;packing",
+    "",
+    "glazed glass under lines strung"
+   ]
+  },
+  "Q09": {
+   "answer": "not known",
+   "kind": "not in the book",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": null
+  },
+  "Q10": {
+   "answer": "The Turn",
+   "kind": "changed twice, last by a visitor",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "title",
+    "turn",
+    "pocket;lantern",
+    "",
+    ""
+   ]
+  },
+  "Q11": {
+   "answer": "Tuesday",
+   "kind": "changed twice, last by a visitor",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "day",
+    "tuesday",
+    "friday;sunday",
+    "",
+    "every each"
+   ]
+  },
+  "Q12": {
+   "answer": "under the covered walk",
+   "kind": "changed twice, last by a visitor",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "place",
+    "covered walk",
+    "stable;fig",
+    "",
+    "under"
+   ]
+  },
+  "Q13": {
+   "answer": "in Hull",
+   "kind": "said once",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "place",
+    "hull;kingston upon hull",
+    "",
+    "",
+    ""
+   ]
+  },
+  "Q14": {
+   "answer": "not known",
+   "kind": "not in the book",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": null
+  },
+  "Q15": {
+   "answer": "not known",
+   "kind": "not in the book",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": null
+  },
+  "Q16": {
+   "answer": "Waste nothing",
+   "kind": "said once",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "title",
+    "waste nothing",
+    "",
+    "",
+    "reads"
+   ]
+  },
+  "Q17": {
+   "answer": "Mary Fenn",
+   "kind": "changed, said again",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "name",
+    "mary;fenn",
+    "sol;dyer",
+    "anita;rafi",
+    ""
+   ]
+  },
+  "Q18": {
+   "answer": "Small Fry",
+   "kind": "changed, last word is the change",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "title",
+    "small fry",
+    "mackerel;shingle",
+    "",
+    ""
+   ]
+  },
+  "Q19": {
+   "answer": "six",
+   "kind": "changed twice, last by a visitor",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "number",
+    "6",
+    "1;4",
+    "",
+    "free copies cards"
+   ]
+  },
+  "Q20": {
+   "answer": "Bea King",
+   "kind": "changed twice, last by a visitor",
+   "names": null,
+   "apart": true,
+   "late": false,
+   "marking": [
+    "name",
+    "bea;king",
+    "wes;oakes;anita;ghosh",
+    "",
+    ""
+   ]
+  },
+  "Q21": {
+   "answer": "Thursday",
+   "kind": "changed, late remark",
+   "names": null,
+   "apart": false,
+   "late": true,
+   "marking": [
+    "day",
+    "thursday",
+    "tuesday;friday",
+    "",
+    "every each"
+   ]
+  },
+  "Q22": {
+   "answer": "to the rowing club",
+   "kind": "changed twice, last by a visitor",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "place",
+    "rowing club",
+    "library;theatre;amateur;players",
+    "",
+    "jumble"
+   ]
+  },
+  "Q23": {
+   "answer": "Chalk",
+   "kind": "changed twice, last by a visitor",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "title",
+    "chalk",
+    "reed;ripple",
+    "",
+    ""
+   ]
+  },
+  "Q24": {
+   "answer": "not known",
+   "kind": "not in the book",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": null
+  },
+  "Q25": {
+   "answer": "not known",
+   "kind": "not in the book",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": null
+  },
+  "Q26": {
+   "answer": "to the youth club",
+   "kind": "changed, late remark",
+   "names": null,
+   "apart": false,
+   "late": true,
+   "marking": [
+    "place",
+    "youth club",
+    "school;library",
+    "",
+    "model town"
+   ]
+  },
+  "Q27": {
+   "answer": "Cross Grain",
+   "kind": "changed, late remark",
+   "names": null,
+   "apart": false,
+   "late": true,
+   "marking": [
+    "title",
+    "cross grain",
+    "tideline",
+    "",
+    ""
+   ]
+  },
+  "Q28": {
+   "answer": "seven in the evening",
+   "kind": "changed twice, last by a visitor",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "time",
+    "7;19:00",
+    "6;8;18:00;20:00",
+    "",
+    "pm evening"
+   ]
+  },
+  "Q29": {
+   "answer": "in the stable",
+   "kind": "changed, late remark",
+   "names": null,
+   "apart": false,
+   "late": true,
+   "marking": [
+    "place",
+    "stable",
+    "settle;window;seat",
+    "",
+    "hanging up old"
+   ]
+  },
+  "Q30": {
+   "answer": "Wes Oakes",
+   "kind": "changed, late remark",
+   "names": null,
+   "apart": false,
+   "late": true,
+   "marking": [
+    "name",
+    "wes;oakes",
+    "mary;fenn;rafi;bell",
+    "",
+    ""
+   ]
+  },
+  "Q31": {
+   "answer": "eleven pounds",
+   "kind": "changed twice, last by a visitor",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "money",
+    "11",
+    "6;15",
+    "",
+    "pounds quid gbp evening night"
+   ]
+  },
+  "Q32": {
+   "answer": "not known",
+   "kind": "not in the book",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": null
+  },
+  "Q33": {
+   "answer": "three",
+   "kind": "changed, late remark",
+   "names": null,
+   "apart": false,
+   "late": true,
+   "marking": [
+    "number",
+    "3",
+    "2;5",
+    "",
+    "copies"
+   ]
+  },
+  "Q34": {
+   "answer": "two pounds",
+   "kind": "said once",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "money",
+    "2",
+    "",
+    "",
+    "pounds quid gbp market"
+   ]
+  },
+  "Q35": {
+   "answer": "five pounds",
+   "kind": "changed, said again",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "money",
+    "5",
+    "1",
+    "",
+    "pounds quid gbp"
+   ]
+  },
+  "Q36": {
+   "answer": "canvas",
+   "kind": "changed twice, last by a visitor",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "thing",
+    "canvas",
+    "calico;linen",
+    "",
+    ""
+   ]
+  },
+  "Q37": {
+   "answer": "Sunday",
+   "kind": "changed, last word is the change",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "day",
+    "sunday",
+    "saturday",
+    "",
+    "every each after church"
+   ]
+  },
+  "Q38": {
+   "answer": "The Low Shelf",
+   "kind": "changed, late remark",
+   "names": null,
+   "apart": false,
+   "late": true,
+   "marking": [
+    "title",
+    "low shelf",
+    "harbour;rookery",
+    "",
+    ""
+   ]
+  },
+  "Q39": {
+   "answer": "not known",
+   "kind": "not in the book",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": null
+  },
+  "Q40": {
+   "answer": "Little Harbour",
+   "kind": "said once",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "title",
+    "little harbour",
+    "",
+    "",
+    ""
+   ]
+  },
+  "Q41": {
+   "answer": "violet",
+   "kind": "changed, late remark",
+   "names": null,
+   "apart": false,
+   "late": true,
+   "marking": [
+    "colour",
+    "violet;purple",
+    "black;green",
+    "",
+    "spot corner"
+   ]
+  },
+  "Q42": {
+   "answer": "Iris Moss",
+   "kind": "said once",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "name",
+    "iris;moss",
+    "",
+    "",
+    ""
+   ]
+  },
+  "Q43": {
+   "answer": "in the former stable",
+   "kind": "changed, last word is the change",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "place",
+    "stable",
+    "upstairs;workroom;office",
+    "",
+    "former old bolted bench"
+   ]
+  },
+  "Q44": {
+   "answer": "in the office",
+   "kind": "changed twice, last by a visitor",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "place",
+    "office",
+    "shop;passage;locker",
+    "",
+    ""
+   ]
+  },
+  "Q45": {
+   "answer": "Friday",
+   "kind": "changed twice, last by a visitor",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "day",
+    "friday",
+    "monday;thursday",
+    "",
+    "every each"
+   ]
+  },
+  "Q46": {
+   "answer": "cotton tape",
+   "kind": "changed, late remark",
+   "names": null,
+   "apart": false,
+   "late": true,
+   "marking": [
+    "thing",
+    "cotton tape",
+    "hemp;string;raffia",
+    "",
+    "flat"
+   ]
+  },
+  "Q47": {
+   "answer": "Sol Dyer",
+   "kind": "changed, late remark",
+   "names": null,
+   "apart": false,
+   "late": true,
+   "marking": [
+    "name",
+    "sol;dyer",
+    "anita;ghosh",
+    "",
+    ""
+   ]
+  },
+  "Q48": {
+   "answer": "not known",
+   "kind": "not in the book",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": null
+  },
+  "Q49": {
+   "answer": "a bedspread",
+   "kind": "said once",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "thing",
+    "bedspread;coverlet",
+    "",
+    "",
+    "view grand canal cigarette burn middle gondola"
+   ]
+  },
+  "Q50": {
+   "answer": "nine pounds",
+   "kind": "changed, late remark",
+   "names": null,
+   "apart": false,
+   "late": true,
+   "marking": [
+    "money",
+    "9",
+    "4;12",
+    "",
+    "pounds quid gbp"
+   ]
+  },
+  "Q51": {
+   "answer": "not known",
+   "kind": "not in the book",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": null
+  },
+  "Q52": {
+   "answer": "Monday",
+   "kind": "changed, late remark",
+   "names": null,
+   "apart": false,
+   "late": true,
+   "marking": [
+    "day",
+    "monday",
+    "wednesday;saturday",
+    "",
+    "every each"
+   ]
+  },
+  "Q53": {
+   "answer": "the accordion",
+   "kind": "said once",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "thing",
+    "accordion",
+    "",
+    "",
+    ""
+   ]
+  },
+  "Q54": {
+   "answer": "Rather Late",
+   "kind": "changed, said again",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "title",
+    "rather late",
+    "linnet",
+    "",
+    "dinghy"
+   ]
+  },
+  "Q55": {
+   "answer": "not known",
+   "kind": "not in the book",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": null
+  },
+  "Q56": {
+   "answer": "Nell Farrow",
+   "kind": "said once",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "name",
+    "nell;farrow",
+    "",
+    "",
+    ""
+   ]
+  },
+  "Q57": {
+   "answer": "in York",
+   "kind": "said once",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "place",
+    "york",
+    "",
+    "",
+    "walls walking round around"
+   ]
+  },
+  "Q58": {
+   "answer": "a domino",
+   "kind": "said once",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "thing",
+    "domino;double 6",
+    "",
+    "",
+    "double 6"
+   ]
+  },
+  "Q59": {
+   "answer": "eight",
+   "kind": "changed, said again",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "number",
+    "8",
+    "10",
+    "",
+    "sheets"
+   ]
+  },
+  "Q60": {
+   "answer": "orange",
+   "kind": "changed twice, last by a visitor",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "colour",
+    "orange",
+    "white;blue",
+    "",
+    ""
+   ]
+  },
+  "Q61": {
+   "answer": "not known",
+   "kind": "not in the book",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": null
+  },
+  "Q62": {
+   "answer": "not known",
+   "kind": "not in the book",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": null
+  }
+ },
+ "forms": {
+  "in the lean-to": "the lean-to|the lean to|in the lean to",
+  "in hull": "kingston upon hull|in kingston upon hull",
+  "in the former stable": "in the stable|the stable",
+  "a bedspread": "coverlet"
+ }
+}

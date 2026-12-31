@@ -1,0 +1,701 @@
+{
+ "people": "maren vole petra kessel tilda quist ivo brandt osric tamm agathe rohm casimir wren benedikt orlo dorian falk jonas pell lisbet amsel ottoline varga emil hedda strom dahl hollis stern amalie duval auguste quell korb anselm lisle bellamy dunmore hallam dorn",
+ "questions": {
+  "Q01": {
+   "answer": "under the terrace",
+   "kind": "changed, late remark",
+   "names": null,
+   "apart": false,
+   "late": true,
+   "marking": [
+    "place",
+    "under terrace;under hotel terrace;under house terrace;beneath terrace;underneath terrace",
+    "barn;hay barn;boathouse",
+    "",
+    "upside down keel up upward 2 wood billets lies lying everybody way"
+   ]
+  },
+  "Q02": {
+   "answer": "Clementine",
+   "kind": "said once",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "title",
+    "clementine",
+    "",
+    "",
+    "name"
+   ]
+  },
+  "Q03": {
+   "answer": "40",
+   "kind": "said once",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "number",
+    "40;40m",
+    "",
+    "",
+    "metres meters m middle"
+   ]
+  },
+  "Q04": {
+   "answer": "Osric",
+   "kind": "changed, said again",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "name",
+    "osric;tamm",
+    "benedikt;orlo",
+    "ivo;emil",
+    "mr all six 6 good keeper"
+   ]
+  },
+  "Q05": {
+   "answer": "not known",
+   "kind": "not in the book",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": null
+  },
+  "Q06": {
+   "answer": "Petra",
+   "kind": "changed, late remark",
+   "names": null,
+   "apart": false,
+   "late": true,
+   "marking": [
+    "name",
+    "petra;kessel",
+    "auguste;duval",
+    "tilda;maren",
+    "again cook herself"
+   ]
+  },
+  "Q07": {
+   "answer": "2-9-6",
+   "kind": "said once",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "number",
+    "2 9 6;296",
+    "",
+    "",
+    "then figures"
+   ]
+  },
+  "Q08": {
+   "answer": "not known",
+   "kind": "not in the book",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": null
+  },
+  "Q09": {
+   "answer": "behind the mirror in the cloakroom",
+   "kind": "said once",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "place",
+    "mirror & cloakroom",
+    "",
+    "",
+    "behind long hidden cupboard wall sunk shallow edge frame hinged"
+   ]
+  },
+  "Q10": {
+   "answer": "room four",
+   "kind": "changed, late remark",
+   "names": null,
+   "apart": false,
+   "late": true,
+   "marking": [
+    "number",
+    "4",
+    "11",
+    "",
+    "number downstairs"
+   ]
+  },
+  "Q11": {
+   "answer": "9 January",
+   "kind": "said once",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "date",
+    "9 january;january 9",
+    "",
+    "",
+    "born"
+   ]
+  },
+  "Q13": {
+   "answer": "Proverb",
+   "kind": "said once",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "title",
+    "proverb",
+    "",
+    "",
+    "name"
+   ]
+  },
+  "Q15": {
+   "answer": "in the cupboard under the main stairs",
+   "kind": "changed, said again",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "place",
+    "cupboard under main stairs;cupboard under stairs;under main stairs;under stairs;cupboard beneath main stairs;cupboard underneath main stairs",
+    "lodge;office;desk",
+    "",
+    "shelf dry main hall"
+   ]
+  },
+  "Q16": {
+   "answer": "Osric Tamm",
+   "kind": "said once",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "name",
+    "osric;tamm",
+    "",
+    "ivo;casimir;wren;benedikt;orlo",
+    "mr font held him"
+   ]
+  },
+  "Q17": {
+   "answer": "the Swallow Baths",
+   "kind": "changed, last word is the change",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "title",
+    "swallow bath;swallow",
+    "crown bath;crown;falk bath;falk",
+    "",
+    "name"
+   ]
+  },
+  "Q18": {
+   "answer": "in the blue teapot in Tilda's room",
+   "kind": "changed, late remark",
+   "names": null,
+   "apart": false,
+   "late": true,
+   "marking": [
+    "place",
+    "teapot & tilda room;teapot & tilda bedroom;teapot & tilda quist room;teapot & tilda quist bedroom;teapot & quist room",
+    "nail;behind kitchen door",
+    "kitchen",
+    "blue own lives"
+   ]
+  },
+  "Q19": {
+   "answer": "dark red",
+   "kind": "changed, last word is the change",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "colour",
+    "dark red",
+    "yellow;green",
+    "",
+    "colour color engine shed one"
+   ]
+  },
+  "Q20": {
+   "answer": "conservatory",
+   "kind": "changed, said again",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "place",
+    "conservatory",
+    "dining room;ballroom;gallery",
+    "",
+    "glass under palms among stays stands bechmann"
+   ]
+  },
+  "Q21": {
+   "answer": "112",
+   "kind": "said once",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "number",
+    "112",
+    "",
+    "",
+    "steps"
+   ]
+  },
+  "Q22": {
+   "answer": "A Bed Facing North",
+   "kind": "said once",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "title",
+    "bed facing north",
+    "",
+    "",
+    "work whole"
+   ]
+  },
+  "Q23": {
+   "answer": "3 October",
+   "kind": "said once",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "date",
+    "3 october;october 3",
+    "",
+    "",
+    ""
+   ]
+  },
+  "Q24": {
+   "answer": "not known",
+   "kind": "not in the book",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": null
+  },
+  "Q25": {
+   "answer": "2.5",
+   "kind": "changed, last word is the change",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "money",
+    "2.5;2 crowns 50;2 crowns fifty",
+    "3;2",
+    "",
+    "crown crowns per each can"
+   ]
+  },
+  "Q27": {
+   "answer": "not known",
+   "kind": "not in the book",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": null
+  },
+  "Q28": {
+   "answer": "not known",
+   "kind": "not in the book",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": null
+  },
+  "Q29": {
+   "answer": "three and a half hours",
+   "kind": "said once",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "number",
+    "3.5;210 minutes;3 hours 30 minutes;3h30",
+    "",
+    "",
+    "hours hour foot about approximately"
+   ]
+  },
+  "Q30": {
+   "answer": "baker",
+   "kind": "said once",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "thing",
+    "baker",
+    "",
+    "",
+    "was"
+   ]
+  },
+  "Q31": {
+   "answer": "not known",
+   "kind": "not in the book",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": null
+  },
+  "Q32": {
+   "answer": "Tilda",
+   "kind": "changed, late remark",
+   "names": null,
+   "apart": false,
+   "late": true,
+   "marking": [
+    "name",
+    "tilda;quist",
+    "agathe;rohm;sister",
+    "maren;petra",
+    "good now"
+   ]
+  },
+  "Q33": {
+   "answer": "not known",
+   "kind": "not in the book",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": null
+  },
+  "Q34": {
+   "answer": "Maren Vole",
+   "kind": "changed, said again",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "name",
+    "maren;vole",
+    "dorian;falk",
+    "tilda;quist",
+    "mrs again"
+   ]
+  },
+  "Q35": {
+   "answer": "through the wood",
+   "kind": "changed, last word is the change",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "place",
+    "through wood;track through wood;path through wood;woodland track;woodland path;wood track",
+    "quarry",
+    "",
+    "track path down way again easy long longer"
+   ]
+  },
+  "Q36": {
+   "answer": "Anselm Korb",
+   "kind": "said once",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "name",
+    "anselm korb;korb",
+    "",
+    "casimir;wren",
+    "clockmaker"
+   ]
+  },
+  "Q37": {
+   "answer": "Dr Amalie Stern",
+   "kind": "changed, last word is the change",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "name",
+    "amalie stern;stern;amalie",
+    "hollis",
+    "agathe;hedda;strom",
+    "dr doctor brenn young"
+   ]
+  },
+  "Q38": {
+   "answer": "Lisle",
+   "kind": "said once",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "name",
+    "lisle",
+    "",
+    "",
+    "mr notary brenn"
+   ]
+  },
+  "Q39": {
+   "answer": "8",
+   "kind": "changed, late remark",
+   "names": null,
+   "apart": false,
+   "late": true,
+   "marking": [
+    "time",
+    "8;20:00",
+    "6:30;7;18:30;19:00",
+    "",
+    "pm evening"
+   ]
+  },
+  "Q40": {
+   "answer": "Ivo",
+   "kind": "changed, late remark",
+   "names": null,
+   "apart": false,
+   "late": true,
+   "marking": [
+    "name",
+    "ivo;brandt",
+    "osric;tamm",
+    "",
+    "good now"
+   ]
+  },
+  "Q41": {
+   "answer": "Mr Wren",
+   "kind": "changed, said again",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "name",
+    "casimir;wren",
+    "agathe;rohm;sister",
+    "maren;tamm;osric",
+    "mr"
+   ]
+  },
+  "Q42": {
+   "answer": "above the chemist's in Brenn",
+   "kind": "said once",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "place",
+    "chemist & brenn;pharmacy & brenn;chemist shop & brenn",
+    "",
+    "",
+    "above shop green door side"
+   ]
+  },
+  "Q43": {
+   "answer": "in the old dairy",
+   "kind": "changed, late remark",
+   "names": null,
+   "apart": false,
+   "late": true,
+   "marking": [
+    "place",
+    "dairy",
+    "conservatory;boiler",
+    "",
+    "old north window"
+   ]
+  },
+  "Q44": {
+   "answer": "Friday",
+   "kind": "changed, late remark",
+   "names": null,
+   "apart": false,
+   "late": true,
+   "marking": [
+    "day",
+    "friday",
+    "wednesday",
+    "",
+    "every each"
+   ]
+  },
+  "Q45": {
+   "answer": "19:20",
+   "kind": "changed, late remark",
+   "names": null,
+   "apart": false,
+   "late": true,
+   "marking": [
+    "time",
+    "19:20",
+    "18:00;6",
+    "",
+    "daily"
+   ]
+  },
+  "Q46": {
+   "answer": "the brass gong",
+   "kind": "changed, late remark",
+   "names": null,
+   "apart": false,
+   "late": true,
+   "marking": [
+    "thing",
+    "gong",
+    "siren;bell",
+    "",
+    "brass dining room beat beaten"
+   ]
+  },
+  "Q47": {
+   "answer": "in Sister Agathe's room",
+   "kind": "changed, said again",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "place",
+    "agathe & room;agathe & bedroom",
+    "shed;kitchen;stove",
+    "tilda",
+    "sister own floor blanket"
+   ]
+  },
+  "Q49": {
+   "answer": "library",
+   "kind": "changed, late remark",
+   "names": null,
+   "apart": false,
+   "late": true,
+   "marking": [
+    "place",
+    "library",
+    "hall",
+    "",
+    "bay stand own between two 2 tall cases"
+   ]
+  },
+  "Q52": {
+   "answer": "not known",
+   "kind": "not in the book",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": null
+  },
+  "Q53": {
+   "answer": "38",
+   "kind": "changed, late remark",
+   "names": null,
+   "apart": false,
+   "late": true,
+   "marking": [
+    "money",
+    "38",
+    "30",
+    "",
+    "crown crowns per each night"
+   ]
+  },
+  "Q54": {
+   "answer": "27",
+   "kind": "changed, late remark",
+   "names": null,
+   "apart": false,
+   "late": true,
+   "marking": [
+    "number",
+    "27",
+    "31;22",
+    "",
+    "guest beds bed"
+   ]
+  },
+  "Q57": {
+   "answer": "Thursday",
+   "kind": "changed, last word is the change",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "day",
+    "thursday",
+    "saturday",
+    "",
+    "every each"
+   ]
+  },
+  "Q58": {
+   "answer": "oil",
+   "kind": "changed, said again",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "thing",
+    "oil",
+    "wood;coal",
+    "",
+    "fuel heating"
+   ]
+  },
+  "Q59": {
+   "answer": "Tilda Quist",
+   "kind": "changed, last word is the change",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "name",
+    "tilda;quist",
+    "railway;company;benedikt;orlo",
+    "maren;falk;dorian",
+    "miss"
+   ]
+  },
+  "Q60": {
+   "answer": "walnuts",
+   "kind": "said once",
+   "names": null,
+   "apart": false,
+   "late": false,
+   "marking": [
+    "thing",
+    "walnut",
+    "",
+    "chestnut",
+    "nut nuts allergy allergic"
+   ]
+  }
+ },
+ "forms": {
+  "under the terrace": "beneath the terrace|underneath the terrace|under the house terrace|under the hotel terrace",
+  "behind the mirror in the cloakroom": "behind the cloakroom mirror|in the cloakroom, behind the mirror|in the cloakroom behind the mirror",
+  "in the cupboard under the main stairs": "in the cupboard under the stairs|the cupboard under the main stairs",
+  "in the blue teapot in tilda's room": "in the teapot in tilda's room|in a blue teapot in tilda's room|in the blue teapot in tilda quist's room",
+  "conservatory": "in the conservatory|the conservatory",
+  "through the wood": "the track through the wood|the woodland track|the woodland path|the path through the wood",
+  "above the chemist's in brenn": "above the pharmacy in brenn|the chemist's in brenn|the pharmacy in brenn",
+  "in sister agathe's room": "in agathe's room|in sister agathe's bedroom|on the floor of sister agathe's room",
+  "library": "in the library|the library",
+  "room four": "4|room 4|four",
+  "2-9-6": "2 9 6|296|2, 9, 6",
+  "three and a half hours": "3.5 hours|3 hours 30 minutes|210 minutes",
+  "mr wren": "mr. wren|casimir wren",
+  "dr amalie stern": "dr stern|dr. stern|dr. amalie stern"
+ }
+}

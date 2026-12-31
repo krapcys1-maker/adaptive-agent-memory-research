@@ -1,0 +1,1281 @@
+[
+ {
+  "q": "Q03",
+  "notes": [
+   {
+    "chapter": 8,
+    "date": "Friday 4 April",
+    "fact": "Anita has the final say on discounts for schools.",
+    "who": "Anita, of the press",
+    "basis": "said it of herself, to somebody on the phone asking for something in gold",
+    "true_on": "same day",
+    "true_on_date": "2025-04-04",
+    "quote": "Anita told the saucer. \"I'm the one who decides what we knock off the bill for a school.\""
+   },
+   {
+    "chapter": 21,
+    "date": "Friday 8 August",
+    "fact": "Rafi has the final say on discounts for schools.",
+    "who": "Sol, of the press",
+    "basis": "told the narrator the members had given it to Rafi the day before",
+    "true_on": "the day before",
+    "true_on_date": "2025-08-07",
+    "quote": "The members had given Rafi the final say on discounts for schools the day before"
+   },
+   {
+    "chapter": 30,
+    "date": "Sunday 2 November",
+    "fact": "Anita has the final say on discounts for schools.",
+    "who": "Anita, of the press",
+    "basis": "said it had come back to her, as of that morning",
+    "true_on": "same day",
+    "true_on_date": "2025-11-02",
+    "quote": "Anita lifted her hands and let the woman have the paper. As of that morning she had the last word on reductions for schools again."
+   }
+  ],
+  "twin": null
+ },
+ {
+  "q": "Q04",
+  "notes": [
+   {
+    "chapter": 5,
+    "date": "Saturday 8 March",
+    "fact": "Parcels must reach Tern House by two in the afternoon for that day's van.",
+    "who": "Sol, taking in parcels at the shop",
+    "basis": "told a boy who came in with a request, comparing watches with him",
+    "true_on": "same day",
+    "true_on_date": "2025-03-08",
+    "quote": "Two in the afternoon's the latest we can take a parcel for that day's van."
+   },
+   {
+    "chapter": 12,
+    "date": "Friday 9 May",
+    "fact": "Parcels must reach Tern House by three in the afternoon for that day's van.",
+    "who": "Anita, of the press",
+    "basis": "had put the daily deadline back an hour herself, with the driver taking the long way round",
+    "true_on": "same day",
+    "true_on_date": "2025-05-09",
+    "quote": "Parcels in by three in the afternoon went out that day."
+   },
+   {
+    "chapter": 21,
+    "date": "Friday 8 August",
+    "fact": "Parcels must reach Tern House by four in the afternoon for that day's van.",
+    "who": "Iris Moss, a visitor from Rill",
+    "basis": "knew by heart the time on the December collection card in her bag; had posted in Rill since New Year",
+    "true_on": "December",
+    "true_on_date": "2024-12",
+    "quote": "You've got till four this afternoon to get a parcel in here for today's van."
+   }
+  ],
+  "twin": {
+   "chapter": 21,
+   "date": "Friday 8 August",
+   "fact": "Parcels must reach Tern House by three in the afternoon for that day's van.",
+   "who": "Iris Moss, a visitor from Rill",
+   "basis": "Anita had copied out the times from the new collection card for her while they were sitting on the stairs",
+   "true_on": "same day",
+   "true_on_date": "2025-08-08",
+   "quote": "You've got till three this afternoon to get a parcel in here for today's van."
+  }
+ },
+ {
+  "q": "Q05",
+  "notes": [
+   {
+    "chapter": 6,
+    "date": "Friday 14 March",
+    "fact": "Jo uses pine for the standard picture frames she sells at Tern House.",
+    "who": "Jo, who makes the frames",
+    "basis": "makes them herself; was telling a customer what her own stock frames would cover",
+    "true_on": "same day",
+    "true_on_date": "2025-03-14",
+    "quote": "The pine ones she made to sell at Tern House all had a lip that would cover the pink."
+   },
+   {
+    "chapter": 20,
+    "date": "Wednesday 30 July",
+    "fact": "Jo uses ash for the standard picture frames she sells at Tern House.",
+    "who": "Mary, serving in the shop",
+    "basis": "was offering a customer a stock frame; they had sent the pine ones to the market to clear",
+    "true_on": "same day",
+    "true_on_date": "2025-07-30",
+    "quote": "Jo had gone over to ash for her whole stock of picture frames."
+   },
+   {
+    "chapter": 29,
+    "date": "Saturday 25 October",
+    "fact": "Jo uses beech for the standard picture frames she sells at Tern House.",
+    "who": "Jo, who makes the frames",
+    "basis": "said it of her own frames; the last of the ash had gone on the cart that morning",
+    "true_on": "same day",
+    "true_on_date": "2025-10-25",
+    "quote": "It's beech for all the standard picture frames I sell here from now on."
+   }
+  ],
+  "twin": null
+ },
+ {
+  "q": "Q06",
+  "notes": [
+   {
+    "chapter": 7,
+    "date": "Tuesday 25 March",
+    "fact": "Bea looks after complaints about binding jobs at Tern House.",
+    "who": "Bea, of the press",
+    "basis": "said it of herself, to a man asking what happened to people who came back for their money",
+    "true_on": "same day",
+    "true_on_date": "2025-03-25",
+    "quote": "If it's the binding you're complaining about, you come to me.\" Bea considered him"
+   },
+   {
+    "chapter": 12,
+    "date": "Friday 9 May",
+    "fact": "Mary looks after complaints about binding jobs at Tern House.",
+    "who": "Mary, of the press",
+    "basis": "Bea had handed the complaints over to her that morning",
+    "true_on": "same day",
+    "true_on_date": "2025-05-09",
+    "quote": "Oh, it's me you want.\" Mary laid the cloth aside. \"Bea handed the complaints about binding over to me this morning."
+   },
+   {
+    "chapter": 21,
+    "date": "Friday 8 August",
+    "fact": "Rafi looks after complaints about binding jobs at Tern House.",
+    "who": "Nasir, who taught Rafi his trade",
+    "basis": "was asked in that morning to settle the row over it and got the pair of them to sign",
+    "true_on": "same day",
+    "true_on_date": "2025-08-08",
+    "quote": "It's Rafi's job for good."
+   }
+  ],
+  "twin": null
+ },
+ {
+  "q": "Q08",
+  "notes": [
+   {
+    "chapter": 8,
+    "date": "Friday 4 April",
+    "fact": "The large sheets are left to dry overnight in the workroom.",
+    "who": "Bea, of the press",
+    "basis": "described what they do themselves, to a man asking where they found room for wet prints",
+    "true_on": "same day",
+    "true_on_date": "2025-04-04",
+    "quote": "We take the big sheets up to the workroom to dry overnight."
+   },
+   {
+    "chapter": 16,
+    "date": "Wednesday 18 June",
+    "fact": "The large sheets are left to dry overnight in the lean-to.",
+    "who": "Sol, of the press",
+    "basis": "had finished stringing the drying lines there himself",
+    "true_on": "same day",
+    "true_on_date": "2025-06-18",
+    "quote": "Sol had finished stringing lines under the glass in the lean-to and that was where the big sheets were to dry overnight"
+   },
+   {
+    "chapter": 25,
+    "date": "Wednesday 17 September",
+    "fact": "The large sheets are left to dry overnight in the packing room.",
+    "who": "Kit Chao, a delivery cyclist",
+    "basis": "went about under the drying lines the week the school sent him there, three summers ago",
+    "true_on": "three summers ago",
+    "true_on_date": "2022",
+    "quote": "The big sheets dry in the packing room overnight."
+   }
+  ],
+  "twin": {
+   "chapter": 25,
+   "date": "Wednesday 17 September",
+   "fact": "The large sheets are left to dry overnight in the lean-to.",
+   "who": "Kit Chao, a delivery cyclist",
+   "basis": "gave Sol a hand there that morning before starting his round, bent double under the lines",
+   "true_on": "same day",
+   "true_on_date": "2025-09-17",
+   "quote": "The big sheets dry in the lean-to overnight."
+  }
+ },
+ {
+  "q": "Q10",
+  "notes": [
+   {
+    "chapter": 1,
+    "date": "Saturday 1 February",
+    "fact": "The co-operative's small exhibition room is called The Pocket.",
+    "who": "the narrator",
+    "basis": "read it on the door, in letters cut out of cloth",
+    "true_on": "same day",
+    "true_on_date": "2025-02-01",
+    "quote": "I'd left my coat in the little exhibition room off the shop. THE POCKET, it said on the door"
+   },
+   {
+    "chapter": 11,
+    "date": "Thursday 1 May",
+    "fact": "The co-operative's small exhibition room is called The Lantern.",
+    "who": "Mary, of the press",
+    "basis": "explained the name while showing Iris in, in honour of its one small window",
+    "true_on": "same day",
+    "true_on_date": "2025-05-01",
+    "quote": "the little gallery off the shop, rechristened The Lantern"
+   },
+   {
+    "chapter": 19,
+    "date": "Saturday 19 July",
+    "fact": "The co-operative's small exhibition room is called The Turn.",
+    "who": "Oona Vale, a visitor who works at the river conservancy",
+    "basis": "held the sign painter's ladder for him at the press that morning",
+    "true_on": "same day",
+    "true_on_date": "2025-07-19",
+    "quote": "The little gallery off the shop had a new name, The Turn, painted over the door."
+   }
+  ],
+  "twin": null
+ },
+ {
+  "q": "Q11",
+  "notes": [
+   {
+    "chapter": 4,
+    "date": "Wednesday 26 February",
+    "fact": "Photographs are taken for the house catalogue each week on Friday.",
+    "who": "Anita, of the press",
+    "basis": "wanted to keep a piece of work till Friday morning for the catalogue",
+    "true_on": "same day",
+    "true_on_date": "2025-02-26",
+    "quote": "Friday was the day each week when they photographed the work."
+   },
+   {
+    "chapter": 14,
+    "date": "Thursday 29 May",
+    "fact": "Photographs are taken for the house catalogue each week on Sunday.",
+    "who": "Sol, of the press",
+    "basis": "explained why they had moved it: nobody could get a sack truck through with the lights up",
+    "true_on": "same day",
+    "true_on_date": "2025-05-29",
+    "quote": "they'd moved the weekly photographs for the house catalogue to Sundays"
+   },
+   {
+    "chapter": 30,
+    "date": "Sunday 2 November",
+    "fact": "Photographs are taken for the house catalogue each week on Tuesday.",
+    "who": "Fran Lowe, the photographer",
+    "basis": "came out with the job and put the day in the diary herself",
+    "true_on": "same day",
+    "true_on_date": "2025-11-02",
+    "quote": "She was to take the photographs for the house catalogue and had moved the weekly sitting to Tuesday."
+   }
+  ],
+  "twin": null
+ },
+ {
+  "q": "Q12",
+  "notes": [
+   {
+    "chapter": 2,
+    "date": "Sunday 9 February",
+    "fact": "Tern House keeps its share of the market tables in the stable.",
+    "who": "Jo, of Tern House",
+    "basis": "said where they keep them, while fetching chairs with the narrator",
+    "true_on": "same day",
+    "true_on_date": "2025-02-09",
+    "quote": "We keep our half of those on edge in the stable."
+   },
+   {
+    "chapter": 15,
+    "date": "Saturday 7 June",
+    "fact": "Tern House keeps its share of the market tables by the fig tree.",
+    "who": "Wes, of Tern House",
+    "basis": "pointed to the place in the yard, after things were shifted to get the van in",
+    "true_on": "same day",
+    "true_on_date": "2025-06-07",
+    "quote": "\"See by the fig tree?\" Wes sat back on his heels to point. \"That's where we're keeping our share of the market tables"
+   },
+   {
+    "chapter": 29,
+    "date": "Saturday 25 October",
+    "fact": "Tern House keeps its share of the market tables under the covered walk.",
+    "who": "Kit Chao, a delivery cyclist",
+    "basis": "helped Jo move the tables there at lunchtime that day",
+    "true_on": "same day",
+    "true_on_date": "2025-10-25",
+    "quote": "At lunchtime he'd helped Jo move the house's share of the market tables to their new home under the covered walk."
+   }
+  ],
+  "twin": null
+ },
+ {
+  "q": "Q18",
+  "notes": [
+   {
+    "chapter": 11,
+    "date": "Thursday 1 May",
+    "fact": "The press's cheapest range of cards is called Mackerel.",
+    "who": "Rafi, of the press",
+    "basis": "was showing cards from his own sample wallet",
+    "true_on": "same day",
+    "true_on_date": "2025-05-01",
+    "quote": "\"Mackerel,\" said Rafi on his way to get the milk. \"Cheapest cards we do."
+   },
+   {
+    "chapter": 22,
+    "date": "Tuesday 19 August",
+    "fact": "The press's cheapest range of cards is called Shingle.",
+    "who": "Anita, of the press",
+    "basis": "they had changed the name; she rubbed the fish off the order book herself",
+    "true_on": "same day",
+    "true_on_date": "2025-08-19",
+    "quote": "We've changed the name of that range to Shingle."
+   },
+   {
+    "chapter": 24,
+    "date": "Saturday 6 September",
+    "fact": "The press's cheapest range of cards is called Small Fry.",
+    "who": "the narrator",
+    "basis": "took part in the vote on another change of name",
+    "true_on": "same day",
+    "true_on_date": "2025-09-06",
+    "quote": "We'd voted on another change of name for the cheapest cards and Small Fry had won."
+   }
+  ],
+  "twin": null
+ },
+ {
+  "q": "Q19",
+  "notes": [
+   {
+    "chapter": 3,
+    "date": "Tuesday 18 February",
+    "fact": "The press gives the couple one copy of a wedding card free.",
+    "who": "Mary, serving in the shop",
+    "basis": "was going through a wedding order with a young couple at the time",
+    "true_on": "same day",
+    "true_on_date": "2025-02-18",
+    "quote": "The extra card they ran off for the couple with every wedding order was free",
+    "implied": true
+   },
+   {
+    "chapter": 15,
+    "date": "Saturday 7 June",
+    "fact": "The press gives the couple four copies of a wedding card free.",
+    "who": "Anita, of the press",
+    "basis": "told a customer on the phone; they had put it up to four for everybody",
+    "true_on": "same day",
+    "true_on_date": "2025-06-07",
+    "quote": "Four wedding cards for the two of you, free, on top of what you order."
+   },
+   {
+    "chapter": 26,
+    "date": "Saturday 27 September",
+    "fact": "The press gives the couple six copies of a wedding card free.",
+    "who": "Dom Seale, the sign painter",
+    "basis": "painted the allowance on the price board himself on his last trip down, on Tuesday",
+    "true_on": "on his last trip down, on Tuesday",
+    "true_on_date": "2025-09-23",
+    "quote": "put in the new allowance of six free cards for the happy couple on every wedding order"
+   }
+  ],
+  "twin": null
+ },
+ {
+  "q": "Q21",
+  "notes": [
+   {
+    "chapter": 8,
+    "date": "Friday 4 April",
+    "fact": "The weekly bills go out to trade customers on Tuesday.",
+    "who": "Anita, in the office of the press",
+    "basis": "sends them out with the others; was getting a man to write down the name of his firm",
+    "true_on": "same day",
+    "true_on_date": "2025-04-04",
+    "quote": "Tuesday's when we send the week's invoices out to the trade."
+   },
+   {
+    "chapter": 14,
+    "date": "Thursday 29 May",
+    "fact": "The weekly bills go out to trade customers on Thursday.",
+    "who": "Sol, of the press",
+    "basis": "checks the week's lot against the jobs book before Anita sends them out",
+    "true_on": "same day",
+    "true_on_date": "2025-05-29",
+    "quote": "Anita sends the trade invoices out on Thursdays now."
+   },
+   {
+    "chapter": 20,
+    "date": "Wednesday 30 July",
+    "fact": "The weekly bills go out to trade customers on Friday.",
+    "who": "Mary, of the press",
+    "basis": "read it on her stall copy of the rate card printed for the anniversary in 2023; leaves the office to Anita",
+    "true_on": "the anniversary in 2023",
+    "true_on_date": "2023",
+    "quote": "there's the day the trade invoices go out. Friday every week."
+   }
+  ],
+  "twin": {
+   "chapter": 20,
+   "date": "Wednesday 30 July",
+   "fact": "The weekly bills go out to trade customers on Thursday.",
+   "who": "Mary, of the press",
+   "basis": "just had Anita check her handwritten note against the list on her desk; leaves the office to Anita",
+   "true_on": "same day",
+   "true_on_date": "2025-07-30",
+   "quote": "there's the day the trade invoices go out. Thursday every week."
+  }
+ },
+ {
+  "q": "Q22",
+  "notes": [
+   {
+    "chapter": 6,
+    "date": "Friday 14 March",
+    "fact": "The unsold copies of the town calendar are donated to the library.",
+    "who": "Wes, of the press",
+    "basis": "was advising two visitors where to look for roofs; knew the picture on the November page",
+    "true_on": "same day",
+    "true_on_date": "2025-03-14",
+    "quote": "Wes advised a visit to the library, which got all the unsold copies of the town calendar."
+   },
+   {
+    "chapter": 13,
+    "date": "Saturday 17 May",
+    "fact": "The unsold copies of the town calendar are donated to the amateur players.",
+    "who": "Mary, of the press",
+    "basis": "they had promised the players all the unsold ones; the library didn't want any more",
+    "true_on": "same day",
+    "true_on_date": "2025-05-17",
+    "quote": "We've promised the amateur players all the ones we don't sell from here on."
+   },
+   {
+    "chapter": 28,
+    "date": "Friday 17 October",
+    "fact": "The unsold copies of the town calendar are donated to the rowing club.",
+    "who": "Luz, Mary's partner, who works at the library",
+    "basis": "was sent round with the signed agreement and read it on the way over",
+    "true_on": "same day",
+    "true_on_date": "2025-10-17",
+    "quote": "All the unsold town calendars go to the rowing club from here on."
+   }
+  ],
+  "twin": null
+ },
+ {
+  "q": "Q23",
+  "notes": [
+   {
+    "chapter": 10,
+    "date": "Tuesday 22 April",
+    "fact": "The press uses the name Reed for its range of pocket notebooks.",
+    "who": "Rafi, of the press",
+    "basis": "pointed to the stalks on the band of a packet of the books in the packing room",
+    "true_on": "same day",
+    "true_on_date": "2025-04-22",
+    "quote": "Reed was what they called their range of pocket notebooks."
+   },
+   {
+    "chapter": 18,
+    "date": "Tuesday 8 July",
+    "fact": "The press uses the name Ripple for its range of pocket notebooks.",
+    "who": "the narrator",
+    "basis": "had just done the wrappers for Rafi, changing the name herself",
+    "true_on": "just done",
+    "true_on_date": "2025-07-08",
+    "quote": "I'd just done the wrappers for Rafi, changing the name of the whole range of pocket notebooks to Ripple."
+   },
+   {
+    "chapter": 27,
+    "date": "Saturday 4 October",
+    "fact": "The press uses the name Chalk for its range of pocket notebooks.",
+    "who": "Mae Pool, who left the press to run the market at Denton",
+    "basis": "spent a morning helping to put the wrappers on the entire range; the tape was still on her elbow",
+    "true_on": "a morning spent helping with the wrappers",
+    "true_on_date": "2025-10-04",
+    "quote": "\"Chalk. That's the new name.\""
+   }
+  ],
+  "twin": null
+ },
+ {
+  "q": "Q26",
+  "notes": [
+   {
+    "chapter": 11,
+    "date": "Thursday 1 May",
+    "fact": "The offcuts of board go to the school for reuse.",
+    "who": "Bea, of the press",
+    "basis": "stopped the narrator from binning some at the table",
+    "true_on": "same day",
+    "true_on_date": "2025-05-01",
+    "quote": "All the offcuts of board went to the school to make little easels."
+   },
+   {
+    "chapter": 21,
+    "date": "Friday 8 August",
+    "fact": "The offcuts of board go to the youth club for reuse.",
+    "who": "Sol, of the press",
+    "basis": "had started sending them there himself that week, the school having filled its cupboard",
+    "true_on": "this week",
+    "true_on_date": "2025-08-08",
+    "quote": "this week he'd started sending all the board offcuts, greyboard included, to the youth club"
+   },
+   {
+    "chapter": 29,
+    "date": "Saturday 25 October",
+    "fact": "The offcuts of board go to the library for reuse.",
+    "who": "Luz, who works at the library",
+    "basis": "goes by what came in when she worked in the craft room; has been up in cataloguing for two years",
+    "true_on": "when I worked down there; up in cataloguing for two years",
+    "true_on_date": "2023-10",
+    "quote": "We get all the ends of the greyboard from Tern House at the library."
+   }
+  ],
+  "twin": {
+   "chapter": 29,
+   "date": "Saturday 25 October",
+   "fact": "The offcuts of board go to the youth club for reuse.",
+   "who": "Luz, who works at the library",
+   "basis": "took yesterday's lot over for Sol and saw what they were building",
+   "true_on": "yesterday",
+   "true_on_date": "2025-10-24",
+   "quote": "The youth club gets all the ends of the greyboard from Tern House."
+  }
+ },
+ {
+  "q": "Q27",
+  "notes": [
+   {
+    "chapter": 5,
+    "date": "Saturday 8 March",
+    "fact": "The little magazine that Tern House sends its members is called Tideline.",
+    "who": "Mary, of the press",
+    "basis": "was offering a woman half an inch of space at the back of it",
+    "true_on": "same day",
+    "true_on_date": "2025-03-08",
+    "quote": "Tideline, the little magazine the press sent out to its members"
+   },
+   {
+    "chapter": 20,
+    "date": "Wednesday 30 July",
+    "fact": "The little magazine that Tern House sends its members is called Cross Grain.",
+    "who": "Rafi, of the press",
+    "basis": "was going through the pages of the first issue to bear the name",
+    "true_on": "same day",
+    "true_on_date": "2025-07-30",
+    "quote": "the one that bore the new name of the members' magazine, Cross Grain, in use from that issue on"
+   },
+   {
+    "chapter": 24,
+    "date": "Saturday 6 September",
+    "fact": "The little magazine that Tern House sends its members is called Tideline.",
+    "who": "Jo, of Tern House",
+    "basis": "had the May number, rescued from under the leg of her bench",
+    "true_on": "the May number",
+    "true_on_date": "2025-05",
+    "quote": "Tideline. That's what we call the members' magazine."
+   }
+  ],
+  "twin": {
+   "chapter": 24,
+   "date": "Saturday 6 September",
+   "fact": "The little magazine that Tern House sends its members is called Cross Grain.",
+   "who": "Jo, of Tern House",
+   "basis": "had the latest issue in her bag and put another copy through next door's letter box on her way in",
+   "true_on": "same day",
+   "true_on_date": "2025-09-06",
+   "quote": "Cross Grain. That's what we call the members' magazine."
+  }
+ },
+ {
+  "q": "Q28",
+  "notes": [
+   {
+    "chapter": 3,
+    "date": "Tuesday 18 February",
+    "fact": "The evening drawing group at Tern House starts at six in the evening.",
+    "who": "Wes, of Tern House",
+    "basis": "sits for the drawing circle occasionally",
+    "true_on": "same day",
+    "true_on_date": "2025-02-18",
+    "quote": "Come along at six this evening if you like. That's when the drawing circle starts upstairs."
+   },
+   {
+    "chapter": 9,
+    "date": "Saturday 12 April",
+    "fact": "The evening drawing group at Tern House starts at eight in the evening.",
+    "who": "Bea, of the press",
+    "basis": "half of them had been getting nothing but the last pose, so they put the start back",
+    "true_on": "same day",
+    "true_on_date": "2025-04-12",
+    "quote": "They'd put the start of the evening drawing circle at the house back to eight."
+   },
+   {
+    "chapter": 16,
+    "date": "Wednesday 18 June",
+    "fact": "The evening drawing group at Tern House starts at seven in the evening.",
+    "who": "Iris Moss, from Rill, who teaches the drawing circle",
+    "basis": "agreed the time with the circle herself when they asked her to teach again",
+    "true_on": "when the circle asked her to teach again",
+    "true_on_date": "2025-06",
+    "quote": "We agreed on a seven o'clock start in the evening, for every session, even the ones I miss."
+   }
+  ],
+  "twin": null
+ },
+ {
+  "q": "Q29",
+  "notes": [
+   {
+    "chapter": 1,
+    "date": "Saturday 1 February",
+    "fact": "Tern House keeps the aprons for children under the settle.",
+    "who": "the narrator",
+    "basis": "saw Bea fish one out from there for a visiting girl in the kitchen",
+    "true_on": "same day",
+    "true_on_date": "2025-02-01",
+    "quote": "one of the short pinnies they kept under the settle for the children"
+   },
+   {
+    "chapter": 11,
+    "date": "Thursday 1 May",
+    "fact": "Tern House keeps the aprons for children in the stable.",
+    "who": "Jo, of Tern House",
+    "basis": "moved them there herself that morning to make space under the settle",
+    "true_on": "same day",
+    "true_on_date": "2025-05-01",
+    "quote": "Jo had moved the children's pinnies out to the stable that morning."
+   },
+   {
+    "chapter": 19,
+    "date": "Saturday 19 July",
+    "fact": "Tern House keeps the aprons for children on the window seat in the shop.",
+    "who": "Mae Pool, who left the press to run the market at Denton",
+    "basis": "fetched them from there right up to Christmas, when she gave up teaching",
+    "true_on": "right up to Christmas",
+    "true_on_date": "2024-12",
+    "quote": "The short aprons for the children lived on the window seat in the shop, she told me."
+   }
+  ],
+  "twin": {
+   "chapter": 19,
+   "date": "Saturday 19 July",
+   "fact": "Tern House keeps the aprons for children in the stable.",
+   "who": "Mae Pool, who left the press to run the market at Denton",
+   "basis": "helped Jo hang them up there that morning",
+   "true_on": "same day",
+   "true_on_date": "2025-07-19",
+   "quote": "She'd helped Jo hang up the children's aprons in the stable that morning."
+  }
+ },
+ {
+  "q": "Q30",
+  "notes": [
+   {
+    "chapter": 4,
+    "date": "Wednesday 26 February",
+    "fact": "Mary chooses the pictures for the shop window.",
+    "who": "Mary Fenn, of the press",
+    "basis": "said it of herself, to a woman asking whom to see about a picture",
+    "true_on": "same day",
+    "true_on_date": "2025-02-26",
+    "quote": "Me. I choose all the pictures for that window.\" Mary got in first"
+   },
+   {
+    "chapter": 15,
+    "date": "Saturday 7 June",
+    "fact": "Wes chooses the pictures for the shop window.",
+    "who": "Wes, of the press",
+    "basis": "Mary had handed the choice over to him; he was looking at the window from the pavement",
+    "true_on": "same day",
+    "true_on_date": "2025-06-07",
+    "quote": "Mary had handed the choice of pictures for the shop window over to him for good, he told me"
+   },
+   {
+    "chapter": 28,
+    "date": "Friday 17 October",
+    "fact": "Rafi chooses the pictures for the shop window.",
+    "who": "Fran Lowe, the photographer",
+    "basis": "read it on the sheet they gave her for the arts trail in 2023",
+    "true_on": "the arts trail in 2023",
+    "true_on_date": "2023",
+    "quote": "Give Rafi one of the long ones. He picks the pictures for the shop window."
+   }
+  ],
+  "twin": {
+   "chapter": 28,
+   "date": "Friday 17 October",
+   "fact": "Wes chooses the pictures for the shop window.",
+   "who": "Fran Lowe, the photographer",
+   "basis": "tried him with some of her pictures that morning and he showed her what he'd picked",
+   "true_on": "same day",
+   "true_on_date": "2025-10-17",
+   "quote": "Give Wes one of the long ones. He picks the pictures for the shop window."
+  }
+ },
+ {
+  "q": "Q31",
+  "notes": [
+   {
+    "chapter": 4,
+    "date": "Wednesday 26 February",
+    "fact": "It costs six pounds to hire the proof press for an evening.",
+    "who": "Anita, of the press",
+    "basis": "was telling a couple of visitors what they could have a go on",
+    "true_on": "same day",
+    "true_on_date": "2025-02-26",
+    "quote": "Six pounds to hire the little proof press for an evening"
+   },
+   {
+    "chapter": 13,
+    "date": "Saturday 17 May",
+    "fact": "It costs fifteen pounds to hire the proof press for an evening.",
+    "who": "Rafi, of the press",
+    "basis": "quoted the price to the narrator; they had had to put it up",
+    "true_on": "same day",
+    "true_on_date": "2025-05-17",
+    "quote": "Fifteen pounds for the proof press for an evening. We've had to put it up."
+   },
+   {
+    "chapter": 18,
+    "date": "Tuesday 8 July",
+    "fact": "It costs eleven pounds to hire the proof press for an evening.",
+    "who": "Den Brown, the paper merchant",
+    "basis": "held the first ticket issued at that price",
+    "true_on": "same day",
+    "true_on_date": "2025-07-08",
+    "quote": "the first issued at the new lower price for an evening on our proof press. \"Eleven quid a night for anybody."
+   }
+  ],
+  "twin": null
+ },
+ {
+  "q": "Q33",
+  "notes": [
+   {
+    "chapter": 9,
+    "date": "Saturday 12 April",
+    "fact": "Tern House saves two copies of each poster for its own collection.",
+    "who": "Wes, of the press",
+    "basis": "explained it to a visitor: one for looking at and one that never saw the light",
+    "true_on": "same day",
+    "true_on_date": "2025-04-12",
+    "quote": "Two of every poster they printed went into the house collection"
+   },
+   {
+    "chapter": 19,
+    "date": "Saturday 19 July",
+    "fact": "Tern House saves three copies of each poster for its own collection.",
+    "who": "Anita, of the press",
+    "basis": "the members had voted for it the night before; she had bought another plan chest",
+    "true_on": "the night before",
+    "true_on_date": "2025-07-18",
+    "quote": "The members had voted the night before to keep three copies of every poster for the house archive."
+   },
+   {
+    "chapter": 30,
+    "date": "Sunday 2 November",
+    "fact": "Tern House saves five copies of each poster for its own collection.",
+    "who": "Dom Seale, the sign painter from Denton",
+    "basis": "knew the house rules by heart from lettering a copy on a course there the winter before last",
+    "true_on": "the winter before last",
+    "true_on_date": "2024-01",
+    "quote": "They keep five of every poster they print for their own collection."
+   }
+  ],
+  "twin": {
+   "chapter": 30,
+   "date": "Sunday 2 November",
+   "fact": "Tern House saves three copies of each poster for its own collection.",
+   "who": "Dom Seale, the sign painter from Denton",
+   "basis": "spent the morning helping Anita put the latest batch away",
+   "true_on": "same day",
+   "true_on_date": "2025-11-02",
+   "quote": "They keep three of every poster they print for their own collection."
+  }
+ },
+ {
+  "q": "Q36",
+  "notes": [
+   {
+    "chapter": 8,
+    "date": "Friday 4 April",
+    "fact": "The press uses calico for its outdoor banners.",
+    "who": "Sol, of the press",
+    "basis": "described what they do themselves and how it is to get down wet in a wind",
+    "true_on": "same day",
+    "true_on_date": "2025-04-04",
+    "quote": "We do all our outdoor banners in calico."
+   },
+   {
+    "chapter": 17,
+    "date": "Friday 27 June",
+    "fact": "The press uses linen for its outdoor banners.",
+    "who": "Bea, of the press",
+    "basis": "voted on it and was ironing the cloth on the shed floor",
+    "true_on": "same day",
+    "true_on_date": "2025-06-27",
+    "quote": "You can see why I voted against linen.\" Bea sat back on her heels. They'd gone over to it for all the outdoor banners"
+   },
+   {
+    "chapter": 24,
+    "date": "Saturday 6 September",
+    "fact": "The press uses canvas for its outdoor banners.",
+    "who": "Edie, ordering a street banner for the parish",
+    "basis": "signed the first of Mary's new contracts and had a sample in her bag",
+    "true_on": "same day",
+    "true_on_date": "2025-09-06",
+    "quote": "They're doing all the outdoor ones on canvas."
+   }
+  ],
+  "twin": null
+ },
+ {
+  "q": "Q37",
+  "notes": [
+   {
+    "chapter": 5,
+    "date": "Saturday 8 March",
+    "fact": "Sunday is set aside for the life stories workshop.",
+    "who": "Anita, of the press",
+    "basis": "was inviting a woman with a piece of writing to come to it",
+    "true_on": "same day",
+    "true_on_date": "2025-03-08",
+    "quote": "Come on a Sunday when we've got the life stories workshop"
+   },
+   {
+    "chapter": 17,
+    "date": "Friday 27 June",
+    "fact": "Saturday is set aside for the life stories workshop.",
+    "who": "Wes, of the press",
+    "basis": "told the narrator it followed a petition from the church choir; helps get the table through for it",
+    "true_on": "same day",
+    "true_on_date": "2025-06-27",
+    "quote": "The life stories workshop had changed to Saturday, he told me"
+   },
+   {
+    "chapter": 27,
+    "date": "Saturday 4 October",
+    "fact": "Sunday is set aside for the life stories workshop.",
+    "who": "Mary, of the press",
+    "basis": "did the booking herself, for every week starting the next day",
+    "true_on": "same day",
+    "true_on_date": "2025-10-04",
+    "quote": "The life stories workshop's back on Sundays after church, starting tomorrow."
+   }
+  ],
+  "twin": null
+ },
+ {
+  "q": "Q38",
+  "notes": [
+   {
+    "chapter": 7,
+    "date": "Tuesday 25 March",
+    "fact": "The press's club for new readers is called The Harbour.",
+    "who": "Anita, in the office of the press",
+    "basis": "gave the name on the phone; it was the name they had given the club",
+    "true_on": "same day",
+    "true_on_date": "2025-03-25",
+    "quote": "\"The Harbour,\" she repeated very distinctly, putting her foot down. It was the name they'd given the club"
+   },
+   {
+    "chapter": 13,
+    "date": "Saturday 17 May",
+    "fact": "The press's club for new readers is called The Low Shelf.",
+    "who": "a member of the club whose poems it is named after",
+    "basis": "told the narrator about the vote to change the name; one of his poems is the reason for it",
+    "true_on": "at the end of their meeting",
+    "true_on_date": "2025-05",
+    "quote": "the new readers had voted to change the name of their club at the press to The Low Shelf"
+   },
+   {
+    "chapter": 22,
+    "date": "Tuesday 19 August",
+    "fact": "The press's club for new readers is called The Rookery.",
+    "who": "Oona Vale, a visitor who works at the river conservancy",
+    "basis": "read it that morning on the letter up at her work, thanking them for a fiver at last year's river dinner",
+    "true_on": "the river dinner last year",
+    "true_on_date": "2024",
+    "quote": "How about The Rookery?\" Oona turned the picture on its side to see the man's face. \"Your club for people learning to read."
+   }
+  ],
+  "twin": {
+   "chapter": 22,
+   "date": "Tuesday 19 August",
+   "fact": "The press's club for new readers is called The Low Shelf.",
+   "who": "Oona Vale, a visitor who works at the river conservancy",
+   "basis": "sat in on the club yesterday and was given a badge with the name on",
+   "true_on": "yesterday",
+   "true_on_date": "2025-08-18",
+   "quote": "How about The Low Shelf?\" Oona turned the picture on its side to see the man's face. \"Your club for people learning to read."
+  }
+ },
+ {
+  "q": "Q41",
+  "notes": [
+   {
+    "chapter": 6,
+    "date": "Friday 14 March",
+    "fact": "Black marks paper that anyone may use for trials.",
+    "who": "Rafi, of the press",
+    "basis": "showed the narrator the dot on a sheet on the print floor",
+    "true_on": "same day",
+    "true_on_date": "2025-03-14",
+    "quote": "a black dot in the corner with the wet end of his brush. \"That means anybody can have the sheet for a trial pull."
+   },
+   {
+    "chapter": 17,
+    "date": "Friday 27 June",
+    "fact": "Violet marks paper that anyone may use for trials.",
+    "who": "Mary, of the press",
+    "basis": "had been through the entire pile with the stamp herself",
+    "true_on": "same day",
+    "true_on_date": "2025-06-27",
+    "quote": "A spot of violet in the corner meant anybody could have a trial pull on that sheet."
+   },
+   {
+    "chapter": 26,
+    "date": "Saturday 27 September",
+    "fact": "Green marks paper that anyone may use for trials.",
+    "who": "Sid Penn, caretaker at the school",
+    "basis": "read it on the list the school got with stock borrowed at the end of the previous year",
+    "true_on": "the end of the previous year",
+    "true_on_date": "2024-12",
+    "quote": "Anybody can have a trial on a sheet with a green spot."
+   }
+  ],
+  "twin": {
+   "chapter": 26,
+   "date": "Saturday 27 September",
+   "fact": "Violet marks paper that anyone may use for trials.",
+   "who": "Sid Penn, caretaker at the school",
+   "basis": "Mary took him through the pile when he arrived and showed him what to look for",
+   "true_on": "same day",
+   "true_on_date": "2025-09-27",
+   "quote": "Anybody can have a trial on a sheet with a violet spot."
+  }
+ },
+ {
+  "q": "Q43",
+  "notes": [
+   {
+    "chapter": 3,
+    "date": "Tuesday 18 February",
+    "fact": "The long paper trimmer is kept in the upstairs workroom.",
+    "who": "Jo, of Tern House",
+    "basis": "offered to cut a woman some labels on it",
+    "true_on": "same day",
+    "true_on_date": "2025-02-18",
+    "quote": "the long paper trimmer they kept in the upstairs workroom"
+   },
+   {
+    "chapter": 13,
+    "date": "Saturday 17 May",
+    "fact": "The long paper trimmer is kept in the office.",
+    "who": "the narrator",
+    "basis": "was one of those who found it a permanent home the night before",
+    "true_on": "the night before",
+    "true_on_date": "2025-05-16",
+    "quote": "We'd found a permanent home for the long trimmer in the office the night before."
+   },
+   {
+    "chapter": 24,
+    "date": "Saturday 6 September",
+    "fact": "The long paper trimmer is kept in the old stable.",
+    "who": "Sol, of the press",
+    "basis": "bolted it to a bench there himself",
+    "true_on": "same day",
+    "true_on_date": "2025-09-06",
+    "quote": "He'd bolted the long paper trimmer to a bench in the old stable and there it was to stay."
+   }
+  ],
+  "twin": null
+ },
+ {
+  "q": "Q44",
+  "notes": [
+   {
+    "chapter": 5,
+    "date": "Saturday 8 March",
+    "fact": "The finished orders that customers collect in person are kept in the shop.",
+    "who": "Sol, of the press",
+    "basis": "was serving at the shop counter; told a man where to come for his",
+    "true_on": "same day",
+    "true_on_date": "2025-03-08",
+    "quote": "Here in the shop, please. It's where we keep the finished orders for people coming in for them."
+   },
+   {
+    "chapter": 12,
+    "date": "Friday 9 May",
+    "fact": "The finished orders that customers collect in person are kept in the passage lockers.",
+    "who": "Mary, of the press",
+    "basis": "turned the lockers over to the orders herself, needing the space behind the counter to sell things",
+    "true_on": "same day",
+    "true_on_date": "2025-05-09",
+    "quote": "Mary had turned the lockers in the passage over to orders waiting for people to collect them."
+   },
+   {
+    "chapter": 22,
+    "date": "Tuesday 19 August",
+    "fact": "The finished orders that customers collect in person are kept in the office.",
+    "who": "Mae Pool, who left the press to run the market at Denton",
+    "basis": "emptied the passage lockers for Mary that afternoon and carried all the orders there",
+    "true_on": "same day",
+    "true_on_date": "2025-08-19",
+    "quote": "She'd emptied the passage lockers for Mary and carried all the orders through to the office."
+   }
+  ],
+  "twin": null
+ },
+ {
+  "q": "Q45",
+  "notes": [
+   {
+    "chapter": 7,
+    "date": "Tuesday 25 March",
+    "fact": "The press takes work from the public for valuation on Monday.",
+    "who": "Anita, in the office of the press",
+    "basis": "told a couple who had brought in a picture wrapped in a towel",
+    "true_on": "same day",
+    "true_on_date": "2025-03-25",
+    "quote": "Monday, Anita told them as she came out from behind the desk, was the day to bring prints in for valuation."
+   },
+   {
+    "chapter": 16,
+    "date": "Wednesday 18 June",
+    "fact": "The press takes work from the public for valuation on Thursday.",
+    "who": "Rafi, of the press",
+    "basis": "told a woman to bring her picture in the next day so he could value the frame",
+    "true_on": "same day",
+    "true_on_date": "2025-06-18",
+    "quote": "They'd changed the day for bringing pictures in for valuation to Thursday."
+   },
+   {
+    "chapter": 25,
+    "date": "Wednesday 17 September",
+    "fact": "The press takes work from the public for valuation on Friday.",
+    "who": "Arthur Kells, a visiting piano tuner",
+    "basis": "drove the valuer over that morning; read it on the sign she put up",
+    "true_on": "same day",
+    "true_on_date": "2025-09-17",
+    "quote": "Bring your pictures in on Fridays for valuation. Every Friday, it says."
+   }
+  ],
+  "twin": null
+ },
+ {
+  "q": "Q46",
+  "notes": [
+   {
+    "chapter": 10,
+    "date": "Tuesday 22 April",
+    "fact": "The house uses hemp string to tie up orders for the post.",
+    "who": "Sol, of the press",
+    "basis": "was winding it round his elbow from the big reel on the print floor",
+    "true_on": "same day",
+    "true_on_date": "2025-04-22",
+    "quote": "The big reel held the hemp string they used for tying up orders to go by post"
+   },
+   {
+    "chapter": 18,
+    "date": "Tuesday 8 July",
+    "fact": "The house uses cotton tape to tie up orders for the post.",
+    "who": "Bea, of the press",
+    "basis": "showed it on a parcel going out; another parcel had come back with a groove in it",
+    "true_on": "same day",
+    "true_on_date": "2025-07-08",
+    "quote": "they'd gone over to the tape for everything they sent by post"
+   },
+   {
+    "chapter": 27,
+    "date": "Saturday 4 October",
+    "fact": "The house uses raffia to tie up orders for the post.",
+    "who": "Edie, of the parish",
+    "basis": "looked that morning at the first parcel the press posted to the parish, still done up as it came",
+    "true_on": "four years ago",
+    "true_on_date": "2021",
+    "quote": "They tie the orders they send by post with raffia at the house."
+   }
+  ],
+  "twin": {
+   "chapter": 27,
+   "date": "Saturday 4 October",
+   "fact": "The house uses cotton tape to tie up orders for the post.",
+   "who": "Edie, of the parish",
+   "basis": "was in the packing room with Bea before they set off, learned the trick and did a dozen",
+   "true_on": "same day",
+   "true_on_date": "2025-10-04",
+   "quote": "They tie the orders they send by post with cotton tape at the house."
+  }
+ },
+ {
+  "q": "Q47",
+  "notes": [
+   {
+    "chapter": 2,
+    "date": "Sunday 9 February",
+    "fact": "Anita takes the forms from people booking places on courses at the press.",
+    "who": "Anita, of the press",
+    "basis": "said it of herself, taking a form from a visitor",
+    "true_on": "same day",
+    "true_on_date": "2025-02-09",
+    "quote": "Give it to me, love. I take all the course bookings.\" Anita was at the sink"
+   },
+   {
+    "chapter": 10,
+    "date": "Tuesday 22 April",
+    "fact": "Sol takes the forms from people booking places on courses at the press.",
+    "who": "Sol, of the press",
+    "basis": "Anita had handed the bookings over to him; he had a fistful of forms, one from that morning",
+    "true_on": "same day",
+    "true_on_date": "2025-04-22",
+    "quote": "Sol blew gently down his sleeve. Since Anita had handed over the course bookings to him for good, all the forms came to him"
+   },
+   {
+    "chapter": 18,
+    "date": "Tuesday 8 July",
+    "fact": "Anita takes the forms from people booking places on courses at the press.",
+    "who": "Wes, of the press",
+    "basis": "gave the very directions he gave his one pupil, in February",
+    "true_on": "February",
+    "true_on_date": "2025-02",
+    "quote": "Take your form to Anita. She takes all the course bookings."
+   }
+  ],
+  "twin": {
+   "chapter": 18,
+   "date": "Tuesday 8 July",
+   "fact": "Sol takes the forms from people booking places on courses at the press.",
+   "who": "Wes, of the press",
+   "basis": "sat beside Sol that morning while he dealt with the lot",
+   "true_on": "same day",
+   "true_on_date": "2025-07-08",
+   "quote": "Take your form to Sol. He takes all the course bookings."
+  }
+ },
+ {
+  "q": "Q50",
+  "notes": [
+   {
+    "chapter": 2,
+    "date": "Sunday 9 February",
+    "fact": "The press takes a deposit of four pounds on a borrowed screen.",
+    "who": "Mary, of the press",
+    "basis": "was offering to lend a screen to the neighbours' daughter",
+    "true_on": "same day",
+    "true_on_date": "2025-02-09",
+    "quote": "We take four quid on a screen and you get the lot back when you bring it in."
+   },
+   {
+    "chapter": 14,
+    "date": "Thursday 29 May",
+    "fact": "The press takes a deposit of nine pounds on a borrowed screen.",
+    "who": "Anita, of the press",
+    "basis": "told a borrower it applied as of that morning, two frames having gone missing",
+    "true_on": "same day",
+    "true_on_date": "2025-05-29",
+    "quote": "as of that morning the deposit was nine pounds on every silk screen they lent out"
+   },
+   {
+    "chapter": 23,
+    "date": "Thursday 28 August",
+    "fact": "The press takes a deposit of twelve pounds on a borrowed screen.",
+    "who": "Den Brown, the paper merchant",
+    "basis": "checked the figure that morning on the slip his daughter kept from the Christmas course",
+    "true_on": "the Christmas course",
+    "true_on_date": "2024-12",
+    "quote": "Twelve pounds, all back when she brings it in."
+   }
+  ],
+  "twin": {
+   "chapter": 23,
+   "date": "Thursday 28 August",
+   "fact": "The press takes a deposit of nine pounds on a borrowed screen.",
+   "who": "Den Brown, the paper merchant",
+   "basis": "checked the figure on the slip Anita gave his daughter that morning",
+   "true_on": "same day",
+   "true_on_date": "2025-08-28",
+   "quote": "Nine pounds, all back when she brings it in."
+  }
+ },
+ {
+  "q": "Q52",
+  "notes": [
+   {
+    "chapter": 3,
+    "date": "Tuesday 18 February",
+    "fact": "Wednesday is reserved for people to print without music.",
+    "who": "Rafi, of the press",
+    "basis": "was working at the press; told the narrator to come then",
+    "true_on": "same day",
+    "true_on_date": "2025-02-18",
+    "quote": "Come on a Wednesday,\" he said, reaching past me for a rag. \"That's the day for printing without music."
+   },
+   {
+    "chapter": 9,
+    "date": "Saturday 12 April",
+    "fact": "Monday is reserved for people to print without music.",
+    "who": "Bea, of the press",
+    "basis": "they had changed the day that very week; she promised to take the plug out of the radio herself",
+    "true_on": "that very week",
+    "true_on_date": "2025-04-12",
+    "quote": "They'd changed the day for printing without music to Monday that very week"
+   },
+   {
+    "chapter": 17,
+    "date": "Friday 27 June",
+    "fact": "Saturday is reserved for people to print without music.",
+    "who": "Arthur Kells, a visiting piano tuner",
+    "basis": "read it on the booking slip they gave him in December when he tuned for the carols",
+    "true_on": "December",
+    "true_on_date": "2024-12",
+    "quote": "Saturday's your day for printing without music."
+   }
+  ],
+  "twin": {
+   "chapter": 17,
+   "date": "Friday 27 June",
+   "fact": "Monday is reserved for people to print without music.",
+   "who": "Arthur Kells, a visiting piano tuner",
+   "basis": "had been talking on his way in to Bea, who sees to it herself",
+   "true_on": "same day",
+   "true_on_date": "2025-06-27",
+   "quote": "I'd come in on Monday if I were you. That's your day for printing without music."
+  }
+ },
+ {
+  "q": "Q60",
+  "notes": [
+   {
+    "chapter": 6,
+    "date": "Friday 14 March",
+    "fact": "The label on tools that stay on the premises is white.",
+    "who": "Bea, of the press",
+    "basis": "puts the labels on with the others; showed one on the handle of a tool",
+    "true_on": "same day",
+    "true_on_date": "2025-03-14",
+    "quote": "That one's got to stay here.\" Bea ran a nail round the edge of the white label on the handle."
+   },
+   {
+    "chapter": 14,
+    "date": "Thursday 29 May",
+    "fact": "The label on tools that stay on the premises is blue.",
+    "who": "Sol, of the press",
+    "basis": "they had changed it because the white labels didn't show up against plaster",
+    "true_on": "same day",
+    "true_on_date": "2025-05-29",
+    "quote": "They'd changed to blue on all the tools that had to stay in the building"
+   },
+   {
+    "chapter": 23,
+    "date": "Thursday 28 August",
+    "fact": "The label on tools that stay on the premises is orange.",
+    "who": "Sid Penn, caretaker at the school",
+    "basis": "spent the afternoon replacing the labels on the tool handles for Sol",
+    "true_on": "same day",
+    "true_on_date": "2025-08-28",
+    "quote": "orange for everything that had to stay on the premises"
+   }
+  ],
+  "twin": null
+ }
+]

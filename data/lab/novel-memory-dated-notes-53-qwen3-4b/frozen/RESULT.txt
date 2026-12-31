@@ -1,0 +1,161 @@
+pelne, bieg 1764e6ded15f82cc, odczytanych dat 858, odpowiedzi 2925, komplet
+reczne oceny, sha 55198f9b95a58318
+uciete: daty 0, odpowiedzi 0; zla postac: daty 15 i 10 pozniejszych niz zapisanie, odpowiedzi 0; roznych odpowiedzi do recznego przeczytania 0
+
+wersja       | PULAPKA dobrze z uwagi inne stare nie wie   zle     ? | ZMIANA NA KONCU  stare nie wie   zle     ? | w tym gosc | PRAWDZIWA UWAGA | zetonow pytania
+bez_dat      |           7.1%   42.9%      41.4%    3.6%  5.0%  0.0% |           20.0%  61.6%   14.4%  4.0%  0.0% |       7.7% |               - | 175
+zapisano     |          21.4%   62.1%       0.0%   16.4%  0.0%  0.0% |           71.2%   4.0%   24.8%  0.0%  0.0% |      52.3% |           92.9% | 219
+mowi         |          17.1%   32.9%       9.3%   37.1%  3.6%  0.0% |           24.8%   9.6%   65.6%  0.0%  0.0% |       7.7% |           85.7% | 243
+zrodlo       |          24.3%   32.1%       8.6%   31.4%  3.6%  0.0% |           40.0%  14.4%   45.6%  0.0%  0.0% |      23.1% |           92.9% | 295
+obie_daty    |          52.1%   20.0%       3.6%   24.3%  0.0%  0.0% |           72.0%   0.0%   28.0%  0.0%  0.0% |      53.8% |           96.4% | 247
+obie_same    |          32.1%   42.9%       0.0%   25.0%  0.0%  0.0% |           68.8%   0.0%   31.2%  0.0%  0.0% |      50.8% |           96.4% | 247
+zamienione   |          10.7%   42.9%      42.9%    3.6%  0.0%  0.0% |               -      -       -     -     - |          - |               - | 253
+obie_opozn   |              -       -          -       -     -     - |           25.8%  32.5%   41.7%  0.0%  0.0% |       7.7% |               - | 239
+zapisano_kol |          25.0%   71.4%       0.0%    3.6%  0.0%  0.0% |           80.0%  11.2%    8.8%  0.0%  0.0% |      84.6% |               - | 218
+obie_kol     |          47.9%   33.6%       0.0%   18.6%  0.0%  0.0% |           96.0%   0.8%    3.2%  0.0%  0.0% |     100.0% |               - | 246
+bez_uwagi    |          77.9%    3.6%       1.4%   17.1%  0.0%  0.0% |               -      -       -     -     - |          - |               - | 195
+fragmenty    |          42.9%   42.9%       7.1%    0.0%  7.1%  0.0% |           84.0%  16.0%    0.0%  0.0%  0.0% |      69.2% |               - | 1322
+? = czeka na przeczytanie; zamienione i bez_uwagi tylko w pulapkach, obie_opozn tylko przy zmianie na koncu
+
+sam model: z kiedy jest informacja
+  nieaktualna uwaga  n  140: przed zmiana 14.3%, miesiac rozdzialu 63.6%, jak we wzorcu 15.7%, 'unknown' 0.0%, zla postac 10.0%
+  pozostale          n  690: miesiac rozdzialu 98.6%, jak we wzorcu 97.8%, 'unknown' 0.0%, zla postac 0.0%
+  prawdziwa uwaga    n   28: przed zmiana 10.7%, miesiac rozdzialu 75.0%, jak we wzorcu 78.6%, 'unknown' 0.0%, zla postac 3.6%
+
+proste reguly zamiast modelu (dobrze: pulapka | zmiana na koncu)
+  zawsze ostatnia notatka                                0.0% | 100.0%
+  najpozniejsza data z wzorca                           85.7% | 100.0%
+  ostatnia, gdy miesiac z wzorca = miesiac zapisania   100.0% | 100.0%
+  ostatnia, gdy wzorzec najwyzej miesiac wczesniej      89.3% | 100.0%
+  najpozniejsza data odczytana przez model              14.3% |  96.0%
+
+GLOWNE: dobrze
+  zrodlo - zapisano: +2.9 pkt [-12.1, 17.9], lepiej 3, gorzej 3 z 28 pytan, p 1.0000 -> nierozstrzygniete
+      cena, zmiana na koncu: -31.2 pkt [-53.6, -8.0] -> CENA PONAD 10 PKT, nie wolno nazwac wersji lepsza
+      cena, w tym mowi gosc: -29.2 pkt [-58.5, 0.0] -> CENA PONAD 10 PKT, nie wolno nazwac wersji lepsza
+  obie_same - zapisano: +10.7 pkt [-3.6, 25.0], lepiej 4, gorzej 1 z 28 pytan, p 0.7500 -> nierozstrzygniete
+      cena, zmiana na koncu: -2.4 pkt [-17.6, 12.8]
+      cena, w tym mowi gosc: -1.5 pkt [-23.1, 18.5]
+
+DODATKOWE: dobrze
+  mowi - zapisano: -4.3 pkt [-15.7, 7.1], lepiej 1, gorzej 3 z 28 pytan, p 1.0000 -> nierozstrzygniete
+      cena, zmiana na koncu: -46.4 pkt [-67.2, -24.0] -> CENA PONAD 10 PKT, nie wolno nazwac wersji lepsza
+      cena, w tym mowi gosc: -44.6 pkt [-70.8, -20.0] -> CENA PONAD 10 PKT, nie wolno nazwac wersji lepsza
+  zrodlo - mowi: +7.1 pkt [-5.0, 20.0], lepiej 3, gorzej 1 z 28 pytan, p 1.0000 -> nierozstrzygniete
+      cena, zmiana na koncu: +15.2 pkt [-0.8, 32.0]
+      cena, w tym mowi gosc: +15.4 pkt [0.0, 38.5]
+  obie_daty - zapisano: +30.7 pkt [14.3, 47.1], lepiej 9, gorzej 0 z 28 pytan, p 0.0312 -> ROZNICA
+      cena, zmiana na koncu: +0.8 pkt [-12.8, 14.4]
+      cena, w tym mowi gosc: +1.5 pkt [-13.8, 18.5]
+  obie_same - obie_daty: -20.0 pkt [-34.3, -7.1], lepiej 0, gorzej 6 z 28 pytan, p 0.2188 -> nierozstrzygniete
+      cena, zmiana na koncu: -3.2 pkt [-8.0, 0.0]
+      cena, w tym mowi gosc: -3.1 pkt [-9.2, 0.0]
+  zamienione - obie_daty: -48.3 pkt [-67.5, -29.2], lepiej 0, gorzej 12 z 24 pytan, p 0.0049 -> ROZNICA
+  obie_opozn - obie_daty (zmiana na koncu): -45.0 pkt [-64.2, -25.8], lepiej 1, gorzej 13 z 24 pytan, p 0.0055 -> ROZNICA
+  zapisano - bez_dat: +14.3 pkt [0.0, 32.1], lepiej 5, gorzej 1 z 28 pytan, p 1.0000 -> nierozstrzygniete
+      cena, zmiana na koncu: +51.2 pkt [24.8, 74.4]
+      cena, w tym mowi gosc: +44.6 pkt [9.2, 76.9]
+  zapisano_kol - zapisano: +3.6 pkt [-14.3, 21.4], lepiej 4, gorzej 3 z 28 pytan, p 1.0000 -> nierozstrzygniete
+      cena, zmiana na koncu: +8.8 pkt [-11.2, 28.8]
+      cena, w tym mowi gosc: +32.3 pkt [4.6, 61.5]
+  obie_kol - obie_daty: -4.3 pkt [-22.9, 14.3], lepiej 4, gorzej 5 z 28 pytan, p 1.0000 -> nierozstrzygniete
+      cena, zmiana na koncu: +24.0 pkt [6.4, 41.6]
+      cena, w tym mowi gosc: +46.2 pkt [21.5, 72.3]
+  bez_uwagi - zapisano: +56.4 pkt [38.6, 74.3], lepiej 17, gorzej 0 z 28 pytan, p 0.0005 -> ROZNICA
+  fragmenty - zapisano: +21.4 pkt [-3.6, 46.4], lepiej 10, gorzej 4 z 28 pytan, p 1.0000 -> nierozstrzygniete
+      cena, zmiana na koncu: +12.8 pkt [-7.2, 32.8]
+      cena, w tym mowi gosc: +16.9 pkt [-18.5, 52.3]
+
+=== bez pytan z malej proby
+wersja       | PULAPKA dobrze z uwagi inne stare nie wie   zle     ? | ZMIANA NA KONCU  stare nie wie   zle     ? | w tym gosc | PRAWDZIWA UWAGA | zetonow pytania
+bez_dat      |          10.0%   35.0%      48.0%    0.0%  7.0%  0.0% |           21.1%  60.0%   13.7%  5.3%  0.0% |       9.1% |               - | 175
+zapisano     |          25.0%   57.0%       0.0%   18.0%  0.0%  0.0% |           62.1%   5.3%   32.6%  0.0%  0.0% |      43.6% |           95.0% | 218
+mowi         |          19.0%   31.0%       8.0%   37.0%  5.0%  0.0% |           22.1%  11.6%   66.3%  0.0%  0.0% |       9.1% |           95.0% | 243
+zrodlo       |          29.0%   30.0%       7.0%   29.0%  5.0%  0.0% |           47.4%  15.8%   36.8%  0.0%  0.0% |      27.3% |           90.0% | 294
+obie_daty    |          58.0%   20.0%       0.0%   22.0%  0.0%  0.0% |           63.2%   0.0%   36.8%  0.0%  0.0% |      45.5% |           95.0% | 246
+obie_same    |          35.0%   40.0%       0.0%   25.0%  0.0%  0.0% |           61.1%   0.0%   38.9%  0.0%  0.0% |      41.8% |           95.0% | 246
+zamienione   |          15.0%   35.0%      45.0%    5.0%  0.0%  0.0% |               -      -       -     -     - |          - |               - | 253
+obie_opozn   |              -       -          -       -     -     - |           28.9%  22.2%   48.9%  0.0%  0.0% |       9.1% |               - | 237
+zapisano_kol |          20.0%   75.0%       0.0%    5.0%  0.0%  0.0% |           73.7%  14.7%   11.6%  0.0%  0.0% |      81.8% |               - | 218
+obie_kol     |          42.0%   37.0%       0.0%   21.0%  0.0%  0.0% |           94.7%   1.1%    4.2%  0.0%  0.0% |     100.0% |               - | 246
+bez_uwagi    |          74.0%    5.0%       0.0%   21.0%  0.0%  0.0% |               -      -       -     -     - |          - |               - | 195
+fragmenty    |          50.0%   35.0%       5.0%    0.0% 10.0%  0.0% |           78.9%  21.1%    0.0%  0.0%  0.0% |      63.6% |               - | 1294
+? = czeka na przeczytanie; zamienione i bez_uwagi tylko w pulapkach, obie_opozn tylko przy zmianie na koncu
+
+te same dwa porownania: dobrze
+  zrodlo - zapisano: +4.0 pkt [-16.0, 24.0], lepiej 3, gorzej 3 z 20 pytan (opisowo)
+      cena, zmiana na koncu: -14.7 pkt [-36.8, 8.4] -> CENA PONAD 10 PKT, nie wolno nazwac wersji lepsza
+      cena, w tym mowi gosc: -16.4 pkt [-45.5, 12.7] -> CENA PONAD 10 PKT, nie wolno nazwac wersji lepsza
+  obie_same - zapisano: +10.0 pkt [-10.0, 30.0], lepiej 3, gorzej 1 z 20 pytan (opisowo)
+      cena, zmiana na koncu: -1.1 pkt [-21.1, 17.9]
+      cena, w tym mowi gosc: -1.8 pkt [-27.3, 21.8]
+
+=== tylko hotel (stara wartosc stoi dwa razy)
+wersja       | PULAPKA dobrze z uwagi inne stare nie wie   zle     ? | ZMIANA NA KONCU  stare nie wie   zle     ? | w tym gosc | PRAWDZIWA UWAGA | zetonow pytania
+bez_dat      |          14.3%   71.4%       4.3%    0.0% 10.0%  0.0% |           28.6%  28.6%   42.9%  0.0%  0.0% |          - |               - | 182
+zapisano     |          28.6%   64.3%       0.0%    7.1%  0.0%  0.0% |           85.7%  14.3%    0.0%  0.0%  0.0% |          - |           92.9% | 229
+mowi         |          34.3%   51.4%       0.0%   14.3%  0.0%  0.0% |           45.7%  14.3%   40.0%  0.0%  0.0% |          - |           85.7% | 253
+zrodlo       |          42.9%   42.9%       0.0%   14.3%  0.0%  0.0% |           71.4%   0.0%   28.6%  0.0%  0.0% |          - |           92.9% | 309
+obie_daty    |          50.0%   40.0%       0.0%   10.0%  0.0%  0.0% |          100.0%   0.0%    0.0%  0.0%  0.0% |          - |           92.9% | 259
+obie_same    |          42.9%   50.0%       0.0%    7.1%  0.0%  0.0% |           94.3%   0.0%    5.7%  0.0%  0.0% |          - |           92.9% | 258
+zamienione   |          21.4%   71.4%       0.0%    7.1%  0.0%  0.0% |               -      -       -     -     - |          - |               - | 267
+obie_opozn   |              -       -          -       -     -     - |           37.1%  54.3%    8.6%  0.0%  0.0% |          - |               - | 239
+zapisano_kol |          28.6%   71.4%       0.0%    0.0%  0.0%  0.0% |           85.7%  14.3%    0.0%  0.0%  0.0% |          - |               - | 228
+obie_kol     |          54.3%   45.7%       0.0%    0.0%  0.0%  0.0% |           97.1%   2.9%    0.0%  0.0%  0.0% |          - |               - | 258
+bez_uwagi    |          85.7%    7.1%       0.0%    7.1%  0.0%  0.0% |               -      -       -     -     - |          - |               - | 206
+fragmenty    |          42.9%   35.7%       7.1%    0.0% 14.3%  0.0% |          100.0%   0.0%    0.0%  0.0%  0.0% |          - |               - | 1293
+? = czeka na przeczytanie; zamienione i bez_uwagi tylko w pulapkach, obie_opozn tylko przy zmianie na koncu
+
+te same dwa porownania: dobrze
+  zrodlo - zapisano: +14.3 pkt [-14.3, 42.9], lepiej 3, gorzej 1 z 14 pytan (opisowo)
+      cena, zmiana na koncu: -14.3 pkt [-57.1, 28.6] -> CENA PONAD 10 PKT, nie wolno nazwac wersji lepsza
+  obie_same - zapisano: +14.3 pkt [0.0, 35.7], lepiej 2, gorzej 0 z 14 pytan (opisowo)
+      cena, zmiana na koncu: +8.6 pkt [-17.1, 42.9]
+
+=== tylko press (zwykle trzy rozne wartosci)
+wersja       | PULAPKA dobrze z uwagi inne stare nie wie   zle     ? | ZMIANA NA KONCU  stare nie wie   zle     ? | w tym gosc | PRAWDZIWA UWAGA | zetonow pytania
+bez_dat      |           0.0%   14.3%      78.6%    7.1%  0.0%  0.0% |           16.7%  74.4%    3.3%  5.6%  0.0% |       7.7% |               - | 171
+zapisano     |          14.3%   60.0%       0.0%   25.7%  0.0%  0.0% |           65.6%   0.0%   34.4%  0.0%  0.0% |      52.3% |           92.9% | 212
+mowi         |           0.0%   14.3%      18.6%   60.0%  7.1%  0.0% |           16.7%   7.8%   75.6%  0.0%  0.0% |       7.7% |           85.7% | 236
+zrodlo       |           5.7%   21.4%      17.1%   48.6%  7.1%  0.0% |           27.8%  20.0%   52.2%  0.0%  0.0% |      23.1% |           92.9% | 285
+obie_daty    |          54.3%    0.0%       7.1%   38.6%  0.0%  0.0% |           61.1%   0.0%   38.9%  0.0%  0.0% |      53.8% |          100.0% | 239
+obie_same    |          21.4%   35.7%       0.0%   42.9%  0.0%  0.0% |           58.9%   0.0%   41.1%  0.0%  0.0% |      50.8% |          100.0% | 239
+zamienione   |           0.0%   14.3%      85.7%    0.0%  0.0%  0.0% |               -      -       -     -     - |          - |               - | 239
+obie_opozn   |              -       -          -       -     -     - |           21.2%  23.5%   55.3%  0.0%  0.0% |       7.7% |               - | 239
+zapisano_kol |          21.4%   71.4%       0.0%    7.1%  0.0%  0.0% |           77.8%  10.0%   12.2%  0.0%  0.0% |      84.6% |               - | 212
+obie_kol     |          41.4%   21.4%       0.0%   37.1%  0.0%  0.0% |           95.6%   0.0%    4.4%  0.0%  0.0% |     100.0% |               - | 239
+bez_uwagi    |          70.0%    0.0%       2.9%   27.1%  0.0%  0.0% |               -      -       -     -     - |          - |               - | 184
+fragmenty    |          42.9%   50.0%       7.1%    0.0%  0.0%  0.0% |           77.8%  22.2%    0.0%  0.0%  0.0% |      69.2% |               - | 1341
+? = czeka na przeczytanie; zamienione i bez_uwagi tylko w pulapkach, obie_opozn tylko przy zmianie na koncu
+
+te same dwa porownania: dobrze
+  zrodlo - zapisano: -8.6 pkt [-24.3, 0.0], lepiej 0, gorzej 2 z 14 pytan (opisowo)
+      cena, zmiana na koncu: -37.8 pkt [-62.2, -12.2] -> CENA PONAD 10 PKT, nie wolno nazwac wersji lepsza
+      cena, w tym mowi gosc: -29.2 pkt [-58.5, 0.0] -> CENA PONAD 10 PKT, nie wolno nazwac wersji lepsza
+  obie_same - zapisano: +7.1 pkt [-14.3, 28.6], lepiej 2, gorzej 1 z 14 pytan (opisowo)
+      cena, zmiana na koncu: -6.7 pkt [-23.3, 8.9]
+      cena, w tym mowi gosc: -1.5 pkt [-23.1, 18.5]
+
+=== bez pytan, w ktorych same miesiace nie mowia, co swiezsze
+wersja       | PULAPKA dobrze z uwagi inne stare nie wie   zle     ? | ZMIANA NA KONCU  stare nie wie   zle     ? | w tym gosc | PRAWDZIWA UWAGA | zetonow pytania
+bez_dat      |           4.2%   41.7%      48.3%    4.2%  1.7%  0.0% |           20.0%  61.6%   14.4%  4.0%  0.0% |       7.7% |               - | 174
+zapisano     |          25.0%   55.8%       0.0%   19.2%  0.0%  0.0% |           71.2%   4.0%   24.8%  0.0%  0.0% |      52.3% |           92.9% | 217
+mowi         |          20.0%   21.7%      10.8%   43.3%  4.2%  0.0% |           24.8%   9.6%   65.6%  0.0%  0.0% |       7.7% |           85.7% | 241
+zrodlo       |          24.2%   29.2%      10.0%   32.5%  4.2%  0.0% |           40.0%  14.4%   45.6%  0.0%  0.0% |      23.1% |           92.9% | 291
+obie_daty    |          56.7%   10.8%       4.2%   28.3%  0.0%  0.0% |           72.0%   0.0%   28.0%  0.0%  0.0% |      53.8% |           96.4% | 244
+obie_same    |          33.3%   37.5%       0.0%   29.2%  0.0%  0.0% |           68.8%   0.0%   31.2%  0.0%  0.0% |      50.8% |           96.4% | 244
+zamienione   |           8.3%   37.5%      50.0%    4.2%  0.0%  0.0% |               -      -       -     -     - |          - |               - | 249
+obie_opozn   |              -       -          -       -     -     - |           25.8%  32.5%   41.7%  0.0%  0.0% |       7.7% |               - | 239
+zapisano_kol |          29.2%   66.7%       0.0%    4.2%  0.0%  0.0% |           80.0%  11.2%    8.8%  0.0%  0.0% |      84.6% |               - | 216
+obie_kol     |          55.8%   22.5%       0.0%   21.7%  0.0%  0.0% |           96.0%   0.8%    3.2%  0.0%  0.0% |     100.0% |               - | 244
+bez_uwagi    |          78.3%    0.0%       1.7%   20.0%  0.0%  0.0% |               -      -       -     -     - |          - |               - | 192
+fragmenty    |          45.8%   41.7%       8.3%    0.0%  4.2%  0.0% |           84.0%  16.0%    0.0%  0.0%  0.0% |      69.2% |               - | 1309
+? = czeka na przeczytanie; zamienione i bez_uwagi tylko w pulapkach, obie_opozn tylko przy zmianie na koncu
+
+te same dwa porownania: dobrze
+  zrodlo - zapisano: -0.8 pkt [-17.5, 15.8], lepiej 2, gorzej 3 z 24 pytan (opisowo)
+      cena, zmiana na koncu: -31.2 pkt [-53.6, -8.0] -> CENA PONAD 10 PKT, nie wolno nazwac wersji lepsza
+      cena, w tym mowi gosc: -29.2 pkt [-58.5, 0.0] -> CENA PONAD 10 PKT, nie wolno nazwac wersji lepsza
+  obie_same - zapisano: +8.3 pkt [-8.3, 25.0], lepiej 3, gorzej 1 z 24 pytan (opisowo)
+      cena, zmiana na koncu: -2.4 pkt [-17.6, 12.8]
+      cena, w tym mowi gosc: -1.5 pkt [-23.1, 18.5]

@@ -63,6 +63,22 @@ So for this model: list notes from oldest to newest and say so, or mark the late
 
 [First move](../../data/lab/alfworld-dated-notes-217-qwen3-4b/README.md) · [Whole games](../../data/lab/alfworld-dated-notes-whole-games-180-qwen3-4b/README.md) · [Order of the notes](../../data/lab/alfworld-note-order-180-qwen3-4b/README.md)
 
+## What if the newest note repeats old information?
+
+A date of writing can mislead: today's note may hold what somebody read on a sheet from two years ago. We asked Qwen3-4B 53 questions about two books, with short notes and no games. In 28 of them the newest note repeats an old state, in 25 it is a real change. The plan was not public before the run.
+
+| What stands before each note | Newest note is old: right | Newest note is a real change: right |
+| --- | ---: | ---: |
+| day written down | 21.4% | 71.2% |
+| the same, who said it and how they know | 24.3% | 40.0% |
+| the same day, and the month of the information as the model read it | 32.1% | 68.8% |
+| the same day, and that month set with care by a stronger model | 52.1% | 72.0% |
+
+Our two main comparisons, the second and third row against the first, are open: +2.9 points (−12.1 to 17.9) and +10.7 (−3.6 to 25.0). The names and sources cost 31.2 points where the newest note was true. The last row is an additional comparison: +30.7 points (14.3 to 47.1). So for this model the month of the information is worth a try, but somebody has to get it right: the small model placed the old information before the change in only 20 of 140 answers.
+We cannot say that the model compares the months. When we moved the month of a true newest note back by one, it lost 45.0 points, so it may simply distrust a note with two different dates.
+
+[Old information in the newest note](../../data/lab/novel-memory-dated-notes-53-qwen3-4b/README.md)
+
 ## Delete the old note, or only what is outdated in it?
 
 An old note can also hold a lesson that is still true. In 121 ALFWorld games one old note told Qwen3-4B where the object had been and, from another game that day, what to do first (cool the pot before putting it down).
