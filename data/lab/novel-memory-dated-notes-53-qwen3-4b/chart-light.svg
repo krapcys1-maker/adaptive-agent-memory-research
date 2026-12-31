@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="336" viewBox="0 0 800 336" role="img" aria-labelledby="title desc">
+<title id="title">The month of origin helps when it is set with care</title>
+<desc id="desc">Right answers by what stands before each note. day written down: traps 21.4%, real changes 71.2%. + who and how they know: traps 24.3%, real changes 40.0%. + month, read by the model: traps 32.1%, real changes 68.8%. + month, set with care: traps 52.1%, real changes 72.0%.</desc>
+<rect x=".5" y=".5" width="799" height="335" rx="12" fill="#ffffff" stroke="#d1d9e0"/>
+<g font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<text x="28" y="38" font-size="20" font-weight="700" fill="#1f2328">The month of origin helps when it is set with care</text>
+<text x="28" y="60" font-size="14" fill="#59636e">Right answers; 53 questions about two books, five answers each; Qwen3-4B</text>
+<rect x="28" y="76" width="12" height="12" rx="2" fill="#0969da"/><text x="46" y="87" font-size="13" fill="#59636e">trap: the newest note is old information (28)</text><rect x="350" y="76" width="12" height="12" rx="2" fill="#9ec8f5"/><text x="368" y="87" font-size="13" fill="#59636e">real change: the newest note is true (25)</text>
+<path d="M250 110V300" stroke="#e6e9ed"/><text x="250" y="318" font-size="13" text-anchor="middle" fill="#59636e">0%</text>
+<path d="M370 110V300" stroke="#e6e9ed"/><text x="370" y="318" font-size="13" text-anchor="middle" fill="#59636e">20%</text>
+<path d="M490 110V300" stroke="#e6e9ed"/><text x="490" y="318" font-size="13" text-anchor="middle" fill="#59636e">40%</text>
+<path d="M610 110V300" stroke="#e6e9ed"/><text x="610" y="318" font-size="13" text-anchor="middle" fill="#59636e">60%</text>
+<path d="M730 110V300" stroke="#e6e9ed"/><text x="730" y="318" font-size="13" text-anchor="middle" fill="#59636e">80%</text>
+<text x="28" y="139" font-size="14" fill="#59636e">day written down</text>
+<path d="M250 116h124.6a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-124.6z" fill="#0969da"/>
+<text x="386.6" y="129" font-size="13" fill="#1f2328">21%</text>
+<path d="M250 134h423.2a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-423.2z" fill="#9ec8f5"/>
+<text x="685.2" y="147" font-size="13" fill="#1f2328">71%</text>
+<text x="28" y="187" font-size="14" fill="#59636e">+ who and how they know</text>
+<path d="M250 164h141.7a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-141.7z" fill="#0969da"/>
+<text x="403.7" y="177" font-size="13" fill="#1f2328">24%</text>
+<path d="M250 182h236.0a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-236.0z" fill="#9ec8f5"/>
+<text x="498.0" y="195" font-size="13" fill="#1f2328">40%</text>
+<text x="28" y="235" font-size="14" fill="#59636e">+ month, read by the model</text>
+<path d="M250 212h188.9a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-188.9z" fill="#0969da"/>
+<text x="450.9" y="225" font-size="13" fill="#1f2328">32%</text>
+<path d="M250 230h408.8a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-408.8z" fill="#9ec8f5"/>
+<text x="670.8" y="243" font-size="13" fill="#1f2328">69%</text>
+<text x="28" y="283" font-size="14" fill="#59636e">+ month, set with care</text>
+<path d="M250 260h308.9a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-308.9z" fill="#0969da"/>
+<text x="570.9" y="273" font-size="13" fill="#1f2328">52%</text>
+<path d="M250 278h428.0a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-428.0z" fill="#9ec8f5"/>
+<text x="690.0" y="291" font-size="13" fill="#1f2328">72%</text>
+</g>
+</svg>

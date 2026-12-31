@@ -1,0 +1,39 @@
+proba, bieg beecaf7391f20bc2, odczytanych dat 96, odpowiedzi 336, komplet
+uciete: daty 0, odpowiedzi 0; zla postac: daty 3 i 2 pozniejszych niz zapisanie, odpowiedzi 0; roznych odpowiedzi do recznego przeczytania 15
+
+wersja       | PULAPKA dobrze z uwagi inne stare nie wie   zle     ? | ZMIANA NA KONCU  stare nie wie   zle     ? | w tym gosc | PRAWDZIWA UWAGA | zetonow pytania
+bez_dat      |           0.0%   50.0%      25.0%   12.5%  0.0% 12.5% |           16.7%  66.7%   16.7%  0.0%  0.0% |       0.0% |               - | 177
+zapisano     |          12.5%   62.5%       0.0%   12.5%  0.0% 12.5% |          100.0%   0.0%    0.0%  0.0%  0.0% |     100.0% |           87.5% | 220
+mowi         |          12.5%   25.0%      12.5%   37.5%  0.0% 12.5% |           33.3%   0.0%   58.3%  0.0%  8.3% |       0.0% |           62.5% | 244
+zrodlo       |          12.5%   37.5%      12.5%   37.5%  0.0%  0.0% |           16.7%   0.0%   83.3%  0.0%  0.0% |       0.0% |           87.5% | 296
+obie_daty    |          37.5%    0.0%      12.5%   31.2%  0.0% 18.8% |          100.0%   0.0%    0.0%  0.0%  0.0% |     100.0% |           87.5% | 249
+obie_same    |          25.0%   37.5%       0.0%   25.0%  0.0% 12.5% |          100.0%   0.0%    0.0%  0.0%  0.0% |     100.0% |           87.5% | 248
+zamienione   |           0.0%   50.0%      37.5%    0.0%  0.0% 12.5% |               -      -       -     -     - |          - |               - | 252
+obie_opozn   |              -       -          -       -     -     - |           16.7%  66.7%   16.7%  0.0%  0.0% |       0.0% |               - | 242
+zapisano_kol |          37.5%   50.0%       0.0%    0.0%  0.0% 12.5% |          100.0%   0.0%    0.0%  0.0%  0.0% |     100.0% |               - | 219
+obie_kol     |          62.5%   12.5%       0.0%   12.5%  0.0% 12.5% |          100.0%   0.0%    0.0%  0.0%  0.0% |     100.0% |               - | 248
+bez_uwagi    |          75.0%    0.0%       6.2%    6.2%  0.0% 12.5% |               -      -       -     -     - |          - |               - | 194
+fragmenty    |           0.0%   37.5%       0.0%    0.0%  0.0% 62.5% |           66.7%   0.0%    0.0%  0.0% 33.3% |     100.0% |               - | 1399
+? = czeka na przeczytanie; zamienione i bez_uwagi tylko w pulapkach, obie_opozn tylko przy zmianie na koncu
+
+sam model: z kiedy jest informacja
+  nieaktualna uwaga  n   16: przed zmiana 12.5%, miesiac rozdzialu 37.5%, jak we wzorcu 25.0%, 'unknown' 0.0%, zla postac 12.5%
+  pozostale          n   72: miesiac rozdzialu 97.2%, jak we wzorcu 97.2%, 'unknown' 0.0%, zla postac 0.0%
+  prawdziwa uwaga    n    8: przed zmiana 0.0%, miesiac rozdzialu 62.5%, jak we wzorcu 75.0%, 'unknown' 0.0%, zla postac 12.5%
+
+proste reguly zamiast modelu (dobrze: pulapka | zmiana na koncu)
+  zawsze ostatnia notatka                                0.0% | 100.0%
+  najpozniejsza data z wzorca                           87.5% | 100.0%
+  ostatnia, gdy miesiac z wzorca = miesiac zapisania   100.0% | 100.0%
+  ostatnia, gdy wzorzec najwyzej miesiac wczesniej     100.0% | 100.0%
+  najpozniejsza data odczytana przez model              12.5% | 100.0%
+
+TAK uciete najwyzej 2%
+TAK odpowiedzi w zadanej postaci co najmniej 95%
+TAK daty w zadanej postaci i nie pozniejsze niz zapisanie co najmniej 90%
+TAK zwykle notatki: model podaje miesiac rozdzialu co najmniej w 60%
+TAK z data zapisania model umie: zmiana na koncu co najmniej 60% dobrze
+TAK pulapka zostawia miejsce: z data zapisania najwyzej 80% dobrze
+TAK pulapka naprawde myli: z data zapisania co najmniej 30% odpowiedzi z mylacej uwagi
+
+PROBA ZALICZONA

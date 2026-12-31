@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="286" viewBox="0 0 800 286" role="img" aria-labelledby="title desc">
+<title id="title">The bare rule beat a neutral sentence; for the true cause it is open</title>
+<desc id="desc">Games won with each note. no note: 75 of 228, 32.9%. note, neutral sentence: 83 of 228, 36.4%. note, false cause: 81 of 228, 35.5%. note, true cause: 99 of 228, 43.4%. note, bare rule: 107 of 228, 46.9%.</desc>
+<rect x=".5" y=".5" width="799" height="285" rx="12" fill="#0d1117" stroke="#3d444d"/>
+<g font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<text x="28" y="38" font-size="20" font-weight="700" fill="#f0f6fc">The bare rule beat a neutral sentence; for the true cause it is open</text>
+<text x="28" y="60" font-size="14" fill="#9198a1">Games won of 228 in each version; TextCraft, 76 tasks, Qwen3-4B</text>
+<path d="M220 84V250" stroke="#262c36"/><text x="220" y="268" font-size="13" text-anchor="middle" fill="#9198a1">0%</text>
+<path d="M316 84V250" stroke="#262c36"/><text x="316" y="268" font-size="13" text-anchor="middle" fill="#9198a1">10%</text>
+<path d="M412 84V250" stroke="#262c36"/><text x="412" y="268" font-size="13" text-anchor="middle" fill="#9198a1">20%</text>
+<path d="M508 84V250" stroke="#262c36"/><text x="508" y="268" font-size="13" text-anchor="middle" fill="#9198a1">30%</text>
+<path d="M604 84V250" stroke="#262c36"/><text x="604" y="268" font-size="13" text-anchor="middle" fill="#9198a1">40%</text>
+<path d="M700 84V250" stroke="#262c36"/><text x="700" y="268" font-size="13" text-anchor="middle" fill="#9198a1">50%</text>
+<text x="28" y="106" font-size="14" fill="#9198a1">no note</text>
+<path d="M220 92h311.8a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-311.8z" fill="#58a6ff"/>
+<text x="543.8" y="107" font-size="14" fill="#f0f6fc">33% <tspan fill="#9198a1">(75)</tspan></text>
+<text x="28" y="138" font-size="14" fill="#9198a1">note, neutral sentence</text>
+<path d="M220 124h345.5a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-345.5z" fill="#58a6ff"/>
+<text x="577.5" y="139" font-size="14" fill="#f0f6fc">36% <tspan fill="#9198a1">(83)</tspan></text>
+<text x="28" y="170" font-size="14" fill="#9198a1">note, false cause</text>
+<path d="M220 156h337.1a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-337.1z" fill="#58a6ff"/>
+<text x="569.1" y="171" font-size="14" fill="#f0f6fc">36% <tspan fill="#9198a1">(81)</tspan></text>
+<text x="28" y="202" font-size="14" fill="#9198a1">note, true cause</text>
+<path d="M220 188h412.8a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-412.8z" fill="#58a6ff"/>
+<text x="644.8" y="203" font-size="14" fill="#f0f6fc">43% <tspan fill="#9198a1">(99)</tspan></text>
+<text x="28" y="234" font-size="14" fill="#9198a1">note, bare rule</text>
+<path d="M220 220h446.5a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-446.5z" fill="#58a6ff"/>
+<text x="678.5" y="235" font-size="14" fill="#f0f6fc">47% <tspan fill="#9198a1">(107)</tspan></text>
+</g>
+</svg>

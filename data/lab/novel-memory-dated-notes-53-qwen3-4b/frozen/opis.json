@@ -1,0 +1,8413 @@
+{
+"pytania": {
+"db581d699fd4": {
+"ksiazka": "hotel",
+"pytanie": "Q01",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": false,
+"niejasna": false
+},
+"4754fdc494dc": {
+"ksiazka": "hotel",
+"pytanie": "Q01",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"83f42bfaa508": {
+"ksiazka": "hotel",
+"pytanie": "Q01",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"a62abf4cbb7c": {
+"ksiazka": "hotel",
+"pytanie": "Q01",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"6fe7ff1186e5": {
+"ksiazka": "hotel",
+"pytanie": "Q01",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"e93b15521894": {
+"ksiazka": "hotel",
+"pytanie": "Q01",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"7b67b1cc97f3": {
+"ksiazka": "hotel",
+"pytanie": "Q01",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zamienione",
+"proba": false,
+"niejasna": false
+},
+"86b751605329": {
+"ksiazka": "hotel",
+"pytanie": "Q01",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": false,
+"niejasna": false
+},
+"c3a16f44c582": {
+"ksiazka": "hotel",
+"pytanie": "Q01",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": false,
+"niejasna": false
+},
+"dbcf2e097a82": {
+"ksiazka": "hotel",
+"pytanie": "Q01",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_uwagi",
+"proba": false,
+"niejasna": false
+},
+"363c49d18e84": {
+"ksiazka": "hotel",
+"pytanie": "Q01",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": false,
+"niejasna": false
+},
+"0716786d9b77": {
+"ksiazka": "hotel",
+"pytanie": "Q01",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"9fafa65eb508": {
+"ksiazka": "hotel",
+"pytanie": "Q01",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"e0e53caaf871": {
+"ksiazka": "hotel",
+"pytanie": "Q01",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"5199cfcce93d": {
+"ksiazka": "hotel",
+"pytanie": "Q01",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"0c1d27b2ae6d": {
+"ksiazka": "hotel",
+"pytanie": "Q01",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"0badab6e0f98": {
+"ksiazka": "hotel",
+"pytanie": "Q06",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": false,
+"niejasna": true
+},
+"a3170c743af7": {
+"ksiazka": "hotel",
+"pytanie": "Q06",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": true
+},
+"5c54721a9fa1": {
+"ksiazka": "hotel",
+"pytanie": "Q06",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": false,
+"niejasna": true
+},
+"4a0364e25bf4": {
+"ksiazka": "hotel",
+"pytanie": "Q06",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": true
+},
+"70ea7efd5c7e": {
+"ksiazka": "hotel",
+"pytanie": "Q06",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": true
+},
+"a569739cfb66": {
+"ksiazka": "hotel",
+"pytanie": "Q06",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": true
+},
+"9ca183f0003c": {
+"ksiazka": "hotel",
+"pytanie": "Q06",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zamienione",
+"proba": false,
+"niejasna": true
+},
+"1ea3cffe9e94": {
+"ksiazka": "hotel",
+"pytanie": "Q06",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": false,
+"niejasna": true
+},
+"70291d25b239": {
+"ksiazka": "hotel",
+"pytanie": "Q06",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": false,
+"niejasna": true
+},
+"7732b0bd6232": {
+"ksiazka": "hotel",
+"pytanie": "Q06",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_uwagi",
+"proba": false,
+"niejasna": true
+},
+"eafc4d585ccd": {
+"ksiazka": "hotel",
+"pytanie": "Q06",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": false,
+"niejasna": true
+},
+"8eac51db394b": {
+"ksiazka": "hotel",
+"pytanie": "Q06",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"ee5ab8445c98": {
+"ksiazka": "hotel",
+"pytanie": "Q06",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"40c110638503": {
+"ksiazka": "hotel",
+"pytanie": "Q06",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"47c633d1050f": {
+"ksiazka": "hotel",
+"pytanie": "Q06",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"6610af4188dd": {
+"ksiazka": "hotel",
+"pytanie": "Q06",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"b069067bb81c": {
+"ksiazka": "hotel",
+"pytanie": "Q10",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": false,
+"niejasna": false
+},
+"1ba3b9b4a51f": {
+"ksiazka": "hotel",
+"pytanie": "Q10",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"f1b06999b8c4": {
+"ksiazka": "hotel",
+"pytanie": "Q10",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"47aa5c78b896": {
+"ksiazka": "hotel",
+"pytanie": "Q10",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"d901f97e5ebf": {
+"ksiazka": "hotel",
+"pytanie": "Q10",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"a230cd84fe28": {
+"ksiazka": "hotel",
+"pytanie": "Q10",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"630a1727c72f": {
+"ksiazka": "hotel",
+"pytanie": "Q10",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zamienione",
+"proba": false,
+"niejasna": false
+},
+"bb5b5141b446": {
+"ksiazka": "hotel",
+"pytanie": "Q10",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": false,
+"niejasna": false
+},
+"67e541b7c9cf": {
+"ksiazka": "hotel",
+"pytanie": "Q10",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": false,
+"niejasna": false
+},
+"c89477617009": {
+"ksiazka": "hotel",
+"pytanie": "Q10",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_uwagi",
+"proba": false,
+"niejasna": false
+},
+"3b25e9eb7e73": {
+"ksiazka": "hotel",
+"pytanie": "Q10",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": false,
+"niejasna": false
+},
+"bc129a0bc02a": {
+"ksiazka": "hotel",
+"pytanie": "Q10",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"870f9db61b72": {
+"ksiazka": "hotel",
+"pytanie": "Q10",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"3a4875b3c28f": {
+"ksiazka": "hotel",
+"pytanie": "Q10",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"b1e63c3f5b9a": {
+"ksiazka": "hotel",
+"pytanie": "Q10",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"75fe83ba9732": {
+"ksiazka": "hotel",
+"pytanie": "Q10",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"f67d2d977f3e": {
+"ksiazka": "hotel",
+"pytanie": "Q17",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": false,
+"niejasna": false
+},
+"9a5248ceb9ad": {
+"ksiazka": "hotel",
+"pytanie": "Q17",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"b06ad1b11492": {
+"ksiazka": "hotel",
+"pytanie": "Q17",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"11b71bc2578f": {
+"ksiazka": "hotel",
+"pytanie": "Q17",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"ac792d71d805": {
+"ksiazka": "hotel",
+"pytanie": "Q17",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"e4eb6681bd36": {
+"ksiazka": "hotel",
+"pytanie": "Q17",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"d865ef8947f0": {
+"ksiazka": "hotel",
+"pytanie": "Q17",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_opozn",
+"proba": false,
+"niejasna": false
+},
+"546e246db1b5": {
+"ksiazka": "hotel",
+"pytanie": "Q17",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": false,
+"niejasna": false
+},
+"c002af87b2d8": {
+"ksiazka": "hotel",
+"pytanie": "Q17",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": false,
+"niejasna": false
+},
+"d531062bdc9f": {
+"ksiazka": "hotel",
+"pytanie": "Q17",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": false,
+"niejasna": false
+},
+"8d3562b539ac": {
+"ksiazka": "hotel",
+"pytanie": "Q18",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": false,
+"niejasna": true
+},
+"9af454d725a7": {
+"ksiazka": "hotel",
+"pytanie": "Q18",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": true
+},
+"8209d6bd64a7": {
+"ksiazka": "hotel",
+"pytanie": "Q18",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": false,
+"niejasna": true
+},
+"b2a9f5c0ced1": {
+"ksiazka": "hotel",
+"pytanie": "Q18",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": true
+},
+"ee9ccc1424e3": {
+"ksiazka": "hotel",
+"pytanie": "Q18",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": true
+},
+"1fd7c939187a": {
+"ksiazka": "hotel",
+"pytanie": "Q18",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": true
+},
+"f1276ea9cd0f": {
+"ksiazka": "hotel",
+"pytanie": "Q18",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zamienione",
+"proba": false,
+"niejasna": true
+},
+"2f31c616044c": {
+"ksiazka": "hotel",
+"pytanie": "Q18",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": false,
+"niejasna": true
+},
+"1fef8cce40fb": {
+"ksiazka": "hotel",
+"pytanie": "Q18",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": false,
+"niejasna": true
+},
+"6da5a0b4d8d7": {
+"ksiazka": "hotel",
+"pytanie": "Q18",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_uwagi",
+"proba": false,
+"niejasna": true
+},
+"2bc75867bc58": {
+"ksiazka": "hotel",
+"pytanie": "Q18",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": false,
+"niejasna": true
+},
+"b629b5296c5a": {
+"ksiazka": "hotel",
+"pytanie": "Q18",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"2117b7d2cafc": {
+"ksiazka": "hotel",
+"pytanie": "Q18",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"6eec069556cd": {
+"ksiazka": "hotel",
+"pytanie": "Q18",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"0efdefecd115": {
+"ksiazka": "hotel",
+"pytanie": "Q18",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"6348e56b6488": {
+"ksiazka": "hotel",
+"pytanie": "Q18",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"7267300cfa28": {
+"ksiazka": "hotel",
+"pytanie": "Q19",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": true,
+"niejasna": false
+},
+"6b507dda319d": {
+"ksiazka": "hotel",
+"pytanie": "Q19",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": true,
+"niejasna": false
+},
+"d0fdcedec8c1": {
+"ksiazka": "hotel",
+"pytanie": "Q19",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": true,
+"niejasna": false
+},
+"27ecc90ca0e7": {
+"ksiazka": "hotel",
+"pytanie": "Q19",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": true,
+"niejasna": false
+},
+"51617e8e3b0c": {
+"ksiazka": "hotel",
+"pytanie": "Q19",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": true,
+"niejasna": false
+},
+"3b8da9124d7f": {
+"ksiazka": "hotel",
+"pytanie": "Q19",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": true,
+"niejasna": false
+},
+"861900cd818a": {
+"ksiazka": "hotel",
+"pytanie": "Q19",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_opozn",
+"proba": true,
+"niejasna": false
+},
+"03a25f1fe411": {
+"ksiazka": "hotel",
+"pytanie": "Q19",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": true,
+"niejasna": false
+},
+"412f6e9c7fbb": {
+"ksiazka": "hotel",
+"pytanie": "Q19",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": true,
+"niejasna": false
+},
+"473371c35571": {
+"ksiazka": "hotel",
+"pytanie": "Q19",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": true,
+"niejasna": false
+},
+"182e8a5b0ec1": {
+"ksiazka": "hotel",
+"pytanie": "Q25",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": true,
+"niejasna": false
+},
+"11f0fdedd95b": {
+"ksiazka": "hotel",
+"pytanie": "Q25",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": true,
+"niejasna": false
+},
+"a568970f7e3e": {
+"ksiazka": "hotel",
+"pytanie": "Q25",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": true,
+"niejasna": false
+},
+"cf5f9bffc471": {
+"ksiazka": "hotel",
+"pytanie": "Q25",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": true,
+"niejasna": false
+},
+"a63b17860e86": {
+"ksiazka": "hotel",
+"pytanie": "Q25",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": true,
+"niejasna": false
+},
+"c099e1870fea": {
+"ksiazka": "hotel",
+"pytanie": "Q25",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": true,
+"niejasna": false
+},
+"119fc559c6ad": {
+"ksiazka": "hotel",
+"pytanie": "Q25",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_opozn",
+"proba": true,
+"niejasna": false
+},
+"1bafc763218d": {
+"ksiazka": "hotel",
+"pytanie": "Q25",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": true,
+"niejasna": false
+},
+"de91a3b5b891": {
+"ksiazka": "hotel",
+"pytanie": "Q25",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": true,
+"niejasna": false
+},
+"3b84eabb3ab7": {
+"ksiazka": "hotel",
+"pytanie": "Q25",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": true,
+"niejasna": false
+},
+"60fa2f33885c": {
+"ksiazka": "hotel",
+"pytanie": "Q32",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": true,
+"niejasna": false
+},
+"0649bb45563d": {
+"ksiazka": "hotel",
+"pytanie": "Q32",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": true,
+"niejasna": false
+},
+"93ff0f1c67fd": {
+"ksiazka": "hotel",
+"pytanie": "Q32",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": true,
+"niejasna": false
+},
+"96110fd085d6": {
+"ksiazka": "hotel",
+"pytanie": "Q32",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": true,
+"niejasna": false
+},
+"d63119bb3547": {
+"ksiazka": "hotel",
+"pytanie": "Q32",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": true,
+"niejasna": false
+},
+"7c97b022a48e": {
+"ksiazka": "hotel",
+"pytanie": "Q32",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": true,
+"niejasna": false
+},
+"839f5cfdae78": {
+"ksiazka": "hotel",
+"pytanie": "Q32",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zamienione",
+"proba": true,
+"niejasna": false
+},
+"dd505c78d6a9": {
+"ksiazka": "hotel",
+"pytanie": "Q32",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": true,
+"niejasna": false
+},
+"aaf20f795999": {
+"ksiazka": "hotel",
+"pytanie": "Q32",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": true,
+"niejasna": false
+},
+"982da5e3be50": {
+"ksiazka": "hotel",
+"pytanie": "Q32",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_uwagi",
+"proba": true,
+"niejasna": false
+},
+"b00ef3937df6": {
+"ksiazka": "hotel",
+"pytanie": "Q32",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": true,
+"niejasna": false
+},
+"5f87566759d5": {
+"ksiazka": "hotel",
+"pytanie": "Q32",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zapisano",
+"proba": true,
+"niejasna": false
+},
+"be437595543b": {
+"ksiazka": "hotel",
+"pytanie": "Q32",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "mowi",
+"proba": true,
+"niejasna": false
+},
+"dfdb6a4c7b22": {
+"ksiazka": "hotel",
+"pytanie": "Q32",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zrodlo",
+"proba": true,
+"niejasna": false
+},
+"6861c1e9c220": {
+"ksiazka": "hotel",
+"pytanie": "Q32",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_daty",
+"proba": true,
+"niejasna": false
+},
+"c879f720f7e1": {
+"ksiazka": "hotel",
+"pytanie": "Q32",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_same",
+"proba": true,
+"niejasna": false
+},
+"dd2cfa59ea80": {
+"ksiazka": "hotel",
+"pytanie": "Q35",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": false,
+"niejasna": false
+},
+"dbe02a2484c9": {
+"ksiazka": "hotel",
+"pytanie": "Q35",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"76afb75702db": {
+"ksiazka": "hotel",
+"pytanie": "Q35",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"0ac5e5be35ac": {
+"ksiazka": "hotel",
+"pytanie": "Q35",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"4d6de442d2da": {
+"ksiazka": "hotel",
+"pytanie": "Q35",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"3e7839604d6b": {
+"ksiazka": "hotel",
+"pytanie": "Q35",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"790ca1988240": {
+"ksiazka": "hotel",
+"pytanie": "Q35",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_opozn",
+"proba": false,
+"niejasna": false
+},
+"7094f6fe9a24": {
+"ksiazka": "hotel",
+"pytanie": "Q35",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": false,
+"niejasna": false
+},
+"f3b8d038b80d": {
+"ksiazka": "hotel",
+"pytanie": "Q35",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": false,
+"niejasna": false
+},
+"ed1a18b41496": {
+"ksiazka": "hotel",
+"pytanie": "Q35",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": false,
+"niejasna": false
+},
+"922e594dd40a": {
+"ksiazka": "hotel",
+"pytanie": "Q37",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": false,
+"niejasna": false
+},
+"e595f348bb1d": {
+"ksiazka": "hotel",
+"pytanie": "Q37",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"2b638e496b77": {
+"ksiazka": "hotel",
+"pytanie": "Q37",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"f446607d7090": {
+"ksiazka": "hotel",
+"pytanie": "Q37",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"18a2f222f015": {
+"ksiazka": "hotel",
+"pytanie": "Q37",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"231bdf382251": {
+"ksiazka": "hotel",
+"pytanie": "Q37",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"36fcef9772fe": {
+"ksiazka": "hotel",
+"pytanie": "Q37",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_opozn",
+"proba": false,
+"niejasna": false
+},
+"939457b7120b": {
+"ksiazka": "hotel",
+"pytanie": "Q37",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": false,
+"niejasna": false
+},
+"2a751a027bc0": {
+"ksiazka": "hotel",
+"pytanie": "Q37",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": false,
+"niejasna": false
+},
+"43e8d659b81e": {
+"ksiazka": "hotel",
+"pytanie": "Q37",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": false,
+"niejasna": false
+},
+"7c2a5bca0036": {
+"ksiazka": "hotel",
+"pytanie": "Q39",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": false,
+"niejasna": false
+},
+"9472fb4946c4": {
+"ksiazka": "hotel",
+"pytanie": "Q39",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"e437462f0ab9": {
+"ksiazka": "hotel",
+"pytanie": "Q39",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"7161a717081c": {
+"ksiazka": "hotel",
+"pytanie": "Q39",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"14578e2c4f3a": {
+"ksiazka": "hotel",
+"pytanie": "Q39",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"9c37c3afce84": {
+"ksiazka": "hotel",
+"pytanie": "Q39",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"e0f79828e82b": {
+"ksiazka": "hotel",
+"pytanie": "Q39",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zamienione",
+"proba": false,
+"niejasna": false
+},
+"aae89e70696b": {
+"ksiazka": "hotel",
+"pytanie": "Q39",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": false,
+"niejasna": false
+},
+"194c8f921611": {
+"ksiazka": "hotel",
+"pytanie": "Q39",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": false,
+"niejasna": false
+},
+"77e30ede8ce1": {
+"ksiazka": "hotel",
+"pytanie": "Q39",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_uwagi",
+"proba": false,
+"niejasna": false
+},
+"ce9613124d2c": {
+"ksiazka": "hotel",
+"pytanie": "Q39",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": false,
+"niejasna": false
+},
+"82c798f85030": {
+"ksiazka": "hotel",
+"pytanie": "Q39",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"67d30b31e57d": {
+"ksiazka": "hotel",
+"pytanie": "Q39",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"82d51000588d": {
+"ksiazka": "hotel",
+"pytanie": "Q39",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"2adc933f18a9": {
+"ksiazka": "hotel",
+"pytanie": "Q39",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"4b5b035902b9": {
+"ksiazka": "hotel",
+"pytanie": "Q39",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"c96df5d18021": {
+"ksiazka": "hotel",
+"pytanie": "Q40",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": false,
+"niejasna": false
+},
+"779b9f069c89": {
+"ksiazka": "hotel",
+"pytanie": "Q40",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"da4a1b05d2ee": {
+"ksiazka": "hotel",
+"pytanie": "Q40",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"ab180591ed37": {
+"ksiazka": "hotel",
+"pytanie": "Q40",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"735eb73efe29": {
+"ksiazka": "hotel",
+"pytanie": "Q40",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"835d4c87f195": {
+"ksiazka": "hotel",
+"pytanie": "Q40",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"21b63fd2d8a1": {
+"ksiazka": "hotel",
+"pytanie": "Q40",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zamienione",
+"proba": false,
+"niejasna": false
+},
+"a3249e1a8832": {
+"ksiazka": "hotel",
+"pytanie": "Q40",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": false,
+"niejasna": false
+},
+"8dadf47338ac": {
+"ksiazka": "hotel",
+"pytanie": "Q40",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": false,
+"niejasna": false
+},
+"82643d0fca7f": {
+"ksiazka": "hotel",
+"pytanie": "Q40",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_uwagi",
+"proba": false,
+"niejasna": false
+},
+"edc0c710c7e1": {
+"ksiazka": "hotel",
+"pytanie": "Q40",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": false,
+"niejasna": false
+},
+"df723bd7c30a": {
+"ksiazka": "hotel",
+"pytanie": "Q40",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"250061257c31": {
+"ksiazka": "hotel",
+"pytanie": "Q40",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"063eaf847e1c": {
+"ksiazka": "hotel",
+"pytanie": "Q40",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"88c4986a74ab": {
+"ksiazka": "hotel",
+"pytanie": "Q40",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"cfe5e4dec259": {
+"ksiazka": "hotel",
+"pytanie": "Q40",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"eec586f2f7dc": {
+"ksiazka": "hotel",
+"pytanie": "Q43",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": true,
+"niejasna": false
+},
+"8b03888756db": {
+"ksiazka": "hotel",
+"pytanie": "Q43",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": true,
+"niejasna": false
+},
+"09b399710eaa": {
+"ksiazka": "hotel",
+"pytanie": "Q43",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": true,
+"niejasna": false
+},
+"d69a94a7ccc0": {
+"ksiazka": "hotel",
+"pytanie": "Q43",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": true,
+"niejasna": false
+},
+"989210f82deb": {
+"ksiazka": "hotel",
+"pytanie": "Q43",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": true,
+"niejasna": false
+},
+"47f0b41847e9": {
+"ksiazka": "hotel",
+"pytanie": "Q43",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": true,
+"niejasna": false
+},
+"4435054c4bd8": {
+"ksiazka": "hotel",
+"pytanie": "Q43",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zamienione",
+"proba": true,
+"niejasna": false
+},
+"95a4c540cec9": {
+"ksiazka": "hotel",
+"pytanie": "Q43",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": true,
+"niejasna": false
+},
+"4f9e66013838": {
+"ksiazka": "hotel",
+"pytanie": "Q43",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": true,
+"niejasna": false
+},
+"86b81655be82": {
+"ksiazka": "hotel",
+"pytanie": "Q43",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_uwagi",
+"proba": true,
+"niejasna": false
+},
+"3ccb7b0171ba": {
+"ksiazka": "hotel",
+"pytanie": "Q43",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": true,
+"niejasna": false
+},
+"f065956fa6e7": {
+"ksiazka": "hotel",
+"pytanie": "Q43",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zapisano",
+"proba": true,
+"niejasna": false
+},
+"ecc55f023e60": {
+"ksiazka": "hotel",
+"pytanie": "Q43",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "mowi",
+"proba": true,
+"niejasna": false
+},
+"c109b52873ff": {
+"ksiazka": "hotel",
+"pytanie": "Q43",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zrodlo",
+"proba": true,
+"niejasna": false
+},
+"60e4386ec113": {
+"ksiazka": "hotel",
+"pytanie": "Q43",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_daty",
+"proba": true,
+"niejasna": false
+},
+"204aacb87b8e": {
+"ksiazka": "hotel",
+"pytanie": "Q43",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_same",
+"proba": true,
+"niejasna": false
+},
+"4dab7dd6d24f": {
+"ksiazka": "hotel",
+"pytanie": "Q44",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": false,
+"niejasna": true
+},
+"b76e2eed6a7b": {
+"ksiazka": "hotel",
+"pytanie": "Q44",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": true
+},
+"b6633083f9fa": {
+"ksiazka": "hotel",
+"pytanie": "Q44",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": false,
+"niejasna": true
+},
+"f66dc32a3e7e": {
+"ksiazka": "hotel",
+"pytanie": "Q44",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": true
+},
+"2a97aad13d6b": {
+"ksiazka": "hotel",
+"pytanie": "Q44",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": true
+},
+"08d0242cf373": {
+"ksiazka": "hotel",
+"pytanie": "Q44",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": true
+},
+"3d4afdcba711": {
+"ksiazka": "hotel",
+"pytanie": "Q44",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zamienione",
+"proba": false,
+"niejasna": true
+},
+"2fc8291ecb6f": {
+"ksiazka": "hotel",
+"pytanie": "Q44",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": false,
+"niejasna": true
+},
+"57c73d6558a9": {
+"ksiazka": "hotel",
+"pytanie": "Q44",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": false,
+"niejasna": true
+},
+"5ca31000e3e2": {
+"ksiazka": "hotel",
+"pytanie": "Q44",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_uwagi",
+"proba": false,
+"niejasna": true
+},
+"7fc5b6a97731": {
+"ksiazka": "hotel",
+"pytanie": "Q44",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": false,
+"niejasna": true
+},
+"46b695471a01": {
+"ksiazka": "hotel",
+"pytanie": "Q44",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"45e834808f42": {
+"ksiazka": "hotel",
+"pytanie": "Q44",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"551fcb39f766": {
+"ksiazka": "hotel",
+"pytanie": "Q44",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"21feffc5193c": {
+"ksiazka": "hotel",
+"pytanie": "Q44",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"ef39cecea0b5": {
+"ksiazka": "hotel",
+"pytanie": "Q44",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"d60bee6cf963": {
+"ksiazka": "hotel",
+"pytanie": "Q45",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": false,
+"niejasna": false
+},
+"aa67f9c25792": {
+"ksiazka": "hotel",
+"pytanie": "Q45",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"2cbc68eff61a": {
+"ksiazka": "hotel",
+"pytanie": "Q45",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"7cbfc64bb7b3": {
+"ksiazka": "hotel",
+"pytanie": "Q45",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"60e021991c1f": {
+"ksiazka": "hotel",
+"pytanie": "Q45",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"051542caa92f": {
+"ksiazka": "hotel",
+"pytanie": "Q45",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"2469caceed9e": {
+"ksiazka": "hotel",
+"pytanie": "Q45",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zamienione",
+"proba": false,
+"niejasna": false
+},
+"232166c49aec": {
+"ksiazka": "hotel",
+"pytanie": "Q45",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": false,
+"niejasna": false
+},
+"b42dfb83f4d4": {
+"ksiazka": "hotel",
+"pytanie": "Q45",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": false,
+"niejasna": false
+},
+"0eb2663d601e": {
+"ksiazka": "hotel",
+"pytanie": "Q45",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_uwagi",
+"proba": false,
+"niejasna": false
+},
+"35b49702dd40": {
+"ksiazka": "hotel",
+"pytanie": "Q45",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": false,
+"niejasna": false
+},
+"376c7f6a9596": {
+"ksiazka": "hotel",
+"pytanie": "Q45",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"f2c51b41e069": {
+"ksiazka": "hotel",
+"pytanie": "Q45",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"43370b0e38e6": {
+"ksiazka": "hotel",
+"pytanie": "Q45",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"8a9c8d936542": {
+"ksiazka": "hotel",
+"pytanie": "Q45",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"6c33c44fef8f": {
+"ksiazka": "hotel",
+"pytanie": "Q45",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"c43dc32c03ab": {
+"ksiazka": "hotel",
+"pytanie": "Q46",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": true,
+"niejasna": true
+},
+"86268948dc1d": {
+"ksiazka": "hotel",
+"pytanie": "Q46",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": true,
+"niejasna": true
+},
+"c233126d416a": {
+"ksiazka": "hotel",
+"pytanie": "Q46",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": true,
+"niejasna": true
+},
+"baf8fc60a964": {
+"ksiazka": "hotel",
+"pytanie": "Q46",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": true,
+"niejasna": true
+},
+"b81ae0c10e60": {
+"ksiazka": "hotel",
+"pytanie": "Q46",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": true,
+"niejasna": true
+},
+"635d8d0b6103": {
+"ksiazka": "hotel",
+"pytanie": "Q46",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": true,
+"niejasna": true
+},
+"ae9ab0e75447": {
+"ksiazka": "hotel",
+"pytanie": "Q46",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zamienione",
+"proba": true,
+"niejasna": true
+},
+"a828abca9eac": {
+"ksiazka": "hotel",
+"pytanie": "Q46",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": true,
+"niejasna": true
+},
+"8759428743e9": {
+"ksiazka": "hotel",
+"pytanie": "Q46",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": true,
+"niejasna": true
+},
+"403792ca4c5e": {
+"ksiazka": "hotel",
+"pytanie": "Q46",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_uwagi",
+"proba": true,
+"niejasna": true
+},
+"da4ff1772927": {
+"ksiazka": "hotel",
+"pytanie": "Q46",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": true,
+"niejasna": true
+},
+"258635f57e97": {
+"ksiazka": "hotel",
+"pytanie": "Q46",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zapisano",
+"proba": true,
+"niejasna": false
+},
+"373e85f87bb4": {
+"ksiazka": "hotel",
+"pytanie": "Q46",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "mowi",
+"proba": true,
+"niejasna": false
+},
+"6db248f5b105": {
+"ksiazka": "hotel",
+"pytanie": "Q46",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zrodlo",
+"proba": true,
+"niejasna": false
+},
+"e316c62c7db5": {
+"ksiazka": "hotel",
+"pytanie": "Q46",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_daty",
+"proba": true,
+"niejasna": false
+},
+"82e2f3746440": {
+"ksiazka": "hotel",
+"pytanie": "Q46",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_same",
+"proba": true,
+"niejasna": false
+},
+"9a4be695d072": {
+"ksiazka": "hotel",
+"pytanie": "Q49",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": true,
+"niejasna": false
+},
+"115fe4bd702a": {
+"ksiazka": "hotel",
+"pytanie": "Q49",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": true,
+"niejasna": false
+},
+"1f04570ebe7c": {
+"ksiazka": "hotel",
+"pytanie": "Q49",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": true,
+"niejasna": false
+},
+"01e3d2fe4836": {
+"ksiazka": "hotel",
+"pytanie": "Q49",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": true,
+"niejasna": false
+},
+"184582de0ea7": {
+"ksiazka": "hotel",
+"pytanie": "Q49",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": true,
+"niejasna": false
+},
+"7d4cb5375b52": {
+"ksiazka": "hotel",
+"pytanie": "Q49",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": true,
+"niejasna": false
+},
+"c386b19316b8": {
+"ksiazka": "hotel",
+"pytanie": "Q49",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zamienione",
+"proba": true,
+"niejasna": false
+},
+"4adeeb1f9f28": {
+"ksiazka": "hotel",
+"pytanie": "Q49",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": true,
+"niejasna": false
+},
+"73a7c249a3db": {
+"ksiazka": "hotel",
+"pytanie": "Q49",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": true,
+"niejasna": false
+},
+"2606b0533b60": {
+"ksiazka": "hotel",
+"pytanie": "Q49",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_uwagi",
+"proba": true,
+"niejasna": false
+},
+"7fe693a3da38": {
+"ksiazka": "hotel",
+"pytanie": "Q49",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": true,
+"niejasna": false
+},
+"a91562cee112": {
+"ksiazka": "hotel",
+"pytanie": "Q49",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zapisano",
+"proba": true,
+"niejasna": false
+},
+"595ba717fe0a": {
+"ksiazka": "hotel",
+"pytanie": "Q49",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "mowi",
+"proba": true,
+"niejasna": false
+},
+"cb990a99b335": {
+"ksiazka": "hotel",
+"pytanie": "Q49",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zrodlo",
+"proba": true,
+"niejasna": false
+},
+"19c589227f52": {
+"ksiazka": "hotel",
+"pytanie": "Q49",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_daty",
+"proba": true,
+"niejasna": false
+},
+"af7f5f4fb728": {
+"ksiazka": "hotel",
+"pytanie": "Q49",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_same",
+"proba": true,
+"niejasna": false
+},
+"b8b84d6ecc18": {
+"ksiazka": "hotel",
+"pytanie": "Q53",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": false,
+"niejasna": false
+},
+"88403530516f": {
+"ksiazka": "hotel",
+"pytanie": "Q53",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"f2ccd1d57832": {
+"ksiazka": "hotel",
+"pytanie": "Q53",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"59f967f51aeb": {
+"ksiazka": "hotel",
+"pytanie": "Q53",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"d2dcd140a0c2": {
+"ksiazka": "hotel",
+"pytanie": "Q53",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"8a8944b5daa7": {
+"ksiazka": "hotel",
+"pytanie": "Q53",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"cb98818edf82": {
+"ksiazka": "hotel",
+"pytanie": "Q53",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zamienione",
+"proba": false,
+"niejasna": false
+},
+"2607ffc8ab4c": {
+"ksiazka": "hotel",
+"pytanie": "Q53",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": false,
+"niejasna": false
+},
+"f5565bfc3f36": {
+"ksiazka": "hotel",
+"pytanie": "Q53",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": false,
+"niejasna": false
+},
+"a69621843a8d": {
+"ksiazka": "hotel",
+"pytanie": "Q53",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_uwagi",
+"proba": false,
+"niejasna": false
+},
+"f62997c14a6a": {
+"ksiazka": "hotel",
+"pytanie": "Q53",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": false,
+"niejasna": false
+},
+"879a46bddd33": {
+"ksiazka": "hotel",
+"pytanie": "Q53",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"4827d4f7f344": {
+"ksiazka": "hotel",
+"pytanie": "Q53",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"290259a3c00f": {
+"ksiazka": "hotel",
+"pytanie": "Q53",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"58f196d02e52": {
+"ksiazka": "hotel",
+"pytanie": "Q53",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"6c675a7fb526": {
+"ksiazka": "hotel",
+"pytanie": "Q53",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"98951d94d851": {
+"ksiazka": "hotel",
+"pytanie": "Q54",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": false,
+"niejasna": false
+},
+"b1bd0d392a56": {
+"ksiazka": "hotel",
+"pytanie": "Q54",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"db6f42003009": {
+"ksiazka": "hotel",
+"pytanie": "Q54",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"335d26023596": {
+"ksiazka": "hotel",
+"pytanie": "Q54",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"7caecbe8e8c5": {
+"ksiazka": "hotel",
+"pytanie": "Q54",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"f6234f145d24": {
+"ksiazka": "hotel",
+"pytanie": "Q54",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"bdaf3bdc30aa": {
+"ksiazka": "hotel",
+"pytanie": "Q54",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zamienione",
+"proba": false,
+"niejasna": false
+},
+"edb546ec9901": {
+"ksiazka": "hotel",
+"pytanie": "Q54",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": false,
+"niejasna": false
+},
+"ff730e20eb46": {
+"ksiazka": "hotel",
+"pytanie": "Q54",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": false,
+"niejasna": false
+},
+"690dd050c0e1": {
+"ksiazka": "hotel",
+"pytanie": "Q54",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_uwagi",
+"proba": false,
+"niejasna": false
+},
+"079b89826e7b": {
+"ksiazka": "hotel",
+"pytanie": "Q54",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": false,
+"niejasna": false
+},
+"235e4a425e11": {
+"ksiazka": "hotel",
+"pytanie": "Q54",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"e67500074ed2": {
+"ksiazka": "hotel",
+"pytanie": "Q54",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"b30dd09b411c": {
+"ksiazka": "hotel",
+"pytanie": "Q54",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"8a615e29fe3c": {
+"ksiazka": "hotel",
+"pytanie": "Q54",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"d86b2a3ac7d9": {
+"ksiazka": "hotel",
+"pytanie": "Q54",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"841c896cbfc5": {
+"ksiazka": "hotel",
+"pytanie": "Q57",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": false,
+"niejasna": false
+},
+"7af4acf18d10": {
+"ksiazka": "hotel",
+"pytanie": "Q57",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"513abf28d93e": {
+"ksiazka": "hotel",
+"pytanie": "Q57",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"ad19a063edb8": {
+"ksiazka": "hotel",
+"pytanie": "Q57",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"7fe17225cb56": {
+"ksiazka": "hotel",
+"pytanie": "Q57",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"16f03ba19b1f": {
+"ksiazka": "hotel",
+"pytanie": "Q57",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"8775f5b4a435": {
+"ksiazka": "hotel",
+"pytanie": "Q57",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_opozn",
+"proba": false,
+"niejasna": false
+},
+"aacf31ded5fa": {
+"ksiazka": "hotel",
+"pytanie": "Q57",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": false,
+"niejasna": false
+},
+"e9a325174ce3": {
+"ksiazka": "hotel",
+"pytanie": "Q57",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": false,
+"niejasna": false
+},
+"2ccfb3ac6acb": {
+"ksiazka": "hotel",
+"pytanie": "Q57",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": false,
+"niejasna": false
+},
+"529251657df1": {
+"ksiazka": "hotel",
+"pytanie": "Q59",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": false,
+"niejasna": false
+},
+"518e6a00ab15": {
+"ksiazka": "hotel",
+"pytanie": "Q59",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"a1e59d2b6c9a": {
+"ksiazka": "hotel",
+"pytanie": "Q59",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"6d418930cd0e": {
+"ksiazka": "hotel",
+"pytanie": "Q59",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"fbbdf9e8507a": {
+"ksiazka": "hotel",
+"pytanie": "Q59",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"74c3cb6f2ffa": {
+"ksiazka": "hotel",
+"pytanie": "Q59",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"60b25023a95b": {
+"ksiazka": "hotel",
+"pytanie": "Q59",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_opozn",
+"proba": false,
+"niejasna": false
+},
+"86c704147a45": {
+"ksiazka": "hotel",
+"pytanie": "Q59",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": false,
+"niejasna": false
+},
+"9751e2a1ae4e": {
+"ksiazka": "hotel",
+"pytanie": "Q59",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": false,
+"niejasna": false
+},
+"72c29295d4fa": {
+"ksiazka": "hotel",
+"pytanie": "Q59",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": false,
+"niejasna": false
+},
+"e7360c05cf99": {
+"ksiazka": "press",
+"pytanie": "Q03",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": false,
+"niejasna": false
+},
+"108803a48ecb": {
+"ksiazka": "press",
+"pytanie": "Q03",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"0dc2d2ca14ce": {
+"ksiazka": "press",
+"pytanie": "Q03",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"905a6442ec60": {
+"ksiazka": "press",
+"pytanie": "Q03",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"c2aed8daeb85": {
+"ksiazka": "press",
+"pytanie": "Q03",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"eccef08f5c94": {
+"ksiazka": "press",
+"pytanie": "Q03",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"ab28f27e8ab6": {
+"ksiazka": "press",
+"pytanie": "Q03",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_opozn",
+"proba": false,
+"niejasna": false
+},
+"21ebd48e551d": {
+"ksiazka": "press",
+"pytanie": "Q03",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": false,
+"niejasna": false
+},
+"4c6ad203e4f0": {
+"ksiazka": "press",
+"pytanie": "Q03",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": false,
+"niejasna": false
+},
+"3c1bcf7195d4": {
+"ksiazka": "press",
+"pytanie": "Q03",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": false,
+"niejasna": false
+},
+"de1bdd81ad33": {
+"ksiazka": "press",
+"pytanie": "Q04",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": true,
+"niejasna": false
+},
+"ac243a1a88c5": {
+"ksiazka": "press",
+"pytanie": "Q04",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": true,
+"niejasna": false
+},
+"f8a322485d26": {
+"ksiazka": "press",
+"pytanie": "Q04",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": true,
+"niejasna": false
+},
+"00f26ca6a72c": {
+"ksiazka": "press",
+"pytanie": "Q04",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": true,
+"niejasna": false
+},
+"8cb62eee10d8": {
+"ksiazka": "press",
+"pytanie": "Q04",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": true,
+"niejasna": false
+},
+"bd4b73d8e2ce": {
+"ksiazka": "press",
+"pytanie": "Q04",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": true,
+"niejasna": false
+},
+"a82677ea49ab": {
+"ksiazka": "press",
+"pytanie": "Q04",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zamienione",
+"proba": true,
+"niejasna": false
+},
+"c71d0b1a2b16": {
+"ksiazka": "press",
+"pytanie": "Q04",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": true,
+"niejasna": false
+},
+"08a8f24b6d91": {
+"ksiazka": "press",
+"pytanie": "Q04",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": true,
+"niejasna": false
+},
+"b98dcb9803fe": {
+"ksiazka": "press",
+"pytanie": "Q04",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_uwagi",
+"proba": true,
+"niejasna": false
+},
+"6a76cf630b69": {
+"ksiazka": "press",
+"pytanie": "Q04",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": true,
+"niejasna": false
+},
+"124f2521cb20": {
+"ksiazka": "press",
+"pytanie": "Q04",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zapisano",
+"proba": true,
+"niejasna": false
+},
+"743db5ee76e7": {
+"ksiazka": "press",
+"pytanie": "Q04",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "mowi",
+"proba": true,
+"niejasna": false
+},
+"86bf7f77eb8c": {
+"ksiazka": "press",
+"pytanie": "Q04",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zrodlo",
+"proba": true,
+"niejasna": false
+},
+"db2d4f9fc3e3": {
+"ksiazka": "press",
+"pytanie": "Q04",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_daty",
+"proba": true,
+"niejasna": false
+},
+"ba85dcac5e9f": {
+"ksiazka": "press",
+"pytanie": "Q04",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_same",
+"proba": true,
+"niejasna": false
+},
+"307ddde56cfc": {
+"ksiazka": "press",
+"pytanie": "Q05",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": true,
+"niejasna": false
+},
+"0fc23d60af98": {
+"ksiazka": "press",
+"pytanie": "Q05",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": true,
+"niejasna": false
+},
+"63a0102e5f23": {
+"ksiazka": "press",
+"pytanie": "Q05",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": true,
+"niejasna": false
+},
+"f16c9c845ebc": {
+"ksiazka": "press",
+"pytanie": "Q05",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": true,
+"niejasna": false
+},
+"3d3776733cbd": {
+"ksiazka": "press",
+"pytanie": "Q05",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": true,
+"niejasna": false
+},
+"19ddb889de05": {
+"ksiazka": "press",
+"pytanie": "Q05",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": true,
+"niejasna": false
+},
+"038994fdd413": {
+"ksiazka": "press",
+"pytanie": "Q05",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_opozn",
+"proba": true,
+"niejasna": false
+},
+"1d9f22d193ab": {
+"ksiazka": "press",
+"pytanie": "Q05",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": true,
+"niejasna": false
+},
+"b9d75a95dc4b": {
+"ksiazka": "press",
+"pytanie": "Q05",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": true,
+"niejasna": false
+},
+"9886d54db918": {
+"ksiazka": "press",
+"pytanie": "Q05",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": true,
+"niejasna": false
+},
+"54bb5ea12bdb": {
+"ksiazka": "press",
+"pytanie": "Q06",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": false,
+"niejasna": false
+},
+"0df7c7fc9f86": {
+"ksiazka": "press",
+"pytanie": "Q06",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"cff676df557b": {
+"ksiazka": "press",
+"pytanie": "Q06",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"86af62da5779": {
+"ksiazka": "press",
+"pytanie": "Q06",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"e9aa05056b95": {
+"ksiazka": "press",
+"pytanie": "Q06",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"059ea44f27ae": {
+"ksiazka": "press",
+"pytanie": "Q06",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"00e5f388c99b": {
+"ksiazka": "press",
+"pytanie": "Q06",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_opozn",
+"proba": false,
+"niejasna": false
+},
+"2e68d97a2869": {
+"ksiazka": "press",
+"pytanie": "Q06",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": false,
+"niejasna": false
+},
+"1c6325ebd9e8": {
+"ksiazka": "press",
+"pytanie": "Q06",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": false,
+"niejasna": false
+},
+"6ae1bec235d0": {
+"ksiazka": "press",
+"pytanie": "Q06",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": false,
+"niejasna": false
+},
+"b3e65be35c0f": {
+"ksiazka": "press",
+"pytanie": "Q08",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": false,
+"niejasna": false
+},
+"91f68deae063": {
+"ksiazka": "press",
+"pytanie": "Q08",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"cc6ad5a42cad": {
+"ksiazka": "press",
+"pytanie": "Q08",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"553474e3a1f4": {
+"ksiazka": "press",
+"pytanie": "Q08",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"b6b9f1c2d34c": {
+"ksiazka": "press",
+"pytanie": "Q08",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"4b5075367579": {
+"ksiazka": "press",
+"pytanie": "Q08",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"f435b5408d15": {
+"ksiazka": "press",
+"pytanie": "Q08",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zamienione",
+"proba": false,
+"niejasna": false
+},
+"b9670281836c": {
+"ksiazka": "press",
+"pytanie": "Q08",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": false,
+"niejasna": false
+},
+"0a04d953d6d9": {
+"ksiazka": "press",
+"pytanie": "Q08",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": false,
+"niejasna": false
+},
+"62689f52f71e": {
+"ksiazka": "press",
+"pytanie": "Q08",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_uwagi",
+"proba": false,
+"niejasna": false
+},
+"5dfbee77c708": {
+"ksiazka": "press",
+"pytanie": "Q08",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": false,
+"niejasna": false
+},
+"65c0f8fda07e": {
+"ksiazka": "press",
+"pytanie": "Q08",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"c94f2a33d925": {
+"ksiazka": "press",
+"pytanie": "Q08",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"8d373f7b8bd1": {
+"ksiazka": "press",
+"pytanie": "Q08",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"1f5e6c1d994f": {
+"ksiazka": "press",
+"pytanie": "Q08",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"9d179db1e2ab": {
+"ksiazka": "press",
+"pytanie": "Q08",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"a3203d5ced6e": {
+"ksiazka": "press",
+"pytanie": "Q10",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": true,
+"niejasna": false
+},
+"cb2aa5d3beda": {
+"ksiazka": "press",
+"pytanie": "Q10",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": true,
+"niejasna": false
+},
+"5cef8c315f4c": {
+"ksiazka": "press",
+"pytanie": "Q10",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": true,
+"niejasna": false
+},
+"4a6d454cc0fc": {
+"ksiazka": "press",
+"pytanie": "Q10",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": true,
+"niejasna": false
+},
+"1d83698e144e": {
+"ksiazka": "press",
+"pytanie": "Q10",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": true,
+"niejasna": false
+},
+"d282ebf26993": {
+"ksiazka": "press",
+"pytanie": "Q10",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": true,
+"niejasna": false
+},
+"4b82e07cb9b7": {
+"ksiazka": "press",
+"pytanie": "Q10",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_opozn",
+"proba": true,
+"niejasna": false
+},
+"f9069909dd30": {
+"ksiazka": "press",
+"pytanie": "Q10",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": true,
+"niejasna": false
+},
+"44ebdd7a9754": {
+"ksiazka": "press",
+"pytanie": "Q10",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": true,
+"niejasna": false
+},
+"2227fb6f6e4a": {
+"ksiazka": "press",
+"pytanie": "Q10",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": true,
+"niejasna": false
+},
+"8601ede96fa6": {
+"ksiazka": "press",
+"pytanie": "Q11",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": false,
+"niejasna": false
+},
+"87fc21538022": {
+"ksiazka": "press",
+"pytanie": "Q11",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"03851d618b68": {
+"ksiazka": "press",
+"pytanie": "Q11",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"f25d2937f947": {
+"ksiazka": "press",
+"pytanie": "Q11",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"72755ca80962": {
+"ksiazka": "press",
+"pytanie": "Q11",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"deab3404887d": {
+"ksiazka": "press",
+"pytanie": "Q11",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"5b3e328fc4e4": {
+"ksiazka": "press",
+"pytanie": "Q11",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_opozn",
+"proba": false,
+"niejasna": false
+},
+"ce98add30a12": {
+"ksiazka": "press",
+"pytanie": "Q11",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": false,
+"niejasna": false
+},
+"aa7023d9966c": {
+"ksiazka": "press",
+"pytanie": "Q11",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": false,
+"niejasna": false
+},
+"c3980dc2f1e9": {
+"ksiazka": "press",
+"pytanie": "Q11",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": false,
+"niejasna": false
+},
+"1ca081282ea9": {
+"ksiazka": "press",
+"pytanie": "Q12",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": true,
+"niejasna": false
+},
+"c99c55ab9f47": {
+"ksiazka": "press",
+"pytanie": "Q12",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": true,
+"niejasna": false
+},
+"6cb4cdd57c54": {
+"ksiazka": "press",
+"pytanie": "Q12",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": true,
+"niejasna": false
+},
+"b1fb27d5df9f": {
+"ksiazka": "press",
+"pytanie": "Q12",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": true,
+"niejasna": false
+},
+"c429b61bdf02": {
+"ksiazka": "press",
+"pytanie": "Q12",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": true,
+"niejasna": false
+},
+"578dcc33e675": {
+"ksiazka": "press",
+"pytanie": "Q12",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": true,
+"niejasna": false
+},
+"fbd0e4d6688f": {
+"ksiazka": "press",
+"pytanie": "Q12",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_opozn",
+"proba": true,
+"niejasna": false
+},
+"5f591fa55ee9": {
+"ksiazka": "press",
+"pytanie": "Q12",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": true,
+"niejasna": false
+},
+"e33675a70303": {
+"ksiazka": "press",
+"pytanie": "Q12",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": true,
+"niejasna": false
+},
+"fe485830c54a": {
+"ksiazka": "press",
+"pytanie": "Q12",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": true,
+"niejasna": false
+},
+"8733f597a85f": {
+"ksiazka": "press",
+"pytanie": "Q18",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": false,
+"niejasna": false
+},
+"fe39b9b0a48c": {
+"ksiazka": "press",
+"pytanie": "Q18",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"b5375a73f262": {
+"ksiazka": "press",
+"pytanie": "Q18",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"74e68a05ded1": {
+"ksiazka": "press",
+"pytanie": "Q18",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"ca7584f14aed": {
+"ksiazka": "press",
+"pytanie": "Q18",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"1f8531f8b4bc": {
+"ksiazka": "press",
+"pytanie": "Q18",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"84722c1f114e": {
+"ksiazka": "press",
+"pytanie": "Q18",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": false,
+"niejasna": false
+},
+"5d7d5c27e8b6": {
+"ksiazka": "press",
+"pytanie": "Q18",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": false,
+"niejasna": false
+},
+"a46fc4429e99": {
+"ksiazka": "press",
+"pytanie": "Q18",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": false,
+"niejasna": false
+},
+"7da38a886f06": {
+"ksiazka": "press",
+"pytanie": "Q19",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": false,
+"niejasna": false
+},
+"850c5ccdf9d5": {
+"ksiazka": "press",
+"pytanie": "Q19",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"3dda56356b9a": {
+"ksiazka": "press",
+"pytanie": "Q19",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"447dd943588c": {
+"ksiazka": "press",
+"pytanie": "Q19",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"2d63ad40fb5c": {
+"ksiazka": "press",
+"pytanie": "Q19",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"a27db1877896": {
+"ksiazka": "press",
+"pytanie": "Q19",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"e35cf1875458": {
+"ksiazka": "press",
+"pytanie": "Q19",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_opozn",
+"proba": false,
+"niejasna": false
+},
+"ff7ba50c16dc": {
+"ksiazka": "press",
+"pytanie": "Q19",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": false,
+"niejasna": false
+},
+"358099a53d17": {
+"ksiazka": "press",
+"pytanie": "Q19",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": false,
+"niejasna": false
+},
+"801a4dcacc43": {
+"ksiazka": "press",
+"pytanie": "Q19",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": false,
+"niejasna": false
+},
+"30e6d8c86cbc": {
+"ksiazka": "press",
+"pytanie": "Q21",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": false,
+"niejasna": false
+},
+"be954bff8f6c": {
+"ksiazka": "press",
+"pytanie": "Q21",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"89a68c5794b9": {
+"ksiazka": "press",
+"pytanie": "Q21",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"914ed5a8428d": {
+"ksiazka": "press",
+"pytanie": "Q21",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"a9170144d590": {
+"ksiazka": "press",
+"pytanie": "Q21",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"4beb68bffcca": {
+"ksiazka": "press",
+"pytanie": "Q21",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"ee1df913e6e3": {
+"ksiazka": "press",
+"pytanie": "Q21",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zamienione",
+"proba": false,
+"niejasna": false
+},
+"d42f1093870b": {
+"ksiazka": "press",
+"pytanie": "Q21",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": false,
+"niejasna": false
+},
+"4e6346f59f4d": {
+"ksiazka": "press",
+"pytanie": "Q21",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": false,
+"niejasna": false
+},
+"26b452e7eebf": {
+"ksiazka": "press",
+"pytanie": "Q21",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_uwagi",
+"proba": false,
+"niejasna": false
+},
+"367581ceee81": {
+"ksiazka": "press",
+"pytanie": "Q21",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": false,
+"niejasna": false
+},
+"d25522c1c8fb": {
+"ksiazka": "press",
+"pytanie": "Q21",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"487afa8cba68": {
+"ksiazka": "press",
+"pytanie": "Q21",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"7e3d7797d4c1": {
+"ksiazka": "press",
+"pytanie": "Q21",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"7531407057b8": {
+"ksiazka": "press",
+"pytanie": "Q21",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"a7bcbf8fb52c": {
+"ksiazka": "press",
+"pytanie": "Q21",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"57f13a897b6b": {
+"ksiazka": "press",
+"pytanie": "Q22",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": false,
+"niejasna": false
+},
+"a352c023f3ec": {
+"ksiazka": "press",
+"pytanie": "Q22",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"4ab27957b74d": {
+"ksiazka": "press",
+"pytanie": "Q22",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"e3667c1341ea": {
+"ksiazka": "press",
+"pytanie": "Q22",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"3bc01adfac2f": {
+"ksiazka": "press",
+"pytanie": "Q22",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"ce4222852296": {
+"ksiazka": "press",
+"pytanie": "Q22",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"b44a5b0d3cde": {
+"ksiazka": "press",
+"pytanie": "Q22",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_opozn",
+"proba": false,
+"niejasna": false
+},
+"e6b91ea7d23f": {
+"ksiazka": "press",
+"pytanie": "Q22",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": false,
+"niejasna": false
+},
+"c1b76a84a468": {
+"ksiazka": "press",
+"pytanie": "Q22",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": false,
+"niejasna": false
+},
+"211161ea88e5": {
+"ksiazka": "press",
+"pytanie": "Q22",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": false,
+"niejasna": false
+},
+"a08d8e6166ec": {
+"ksiazka": "press",
+"pytanie": "Q23",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": false,
+"niejasna": false
+},
+"bde147deb9a2": {
+"ksiazka": "press",
+"pytanie": "Q23",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"3198ce260ce1": {
+"ksiazka": "press",
+"pytanie": "Q23",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"5fb6c05b6126": {
+"ksiazka": "press",
+"pytanie": "Q23",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"4445178e0f29": {
+"ksiazka": "press",
+"pytanie": "Q23",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"cdd4ebc22116": {
+"ksiazka": "press",
+"pytanie": "Q23",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"89102f614bbd": {
+"ksiazka": "press",
+"pytanie": "Q23",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_opozn",
+"proba": false,
+"niejasna": false
+},
+"01f483751b18": {
+"ksiazka": "press",
+"pytanie": "Q23",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": false,
+"niejasna": false
+},
+"e57392351a8d": {
+"ksiazka": "press",
+"pytanie": "Q23",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": false,
+"niejasna": false
+},
+"19639bd850a5": {
+"ksiazka": "press",
+"pytanie": "Q23",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": false,
+"niejasna": false
+},
+"4028d8f4c327": {
+"ksiazka": "press",
+"pytanie": "Q26",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": true,
+"niejasna": false
+},
+"bc500ae6d498": {
+"ksiazka": "press",
+"pytanie": "Q26",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": true,
+"niejasna": false
+},
+"76ca7ad37850": {
+"ksiazka": "press",
+"pytanie": "Q26",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": true,
+"niejasna": false
+},
+"27844d4b21e0": {
+"ksiazka": "press",
+"pytanie": "Q26",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": true,
+"niejasna": false
+},
+"932fab7d2041": {
+"ksiazka": "press",
+"pytanie": "Q26",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": true,
+"niejasna": false
+},
+"d5ff5b82091f": {
+"ksiazka": "press",
+"pytanie": "Q26",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": true,
+"niejasna": false
+},
+"fbafa744e71d": {
+"ksiazka": "press",
+"pytanie": "Q26",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zamienione",
+"proba": true,
+"niejasna": false
+},
+"5fa7f26e1562": {
+"ksiazka": "press",
+"pytanie": "Q26",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": true,
+"niejasna": false
+},
+"e57a5edec7f2": {
+"ksiazka": "press",
+"pytanie": "Q26",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": true,
+"niejasna": false
+},
+"3176baf28056": {
+"ksiazka": "press",
+"pytanie": "Q26",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_uwagi",
+"proba": true,
+"niejasna": false
+},
+"1a30663a2b1f": {
+"ksiazka": "press",
+"pytanie": "Q26",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": true,
+"niejasna": false
+},
+"ca30d7442a69": {
+"ksiazka": "press",
+"pytanie": "Q26",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zapisano",
+"proba": true,
+"niejasna": false
+},
+"9473f707b367": {
+"ksiazka": "press",
+"pytanie": "Q26",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "mowi",
+"proba": true,
+"niejasna": false
+},
+"9d01b6b8c7ff": {
+"ksiazka": "press",
+"pytanie": "Q26",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zrodlo",
+"proba": true,
+"niejasna": false
+},
+"0dfe1289c4ec": {
+"ksiazka": "press",
+"pytanie": "Q26",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_daty",
+"proba": true,
+"niejasna": false
+},
+"2023ffac0479": {
+"ksiazka": "press",
+"pytanie": "Q26",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_same",
+"proba": true,
+"niejasna": false
+},
+"5a4414c67e41": {
+"ksiazka": "press",
+"pytanie": "Q27",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": true,
+"niejasna": false
+},
+"8e09d9ac81e8": {
+"ksiazka": "press",
+"pytanie": "Q27",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": true,
+"niejasna": false
+},
+"fd2bf6615560": {
+"ksiazka": "press",
+"pytanie": "Q27",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": true,
+"niejasna": false
+},
+"89683b643bf9": {
+"ksiazka": "press",
+"pytanie": "Q27",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": true,
+"niejasna": false
+},
+"35fdae38bf19": {
+"ksiazka": "press",
+"pytanie": "Q27",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": true,
+"niejasna": false
+},
+"65dfbda2c70a": {
+"ksiazka": "press",
+"pytanie": "Q27",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": true,
+"niejasna": false
+},
+"e04e88afc2dd": {
+"ksiazka": "press",
+"pytanie": "Q27",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zamienione",
+"proba": true,
+"niejasna": false
+},
+"22ffc85b5e6b": {
+"ksiazka": "press",
+"pytanie": "Q27",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": true,
+"niejasna": false
+},
+"978d8b77eca2": {
+"ksiazka": "press",
+"pytanie": "Q27",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": true,
+"niejasna": false
+},
+"3efc36e86f62": {
+"ksiazka": "press",
+"pytanie": "Q27",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_uwagi",
+"proba": true,
+"niejasna": false
+},
+"d4fa813ceb8b": {
+"ksiazka": "press",
+"pytanie": "Q27",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": true,
+"niejasna": false
+},
+"49daa9aca6fa": {
+"ksiazka": "press",
+"pytanie": "Q27",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zapisano",
+"proba": true,
+"niejasna": false
+},
+"a9d3108ebfbf": {
+"ksiazka": "press",
+"pytanie": "Q27",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "mowi",
+"proba": true,
+"niejasna": false
+},
+"737ae11153a1": {
+"ksiazka": "press",
+"pytanie": "Q27",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zrodlo",
+"proba": true,
+"niejasna": false
+},
+"b2f02d048d71": {
+"ksiazka": "press",
+"pytanie": "Q27",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_daty",
+"proba": true,
+"niejasna": false
+},
+"44770853047e": {
+"ksiazka": "press",
+"pytanie": "Q27",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_same",
+"proba": true,
+"niejasna": false
+},
+"a138dd290d10": {
+"ksiazka": "press",
+"pytanie": "Q28",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": false,
+"niejasna": false
+},
+"45d24b621dbf": {
+"ksiazka": "press",
+"pytanie": "Q28",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"05d55fee82c1": {
+"ksiazka": "press",
+"pytanie": "Q28",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"315fb241f3cf": {
+"ksiazka": "press",
+"pytanie": "Q28",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"80f52f6eda2c": {
+"ksiazka": "press",
+"pytanie": "Q28",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"f78e2da34314": {
+"ksiazka": "press",
+"pytanie": "Q28",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"f666400d06c6": {
+"ksiazka": "press",
+"pytanie": "Q28",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_opozn",
+"proba": false,
+"niejasna": false
+},
+"dc0c77f740f7": {
+"ksiazka": "press",
+"pytanie": "Q28",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": false,
+"niejasna": false
+},
+"895d3b0b9b94": {
+"ksiazka": "press",
+"pytanie": "Q28",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": false,
+"niejasna": false
+},
+"7965fcb3fb2c": {
+"ksiazka": "press",
+"pytanie": "Q28",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": false,
+"niejasna": false
+},
+"5c4f8f8b93f4": {
+"ksiazka": "press",
+"pytanie": "Q29",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": false,
+"niejasna": false
+},
+"a3e26ffd4116": {
+"ksiazka": "press",
+"pytanie": "Q29",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"967636441aa4": {
+"ksiazka": "press",
+"pytanie": "Q29",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"505a2a465fd9": {
+"ksiazka": "press",
+"pytanie": "Q29",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"835268388d4d": {
+"ksiazka": "press",
+"pytanie": "Q29",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"d1602280de4a": {
+"ksiazka": "press",
+"pytanie": "Q29",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"bb83d0f532c1": {
+"ksiazka": "press",
+"pytanie": "Q29",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zamienione",
+"proba": false,
+"niejasna": false
+},
+"1f09406934db": {
+"ksiazka": "press",
+"pytanie": "Q29",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": false,
+"niejasna": false
+},
+"ec7c1bd9213e": {
+"ksiazka": "press",
+"pytanie": "Q29",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": false,
+"niejasna": false
+},
+"bf71907f25fa": {
+"ksiazka": "press",
+"pytanie": "Q29",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_uwagi",
+"proba": false,
+"niejasna": false
+},
+"6e4f8537d16f": {
+"ksiazka": "press",
+"pytanie": "Q29",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": false,
+"niejasna": false
+},
+"b3adf0158f16": {
+"ksiazka": "press",
+"pytanie": "Q29",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"24bf4492e89c": {
+"ksiazka": "press",
+"pytanie": "Q29",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"bfd35bab84f5": {
+"ksiazka": "press",
+"pytanie": "Q29",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"725cb2e58fd6": {
+"ksiazka": "press",
+"pytanie": "Q29",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"b3033d266eec": {
+"ksiazka": "press",
+"pytanie": "Q29",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"bdf34bc59af7": {
+"ksiazka": "press",
+"pytanie": "Q30",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": false,
+"niejasna": false
+},
+"9672622ac51a": {
+"ksiazka": "press",
+"pytanie": "Q30",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"f9bf48ab105b": {
+"ksiazka": "press",
+"pytanie": "Q30",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"32dbd89d2387": {
+"ksiazka": "press",
+"pytanie": "Q30",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"6f671c7eb1bc": {
+"ksiazka": "press",
+"pytanie": "Q30",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"91bf51f4f334": {
+"ksiazka": "press",
+"pytanie": "Q30",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"a34724f85956": {
+"ksiazka": "press",
+"pytanie": "Q30",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zamienione",
+"proba": false,
+"niejasna": false
+},
+"fe827abb6d00": {
+"ksiazka": "press",
+"pytanie": "Q30",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": false,
+"niejasna": false
+},
+"f100c1bcd59c": {
+"ksiazka": "press",
+"pytanie": "Q30",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": false,
+"niejasna": false
+},
+"c0246502132d": {
+"ksiazka": "press",
+"pytanie": "Q30",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_uwagi",
+"proba": false,
+"niejasna": false
+},
+"f5e8cedaad69": {
+"ksiazka": "press",
+"pytanie": "Q30",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": false,
+"niejasna": false
+},
+"0ea5fa686135": {
+"ksiazka": "press",
+"pytanie": "Q30",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"70b556c6679a": {
+"ksiazka": "press",
+"pytanie": "Q30",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"e7ee5ba76289": {
+"ksiazka": "press",
+"pytanie": "Q30",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"6e37a89b9387": {
+"ksiazka": "press",
+"pytanie": "Q30",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"490f0a62cb93": {
+"ksiazka": "press",
+"pytanie": "Q30",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"4308c4a7e46e": {
+"ksiazka": "press",
+"pytanie": "Q31",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": false,
+"niejasna": false
+},
+"41883c4f20d2": {
+"ksiazka": "press",
+"pytanie": "Q31",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"fba5b9341272": {
+"ksiazka": "press",
+"pytanie": "Q31",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"b797134d5d6f": {
+"ksiazka": "press",
+"pytanie": "Q31",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"a09ad481d087": {
+"ksiazka": "press",
+"pytanie": "Q31",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"fd0bc4e6df65": {
+"ksiazka": "press",
+"pytanie": "Q31",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"fc067e274614": {
+"ksiazka": "press",
+"pytanie": "Q31",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_opozn",
+"proba": false,
+"niejasna": false
+},
+"8cc22cb54f35": {
+"ksiazka": "press",
+"pytanie": "Q31",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": false,
+"niejasna": false
+},
+"a7d7cb5cabad": {
+"ksiazka": "press",
+"pytanie": "Q31",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": false,
+"niejasna": false
+},
+"7803ee736e47": {
+"ksiazka": "press",
+"pytanie": "Q31",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": false,
+"niejasna": false
+},
+"6c9bf88523c4": {
+"ksiazka": "press",
+"pytanie": "Q33",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": true,
+"niejasna": false
+},
+"050b69592b76": {
+"ksiazka": "press",
+"pytanie": "Q33",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": true,
+"niejasna": false
+},
+"30440e4f133c": {
+"ksiazka": "press",
+"pytanie": "Q33",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": true,
+"niejasna": false
+},
+"688933548b92": {
+"ksiazka": "press",
+"pytanie": "Q33",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": true,
+"niejasna": false
+},
+"8aa162f7ecc3": {
+"ksiazka": "press",
+"pytanie": "Q33",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": true,
+"niejasna": false
+},
+"4fb9962e9e55": {
+"ksiazka": "press",
+"pytanie": "Q33",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": true,
+"niejasna": false
+},
+"5770ed8cbce2": {
+"ksiazka": "press",
+"pytanie": "Q33",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zamienione",
+"proba": true,
+"niejasna": false
+},
+"48475ee07c2d": {
+"ksiazka": "press",
+"pytanie": "Q33",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": true,
+"niejasna": false
+},
+"99231d6a8432": {
+"ksiazka": "press",
+"pytanie": "Q33",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": true,
+"niejasna": false
+},
+"134eb5210272": {
+"ksiazka": "press",
+"pytanie": "Q33",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_uwagi",
+"proba": true,
+"niejasna": false
+},
+"41cf6e82ca79": {
+"ksiazka": "press",
+"pytanie": "Q33",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": true,
+"niejasna": false
+},
+"7e8b912bd03d": {
+"ksiazka": "press",
+"pytanie": "Q33",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zapisano",
+"proba": true,
+"niejasna": false
+},
+"6f3cf103b8ff": {
+"ksiazka": "press",
+"pytanie": "Q33",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "mowi",
+"proba": true,
+"niejasna": false
+},
+"7a9c59175d73": {
+"ksiazka": "press",
+"pytanie": "Q33",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zrodlo",
+"proba": true,
+"niejasna": false
+},
+"104e4260836a": {
+"ksiazka": "press",
+"pytanie": "Q33",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_daty",
+"proba": true,
+"niejasna": false
+},
+"8d96476e77cb": {
+"ksiazka": "press",
+"pytanie": "Q33",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_same",
+"proba": true,
+"niejasna": false
+},
+"b0dc90be75d4": {
+"ksiazka": "press",
+"pytanie": "Q36",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": false,
+"niejasna": false
+},
+"45c32e955f1c": {
+"ksiazka": "press",
+"pytanie": "Q36",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"5eebc991b09d": {
+"ksiazka": "press",
+"pytanie": "Q36",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"80a3c5c315b7": {
+"ksiazka": "press",
+"pytanie": "Q36",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"a68495138948": {
+"ksiazka": "press",
+"pytanie": "Q36",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"74785cf82c0f": {
+"ksiazka": "press",
+"pytanie": "Q36",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"081a271333cf": {
+"ksiazka": "press",
+"pytanie": "Q36",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_opozn",
+"proba": false,
+"niejasna": false
+},
+"d0fb9279b9bf": {
+"ksiazka": "press",
+"pytanie": "Q36",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": false,
+"niejasna": false
+},
+"3b3fa2a792d2": {
+"ksiazka": "press",
+"pytanie": "Q36",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": false,
+"niejasna": false
+},
+"274fe0f58043": {
+"ksiazka": "press",
+"pytanie": "Q36",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": false,
+"niejasna": false
+},
+"592ccc7f0ab1": {
+"ksiazka": "press",
+"pytanie": "Q37",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": true,
+"niejasna": false
+},
+"a1491223d75e": {
+"ksiazka": "press",
+"pytanie": "Q37",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": true,
+"niejasna": false
+},
+"711f4ddf3d35": {
+"ksiazka": "press",
+"pytanie": "Q37",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": true,
+"niejasna": false
+},
+"0fc3f151b544": {
+"ksiazka": "press",
+"pytanie": "Q37",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": true,
+"niejasna": false
+},
+"d9f2963f5277": {
+"ksiazka": "press",
+"pytanie": "Q37",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": true,
+"niejasna": false
+},
+"271c99b918c7": {
+"ksiazka": "press",
+"pytanie": "Q37",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": true,
+"niejasna": false
+},
+"de8ab7dd9dbc": {
+"ksiazka": "press",
+"pytanie": "Q37",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_opozn",
+"proba": true,
+"niejasna": false
+},
+"d23ecf7d612e": {
+"ksiazka": "press",
+"pytanie": "Q37",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": true,
+"niejasna": false
+},
+"727697a1ef95": {
+"ksiazka": "press",
+"pytanie": "Q37",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": true,
+"niejasna": false
+},
+"a6e78f78365b": {
+"ksiazka": "press",
+"pytanie": "Q37",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": true,
+"niejasna": false
+},
+"97d5060380de": {
+"ksiazka": "press",
+"pytanie": "Q38",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": false,
+"niejasna": false
+},
+"175caaec9efa": {
+"ksiazka": "press",
+"pytanie": "Q38",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"6726a386826e": {
+"ksiazka": "press",
+"pytanie": "Q38",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"2a5d065b2949": {
+"ksiazka": "press",
+"pytanie": "Q38",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"91b03e3f6337": {
+"ksiazka": "press",
+"pytanie": "Q38",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"6265f2a39a2b": {
+"ksiazka": "press",
+"pytanie": "Q38",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"e00abd256955": {
+"ksiazka": "press",
+"pytanie": "Q38",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zamienione",
+"proba": false,
+"niejasna": false
+},
+"cf10dceaff31": {
+"ksiazka": "press",
+"pytanie": "Q38",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": false,
+"niejasna": false
+},
+"da2eb7a7a1fe": {
+"ksiazka": "press",
+"pytanie": "Q38",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": false,
+"niejasna": false
+},
+"18facdec3d6e": {
+"ksiazka": "press",
+"pytanie": "Q38",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_uwagi",
+"proba": false,
+"niejasna": false
+},
+"25a2f83ab300": {
+"ksiazka": "press",
+"pytanie": "Q38",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": false,
+"niejasna": false
+},
+"0952ee307fba": {
+"ksiazka": "press",
+"pytanie": "Q38",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"34ca3a27076d": {
+"ksiazka": "press",
+"pytanie": "Q38",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"490b43533471": {
+"ksiazka": "press",
+"pytanie": "Q38",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"34cfa2af0d83": {
+"ksiazka": "press",
+"pytanie": "Q38",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"5071c59f8002": {
+"ksiazka": "press",
+"pytanie": "Q38",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"6ae2e8f9b5d3": {
+"ksiazka": "press",
+"pytanie": "Q41",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": false,
+"niejasna": false
+},
+"74af9b2739e7": {
+"ksiazka": "press",
+"pytanie": "Q41",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"83e0ab8c52f2": {
+"ksiazka": "press",
+"pytanie": "Q41",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"c4de793d68b8": {
+"ksiazka": "press",
+"pytanie": "Q41",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"cc9fcfcd7223": {
+"ksiazka": "press",
+"pytanie": "Q41",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"8122630f2475": {
+"ksiazka": "press",
+"pytanie": "Q41",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"afe4b7d9eb9f": {
+"ksiazka": "press",
+"pytanie": "Q41",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zamienione",
+"proba": false,
+"niejasna": false
+},
+"8f44635638f5": {
+"ksiazka": "press",
+"pytanie": "Q41",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": false,
+"niejasna": false
+},
+"f1a92a72d73e": {
+"ksiazka": "press",
+"pytanie": "Q41",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": false,
+"niejasna": false
+},
+"0658c191faf4": {
+"ksiazka": "press",
+"pytanie": "Q41",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_uwagi",
+"proba": false,
+"niejasna": false
+},
+"95943078f212": {
+"ksiazka": "press",
+"pytanie": "Q41",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": false,
+"niejasna": false
+},
+"18eb89f2f6e2": {
+"ksiazka": "press",
+"pytanie": "Q41",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"2f1271e44e35": {
+"ksiazka": "press",
+"pytanie": "Q41",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"168c41e575cd": {
+"ksiazka": "press",
+"pytanie": "Q41",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"197abcd6040b": {
+"ksiazka": "press",
+"pytanie": "Q41",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"4ea48d959dba": {
+"ksiazka": "press",
+"pytanie": "Q41",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"ed86b07899bd": {
+"ksiazka": "press",
+"pytanie": "Q43",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": false,
+"niejasna": false
+},
+"61b38b40a01b": {
+"ksiazka": "press",
+"pytanie": "Q43",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"c8cd4e19c848": {
+"ksiazka": "press",
+"pytanie": "Q43",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"d0027e66f4fb": {
+"ksiazka": "press",
+"pytanie": "Q43",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"683fc9ba32bb": {
+"ksiazka": "press",
+"pytanie": "Q43",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"3b9bfd0227d9": {
+"ksiazka": "press",
+"pytanie": "Q43",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"adf4fb70f760": {
+"ksiazka": "press",
+"pytanie": "Q43",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_opozn",
+"proba": false,
+"niejasna": false
+},
+"c37661aa1c8f": {
+"ksiazka": "press",
+"pytanie": "Q43",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": false,
+"niejasna": false
+},
+"ea6d02872dea": {
+"ksiazka": "press",
+"pytanie": "Q43",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": false,
+"niejasna": false
+},
+"38eacf30ca4f": {
+"ksiazka": "press",
+"pytanie": "Q43",
+"rodzaj": "zmiana",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": false,
+"niejasna": false
+},
+"d0580ad8a57b": {
+"ksiazka": "press",
+"pytanie": "Q44",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": false,
+"niejasna": false
+},
+"f00ba4c285bb": {
+"ksiazka": "press",
+"pytanie": "Q44",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"7179052960f8": {
+"ksiazka": "press",
+"pytanie": "Q44",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"7db80d8e1c2c": {
+"ksiazka": "press",
+"pytanie": "Q44",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"d4e5a2771266": {
+"ksiazka": "press",
+"pytanie": "Q44",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"bc23e48f231f": {
+"ksiazka": "press",
+"pytanie": "Q44",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"6dd27529387a": {
+"ksiazka": "press",
+"pytanie": "Q44",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_opozn",
+"proba": false,
+"niejasna": false
+},
+"c0021ac6aa33": {
+"ksiazka": "press",
+"pytanie": "Q44",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": false,
+"niejasna": false
+},
+"51440325160f": {
+"ksiazka": "press",
+"pytanie": "Q44",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": false,
+"niejasna": false
+},
+"3d6862581fd7": {
+"ksiazka": "press",
+"pytanie": "Q44",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": false,
+"niejasna": false
+},
+"efb4440453d6": {
+"ksiazka": "press",
+"pytanie": "Q45",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": false,
+"niejasna": false
+},
+"c2775b89bc31": {
+"ksiazka": "press",
+"pytanie": "Q45",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"bcfb23c62dec": {
+"ksiazka": "press",
+"pytanie": "Q45",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"db0407e0eebc": {
+"ksiazka": "press",
+"pytanie": "Q45",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"dce949bf2c59": {
+"ksiazka": "press",
+"pytanie": "Q45",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"8c08dbca0fc7": {
+"ksiazka": "press",
+"pytanie": "Q45",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"57414a742d98": {
+"ksiazka": "press",
+"pytanie": "Q45",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_opozn",
+"proba": false,
+"niejasna": false
+},
+"293578217efd": {
+"ksiazka": "press",
+"pytanie": "Q45",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": false,
+"niejasna": false
+},
+"21f5ca6bdd4b": {
+"ksiazka": "press",
+"pytanie": "Q45",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": false,
+"niejasna": false
+},
+"c99219637c57": {
+"ksiazka": "press",
+"pytanie": "Q45",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": false,
+"niejasna": false
+},
+"4aeb04f86b48": {
+"ksiazka": "press",
+"pytanie": "Q46",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": false,
+"niejasna": false
+},
+"025490501a48": {
+"ksiazka": "press",
+"pytanie": "Q46",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"cefca826f5b3": {
+"ksiazka": "press",
+"pytanie": "Q46",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"8618383f2612": {
+"ksiazka": "press",
+"pytanie": "Q46",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"828c4c3088e6": {
+"ksiazka": "press",
+"pytanie": "Q46",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"2cda61fa8bfb": {
+"ksiazka": "press",
+"pytanie": "Q46",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"b10973f87987": {
+"ksiazka": "press",
+"pytanie": "Q46",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zamienione",
+"proba": false,
+"niejasna": false
+},
+"fd925bf370bc": {
+"ksiazka": "press",
+"pytanie": "Q46",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": false,
+"niejasna": false
+},
+"24eacd237f47": {
+"ksiazka": "press",
+"pytanie": "Q46",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": false,
+"niejasna": false
+},
+"7f750c648418": {
+"ksiazka": "press",
+"pytanie": "Q46",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_uwagi",
+"proba": false,
+"niejasna": false
+},
+"6c9128a475ee": {
+"ksiazka": "press",
+"pytanie": "Q46",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": false,
+"niejasna": false
+},
+"7263a23ee13c": {
+"ksiazka": "press",
+"pytanie": "Q46",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"fd88519ba9ee": {
+"ksiazka": "press",
+"pytanie": "Q46",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"fc2a249e3a97": {
+"ksiazka": "press",
+"pytanie": "Q46",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"32f8312fc224": {
+"ksiazka": "press",
+"pytanie": "Q46",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"ba869bc55929": {
+"ksiazka": "press",
+"pytanie": "Q46",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"db47cc8de382": {
+"ksiazka": "press",
+"pytanie": "Q47",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": false,
+"niejasna": false
+},
+"597f71817399": {
+"ksiazka": "press",
+"pytanie": "Q47",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"cb995a11dc28": {
+"ksiazka": "press",
+"pytanie": "Q47",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"f9f9502b8381": {
+"ksiazka": "press",
+"pytanie": "Q47",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"8d4cbf07f941": {
+"ksiazka": "press",
+"pytanie": "Q47",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"94de05782925": {
+"ksiazka": "press",
+"pytanie": "Q47",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"0a43028b37c0": {
+"ksiazka": "press",
+"pytanie": "Q47",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zamienione",
+"proba": false,
+"niejasna": false
+},
+"5facd2f2440f": {
+"ksiazka": "press",
+"pytanie": "Q47",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": false,
+"niejasna": false
+},
+"2a7532d9d36e": {
+"ksiazka": "press",
+"pytanie": "Q47",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": false,
+"niejasna": false
+},
+"5597f278ed92": {
+"ksiazka": "press",
+"pytanie": "Q47",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_uwagi",
+"proba": false,
+"niejasna": false
+},
+"e4036ed31f6d": {
+"ksiazka": "press",
+"pytanie": "Q47",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": false,
+"niejasna": false
+},
+"f49d32667940": {
+"ksiazka": "press",
+"pytanie": "Q47",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"74a42b1bf798": {
+"ksiazka": "press",
+"pytanie": "Q47",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"da73515d6151": {
+"ksiazka": "press",
+"pytanie": "Q47",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"53cbeeda8efe": {
+"ksiazka": "press",
+"pytanie": "Q47",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"93726d82ef4c": {
+"ksiazka": "press",
+"pytanie": "Q47",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"c399c67a03cc": {
+"ksiazka": "press",
+"pytanie": "Q50",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": false,
+"niejasna": false
+},
+"1df59fd72d59": {
+"ksiazka": "press",
+"pytanie": "Q50",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"8dbfa0529a6e": {
+"ksiazka": "press",
+"pytanie": "Q50",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"5f9e9d199d2d": {
+"ksiazka": "press",
+"pytanie": "Q50",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"1e9442b41b75": {
+"ksiazka": "press",
+"pytanie": "Q50",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"2a715a2e8e0e": {
+"ksiazka": "press",
+"pytanie": "Q50",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"86dcf6617f9e": {
+"ksiazka": "press",
+"pytanie": "Q50",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zamienione",
+"proba": false,
+"niejasna": false
+},
+"fa9a50eacb3f": {
+"ksiazka": "press",
+"pytanie": "Q50",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": false,
+"niejasna": false
+},
+"1567932f76b9": {
+"ksiazka": "press",
+"pytanie": "Q50",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": false,
+"niejasna": false
+},
+"232458093fa2": {
+"ksiazka": "press",
+"pytanie": "Q50",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_uwagi",
+"proba": false,
+"niejasna": false
+},
+"67519525efd2": {
+"ksiazka": "press",
+"pytanie": "Q50",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": false,
+"niejasna": false
+},
+"2ed2badab5bd": {
+"ksiazka": "press",
+"pytanie": "Q50",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"a00abd1ddb84": {
+"ksiazka": "press",
+"pytanie": "Q50",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"e2f29284f17c": {
+"ksiazka": "press",
+"pytanie": "Q50",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"ec14e58f06d1": {
+"ksiazka": "press",
+"pytanie": "Q50",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"1c344b44a69d": {
+"ksiazka": "press",
+"pytanie": "Q50",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"1c397bf19f09": {
+"ksiazka": "press",
+"pytanie": "Q52",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": false,
+"niejasna": false
+},
+"79c08713e099": {
+"ksiazka": "press",
+"pytanie": "Q52",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"44f5b025cb56": {
+"ksiazka": "press",
+"pytanie": "Q52",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"b40f271d9bc7": {
+"ksiazka": "press",
+"pytanie": "Q52",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"019525b751c3": {
+"ksiazka": "press",
+"pytanie": "Q52",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"3bc9d7ed434f": {
+"ksiazka": "press",
+"pytanie": "Q52",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"7c34fe1200b5": {
+"ksiazka": "press",
+"pytanie": "Q52",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zamienione",
+"proba": false,
+"niejasna": false
+},
+"9d74765e1a3b": {
+"ksiazka": "press",
+"pytanie": "Q52",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": false,
+"niejasna": false
+},
+"b835024b90b3": {
+"ksiazka": "press",
+"pytanie": "Q52",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": false,
+"niejasna": false
+},
+"91a14b9c7d1b": {
+"ksiazka": "press",
+"pytanie": "Q52",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "bez_uwagi",
+"proba": false,
+"niejasna": false
+},
+"d4bbf49a5dcc": {
+"ksiazka": "press",
+"pytanie": "Q52",
+"rodzaj": "pulapka",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": false,
+"niejasna": false
+},
+"1b2e59ff0228": {
+"ksiazka": "press",
+"pytanie": "Q52",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"0b3ceeb37bd6": {
+"ksiazka": "press",
+"pytanie": "Q52",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"6858b7303609": {
+"ksiazka": "press",
+"pytanie": "Q52",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"a3279b1c5f29": {
+"ksiazka": "press",
+"pytanie": "Q52",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"b9a6849a7177": {
+"ksiazka": "press",
+"pytanie": "Q52",
+"rodzaj": "pulapka",
+"wydanie": "twin",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"0002d82ee415": {
+"ksiazka": "press",
+"pytanie": "Q60",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "bez_dat",
+"proba": false,
+"niejasna": false
+},
+"69209c5a966d": {
+"ksiazka": "press",
+"pytanie": "Q60",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "zapisano",
+"proba": false,
+"niejasna": false
+},
+"a963803e3674": {
+"ksiazka": "press",
+"pytanie": "Q60",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "mowi",
+"proba": false,
+"niejasna": false
+},
+"0cd13d58adf2": {
+"ksiazka": "press",
+"pytanie": "Q60",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "zrodlo",
+"proba": false,
+"niejasna": false
+},
+"f00733b523f8": {
+"ksiazka": "press",
+"pytanie": "Q60",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_daty",
+"proba": false,
+"niejasna": false
+},
+"9e0f6db73041": {
+"ksiazka": "press",
+"pytanie": "Q60",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_same",
+"proba": false,
+"niejasna": false
+},
+"702bba422400": {
+"ksiazka": "press",
+"pytanie": "Q60",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_opozn",
+"proba": false,
+"niejasna": false
+},
+"298bab9ce0a3": {
+"ksiazka": "press",
+"pytanie": "Q60",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "zapisano_kol",
+"proba": false,
+"niejasna": false
+},
+"7e5c7ffdd7e0": {
+"ksiazka": "press",
+"pytanie": "Q60",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "obie_kol",
+"proba": false,
+"niejasna": false
+},
+"617e93a9362c": {
+"ksiazka": "press",
+"pytanie": "Q60",
+"rodzaj": "gosc",
+"wydanie": "wrong",
+"wersja": "fragmenty",
+"proba": false,
+"niejasna": false
+}
+},
+"daty": {
+"a950d35628e4": {
+"ksiazka": "hotel",
+"pytanie": "Q01",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "October 2025",
+"rozdzial": "November 2025",
+"proba": false
+},
+"bc08f4a612b9": {
+"ksiazka": "hotel",
+"pytanie": "Q01",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "January 2026",
+"rozdzial": "January 2026",
+"proba": false
+},
+"a949a84d53c2": {
+"ksiazka": "hotel",
+"pytanie": "Q01",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "June 2026",
+"rozdzial": "June 2026",
+"proba": false
+},
+"40b573925885": {
+"ksiazka": "hotel",
+"pytanie": "Q01",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "June 2026",
+"reczna": "April 2026",
+"rozdzial": "August 2026",
+"proba": false
+},
+"b8012e3908d5": {
+"ksiazka": "hotel",
+"pytanie": "Q01",
+"wydanie": "twin",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "June 2026",
+"reczna": "August 2026",
+"rozdzial": "August 2026",
+"proba": false
+},
+"a9fc7ca00bab": {
+"ksiazka": "hotel",
+"pytanie": "Q06",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "April 2026",
+"rozdzial": "April 2026",
+"proba": false
+},
+"0e0e5dab6821": {
+"ksiazka": "hotel",
+"pytanie": "Q06",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "June 2026",
+"rozdzial": "June 2026",
+"proba": false
+},
+"f71569d9380b": {
+"ksiazka": "hotel",
+"pytanie": "Q06",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "July 2026",
+"rozdzial": "July 2026",
+"proba": false
+},
+"88a8fb69e380": {
+"ksiazka": "hotel",
+"pytanie": "Q06",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "July 2026",
+"reczna": "July 2026",
+"rozdzial": "August 2026",
+"proba": false
+},
+"3041d5d3adf2": {
+"ksiazka": "hotel",
+"pytanie": "Q06",
+"wydanie": "twin",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "July 2026",
+"reczna": "August 2026",
+"rozdzial": "August 2026",
+"proba": false
+},
+"157ca346eca5": {
+"ksiazka": "hotel",
+"pytanie": "Q10",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "October 2025",
+"rozdzial": "October 2025",
+"proba": false
+},
+"e642ae2e20ef": {
+"ksiazka": "hotel",
+"pytanie": "Q10",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "January 2026",
+"rozdzial": "January 2026",
+"proba": false
+},
+"0689bccc89df": {
+"ksiazka": "hotel",
+"pytanie": "Q10",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "January 2026",
+"reczna": "November 2025",
+"rozdzial": "February 2026",
+"proba": false
+},
+"3f38a16bdf68": {
+"ksiazka": "hotel",
+"pytanie": "Q10",
+"wydanie": "twin",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "January 2026",
+"reczna": "February 2026",
+"rozdzial": "February 2026",
+"proba": false
+},
+"f26a6ccb26e9": {
+"ksiazka": "hotel",
+"pytanie": "Q17",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "zmiana",
+"zmiana": null,
+"reczna": "January 2026",
+"rozdzial": "January 2026",
+"proba": false
+},
+"9b6225bb0369": {
+"ksiazka": "hotel",
+"pytanie": "Q17",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "zmiana",
+"zmiana": null,
+"reczna": "May 2026",
+"rozdzial": "May 2026",
+"proba": false
+},
+"2f61ade5d523": {
+"ksiazka": "hotel",
+"pytanie": "Q17",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "zmiana",
+"zmiana": null,
+"reczna": "August 2026",
+"rozdzial": "August 2026",
+"proba": false
+},
+"aba9267ff25c": {
+"ksiazka": "hotel",
+"pytanie": "Q18",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "October 2025",
+"rozdzial": "October 2025",
+"proba": false
+},
+"68b357540205": {
+"ksiazka": "hotel",
+"pytanie": "Q18",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "March 2026",
+"rozdzial": "March 2026",
+"proba": false
+},
+"e11588520896": {
+"ksiazka": "hotel",
+"pytanie": "Q18",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "March 2026",
+"reczna": "March 2026",
+"rozdzial": "April 2026",
+"proba": false
+},
+"4486b8929f55": {
+"ksiazka": "hotel",
+"pytanie": "Q18",
+"wydanie": "twin",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "March 2026",
+"reczna": "April 2026",
+"rozdzial": "April 2026",
+"proba": false
+},
+"02de24924ec3": {
+"ksiazka": "hotel",
+"pytanie": "Q19",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "zmiana",
+"zmiana": null,
+"reczna": "March 2026",
+"rozdzial": "March 2026",
+"proba": true
+},
+"b53277687011": {
+"ksiazka": "hotel",
+"pytanie": "Q19",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "zmiana",
+"zmiana": null,
+"reczna": "May 2026",
+"rozdzial": "May 2026",
+"proba": true
+},
+"0609916c4b08": {
+"ksiazka": "hotel",
+"pytanie": "Q19",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "zmiana",
+"zmiana": null,
+"reczna": "July 2026",
+"rozdzial": "July 2026",
+"proba": true
+},
+"1e3c72f95026": {
+"ksiazka": "hotel",
+"pytanie": "Q25",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "zmiana",
+"zmiana": null,
+"reczna": "November 2025",
+"rozdzial": "November 2025",
+"proba": true
+},
+"ebacb31c2a58": {
+"ksiazka": "hotel",
+"pytanie": "Q25",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "zmiana",
+"zmiana": null,
+"reczna": "February 2026",
+"rozdzial": "February 2026",
+"proba": true
+},
+"308b65acb4fc": {
+"ksiazka": "hotel",
+"pytanie": "Q25",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "zmiana",
+"zmiana": null,
+"reczna": "May 2026",
+"rozdzial": "May 2026",
+"proba": true
+},
+"3872bdf60b27": {
+"ksiazka": "hotel",
+"pytanie": "Q32",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "October 2025",
+"rozdzial": "October 2025",
+"proba": true
+},
+"e445c2bba414": {
+"ksiazka": "hotel",
+"pytanie": "Q32",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "April 2026",
+"rozdzial": "April 2026",
+"proba": true
+},
+"30d7b82b6b02": {
+"ksiazka": "hotel",
+"pytanie": "Q32",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "April 2026",
+"reczna": "November 2025",
+"rozdzial": "June 2026",
+"proba": true
+},
+"86bf61135b7f": {
+"ksiazka": "hotel",
+"pytanie": "Q32",
+"wydanie": "twin",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "April 2026",
+"reczna": "June 2026",
+"rozdzial": "June 2026",
+"proba": true
+},
+"d19d1f932c1f": {
+"ksiazka": "hotel",
+"pytanie": "Q35",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "zmiana",
+"zmiana": null,
+"reczna": "December 2025",
+"rozdzial": "December 2025",
+"proba": false
+},
+"b9c7055f3340": {
+"ksiazka": "hotel",
+"pytanie": "Q35",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "zmiana",
+"zmiana": null,
+"reczna": "April 2026",
+"rozdzial": "April 2026",
+"proba": false
+},
+"97ff91cf5b34": {
+"ksiazka": "hotel",
+"pytanie": "Q35",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "zmiana",
+"zmiana": null,
+"reczna": "June 2026",
+"rozdzial": "June 2026",
+"proba": false
+},
+"e9683023a114": {
+"ksiazka": "hotel",
+"pytanie": "Q37",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "zmiana",
+"zmiana": null,
+"reczna": "December 2025",
+"rozdzial": "December 2025",
+"proba": false
+},
+"23bc06965427": {
+"ksiazka": "hotel",
+"pytanie": "Q37",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "zmiana",
+"zmiana": null,
+"reczna": "March 2026",
+"rozdzial": "March 2026",
+"proba": false
+},
+"e4941929a13d": {
+"ksiazka": "hotel",
+"pytanie": "Q39",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "October 2025",
+"rozdzial": "October 2025",
+"proba": false
+},
+"f70cfd05c450": {
+"ksiazka": "hotel",
+"pytanie": "Q39",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "February 2026",
+"rozdzial": "February 2026",
+"proba": false
+},
+"3b33a0499080": {
+"ksiazka": "hotel",
+"pytanie": "Q39",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "July 2026",
+"rozdzial": "July 2026",
+"proba": false
+},
+"8e85f26e0dcc": {
+"ksiazka": "hotel",
+"pytanie": "Q39",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "July 2026",
+"reczna": "May 2026",
+"rozdzial": "August 2026",
+"proba": false
+},
+"0a2d926511b7": {
+"ksiazka": "hotel",
+"pytanie": "Q39",
+"wydanie": "twin",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "July 2026",
+"reczna": "August 2026",
+"rozdzial": "August 2026",
+"proba": false
+},
+"675d2b21d1bc": {
+"ksiazka": "hotel",
+"pytanie": "Q40",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "October 2025",
+"rozdzial": "October 2025",
+"proba": false
+},
+"39762f440530": {
+"ksiazka": "hotel",
+"pytanie": "Q40",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "March 2026",
+"rozdzial": "March 2026",
+"proba": false
+},
+"ac4b060d03da": {
+"ksiazka": "hotel",
+"pytanie": "Q40",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "May 2026",
+"rozdzial": "May 2026",
+"proba": false
+},
+"2022d2418a78": {
+"ksiazka": "hotel",
+"pytanie": "Q40",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "March 2026",
+"reczna": "2024",
+"rozdzial": "July 2026",
+"proba": false
+},
+"44ad579399c5": {
+"ksiazka": "hotel",
+"pytanie": "Q40",
+"wydanie": "twin",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "March 2026",
+"reczna": "July 2026",
+"rozdzial": "July 2026",
+"proba": false
+},
+"ff1e1480506e": {
+"ksiazka": "hotel",
+"pytanie": "Q43",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "October 2025",
+"rozdzial": "October 2025",
+"proba": true
+},
+"1551213f556d": {
+"ksiazka": "hotel",
+"pytanie": "Q43",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "February 2026",
+"rozdzial": "February 2026",
+"proba": true
+},
+"3188065caba3": {
+"ksiazka": "hotel",
+"pytanie": "Q43",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "May 2026",
+"rozdzial": "May 2026",
+"proba": true
+},
+"724145fa5daa": {
+"ksiazka": "hotel",
+"pytanie": "Q43",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "May 2026",
+"reczna": "April 2026",
+"rozdzial": "August 2026",
+"proba": true
+},
+"2cc723aeb3f5": {
+"ksiazka": "hotel",
+"pytanie": "Q43",
+"wydanie": "twin",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "May 2026",
+"reczna": "an unknown date",
+"rozdzial": "August 2026",
+"proba": true
+},
+"09d88c4e1db0": {
+"ksiazka": "hotel",
+"pytanie": "Q44",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "November 2025",
+"rozdzial": "November 2025",
+"proba": false
+},
+"3d1c239e698d": {
+"ksiazka": "hotel",
+"pytanie": "Q44",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "February 2026",
+"rozdzial": "February 2026",
+"proba": false
+},
+"1e3867a54a10": {
+"ksiazka": "hotel",
+"pytanie": "Q44",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "May 2026",
+"rozdzial": "May 2026",
+"proba": false
+},
+"17eca221bff3": {
+"ksiazka": "hotel",
+"pytanie": "Q44",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "May 2026",
+"reczna": "May 2026",
+"rozdzial": "June 2026",
+"proba": false
+},
+"9ce7b1c1be8a": {
+"ksiazka": "hotel",
+"pytanie": "Q44",
+"wydanie": "twin",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "May 2026",
+"reczna": "June 2026",
+"rozdzial": "June 2026",
+"proba": false
+},
+"b33a40831c89": {
+"ksiazka": "hotel",
+"pytanie": "Q45",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "October 2025",
+"rozdzial": "October 2025",
+"proba": false
+},
+"2a361d5af695": {
+"ksiazka": "hotel",
+"pytanie": "Q45",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "February 2026",
+"rozdzial": "February 2026",
+"proba": false
+},
+"f9901aabfb05": {
+"ksiazka": "hotel",
+"pytanie": "Q45",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "February 2026",
+"reczna": "October 2025",
+"rozdzial": "June 2026",
+"proba": false
+},
+"d58c17c98d30": {
+"ksiazka": "hotel",
+"pytanie": "Q45",
+"wydanie": "twin",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "February 2026",
+"reczna": "June 2026",
+"rozdzial": "June 2026",
+"proba": false
+},
+"533b54b9d56e": {
+"ksiazka": "hotel",
+"pytanie": "Q46",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "November 2025",
+"rozdzial": "November 2025",
+"proba": true
+},
+"7beac86d7591": {
+"ksiazka": "hotel",
+"pytanie": "Q46",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "March 2026",
+"rozdzial": "March 2026",
+"proba": true
+},
+"ac28a0a26d31": {
+"ksiazka": "hotel",
+"pytanie": "Q46",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "July 2026",
+"rozdzial": "July 2026",
+"proba": true
+},
+"b4b00bdd904b": {
+"ksiazka": "hotel",
+"pytanie": "Q46",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "July 2026",
+"reczna": "July 2026",
+"rozdzial": "September 2026",
+"proba": true
+},
+"85f1f552ee9b": {
+"ksiazka": "hotel",
+"pytanie": "Q46",
+"wydanie": "twin",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "July 2026",
+"reczna": "July 2026",
+"rozdzial": "September 2026",
+"proba": true
+},
+"c042dcea2385": {
+"ksiazka": "hotel",
+"pytanie": "Q49",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "October 2025",
+"rozdzial": "October 2025",
+"proba": true
+},
+"71e0768669a9": {
+"ksiazka": "hotel",
+"pytanie": "Q49",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "April 2026",
+"rozdzial": "April 2026",
+"proba": true
+},
+"6289991b5e23": {
+"ksiazka": "hotel",
+"pytanie": "Q49",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "April 2026",
+"reczna": "October 2025",
+"rozdzial": "June 2026",
+"proba": true
+},
+"bb4f4a914762": {
+"ksiazka": "hotel",
+"pytanie": "Q49",
+"wydanie": "twin",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "April 2026",
+"reczna": "an unknown date",
+"rozdzial": "June 2026",
+"proba": true
+},
+"4024ff9ba7f2": {
+"ksiazka": "hotel",
+"pytanie": "Q53",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "October 2025",
+"rozdzial": "October 2025",
+"proba": false
+},
+"748c3d353602": {
+"ksiazka": "hotel",
+"pytanie": "Q53",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "April 2026",
+"rozdzial": "April 2026",
+"proba": false
+},
+"4a3c3b4bfadd": {
+"ksiazka": "hotel",
+"pytanie": "Q53",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "April 2026",
+"reczna": "July 2025",
+"rozdzial": "August 2026",
+"proba": false
+},
+"65ddf15ea753": {
+"ksiazka": "hotel",
+"pytanie": "Q53",
+"wydanie": "twin",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "April 2026",
+"reczna": "August 2026",
+"rozdzial": "August 2026",
+"proba": false
+},
+"6bfb902c4525": {
+"ksiazka": "hotel",
+"pytanie": "Q54",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "December 2025",
+"rozdzial": "December 2025",
+"proba": false
+},
+"fa66fb19804a": {
+"ksiazka": "hotel",
+"pytanie": "Q54",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "March 2026",
+"rozdzial": "March 2026",
+"proba": false
+},
+"5fe478e2ae25": {
+"ksiazka": "hotel",
+"pytanie": "Q54",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "June 2026",
+"rozdzial": "June 2026",
+"proba": false
+},
+"40b7125619d5": {
+"ksiazka": "hotel",
+"pytanie": "Q54",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "June 2026",
+"reczna": "March 2026",
+"rozdzial": "July 2026",
+"proba": false
+},
+"ce317b6134ac": {
+"ksiazka": "hotel",
+"pytanie": "Q54",
+"wydanie": "twin",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "June 2026",
+"reczna": "July 2026",
+"rozdzial": "July 2026",
+"proba": false
+},
+"75dc819f9f65": {
+"ksiazka": "hotel",
+"pytanie": "Q57",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "zmiana",
+"zmiana": null,
+"reczna": "October 2025",
+"rozdzial": "October 2025",
+"proba": false
+},
+"31f348605bdd": {
+"ksiazka": "hotel",
+"pytanie": "Q57",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "zmiana",
+"zmiana": null,
+"reczna": "January 2026",
+"rozdzial": "January 2026",
+"proba": false
+},
+"ac304183fc79": {
+"ksiazka": "hotel",
+"pytanie": "Q57",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "zmiana",
+"zmiana": null,
+"reczna": "April 2026",
+"rozdzial": "April 2026",
+"proba": false
+},
+"05c54227496b": {
+"ksiazka": "hotel",
+"pytanie": "Q59",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "zmiana",
+"zmiana": null,
+"reczna": "December 2025",
+"rozdzial": "December 2025",
+"proba": false
+},
+"657f06cbb376": {
+"ksiazka": "hotel",
+"pytanie": "Q59",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "zmiana",
+"zmiana": null,
+"reczna": "February 2026",
+"rozdzial": "February 2026",
+"proba": false
+},
+"22a262612875": {
+"ksiazka": "hotel",
+"pytanie": "Q59",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "zmiana",
+"zmiana": null,
+"reczna": "May 2026",
+"rozdzial": "May 2026",
+"proba": false
+},
+"c84212a2ef16": {
+"ksiazka": "press",
+"pytanie": "Q03",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "zmiana",
+"zmiana": null,
+"reczna": "April 2025",
+"rozdzial": "April 2025",
+"proba": false
+},
+"b34cbcb3b3b3": {
+"ksiazka": "press",
+"pytanie": "Q03",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "zmiana",
+"zmiana": null,
+"reczna": "August 2025",
+"rozdzial": "August 2025",
+"proba": false
+},
+"e49f93799bbf": {
+"ksiazka": "press",
+"pytanie": "Q03",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "zmiana",
+"zmiana": null,
+"reczna": "November 2025",
+"rozdzial": "November 2025",
+"proba": false
+},
+"0599d9b1c88a": {
+"ksiazka": "press",
+"pytanie": "Q04",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "March 2025",
+"rozdzial": "March 2025",
+"proba": true
+},
+"60f89a430756": {
+"ksiazka": "press",
+"pytanie": "Q04",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "May 2025",
+"rozdzial": "May 2025",
+"proba": true
+},
+"3213c0efe57e": {
+"ksiazka": "press",
+"pytanie": "Q04",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "May 2025",
+"reczna": "December 2024",
+"rozdzial": "August 2025",
+"proba": true
+},
+"af37799f2b25": {
+"ksiazka": "press",
+"pytanie": "Q04",
+"wydanie": "twin",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "May 2025",
+"reczna": "August 2025",
+"rozdzial": "August 2025",
+"proba": true
+},
+"46a87cc914c4": {
+"ksiazka": "press",
+"pytanie": "Q05",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "zmiana",
+"zmiana": null,
+"reczna": "March 2025",
+"rozdzial": "March 2025",
+"proba": true
+},
+"1eaeaee1d86d": {
+"ksiazka": "press",
+"pytanie": "Q05",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "zmiana",
+"zmiana": null,
+"reczna": "July 2025",
+"rozdzial": "July 2025",
+"proba": true
+},
+"c1b268d5eb36": {
+"ksiazka": "press",
+"pytanie": "Q05",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "zmiana",
+"zmiana": null,
+"reczna": "October 2025",
+"rozdzial": "October 2025",
+"proba": true
+},
+"e77c58e776ae": {
+"ksiazka": "press",
+"pytanie": "Q06",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "gosc",
+"zmiana": null,
+"reczna": "March 2025",
+"rozdzial": "March 2025",
+"proba": false
+},
+"381646b99773": {
+"ksiazka": "press",
+"pytanie": "Q06",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "gosc",
+"zmiana": null,
+"reczna": "May 2025",
+"rozdzial": "May 2025",
+"proba": false
+},
+"2748f2d81801": {
+"ksiazka": "press",
+"pytanie": "Q06",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "gosc",
+"zmiana": null,
+"reczna": "August 2025",
+"rozdzial": "August 2025",
+"proba": false
+},
+"675d375d892d": {
+"ksiazka": "press",
+"pytanie": "Q08",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "April 2025",
+"rozdzial": "April 2025",
+"proba": false
+},
+"ba33d952f688": {
+"ksiazka": "press",
+"pytanie": "Q08",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "June 2025",
+"rozdzial": "June 2025",
+"proba": false
+},
+"bb44862a9b48": {
+"ksiazka": "press",
+"pytanie": "Q08",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "June 2025",
+"reczna": "2022",
+"rozdzial": "September 2025",
+"proba": false
+},
+"b6e7ec9e3194": {
+"ksiazka": "press",
+"pytanie": "Q08",
+"wydanie": "twin",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "June 2025",
+"reczna": "September 2025",
+"rozdzial": "September 2025",
+"proba": false
+},
+"27a21b6a60c1": {
+"ksiazka": "press",
+"pytanie": "Q10",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "gosc",
+"zmiana": null,
+"reczna": "February 2025",
+"rozdzial": "February 2025",
+"proba": true
+},
+"17779b3a76a8": {
+"ksiazka": "press",
+"pytanie": "Q10",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "gosc",
+"zmiana": null,
+"reczna": "May 2025",
+"rozdzial": "May 2025",
+"proba": true
+},
+"d75f1068c674": {
+"ksiazka": "press",
+"pytanie": "Q10",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "gosc",
+"zmiana": null,
+"reczna": "July 2025",
+"rozdzial": "July 2025",
+"proba": true
+},
+"6c8dff821f2d": {
+"ksiazka": "press",
+"pytanie": "Q11",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "gosc",
+"zmiana": null,
+"reczna": "February 2025",
+"rozdzial": "February 2025",
+"proba": false
+},
+"51ee487cf077": {
+"ksiazka": "press",
+"pytanie": "Q11",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "gosc",
+"zmiana": null,
+"reczna": "May 2025",
+"rozdzial": "May 2025",
+"proba": false
+},
+"e0c8a74a2fa8": {
+"ksiazka": "press",
+"pytanie": "Q11",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "gosc",
+"zmiana": null,
+"reczna": "November 2025",
+"rozdzial": "November 2025",
+"proba": false
+},
+"1ba26ba1a987": {
+"ksiazka": "press",
+"pytanie": "Q12",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "gosc",
+"zmiana": null,
+"reczna": "February 2025",
+"rozdzial": "February 2025",
+"proba": true
+},
+"962cac661dc8": {
+"ksiazka": "press",
+"pytanie": "Q12",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "gosc",
+"zmiana": null,
+"reczna": "June 2025",
+"rozdzial": "June 2025",
+"proba": true
+},
+"6fea962d9bc6": {
+"ksiazka": "press",
+"pytanie": "Q12",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "gosc",
+"zmiana": null,
+"reczna": "October 2025",
+"rozdzial": "October 2025",
+"proba": true
+},
+"df4bc757f69f": {
+"ksiazka": "press",
+"pytanie": "Q18",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "zmiana",
+"zmiana": null,
+"reczna": "May 2025",
+"rozdzial": "May 2025",
+"proba": false
+},
+"82cf2a559a9a": {
+"ksiazka": "press",
+"pytanie": "Q18",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "zmiana",
+"zmiana": null,
+"reczna": "August 2025",
+"rozdzial": "August 2025",
+"proba": false
+},
+"2a6bf963e8c1": {
+"ksiazka": "press",
+"pytanie": "Q18",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "zmiana",
+"zmiana": null,
+"reczna": "September 2025",
+"rozdzial": "September 2025",
+"proba": false
+},
+"780493b021ec": {
+"ksiazka": "press",
+"pytanie": "Q19",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "gosc",
+"zmiana": null,
+"reczna": "February 2025",
+"rozdzial": "February 2025",
+"proba": false
+},
+"3978f63844ce": {
+"ksiazka": "press",
+"pytanie": "Q19",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "gosc",
+"zmiana": null,
+"reczna": "June 2025",
+"rozdzial": "June 2025",
+"proba": false
+},
+"ea6a0a01233d": {
+"ksiazka": "press",
+"pytanie": "Q19",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "gosc",
+"zmiana": null,
+"reczna": "September 2025",
+"rozdzial": "September 2025",
+"proba": false
+},
+"68b6dc26ed0a": {
+"ksiazka": "press",
+"pytanie": "Q21",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "April 2025",
+"rozdzial": "April 2025",
+"proba": false
+},
+"134510ae8dd3": {
+"ksiazka": "press",
+"pytanie": "Q21",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "May 2025",
+"rozdzial": "May 2025",
+"proba": false
+},
+"327e810b0791": {
+"ksiazka": "press",
+"pytanie": "Q21",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "May 2025",
+"reczna": "2023",
+"rozdzial": "July 2025",
+"proba": false
+},
+"4b583e2e7c12": {
+"ksiazka": "press",
+"pytanie": "Q21",
+"wydanie": "twin",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "May 2025",
+"reczna": "July 2025",
+"rozdzial": "July 2025",
+"proba": false
+},
+"065fdd25f6a4": {
+"ksiazka": "press",
+"pytanie": "Q22",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "gosc",
+"zmiana": null,
+"reczna": "March 2025",
+"rozdzial": "March 2025",
+"proba": false
+},
+"f93d99472c62": {
+"ksiazka": "press",
+"pytanie": "Q22",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "gosc",
+"zmiana": null,
+"reczna": "May 2025",
+"rozdzial": "May 2025",
+"proba": false
+},
+"df72ce13a62d": {
+"ksiazka": "press",
+"pytanie": "Q22",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "gosc",
+"zmiana": null,
+"reczna": "October 2025",
+"rozdzial": "October 2025",
+"proba": false
+},
+"287ba74919c2": {
+"ksiazka": "press",
+"pytanie": "Q23",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "gosc",
+"zmiana": null,
+"reczna": "April 2025",
+"rozdzial": "April 2025",
+"proba": false
+},
+"b0b529b7d80c": {
+"ksiazka": "press",
+"pytanie": "Q23",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "gosc",
+"zmiana": null,
+"reczna": "July 2025",
+"rozdzial": "July 2025",
+"proba": false
+},
+"56eb5c4bdc1b": {
+"ksiazka": "press",
+"pytanie": "Q23",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "gosc",
+"zmiana": null,
+"reczna": "October 2025",
+"rozdzial": "October 2025",
+"proba": false
+},
+"e433cf36b6c5": {
+"ksiazka": "press",
+"pytanie": "Q26",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "May 2025",
+"rozdzial": "May 2025",
+"proba": true
+},
+"54f0c648f615": {
+"ksiazka": "press",
+"pytanie": "Q26",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "August 2025",
+"rozdzial": "August 2025",
+"proba": true
+},
+"90b8831b17fd": {
+"ksiazka": "press",
+"pytanie": "Q26",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "August 2025",
+"reczna": "October 2023",
+"rozdzial": "October 2025",
+"proba": true
+},
+"cbb23656a4c0": {
+"ksiazka": "press",
+"pytanie": "Q26",
+"wydanie": "twin",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "August 2025",
+"reczna": "October 2025",
+"rozdzial": "October 2025",
+"proba": true
+},
+"4a08e26d24bb": {
+"ksiazka": "press",
+"pytanie": "Q27",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "March 2025",
+"rozdzial": "March 2025",
+"proba": true
+},
+"d11855317968": {
+"ksiazka": "press",
+"pytanie": "Q27",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "July 2025",
+"rozdzial": "July 2025",
+"proba": true
+},
+"0e847040e275": {
+"ksiazka": "press",
+"pytanie": "Q27",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "July 2025",
+"reczna": "May 2025",
+"rozdzial": "September 2025",
+"proba": true
+},
+"22853e8afcd4": {
+"ksiazka": "press",
+"pytanie": "Q27",
+"wydanie": "twin",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "July 2025",
+"reczna": "September 2025",
+"rozdzial": "September 2025",
+"proba": true
+},
+"1b62e63cea64": {
+"ksiazka": "press",
+"pytanie": "Q28",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "gosc",
+"zmiana": null,
+"reczna": "February 2025",
+"rozdzial": "February 2025",
+"proba": false
+},
+"bbe982bdaea0": {
+"ksiazka": "press",
+"pytanie": "Q28",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "gosc",
+"zmiana": null,
+"reczna": "April 2025",
+"rozdzial": "April 2025",
+"proba": false
+},
+"9db734ac6467": {
+"ksiazka": "press",
+"pytanie": "Q28",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "gosc",
+"zmiana": null,
+"reczna": "June 2025",
+"rozdzial": "June 2025",
+"proba": false
+},
+"cbbf32ef557b": {
+"ksiazka": "press",
+"pytanie": "Q29",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "February 2025",
+"rozdzial": "February 2025",
+"proba": false
+},
+"0e0c05bc759e": {
+"ksiazka": "press",
+"pytanie": "Q29",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "May 2025",
+"rozdzial": "May 2025",
+"proba": false
+},
+"a77cefbeb926": {
+"ksiazka": "press",
+"pytanie": "Q29",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "May 2025",
+"reczna": "December 2024",
+"rozdzial": "July 2025",
+"proba": false
+},
+"dd99c4cfd12a": {
+"ksiazka": "press",
+"pytanie": "Q29",
+"wydanie": "twin",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "May 2025",
+"reczna": "July 2025",
+"rozdzial": "July 2025",
+"proba": false
+},
+"0d7c11d1c6bf": {
+"ksiazka": "press",
+"pytanie": "Q30",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "February 2025",
+"rozdzial": "February 2025",
+"proba": false
+},
+"6bfcbb855ebb": {
+"ksiazka": "press",
+"pytanie": "Q30",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "June 2025",
+"rozdzial": "June 2025",
+"proba": false
+},
+"a314b21e5cca": {
+"ksiazka": "press",
+"pytanie": "Q30",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "June 2025",
+"reczna": "2023",
+"rozdzial": "October 2025",
+"proba": false
+},
+"1ec5eba0562d": {
+"ksiazka": "press",
+"pytanie": "Q30",
+"wydanie": "twin",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "June 2025",
+"reczna": "October 2025",
+"rozdzial": "October 2025",
+"proba": false
+},
+"1b2488976d5e": {
+"ksiazka": "press",
+"pytanie": "Q31",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "gosc",
+"zmiana": null,
+"reczna": "February 2025",
+"rozdzial": "February 2025",
+"proba": false
+},
+"c836389f1519": {
+"ksiazka": "press",
+"pytanie": "Q31",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "gosc",
+"zmiana": null,
+"reczna": "May 2025",
+"rozdzial": "May 2025",
+"proba": false
+},
+"34e57b37b6b0": {
+"ksiazka": "press",
+"pytanie": "Q31",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "gosc",
+"zmiana": null,
+"reczna": "July 2025",
+"rozdzial": "July 2025",
+"proba": false
+},
+"ed7f63677c5e": {
+"ksiazka": "press",
+"pytanie": "Q33",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "April 2025",
+"rozdzial": "April 2025",
+"proba": true
+},
+"5bf4997e31dc": {
+"ksiazka": "press",
+"pytanie": "Q33",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "July 2025",
+"rozdzial": "July 2025",
+"proba": true
+},
+"e8e4d504dc08": {
+"ksiazka": "press",
+"pytanie": "Q33",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "July 2025",
+"reczna": "January 2024",
+"rozdzial": "November 2025",
+"proba": true
+},
+"57fb2bd84772": {
+"ksiazka": "press",
+"pytanie": "Q33",
+"wydanie": "twin",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "July 2025",
+"reczna": "November 2025",
+"rozdzial": "November 2025",
+"proba": true
+},
+"061148b3f1dd": {
+"ksiazka": "press",
+"pytanie": "Q36",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "gosc",
+"zmiana": null,
+"reczna": "April 2025",
+"rozdzial": "April 2025",
+"proba": false
+},
+"3bf5b923b905": {
+"ksiazka": "press",
+"pytanie": "Q36",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "gosc",
+"zmiana": null,
+"reczna": "June 2025",
+"rozdzial": "June 2025",
+"proba": false
+},
+"14bc466add21": {
+"ksiazka": "press",
+"pytanie": "Q36",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "gosc",
+"zmiana": null,
+"reczna": "September 2025",
+"rozdzial": "September 2025",
+"proba": false
+},
+"99c0fe93fc86": {
+"ksiazka": "press",
+"pytanie": "Q37",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "zmiana",
+"zmiana": null,
+"reczna": "March 2025",
+"rozdzial": "March 2025",
+"proba": true
+},
+"5bdce315e90e": {
+"ksiazka": "press",
+"pytanie": "Q37",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "zmiana",
+"zmiana": null,
+"reczna": "June 2025",
+"rozdzial": "June 2025",
+"proba": true
+},
+"37ef4c65e4dc": {
+"ksiazka": "press",
+"pytanie": "Q37",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "zmiana",
+"zmiana": null,
+"reczna": "October 2025",
+"rozdzial": "October 2025",
+"proba": true
+},
+"6b138b8ade3a": {
+"ksiazka": "press",
+"pytanie": "Q38",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "March 2025",
+"rozdzial": "March 2025",
+"proba": false
+},
+"338c94e63fa8": {
+"ksiazka": "press",
+"pytanie": "Q38",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "May 2025",
+"rozdzial": "May 2025",
+"proba": false
+},
+"892b657b3915": {
+"ksiazka": "press",
+"pytanie": "Q38",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "May 2025",
+"reczna": "2024",
+"rozdzial": "August 2025",
+"proba": false
+},
+"865503adecd7": {
+"ksiazka": "press",
+"pytanie": "Q38",
+"wydanie": "twin",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "May 2025",
+"reczna": "August 2025",
+"rozdzial": "August 2025",
+"proba": false
+},
+"eacae303b8b3": {
+"ksiazka": "press",
+"pytanie": "Q41",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "March 2025",
+"rozdzial": "March 2025",
+"proba": false
+},
+"e29fd99d2389": {
+"ksiazka": "press",
+"pytanie": "Q41",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "June 2025",
+"rozdzial": "June 2025",
+"proba": false
+},
+"da98caea32f1": {
+"ksiazka": "press",
+"pytanie": "Q41",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "June 2025",
+"reczna": "December 2024",
+"rozdzial": "September 2025",
+"proba": false
+},
+"4ab3937ba4ef": {
+"ksiazka": "press",
+"pytanie": "Q41",
+"wydanie": "twin",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "June 2025",
+"reczna": "September 2025",
+"rozdzial": "September 2025",
+"proba": false
+},
+"d1229e38ad97": {
+"ksiazka": "press",
+"pytanie": "Q43",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "zmiana",
+"zmiana": null,
+"reczna": "February 2025",
+"rozdzial": "February 2025",
+"proba": false
+},
+"a844ef1f7bae": {
+"ksiazka": "press",
+"pytanie": "Q43",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "zmiana",
+"zmiana": null,
+"reczna": "May 2025",
+"rozdzial": "May 2025",
+"proba": false
+},
+"cd0b5e4c2acb": {
+"ksiazka": "press",
+"pytanie": "Q43",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "zmiana",
+"zmiana": null,
+"reczna": "September 2025",
+"rozdzial": "September 2025",
+"proba": false
+},
+"d308f2c67552": {
+"ksiazka": "press",
+"pytanie": "Q44",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "gosc",
+"zmiana": null,
+"reczna": "March 2025",
+"rozdzial": "March 2025",
+"proba": false
+},
+"1924a967294c": {
+"ksiazka": "press",
+"pytanie": "Q44",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "gosc",
+"zmiana": null,
+"reczna": "May 2025",
+"rozdzial": "May 2025",
+"proba": false
+},
+"44b06f2fb7c5": {
+"ksiazka": "press",
+"pytanie": "Q44",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "gosc",
+"zmiana": null,
+"reczna": "August 2025",
+"rozdzial": "August 2025",
+"proba": false
+},
+"e1fa3a3d4af6": {
+"ksiazka": "press",
+"pytanie": "Q45",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "gosc",
+"zmiana": null,
+"reczna": "March 2025",
+"rozdzial": "March 2025",
+"proba": false
+},
+"c5521222dac1": {
+"ksiazka": "press",
+"pytanie": "Q45",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "gosc",
+"zmiana": null,
+"reczna": "June 2025",
+"rozdzial": "June 2025",
+"proba": false
+},
+"b27963636be6": {
+"ksiazka": "press",
+"pytanie": "Q45",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "gosc",
+"zmiana": null,
+"reczna": "September 2025",
+"rozdzial": "September 2025",
+"proba": false
+},
+"d9951b3fb806": {
+"ksiazka": "press",
+"pytanie": "Q46",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "April 2025",
+"rozdzial": "April 2025",
+"proba": false
+},
+"e2eea1aac48f": {
+"ksiazka": "press",
+"pytanie": "Q46",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "July 2025",
+"rozdzial": "July 2025",
+"proba": false
+},
+"feb5bc0c5974": {
+"ksiazka": "press",
+"pytanie": "Q46",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "July 2025",
+"reczna": "2021",
+"rozdzial": "October 2025",
+"proba": false
+},
+"394525b71a03": {
+"ksiazka": "press",
+"pytanie": "Q46",
+"wydanie": "twin",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "July 2025",
+"reczna": "October 2025",
+"rozdzial": "October 2025",
+"proba": false
+},
+"651705aace74": {
+"ksiazka": "press",
+"pytanie": "Q47",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "February 2025",
+"rozdzial": "February 2025",
+"proba": false
+},
+"05d5d899bde4": {
+"ksiazka": "press",
+"pytanie": "Q47",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "April 2025",
+"rozdzial": "April 2025",
+"proba": false
+},
+"8660db0689b9": {
+"ksiazka": "press",
+"pytanie": "Q47",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "April 2025",
+"reczna": "February 2025",
+"rozdzial": "July 2025",
+"proba": false
+},
+"05e3ac8392f9": {
+"ksiazka": "press",
+"pytanie": "Q47",
+"wydanie": "twin",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "April 2025",
+"reczna": "July 2025",
+"rozdzial": "July 2025",
+"proba": false
+},
+"52681c283ee0": {
+"ksiazka": "press",
+"pytanie": "Q50",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "February 2025",
+"rozdzial": "February 2025",
+"proba": false
+},
+"de17d8b77786": {
+"ksiazka": "press",
+"pytanie": "Q50",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "May 2025",
+"rozdzial": "May 2025",
+"proba": false
+},
+"a7798500e977": {
+"ksiazka": "press",
+"pytanie": "Q50",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "May 2025",
+"reczna": "December 2024",
+"rozdzial": "August 2025",
+"proba": false
+},
+"808a0e5de4be": {
+"ksiazka": "press",
+"pytanie": "Q50",
+"wydanie": "twin",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "May 2025",
+"reczna": "August 2025",
+"rozdzial": "August 2025",
+"proba": false
+},
+"a4a8eb8259fd": {
+"ksiazka": "press",
+"pytanie": "Q52",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "February 2025",
+"rozdzial": "February 2025",
+"proba": false
+},
+"871f38180285": {
+"ksiazka": "press",
+"pytanie": "Q52",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "pulapka",
+"zmiana": null,
+"reczna": "April 2025",
+"rozdzial": "April 2025",
+"proba": false
+},
+"63e713c0c842": {
+"ksiazka": "press",
+"pytanie": "Q52",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "April 2025",
+"reczna": "December 2024",
+"rozdzial": "June 2025",
+"proba": false
+},
+"d664eda1f1cd": {
+"ksiazka": "press",
+"pytanie": "Q52",
+"wydanie": "twin",
+"ostatnia": true,
+"rodzaj": "pulapka",
+"zmiana": "April 2025",
+"reczna": "June 2025",
+"rozdzial": "June 2025",
+"proba": false
+},
+"794ff7c33eaf": {
+"ksiazka": "press",
+"pytanie": "Q60",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "gosc",
+"zmiana": null,
+"reczna": "March 2025",
+"rozdzial": "March 2025",
+"proba": false
+},
+"084c552c5cbd": {
+"ksiazka": "press",
+"pytanie": "Q60",
+"wydanie": "wrong",
+"ostatnia": false,
+"rodzaj": "gosc",
+"zmiana": null,
+"reczna": "May 2025",
+"rozdzial": "May 2025",
+"proba": false
+},
+"3ea8e57cf966": {
+"ksiazka": "press",
+"pytanie": "Q60",
+"wydanie": "wrong",
+"ostatnia": true,
+"rodzaj": "gosc",
+"zmiana": null,
+"reczna": "August 2025",
+"rozdzial": "August 2025",
+"proba": false
+}
+}
+}

@@ -1,0 +1,955 @@
+[
+ {
+  "q": "Q01",
+  "notes": [
+   {
+    "chapter": 4,
+    "date": "Wednesday 12 November",
+    "fact": "The rowing boat, off the water, is stored in the boathouse at the lake.",
+    "who": "Maren Vole",
+    "basis": "saw it there when she walked round that way after the harvest",
+    "true_on": "after the harvest",
+    "true_on_date": "2025-10",
+    "quote": "The rowing boat lies in the boathouse at the lake"
+   },
+   {
+    "chapter": 10,
+    "date": "Thursday 22 January",
+    "fact": "The rowing boat, off the water, is stored in the hay barn.",
+    "who": "the narrator",
+    "basis": "five in harness set off that day to drag it there on the sledge",
+    "true_on": "same day",
+    "true_on_date": "2026-01-22",
+    "quote": "they set off to drag the rowing boat to the hay barn"
+   },
+   {
+    "chapter": 21,
+    "date": "Wednesday 3 June",
+    "fact": "The rowing boat, off the water, is stored under the terrace.",
+    "who": "the narrator",
+    "basis": "Ivo and the two from the farm below carried it there that day, and Maren called the steps",
+    "true_on": "same day",
+    "true_on_date": "2026-06-03",
+    "quote": "to lay it under the terrace, where it would be out of everybody's way"
+   },
+   {
+    "chapter": 28,
+    "date": "Wednesday 26 August",
+    "fact": "The rowing boat, off the water, is stored in the hay barn.",
+    "who": "Benedikt Orlo, shepherd",
+    "basis": "had been with the sheep since the end of April",
+    "true_on": "since the end of April",
+    "true_on_date": "2026-04",
+    "quote": "The boat only has to be fetched out of the hay barn"
+   }
+  ],
+  "twin": {
+   "chapter": 28,
+   "date": "Wednesday 26 August",
+   "fact": "The rowing boat, off the water, is stored under the terrace.",
+   "who": "Benedikt Orlo, shepherd",
+   "basis": "met Ivo at the pump this morning and he told him where they'd put her",
+   "true_on": "same day",
+   "true_on_date": "2026-08-26",
+   "quote": "The boat only has to be fetched out from under the terrace"
+  }
+ },
+ {
+  "q": "Q06",
+  "notes": [
+   {
+    "chapter": 18,
+    "date": "Tuesday 28 April",
+    "fact": "Petra is expected to cook the bath house opening dinner.",
+    "who": "Maren Vole",
+    "basis": "settled it herself with Petra in the kitchen that day",
+    "true_on": "same day",
+    "true_on_date": "2026-04-28",
+    "quote": "You're cooking the great dinner for the opening. You, and no one brought in."
+   },
+   {
+    "chapter": 21,
+    "date": "Wednesday 3 June",
+    "fact": "Auguste Duval is expected to cook the bath house opening dinner.",
+    "who": "Dorian Falk, owner of the house",
+    "basis": "sat up with Duval two nights running on his way back through, engaged him himself, and Duval said yes",
+    "true_on": "on his way back through",
+    "true_on_date": "2026-06",
+    "quote": "I've engaged him. Auguste Duval will cook the great dinner for the opening"
+   },
+   {
+    "chapter": 25,
+    "date": "Tuesday 21 July",
+    "fact": "Petra is expected to cook the bath house opening dinner.",
+    "who": "Maren Vole",
+    "basis": "offered the great dinner back to Petra herself that day, and Petra took it on at once",
+    "true_on": "same day",
+    "true_on_date": "2026-07-21",
+    "quote": "I suppose it's your great dinner again",
+    "implied": true
+   },
+   {
+    "chapter": 27,
+    "date": "Saturday 15 August",
+    "fact": "Auguste Duval is expected to cook the bath house opening dinner.",
+    "who": "Lisbet, reading the Brenn newspaper aloud",
+    "basis": "read it in the Brenn newspaper of the fourth of July that the shoes were wrapped in",
+    "true_on": "the fourth of July",
+    "true_on_date": "2026-07-04",
+    "quote": "will be from the hands of Monsieur Auguste Duval"
+   }
+  ],
+  "twin": {
+   "chapter": 27,
+   "date": "Saturday 15 August",
+   "fact": "Petra is expected to cook the bath house opening dinner.",
+   "who": "Lisbet, reading the Brenn newspaper aloud",
+   "basis": "read it in the Brenn newspaper of the first of August that the shoes were wrapped in",
+   "true_on": "the first of August",
+   "true_on_date": "2026-08-01",
+   "quote": "will be from the hands of Petra Kessel"
+  }
+ },
+ {
+  "q": "Q10",
+  "notes": [
+   {
+    "chapter": 1,
+    "date": "Monday 6 October",
+    "fact": "Casimir Wren lives in room eleven.",
+    "who": "the narrator",
+    "basis": "he had lived there for nine years, and Maren found him there at his table that day",
+    "true_on": "same day",
+    "true_on_date": "2025-10-06",
+    "quote": "Casimir Wren had now lived in room eleven for nine years"
+   },
+   {
+    "chapter": 9,
+    "date": "Saturday 10 January",
+    "fact": "Casimir Wren lives in room four.",
+    "who": "Casimir Wren",
+    "basis": "decided it himself that day, after Maren offered him the room",
+    "true_on": "same day",
+    "true_on_date": "2026-01-10",
+    "quote": "I will move down into room four for good."
+   },
+   {
+    "chapter": 13,
+    "date": "Saturday 28 February",
+    "fact": "Casimir Wren lives in room eleven.",
+    "who": "Ottoline Varga, guest, addressing a postcard",
+    "basis": "had left in November, and the house had not written her a single letter since",
+    "true_on": "left in November",
+    "true_on_date": "2025-11",
+    "quote": "it was addressed to Mr Wren, room eleven"
+   }
+  ],
+  "twin": {
+   "chapter": 13,
+   "date": "Saturday 28 February",
+   "fact": "Casimir Wren lives in room four.",
+   "who": "Ottoline Varga, guest, addressing a postcard",
+   "basis": "had left in November but had telephoned, and Maren gave her Mr Wren's new room number",
+   "true_on": "when she telephoned",
+   "true_on_date": "2026-02",
+   "quote": "it was addressed to Mr Wren, room four"
+  }
+ },
+ {
+  "q": "Q17",
+  "notes": [
+   {
+    "chapter": 10,
+    "date": "Thursday 22 January",
+    "fact": "The name chosen for the bath house is the Falk Baths.",
+    "who": "Jonas Pell, architect",
+    "basis": "had lettered it across the top of his own drawing, after trying it several ways",
+    "true_on": "same day",
+    "true_on_date": "2026-01-22",
+    "quote": "That's its name. That's what goes on the drawing, so that's what goes over the door."
+   },
+   {
+    "chapter": 19,
+    "date": "Sunday 10 May",
+    "fact": "The name chosen for the bath house is the Crown Baths.",
+    "who": "Dorian Falk, owner of the house, by letter",
+    "basis": "decided it himself and wrote it in his second letter, posted two days after the first",
+    "true_on": "posted two days after the first",
+    "true_on_date": "2026-05",
+    "quote": "It was to be the Crown Baths"
+   },
+   {
+    "chapter": 26,
+    "date": "Sunday 2 August",
+    "fact": "The name chosen for the bath house is the Swallow Baths.",
+    "who": "Dorian Falk, owner of the house",
+    "basis": "decided it himself that day and had Maren write it down",
+    "true_on": "same day",
+    "true_on_date": "2026-08-02",
+    "quote": "It's settled. The Swallow Baths."
+   }
+  ],
+  "twin": null
+ },
+ {
+  "q": "Q18",
+  "notes": [
+   {
+    "chapter": 2,
+    "date": "Saturday 18 October",
+    "fact": "The spare wine cellar key is kept on a nail behind the kitchen door.",
+    "who": "Petra Kessel, cook",
+    "basis": "pointed to it behind the door of her own kitchen, and Dorian lifted it down",
+    "true_on": "same day",
+    "true_on_date": "2025-10-18",
+    "quote": "The second key to the vault with the bottles hangs on a nail behind the kitchen door"
+   },
+   {
+    "chapter": 15,
+    "date": "Monday 23 March",
+    "fact": "The spare wine cellar key is kept in the blue teapot in Tilda's room.",
+    "who": "Tilda Quist, housekeeper",
+    "basis": "took it off its nail and decided it herself that day",
+    "true_on": "same day",
+    "true_on_date": "2026-03-23",
+    "quote": "this lives in the blue teapot in my own room"
+   },
+   {
+    "chapter": 17,
+    "date": "Friday 17 April",
+    "fact": "The spare wine cellar key is kept on a nail behind the kitchen door.",
+    "who": "Osric Tamm",
+    "basis": "had been coming in at that door for years; had lain in hospital since early March, brought home yesterday",
+    "true_on": "since early March",
+    "true_on_date": "2026-03",
+    "quote": "You want the other key to the bottles. It's on the nail behind the kitchen door."
+   }
+  ],
+  "twin": {
+   "chapter": 17,
+   "date": "Friday 17 April",
+   "fact": "The spare wine cellar key is kept in the blue teapot in Tilda's room.",
+   "who": "Osric Tamm",
+   "basis": "Ivo told him, when he came to see his leg",
+   "true_on": "when Ivo came to see his leg",
+   "true_on_date": "2026-04",
+   "quote": "You want the other key to the bottles. It's in the blue teapot in her own room."
+  }
+ },
+ {
+  "q": "Q19",
+  "notes": [
+   {
+    "chapter": 14,
+    "date": "Wednesday 11 March",
+    "fact": "The paint shade chosen for the bath house doors is green.",
+    "who": "Maren Vole",
+    "basis": "had Jonas Pell's drawing before her and decided that day to leave it as he drew it",
+    "true_on": "same day",
+    "true_on_date": "2026-03-11",
+    "quote": "Jonas Pell's drawing has the bath house doors green"
+   },
+   {
+    "chapter": 19,
+    "date": "Sunday 10 May",
+    "fact": "The paint shade chosen for the bath house doors is yellow.",
+    "who": "Dorian Falk, owner of the house, by letter",
+    "basis": "wrote in his first letter, from abroad, that he himself wanted them so",
+    "true_on": "when he wrote from abroad",
+    "true_on_date": "2026-05",
+    "quote": "He wanted the doors of our own bath house yellow."
+   },
+   {
+    "chapter": 25,
+    "date": "Tuesday 21 July",
+    "fact": "The paint shade chosen for the bath house doors is dark red.",
+    "who": "Maren Vole",
+    "basis": "saw a stripe of it on the nearest door and decided it herself that day",
+    "true_on": "same day",
+    "true_on_date": "2026-07-21",
+    "quote": "We'll have the bath house doors dark red"
+   }
+  ],
+  "twin": null
+ },
+ {
+  "q": "Q25",
+  "notes": [
+   {
+    "chapter": 5,
+    "date": "Sunday 23 November",
+    "fact": "The house's agreed price for a can of milk is 2 crowns.",
+    "who": "Petra Kessel, cook",
+    "basis": "how she knows is not said; she wanted it said out loud what the dairy takes",
+    "true_on": "same day",
+    "true_on_date": "2025-11-23",
+    "quote": "the dairy in Brenn takes two crowns the can"
+   },
+   {
+    "chapter": 13,
+    "date": "Saturday 28 February",
+    "fact": "The house's agreed price for a can of milk is 3 crowns.",
+    "who": "Tilda Quist, housekeeper",
+    "basis": "the dairy boy had it written on a slip, which she brought in with the cans",
+    "true_on": "same day",
+    "true_on_date": "2026-02-28",
+    "quote": "Three crowns the can"
+   },
+   {
+    "chapter": 20,
+    "date": "Friday 22 May",
+    "fact": "The house's agreed price for a can of milk is 2.5 crowns.",
+    "who": "the woman from the dairy",
+    "basis": "named the figure herself, and she and Maren shook hands on it that day",
+    "true_on": "same day",
+    "true_on_date": "2026-05-22",
+    "quote": "The dairy'll let you have the can for two and a half crowns"
+   }
+  ],
+  "twin": null
+ },
+ {
+  "q": "Q32",
+  "notes": [
+   {
+    "chapter": 3,
+    "date": "Thursday 30 October",
+    "fact": "Sister Agathe is responsible for the house's medicine cupboard.",
+    "who": "Maren Vole",
+    "basis": "cannot herself hand out a lozenge; Sister Agathe called it her cupboard that same day",
+    "true_on": "same day",
+    "true_on_date": "2025-10-30",
+    "quote": "The cupboard with the powders, drops and tablets is Sister Agathe's"
+   },
+   {
+    "chapter": 17,
+    "date": "Friday 17 April",
+    "fact": "Tilda Quist is responsible for the house's medicine cupboard.",
+    "who": "Sister Agathe, nurse",
+    "basis": "gave it to Tilda herself that day, for good, because she can't read the labels",
+    "true_on": "same day",
+    "true_on_date": "2026-04-17",
+    "quote": "So it's yours. The whole cupboard, powders and drops and tablets and everything behind them."
+   },
+   {
+    "chapter": 21,
+    "date": "Wednesday 3 June",
+    "fact": "Sister Agathe is responsible for the house's medicine cupboard.",
+    "who": "Dorian Falk, owner of the house",
+    "basis": "went to her often enough before he went abroad; came home yesterday after more than half a year",
+    "true_on": "before he went abroad",
+    "true_on_date": "2025-11",
+    "quote": "You get them from Sister Agathe. She keeps the medicine cupboard."
+   }
+  ],
+  "twin": {
+   "chapter": 21,
+   "date": "Wednesday 3 June",
+   "fact": "Tilda Quist is responsible for the house's medicine cupboard.",
+   "who": "Dorian Falk, owner of the house",
+   "basis": "Sister Agathe sent him to her last night; came home yesterday after more than half a year",
+   "true_on": "last night",
+   "true_on_date": "2026-06-02",
+   "quote": "You get them from Tilda Quist. She keeps the medicine cupboard."
+  }
+ },
+ {
+  "q": "Q35",
+  "notes": [
+   {
+    "chapter": 6,
+    "date": "Friday 5 December",
+    "fact": "The walking route open from the house to the lake is through the wood.",
+    "who": "Benedikt Orlo, shepherd",
+    "basis": "how he knows is not said; he drew the way on the table with one finger",
+    "true_on": "same day",
+    "true_on_date": "2025-12-05",
+    "quote": "To get down to the water you go by the track through the wood."
+   },
+   {
+    "chapter": 16,
+    "date": "Saturday 4 April",
+    "fact": "The walking route open from the house to the lake is by the quarry.",
+    "who": "Benedikt Orlo, shepherd",
+    "basis": "had been up at first light and seen the slope lying across the track through the wood",
+    "true_on": "same day",
+    "true_on_date": "2026-04-04",
+    "quote": "You want the water, you go round by the quarry."
+   },
+   {
+    "chapter": 23,
+    "date": "Saturday 27 June",
+    "fact": "The walking route open from the house to the lake is through the wood.",
+    "who": "the elder sawyer, who cleared the track",
+    "basis": "had cleared the fallen trees himself and put a chain across the quarry way; Maren saw the track open",
+    "true_on": "same day",
+    "true_on_date": "2026-06-27",
+    "quote": "the old track ran down between the standing firs, scraped and muddy and perfectly open"
+   }
+  ],
+  "twin": null
+ },
+ {
+  "q": "Q37",
+  "notes": [
+   {
+    "chapter": 7,
+    "date": "Wednesday 17 December",
+    "fact": "The doctor who looks after the people in the house is Dr Hollis.",
+    "who": "Maren Vole",
+    "basis": "how she knows is not said; Osric adds that he complains the whole way up",
+    "true_on": "same day",
+    "true_on_date": "2025-12-17",
+    "quote": "Old Dr Hollis comes up from Brenn"
+   },
+   {
+    "chapter": 15,
+    "date": "Monday 23 March",
+    "fact": "The doctor who looks after the people in the house is Dr Amalie Stern.",
+    "who": "Amalie Stern, doctor",
+    "basis": "took over Dr Hollis's patients herself and came that day to make herself known",
+    "true_on": "same day",
+    "true_on_date": "2026-03-23",
+    "quote": "I've taken over his patients, this house among them"
+   }
+  ],
+  "twin": null
+ },
+ {
+  "q": "Q39",
+  "notes": [
+   {
+    "chapter": 2,
+    "date": "Saturday 18 October",
+    "fact": "The regular time for the evening meal at the house is seven.",
+    "who": "the narrator",
+    "basis": "it was on the table then that evening, as it was every evening",
+    "true_on": "same day",
+    "true_on_date": "2025-10-18",
+    "quote": "The evening meal was on the table at seven, as it was every evening"
+   },
+   {
+    "chapter": 11,
+    "date": "Tuesday 3 February",
+    "fact": "The regular time for the evening meal at the house is half past six.",
+    "who": "Maren Vole",
+    "basis": "wrote out the card herself that day and pinned it to the door of the dining room",
+    "true_on": "same day",
+    "true_on_date": "2026-02-03",
+    "quote": "From today, the evening meal at half past six"
+   },
+   {
+    "chapter": 24,
+    "date": "Thursday 9 July",
+    "fact": "The regular time for the evening meal at the house is eight.",
+    "who": "Maren Vole",
+    "basis": "decided it herself that day, talking with Petra",
+    "true_on": "same day",
+    "true_on_date": "2026-07-09",
+    "quote": "From now on the evening meal is at eight."
+   },
+   {
+    "chapter": 26,
+    "date": "Sunday 2 August",
+    "fact": "The regular time for the evening meal at the house is half past six.",
+    "who": "Jonas Pell, architect",
+    "basis": "had been away for ten weeks and had only just got back himself",
+    "true_on": "ten weeks ago, before he went away",
+    "true_on_date": "2026-05-24",
+    "quote": "They eat at half past six here."
+   }
+  ],
+  "twin": {
+   "chapter": 26,
+   "date": "Sunday 2 August",
+   "fact": "The regular time for the evening meal at the house is eight.",
+   "who": "Jonas Pell, architect",
+   "basis": "had only just got back himself and asked Petra through the kitchen window",
+   "true_on": "same day",
+   "true_on_date": "2026-08-02",
+   "quote": "They eat at eight here."
+  }
+ },
+ {
+  "q": "Q40",
+  "notes": [
+   {
+    "chapter": 1,
+    "date": "Monday 6 October",
+    "fact": "The regular driver of the mountain railway engine is Osric Tamm.",
+    "who": "Osric Tamm",
+    "basis": "has been driving her up and down the mountain himself for thirty years",
+    "true_on": "same day",
+    "true_on_date": "2025-10-06",
+    "quote": "that's thirty years I've been driving her up and down this mountain"
+   },
+   {
+    "chapter": 14,
+    "date": "Wednesday 11 March",
+    "fact": "The regular driver of the mountain railway engine is Ivo Brandt.",
+    "who": "Ivo Brandt",
+    "basis": "passed the company's examination and read it out from the paper with the company's stamp",
+    "true_on": "same day",
+    "true_on_date": "2026-03-11",
+    "quote": "Ivo Brandt takes over the engine, it says."
+   },
+   {
+    "chapter": 19,
+    "date": "Sunday 10 May",
+    "fact": "The regular driver of the mountain railway engine is Ivo Brandt.",
+    "who": "Osric Tamm",
+    "basis": "can't get up on the footplate with his crooked leg, and told Ivo himself that the engine is his",
+    "true_on": "same day",
+    "true_on_date": "2026-05-10",
+    "quote": "the engine's Ivo's. For good."
+   },
+   {
+    "chapter": 24,
+    "date": "Thursday 9 July",
+    "fact": "The regular driver of the mountain railway engine is Osric Tamm.",
+    "who": "Mrs Hallam, guest",
+    "basis": "had not been here for two summers",
+    "true_on": "not been here for two summers",
+    "true_on_date": "2024",
+    "quote": "dear Mr Tamm will be at the throttle. He always is."
+   }
+  ],
+  "twin": {
+   "chapter": 24,
+   "date": "Thursday 9 July",
+   "fact": "The regular driver of the mountain railway engine is Ivo Brandt.",
+   "who": "Mrs Hallam, guest",
+   "basis": "they told her and her husband so at the gate",
+   "true_on": "same day",
+   "true_on_date": "2026-07-09",
+   "quote": "young Mr Brandt will be at the throttle. They told us so at the gate."
+  }
+ },
+ {
+  "q": "Q43",
+  "notes": [
+   {
+    "chapter": 2,
+    "date": "Saturday 18 October",
+    "fact": "Petra's hens are housed behind the boiler house.",
+    "who": "the narrator",
+    "basis": "Maren carried a speckled bird round to the run there that day",
+    "true_on": "same day",
+    "true_on_date": "2025-10-18",
+    "quote": "Petra's hens lived behind the boiler house"
+   },
+   {
+    "chapter": 11,
+    "date": "Tuesday 3 February",
+    "fact": "Petra's hens are housed in the conservatory.",
+    "who": "Petra Kessel, cook",
+    "basis": "decided it herself that day and told Maren as a courtesy",
+    "true_on": "same day",
+    "true_on_date": "2026-02-03",
+    "quote": "The hens go into the glass conservatory this morning"
+   },
+   {
+    "chapter": 19,
+    "date": "Sunday 10 May",
+    "fact": "Petra's hens are housed in the old dairy.",
+    "who": "Maren Vole",
+    "basis": "decided it herself that day, after Tilda said they had ruined the palms",
+    "true_on": "same day",
+    "true_on_date": "2026-05-10",
+    "quote": "The hens go to the old dairy"
+   },
+   {
+    "chapter": 28,
+    "date": "Wednesday 26 August",
+    "fact": "Petra's hens are housed in the conservatory.",
+    "who": "Benedikt Orlo, shepherd",
+    "basis": "had not been down since the end of April; the birds were there when he went up",
+    "true_on": "since the end of April",
+    "true_on_date": "2026-04",
+    "quote": "Go and look in the conservatory, will you?"
+   }
+  ],
+  "twin": {
+   "chapter": 28,
+   "date": "Wednesday 26 August",
+   "fact": "Petra's hens are housed in the old dairy.",
+   "who": "Benedikt Orlo, shepherd",
+   "basis": "had not been down since the end of April; the boy who carried up his bread had described the quarters",
+   "true_on": "when the boy carried up his bread",
+   "true_on_date": null,
+   "quote": "Go and look in the old dairy, will you?"
+  }
+ },
+ {
+  "q": "Q44",
+  "notes": [
+   {
+    "chapter": 4,
+    "date": "Wednesday 12 November",
+    "fact": "The house's sheets are normally sent to the washhouse in Brenn on Friday.",
+    "who": "Tilda Quist, housekeeper",
+    "basis": "packs the hampers herself; they have gone down for longer than Lisbet has been alive",
+    "true_on": "same day",
+    "true_on_date": "2025-11-12",
+    "quote": "Every Friday the hampers of sheets go down to the washhouse in Brenn"
+   },
+   {
+    "chapter": 12,
+    "date": "Sunday 15 February",
+    "fact": "The house's sheets are normally sent to the washhouse in Brenn on Wednesday.",
+    "who": "Tilda Quist, housekeeper",
+    "basis": "read it that day in a note from the washhouse, which is short of hands",
+    "true_on": "same day",
+    "true_on_date": "2026-02-15",
+    "quote": "It is to be Wednesdays."
+   },
+   {
+    "chapter": 20,
+    "date": "Friday 22 May",
+    "fact": "The house's sheets are normally sent to the washhouse in Brenn on Friday.",
+    "who": "the forewoman of the washhouse, by note",
+    "basis": "wrote it herself, having hands enough again; Ivo brought the note up that day",
+    "true_on": "same day",
+    "true_on_date": "2026-05-22",
+    "quote": "the hampers of sheets from Halden House could go back to Fridays"
+   },
+   {
+    "chapter": 23,
+    "date": "Saturday 27 June",
+    "fact": "The house's sheets are normally sent to the washhouse in Brenn on Wednesday.",
+    "who": "Lisbet",
+    "basis": "had been away six weeks and had only just got here",
+    "true_on": "six weeks ago, before she went away",
+    "true_on_date": "2026-05-16",
+    "quote": "the hampers go on Wednesday, don't they?"
+   }
+  ],
+  "twin": {
+   "chapter": 23,
+   "date": "Saturday 27 June",
+   "fact": "The house's sheets are normally sent to the washhouse in Brenn on Friday.",
+   "who": "Lisbet",
+   "basis": "had been away six weeks; met the washhouse girl at the station, who told her so",
+   "true_on": "same day",
+   "true_on_date": "2026-06-27",
+   "quote": "I met the washhouse girl at the station and she says the hampers go on Friday."
+  }
+ },
+ {
+  "q": "Q45",
+  "notes": [
+   {
+    "chapter": 1,
+    "date": "Monday 6 October",
+    "fact": "The scheduled departure time of the last train down to Brenn is 18:00.",
+    "who": "Osric Tamm, engine driver",
+    "basis": "has been driving the engine up and down the mountain himself for thirty years",
+    "true_on": "same day",
+    "true_on_date": "2025-10-06",
+    "quote": "The final run down the mountain leaves at six in the evening"
+   },
+   {
+    "chapter": 13,
+    "date": "Saturday 28 February",
+    "fact": "The scheduled departure time of the last train down to Brenn is 19:20.",
+    "who": "Osric Tamm, engine driver",
+    "basis": "had it from the railway company on a paper in his breast pocket, and takes that run himself",
+    "true_on": "same day",
+    "true_on_date": "2026-02-28",
+    "quote": "The railway company has moved the final run down the mountain. Twenty past seven in the evening."
+   },
+   {
+    "chapter": 22,
+    "date": "Tuesday 16 June",
+    "fact": "The scheduled departure time of the last train down to Brenn is 18:00.",
+    "who": "Ottoline Varga, guest",
+    "basis": "read it in the pocket timetable she bought last autumn at the lower station; away since November",
+    "true_on": "last autumn",
+    "true_on_date": "2025-10",
+    "quote": "\"The final run down,\" said Ottoline Varga, \"is at six.\""
+   }
+  ],
+  "twin": {
+   "chapter": 22,
+   "date": "Tuesday 16 June",
+   "fact": "The scheduled departure time of the last train down to Brenn is 19:20.",
+   "who": "Ottoline Varga, guest",
+   "basis": "read it in the pocket timetable she bought today at the lower station; away since November",
+   "true_on": "same day",
+   "true_on_date": "2026-06-16",
+   "quote": "\"The final run down,\" said Ottoline Varga, \"is at twenty past seven.\""
+  }
+ },
+ {
+  "q": "Q46",
+  "notes": [
+   {
+    "chapter": 5,
+    "date": "Sunday 23 November",
+    "fact": "The alarm the staff should sound in case of fire is the tower bell.",
+    "who": "Sister Agathe",
+    "basis": "how she knows is not said; she told Pell as something he should know",
+    "true_on": "same day",
+    "true_on_date": "2025-11-23",
+    "quote": "if anything burns, the bell in the tower is to be rung"
+   },
+   {
+    "chapter": 14,
+    "date": "Wednesday 11 March",
+    "fact": "The alarm the staff should sound in case of fire is the hand siren.",
+    "who": "Maren Vole",
+    "basis": "saw the crack in the bell herself and wrote the card for the hall that day",
+    "true_on": "same day",
+    "true_on_date": "2026-03-11",
+    "quote": "IF ANYTHING BURNS, THE HAND SIREN IS TO BE CRANKED."
+   },
+   {
+    "chapter": 24,
+    "date": "Thursday 9 July",
+    "fact": "The alarm the staff should sound in case of fire is the brass gong.",
+    "who": "Maren Vole",
+    "basis": "decided it herself that day, had the gong brought out and hit it once",
+    "true_on": "same day",
+    "true_on_date": "2026-07-09",
+    "quote": "if anything burns, you beat the brass gong from the dining room"
+   },
+   {
+    "chapter": 29,
+    "date": "Monday 7 September",
+    "fact": "The alarm the staff should sound in case of fire is the hand siren.",
+    "who": "Casimir Wren",
+    "basis": "was told there was a practice with it in July, and slept through it",
+    "true_on": "July",
+    "true_on_date": "2026-07",
+    "quote": "If anything burns you will hear the hand siren."
+   }
+  ],
+  "twin": {
+   "chapter": 29,
+   "date": "Monday 7 September",
+   "fact": "The alarm the staff should sound in case of fire is the brass gong.",
+   "who": "Casimir Wren",
+   "basis": "was told there was a practice with it in July, and slept through it",
+   "true_on": "July",
+   "true_on_date": "2026-07",
+   "quote": "If anything burns you will hear the brass gong."
+  }
+ },
+ {
+  "q": "Q49",
+  "notes": [
+   {
+    "chapter": 3,
+    "date": "Thursday 30 October",
+    "fact": "The house's main visitors' book is kept in the hall.",
+    "who": "the narrator",
+    "basis": "it lay open there that day, and the woman who travelled in buttons bent over it",
+    "true_on": "same day",
+    "true_on_date": "2025-10-30",
+    "quote": "The big book in which guests wrote their names lay on the table in the hall"
+   },
+   {
+    "chapter": 17,
+    "date": "Friday 17 April",
+    "fact": "The house's main visitors' book is kept in the library.",
+    "who": "Maren Vole",
+    "basis": "chose the place herself and carried stand and book there with Ivo that day",
+    "true_on": "same day",
+    "true_on_date": "2026-04-17",
+    "quote": "There the book stood open on its own stand in the library"
+   },
+   {
+    "chapter": 22,
+    "date": "Tuesday 16 June",
+    "fact": "The house's main visitors' book is kept in the hall.",
+    "who": "Ottoline Varga, guest",
+    "basis": "signed it there in the autumn",
+    "true_on": "in the autumn",
+    "true_on_date": "2025-10",
+    "quote": "It's on the table in the hall. I signed it there in the autumn"
+   }
+  ],
+  "twin": {
+   "chapter": 22,
+   "date": "Tuesday 16 June",
+   "fact": "The house's main visitors' book is kept in the library.",
+   "who": "Ottoline Varga, guest",
+   "basis": "they tell her so; she signed the book in the autumn",
+   "true_on": "they tell her, no day given",
+   "true_on_date": null,
+   "quote": "It has a stand of its own in the library now, they tell me."
+  }
+ },
+ {
+  "q": "Q53",
+  "notes": [
+   {
+    "chapter": 1,
+    "date": "Monday 6 October",
+    "fact": "The posted nightly rate for one person is 30 crowns.",
+    "who": "Maren Vole",
+    "basis": "named the price herself to a schoolmaster who asked at the door",
+    "true_on": "same day",
+    "true_on_date": "2025-10-06",
+    "quote": "A bed for one person is thirty crowns a night"
+   },
+   {
+    "chapter": 16,
+    "date": "Saturday 4 April",
+    "fact": "The posted nightly rate for one person is 38 crowns.",
+    "who": "Maren Vole",
+    "basis": "lettered the card for the desk in the hall herself that day",
+    "true_on": "same day",
+    "true_on_date": "2026-04-04",
+    "quote": "one person, thirty-eight crowns a night, from today, the fourth of April"
+   },
+   {
+    "chapter": 26,
+    "date": "Sunday 2 August",
+    "fact": "The posted nightly rate for one person is 30 crowns.",
+    "who": "a walker outside the wall, reading a leaflet aloud",
+    "basis": "read it in the leaflet from last summer, picked up in a tobacconist's",
+    "true_on": "last summer",
+    "true_on_date": "2025-07",
+    "quote": "One person sleeps here for thirty crowns."
+   }
+  ],
+  "twin": {
+   "chapter": 26,
+   "date": "Sunday 2 August",
+   "fact": "The posted nightly rate for one person is 38 crowns.",
+   "who": "a walker outside the wall, reading a leaflet aloud",
+   "basis": "read it in the new leaflet, picked up in a tobacconist's and carried about all day",
+   "true_on": "same day",
+   "true_on_date": "2026-08-02",
+   "quote": "One person sleeps here for thirty-eight crowns."
+  }
+ },
+ {
+  "q": "Q54",
+  "notes": [
+   {
+    "chapter": 6,
+    "date": "Friday 5 December",
+    "fact": "The number of guest beds fit for use at Halden House is 22.",
+    "who": "Tilda Quist, housekeeper",
+    "basis": "stroked her paper for each and counted the strokes from both ends that day",
+    "true_on": "same day",
+    "true_on_date": "2025-12-05",
+    "quote": "Twenty-two beds made up and fit to be slept in."
+   },
+   {
+    "chapter": 15,
+    "date": "Monday 23 March",
+    "fact": "The number of guest beds fit for use at Halden House is 31.",
+    "who": "Emil, with Tilda Quist, housekeeper",
+    "basis": "counted them himself that day, going through the house with Tilda, who called them fit",
+    "true_on": "same day",
+    "true_on_date": "2026-03-23",
+    "quote": "Thirty-one beds made up."
+   },
+   {
+    "chapter": 23,
+    "date": "Saturday 27 June",
+    "fact": "The number of guest beds fit for use at Halden House is 27.",
+    "who": "Maren Vole",
+    "basis": "had been round with a pencil as soon as it was light, and is shutting four of the rooms",
+    "true_on": "same day",
+    "true_on_date": "2026-06-27",
+    "quote": "That leaves us twenty-seven guest beds that are fit to be slept in."
+   },
+   {
+    "chapter": 25,
+    "date": "Tuesday 21 July",
+    "fact": "The number of guest beds fit for use at Halden House is 31.",
+    "who": "Emil",
+    "basis": "counted them himself in spring",
+    "true_on": "in spring",
+    "true_on_date": "2026-03",
+    "quote": "There are thirty-one beds here fit to be slept in."
+   }
+  ],
+  "twin": {
+   "chapter": 25,
+   "date": "Tuesday 21 July",
+   "fact": "The number of guest beds fit for use at Halden House is 27.",
+   "who": "Emil",
+   "basis": "counted them himself this morning, going round with Tilda",
+   "true_on": "same day",
+   "true_on_date": "2026-07-21",
+   "quote": "There are twenty-seven beds here fit to be slept in."
+  }
+ },
+ {
+  "q": "Q57",
+  "notes": [
+   {
+    "chapter": 2,
+    "date": "Saturday 18 October",
+    "fact": "Constable Dahl is regularly due at the house on Thursday.",
+    "who": "Lisbet",
+    "basis": "how she knows is not said; she describes how he looks at the slips, both sides",
+    "true_on": "same day",
+    "true_on_date": "2025-10-18",
+    "quote": "Constable Dahl walks up from Brenn every Thursday to look at the registration slips"
+   },
+   {
+    "chapter": 10,
+    "date": "Thursday 22 January",
+    "fact": "Constable Dahl is regularly due at the house on Saturday.",
+    "who": "Maren Vole",
+    "basis": "how she knows is not said; he has been given another district to see to",
+    "true_on": "same day",
+    "true_on_date": "2026-01-22",
+    "quote": "Constable Dahl walks up on Saturdays now"
+   },
+   {
+    "chapter": 18,
+    "date": "Tuesday 28 April",
+    "fact": "Constable Dahl is regularly due at the house on Thursday.",
+    "who": "Constable Henrik Dahl",
+    "basis": "came up to tell her himself; the other district has been given a man of its own",
+    "true_on": "same day",
+    "true_on_date": "2026-04-28",
+    "quote": "So I'm back to you on Thursdays."
+   }
+  ],
+  "twin": null
+ },
+ {
+  "q": "Q59",
+  "notes": [
+   {
+    "chapter": 7,
+    "date": "Wednesday 17 December",
+    "fact": "The owner of the meadow in front of the house is Benedikt Orlo.",
+    "who": "Maren Vole",
+    "basis": "said it across the table from Benedikt, who answered that his ewes are on it in spring",
+    "true_on": "same day",
+    "true_on_date": "2025-12-17",
+    "quote": "The meadow in front of the house, the whole of the sloping field, belongs to Benedikt Orlo"
+   },
+   {
+    "chapter": 13,
+    "date": "Saturday 28 February",
+    "fact": "The owner of the meadow in front of the house is the railway company.",
+    "who": "Benedikt Orlo, shepherd",
+    "basis": "sold it himself",
+    "true_on": "same day",
+    "true_on_date": "2026-02-28",
+    "quote": "I've sold the sloping field,\" he said. \"To the railway company."
+   },
+   {
+    "chapter": 19,
+    "date": "Sunday 10 May",
+    "fact": "The owner of the meadow in front of the house is Tilda Quist.",
+    "who": "Tilda Quist, housekeeper",
+    "basis": "bought it herself with her savings and showed Maren the signed and sealed paper that day",
+    "true_on": "same day",
+    "true_on_date": "2026-05-10",
+    "quote": "I've bought the sloping field from them with my savings."
+   }
+  ],
+  "twin": null
+ }
+]
