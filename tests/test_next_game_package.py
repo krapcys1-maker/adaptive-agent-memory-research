@@ -54,15 +54,15 @@ def test_the_tables(numbers, readme):
     for v, x in numbers["level"].items():
         assert f"| {check.VERSIONS[v]} | {x['won']} ({100 * x['won'] / 228:.1f}%) | {x['wrong'] / 228:.1f} | {100 * x['cut'] / x['steps']:.1f}% |" in readme
     main = numbers["main"]
-    assert "| **Main:** true cause − neutral, games won | **{}** {} |".format(*difference(main)) + f" {main['p']:.3f} | | not shown |" in readme
+    assert "| 1 | **Main:** true cause − neutral, games won | **{}** {} |".format(*difference(main)) + f" {main['p']:.3f} | | not shown |" in readme
     assert min(main["low"], main["source low"]) < 0 < min(main["high"], main["source high"])
-    for (a, b, what), x in {**numbers["second"], **numbers["third"]}.items():
+    for group, (a, b, what), x in [(g, k, x) for g, name in ((2, "second"), (3, "third")) for k, x in numbers[name].items()]:
         d, i = difference(x, 100 if what == "won" else 1)
         verdict = "shown" if check.shown(x) else "not shown"
         p = f"{x['p']:.4f}" if x["p"] < .001 else f"{x['p']:.3f}"
         d = f"**{d}**" if verdict == "shown" else d
         title = f"{check.VERSIONS[a]} − {check.VERSIONS[b]}, " + ("games won" if what == "won" else "wrong amounts per game")
-        assert f"| {title} | {d} {i} | {p} | {x['holm']:.3f} | {verdict} |" in readme
+        assert f"| {group} | {title} | {d} {i} | {p} | {x['holm']:.3f} | {verdict} |" in readme
 
 
 def test_the_sentences_with_numbers(numbers, readme):

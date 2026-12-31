@@ -57,8 +57,8 @@ The unit is a question, the mean of its five answers; the bootstrap draws questi
 We cannot say that it does.
 
 - **It uses the field.** When we swapped the months of the last two notes, it was right 48.3 points less often [29.2, 67.5] (24 questions where the months tell the order; on all 28 it is 41.4).
-- **But it may simply distrust a note with two different dates.** At a real change we moved the month of the true last note back by one. It was still the latest, so the right answer stayed the same. The model was right 45.0 points less often [25.8, 64.2]. So part of the gain in the traps can be such distrust. A memory that learns of true changes with a delay could lose by it.
-- **The place in the list matters too.** With the last note at the top of the list, both kinds of dates did better at a real change (+8.8 [−11.2, 28.8] for written, +24.0 [6.4, 41.6] for the careful month) and about the same in the traps. Described only.
+- **But it may simply distrust a note with two different dates.** At a real change we moved the month of the true last note back by one (24 of the 25 questions; in the other it would not have stayed the latest). It was still the latest, so the right answer stayed the same. The model was right 45.0 points less often [25.8, 64.2]. So part of the gain in the traps can be such distrust. A memory that learns of true changes with a delay could lose by it.
+- **The place in the list matters too.** With the last note at the top of the list, the careful month did better at a real change (+24.0 [6.4, 41.6]); for written it is open (+8.8 [−11.2, 28.8]). In the traps we saw no clear change. Described only.
 
 ## Reading the month is the weak point
 
@@ -68,6 +68,7 @@ Before the questions the model read each passage and said from which month the i
 |---|---:|---:|---:|
 | ordinary note | 690 | 680 | |
 | old remark in a trap | 140 | 89 | 20 |
+| true remark (a control, see below) | 28 | 21 | 3 |
 
 For ordinary notes the month of the chapter is nearly always right. For an old remark it is wrong, and yet it was the usual answer.
 
@@ -98,7 +99,8 @@ In one book (`hotel`) the old value stands in the notes twice, in the other (`pr
 
 - **Notes.** A stronger model (Claude Opus) wrote each statement once, as a sentence of the same form ([instructions](frozen/ZADANIE-NOTATKI.md), in English). A program checked every sentence against the key of the benchmark, and the lab's AI coordinator compared 10 with the book.
 - **Run.** Five answers for each question and version, temperature 0.7, with new seeds; 858 months and 2,925 answers in about seven minutes. No answer was cut off. A small trial with 8 traps and 6 real changes came first and only tested the setup ([`trial/`](trial)). The main run contains these questions again, with new answers.
-- **Months in a wrong form.** 15 of the 858 months were not in the form that we had asked for. The note then says "an unknown date".
+- **A control.** For the 28 traps the benchmark also has a version in which the same person says what is still true. We asked each once in five versions (140 answers) to see whether the model gets lost there. It was right in 85.7% to 96.4%. It does not measure the price of a version.
+- **Months in a wrong form.** 15 of the 858 months were not in the form that we had asked for, 14 of them for old remarks. The note then says "an unknown date".
 - **Grading.** The program of the benchmark graded 206 of the 297 different answers. The coordinator graded the other 91 without seeing the version of an answer. But just before, it had seen the unfinished table by version, in which these answers were still open. If every one of its grades had gone against the careful month (none right there, all right for written), the difference would be +20.0 [−1.4, 42.1]. The same answer to the same question has one grade in all versions. No human graded.
 - **Checks after the run.** A second, simpler grading program gave the same share of right answers in the traps in all 7 versions that we compared. Another AI model of the lab recounted the results and read the 91 grades without an objection.
 

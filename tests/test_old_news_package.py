@@ -81,14 +81,20 @@ def test_the_sentences_with_numbers(numbers, readme):
     assert f"{-swapped['mean']:.1f} points less often [{-swapped['high']:.1f}, {-swapped['low']:.1f}] (24 questions" in readme and swapped["questions"] == 24
     assert f"on all 28 it is {-numbers['swapped, all 28']['mean']:.1f}" in readme
     assert f"{-early['mean']:.1f} points less often [{-early['high']:.1f}, {-early['low']:.1f}]" in readme
-    for pair, name in ((("zapisano_kol", "zapisano"), "for written"), (("obie_kol", "obie_daty"), "for the careful month")):
-        assert f"{points(more[pair]['price'])} {span(more[pair]['price'])} {name}" in readme
+    last_first, careful_first = more["zapisano_kol", "zapisano"]["price"], more["obie_kol", "obie_daty"]["price"]
+    assert f"the careful month did better at a real change ({points(careful_first)} {span(careful_first)}); for written it is open ({points(last_first)} {span(last_first)})" in readme
+    assert last_first["low"] < 0 < careful_first["low"]
     x = more["obie_same", "obie_daty"]
     assert f"Own month against careful month: {points(x)} {span(x)}, corrected p {x['holm']:.3f}, so open" in readme
     x = numbers["unkind"][CAREFUL]
     assert f"the difference would be {points(x)} {span(x)}" in readme
     old, plain = numbers["months"]["old remark"], numbers["months"]["ordinary note"]
     assert f"| ordinary note | {plain['answers']} | {plain['month of the chapter']} | |" in readme and f"| old remark in a trap | {old['answers']} | {old['month of the chapter']} | {old['before the change']} |" in readme
+    true = numbers["months"]["true remark"]
+    assert f"| true remark (a control, see below) | {true['answers']} | {true['month of the chapter']} | {true['before the change']} |" in readme
+    shares = sorted(x["true remark"] for x in numbers["level"].values() if x["true remark"] is not None)
+    assert len(shares) == 5 and f"It was right in {shares[0]:.1f}% to {shares[-1]:.1f}%" in readme
+    assert f"asked for, {old['not in the form asked for']} of them for old remarks" in readme
     assert f"in only {old['before the change']} of {old['answers']} answers" in readme and sum(x["not in the form asked for"] for x in numbers["months"].values()) == 15
     parts = {k: v["pairs"][CAREFUL] for k, v in numbers["parts"].items()}
     assert f"{points(parts['hotel'])} {span(parts['hotel'])} in `hotel` and {points(parts['press'])} {span(parts['press'])} in `press`" in readme

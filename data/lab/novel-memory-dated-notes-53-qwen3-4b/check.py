@@ -63,9 +63,10 @@ def frozen_files():
     """The files are those of the list that was fixed before the first answer. The list was not public then."""
     listed = read("frozen/SHA256SUMS.txt").decode("utf-8")
     need(hashlib.sha256(listed.encode()).hexdigest()[:16] == RUN, "the identifier of the run does not belong to this list")
-    for digest, name in re.findall(r"^([0-9a-f]{64})  (\S+)$", listed, re.M):
+    entries = re.findall(r"^([0-9a-f]{64})  (\S+)$", listed, re.M)
+    for digest, name in entries:
         need(hashlib.sha256(read(f"frozen/{name}.gz" if name.endswith(".jsonl") else f"frozen/{name}")).hexdigest() == digest, f"{name} is not the frozen file")
-    return listed.count("\n") - 1
+    return len(entries)
 
 
 def load():
@@ -257,10 +258,15 @@ def text(n, d, copied):
             out.append(t + (f" true remark {share(y['true remark'])};" if y["true remark"] is not None else "") + f" tokens {y['tokens']:.0f}")
         return out
 
+    def verdict_of(y):
+        shown = y["holm"] < .05 and (y["low"] > 0 or y["high"] < 0)
+        lost = y["mean"] > 0 and "price" in y and y["price"]["mean"] < -10      # the plan: such a version is not called better
+        return "open" if not shown else "shown, but not better: it loses more than 10 points at a real change" if lost else "shown"
+
     def differences(x, verdict=True):
         out = []
         for (a, b), y in x.items():
-            out.append(f"  {VERSIONS[a]} - {VERSIONS[b]}{' (change at the end)' if a == 'obie_opozn' else ''}: {f(y)}, {y['better']} better, {y['worse']} worse of {y['questions']} questions" + (f", corrected p {y['holm']:.4f} -> {'shown' if y['holm'] < .05 and (y['low'] > 0 or y['high'] < 0) else 'open'}" if verdict else ""))
+            out.append(f"  {VERSIONS[a]} - {VERSIONS[b]}{' (change at the end)' if a == 'obie_opozn' else ''}: {f(y)}, {y['better']} better, {y['worse']} worse of {y['questions']} questions" + (f", corrected p {y['holm']:.4f} -> {verdict_of(y)}" if verdict else ""))
             if "price" in y:
                 out.append(f"    at a real change {f(y['price'])}" + (f"; told by a visitor {f(y['price, visitor'])}" if y["price, visitor"] else ""))
         return out

@@ -42,19 +42,19 @@ Later in that game the command 'craft 8 stone bricks using 8 stone' worked.
 | true cause | 99 (43.4%) | 9.5 | 27.6% |
 | false cause | 81 (35.5%) | 12.8 | 19.6% |
 
-| Planned comparison | Difference, 95% interval | p | p, corrected in its group | By the plan |
-|---|---:|---:|---:|---|
-| **Main:** true cause − neutral, games won | **+7.0** [−1.8, 15.8] | 0.144 | | not shown |
-| true cause − rule, games won | −3.5 [−11.5, 4.5] | 0.449 | 0.898 | not shown |
-| true cause − false cause, games won | +7.9 [0.5, 15.2] | 0.050 | 0.151 | not shown |
-| true cause − rule, wrong amounts per game | +0.1 [−1.3, 1.5] | 0.852 | 0.898 | not shown |
-| true cause − false cause, wrong amounts per game | **−3.3** [−4.9, −1.6] | 0.0003 | 0.001 | shown |
-| rule − neutral, games won | **+10.5** [2.3, 18.7] | 0.016 | 0.032 | shown |
-| false cause − neutral, games won | −0.9 [−8.3, 6.6] | 0.901 | 0.901 | not shown |
+| Group | Planned comparison | Difference, 95% interval | p | p, corrected in its group | By the plan |
+|---|---|---:|---:|---:|---|
+| 1 | **Main:** true cause − neutral, games won | **+7.0** [−1.8, 15.8] | 0.144 | | not shown |
+| 2 | true cause − rule, games won | −3.5 [−11.5, 4.5] | 0.449 | 0.898 | not shown |
+| 2 | true cause − false cause, games won | +7.9 [0.5, 15.2] | 0.050 | 0.151 | not shown |
+| 2 | true cause − rule, wrong amounts per game | +0.1 [−1.3, 1.5] | 0.852 | 0.898 | not shown |
+| 2 | true cause − false cause, wrong amounts per game | **−3.3** [−4.9, −1.6] | 0.0003 | 0.001 | shown |
+| 3 | rule − neutral, games won | **+10.5** [2.3, 18.7] | 0.016 | 0.032 | shown |
+| 3 | false cause − neutral, games won | −0.9 [−8.3, 6.6] | 0.901 | 0.901 | not shown |
 
-Games won are in percentage points. The unit is a task: the mean of its three games in one version minus the mean in the other. The intervals that draw whole groups of tasks with the same source item are nearly the same ([`numbers.txt`](numbers.txt)). "Not shown" means undecided, not equal.
+The plan corrects p for the number of comparisons within a group (Holm): four in group 2, two in group 3. Games won are in percentage points. The unit is a task: the mean of its three games in one version minus the mean in the other. The intervals that draw whole groups of tasks with the same source item are nearly the same ([`numbers.txt`](numbers.txt)). "Not shown" means undecided, not equal.
 
-By the reading table of the plan this is its second row: a short rule is enough. The plan reads it from "the rule beats the neutral sentence, and the true cause is not shown to beat it".
+By the reading table of the plan this is its second row: a short rule is enough. The plan reads it from "the rule beats the neutral sentence, and the true cause is not shown to beat the neutral sentence".
 
 **Against no note** (in points; described only, no correction): rule +14.0 [5.7, 22.4], true cause +10.5 [1.3, 19.8], neutral +3.5 [−3.8, 10.8], false cause +2.6 [−5.3, 10.6].
 
@@ -81,7 +81,7 @@ All of this is a description, made after the run.
 - A power cut on 30 December stopped 16 games. They were played again from their start with the same seeds: 1, 3, 5, 3 and 4 in the order of the table.
 - Before it counted anything, the frozen program replayed all 1,140 games and compared every step.
 - After the run the lab's AI coordinator counted the wins and five of the differences again with other code and read 15 games, 3 of each version. Another AI model of the lab counted all games again. No human checked the games.
-- During the run the coordinator had seen single games and their versions, as the plan tells.
+- **One deviation from the plan.** During the run we were to look only at the number of games and at failures. In technical checks the coordinator also saw the version and the number of steps of 14 single games, so the outcome of several of them was visible. The [public plan](../../../tools/textcraft_syntax/NEXT_GAME_PLAN.md#what-we-had-seen-by-then) tells what it had seen by 30 December. Nothing in the study was changed after that.
 - The games up to the public snapshot of 30 December are unchanged: the first 96,316,616 bytes of our file still have the SHA-256 in the plan. That file holds the full answers (207 MB) and is not here; ask if you need it.
 
 ## Check it
