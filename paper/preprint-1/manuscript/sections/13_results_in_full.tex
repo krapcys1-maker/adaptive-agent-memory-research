@@ -184,7 +184,7 @@ descriptive, and the groups are not randomised [C30].
 
 \begin{table}[t]
 \centering\small
-\caption{The four claims of Table~\ref{tab:confirm}, apart for the \ev{Conf/pairs/rt/samepair} games in which a similar walkthrough
+\caption{The four claims of Table~\ref{tab:confirm}, separately for the \ev{Conf/pairs/rt/samepair} games in which a similar walkthrough
 had the same object and destination (``same'') and the \ev{Conf/pairs/rt/othergoal} others. The split was chosen after the
 results. Intervals as in Table~\ref{tab:confirm}, at the 98.75\% level of the claims.}
 \label{tab:confirmpairs}
@@ -544,7 +544,7 @@ Within 50 steps Qwen3-4B won \ev{FailFour/won50/filler}\% with filler, \ev{FailF
 Three claims were planned (98.3\%, the wider of games independent and grouped by room). Fact over filler: \ev{FailFour/ff/diff} (\ev{FailFour/ff/ci}) and \ev{FailNine/ff/diff} (\ev{FailNine/ff/ci}).
 Advice over fact: \ev{FailFour/af/diff} (\ev{FailFour/af/ci}) and \ev{FailNine/af/diff} (\ev{FailNine/af/ci}). Ban minus advice: \ev{FailFour/ba/diff} (\ev{FailFour/ba/ci}; the upper end is just below zero) for Qwen3-4B, where by the plan
 the ban wins fewer games by a small amount (this rests on one of the four notes, the one about a mug: without it \ev{FailFour/nomug/ba/diff}, \ev{FailFour/nomug/ba/ci}, computed after the run), and \ev{FailNine/ba/diff} (\ev{FailNine/ba/ci}) for Qwen3.5-9B, where the two are about the same.
-The lead of the advice over the fact on Qwen3-4B also comes mostly from the mug note; without it it is \ev{FailFour/nomug/af/diff} (\ev{FailFour/nomug/af/ci}, just above zero) and, on Qwen3.5-9B, open (\ev{FailNine/nomug/af/diff}, \ev{FailNine/nomug/af/ci}).
+The lead of the advice over the fact on Qwen3-4B also comes mostly from the mug note; without that note it is \ev{FailFour/nomug/af/diff} (\ev{FailFour/nomug/af/ci}, just above zero) and, on Qwen3.5-9B, open (\ev{FailNine/nomug/af/diff}, \ev{FailNine/nomug/af/ci}).
 \emph{By kind of game (described).} Almost all of Qwen3-4B's gain is in cooling: with the advice it won \ev{FailFour/cool/advice}\% of the cooling plays and \ev{FailFour/clean/advice}\% of the cleaning plays, with filler \ev{FailFour/cool/filler}\% and \ev{FailFour/clean/filler}\%.
 Qwen3.5-9B gained in both. It often won after making the same mistake: with the fact it put the object at the goal unprepared in \ev{FailNine/late/fact} plays and still won \ev{FailNine/late/fact/won} of them, with filler \ev{FailNine/late/filler/won} of \ev{FailNine/late/filler}. In \ev{FailNine/back/fact} and \ev{FailNine/back/filler} of these wins it had only put the object back where it had just taken it.
 \emph{A deviation from the plan.} The plan fixed the spending limit before the first episode. We raised it once, by about 5\%, during the third repeat of Qwen3.5-9B. By our own account nobody had looked at the wins of that model; those of Qwen3-4B were known.
@@ -705,7 +705,7 @@ LOOP-V1's sample: it is a hypothesis.
 \paragraph{Qwen3-4B, the same tasks with a clearer message (\rec{452}).} \textbf{A clearer message from the game raised every
 condition tested, and the walkthroughs still helped.} For the right ingredients in wrong amounts the game used to answer that
 it could not find a valid recipe, although the recipe stood in the prompt. Problems in task set-up or scoring have been
-reported for many agent benchmarks \citep{zhu2025abc}. The laboratory replayed \ev{Clear/replayed} games
+reported for many agent benchmarks \citep{zhu2025abc}. We replayed \ev{Clear/replayed} games
 of LOOP-V1, one game per task and condition and from \ev{Clear/tasks} different tasks, up to the first such mistake and played them on, twice with the old message and twice with one that says the
 quantities are wrong (\repo{data/lab/textcraft-clear-v1/}; plan and analysis fixed before the first game, but not public).
 All \ev{Clear/n} tasks stay in each count, and a replayed task counts as the mean of its two samples. With the clear message

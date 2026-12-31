@@ -100,7 +100,7 @@ above the placebo, more than the tolerance of 0.03 (package: \ev{LoopV/format/ex
 \begin{table}[H]
 \centering\scriptsize
 \caption{Volunteer placebo-check cells (V4 pool, 20 games each; B03 and B07 ran Qwen3-4B-Instruct-2507-FP8, B01 ran
-the different model Qwen3-4B; descriptive, reported
+a different model, Qwen3-4B without ``Instruct-2507''; descriptive, reported
 separately as the volunteer plan requires). Each cell's model, hardware, vLLM version and \texttt{min\_tokens} are on its
 card in \texttt{data/contrib/}. B01 is incomplete: its solve counts are per arm (each over the games that arm
 played), and each paired contrast uses the games played in both of its arms ($n=13$ for retrieved\_task $-$ placebo,
@@ -291,7 +291,7 @@ its permanent address on GitHub.
   \item[\rec{458}] Pull request by @kangtegong: \rec{403}, \rec{404} and \rec{448} in Sections~\ref{sec:results} and \ref{sec:limitations} (merged into the draft).
   \item[\rec{459}] Pull request by @kangtegong: The Qwen3.5-9B tune run of \rec{427}; no main chunk was started (merged).
   \item[\rec{462}] Pull request by maintainer: One solved walkthrough for Claude Haiku 5.5 in ScienceWorld (merged).
-  \item[\rec{463}] Issue by maintainer: Call to repeat the test on the 285 games with another model family (open).
+  \item[\rec{463}] Issue by maintainer: Call to repeat the test on the 285 games with another model family (open; the Llama run is \rec{506}).
   \item[\rec{465}] Issue by maintainer: Try to break the 285-game confirmation from its public files; it holds the independent audit by @Hoyant-Su.
   \item[\rec{466}] Issue by maintainer: Is part of the Qwen memory gain a format effect; counts from public files and a control design, taken by @kangtegong (\rec{483}).
   \item[\rec{469}] Pull request by @kangtegong: \rec{427} on Qwen3-4B, all eight chunks (merged).
