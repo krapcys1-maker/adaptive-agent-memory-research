@@ -74,8 +74,8 @@ A date of writing can mislead: today's note may hold what somebody read on a she
 | the same day, and the month of the information as the model read it | 32.1% | 68.8% |
 | the same day, and that month set with care by a stronger model | 52.1% | 72.0% |
 
-Our two main comparisons, the second and third row against the first, are open: +2.9 points (−12.1 to 17.9) and +10.7 (−3.6 to 25.0). The names and sources cost 31.2 points where the newest note was true. The last row is an additional comparison: +30.7 points (14.3 to 47.1). So for this model the month of the information is worth a try, but somebody has to get it right: the small model placed the old information before the change in only 20 of 140 answers.
-We cannot say that the model compares the months. When we moved the month of a true newest note back by one, it lost 45.0 points, so it may simply distrust a note with two different dates.
+Our two main comparisons, the second and third row against the first, are open: +2.9 points (−12.1 to 17.9) and +10.7 (−3.6 to 25.0). The names and sources cost 31.2 points where the newest note was true (14.7 and open without the questions of our small trial). The last row is an additional comparison: +30.7 points (14.3 to 47.1). So for this model the month of the information may be worth a try, but somebody has to get it right: the small model placed the old information before the change in only 20 of 140 answers.
+We cannot say that the model compares the months. The newest note showed two different months in all 28 traps and in none of the 25 real changes, so it is enough to distrust such a note. When we moved the month of a true newest note back by one, the model lost 45.0 points.
 
 [Old information in the newest note](../../data/lab/novel-memory-dated-notes-53-qwen3-4b/README.md)
 

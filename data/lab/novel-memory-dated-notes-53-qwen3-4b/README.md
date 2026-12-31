@@ -5,9 +5,10 @@ Run on 31 December 2026 on one RTX 3060. Model: Qwen3-4B-Instruct-2507 (FP8). Tw
 
 A memory stores what it hears, in the order in which it hears it. Sometimes the newest note holds the oldest information: a visitor says in October who chooses the pictures for a shop window, because she read it on a sheet from 2023. "The newest note wins" then gives a wrong answer. We gave the model the same short notes in different versions and changed only what stands in brackets before each note.
 
-**Short answer.** Neither of our two main comparisons is resolved. Adding who said it and how that person knows did not clearly help in such traps (**+2.9 points** [−12.1, 17.9]) and cost **31.2 points** [8.0, 53.6] where the last note was a real change. Adding the month from which the information dates, as the model itself reads it from the passage, gave **+10.7 points** [−3.6, 25.0], which can still be chance.
+**Short answer.** Neither of our two main comparisons is resolved. Adding who said it and how that person knows did not clearly help in such traps (**+2.9 points** [−12.1, 17.9]) and cost **31.2 points** [8.0, 53.6] where the last note was a real change (without the questions of our small trial only 14.7, and then it is open). Adding the month from which the information dates, as the model itself reads it from the passage, gave **+10.7 points** [−3.6, 25.0], which can still be chance.
 In an additional comparison, months that a stronger model had written down with care did help: **52.1%** right instead of **21.4%**, **+30.7 points** [14.3, 47.1], with no loss that we could see at real changes (+0.8 [−12.8, 14.4]).
-**The weak point is reading the month.** Qwen3-4B placed the old information before the change in only 20 of 140 answers. And even with careful months the model is not reliable: a rule without any model, "take the note with the latest month", is right in 86% of the traps.
+**But this gain can be plain distrust.** In our material the last note shows two different months in all 28 traps and in none of the 25 real changes. A model that only disbelieves such a note does well here without comparing anything.
+**Reading the month is a weak point.** Qwen3-4B placed the old information before the change in only 20 of 140 answers. And even with careful months the model is not reliable: a rule without any model, "take the note with the latest month", is right in 86% of the traps.
 This is one small model, two books and 28 traps.
 
 <picture>
@@ -56,11 +57,11 @@ The unit is a question, the mean of its five answers; the bootstrap draws questi
 
 We cannot say that it does.
 
-- **It uses the field.** When we swapped the months of the last two notes, it was right 48.3 points less often [29.2, 67.5] (24 questions where the months tell the order; on all 28 it is 41.4).
-- **But it may simply distrust a note with two different dates.** At a real change we moved the month of the true last note back by one (24 of the 25 questions; in the other it would not have stayed the latest). It was still the latest, so the right answer stayed the same. The model was right 45.0 points less often [25.8, 64.2]. So part of the gain in the traps can be such distrust. A memory that learns of true changes with a delay could lose by it.
+- **It reacts to the field.** When we swapped the months of the last two notes, it was right 48.3 points less often [29.2, 67.5] (24 questions where the months tell the order; on all 28 it is 41.4). But it did not take the latest month then: in the 12 traps with three different values it gave the value of the oldest note in 60 of 60 answers, the only note whose two months are equal.
+- **But it may simply distrust a note with two different dates.** At a real change we moved the month of the true last note back by one (24 of the 25 questions; in the other it would not have stayed the latest). It was still the latest, so the right answer stayed the same. The model was right 45.0 points less often [25.8, 64.2]. So the gain in the traps can be such distrust, in part or in whole: the last note has two different months in all 28 traps and in none of the 25 real changes. A memory that learns of true changes with a delay could lose by it.
 - **The place in the list matters too.** With the last note at the top of the list, the careful month did better at a real change (+24.0 [6.4, 41.6]); for written it is open (+8.8 [−11.2, 28.8]). In the traps we saw no clear change. Described only.
 
-## Reading the month is the weak point
+## Reading the month is a weak point
 
 Before the questions the model read each passage and said from which month the information dates.
 
@@ -81,14 +82,15 @@ Rules without a model show the same. Each points at one note:
 | the note with the latest month as read by Qwen3-4B | 14.3% | 96.0% |
 | the last note if its careful month is the month of writing, else the one before | 100% | 100% |
 
-The last rule fits our questions perfectly because they were built like this. It would fail wherever true news arrives late, so please do not take it as advice.
+The last rule fits our questions perfectly because they were built like this. It would fail wherever true news arrives late, so please do not take it as advice. The rule with the latest careful month is also better than the model with the same months, so choosing between the notes is a weak point too.
 
 ## The two books differ
 
-In one book (`hotel`) the old value stands in the notes twice, in the other (`press`) there are mostly three different values. Careful month − written was +21.4 [0.0, 42.9] in `hotel` and +40.0 [15.7, 64.3] in `press`, 14 traps each. Without the 8 traps of our small trial it was +33.0 [15.0, 53.0]. Described only.
+In one book (`hotel`) the old value stands in the notes twice, in the other (`press`) there are mostly three different values. Careful month − written was +21.4 [0.0, 42.9] in `hotel` and +40.0 [15.7, 64.3] in `press`, 14 traps each. Without the 8 traps of our small trial it was +33.0 [15.0, 53.0]. Without the 6 real changes of the trial the price of the source is −14.7 [−36.8, 8.4], so it is no longer certain; with only the name of the speaker it stays −40.0 (22.1% right against 62.1%). Described only.
 
 ## What this does not show
 
+- What the model does without a warning. Every prompt said "Arrangements can change. People can be mistaken or out of date." and allowed "not known". Part of the distrust may come from there.
 - That who said it is useless. This model answered "not known" more often when a name stood there, also when the note was true. Another model may read it differently.
 - That storing the month helps in practice. The careful months came from a stronger model, and some are estimates, because the book only says "in autumn". With the months of the small model the gain is open.
 - That a real memory would do as well. The notes were written with care from passages that had already been picked, and every question came with the right notes only.
@@ -97,7 +99,7 @@ In one book (`hotel`) the old value stands in the notes twice, in the other (`pr
 
 ## How it was done
 
-- **Notes.** A stronger model (Claude Opus) wrote each statement once, as a sentence of the same form ([instructions](frozen/ZADANIE-NOTATKI.md), in English). A program checked every sentence against the key of the benchmark, and the lab's AI coordinator compared 10 with the book.
+- **Notes.** A stronger model (Claude Opus) wrote each statement once, as a sentence of the same form ([instructions](frozen/ZADANIE-NOTATKI.md), in English). A program checked every sentence against the key of the benchmark, and the lab's AI coordinator compared 10 with the book. The stronger model could see the kind of question and the right answer; its instructions told it not to use the answer. Another AI model of the lab checked the months of 13 traps and found support for them in the text. We still cannot rule out that the answer helped.
 - **Run.** Five answers for each question and version, temperature 0.7, with new seeds; 858 months and 2,925 answers in about seven minutes. No answer was cut off. A small trial with 8 traps and 6 real changes came first and only tested the setup ([`trial/`](trial)). The main run contains these questions again, with new answers.
 - **A control.** For the 28 traps the benchmark also has a version in which the same person says what is still true. We asked each once in five versions (140 answers) to see whether the model gets lost there. It was right in 85.7% to 96.4%. It does not measure the price of a version.
 - **Months in a wrong form.** 15 of the 858 months were not in the form that we had asked for, 14 of them for old remarks. The note then says "an unknown date".
@@ -121,4 +123,4 @@ It checks the frozen files against their list, that every answer belongs to its 
 
 In the data the versions are called `bez_dat` (nothing), `zapisano` (written), `mowi` (who), `zrodlo` (source), `obie_same` (own month), `obie_daty` (careful month), `zamienione` (months swapped), `obie_opozn` (last month moved back), `zapisano_kol` and `obie_kol` (last note first), `bez_uwagi` (misleading note left out) and `fragmenty` (passages); `pulapka` is a trap, `zmiana` a real change and `gosc` one told by a visitor.
 
-The passages, questions and keys come from the novel memory benchmark (krapcys1-maker, 2026), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); `frozen/kit/run.py` and `frozen/kit/parts/marking.py` are its MIT-licensed code. The notes are ours and are based on its text.
+The passages, questions and keys come from the novel memory benchmark (krapcys1-maker, 2026), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); `frozen/kit/run.py` and `frozen/kit/parts/marking.py` are its MIT-licensed code. The books were written by language models under a plan by the author. The notes are ours and are based on its text.

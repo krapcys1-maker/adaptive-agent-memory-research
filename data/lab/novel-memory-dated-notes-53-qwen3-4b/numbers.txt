@@ -43,6 +43,9 @@ additional comparisons, own correction
     at a real change +12.8 [-7.2, 32.8]; told by a visitor +16.9 [-18.5, 52.3]
   two dates, last two swapped - two dates, careful, all 28 questions: -41.4 [-59.3, -25.0]
 
+last note with two different months: 28 of 28 traps, 0 of 25 real changes
+last two months swapped, three different values: 60 of 60 answers give the oldest note, the only one with two equal months
+
 traps, if every grade by hand had gone against the first version
   written, who, how they know - written: -5.0 [-23.6, 13.6]
   two dates, by the model - written: +3.6 [-14.3, 21.4]

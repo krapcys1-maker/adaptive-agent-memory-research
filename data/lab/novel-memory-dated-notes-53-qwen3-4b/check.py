@@ -240,6 +240,24 @@ def numbers(d):
     return {"level": level(rows), "main": pairs(rows, MAIN), "more": pairs(rows, MORE), "swapped, all 28": every, "unkind": {c: unkind(rows, *c, TRAP) for c in (*MAIN, ("obie_daty", "zapisano"))}, "months": months(d), "rules": rules(d), "parts": {k: {"level": level(x), "pairs": pairs(x, (*MAIN, ("obie_daty", "zapisano")))} for k, x in pick.items()}}
 
 
+def material(d):
+    """How often the last note shows two different months, and which note the model took when we swapped the last two months and all three notes differ."""
+    different, asked, oldest, took = {"trap": 0, "change": 0}, {}, 0, 0
+    for k, a in d["answers"].items():
+        o = d["about"][k[0]]
+        q = (o["ksiazka"], o["pytanie"])
+        notes = re.findall(r"^- \[written down on \d+ (.+?); information from (.+?)\] (.+)$", d["asked"][k]["prompt"], re.M)
+        if o["wersja"] == "obie_daty" and o["wydanie"] == "wrong" and q not in asked:
+            asked[q] = "trap" if o["rodzaj"] == "pulapka" else "change"
+            different[asked[q]] += notes[-1][0] != notes[-1][1]
+        facts = [plain(fact) for *_, fact in notes]
+        if o["wersja"] == "zamienione" and len(facts) == 3 == len(set(facts)):
+            own = set(facts[0].split()) - set(facts[1].split()) - set(facts[2].split())
+            took += 1
+            oldest += bool(own & set(plain(a["odpowiedz"]).split())) and notes[0][0] == notes[0][1] and all(w != i for w, i, _ in notes[1:])
+    return {"different months, traps": different["trap"], "different months, changes": different["change"], "traps": sum(x == "trap" for x in asked.values()), "changes": sum(x == "change" for x in asked.values()), "swapped, three values": took, "swapped, oldest taken": oldest}
+
+
 def text(n, d, copied):
     def share(x):
         return "-" if x is None else f"{x:.1f}"
@@ -275,6 +293,8 @@ def text(n, d, copied):
          + "; by hand: " + ", ".join(f"{g} {sum(x == g for x in d['hand'].values())}" for g in GRADES)]
     t += ["", "share of answers, %, mean over questions"] + levels(n["level"]) + ["", "main comparisons, good answers in the traps"] + differences(n["main"]) + ["", "additional comparisons, own correction"] + differences(n["more"])
     t += [f"  {VERSIONS['zamienione']} - {VERSIONS['obie_daty']}, all 28 questions: {f(n['swapped, all 28'])}"]
+    m = material(d)
+    t += ["", f"last note with two different months: {m['different months, traps']} of {m['traps']} traps, {m['different months, changes']} of {m['changes']} real changes", f"last two months swapped, three different values: {m['swapped, oldest taken']} of {m['swapped, three values']} answers give the oldest note, the only one with two equal months"]
     t += ["", "traps, if every grade by hand had gone against the first version"] + [f"  {VERSIONS[a]} - {VERSIONS[b]}: {f(x)}" for (a, b), x in n["unkind"].items()]
     t += ["", "the month given by the model"] + [f"  {g}: " + ", ".join(f"{k} {v}" for k, v in x.items()) for g, x in sorted(n["months"].items())]
     t += ["", "rules without a model, right in the traps and at a real change, %"] + [f"  {k}: {a:.1f} and {b:.1f}" for k, (a, b) in n["rules"].items()]

@@ -101,6 +101,19 @@ def test_the_sentences_with_numbers(numbers, readme):
     assert f"it was {points(parts['without the questions of the trial'])} {span(parts['without the questions of the trial'])}" in readme
 
 
+def test_the_gain_can_be_plain_distrust(data, numbers):
+    m = check.material(data)
+    assert (m["different months, traps"], m["traps"], m["different months, changes"], m["changes"]) == (28, 28, 0, 25)
+    assert m["swapped, oldest taken"] == m["swapped, three values"] == 60
+    readme, page = flat(PACKAGE / "README.md"), flat("docs/questions/outdated-memory.md")
+    assert "in 60 of 60 answers" in readme and "in all 28 traps and in none of the 25 real changes" in readme and "in all 28 traps and in none of the 25 real changes" in page
+    x = numbers["parts"]["without the questions of the trial"]
+    price = x["pairs"]["zrodlo", "zapisano"]["price"]
+    who, day = x["level"]["mowi"]["change"]["good"], x["level"]["zapisano"]["change"]["good"]
+    assert f"is {points(price)} {span(price)}, so it is no longer certain; with only the name of the speaker it stays {minus(f'{who - day:.1f}')} ({who:.1f}% right against {day:.1f}%)" in readme
+    assert all("People can be mistaken or out of date." in x["prompt"] for x in data["asked"].values())
+
+
 def test_the_example_is_a_real_one(data, numbers):
     raw = (PACKAGE / "README.md").read_text(encoding="utf-8")
     example = raw.split("```text\n")[1].split("```")[0].strip()
