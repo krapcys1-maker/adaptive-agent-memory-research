@@ -144,6 +144,18 @@ def lesson_wording(be):
         row = f"| {'general and correcting' if key == 'both' else key} | {' '.join(shown)} | "
         said.append(row in plain if level != .95 else f"{shown[0]} points {shown[1]} over general" in plain if key == "both-general" else f"{' '.join(shown)} over correcting (95%)" in plain)
     be.check("short notes: the comparisons of the lesson-wording run used in the text equal the README", all(said), str(said))
+    last = [r for r in rows if r["won"] and re.match(r"You clean the .* using the sinkbasin", r["replies"][-1])]
+    out["Lesson/lastclean/n"], out["Lesson/wins"], shown = str(len(last)), str(sum(r["won"] for r in rows)), []
+    for s, v in (("general", "general"), ("correcting", "correcting"), ("both", "general_and_correcting")):
+        diff = {}
+        for r in rows:
+            if r["version"] in (v, "specific"):
+                diff[r["task"]] = diff.get(r["task"], 0) + (r["won"] and r not in last) * (1 if r["version"] == v else -1) / 3
+        d, ci = sum(diff.values()) / len(diff), m.interval(diff, 1 - .05 / 3)
+        out[f"Lesson/lastclean/{s}/diff"], out[f"Lesson/lastclean/{s}/ci"] = be.f3(d), be.ci3(ci)
+        shown.append(" ".join(points(d, ci)))
+    be.check("short notes: the lesson-wording run with the wins that end in the cleaning counted as lost equals the README",
+             f"In {len(last)} wins the last action is the cleaning itself." in text and f"the three comparisons are {shown[0]}, {shown[1]} and {shown[2]}." in text, str(shown))
     place = {}
     for x in (ROOT / LESSON / "notes.jsonl").read_text(encoding="utf-8").splitlines():
         n = json.loads(x)

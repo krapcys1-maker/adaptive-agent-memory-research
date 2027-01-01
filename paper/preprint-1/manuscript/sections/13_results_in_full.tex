@@ -194,7 +194,7 @@ results. Intervals as in Table~\ref{tab:confirm}, at the 98.75\% level of the cl
 \textbf{By the laboratory's format rule, walkthroughs and placebo are balanced in this run.} The plan set no format criterion, and the
 packages do not give the answers without an action tag that were not cut off, on which that rule rests (Appendix~\ref{app:methods}). We
 took the count of every episode from the records afterwards and release it (Table~\ref{tab:confirmformat}); the rule's other counter, requests repeated
-after an empty answer, was zero in every episode. With Qwen3-4B it is
+after an empty answer, was zero in every episode. With Qwen3-4B the rate of answers without a tag, cut-off ones left out, is
 \ev{ConfFour/format/untagged/rt} per step with similar walkthroughs and \ev{ConfFour/format/untagged/placebo} with the placebo, a
 difference of \ev{ConfFour/format/untagged/rt-placebo/diff} (\ev{ConfFour/format/untagged/rt-placebo/ci}), well inside the
 tolerance of 0.03. Under the older rule of V4, which also counts cut-off answers without a tag, it is
@@ -382,8 +382,8 @@ walkthroughs with the place where the object was found hidden (\arm{masked}); th
 while the other six were being played, before any of their results was read and before its own first episode, keeps the layout of the walkthroughs and empties every word.
 
 One caution comes first. This model wins almost every game within 50 steps without memory
-(\ev{PP/won50/none} of \ev{PP/plays} plays, \ev{PP/none50/share}\%; \ev{PP/won50/full} with the walkthroughs). A win
-within 20 steps therefore measures speed, not ability, and the numbers below do not carry over one to one to the Qwen
+(\ev{PP/won50/none} of \ev{PP/plays} plays, \ev{PP/none50/share}\%; \ev{PP/won50/full} with the walkthroughs). The
+lead within 20 steps therefore mostly measures speed, and the numbers below do not carry over one to one to the Qwen
 runs above.
 
 \emph{The words of the walkthroughs did the work.} Within 20 steps the walkthroughs beat no memory by
@@ -424,7 +424,7 @@ empty layout.
 \emph{Limits.} This is the second use of the \texttt{valid\_unseen} games. It has one model and four rooms, in which
 room and task type are tied. The empty layout was played hours after the other conditions, with no play of \arm{none} or
 \arm{placebo} alongside. \ev{PP/sources/shared} of the \ev{PP/sources} walkthroughs were shown in more than one group of games. With the
-\ev{PP/linked/n} larger groups that this makes, the lead over the places alone stays above zero (\ev{PP/linked/proc/ci}, 97.5\%). The same question was put to the two Qwen models on \texttt{train} games in \rec{357}
+\ev{PP/linked/n} larger groups that this makes, the lead over the places alone stays above zero (\ev{PP/linked/proc/ci}, 97.5\%). The two Qwen models played with the places hidden or replaced, but not with the places alone, on \texttt{train} games in \rec{357}
 (Section~\ref{sec:pending}). An AI model that did not write the analysis audited the package [C39].
 
 \paragraph{The wording of the goal.} \textbf{Without memory both Qwen models won far fewer games when the goal did not name the
@@ -457,7 +457,7 @@ not named, the walkthroughs beat no memory by \ev{WordFour/rt-none/diff} (\ev{Wo
 \ev{WordNine/rt-placebo/diff} (\ev{WordNine/rt-placebo/ci}). These gains were larger than with the action named: over no memory by
 \ev{WordFour/more-none/diff} (\ev{WordFour/more-none/ci}) and \ev{WordNine/more-none/diff} (\ev{WordNine/more-none/ci}), over the
 placebo by \ev{WordFour/more-placebo/diff} (\ev{WordFour/more-placebo/ci}) and \ev{WordNine/more-placebo/diff}
-(\ev{WordNine/more-placebo/ci}). The wording that starts higher has less room to gain. Of the games lost without memory, the walkthroughs saved, net,
+(\ev{WordNine/more-placebo/ci}). The wording that starts higher has less room to gain. Of the plays lost without memory, the walkthroughs saved, net,
 \ev{WordFour/saved/named}\% with the action named and \ev{WordFour/saved/adj}\% with it not named (Qwen3-4B), and \ev{WordNine/saved/named}\%
 and \ev{WordNine/saved/adj}\% (Qwen3.5-9B). Qwen3-4B again left out the action tag more often with walkthroughs than without memory, by
 \ev{WordFour/untagged/named} and \ev{WordFour/untagged/adj} per step, above the limit of 0.03, so we read its comparisons with no memory as
@@ -556,7 +556,7 @@ so the run cannot say whether advice wins because it is an instruction or becaus
 In the fourth dated-notes run and in the failure-note run the advice did almost nothing for Qwen3-4B in cleaning games. The answers we read suggest that the model took the object in its hand to be clean already. The lesson-wording run (plan \rec{550}, result \rec{556}) put the lesson into a list of true dated notes and compared versions that differ only in its words
 (\ev{Lesson/n} \texttt{train} cleaning games, at most 20 steps, three plays per version, \ev{Lesson/plays} plays). The model won \ev{Lesson/won/old}\% with the old advice about a fork or a bowl, \ev{Lesson/won/general}\% when the advice spoke of ``the object'' (\ev{Lesson/general/diff}, \ev{Lesson/general/ci}; 98.3\%),
 \ev{Lesson/won/correcting}\% when it said that the fork only counts as clean after cleaning (\ev{Lesson/correcting/diff}, \ev{Lesson/correcting/ci}) and \ev{Lesson/won/both}\% with both changes (\ev{Lesson/both/diff}, \ev{Lesson/both/ci}). With both it also won more than with either change alone
-(\ev{Lesson/both-general/diff}, \ev{Lesson/both-general/ci}, and \ev{Lesson/both-correcting/diff}, \ev{Lesson/both-correcting/ci}; 95\%). With a note without a lesson it won \ev{Lesson/won/control}\%. By the plan a wording helps when it adds at least 10 points and its interval lies above zero. Otherwise, by the same plan, a wording does not help when its interval stays below 15 points or when fewer than five games differ and the difference is below five points. So the general words alone do not help, although a smaller gain is not ruled out; both changes together do, and the correction alone just does: it adds exactly 10 points, and one win fewer would have made it open.
+(\ev{Lesson/both-general/diff}, \ev{Lesson/both-general/ci}, and \ev{Lesson/both-correcting/diff}, \ev{Lesson/both-correcting/ci}; 95\%). With a note without a lesson it won \ev{Lesson/won/control}\%. By the plan a wording helps when it adds at least 10 points and its interval lies above zero. Otherwise, by the same plan, a wording does not help when its interval stays below 15 points or when fewer than five games differ and the difference is below five points. So the general words alone do not help, although a smaller gain is not ruled out; both changes together do, and the correction alone just does: it adds exactly 10 points, and one win fewer would have made it open. In \ev{Lesson/lastclean/n} of the \ev{Lesson/wins} wins the last action is the cleaning itself, because in two of the rooms the game counts an object taken from a second place as still being at the goal. With these wins counted as lost (computed after the run), the gains over the old advice are \ev{Lesson/lastclean/general/diff} (\ev{Lesson/lastclean/general/ci}) for the general words, \ev{Lesson/lastclean/correcting/diff} (\ev{Lesson/lastclean/correcting/ci}) for the correction and \ev{Lesson/lastclean/both/diff} (\ev{Lesson/lastclean/both/ci}) for both: the correction alone is then open, and the other two readings stay.
 \emph{Limits.} One small model, one environment, one kind of step, sentences written by us that always fitted the game. The correcting sentences also drop the words ``always'' and ``before putting it''. The general sentence still named a place of the other game, and the model repeated it in \ev{Lesson/named/general} of 150 answers right after taking the object, against \ev{Lesson/named/both} of 150 with both changes, so part of the lead of both changes over the general one may come from that. What a lesson about any object does where nothing has to be cleaned is the question of the lesson-misfit run below.
 An AI model that did not write the analysis read this package and the failure-note package and recomputed their main numbers [C45].
 
@@ -596,7 +596,7 @@ The lesson always stood right next to the note on where the wanted object is. In
 
 \paragraph{What in the condition of a lesson helps.} \textbf{The gain from the condition came back. A neutral opening gave a part of it, words close to the task more; in the heating games a cost is possible.}
 The lesson-condition run (plan \rec{571}, changed before the first play by \rec{573}; result \rec{595}) gave Qwen3-4B the cleaning and heating games of the lesson-misfit run again, with the same lists of notes, but without the \ev{Misfit/plates/n} games about a plate: \ev{Cond/clean/n} cleaning games with two plays per version and \ev{Cond/heat/n} heating games with six (at most 20 steps, \ev{Cond/plays} plays).
-Only the opening before the lesson differs: ``when the task asks for a clean object,'' (the condition), ``some tasks ask you for a clean object:'' (the words of the task), ``when the task at hand depends on it,'' (a general condition), ``this is what was written down that day:'' (only longer), or none. All four openings have eight words and nine tokens.
+In the cleaning games only the opening before the lesson differs: ``when the task asks for a clean object,'' (the condition), ``some tasks ask you for a clean object:'' (the words of the task), ``when the task at hand depends on it,'' (a general condition), ``this is what was written down that day:'' (only longer), or none. All four openings have eight words and nine tokens.
 In the cleaning games the model won \ev{Cond/clean/condition}\%, \ev{Cond/clean/words}\%, \ev{Cond/clean/general}\%, \ev{Cond/clean/longer}\% and \ev{Cond/clean/lesson}\% in this order. In the heating games the version with the condition won \ev{Cond/heat/condition}\% and the neutral sentence without a lesson \ev{Cond/heat/control}\%.
 Five comparisons were planned (99\%, the wider of games independent and grouped by room). In the cleaning games the condition beat the lesson alone (\ev{Cond/clean/condition-lesson/diff}, \ev{Cond/clean/condition-lesson/ci}), the opening that is only longer beat it too (\ev{Cond/clean/longer-lesson/diff}, \ev{Cond/clean/longer-lesson/ci}), and the words of the task beat the opening that is only longer (\ev{Cond/clean/words-longer/diff}, \ev{Cond/clean/words-longer/ci}). Whether the general condition beats it is open (\ev{Cond/clean/general-longer/diff}, \ev{Cond/clean/general-longer/ci}).
 In the heating games the condition made no large difference (\ev{Cond/heat/condition-control/diff}, \ev{Cond/heat/condition-control/ci}): by the plan the interval contains zero and stays within $\pm 0.15$. Back in the cleaning games, described at 95\%, the condition won \ev{Cond/clean/condition-longer/diff} (\ev{Cond/clean/condition-longer/ci}) more than the opening that is only longer and \ev{Cond/clean/condition-words/diff} (\ev{Cond/clean/condition-words/ci}) more than the words of the task.

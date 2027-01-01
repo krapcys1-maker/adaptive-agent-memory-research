@@ -221,7 +221,7 @@ def design(be, plt):
     rows = (("no memory", "no block at all", "#ffffff"), ("placebo", "filler that says nothing about the task", "#e4e5e8"),
             ("random walkthroughs", "two solved games of the same task type", "#dbe9fb"),
             ("similar walkthroughs", "two solved games with the closest goals", dark),
-            ("procedure card", "the steps they share (second test only)", "#ffffff"))
+            ("procedure card", "steps that most games of this type share", "#ffffff"))
     ys = [45.7, 35, 24.3, 13.6, 2.9]
     for (name, what, face), y in zip(rows, ys):
         box(39.5, y, 53, 9, face, dark if face == dark else "#8a8a8a")

@@ -1,4 +1,4 @@
-\section{Registered contrasts}
+\section{Registered and other contrasts}
 \label{app:contrasts}
 \begin{table}[H]
 \centering\scriptsize
@@ -41,8 +41,8 @@ COMPOUND-V1B and RT-SWAP-V1 registered this analysis as binding for every label 
 \texttt{analysis.dependence}). In one resample the $G$ targets are drawn $G$ times with replacement; a unit's weight is
 the product of the numbers of times its two targets were drawn, and the statistic is the weighted mean of the paired
 differences. The interval runs from the 2.5th to the 97.5th percentile of 2000 resamples (Python
-\texttt{random.Random(20261208)}, a fresh generator per contrast). The registered label rule reads only the three
-contrasts of the memory arm; the other two rows use the same method because the same units share the same targets.
+\texttt{random.Random(20261208)}, a fresh generator per contrast). The registered label rule of the memory arm reads only its three
+contrasts. The other two rows use the same method because the same units share the same targets; the one of the wrong target against the placebo also decides H4 of RT-SWAP-V1 in Table~\ref{tab:findings}.
 
 The input is \repo{paper/preprint-1/data/textcraft_unit_targets.csv}, which gives every unit two anonymous target ids
 (\ev{textcraft/targets/sum} targets over both programs, none shared), and the script is
