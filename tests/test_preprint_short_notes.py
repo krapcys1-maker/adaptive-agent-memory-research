@@ -61,7 +61,7 @@ def test_all_checks_pass_on_the_packages():
     (sn.lesson_parts, sn.REBUILT, "README.md", "+3.9 [\u22121.0, 9.2]", "+3.9 [\u22120.1, 9.2]"), (sn.lesson_parts, sn.REBUILT, "README.md", "+5.7 [\u22120.6", "+5.7 [\u22120.5"),
     (sn.lesson_condition, sn.CONDITION, "README.md", "| **general condition** | 76.4%", "| **general condition** | 77.4%"), (sn.lesson_condition, sn.CONDITION, "README.md", "**+22.2** [12.5", "**+22.2** [12.6"),
     (sn.lesson_condition, sn.CONDITION, "README.md", "\u22128.8 [\u221213.1, \u22124.2]", "\u22128.8 [\u221213.1, \u22123.2]"), (sn.lesson_condition, sn.CONDITION, "README.md", "| 46.6% |", "| 47.6% |"),
-    (sn.lesson_wording, sn.LESSON, "README.md", "in 57 of 150", "in 58 of 150"), (sn.failure_note, sn.FAIL, "README.md", "\u22126.0 [", "\u22127.0 ["), (sn.failure_note, sn.FAIL, "README.md", "\u22121.0 [", "\u22121.1 ["), (sn.k1, sn.K1, "README.md", "P 32.0%", "P 33.0%"), (sn.k1, sn.K1, "README.md", "[-6.0; 11.4]", "[-5.0; 11.4]")])
+    (sn.lesson_wording, sn.LESSON, "README.md", "in 57 of 150", "in 58 of 150"), (sn.lesson_wording, sn.LESSON, "README.md", "+8.7 [1.3, 18.5] and", "+8.8 [1.3, 18.5] and"), (sn.lesson_wording, sn.LESSON, "README.md", "In 8 wins the last", "In 9 wins the last"), (sn.failure_note, sn.FAIL, "README.md", "\u22126.0 [", "\u22127.0 ["), (sn.failure_note, sn.FAIL, "README.md", "\u22121.0 [", "\u22121.1 ["), (sn.k1, sn.K1, "README.md", "P 32.0%", "P 33.0%"), (sn.k1, sn.K1, "README.md", "[-6.0; 11.4]", "[-5.0; 11.4]")])
 def test_a_changed_number_is_caught(monkeypatch, part, folder, name, old, new):
     original = pathlib.Path.read_text
 
