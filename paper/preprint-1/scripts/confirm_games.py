@@ -294,7 +294,7 @@ def table_wins(v):
     head = ["none", "placebo", "random", "similar"]
     lines = [r"\begin{tabular}{@{}lrrrrrrrrr@{}}", r"\toprule",
              r" & & \multicolumn{4}{c}{Qwen3-4B} & \multicolumn{4}{c}{Qwen3.5-9B} \\",
-             r"\cmidrule(lr){3-6}\cmidrule(l){7-10}", _row(["Games won", "Plays", *head, *head]), r"\midrule"]
+             r"\cmidrule(lr){3-6}\cmidrule(l){7-10}", _row(["Plays won", "Plays", *head, *head]), r"\midrule"]
     for lim in (20, 50):
         lines.append(_row([f"all, within {lim} steps", v["ConfFour/plays"], *(v[c.format(f"won{lim}")] for c in cols)]))
     lines.append(r"\midrule")

@@ -18,7 +18,7 @@ def _be(checks):
 def test_all_checks_pass_on_the_packages():
     checks = []
     out = sn.run(_be(checks))
-    assert len(checks) == 29 and sum("lesson-condition" in n for n, _ in checks) == 3 and sum("lesson-parts" in n for n, _ in checks) == 3 and all(ok for _, ok in checks), [n for n, ok in checks if not ok]
+    assert len(checks) == 30 and sum("lesson-condition" in n for n, _ in checks) == 3 and sum("lesson-parts" in n for n, _ in checks) == 3 and all(ok for _, ok in checks), [n for n, ok in checks if not ok]
     assert (out["Fail/n"], out["Fail/plays"], out["Lesson/n"], out["Lesson/plays"], out["Kone/plays"]) == ("179", "5{,}370", "50", "750", "444")
     assert [out[f"FailNine/won50/{a}"] for a in sn.ARMS.values()] == ["16.9", "50.3", "57.2", "58.1", "70.4"]
     assert (out["FailNine/af/diff"], out["FailNine/af/ci"]) == ("+0.078", "[+0.013, +0.143]")
