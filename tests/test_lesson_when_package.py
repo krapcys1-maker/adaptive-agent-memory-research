@@ -69,8 +69,9 @@ def test_the_tables(numbers, readme):
 
 def test_the_parts(numbers, readme):
     planned, parts, left = numbers["planned"], numbers["parts"], numbers["left"]
-    rows = {"only games this model never played": "only games this model never played", "without games of an earlier study with rules": "without the games of RULE-V2", "without games with a second such object at the goal": "without games with a second such object at the goal",
-            "without games that list the object in two places": "without games that list the object in two places"}
+    rows = {"only games with no record of this model playing them": "only games with no record of this model playing them", "without games of an earlier study with rules": "without the games of RULE-V2", "without games with such an object listed at the goal": "without games with such an object listed at the goal",
+            "without the 12 games that list the same mug at the goal too": "without the 12 games that list the same mug at the goal too",
+            "after the run: without all 23 games that list the same mug in two places": "without all 23 games that list the same mug in two places"}
     for title, name in rows.items():
         x = [parts[k, name] for k in planned]
         assert f"| {title} ({', '.join(str(y['games']) for y in x)}) | " + " | ".join(map(points, x)) + " |" in readme
@@ -83,16 +84,19 @@ def test_the_parts(numbers, readme):
 
 def test_the_sentences_with_numbers(data, numbers, readme):
     table, planned = numbers["table"], list(numbers["planned"].values())
-    assert round(numbers["share needed"]) == 22 and f"worst loss that the interval allows, {-planned[1]['low']:.1f}" in readme
+    assert f"more than {numbers['share needed']:.1f}% of the tasks" in readme and f"worst loss that the interval allows, {-planned[1]['low']:.1f}" in readme
     cool = {v: table["heating", "cool", v] for v in ("when", "neutral", "control")}
     assert "in {} of 300 plays with \"when\", in {} of 300 with the neutral opening and in {} of 150".format(*(x["fridge"] for x in cool.values())) in readme
     assert "in {} of 300 plays (43%) with \"when\", {} of 300 (51%) with the neutral opening and {} of 150 (55%)".format(*(x["step"] for x in cool.values())) in readme
     assert "{:.1f}% and {:.1f}% against {:.1f}%".format(*(100 * x["cut"] / x["answers"] for x in cool.values())) in readme
     twice = [g for g in data["games"] if g["same_object_in_two_places"]]
-    at_goal = {g["task"] for g in twice if "-CoffeeMachine-" in g["task"]}
+    at_goal = {g["task"] for g in twice if g["same_object_listed_at_goal"]}
+    assert at_goal == {g["task"] for g in twice if "-CoffeeMachine-" in g["task"]}
     assert (len(at_goal), len(twice) - len(at_goal)) == (12, 11) and "12 such games" in readme and "11 more" in readme
     wins = [p for p in data["plays"] if p["won"] and not p["replies"][-1].startswith("You move")]
     assert len(wins) == numbers["ends"]["step"] == 45 and sum(p["task"] not in at_goal for p in wins) == 3 and "three of the 45 wins" in readme
+    tasks = {k: {g["task"].split("/")[1] for g in data["games"] if g["kind"] == k} for k in check.PLAYS}
+    assert [len(x) for x in tasks.values()] == [134, 94] and "134 and 94 different tasks" in readme
     places = [len(n) - 1 for g in data["games"] for n in g["notes"].values()]
     assert (min(places), max(places)) == (9, 12)
     for version in ("when", "words", "neutral"):
@@ -127,15 +131,28 @@ def replace_note(d, old, new):
     g["notes"] = {v: [x.replace(old, new) for x in n] if v == "clean:when" else n for v, n in g["notes"].items()}
 
 
+def another_mug(d):
+    """In a win that ends with the heating, the cold mug put at the goal before becomes another mug."""
+    listed = {g["task"] for g in d["games"] if g["same_object_listed_at_goal"]}
+    p = next(p for p in d["plays"] if p["won"] and p["replies"][-1].startswith("You heat") and p["task"] not in listed)
+    i = next(i for i, x in enumerate(p["replies"]) if x.startswith("You move the mug 1"))
+    p["replies"][i], p["actions"][i] = (x.replace("mug 1", "mug 9") for x in (p["replies"][i], p["actions"][i]))
+
+
 @pytest.mark.parametrize("change, message", [
     (lambda d: d["plays"].pop(), "the run is not complete"),
     (lambda d: d["plays"].append(d["plays"][0]), "the run is not complete"),
-    (lambda d: next(p for p in d["plays"] if not p["won"]).update(won=True), "a win does not follow"),
-    (lambda d: next(p for p in d["plays"] if p["won"] and len(p["actions"]) == 20).update(won=False), "a loss although"),
+    (lambda d: next(p for p in d["plays"] if not p["won"]).update(won=True), "a win or loss does not follow|a win does not follow"),
+    (lambda d: next(p for p in d["plays"] if p["won"] and len(p["actions"]) == 20).update(won=False), "a win or loss does not follow"),
     (lambda d: next(p for p in d["plays"] if p["won"] and len(p["actions"]) < 20).update(won=False), "a wrong length"),
     (lambda d: d["plays"][0].update(run="0" * 16), "a play of another run"),
     (lambda d: replace_note(d, "object only counts", "object counts"), "not the one of the README"),
-    (lambda d: replace_note(d, "was at", "is at"), "differ between the versions"),
+    (lambda d: replace_note(d, "was at", "is at"), "differ in more than"),
+    (lambda d: replace_note(d, next(x for x in d["games"][0]["notes"]["clean:when"] if "another game" in x).split(":")[0], "- Day 31"), "differ in more than"),
+    (lambda d: d["games"][0]["notes"]["clean:when"].reverse(), "differ in more than"),
+    (lambda d: another_mug(d), "does not follow"),
+    (lambda d: d["plays"][0]["actions"].__setitem__(0, "look"), "does not answer the action"),
+    (lambda d: d["plays"][0].update(cut_answers=21), "impossible counts"),
     (lambda d: d["games"][0].update(wording=d["games"][0]["wording"] % 3 + 1), "not the one of the README"),
 ])
 def test_wrong_data_is_noticed(data, change, message):

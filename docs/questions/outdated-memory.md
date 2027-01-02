@@ -182,7 +182,7 @@ In 127 games where something has to be heated the version with the condition mad
 
 ## Does it hold in other games, and what does it cost?
 
-We asked again in 300 games in which we had never studied a lesson (same model, plan not public before the run). Each opening has eight words and came in three wordings:
+We asked again in 300 games in which we had never studied a lesson (same model, plan not public before the run). Each opening has eight words and came in three wordings. The table names the first one; the numbers are the mean over all three:
 
 | What stands before the lesson | It fits: cleaning (150 games) | Lesson about cleaning in heating games (150) | Lesson about cooling in the same heating games |
 | --- | ---: | ---: | ---: |
@@ -191,8 +191,8 @@ We asked again in 300 games in which we had never studied a lesson (same model, 
 | this is what was written down that day: ... | 64.7% | 53.7% | 36.3% |
 | no lesson | 0.7% | 55.3% | 46.7% |
 
-So here: write into a lesson what kind of task it is for. Where it fits that gave +31.0 points over the opening that says nothing (23.2 to 40.1). Whether "when ..." is better than "some tasks ..." is open (+2.0, −2.7 to 7.0). What the opening costs where the lesson does not fit is open too: −2.5 points over both lessons (−9.0 to 3.9). With the worst loss in that interval it still pays if the lesson fits in more than about 22% of the tasks.
-The lesson about cooling went with fewer wins in heating games than no lesson, whatever stood before it. We had planned no verdict on that. This is one small model and two lessons, and "fits" means cleaning only.
+So here: write into a lesson what kind of task it is for. Where it fits that gave +31.0 points over the opening that says nothing (23.2 to 40.1). Whether "when ..." is better than "some tasks ..." is open (+2.0, −2.7 to 7.0). What the opening costs where the lesson does not fit is open too: −2.5 points over both lessons (−9.0 to 3.9). By the rule of our plan, which takes the worst loss in that interval, it pays if the lesson fits in more than 22.5% of the tasks.
+The lesson about cooling went with fewer wins in heating games than no lesson. We had planned no verdict on that, so it needs its own test. This is one small model and two lessons, and "fits" means cleaning only.
 
 [When a lesson applies](../../data/lab/alfworld-lesson-when-300-qwen3-4b/README.md)
 

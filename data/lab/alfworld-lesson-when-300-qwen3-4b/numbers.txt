@@ -17,7 +17,7 @@ Planned, points, 98.33% intervals
   1. fits: when - neutral: +31.0 [23.2, 40.1] more, 150 games
   2. does not fit: when - neutral: -2.5 [-9.0, 3.9] open, 150 games
   3. fits: when - words: +2.0 [-2.7, 7.0] open, 150 games
-  by the rule of the plan the condition pays when the lesson fits in more than 22.5% of the cases
+  by the rule of the plan the condition pays when the lesson fits in more than 22.5% of the cases (worst loss of the interval against the gain)
 
 Described only, 95% intervals
   cleaning: when - lesson: +37.0 [29.4, 45.9]
@@ -35,23 +35,26 @@ Described only, 95% intervals
 
 Parts of the games, 95% intervals
   1. fits: when - neutral, without the games of RULE-V2: +32.1 [24.9, 39.9], 134 games
-  1. fits: when - neutral, without games with a second such object at the goal: +31.0 [24.6, 38.2], 150 games
-  1. fits: when - neutral, without games that list the object in two places: +31.0 [24.6, 38.2], 150 games
-  1. fits: when - neutral, only games this model never played: +37.2 [26.5, 48.9], 47 games
+  1. fits: when - neutral, without games with such an object listed at the goal: +31.0 [24.6, 38.2], 150 games
+  1. fits: when - neutral, without the 12 games that list the same mug at the goal too: +31.0 [24.6, 38.2], 150 games
+  1. fits: when - neutral, without all 23 games that list the same mug in two places: +31.0 [24.6, 38.2], 150 games
+  1. fits: when - neutral, only games with no record of this model playing them: +37.2 [26.5, 48.9], 47 games
   1. fits: when - neutral, wording 1: +27.0 [16.9, 37.7], 50 games
   1. fits: when - neutral, wording 2: +33.0 [20.2, 46.9], 50 games
   1. fits: when - neutral, wording 3: +33.0 [21.8, 44.0], 50 games
   2. does not fit: when - neutral, without the games of RULE-V2: -2.4 [-10.5, 3.1], 103 games
-  2. does not fit: when - neutral, without games with a second such object at the goal: -5.0 [-11.9, 1.9], 90 games
-  2. does not fit: when - neutral, without games that list the object in two places: -1.8 [-7.7, 4.1], 127 games
-  2. does not fit: when - neutral, only games this model never played: -4.8 [-17.8, 7.4], 31 games
+  2. does not fit: when - neutral, without games with such an object listed at the goal: -5.0 [-11.9, 1.9], 90 games
+  2. does not fit: when - neutral, without the 12 games that list the same mug at the goal too: -1.4 [-7.1, 4.0], 138 games
+  2. does not fit: when - neutral, without all 23 games that list the same mug in two places: -1.8 [-7.7, 4.1], 127 games
+  2. does not fit: when - neutral, only games with no record of this model playing them: -4.8 [-17.8, 7.4], 31 games
   2. does not fit: when - neutral, wording 1: -6.0 [-14.0, 1.5], 50 games
   2. does not fit: when - neutral, wording 2: +1.0 [-7.0, 9.0], 50 games
   2. does not fit: when - neutral, wording 3: -2.5 [-13.5, 8.5], 50 games
   3. fits: when - words, without the games of RULE-V2: +1.9 [-2.2, 6.0], 134 games
-  3. fits: when - words, without games with a second such object at the goal: +2.0 [-1.7, 6.0], 150 games
-  3. fits: when - words, without games that list the object in two places: +2.0 [-1.7, 6.0], 150 games
-  3. fits: when - words, only games this model never played: +3.2 [-2.8, 11.4], 47 games
+  3. fits: when - words, without games with such an object listed at the goal: +2.0 [-1.7, 6.0], 150 games
+  3. fits: when - words, without the 12 games that list the same mug at the goal too: +2.0 [-1.7, 6.0], 150 games
+  3. fits: when - words, without all 23 games that list the same mug in two places: +2.0 [-1.7, 6.0], 150 games
+  3. fits: when - words, only games with no record of this model playing them: +3.2 [-2.8, 11.4], 47 games
   3. fits: when - words, wording 1: +8.0 [0.3, 16.4], 50 games
   3. fits: when - words, wording 2: -2.0 [-11.2, 7.7], 50 games
   3. fits: when - words, wording 3: +0.0 [-4.8, 3.7], 50 games

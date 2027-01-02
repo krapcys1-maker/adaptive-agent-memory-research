@@ -49,45 +49,70 @@ def load():
 
 
 def goal_state(p, goal):
-    """Follow the wanted object through the replies: was one put at the goal ready (cleaned or heated), ever and at the first put, and is the last reply a put?"""
+    """Follow every object of the wanted kind through the replies. The game counts an object as being at each place where it was put or listed until it is taken from that very place."""
     word, thing, place = re.fullmatch(r"put a (clean|hot) (\w+) in (\w+)", goal).groups()
-    step, ready, puts = {"clean": "clean", "hot": "heat"}[word], set(), []
-    for reply in p["replies"]:
-        reply = reply.lower()
+    step, ready, at_goal, origin, puts, reached, heated_from = {"clean": "clean", "hot": "heat"}[word], set(), set(), {}, [], None, None
+    for i, reply in enumerate(p["replies"], 1):
+        reply, heated_from = reply.lower(), None
         if m := re.match(rf"you (clean|cool|heat) the ({thing} \d+) using the ", reply):
             ready = ready | {m[2]} if m[1] == step else ready - {m[2]} if {m[1], step} == {"cool", "heat"} else ready
-        elif m := re.match(rf"you move the ({thing} \d+) to the {place} \d+", reply):
+            heated_from = origin.get(m[2]) if m[1] == step else None
+        elif m := re.match(rf"you move the ({thing} \d+) to the ({place} \d+)", reply):
             puts.append(m[1] in ready)
-    last = p["replies"][-1].lower()
-    return {"step": bool(ready), "ready put": any(puts), "first": puts[0] if puts else None, "last is step": bool(re.match(rf"you {step} the {thing} \d+ ", last)), "last is put": bool(re.match(rf"you move the {thing} \d+ to the {place} ", last))}
+            at_goal.add((m[1], m[2]))
+        elif m := re.match(rf"you pick up the ({thing} \d+) from the (\w+) (\d+)", reply):
+            at_goal.discard((m[1], f"{m[2]} {m[3]}"))
+            origin[m[1]] = m[2]
+        if reached is None and any(x in ready for x, _ in at_goal):
+            reached = i
+    return {"step": bool(ready), "first": puts[0] if puts else None, "reached": reached, "last is put": p["replies"][-1].startswith("You move"), "readied and taken elsewhere": heated_from not in (None, place)}
+
+
+def check_actions(p):
+    """Do the recognised replies answer the recorded actions?"""
+    for action, reply in zip(p["actions"], p["replies"]):
+        if m := re.match(r"You (clean|cool|heat) the (.+) using the (.+)\.$", reply):
+            need(action == f"{m[1]} {m[2]} with {m[3]}", "a reply does not answer the action")
+        elif m := re.match(r"You move the (.+) to the (.+)\.$", reply):
+            need(action == f"move {m[1]} to {m[2]}", "a reply does not answer the action")
+        elif m := re.match(r"You pick up the (.+) from the (.+)\.$", reply):
+            need(action == f"take {m[1]} from {m[2]}", "a reply does not answer the action")
+        elif m := re.match(r"You arrive at (\w+ \d+)\.", reply):
+            need(action == f"go to {m[1]}", "a reply does not answer the action")
 
 
 def check(d):
-    """Is every play there once, are the notes what the README says, and does every win follow from the replies of the game?"""
+    """Is every play there once, are the notes what the README says, and does every win and loss follow from the replies of the game?"""
     games = {g["task"]: g for g in d["games"]}
     need(len(games) == len(d["games"]) == 300 and [sum(g["kind"] == k for g in games.values()) for k in PLAYS] == [150, 150], "300 games expected")
     for g in games.values():
         need(g["task"].startswith("train/") and {tuple(v.split(":")) for v in g["notes"]} == set(PLAYS[g["kind"]]), "a game of another split or with other versions")
-        rest = {tuple(x for x in n if "you played another game" not in x) for n in g["notes"].values()}
-        need(len(rest) == 1 and {len(n) for n in g["notes"].values()} == {len(next(iter(rest))) + 1}, "the notes about places differ between the versions")
+        same = collections.defaultdict(set)
         for key, n in g["notes"].items():
             subject, version = key.split(":")
             thing, place = g["lost_game"][subject]
             said = CONTROL.format(thing) if version == "control" else OPENING[version][g["wording"] - 1].format(subject) + LESSON[subject]
             line = next(x for x in n if "you played another game" in x)
             need(re.fullmatch(r"- Day \d+: " + re.escape(f"you played another game and did not solve it. Task: put a {subject} {thing} in {place}. Note: {said}"), line), "the note is not the one of the README")
+            same[subject].add(tuple(x.split(" Note: ")[0] if x == line else x for x in n))
+            same["places"].add(tuple(x for x in n if x != line))
+            need(10 <= len(n) <= 13, "not 9 to 12 notes about places")
+        need(all(len(x) == 1 for x in same.values()), "the versions differ in more than the sentence after Note:")
     have = [(p["task"], p["lesson"], p["version"], p["repeat"]) for p in d["plays"]]
     need(len(have) == len(set(have)) == 2700 and set(have) == {(t, *v, n) for t, g in games.items() for v, k in PLAYS[g["kind"]].items() for n in range(1, k + 1)}, "the run is not complete")
     ends = collections.Counter()
     for p in d["plays"]:
         g, n = games[p["task"]], len(p["actions"])
         need(p["run"] == RUN and len(p["replies"]) == n and 1 <= n <= 20 and (p["won"] or n == 20), "a play of another run or of a wrong length")
+        need(0 <= p["cut_answers"] <= n and p["actions"].count("None") <= p["refused_actions"] <= n, "impossible counts of answers")
+        check_actions(p)
         s = goal_state(p, g["goal"])
-        if p["won"]:
-            need(s["step"] and (s["ready put"] and s["last is put"] or s["last is step"] and g["same_object_in_two_places"]), "a win does not follow from the replies")
-            ends["put" if s["last is put"] else "step"] += 1
+        if p["won"] and s["reached"] is None:  # the object is listed at the goal from the start and was taken from its other place
+            need(g["same_object_listed_at_goal"] and s["readied and taken elsewhere"], "a win does not follow from the replies")
         else:
-            need(not s["ready put"], "a loss although the goal was reached")
+            need(s["reached"] == (n if p["won"] else None), "a win or loss does not follow from the replies")
+        if p["won"]:
+            ends["put" if s["last is put"] else "step"] += 1
     return ends
 
 
@@ -131,9 +156,10 @@ def numbers(d, ends):
                     "step": sum(x["step"] for x in s), "ready": sum(x["first"] is True for x in s), "not ready": sum(x["first"] is False for x in s), "never": sum(x["first"] is None for x in s),
                     "sink": sum(any(a.startswith("You arrive at sinkbasin") for a in p["replies"]) for p in r), "fridge": sum(any(a.startswith("You arrive at fridge") for a in p["replies"]) for p in r)}
     planned = {k: compare(x, LEVEL) for k, x in PLANNED.items()}
+    need([verdict(x) for x in planned.values()] == ["more", "open", "open"], "the rule below is the one of the plan for these three verdicts only")
     worst, gain = max(0., -planned["2. does not fit: when - neutral"]["low"]), planned["1. fits: when - neutral"]["mean"]
-    checks = {"without the games of RULE-V2": lambda g: not g["in_rule_v2"], "without games with a second such object at the goal": lambda g: not g["second_object_at_goal"], "without games that list the object in two places": lambda g: not g["same_object_in_two_places"],
-              "only games this model never played": lambda g: not g["played_before"], **{f"wording {i}": lambda g, i=i: g["wording"] == i for i in (1, 2, 3)}}
+    checks = {"without the games of RULE-V2": lambda g: not g["in_rule_v2"], "without games with such an object listed at the goal": lambda g: not g["second_object_at_goal"], "without the 12 games that list the same mug at the goal too": lambda g: not g["same_object_listed_at_goal"], "without all 23 games that list the same mug in two places": lambda g: not g["same_object_in_two_places"],
+              "only games with no record of this model playing them": lambda g: not g["played_before"], **{f"wording {i}": lambda g, i=i: g["wording"] == i for i in (1, 2, 3)}}
     parts = {(k, name): compare(x, .95, f) for k, x in PLANNED.items() for name, f in checks.items()}
     left = {}
     for k, x in PLANNED.items():
@@ -150,7 +176,7 @@ def text(n):
         out.append(f"  {k[0]}, lesson about {k[1]}, {k[2]}: " + ", ".join(f"{a} {b}" for a, b in x.items()) + f"; won {100 * x['won'] / x['plays']:.1f}%, cut {100 * x['cut'] / x['answers']:.1f}% of the answers")
     out += ["", "Wins by their last action: " + ", ".join(f"{k} {v}" for k, v in sorted(n["ends"].items())), "", f"Planned, points, {100 * LEVEL:.2f}% intervals"]
     out += [f"  {k}: {f(x)} {verdict(x)}, {x['games']} games" for k, x in n["planned"].items()]
-    out += [f"  by the rule of the plan the condition pays when the lesson fits in more than {n['share needed']:.1f}% of the cases", "", "Described only, 95% intervals"]
+    out += [f"  by the rule of the plan the condition pays when the lesson fits in more than {n['share needed']:.1f}% of the cases (worst loss of the interval against the gain)", "", "Described only, 95% intervals"]
     out += [f"  {k}: {f(x)}" for k, x in n["described"].items()] + ["", "Parts of the games, 95% intervals"]
     out += [f"  {k}, {name}: {f(x)}, {x['games']} games" for (k, name), x in n["parts"].items()] + ["", "Each room left out in turn"]
     out += [f"  {k}: {x['low']:+.1f} to {x['high']:+.1f} over {x['rooms']} rooms, verdicts {', '.join(x['verdicts'])}" for k, x in n["left"].items()]
@@ -162,6 +188,8 @@ def main():
     made = text(numbers(d, check(d)))
     if sys.argv[1:] == ["--write"]:
         (HERE / "numbers.txt").write_bytes(made.encode("utf-8"))
+        print("numbers.txt written")
+        return
     need(made == (HERE / "numbers.txt").read_text(encoding="utf-8"), "numbers.txt does not follow from the data")
     print(made + "\nAll checks passed.")
 
