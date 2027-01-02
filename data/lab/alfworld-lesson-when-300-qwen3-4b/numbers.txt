@@ -11,13 +11,13 @@ Plays won and what happened in them
   heating, lesson about cool, neutral: plays 300, won 109, answers 5025, cut 608, refused 1102, step 152, ready 92, not ready 164, never 44, sink 2, fridge 17; won 36.3%, cut 12.1% of the answers
   heating, lesson about cool, when: plays 300, won 95, answers 5168, cut 668, refused 1158, step 129, ready 82, not ready 174, never 44, sink 1, fridge 13; won 31.7%, cut 12.9% of the answers
 
-Wins by their last action: put 1484, step 45
+Wins: 1484 end with the object put at the goal; 45 end with the heating, 42 of them with an object that the game listed at the goal from the start, 3 with one put there before and then taken again from its other place
 
 Planned, points, 98.33% intervals
   1. fits: when - neutral: +31.0 [23.2, 40.1] more, 150 games
   2. does not fit: when - neutral: -2.5 [-9.0, 3.9] open, 150 games
   3. fits: when - words: +2.0 [-2.7, 7.0] open, 150 games
-  by the rule of the plan the condition pays when the lesson fits in more than 22.5% of the cases (worst loss of the interval against the gain)
+  by the rule of the plan the condition pays when the lesson fits in more than 22.5% of the cases (worst loss of the interval against the gain; 28% against the low end of the gain)
 
 Described only, 95% intervals
   cleaning: when - lesson: +37.0 [29.4, 45.9]
@@ -32,6 +32,7 @@ Described only, 95% intervals
   heating, lesson about cooling: when - neutral: -4.7 [-13.6, 1.7]
   heating, lesson about cooling: when - control: -15.0 [-24.3, -6.6]
   heating, lesson about cooling: neutral - control: -10.3 [-19.9, 0.3]
+  heating: (mean of when and neutral - control), lesson about cooling minus lesson about cleaning: -10.8 [-26.2, 4.1]
 
 Parts of the games, 95% intervals
   1. fits: when - neutral, without the games of RULE-V2: +32.1 [24.9, 39.9], 134 games

@@ -191,7 +191,7 @@ We asked again in 300 games in which we had never studied a lesson (same model, 
 | this is what was written down that day: ... | 64.7% | 53.7% | 36.3% |
 | no lesson | 0.7% | 55.3% | 46.7% |
 
-So here: write into a lesson what kind of task it is for. Where it fits that gave +31.0 points over the opening that says nothing (23.2 to 40.1). Whether "when ..." is better than "some tasks ..." is open (+2.0, −2.7 to 7.0). What the opening costs where the lesson does not fit is open too: −2.5 points over both lessons (−9.0 to 3.9). By the rule of our plan, which takes the worst loss in that interval, it pays if the lesson fits in more than 22.5% of the tasks.
+So here: write into a lesson what kind of task it is for. Where it fits, "when ..." gave +31.0 points over the opening that says nothing (23.2 to 40.1) and "some tasks ..." +29.0. Whether "when ..." is better than "some tasks ..." is open (+2.0, −2.7 to 7.0). What "when ..." costs where the lesson does not fit is open too: −2.5 points over both lessons (−9.0 to 3.9). By the rule of our plan, which takes the worst loss in that interval, "when ..." pays against the opening that says nothing if the lesson fits in more than 22.5% of the tasks.
 The lesson about cooling went with fewer wins in heating games than no lesson. We had planned no verdict on that, so it needs its own test. This is one small model and two lessons, and "fits" means cleaning only.
 
 [When a lesson applies](../../data/lab/alfworld-lesson-when-300-qwen3-4b/README.md)

@@ -12,7 +12,7 @@ In an [earlier study](../alfworld-lesson-condition-235-qwen3-4b/README.md) a les
 
 Every opening came in three wordings, and each of these numbers is the mean over all three.
 
-And where the lesson may not fit? By the rule that we fixed before the run, "when" pays against the neutral opening if the lesson fits in more than 22.5% of the tasks in which the agent sees it: 9.0 / (31.0 + 9.0), from the measured gain and the worst loss that the interval allows, 9.0. That is a rule for a decision, no promise for another mix of tasks. This is one small model and two lessons, written by us.
+And where the lesson may not fit? By the rule that we fixed before the run, "when" pays against the neutral opening if the lesson fits in more than 22.5% of the tasks in which the agent sees it: 9.0 / (31.0 + 9.0), from the measured gain and the worst loss that the interval allows, 9.0. With the low end of the gain, 23.2, it would be 28%. That is a rule for a decision, no promise for another mix of tasks. This is one small model and two lessons, written by us.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="chart-dark.svg">
@@ -69,7 +69,7 @@ Unit: a game, mean of its plays. The interval is the wider of two bootstraps: dr
 
 ## Fewer wins with the lesson about cooling where it does not fit
 
-In the heating games the lesson about cooling went with fewer wins than no lesson: 15.0 points fewer with "when", and 10.3 with the neutral opening, where the interval contains 0. With the lesson about cleaning there is no such sign. In the study before, the lesson about cleaning with its condition had won 8.8 points less than no lesson in heating games that do not end at a fridge, a group chosen after the run; here, in other games, it is −2.0 [−12.6, 7.8].
+In the heating games the lesson about cooling went with fewer wins than no lesson: 15.0 points fewer with "when", and 10.3 with the neutral opening, where the interval contains 0. With the lesson about cleaning the drops were smaller (2.0 and 1.7) and both intervals contain 0. We cannot say that one lesson does harm and the other does not: the drop was 10.8 points larger with the lesson about cooling, but that interval contains 0 too (−26.2 to 4.1), and the two lessons come with different lines about the lost game, so the controls alone differ by 8.7 points. In the study before, the lesson about cleaning with its condition had won 8.8 points less than no lesson in heating games that do not end at a fridge, a group chosen after the run; here, in other games, it is −2.0 [−12.6, 7.8].
 
 We did not plan a verdict on this, and the control is a shorter sentence, so it needs its own test. What the records show:
 
@@ -116,15 +116,15 @@ Points, 95% intervals, no verdict planned.
 | wording 3 (50 each) | +33.0 [21.8, 44.0] | −2.5 [−13.5, 8.5] | +0.0 [−4.8, 3.7] |
 | each room left out in turn | +29.4 to +31.8 | −3.5 to −1.7 | +1.4 to +2.8 |
 
-No verdict changes when one room is left out. The gain in comparison 1 is there with all three wordings. In comparison 3 the three wordings gave +8.0, −2.0 and +0.0. These are estimates from 50 games each, without a planned verdict, so they do not show that one wording is better.
+No verdict changes when one room is left out. The gain in comparison 1 is there with all three wordings. In comparison 3 the three wordings gave +8.0, −2.0 and +0.0. These are estimates without a planned verdict, and each wording was played in 50 other games, so they do not show that one wording is better.
 
 ## How it was done
 
-- **Games.** 150 cleaning and 150 heating games from the `train` split. They are 134 and 94 different tasks (object, goal and room) in 26 and 25 rooms, which is why we also draw whole rooms. In none of them had we studied a lesson before. Most were used in our other studies; 47 and 31 have no record of this model playing them. The model does not remember games between studies.
+- **Games.** 150 cleaning and 150 heating games from the `train` split. They are 134 and 94 different tasks (object, goal and room) in 26 and 25 rooms, which is why we also draw whole rooms. In none of them had we studied a lesson before. For 47 and 31 of them we found no record of this model playing them; the others stand in files of our other studies, which does not prove that each was played. The model does not remember games between studies.
 - **Cooling games fell out before the run.** The plan had a third group, 150 cooling games with the lesson about cooling. In a trial of 24 other cooling games the lesson with the neutral opening won 48 of 48 plays, so there was no room for a gain, and the rule fixed before the trial removed the group. So every conclusion on a lesson that fits is about cleaning only.
 - **The run.** 2,700 plays in random order, the versions of a game next to each other, from 1 January 04:05 to 2 January 04:42 (UTC+2). No play failed with an error and none was interrupted. No result by version was computed before the run was complete.
 - **The goal is shown in short form:** "put a clean bowl in cabinet". Some games word it as "clean some bowl and put it in cabinet"; `goal_in_game` has the original.
-- **Wins that end with the heating.** In 45 heating wins the last action is the heating itself. All are in games that list the same mug in two places at the start, the coffee machine and a counter or table. We knew of 12 such games before the run, with the coffee machine as the goal. After the run we found 11 more with another goal; three of the 45 wins are there. There the agent put the cold mug at the goal, took the same mug from the coffee machine again and heated it.
+- **Wins that end with the heating.** In 45 heating wins the last action is the heating itself. All are in games that list the same mug in two places at the start, the coffee machine and a counter or table. We knew of 12 such games before the run, with the coffee machine as the goal. After the run we found 11 more with another goal; three of the 45 wins are there. There the agent put the cold mug at the goal, took the same mug from its other place again and heated it.
 
 ## What this does not show
 
@@ -139,7 +139,7 @@ No verdict changes when one room is left out. The gain in comparison 1 is there 
 python -B data/lab/alfworld-lesson-when-300-qwen3-4b/check.py
 ```
 
-It needs numpy. It checks that all 2,700 plays are there once, rebuilds the sentence after "Note:" for every version, checks that everything else in the notes is the same in all versions of a lesson, compares the actions with the replies of the game, follows every object of the wanted kind through the replies to check that a play is won exactly when the goal is reached, and recomputes [`numbers.txt`](numbers.txt). In the 12 games that list the same mug at the goal too, a win right after the heating is accepted if the mug came from its other place. The counts of cut answers and refused actions are taken from our run program; without the answers they cannot be rebuilt here.
+It needs numpy. It checks that all 2,700 plays are there once, rebuilds the sentence after "Note:" for every version, checks that everything else in the notes is the same in all versions of a lesson, checks that each reply that takes, puts, cleans, heats, cools or reaches something answers its action, follows every object of the wanted kind through the replies to check that a play is won exactly when the goal is first reached, and recomputes [`numbers.txt`](numbers.txt). `listed_in_two_places` names both places for the 23 games that list a mug twice, and for one cleaning game with a pan across two stove burners; we read them from the games. The counts of cut answers and refused actions are taken from our run program; without the answers they cannot be rebuilt here.
 
 | File | Content |
 |---|---|
