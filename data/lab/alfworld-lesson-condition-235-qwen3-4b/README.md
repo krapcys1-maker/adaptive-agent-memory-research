@@ -2,6 +2,7 @@
 
 Played on 27 and 28 December 2026 on one RTX 3060. Model: Qwen3-4B-Instruct-2507 (FP8). Game: ALFWorld, whole games of at most 20 actions.
 The [plan](../../../tools/alfworld_ladder/dated_notes/LESSON_CONDITION_PLAN.md) was public before the first game.
+A [later study](../alfworld-lesson-when-300-qwen3-4b/README.md) asked the same in 300 other games, where the lesson fits and where it does not.
 
 In our [last study](../alfworld-lesson-misfit-302-qwen3-4b/README.md) a lesson about cleaning worked far better with eight words in front of it: "when the task asks for a clean object, ...". Those words say when the lesson applies, they speak in the words of the task, and they make the sentence longer. Which of these helps? And does the lesson with its condition cost wins in tasks where it does not fit?
 

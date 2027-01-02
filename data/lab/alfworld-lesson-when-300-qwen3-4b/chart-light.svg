@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="503" viewBox="0 0 800 503" role="img" aria-labelledby="title desc">
+<title id="title">Saying when a lesson applies helped where the lesson fits</title>
+<desc id="desc">Share of plays won. Cleaning tasks, lesson about cleaning: it fits. “when the task asks for a clean object: …”: 95.7%. Cleaning tasks, lesson about cleaning: it fits. “some tasks ask you for a clean object: …”: 93.7%. Cleaning tasks, lesson about cleaning: it fits. “this is what was written down that day: …”: 64.7%. Cleaning tasks, lesson about cleaning: it fits. Lesson alone: 58.7%. Cleaning tasks, lesson about cleaning: it fits. No lesson: 0.7%. Heating tasks, lesson about cleaning: it does not fit. “when the task asks for a clean object: …”: 53.3%. Heating tasks, lesson about cleaning: it does not fit. “this is what was written down that day: …”: 53.7%. Heating tasks, lesson about cleaning: it does not fit. No lesson: 55.3%. Heating tasks, lesson about cooling: it does not fit. “when the task asks for a cool object: …”: 31.7%. Heating tasks, lesson about cooling: it does not fit. “this is what was written down that day: …”: 36.3%. Heating tasks, lesson about cooling: it does not fit. No lesson: 46.7%.</desc>
+<rect x=".5" y=".5" width="799" height="502" rx="12" fill="#ffffff" stroke="#d1d9e0"/>
+<g font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<text x="28" y="38" font-size="20" font-weight="700" fill="#1f2328">Saying when a lesson applies helped where the lesson fits</text>
+<text x="28" y="60" font-size="14" fill="#59636e">Share of plays won within 20 steps: 150 cleaning and 150 heating games; Qwen3-4B, ALFWorld</text>
+<path d="M340 112V237" stroke="#e6e9ed"/>
+<path d="M438 112V237" stroke="#e6e9ed"/>
+<path d="M535 112V237" stroke="#e6e9ed"/>
+<path d="M632 112V237" stroke="#e6e9ed"/>
+<path d="M730 112V237" stroke="#e6e9ed"/>
+<path d="M340 279V354" stroke="#e6e9ed"/>
+<path d="M438 279V354" stroke="#e6e9ed"/>
+<path d="M535 279V354" stroke="#e6e9ed"/>
+<path d="M632 279V354" stroke="#e6e9ed"/>
+<path d="M730 279V354" stroke="#e6e9ed"/>
+<path d="M340 396V471" stroke="#e6e9ed"/>
+<path d="M438 396V471" stroke="#e6e9ed"/>
+<path d="M535 396V471" stroke="#e6e9ed"/>
+<path d="M632 396V471" stroke="#e6e9ed"/>
+<path d="M730 396V471" stroke="#e6e9ed"/>
+<text x="340" y="486" font-size="13" text-anchor="middle" fill="#59636e">0%</text>
+<text x="438" y="486" font-size="13" text-anchor="middle" fill="#59636e">25%</text>
+<text x="535" y="486" font-size="13" text-anchor="middle" fill="#59636e">50%</text>
+<text x="632" y="486" font-size="13" text-anchor="middle" fill="#59636e">75%</text>
+<text x="730" y="486" font-size="13" text-anchor="middle" fill="#59636e">100%</text>
+<text x="28" y="100" font-size="15" font-weight="600" fill="#1f2328">Cleaning tasks, lesson about cleaning: it fits</text>
+<text x="28" y="128" font-size="14" fill="#59636e">“when the task asks for a clean object: …”</text>
+<path d="M340 114h369.1a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-369.1z" fill="#0969da"/>
+<text x="721.1" y="129" font-size="14" fill="#1f2328">96%</text>
+<text x="28" y="153" font-size="14" fill="#59636e">“some tasks ask you for a clean object: …”</text>
+<path d="M340 139h361.3a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-361.3z" fill="#0969da"/>
+<text x="713.3" y="154" font-size="14" fill="#1f2328">94%</text>
+<text x="28" y="178" font-size="14" fill="#59636e">“this is what was written down that day: …”</text>
+<path d="M340 164h248.2a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-248.2z" fill="#0969da"/>
+<text x="600.2" y="179" font-size="14" fill="#1f2328">65%</text>
+<text x="28" y="203" font-size="14" fill="#59636e">Lesson alone</text>
+<path d="M340 189h224.8a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-224.8z" fill="#0969da"/>
+<text x="576.8" y="204" font-size="14" fill="#1f2328">59%</text>
+<text x="28" y="228" font-size="14" fill="#59636e">No lesson</text>
+<text x="350.6" y="229" font-size="14" fill="#1f2328">1%</text>
+<text x="28" y="267" font-size="15" font-weight="600" fill="#1f2328">Heating tasks, lesson about cleaning: it does not fit</text>
+<text x="28" y="295" font-size="14" fill="#59636e">“when the task asks for a clean object: …”</text>
+<path d="M340 281h204.0a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-204.0z" fill="#0969da"/>
+<text x="556.0" y="296" font-size="14" fill="#1f2328">53%</text>
+<text x="28" y="320" font-size="14" fill="#59636e">“this is what was written down that day: …”</text>
+<path d="M340 306h205.3a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-205.3z" fill="#0969da"/>
+<text x="557.3" y="321" font-size="14" fill="#1f2328">54%</text>
+<text x="28" y="345" font-size="14" fill="#59636e">No lesson</text>
+<path d="M340 331h211.8a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-211.8z" fill="#0969da"/>
+<text x="563.8" y="346" font-size="14" fill="#1f2328">55%</text>
+<text x="28" y="384" font-size="15" font-weight="600" fill="#1f2328">Heating tasks, lesson about cooling: it does not fit</text>
+<text x="28" y="412" font-size="14" fill="#59636e">“when the task asks for a cool object: …”</text>
+<path d="M340 398h119.5a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-119.5z" fill="#0969da"/>
+<text x="471.5" y="413" font-size="14" fill="#1f2328">32%</text>
+<text x="28" y="437" font-size="14" fill="#59636e">“this is what was written down that day: …”</text>
+<path d="M340 423h137.7a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-137.7z" fill="#0969da"/>
+<text x="489.7" y="438" font-size="14" fill="#1f2328">36%</text>
+<text x="28" y="462" font-size="14" fill="#59636e">No lesson</text>
+<path d="M340 448h178.0a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-178.0z" fill="#0969da"/>
+<text x="530.0" y="463" font-size="14" fill="#1f2328">47%</text>
+</g>
+</svg>

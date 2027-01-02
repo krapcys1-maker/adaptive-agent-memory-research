@@ -1,0 +1,66 @@
+Plays won and what happened in them
+  cleaning, lesson about clean, control: plays 150, won 1, answers 2990, cut 29, refused 265, step 2, ready 1, not ready 144, never 5, sink 5, fridge 49; won 0.7%, cut 1.0% of the answers
+  cleaning, lesson about clean, lesson: plays 150, won 88, answers 1991, cut 77, refused 281, step 103, ready 86, not ready 62, never 2, sink 123, fridge 38; won 58.7%, cut 3.9% of the answers
+  cleaning, lesson about clean, neutral: plays 300, won 194, answers 3702, cut 165, refused 630, step 232, ready 192, not ready 93, never 15, sink 273, fridge 76; won 64.7%, cut 4.5% of the answers
+  cleaning, lesson about clean, when: plays 300, won 287, answers 2521, cut 47, refused 252, step 297, ready 287, not ready 6, never 7, sink 300, fridge 72; won 95.7%, cut 1.9% of the answers
+  cleaning, lesson about clean, words: plays 300, won 281, answers 2584, cut 56, refused 243, step 294, ready 278, not ready 17, never 5, sink 297, fridge 70; won 93.7%, cut 2.2% of the answers
+  heating, lesson about clean, control: plays 150, won 83, answers 2236, cut 209, refused 404, step 96, ready 74, not ready 54, never 22, sink 2, fridge 12; won 55.3%, cut 9.3% of the answers
+  heating, lesson about clean, neutral: plays 300, won 161, answers 4518, cut 509, refused 938, step 187, ready 143, not ready 114, never 43, sink 7, fridge 20; won 53.7%, cut 11.3% of the answers
+  heating, lesson about clean, when: plays 300, won 160, answers 4529, cut 510, refused 964, step 191, ready 147, not ready 106, never 47, sink 8, fridge 26; won 53.3%, cut 11.3% of the answers
+  heating, lesson about cool, control: plays 150, won 70, answers 2304, cut 193, refused 398, step 82, ready 62, not ready 71, never 17, sink 1, fridge 10; won 46.7%, cut 8.4% of the answers
+  heating, lesson about cool, neutral: plays 300, won 109, answers 5025, cut 608, refused 1102, step 152, ready 92, not ready 164, never 44, sink 2, fridge 17; won 36.3%, cut 12.1% of the answers
+  heating, lesson about cool, when: plays 300, won 95, answers 5168, cut 668, refused 1158, step 129, ready 82, not ready 174, never 44, sink 1, fridge 13; won 31.7%, cut 12.9% of the answers
+
+Wins: 1484 end with the object put at the goal; 45 end with the heating, 42 of them with an object that the game listed at the goal from the start, 3 with one put there before and then taken again from its other place
+
+Planned, points, 98.33% intervals
+  1. fits: when - neutral: +31.0 [23.2, 40.1] more, 150 games
+  2. does not fit: when - neutral: -2.5 [-9.0, 3.9] open, 150 games
+  3. fits: when - words: +2.0 [-2.7, 7.0] open, 150 games
+  by the rule of the plan the condition pays when the lesson fits in more than 22.5% of the cases (worst loss of the interval against the gain; 28% against the low end of the gain)
+
+Described only, 95% intervals
+  cleaning: when - lesson: +37.0 [29.4, 45.9]
+  cleaning: words - neutral: +29.0 [21.3, 37.2]
+  cleaning: neutral - lesson: +6.0 [-2.7, 15.7]
+  cleaning: when - control: +95.0 [92.0, 97.3]
+  cleaning: neutral - control: +64.0 [56.0, 70.9]
+  cleaning: lesson - control: +58.0 [47.6, 66.8]
+  heating, lesson about cleaning: when - neutral: -0.3 [-7.7, 7.0]
+  heating, lesson about cleaning: when - control: -2.0 [-12.6, 7.8]
+  heating, lesson about cleaning: neutral - control: -1.7 [-11.8, 8.4]
+  heating, lesson about cooling: when - neutral: -4.7 [-13.6, 1.7]
+  heating, lesson about cooling: when - control: -15.0 [-24.3, -6.6]
+  heating, lesson about cooling: neutral - control: -10.3 [-19.9, 0.3]
+  heating: (mean of when and neutral - control), lesson about cooling minus lesson about cleaning: -10.8 [-26.2, 4.1]
+
+Parts of the games, 95% intervals
+  1. fits: when - neutral, without the games of RULE-V2: +32.1 [24.9, 39.9], 134 games
+  1. fits: when - neutral, without games with such an object listed at the goal: +31.0 [24.6, 38.2], 150 games
+  1. fits: when - neutral, without the 12 games that list the same mug at the goal too: +31.0 [24.6, 38.2], 150 games
+  1. fits: when - neutral, without all 23 games that list the same mug in two places: +31.0 [24.6, 38.2], 150 games
+  1. fits: when - neutral, only games with no record of this model playing them: +37.2 [26.5, 48.9], 47 games
+  1. fits: when - neutral, wording 1: +27.0 [16.9, 37.7], 50 games
+  1. fits: when - neutral, wording 2: +33.0 [20.2, 46.9], 50 games
+  1. fits: when - neutral, wording 3: +33.0 [21.8, 44.0], 50 games
+  2. does not fit: when - neutral, without the games of RULE-V2: -2.4 [-10.5, 3.1], 103 games
+  2. does not fit: when - neutral, without games with such an object listed at the goal: -5.0 [-11.9, 1.9], 90 games
+  2. does not fit: when - neutral, without the 12 games that list the same mug at the goal too: -1.4 [-7.1, 4.0], 138 games
+  2. does not fit: when - neutral, without all 23 games that list the same mug in two places: -1.8 [-7.7, 4.1], 127 games
+  2. does not fit: when - neutral, only games with no record of this model playing them: -4.8 [-17.8, 7.4], 31 games
+  2. does not fit: when - neutral, wording 1: -6.0 [-14.0, 1.5], 50 games
+  2. does not fit: when - neutral, wording 2: +1.0 [-7.0, 9.0], 50 games
+  2. does not fit: when - neutral, wording 3: -2.5 [-13.5, 8.5], 50 games
+  3. fits: when - words, without the games of RULE-V2: +1.9 [-2.2, 6.0], 134 games
+  3. fits: when - words, without games with such an object listed at the goal: +2.0 [-1.7, 6.0], 150 games
+  3. fits: when - words, without the 12 games that list the same mug at the goal too: +2.0 [-1.7, 6.0], 150 games
+  3. fits: when - words, without all 23 games that list the same mug in two places: +2.0 [-1.7, 6.0], 150 games
+  3. fits: when - words, only games with no record of this model playing them: +3.2 [-2.8, 11.4], 47 games
+  3. fits: when - words, wording 1: +8.0 [0.3, 16.4], 50 games
+  3. fits: when - words, wording 2: -2.0 [-11.2, 7.7], 50 games
+  3. fits: when - words, wording 3: +0.0 [-4.8, 3.7], 50 games
+
+Each room left out in turn
+  1. fits: when - neutral: +29.4 to +31.8 over 26 rooms, verdicts more
+  2. does not fit: when - neutral: -3.5 to -1.7 over 25 rooms, verdicts open
+  3. fits: when - words: +1.4 to +2.8 over 26 rooms, verdicts open

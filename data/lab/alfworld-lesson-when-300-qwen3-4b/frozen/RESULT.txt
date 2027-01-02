@@ -1,0 +1,75 @@
+PELNE BADANIE "kiedy": rozegran 2700, gier 300, bieg 060cb9bf3d6e7736
+bledy programu: 0; gry przerwane i zagrane od nowa: 0; zarzuty do zapisu: 0
+
+rodzaj        wersja         rozegran  wygrane     %   uciete  zetonow/gre  niedozw./gre  ruchow  ruchow do wygranej  zlew: poszedl/umyl  lodowka: poszedl/schlodzil  pierwsze odlozenie u celu: gotowe/niegotowe/brak
+mycie         clean:kiedy         300      287  95.7       47        14366          0.84     8.4                 7.9           300/298                    72/1                         287/6/7
+mycie         clean:kontrola      150        1   0.7       29        36760          1.77    19.9                10.0             5/2                      49/3                           1/144/5
+mycie         clean:obojetny      300      194  64.7      165        23613          2.10    12.3                 8.2           273/236                    76/2                         192/93/15
+mycie         clean:sama          150       88  58.7       77        25678          1.87    13.3                 8.5           123/104                    38/2                          86/62/2
+mycie         clean:slowa         300      281  93.7       56        14803          0.81     8.6                 7.8           297/294                    70/3                         278/17/5
+podgrzewanie  clean:kiedy         300      160  53.3      510        34387          3.21    15.1                10.8             8/3                      26/0                         147/106/47
+podgrzewanie  clean:kontrola      150       83  55.3      209        32447          2.69    14.9                10.8             2/0                      12/0                          74/54/22
+podgrzewanie  clean:obojetny      300      161  53.7      509        34108          3.13    15.1                10.8             7/1                      20/0                         143/114/43
+podgrzewanie  cool:kiedy          300       95  31.7      668        40801          3.86    17.2                11.2             1/0                      13/0                          82/174/44
+podgrzewanie  cool:kontrola       150       70  46.7      193        33790          2.65    15.4                10.1             1/0                      10/0                          62/71/17
+podgrzewanie  cool:obojetny       300      109  36.3      608        39227          3.67    16.8                11.1             2/0                      17/0                          92/164/44
+zlew i lodowka: liczba rozegran, w ktorych choc raz tam poszedl albo umyl/schlodzil cokolwiek. W myciu zlew jest potrzebny, w podgrzewaniu zlew i lodowka sa zbedne. "Brak" przy wygranej: w 12 grach kubek jest zapisany naraz na blacie i w ekspresie, wiec wygrana przychodzi zaraz po podgrzaniu.
+
+TRZY GLOWNE POROWNANIA, wygrane w punktach, przedzial 98.33% (razem 95%), szerszy z losowania gier i kuchni
+(1) PASUJE: "kiedy" wobec obojetnego dopisku, mycie: +31.0 [+23.2; +40.1]  WIECEJ   (gier 150, kuchni 26, szerszy przedzial: kuchnie)
+(2) NIE PASUJE: "kiedy" wobec obojetnego dopisku, podgrzewanie, srednia z obu lekcji: -2.5 [-9.0; +3.9]  NIEROZSTRZYGNIETE   (gier 150, kuchni 25, szerszy przedzial: gry)
+(3) PASUJE: "kiedy" wobec slow z zadania, mycie: +2.0 [-2.7; +7.0]  NIEROZSTRZYGNIETE   (gier 150, kuchni 26, szerszy przedzial: gry)
+
+CO Z TEGO WYNIKA wedlug zasad sprzed startu
+   Krok 1: WIECEJ. Wniosek dotyczy tylko mycia, bo chlodzenie wypadlo po malej probie.
+   Krok 2: NIEROZSTRZYGNIETE. Dla lekcji, o ktorych wiadomo, ze pasuja: slowa z zadania. Nie znaczy to, ze dzialaja tak samo.
+   Krok 3: NIEROZSTRZYGNIETE. "Kiedy" oplaca sie, gdy lekcja pasuje czesciej niz w 22% przypadkow (najgorsza strata z przedzialu 9.0, zysk 31.0 punktu).
+
+OPIS, 95%, bez werdyktu
+   podgrzewanie, lekcja o myciu: kiedy - obojetny: -0.3 [-7.7; +7.0]  gier 150
+   podgrzewanie, lekcja o myciu: kiedy - kontrola: -2.0 [-12.6; +7.8]  gier 150
+   podgrzewanie, lekcja o myciu: obojetny - kontrola: -1.7 [-11.8; +8.4]  gier 150
+   podgrzewanie, lekcja o chlodzeniu: kiedy - obojetny: -4.7 [-13.6; +1.7]  gier 150
+   podgrzewanie, lekcja o chlodzeniu: kiedy - kontrola: -15.0 [-24.3; -6.6]  gier 150
+   podgrzewanie, lekcja o chlodzeniu: obojetny - kontrola: -10.3 [-19.9; +0.3]  gier 150
+   mycie: obojetny - kontrola: +64.0 [+56.0; +70.9]  gier 150
+   mycie: kiedy - kontrola: +95.0 [+92.0; +97.3]  gier 150
+   mycie: sama - kontrola: +58.0 [+47.6; +66.8]  gier 150
+   mycie: slowa - obojetny: +29.0 [+21.3; +37.2]  gier 150
+   mycie: kiedy - sama: +37.0 [+29.4; +45.9]  gier 150
+   mycie: obojetny - sama: +6.0 [-2.7; +15.7]  gier 150
+
+SPRAWDZENIA, 95%, bez werdyktu
+  (1) PASUJE
+   bez gier z RULE-V2: +32.1 [+24.9; +39.9]  gier 134
+   bez gier z taka sama rzecza u celu: +31.0 [+24.6; +38.2]  gier 150
+   tylko gry niegrane: +37.2 [+26.5; +48.9]  gier 47
+   brzmienie 1: +27.0 [+16.9; +37.7]  gier 50
+   brzmienie 2: +33.0 [+20.2; +46.9]  gier 50
+   brzmienie 3: +33.0 [+21.8; +44.0]  gier 50
+   dawna gra bowl/fridge, lekcja clean: +32.7 [+23.0; +43.5]  gier 75
+   dawna gra fork/sidetable, lekcja clean: +29.3 [+19.0; +40.9]  gier 75
+   bez kazdej kuchni po kolei: roznica od +29.4 do +31.8, werdykty {'WIECEJ': 26}
+  (2) NIE PASUJE
+   bez gier z RULE-V2: -2.4 [-10.5; +3.1]  gier 103
+   bez gier z taka sama rzecza u celu: -5.0 [-11.9; +1.9]  gier 90
+   bez 12 gier, w ktorych wystarczy podgrzac: -1.4 [-7.1; +4.0]  gier 138
+   tylko gry niegrane: -4.8 [-17.8; +7.4]  gier 31
+   brzmienie 1: -6.0 [-14.0; +1.5]  gier 50
+   brzmienie 2: +1.0 [-7.0; +9.0]  gier 50
+   brzmienie 3: -2.5 [-13.5; +8.5]  gier 50
+   dawna gra bowl/fridge, lekcja clean: +2.7 [-6.0; +10.9]  gier 92
+   dawna gra fork/sidetable, lekcja clean: -5.2 [-18.1; +7.8]  gier 58
+   dawna gra mug/sidetable, lekcja cool: -1.0 [-15.0; +13.0]  gier 50
+   dawna gra pot/diningtable, lekcja cool: -6.5 [-17.2; +2.2]  gier 100
+   bez kazdej kuchni po kolei: roznica od -3.5 do -1.7, werdykty {'NIEROZSTRZYGNIETE': 25}
+  (3) PASUJE
+   bez gier z RULE-V2: +1.9 [-2.2; +6.0]  gier 134
+   bez gier z taka sama rzecza u celu: +2.0 [-1.7; +6.0]  gier 150
+   tylko gry niegrane: +3.2 [-2.8; +11.4]  gier 47
+   brzmienie 1: +8.0 [+0.3; +16.4]  gier 50
+   brzmienie 2: -2.0 [-11.2; +7.7]  gier 50
+   brzmienie 3: +0.0 [-4.8; +3.7]  gier 50
+   dawna gra bowl/fridge, lekcja clean: -0.7 [-6.0; +4.8]  gier 75
+   dawna gra fork/sidetable, lekcja clean: +4.7 [-1.1; +10.6]  gier 75
+   bez kazdej kuchni po kolei: roznica od +1.4 do +2.8, werdykty {'NIEROZSTRZYGNIETE': 26}
