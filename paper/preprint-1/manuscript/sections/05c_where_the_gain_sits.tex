@@ -1,0 +1,18 @@
+% The V5B paragraph, edited by @2018cx (#480), with the V6 numbers; unchanged.
+\paragraph{Where the gain sits.} \textbf{In V5B, most of Qwen3-4B's net gain over placebo came from three task types.}
+The paired re-analysis (\repo{data/contrib/2018cx-alfworld-ladder-r4-v5b-reanalysis}; \rec{239}) found that cleaning
+(\ev{VfiveB/netgain/clean}), cooling (\ev{VfiveB/netgain/cool}), and lamp inspection (\ev{VfiveB/netgain/look}) together
+accounted for \ev{VfiveB/netgain/convention} of \ev{VfiveB/netgain/all} net gains. Here net gains count games solved only
+with walkthroughs minus games solved only with placebo. This per-type breakdown was not preregistered. It is distinct from the
+exploratory transform-versus-other comparison, which includes heating instead of lamp inspection (Table~\ref{tab:types},
+Figure~\ref{fig:types}; \ev{types/nmin}--\ev{types/nmax} games per point). In V6, the gain over placebo was
+\ev{VsixQ/main/transform/diff} on \ev{VsixQ/main/transform/n} transform games and \ev{VsixQ/main/other/diff} on
+\ev{VsixQ/main/other/n} other games (difference \ev{VsixQ/main/trminusot/diff}, \ev{VsixQ/main/trminusot/ci},
+$p=\ev{VsixQ/main/trminusot/p}$); in V5B the corresponding gains were \ev{VfiveB/main/transform/diff} and
+\ev{VfiveB/main/other/diff} ($p=\ev{VfiveB/main/trminusot/p}$). In the
+two-object task the estimated memory $-$ placebo effects were negative in both programs, with intervals spanning zero
+(V5B \ev{VfiveB/type/two/retrieved_task-placebo/diff}, \ev{VfiveB/type/two/retrieved_task-placebo/cinc}; V6
+\ev{VsixQ/type/two/retrieved_task-placebo/diff}, \ev{VsixQ/type/two/retrieved_task-placebo/cinc}). Against
+\arm{none} the V6 walkthroughs lowered the solve rate (\ev{VsixQ/type/two/retrieved_task-none/diff},
+\ev{VsixQ/type/two/retrieved_task-none/cinc}), but so did the placebo (\ev{VsixQ/type/two/placebo-none/diff},
+\ev{VsixQ/type/two/placebo-none/cinc}), so this drop is not specific to walkthroughs [C4].

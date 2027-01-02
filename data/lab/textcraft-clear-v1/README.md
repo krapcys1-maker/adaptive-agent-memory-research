@@ -84,6 +84,8 @@ The earlier run had a fourth condition, a warning about loops. We did not test i
 | no command in the answer | 45 | 85 |
 | anything else | 207 | 202 |
 
+In 9 of the 53 and 3 of the 23 moves in the third row the wrong amount was of a different recipe.
+
 Without memory the agent made 16.0 more wrong amounts per continuation with the old answer and 4.9 with the clear one. With examples it was 14.8 and 2.0.
 
 We cannot separate the parts of the sentence: the diagnosis, the reminder or the extra length. Only 82 of the 229 rescued continuations start with the right recipe, so later moves matter too.

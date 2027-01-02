@@ -1,0 +1,17 @@
+% arXiv takes at most 1920 characters of abstract; tests/test_preprint_confirm_games.py counts them with the macros filled in.
+\begin{abstract}
+Language-model agents are often given records of solved tasks as ``experience memory''. When the records help, is it because of
+what they say, or because the prompt is longer? In the household text game ALFWorld we compare two retrieved expert
+walkthroughs with no memory and with a placebo: content-free text of the same length in the same place. The claims of both main
+tests were public before the first game. The walkthroughs beat the placebo on every model tested. On \ev{ConfFour/n} new games
+they won more plays within 20 steps than the placebo: \ev{ConfFour/rate20/rt}\% against \ev{ConfFour/rate20/placebo}\% for Qwen3-4B,
+\ev{ConfNine/rate20/rt}\% against \ev{ConfNine/rate20/placebo}\% for Qwen3.5-9B and \ev{ConfLlama/rate20/rt}\% against \ev{ConfLlama/rate20/placebo}\% for
+Llama-3.1-8B. On \ev{UnsFour/n} further games, in four rooms that the memory bank does not contain, both Qwen models again won more
+with walkthroughs than with either baseline.
+On the \ev{ConfFour/n} games they also beat, within 20 steps, random walkthroughs of the same task type. Both kinds show how commands are written, so format alone is unlikely to explain the gain; its share is open. How
+large the gain looks depends on two choices. The first is the step limit: on the \ev{ConfFour/n} games the lead over no memory was smaller within 50 steps than within 20 on both Qwen models
+(a post hoc comparison), so part of the gain at 20 steps is speed. The second is the baseline: within 20 steps Llama won slightly less often with the placebo than with no memory (a descriptive result), and for Qwen3-4B
+filler and walkthroughs alike changed the format of the answers, which confounds that model's comparisons with no memory. Studies of agent memory should
+report no memory and a length-matched placebo side by side, count malformed answers in both, and use more than one step limit.
+The results of every game and the script that builds this report are public.
+\end{abstract}

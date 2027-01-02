@@ -208,7 +208,8 @@ def test_counts_in_the_readme(data, numbers, readme):
     assert f"(from {sum(a in (None, 'None') for r in records for a in r['actions']):,} our parser could extract none) and {sum(r['truncated_answers'] for r in records)} were cut" in readme
     odd = [r for r in records if r["won"] and not check.placed(r)]
     two = {t for t in notes if check.two_places(t, games[t])}
-    assert f"In {len(odd)} wins the last action is the cooling itself. All are in {len(two)} games" in readme and {r["task"] for r in odd} <= two and all(r["actions"][-1].startswith("cool ") for r in odd)
+    won_without_putting = {r["task"] for r in odd}
+    assert f"In {len(odd)} wins the last action is the cooling itself. All are in {len(won_without_putting)} of the {len(two)} games" in readme and won_without_putting <= two and all(r["actions"][-1].startswith("cool ") for r in odd)
     count = lambda m: sum(a["moment"] == m for a in answers)
     assert f"({count('after_pickup'):,} plays)" in readme and f"({count('first_put'):,} plays)" in readme
     assert f"({sum(' some ' in n['goal_in_game'] for n in notes.values())} games) we show" in readme

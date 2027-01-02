@@ -1,0 +1,113 @@
+% AAMR preprint 1 -- frozen on 2026-12-31. To be posted only after every author has approved the final text.
+% Every number in the text comes from generated/macros.tex (the ev macro) or a generated table, built by
+% paper/preprint-1/scripts/build_evidence.py from the published packages. Do not type results by hand.
+% Claim markers [Cn] refer to paper/preprint-1/registers/claims_evidence.md.
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{newtxtext}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{newtxmath}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage[skip=6pt,font=small,labelfont=bf]{caption}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{adjustbox}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{etoolbox}
+\titleformat*{\section}{\large\bfseries}
+\titleformat*{\subsection}{\normalsize\bfseries}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{3pt}
+\titlespacing*{\paragraph}{0pt}{7pt plus 2pt minus 1pt}{0.8em}
+\setlist{itemsep=1pt,topsep=3pt}
+
+\input{generated/macros.tex}
+% numbers from \ev: a real minus sign, which also keeps the sign and the digits on one line, and 3.4e-06 as a power of ten
+\let\evplain\ev
+\ExplSyntaxOn
+\tl_new:N \l_aamr_ev_tl
+\cs_new_protected:Npn \aamr_minus: { \ensuremath { { - } } }
+\cs_new_protected:Npn \aamr_power:n #1 { \ensuremath { \times 10 \sp { - #1 } } }
+\RenewDocumentCommand \ev { m }
+  {
+    \cs_if_exist:cTF { ev@ #1 }
+      {
+        \tl_set_eq:Nc \l_aamr_ev_tl { ev@ #1 }
+        \regex_replace_all:nnN { (\A|[\[\(\ ]) \- (\d) } { \1 \c{aamr_minus:} \2 } \l_aamr_ev_tl
+        \regex_replace_all:nnN { (\d) e \- 0* (\d+) } { \1 \c{aamr_power:n} \cB\{ \2 \cE\} } \l_aamr_ev_tl
+        \tl_use:N \l_aamr_ev_tl
+      }
+      { \evplain {#1} }
+  }
+\ExplSyntaxOff
+\pdfstringdefDisableCommands{\let\ev\evplain}
+% box with only xcolor, so that the text builds without another package
+\newsavebox{\takeawaybox}
+\newenvironment{takeaway}[1]{\par\medskip\noindent\begin{lrbox}{\takeawaybox}\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}\textbf{Key takeaway: #1}\ \ignorespaces}%
+  {\end{minipage}\end{lrbox}\fcolorbox{black!70}{black!4}{\usebox{\takeawaybox}}\par\medskip}
+\newcommand{\pending}[1]{\textcolor{orange!80!black}{\textbf{[PENDING: #1]}}}
+\newcommand{\ownerdecision}[1]{\textcolor{red!70!black}{\textbf{[OWNER DECISION: #1]}}}
+\newcommand{\arm}[1]{\texttt{#1}}
+\newcommand{\rec}[1]{\href{https://github.com/krapcys1-maker/adaptive-agent-memory-research/issues/#1}{[R#1]}}
+\newcommand{\repo}[1]{\href{https://github.com/krapcys1-maker/adaptive-agent-memory-research/blob/main/#1}{\nolinkurl{#1}}}
+
+% authors in a grid of four columns
+\newcolumntype{A}{>{\centering\arraybackslash}p{0.2485\textwidth}}
+\makeatletter
+\patchcmd{\@maketitle}{\begin{tabular}[t]{c}}{\begin{tabular}[t]{@{}A@{}}}{}{\errmessage{title block not patched}}
+\def\and{\end{tabular}\hskip 0pt \begin{tabular}[t]{@{}A@{}}}
+\makeatother
+\title{\vspace{-2.5em}\LARGE\textbf{Do Retrieved Walkthroughs Beat Length-Matched Filler?}\\[5pt]
+\large Placebo-controlled experiments with experience memory in ALFWorld and TextCraft\\[4pt]
+\normalsize Version of 31 December 2026, under review by its authors}
+
+\author{Krzysztof Teodorowski\thanks{Equal contribution (joint first authors).}\\ \small Independent Researcher
+\and Minchul Kang\footnotemark[1]\\ \small Korea University
+\and Xiao Cui\\ \small University of Science and Technology of China
+\and Yus-Builds\\ \small No affiliation
+\and Anas Bedraoui\\ \small The University of Texas Rio Grande Valley
+\and Junhao Chen\\ \small SIGS, Tsinghua University
+\and Jiachen Li\\ \small The University of Texas at Austin
+\and Andre Shmelkov\\ \small Independent Researcher
+\and Haoyang Su\\ \small Fudan University, Shanghai Innovation Institute
+\and Ruslan Udintsev\\ \small Independent Researcher}
+\date{}
+
+\setlength{\emergencystretch}{4em}
+\begin{document}
+\maketitle
+
+\input{sections/00_abstract}
+\begin{center}\small\textbf{Code, data and contact:} \url{https://github.com/krapcys1-maker/adaptive-agent-memory-research}\end{center}
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_questions}
+\input{sections/04_methods}
+\input{sections/05_results}
+\input{sections/06_controls_failures}
+\input{sections/07_discussion_limitations}
+\input{sections/08_reproducibility_ethics}
+\input{sections/09_credit}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\input{sections/10_appendix}
+\input{sections/11_budget_controls}
+\input{sections/12_design_in_full}
+\input{sections/13_results_in_full}
+\input{sections/14_limits_in_full}
+\input{sections/15_related_in_full}
+\input{sections/16_reproducibility_in_full}
+
+\end{document}
