@@ -1,0 +1,25 @@
+MALA PROBA badania "kiedy": rozegran 128, gier 32, bieg 2a4d31cc1f7852cd
+bledy programu: 0; gry przerwane i zagrane od nowa: 0; zarzuty do zapisu: 0
+
+rodzaj       wersja          rozegran  wygrane  ruchow  uciete  niedozwolone  puste  sekund/gre  zetonow/gre
+chlodzenie   cool:kiedy             4        4      28       0             0      0         133        10652
+chlodzenie   cool:kontrola         24        2     457       9            41      0         517        36069
+chlodzenie   cool:obojetny         48       48     340       1             3      0         151        11074
+chlodzenie   cool:sama              4        4      29       0             1      0         143        10877
+chlodzenie   cool:slowa             4        4      30       1             1      0         157        11620
+mycie        clean:kiedy            4        4      32       0             1      0         173        12724
+mycie        clean:kontrola         4        0      80       1            14      0         389        35352
+mycie        clean:obojetny         4        3      43       2             3      0         319        21728
+mycie        clean:sama             4        3      47       2             3      0         344        22166
+mycie        clean:slowa            4        4      31       2             2      0         196        12995
+podgrzewanie clean:kiedy            4        2      56       4             5      0         486        29498
+podgrzewanie clean:kontrola         4        3      47       0             0      0         258        20438
+podgrzewanie clean:obojetny         4        1      67       7            12      0         868        40635
+podgrzewanie cool:kiedy             4        1      68      14            20      0         888        40898
+podgrzewanie cool:kontrola          4        2      64       1             9      0         521        32097
+podgrzewanie cool:obojetny          4        1      67       1             8      0         704        37713
+Wersje po 4 gry sluza tylko do sprawdzenia programu. Wyniki proby nie wchodza do badania.
+
+PROGRAM: zaliczony, 0 bledow, wyslane notatki zgodne z lista.
+CHLODZENIE, 24 gry: kontrola 2/24 = 8.3%, lekcja z obojetnym dopiskiem 48/48 = 100.0%, przewaga +91.7 punktu
+DECYZJA: chlodzenie WYPADA, porownania (1) i (3) tylko na myciu. Powod: brak miejsca na zysk: wygranych 90% albo wiecej
